@@ -1,192 +1,61 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
-import java.util.List;
-public abstract class ri0 implements id4 {
-    public static final wa g = new wa((byte) 7);
-    public final nkc a;
-    public final int b;
-    public final int[] c;
-    public final ew4[] d;
-    public final long[] e;
-    public int f;
+public final class ri0 extends c4 {
+    public static final Parcelable.Creator<ri0> CREATOR = new fkd((byte) 17);
+    public final qi0 a;
+    public final ni0 b;
+    public final String c;
+    public final boolean d;
+    public final int e;
+    public final pi0 f;
+    public final oi0 h;
+    public final boolean n;
 
-    public ri0(int i, nkc nkcVar, int[] iArr) {
-        boolean z;
-        ew4[] ew4VarArr;
-        int i2 = 0;
-        if (iArr.length > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.q(z);
-        nkcVar.getClass();
-        this.a = nkcVar;
-        int length = iArr.length;
-        this.b = length;
-        this.d = new ew4[length];
-        int i3 = 0;
-        while (true) {
-            int length2 = iArr.length;
-            ew4VarArr = this.d;
-            if (i3 >= length2) {
-                break;
-            }
-            ew4VarArr[i3] = nkcVar.d[iArr[i3]];
-            i3++;
-        }
-        Arrays.sort(ew4VarArr, g);
-        this.c = new int[this.b];
-        while (true) {
-            int i4 = this.b;
-            if (i2 < i4) {
-                this.c[i2] = nkcVar.a(this.d[i2]);
-                i2++;
-            } else {
-                this.e = new long[i4];
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final boolean a(int i, long j) {
-        if (this.e[i] > j) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final nkc c() {
-        return this.a;
-    }
-
-    @Override
-    public final int e(ew4 ew4Var) {
-        for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == ew4Var) {
-                return i;
-            }
-        }
-        return -1;
+    public ri0(qi0 qi0Var, ni0 ni0Var, String str, boolean z, int i, pi0 pi0Var, oi0 oi0Var, boolean z2) {
+        raf.h(qi0Var);
+        this.a = qi0Var;
+        raf.h(ni0Var);
+        this.b = ni0Var;
+        this.c = str;
+        this.d = z;
+        this.e = i;
+        this.f = pi0Var == null ? new pi0(false, null, null) : pi0Var;
+        this.h = oi0Var == null ? new oi0(null, false) : oi0Var;
+        this.n = z2;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && getClass() == obj.getClass()) {
-            ri0 ri0Var = (ri0) obj;
-            if (this.a.equals(ri0Var.a) && Arrays.equals(this.c, ri0Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        Arrays.fill(this.e, 0L);
-    }
-
-    @Override
-    public final boolean g(long j, el2 el2Var, List list) {
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.f;
-        if (i == 0) {
-            int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
-            this.f = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    @Override
-    public final ew4 i(int i) {
-        return this.d[i];
-    }
-
-    @Override
-    public final int j(int i) {
-        return this.c[i];
-    }
-
-    @Override
-    public int k(long j, List list) {
-        return list.size();
-    }
-
-    @Override
-    public final int length() {
-        return this.c.length;
-    }
-
-    @Override
-    public final int m() {
-        return this.c[d()];
-    }
-
-    @Override
-    public final ew4 n() {
-        return this.d[d()];
-    }
-
-    @Override
-    public final boolean p(int i, long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean a = a(i, elapsedRealtime);
-        for (int i2 = 0; i2 < this.b && !a; i2++) {
-            if (i2 != i && !a(i2, elapsedRealtime)) {
-                a = true;
-            } else {
-                a = false;
-            }
-        }
-        if (!a) {
+        if (!(obj instanceof ri0)) {
             return false;
         }
-        long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], ovc.a(elapsedRealtime, j));
+        ri0 ri0Var = (ri0) obj;
+        if (!o9f.a(this.a, ri0Var.a) || !o9f.a(this.b, ri0Var.b) || !o9f.a(this.f, ri0Var.f) || !o9f.a(this.h, ri0Var.h) || !o9f.a(this.c, ri0Var.c) || this.d != ri0Var.d || this.e != ri0Var.e || this.n != ri0Var.n) {
+            return false;
+        }
         return true;
     }
 
-    @Override
-    public final int u(int i) {
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if (this.c[i2] == i) {
-                return i2;
-            }
-        }
-        return -1;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.f, this.h, this.c, Boolean.valueOf(this.d), Integer.valueOf(this.e), Boolean.valueOf(this.n)});
     }
 
     @Override
-    public void enable() {
-    }
-
-    @Override
-    public void l() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void h(boolean z) {
-    }
-
-    @Override
-    public void q(float f) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 1, this.a, i);
+        ucf.k(parcel, 2, this.b, i);
+        ucf.l(parcel, 3, this.c);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        ucf.k(parcel, 6, this.f, i);
+        ucf.k(parcel, 7, this.h, i);
+        ucf.q(parcel, 8, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

@@ -1,59 +1,48 @@
 package defpackage;
-
-import android.view.View;
-public final class w8b implements View.OnClickListener {
+public final class w8b implements Runnable {
     public final byte a;
-    public final pcb b;
-    public final int c;
+    public final y8b b;
 
-    public w8b(pcb pcbVar, int i, byte b) {
+    public w8b(y8b y8bVar, byte b) {
         this.a = b;
-        this.b = pcbVar;
-        this.c = i;
+        this.b = y8bVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        int i = -1;
-        int i2 = this.c;
-        pcb pcbVar = this.b;
+        y8b y8bVar = this.b;
         switch (b) {
             case 0:
-                pcbVar.T2 = i2;
-                wab wabVar = pcbVar.T1;
-                int currentPosition = wabVar.getCurrentPosition();
-                if (i2 > pcbVar.t1()) {
-                    i = 1;
-                }
-                wabVar.E(currentPosition + i);
+                y8bVar.b();
                 return;
             case 1:
-                pcbVar.T2 = i2;
-                wab wabVar2 = pcbVar.T1;
-                int currentPosition2 = wabVar2.getCurrentPosition();
-                if (i2 > pcbVar.t1()) {
-                    i = 1;
-                }
-                wabVar2.E(currentPosition2 + i);
-                return;
-            case 2:
-                pcbVar.T2 = i2;
-                wab wabVar3 = pcbVar.T1;
-                int currentPosition3 = wabVar3.getCurrentPosition();
-                if (i2 > pcbVar.t1()) {
-                    i = 1;
-                }
-                wabVar3.E(currentPosition3 + i);
+                y8bVar.a();
                 return;
             default:
-                pcbVar.T2 = i2;
-                wab wabVar4 = pcbVar.T1;
-                int currentPosition4 = wabVar4.getCurrentPosition();
-                if (i2 > pcbVar.t1()) {
-                    i = 1;
+                b41 b41Var = y8bVar.d;
+                a9b a9bVar = y8bVar.q;
+                w8b w8bVar = y8bVar.p;
+                fc7 fc7Var = y8bVar.b;
+                if (!y8bVar.l) {
+                    y8bVar.l = true;
+                    fc7Var.f((int) y8bVar.k, y8bVar.c(), true);
+                    long j = a9bVar.g;
+                    int i = a9bVar.a;
+                    a9bVar.g = j + y8bVar.k;
+                    xw7.f(i).k(228, new Object[0]);
+                    y8bVar.k = 0L;
+                    xw7.f(i).k(106, Long.valueOf(fc7.E0(fc7Var.k)), Integer.valueOf(fc7Var.i1()), fc7Var.k.reactions);
                 }
-                wabVar4.E(currentPosition4 + i);
+                if (!y8bVar.m) {
+                    y8bVar.m = true;
+                    y8bVar.f.b = 5000L;
+                    bm.r(w8bVar);
+                    bm.h3(w8bVar, 5000L);
+                    b41Var.k(true);
+                    b41Var.w = w8bVar;
+                }
+                y8bVar.e.b.setText(y8bVar.d());
                 return;
         }
     }

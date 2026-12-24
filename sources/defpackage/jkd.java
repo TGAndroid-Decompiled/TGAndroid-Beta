@@ -1,82 +1,79 @@
 package defpackage;
 
-import java.io.BufferedOutputStream;
-public final class jkd extends BufferedOutputStream {
-    public final void a(ikd ikdVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int length;
-        int i5;
-        int length2;
-        byte[] bArr;
-        if (ikdVar.a) {
-            i = 128;
-        } else {
-            i = 0;
-        }
-        if (ikdVar.b) {
-            i2 = 64;
-        } else {
-            i2 = 0;
-        }
-        int i6 = i | i2;
-        if (ikdVar.c) {
-            i3 = 32;
-        } else {
-            i3 = 0;
-        }
-        int i7 = i6 | i3;
-        if (ikdVar.d) {
-            i4 = 16;
-        } else {
-            i4 = 0;
-        }
-        write(i7 | i4 | (ikdVar.e & 15));
-        byte[] bArr2 = ikdVar.g;
-        if (bArr2 == null) {
-            length = 0;
-        } else {
-            length = bArr2.length;
-        }
-        if (length <= 125) {
-            i5 = length | 128;
-        } else if (length <= 65535) {
-            i5 = 254;
-        } else {
-            i5 = 255;
-        }
-        write(i5);
-        byte[] bArr3 = ikdVar.g;
-        if (bArr3 == null) {
-            length2 = 0;
-        } else {
-            length2 = bArr3.length;
-        }
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
-            } else {
-                bArr = new byte[8];
-                for (int i8 = 7; i8 >= 0; i8--) {
-                    bArr[i8] = (byte) (length2 & 255);
-                    length2 >>>= 8;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.util.Log;
+public final class jkd extends ukd {
+    public final byte b = 0;
+    public final Object c;
+    public final Object d;
+
+    public jkd(kkd kkdVar, tkd tkdVar, kv2 kv2Var) {
+        super(tkdVar);
+        this.c = kv2Var;
+        this.d = kkdVar;
+    }
+
+    @Override
+    public final void a() {
+        tp5 iidVar;
+        byte b = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ((kkd) obj).c.h((kv2) obj2);
+                return;
+            default:
+                nkd nkdVar = (nkd) obj2;
+                gmd gmdVar = (gmd) obj;
+                if (nkdVar.k(0)) {
+                    kv2 kv2Var = gmdVar.b;
+                    if (kv2Var.d()) {
+                        pmd pmdVar = gmdVar.c;
+                        raf.h(pmdVar);
+                        kv2 kv2Var2 = pmdVar.c;
+                        if (!kv2Var2.d()) {
+                            String valueOf = String.valueOf(kv2Var2);
+                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(valueOf), new Exception());
+                            nkdVar.h(kv2Var2);
+                            return;
+                        }
+                        nkdVar.E = true;
+                        IBinder iBinder = pmdVar.b;
+                        if (iBinder == null) {
+                            iidVar = 0;
+                        } else {
+                            int i = f5.b;
+                            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface instanceof tp5) {
+                                iidVar = (tp5) queryLocalInterface;
+                            } else {
+                                iidVar = new iid(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                        }
+                        raf.h(iidVar);
+                        nkdVar.F = iidVar;
+                        nkdVar.G = pmdVar.d;
+                        nkdVar.H = pmdVar.e;
+                        nkdVar.c();
+                        return;
+                    } else if (nkdVar.x && !kv2Var.b()) {
+                        nkdVar.g();
+                        nkdVar.c();
+                        return;
+                    } else {
+                        nkdVar.h(kv2Var);
+                        return;
+                    }
                 }
-            }
-            write(bArr);
+                return;
         }
-        byte[] bArr4 = new byte[4];
-        rs7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = ikdVar.g;
-        if (bArr5 == null) {
-            return;
-        }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i9 = 0; i9 < bArr5.length; i9++) {
-            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
-        }
-        write(bArr6);
+    }
+
+    public jkd(lkd lkdVar, nkd nkdVar, nkd nkdVar2, gmd gmdVar) {
+        super(nkdVar);
+        this.c = nkdVar2;
+        this.d = gmdVar;
     }
 }

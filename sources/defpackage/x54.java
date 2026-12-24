@@ -1,53 +1,145 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-public final class x54 extends FrameLayout {
-    public final Paint a;
-    public final i84 b;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class x54 implements Map, Serializable, j$.util.Map {
+    public static final x54 a = new Object();
 
-    public x54(i84 i84Var, Context context) {
-        super(context);
-        this.b = i84Var;
-        this.a = new Paint();
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        i84 i84Var = this.b;
-        w54 w54Var = i84Var.F0;
-        float M = cm.M(50.0f) * i84Var.x1.o();
-        if (M > getMeasuredHeight()) {
-            return;
-        }
-        canvas.save();
-        if (M != 0.0f) {
-            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
-        }
-        int x = i84Var.x(j6c.tf);
-        Paint paint = this.a;
-        paint.setColor(x);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), w54Var.getExpandedOffset() + cm.M(36.0f), paint);
-        super.dispatchDraw(canvas);
-        if (w54Var.s != null) {
-            canvas.save();
-            float f = w54Var.g0 - w54Var.h0;
-            float f2 = w54Var.w;
-            if (f2 > 0.0f) {
-                f = ((w54Var.s.getX() - w54Var.getScrollX()) * w54Var.w) + ((1.0f - f2) * f);
-            }
-            canvas.translate(f, 0.0f);
-            w54Var.s.draw(canvas);
-            canvas.restore();
-        }
-        canvas.restore();
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.b.Y();
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        return false;
+    }
+
+    @Override
+    public final Set entrySet() {
+        return z54.a;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if ((obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        return null;
+    }
+
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        return Map.CC.$default$getOrDefault(this, obj, obj2);
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return true;
+    }
+
+    @Override
+    public final Set keySet() {
+        return z54.a;
+    }
+
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override
+    public final Collection values() {
+        return w54.a;
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

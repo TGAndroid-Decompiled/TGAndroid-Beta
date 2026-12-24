@@ -1,24 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public abstract class p24 {
-    public byte a;
-    public float b;
-    public float c;
-    public float d = 0.0f;
-    public int e = 0;
-    public final RectF f = new RectF();
-    public final v61 g;
-    public final hn h;
+import android.view.View;
+public final class p24 implements View.OnFocusChangeListener {
+    public final n54 a;
 
-    public p24(t24 t24Var) {
-        this.g = new v61(t24Var);
-        this.h = new hn(350L, t24Var, i83.h);
+    public p24(n54 n54Var) {
+        this.a = n54Var;
     }
 
-    public abstract void a(Canvas canvas, float f, float f2);
-
-    public void b(boolean z) {
+    @Override
+    public final void onFocusChange(View view, boolean z) {
+        if (z) {
+            String[] H0 = bm.H0();
+            n54 n54Var = this.a;
+            n54Var.X0 = H0;
+            uz6.e0(n54Var.d1).P(n54Var.X0, false);
+        }
     }
 }

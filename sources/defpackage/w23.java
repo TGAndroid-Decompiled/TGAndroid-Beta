@@ -1,3 +1,38 @@
 package defpackage;
-public abstract class w23 {
+
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class w23 implements Executor {
+    public final ExecutorService a;
+    public final Object b = new Object();
+    public Task c = Tasks.forResult(null);
+
+    public w23(ExecutorService executorService) {
+        this.a = executorService;
+    }
+
+    public final Task a(Runnable runnable) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new oe(runnable, (byte) 6));
+            this.c = continueWithTask;
+        }
+        return continueWithTask;
+    }
+
+    public final Task b(j13 j13Var) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new uv2(j13Var, (byte) 5));
+            this.c = continueWithTask;
+        }
+        return continueWithTask;
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
 }

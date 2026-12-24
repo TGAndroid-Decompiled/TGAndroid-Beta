@@ -1,3 +1,28 @@
 package defpackage;
-public interface ee3 {
+
+import java.util.Map;
+public final class ee3 implements cu8 {
+    public final byte a;
+
+    @Override
+    public final boolean apply(Object obj) {
+        switch (this.a) {
+            case 0:
+                if (((Map.Entry) obj).getKey() == null) {
+                    return false;
+                }
+                return true;
+            case 1:
+                if (((String) obj) == null) {
+                    return false;
+                }
+                return true;
+            default:
+                ny5 ny5Var = (ny5) obj;
+                if (!ny5Var.b.equals("com.apple.iTunes") || !ny5Var.c.equals("iTunSMPB")) {
+                    return false;
+                }
+                return true;
+        }
+    }
 }

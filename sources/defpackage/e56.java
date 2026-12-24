@@ -1,22 +1,28 @@
 package defpackage;
-public final class e56 extends d76 {
-    public static final long f = ey.a.objectFieldOffset(e56.class.getDeclaredField("_invoked$volatile"));
-    private volatile int _invoked$volatile = 0;
-    public final xz4 e;
 
-    public e56(xz4 xz4Var) {
-        this.e = xz4Var;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class e56 implements m8, ypc {
+    public final y56 a;
+
+    public e56(y56 y56Var) {
+        this.a = y56Var;
     }
 
     @Override
-    public final boolean k() {
-        return true;
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        o56 Y = this.a.Y(obj, document, true);
+        if (bool.booleanValue()) {
+            Y.setScale(1.5f);
+        }
     }
 
     @Override
-    public final void l(Throwable th) {
-        if (ey.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
+    public final void m(KeyEvent keyEvent) {
+        y56 y56Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (y56Var = this.a).t1) != null && o8Var.isShowing()) {
+            y56Var.t1.d(true);
         }
     }
 }

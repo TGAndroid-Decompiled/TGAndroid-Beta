@@ -1,90 +1,113 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class np3 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class np3 {
+    public final String a;
+    public final String[] b;
+    public volatile String[] c;
+    public volatile String[] d;
+    public volatile long e;
+    public volatile long f;
+    public long g;
+    public boolean h;
+    public int j;
+    public boolean l;
+    public boolean m;
+    public volatile float n;
+    public final Object i = new Object();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList o = new ArrayList();
+    public final HashSet p = new HashSet();
 
-    public np3(int i, String str, boolean z, TLRPC.WallPaper wallPaper, j92 j92Var) {
-        this.a = (byte) 8;
-        this.b = i;
-        this.f = str;
-        this.d = z;
-        this.c = wallPaper;
-        this.e = j92Var;
+    public np3(String str, String[] strArr, String[] strArr2, long j) {
+        this.a = str;
+        this.b = strArr;
+        this.c = strArr2;
+        this.e = j;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.np3.run():void");
+    public final String a(String str) {
+        String[] split;
+        StringBuilder sb = new StringBuilder();
+        for (String str2 : str.split(",")) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(DictationAsr.M0(this, str2));
+        }
+        return sb.toString();
     }
 
-    public np3(na7 na7Var, oa7 oa7Var, int i, ma7 ma7Var, boolean z) {
-        this.a = (byte) 2;
-        this.f = na7Var;
-        this.c = oa7Var;
-        this.b = i;
-        this.e = ma7Var;
-        this.d = z;
+    public final String b() {
+        return o40.l(new StringBuilder(), this.a, ".tzf");
     }
 
-    public np3(ep7 ep7Var, TLRPC.Chat chat, boolean z, int i, vo1 vo1Var) {
-        this.a = (byte) 3;
-        this.f = ep7Var;
-        this.c = chat;
-        this.d = z;
-        this.b = i;
-        this.e = vo1Var;
+    public final boolean c(String str) {
+        String u = DictationAsr.u(str);
+        for (String str2 : this.b) {
+            if (str2.equals(u)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public np3(sc8 sc8Var, tg8 tg8Var, int i, boolean z, f16 f16Var) {
-        this.a = (byte) 4;
-        this.f = sc8Var;
-        this.c = tg8Var;
-        this.b = i;
-        this.d = z;
-        this.e = f16Var;
-    }
-
-    public np3(noa noaVar, TLObject tLObject, zna znaVar, boolean z, int i) {
-        this.a = (byte) 5;
-        this.f = noaVar;
-        this.e = tLObject;
-        this.c = znaVar;
-        this.d = z;
-        this.b = i;
-    }
-
-    public np3(reb rebVar, int[] iArr, TLObject tLObject, int i, boolean z) {
-        this.a = (byte) 6;
-        this.f = rebVar;
-        this.c = iArr;
-        this.e = tLObject;
-        this.b = i;
-        this.d = z;
-    }
-
-    public np3(ksc kscVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
-        this.a = b;
-        this.f = kscVar;
-        this.b = i;
-        this.c = tL_messages_searchGlobal;
-        this.d = z;
-        this.e = tLObject;
-    }
-
-    public np3(boolean z, int i, String str, ImageReceiver imageReceiver, boolean[] zArr) {
-        this.a = (byte) 7;
-        this.d = z;
-        this.b = i;
-        this.f = str;
-        this.c = imageReceiver;
-        this.e = zArr;
+    public final String[] d(String str) {
+        String[] strArr;
+        String[] strArr2 = this.c;
+        String[] strArr3 = this.d;
+        ArrayList arrayList = new ArrayList();
+        if (strArr3 != null) {
+            strArr = strArr3;
+        } else {
+            strArr = strArr2;
+        }
+        for (String str2 : strArr) {
+            if (DictationAsr.u(str2).equals(str)) {
+                arrayList.add(str2);
+            }
+        }
+        if (strArr3 != null) {
+            ArrayList arrayList2 = new ArrayList(arrayList.size());
+            for (String str3 : strArr2) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str4 = (String) obj;
+                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
+                        arrayList2.add(str4);
+                    }
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                String L0 = DictationAsr.L0(arrayList);
+                if (L0 != null) {
+                    arrayList.remove(L0);
+                    arrayList.add(0, L0);
+                }
+            } else {
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    String str5 = (String) obj2;
+                    if (!arrayList2.contains(str5)) {
+                        arrayList2.add(str5);
+                    }
+                }
+                arrayList = arrayList2;
+            }
+        }
+        String[] strArr4 = DictationAsr.d[0];
+        if (DictationAsr.u(strArr4[0]).equals(str)) {
+            Collections.sort(arrayList, new p01(strArr4, (byte) 3));
+        }
+        return (String[]) arrayList.toArray(new String[0]);
     }
 }

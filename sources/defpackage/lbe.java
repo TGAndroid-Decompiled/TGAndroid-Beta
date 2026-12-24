@@ -1,17 +1,32 @@
 package defpackage;
-public final class lbe implements j58 {
-    public static final lbe a = new Object();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)));
+import java.util.Arrays;
+public final class lbe {
+    public final oof a;
+    public final Boolean b;
+    public final qvf c;
+
+    public lbe(b0e b0eVar) {
+        this.a = (oof) b0eVar.b;
+        this.b = (Boolean) b0eVar.c;
+        this.c = (qvf) b0eVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof lbe)) {
+            return false;
+        }
+        lbe lbeVar = (lbe) obj;
+        if (o9f.a(this.a, lbeVar.a) && o9f.a(this.b, lbeVar.b) && o9f.a(null, null) && o9f.a(this.c, lbeVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

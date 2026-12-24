@@ -1,77 +1,47 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class e82 implements CameraView.CameraViewDelegate {
-    public final ChatAttachAlertPhotoLayout a;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class e82 implements r42 {
+    public final cqc a;
+    public final l51 b;
+    public final e c;
 
-    public e82(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    public e82(l51 l51Var, cqc cqcVar, e eVar) {
+        this.a = cqcVar;
+        this.b = l51Var;
+        this.c = eVar;
     }
 
     @Override
-    public final void onCameraInit() {
-        int i;
-        float f;
-        int i2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        ImageView imageView = chatAttachAlertPhotoLayout.G0;
-        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.k0;
-        l82 l82Var = chatAttachAlertPhotoLayout.h0;
-        if (l82Var != null && l82Var.getCameraSession() != null) {
-            String currentFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode();
-            String nextFlashMode = chatAttachAlertPhotoLayout.h0.getCameraSession().getNextFlashMode();
-            if (currentFlashMode != null && nextFlashMode != null) {
-                int i3 = 4;
-                if (currentFlashMode.equals(nextFlashMode)) {
-                    for (int i4 = 0; i4 < 2; i4++) {
-                        imageViewArr[i4].setVisibility(4);
-                        imageViewArr[i4].setAlpha(0.0f);
-                        imageViewArr[i4].setTranslationY(0.0f);
-                    }
-                } else {
-                    ChatAttachAlertPhotoLayout.N0(imageViewArr[0], chatAttachAlertPhotoLayout.h0.getCameraSession().getCurrentFlashMode());
-                    for (int i5 = 0; i5 < 2; i5++) {
-                        ImageView imageView2 = imageViewArr[i5];
-                        if (i5 == 0) {
-                            i = 0;
-                        } else {
-                            i = 4;
-                        }
-                        imageView2.setVisibility(i);
-                        ImageView imageView3 = imageViewArr[i5];
-                        if (i5 == 0 && chatAttachAlertPhotoLayout.q0) {
-                            f = 1.0f;
-                        } else {
-                            f = 0.0f;
-                        }
-                        imageView3.setAlpha(f);
-                        imageViewArr[i5].setTranslationY(0.0f);
-                    }
-                }
-                if (chatAttachAlertPhotoLayout.h0.isFrontface()) {
-                    i2 = 2131230932;
-                } else {
-                    i2 = 2131230933;
-                }
-                imageView.setImageResource(i2);
-                if (chatAttachAlertPhotoLayout.h0.hasFrontFaceCamera()) {
-                    i3 = 0;
-                }
-                imageView.setVisibility(i3);
-                if (!chatAttachAlertPhotoLayout.q0) {
-                    AnimatorSet animatorSet = new AnimatorSet();
-                    chatAttachAlertPhotoLayout.g0 = animatorSet;
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.h0, View.ALPHA, 0.0f, 1.0f));
-                    chatAttachAlertPhotoLayout.g0.setDuration(180L);
-                    chatAttachAlertPhotoLayout.g0.addListener(new fa1(this, (byte) 19));
-                    chatAttachAlertPhotoLayout.g0.start();
-                }
-            }
+    public final void A() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.c.getParentActivity().startActivityForResult(intent, 28);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
+    }
+
+    @Override
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new pr8((String) arrayList.get(0)));
+        }
+        this.b.V(true);
+    }
+
+    @Override
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new qr8((oia) arrayList.get(0)));
+        }
+        this.b.V(true);
+    }
+
+    @Override
+    public final void S() {
     }
 }

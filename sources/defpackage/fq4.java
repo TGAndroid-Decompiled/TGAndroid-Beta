@@ -1,45 +1,24 @@
 package defpackage;
+
+import android.content.Context;
+import android.widget.LinearLayout;
 public final class fq4 {
-    public final String a;
-    public final String b;
+    public final LinearLayout a;
+    public final int b;
+    public final int c;
+    public final Context d;
+    public final gq4 e;
 
-    public fq4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fq4)) {
-            return false;
-        }
-        fq4 fq4Var = (fq4) obj;
-        if (j36.a(this.a, fq4Var.a) && j36.a(this.b, fq4Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i2 = hashCode * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i = str2.hashCode();
-        }
-        return i2 + i;
-    }
-
-    public final String toString() {
-        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
+    public fq4(gq4 gq4Var, Context context, int i) {
+        this.e = gq4Var;
+        this.d = context;
+        this.b = i;
+        int M = bm.M(18.0f);
+        this.c = M;
+        iq4 iq4Var = gq4Var.Q;
+        up4 up4Var = iq4.p;
+        LinearLayout b = iq4Var.b(context, null, true, false, false);
+        b.setPadding(M, 0, M, 0);
+        this.a = b;
     }
 }

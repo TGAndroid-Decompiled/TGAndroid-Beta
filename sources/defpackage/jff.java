@@ -1,17 +1,26 @@
 package defpackage;
-public final class jff implements j58 {
-    public static final jff a = new Object();
+public final class jff {
+    public final String a;
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
+    public jff(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if ((obj instanceof jff) && this.a.equals(((jff) obj).a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
+    }
+
+    public final String toString() {
+        return ho4.x("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
     }
 }

@@ -1,35 +1,10 @@
 package defpackage;
+public final class nd3 {
+    public final int a;
+    public final long b;
 
-import android.os.SystemClock;
-import java.util.LinkedHashMap;
-public abstract class nd3 {
-    public static final LinkedHashMap a = new LinkedHashMap();
-
-    static {
-        SystemClock.elapsedRealtime();
-    }
-
-    public static synchronized void a(boolean z, boolean z2) {
-        synchronized (nd3.class) {
-            b();
-        }
-    }
-
-    public static synchronized void b() {
-        synchronized (nd3.class) {
-        }
-    }
-
-    public static synchronized void c() {
-        synchronized (nd3.class) {
-            b();
-        }
-    }
-
-    public static synchronized void d() {
-        synchronized (nd3.class) {
-            a.clear();
-            SystemClock.elapsedRealtime();
-        }
+    public nd3(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 }

@@ -1,57 +1,50 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class az3 implements TextWatcher {
-    public final int a;
-    public final lz3 b;
-    public final boolean c;
-    public final cz3 d;
+import android.content.Context;
+import android.view.View;
+public final class az3 extends gwc {
+    public final boolean a;
+    public final Context b;
+    public final b04 c;
 
-    public az3(cz3 cz3Var, int i, lz3 lz3Var, boolean z) {
-        this.d = cz3Var;
-        this.a = i;
-        this.b = lz3Var;
-        this.c = z;
+    public az3(b04 b04Var, boolean z, Context context) {
+        this.c = b04Var;
+        this.a = z;
+        this.b = context;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        cz3 cz3Var = this.d;
-        boolean z = cz3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                cz3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                lz3 lz3Var = this.b;
-                lz3Var.setText(subSequence);
-                lz3Var.setSelection(lz3Var.length());
-                cz3Var.a = false;
-            }
-            cz3Var.b(editable);
+    public final void b(View view, int i, int i2) {
+        kz3 kz3Var = (kz3) view;
+        if (this.a) {
+            i = 1;
         }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
-                }
-                editable.delete(indexOf, indexOf + 1);
-            }
-        }
-        jo joVar = cz3Var.y;
-        if (joVar != null && i > 0) {
-            joVar.a();
-            cz3Var.c();
-        }
+        kz3Var.a(i);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final View d(int i) {
+        Context context = this.b;
+        b04 b04Var = this.c;
+        if (i == 1) {
+            return new jz3(b04Var, context);
+        }
+        return new qz3(b04Var, context);
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final int e() {
+        if (this.a) {
+            return 1;
+        }
+        return 3;
+    }
+
+    @Override
+    public final int h(int i) {
+        if (i != 0 && i != 1) {
+            return 1;
+        }
+        return 0;
     }
 }

@@ -1,52 +1,106 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xy0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final jz0 b;
+import android.app.Dialog;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class xy0 extends Dialog {
+    public final iz0 a;
+    public final wy0 b;
+    public final vy0 c;
+    public final Paint d;
+    public boolean e;
 
-    public xy0(jz0 jz0Var, byte b) {
-        this.a = b;
-        this.b = jz0Var;
+    public xy0(iz0 iz0Var) {
+        super(iz0Var.mo21d().getContext(), 2131755352);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = iz0Var;
+        jz0 mo21d = iz0Var.mo21d();
+        vy0 vy0Var = new vy0(this, getContext());
+        this.c = vy0Var;
+        paint.setColor(p0c.v0(null, p0c.U6, false));
+        wy0 wy0Var = new wy0(mo21d);
+        this.b = wy0Var;
+        setContentView(wy0Var, new ViewGroup.LayoutParams(-1, -1));
+        wy0Var.addView(vy0Var, n6f.e(-1, -2, 80));
+        wy0Var.setClipToPadding(false);
+    }
+
+    public static void a(iz0 iz0Var) {
+        e T = LaunchActivity.T();
+        if (T != null) {
+            if (bm.S1() || iz0Var.h() || bm.w1(T)) {
+                xy0 xy0Var = new xy0(iz0Var);
+                if (iz0Var.k(xy0Var)) {
+                    wy0 wy0Var = xy0Var.b;
+                    View view = (View) wy0Var.a;
+                    bm.F2(view);
+                    wy0Var.addView(view, n6f.e(-1, -1, 119));
+                }
+            }
+        }
+    }
+
+    public static WindowInsets c(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+        if (Build.VERSION.SDK_INT >= 30) {
+            windowInsets2 = WindowInsets.CONSUMED;
+            return windowInsets2;
+        }
+        return windowInsets.consumeSystemWindowInsets();
+    }
+
+    public final void b() {
+        this.a.k(null);
+        if (!this.e) {
+            return;
+        }
+        this.e = false;
+        try {
+            super.dismiss();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jz0 jz0Var = this.b;
-        switch (b) {
-            case 0:
-                jz0Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                az0 az0Var = jz0Var.c;
-                if (az0Var != null) {
-                    az0Var.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                jz0Var.a0();
-                return;
-            case 2:
-                jz0Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                az0 az0Var2 = jz0Var.c;
-                if (az0Var2 != null) {
-                    az0Var2.invalidate();
-                    return;
-                }
-                return;
-            case 3:
-                jz0Var.a0();
-                return;
-            case 4:
-                jz0Var.a0();
-                return;
-            case 5:
-                jz0Var.a0();
-                return;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                jz0Var.r0(jz0Var.a0.intValue(), intValue, intValue);
-                return;
+    public final void dismiss() {
+        this.a.a(false);
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.addFlags(-2147483392);
+        } else {
+            window.addFlags(-2147417856);
         }
+        window.setWindowAnimations(2131755178);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        bm.m(attributes);
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        wy0 wy0Var = this.b;
+        wy0Var.setFitsSystemWindows(true);
+        wy0Var.setSystemUiVisibility(1792);
+        wy0Var.setPadding(0, 0, 0, 0);
+        wy0Var.setOnApplyWindowInsetsListener(new tt((byte) 1));
     }
 }

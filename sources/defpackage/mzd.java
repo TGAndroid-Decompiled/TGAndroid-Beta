@@ -1,5 +1,3 @@
 package defpackage;
-public abstract class mzd {
-    private static boolean zzey = false;
-    protected int zzex;
+public final class mzd extends iid {
 }

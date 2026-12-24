@@ -1,19 +1,23 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-public abstract class i7d {
-    public static final int[] a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class i7d extends c4 {
+    public static final Parcelable.Creator<i7d> CREATOR = new ejf((byte) 9);
+    public String a;
+    public String b;
+    public n4c c;
+    public snc d;
+    public snc e;
 
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.k(parcel, 4, this.c, i);
+        ucf.k(parcel, 5, this.d, i);
+        ucf.k(parcel, 6, this.e, i);
+        ucf.s(parcel, r);
     }
 }

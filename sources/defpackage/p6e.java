@@ -1,8 +1,7 @@
 package defpackage;
-public abstract class p6e {
-    public static final int a = 0;
-
-    static {
-        p6e.class.getClassLoader();
+public final class p6e extends jo7 implements qqb {
+    @Override
+    public final vb4[] a() {
+        return new vb4[]{c48.c};
     }
 }

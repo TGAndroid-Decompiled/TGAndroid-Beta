@@ -1,405 +1,511 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.SystemClock;
-import j$.util.DesugarCollections;
-import java.io.File;
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-public final class p25 {
-    public static final p25 l = b(new q15[0], new q15[0], Collections.EMPTY_MAP, null, new o25("", "", "", "", null), null);
-    public final q15[] a;
-    public final q15[] b;
-    public final Map c;
-    public final o25 d;
-    public final n15 e;
-    public final n15 f;
-    public final n15 g;
-    public final List h;
-    public final List i;
-    public final long[] j;
-    public final q15[] k;
+import java.util.HashSet;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.ui.Wallet.c;
+public final class p25 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public p25(q15[] q15VarArr, q15[] q15VarArr2, Map map, o25 o25Var, n15 n15Var, n15 n15Var2, n15 n15Var3, List list, List list2) {
-        q15 q15Var;
-        q15 q15Var2;
-        this.a = q15VarArr;
-        this.b = q15VarArr2;
-        this.c = map;
-        this.d = o25Var;
-        this.e = n15Var;
-        this.f = n15Var2;
-        this.g = n15Var3;
-        this.h = list;
-        this.i = list2;
-        int length = q15VarArr.length + q15VarArr2.length;
-        long[] jArr = new long[length];
-        for (int i = 0; i < length; i++) {
-            if (i < q15VarArr.length) {
-                q15Var2 = q15VarArr[i];
-            } else {
-                q15Var2 = q15VarArr2[i - q15VarArr.length];
-            }
-            jArr[i] = (q15Var2.b() << 30) | i;
-        }
-        Arrays.sort(jArr);
-        long[] jArr2 = new long[length];
-        q15[] q15VarArr3 = new q15[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            long j = jArr[i2];
-            int i3 = (int) (1073741823 & j);
-            jArr2[i2] = j >>> 30;
-            if (i3 < q15VarArr.length) {
-                q15Var = q15VarArr[i3];
-            } else {
-                q15Var = q15VarArr2[i3 - q15VarArr.length];
-            }
-            q15VarArr3[i2] = q15Var;
-        }
-        this.j = jArr2;
-        this.k = q15VarArr3;
+    public p25(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    public static String a(String str, q15 q15Var, o25 o25Var) {
-        int i;
-        String str2;
-        String str3;
-        String str4 = q15Var.e;
-        if (str4 != null) {
-            i = str4.lastIndexOf(47);
-        } else {
-            i = -1;
-        }
-        int i2 = 0;
-        String str5 = null;
-        if (i > 0) {
-            str2 = str4.substring(0, i);
-        } else {
-            str2 = null;
-        }
-        if (str2 != null) {
-            mk2 mk2Var = o25Var.e;
-            if (mk2Var != null) {
-                synchronized (mk2Var) {
-                    if ("/sdcard".equals(str2)) {
-                        str5 = on6.M0(2131748873, null);
+    @Override
+    public final void onClick(View view) {
+        iy0 iy0Var;
+        om3 om3Var;
+        ry0 ry0Var;
+        View view2;
+        String M0;
+        switch (this.a) {
+            case 0:
+                Context context = (Context) this.c;
+                k0c k0cVar = (k0c) this.d;
+                if (((s25) this.b).w1.a == jk.a) {
+                    new vab(context, k0cVar).show();
+                    return;
+                }
+                return;
+            case 1:
+                a45 a45Var = (a45) this.b;
+                FrameLayout frameLayout = (FrameLayout) this.c;
+                jn9 jn9Var = (jn9) this.d;
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    g16 I = g16.I(frameLayout, a45Var.H0, jn9Var);
+                    i35 i35Var = new i35(R, (byte) 0);
+                    long j = jn9Var.r + jn9Var.s;
+                    j69 j69Var = new j69(i35Var, (byte) 17);
+                    yc9 yc9Var = new yc9(jn9Var, i35Var, (byte) 15);
+                    if (jn9Var.n > 0 && j > 0) {
+                        String M02 = wi6.M0(2131750201, null);
+                        String E = wi6.E(jn9Var.n, ' ');
+                        int i = p0c.z8;
+                        int i2 = p0c.y8;
+                        I.a(2131232749, null, M02, E, i, i2, j69Var);
+                        I.a(2131231841, null, wi6.M0(2131750202, null), ik.j(j, jk.b).o(2).d(), i, i2, yc9Var);
+                        g55 g55Var = a45Var.A2;
+                        if (g55Var == null) {
+                            a45Var.O();
+                            g55Var = new g55(a45Var.X0, v7e.m(a45Var.H0), a45Var.H0, bm.M(6.0f));
+                            a45Var.A2 = g55Var;
+                        }
+                        if (!g55Var.d(jn9Var, jn9Var.getContent(), a45Var.O(), I)) {
+                            I.c0();
+                            return;
+                        }
+                        return;
+                    } else if (j > 0) {
+                        yc9Var.run();
+                        return;
                     } else {
-                        long elapsedRealtime = SystemClock.elapsedRealtime();
-                        if (((ArrayList) mk2Var.c) == null || elapsedRealtime - mk2Var.b > 10000) {
-                            mk2Var.c = cm.f1();
-                            mk2Var.b = elapsedRealtime;
-                        }
-                        while (true) {
-                            if (i2 >= ((ArrayList) mk2Var.c).size()) {
-                                break;
-                            }
-                            File file = (File) ((ArrayList) mk2Var.c).get(i2);
-                            if (!str2.equals(file.getAbsolutePath())) {
-                                i2++;
-                            } else if (i2 == 0) {
-                                str5 = on6.M0(2131748873, null);
-                            } else {
-                                if (Build.VERSION.SDK_INT >= 24) {
-                                    str3 = gj0.f(file);
-                                } else {
-                                    str3 = null;
-                                }
-                                if (str3 == null || str3.isEmpty()) {
-                                    str3 = on6.M0(2131745444, null);
-                                }
-                                str5 = str3;
-                            }
-                        }
+                        j69Var.run();
+                        return;
                     }
                 }
-            } else if (str2.matches("/storage/emulated/\\d+") || str2.equals("/sdcard")) {
-                str5 = o25Var.d;
-            }
-            if (str5 != null) {
-                return str5;
-            }
-        }
-        if (str != null && !str.isEmpty()) {
-            return str;
-        }
-        if (str2 != null) {
-            String substring = str2.substring(str2.lastIndexOf(47) + 1);
-            if (!substring.isEmpty()) {
-                return substring;
-            }
-        }
-        return o25Var.d;
-    }
-
-    public static p25 b(q15[] q15VarArr, q15[] q15VarArr2, Map map, String str, o25 o25Var, p25 p25Var) {
-        boolean z;
-        int i;
-        n25 n25Var;
-        q15 q15Var;
-        String str2;
-        int i2;
-        int i3;
-        n25 n25Var2;
-        q15 q15Var2;
-        q15[] q15VarArr3 = q15VarArr;
-        String str3 = o25Var.a;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        int length = q15VarArr3.length;
-        n15 n15Var = null;
-        n25 n25Var3 = null;
-        n25 n25Var4 = null;
-        Integer num = null;
-        Integer num2 = null;
-        int i4 = 0;
-        while (i4 < length) {
-            q15 q15Var3 = q15VarArr3[i4];
-            if (n25Var3 == null) {
-                n25Var3 = new n25(1, 0, o25Var.b, q15Var3, q15VarArr3.length);
-                arrayList2.add(0, n25Var3);
-            }
-            if (n25Var4 == null) {
-                n25Var2 = n25Var3;
-                i2 = length;
-                i3 = i4;
-                q15Var2 = q15Var3;
-                n25 n25Var5 = new n25(0, 0, str3, q15Var2, q15VarArr3.length + q15VarArr2.length);
-                arrayList.add(0, n25Var5);
-                n25Var4 = n25Var5;
-            } else {
-                i2 = length;
-                i3 = i4;
-                n25Var2 = n25Var3;
-                q15Var2 = q15Var3;
-            }
-            n25Var2.a(q15Var2);
-            String str4 = q15Var2.e;
-            int i5 = q15Var2.b;
-            n25Var4.a(q15Var2);
-            n25 n25Var6 = (n25) hashMap.get(Integer.valueOf(i5));
-            if (n25Var6 == null) {
-                int i6 = q15Var2.b;
-                n25Var6 = new n25(3, i6, a((String) map.get(Integer.valueOf(i6)), q15Var2, o25Var), q15Var2, 16);
-                hashMap.put(Integer.valueOf(i5), n25Var6);
-                if (num == null && str != null && str4 != null && str4.startsWith(str)) {
-                    arrayList.add(0, n25Var6);
-                    num = Integer.valueOf(i5);
-                } else {
-                    arrayList.add(n25Var6);
+                return;
+            case 2:
+                e45 e45Var = (e45) this.b;
+                e45Var.dismiss();
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder((Activity) this.c);
+                alertDialog$Builder.a.S = wi6.M0(2131749250, null);
+                alertDialog$Builder.a.U = bm.W2(wi6.M0(2131749251, null));
+                alertDialog$Builder.j(wi6.M0(2131749252, null), new c45(e45Var, (byte) 0));
+                alertDialog$Builder.g(wi6.M0(2131752564, null), null);
+                ((e) this.d).showDialog(alertDialog$Builder.a);
+                return;
+            case 3:
+                ls7 ls7Var = (ls7) this.c;
+                k0c k0cVar2 = (k0c) this.d;
+                if (bm.g(((JSONObject) this.b).optString("text"))) {
+                    new j41(ls7Var.E, k0cVar2).i(wi6.M0(2131742459, null)).j();
+                    return;
                 }
-            }
-            n25Var6.a(q15Var2);
-            n25 n25Var7 = (n25) hashMap2.get(Integer.valueOf(i5));
-            if (n25Var7 == null) {
-                int i7 = q15Var2.b;
-                n25Var7 = new n25(4, i7, a((String) map.get(Integer.valueOf(i7)), q15Var2, o25Var), q15Var2, 16);
-                hashMap2.put(Integer.valueOf(i5), n25Var7);
-                if (num2 == null && str != null && str4 != null && str4.startsWith(str)) {
-                    arrayList2.add(0, n25Var7);
-                    num2 = Integer.valueOf(i5);
-                } else {
-                    arrayList2.add(n25Var7);
+                return;
+            case 4:
+                ((jf8) this.b).a(Long.valueOf(((long[]) this.c)[0]));
+                ((ry0) this.d).dismiss();
+                return;
+            case 5:
+                sm8 sm8Var = (sm8) this.b;
+                Context context2 = (Context) this.c;
+                Bitmap bitmap = (Bitmap) this.d;
+                if (sm8Var.n1) {
+                    dp2 dp2Var = new dp2(context2, sm8Var.s1);
+                    dp2Var.A0(sm8Var.m1.a, 2);
+                    dp2Var.n1 = new oy(sm8Var, bitmap, (byte) 6);
+                    dp2Var.m1 = new a56(sm8Var, (byte) 1);
+                    dp2Var.show();
+                    return;
                 }
-            }
-            n25Var7.a(q15Var2);
-            i4 = i3 + 1;
-            q15VarArr3 = q15VarArr;
-            n25Var3 = n25Var2;
-            length = i2;
-        }
-        int length2 = q15VarArr2.length;
-        n25 n25Var8 = null;
-        int i8 = 0;
-        while (true) {
-            int i9 = 1;
-            if (i8 >= length2) {
-                break;
-            }
-            q15 q15Var4 = q15VarArr2[i8];
-            if (n25Var8 == null) {
-                n25Var8 = new n25(2, 0, o25Var.c, q15Var4, q15VarArr2.length);
-                if (n25Var4 == null) {
-                    i9 = 0;
+                Runnable runnable = sm8Var.w1;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
                 }
-                if (n25Var3 != null) {
-                    i9++;
-                }
-                arrayList.add(Math.min(i9, arrayList.size()), n25Var8);
-            }
-            n25 n25Var9 = n25Var8;
-            if (n25Var4 == null) {
-                i = length2;
-                n25Var = n25Var3;
-                q15Var = q15Var4;
-                n25 n25Var10 = new n25(0, 0, str3, q15Var, q15VarArr2.length);
-                arrayList.add(0, n25Var10);
-                n25Var4 = n25Var10;
-            } else {
-                i = length2;
-                n25Var = n25Var3;
-                q15Var = q15Var4;
-            }
-            n25Var9.a(q15Var);
-            int i10 = q15Var.b;
-            n25Var4.a(q15Var);
-            n25 n25Var11 = (n25) hashMap.get(Integer.valueOf(i10));
-            if (n25Var11 == null) {
-                int i11 = q15Var.b;
-                n25Var11 = new n25(3, i11, a((String) map.get(Integer.valueOf(i11)), q15Var, o25Var), q15Var, 16);
-                hashMap.put(Integer.valueOf(i10), n25Var11);
-                if (num == null && str != null && (str2 = q15Var.e) != null && str2.startsWith(str)) {
-                    arrayList.add(0, n25Var11);
-                    num = Integer.valueOf(i10);
-                } else {
-                    arrayList.add(n25Var11);
-                }
-            }
-            n25Var11.a(q15Var);
-            i8++;
-            n25Var3 = n25Var;
-            n25Var8 = n25Var9;
-            length2 = i;
-        }
-        n25 n25Var12 = n25Var3;
-        ArrayList arrayList3 = new ArrayList(arrayList.size());
-        n15 n15Var2 = null;
-        n15 n15Var3 = null;
-        for (int i12 = 0; i12 < arrayList.size(); i12++) {
-            n25 n25Var13 = (n25) arrayList.get(i12);
-            byte b = n25Var13.a;
-            if (b != 0 && b != 3) {
-                z = false;
-            } else {
-                z = true;
-            }
-            n15 f = f(p25Var, n25Var13.b(z));
-            arrayList3.add(f);
-            if (n25Var13 == n25Var4) {
-                n15Var3 = f;
-            } else if (n25Var13 == n25Var8) {
-                n15Var2 = f;
-            }
-        }
-        ArrayList arrayList4 = new ArrayList(arrayList2.size());
-        for (int i13 = 0; i13 < arrayList2.size(); i13++) {
-            n25 n25Var14 = (n25) arrayList2.get(i13);
-            n15 f2 = f(p25Var, n25Var14.b(false));
-            arrayList4.add(f2);
-            if (n25Var14 == n25Var12) {
-                n15Var = f2;
-            }
-        }
-        return new p25(q15VarArr, q15VarArr2, map, o25Var, n15Var3, n15Var, n15Var2, DesugarCollections.unmodifiableList(arrayList3), DesugarCollections.unmodifiableList(arrayList4));
-    }
-
-    public static q15[] e(q15[] q15VarArr, int i, q15[] q15VarArr2, int i2, int i3) {
-        q15 q15Var;
-        int i4;
-        q15[] q15VarArr3 = new q15[(i3 - i2) + i];
-        int i5 = 0;
-        int i6 = 0;
-        while (i5 < i && i2 < i3) {
-            int i7 = i6 + 1;
-            if (q15.a(q15VarArr[i5], q15VarArr2[i2]) <= 0) {
-                i4 = i5 + 1;
-                q15Var = q15VarArr[i5];
-            } else {
-                int i8 = i5;
-                q15Var = q15VarArr2[i2];
-                i2++;
-                i4 = i8;
-            }
-            q15VarArr3[i6] = q15Var;
-            i6 = i7;
-            i5 = i4;
-        }
-        while (i5 < i) {
-            q15VarArr3[i6] = q15VarArr[i5];
-            i6++;
-            i5++;
-        }
-        while (i2 < i3) {
-            q15VarArr3[i6] = q15VarArr2[i2];
-            i6++;
-            i2++;
-        }
-        return q15VarArr3;
-    }
-
-    public static n15 f(p25 p25Var, n15 n15Var) {
-        n15 n15Var2;
-        if (p25Var != null) {
-            n15Var2 = p25Var.d(n15Var);
-        } else {
-            n15Var2 = null;
-        }
-        if (n15Var2 != null) {
-            q15[] q15VarArr = n15Var2.e;
-            q15 q15Var = n15Var2.d;
-            q15 q15Var2 = n15Var.d;
-            q15[] q15VarArr2 = n15Var.e;
-            if (q15Var == q15Var2 && q15VarArr.length == q15VarArr2.length) {
-                String str = n15Var2.c;
-                String str2 = n15Var.c;
-                if (str != null ? str.equals(str2) : str2 == null) {
-                    for (int i = 0; i < q15VarArr.length; i++) {
-                        if (q15VarArr[i] == q15VarArr2[i]) {
-                        }
-                    }
-                    return n15Var2;
-                }
-            }
-        }
-        return n15Var;
-    }
-
-    public final q15 c(int i, boolean z) {
-        long j;
-        if (z) {
-            j = 4294967296L;
-        } else {
-            j = 0;
-        }
-        int binarySearch = Arrays.binarySearch(this.j, j | (i & 4294967295L));
-        if (binarySearch >= 0) {
-            return this.k[binarySearch];
-        }
-        return null;
-    }
-
-    public final n15 d(n15 n15Var) {
-        List list;
-        if (n15Var != null) {
-            byte b = n15Var.a;
-            if (b != 0) {
-                if (b != 1) {
-                    if (b != 2) {
-                        if (b == 4) {
-                            list = this.i;
+                return;
+            case 6:
+                oc6 oc6Var = (oc6) this.b;
+                ry0 ry0Var2 = (ry0) this.c;
+                e eVar = (e) this.d;
+                try {
+                    if (oc6Var.b != null) {
+                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", oc6Var.b));
+                        if (ry0Var2 != null && (iy0Var = ry0Var2.c) != null) {
+                            new j41(iy0Var, null).k(false).j();
                         } else {
-                            list = this.h;
+                            j41.j(eVar).j();
                         }
-                        int size = list.size();
-                        for (int i = 0; i < size; i++) {
-                            n15 n15Var2 = (n15) list.get(i);
-                            if (n15Var2.a == b && n15Var2.b == n15Var.b) {
-                                return n15Var2;
-                            }
-                        }
-                        return null;
                     }
-                    return this.g;
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
                 }
-                return this.f;
-            }
-            return this.e;
+            case 7:
+                qq6 qq6Var = (qq6) this.b;
+                qq6Var.getClass();
+                ((g16) this.c).v();
+                int i3 = ((vj7) this.d).a;
+                if (qq6Var.c.getCurrentPosition() == qq6Var.w && (om3Var = qq6Var.N) != null) {
+                    om3Var.R4(i3);
+                    return;
+                }
+                if (qq6Var.N == null) {
+                    qq6Var.u0(null);
+                }
+                qq6Var.M = Integer.valueOf(i3);
+                qq6Var.v0(qq6Var.w ? 1 : 0, true);
+                qq6Var.c.E(qq6Var.w ? 1 : 0);
+                return;
+            case 8:
+                bd7 bd7Var = (bd7) this.b;
+                gd7 gd7Var = (gd7) this.c;
+                gd7 gd7Var2 = (gd7) this.d;
+                hd7 hd7Var = bd7Var.d0;
+                jc7 jc7Var = hd7Var.d;
+                boolean z = jc7Var.l;
+                boolean z2 = !z;
+                jc7Var.l = z2;
+                if (!z) {
+                    if (!jc7Var.k) {
+                        jc7Var.k = true;
+                        hd7Var.y = true;
+                    }
+                } else {
+                    if (hd7Var.y) {
+                        jc7Var.k = false;
+                    }
+                    hd7Var.y = false;
+                }
+                gd7Var.a(z2, true);
+                gd7Var2.a(jc7Var.k, true);
+                bd7Var.i();
+                bd7Var.l(true);
+                return;
+            case 9:
+                se7 se7Var = (se7) this.b;
+                dk.Q((Context) this.c, se7Var.s1, new rq6(se7Var, (byte) 14), (k0c) this.d, 0).i1();
+                return;
+            case 10:
+                ry0[] ry0VarArr = (ry0[]) this.b;
+                cqc cqcVar = (cqc) this.c;
+                String str = (String) this.d;
+                ry0 ry0Var3 = ry0VarArr[0];
+                if (ry0Var3 != null) {
+                    ry0Var3.dismiss();
+                    ry0VarArr[0] = null;
+                    cqcVar.a(str);
+                    return;
+                }
+                return;
+            case 11:
+                ry0[] ry0VarArr2 = (ry0[]) this.c;
+                Runnable runnable2 = (Runnable) this.d;
+                if (!((l61) this.b).R && (ry0Var = ry0VarArr2[0]) != null) {
+                    ry0Var.dismiss();
+                    ry0VarArr2[0] = null;
+                    runnable2.run();
+                    return;
+                }
+                return;
+            case 12:
+                bnb bnbVar = (bnb) this.b;
+                Context context3 = (Context) this.c;
+                hh8 hh8Var = (hh8) this.d;
+                if (bnbVar.e1) {
+                    dp2 dp2Var2 = new dp2(context3, bnbVar.j1);
+                    bnbVar.w1 = dp2Var2;
+                    dp2Var2.A0(bnbVar.d1.a, 2);
+                    dp2Var2.n1 = new oy(bnbVar, hh8Var, (byte) 7);
+                    dp2Var2.m1 = new ld0(bnbVar, hh8Var, (byte) 3);
+                    dp2Var2.show();
+                    return;
+                }
+                Runnable runnable3 = bnbVar.n1;
+                if (runnable3 != null) {
+                    runnable3.run();
+                    return;
+                }
+                return;
+            case 13:
+                vg8 vg8Var = ((qg8) this.b).x;
+                vg8Var.r0((zlb) this.c, (TL_stories.StoryItem) this.d);
+                qg8 qg8Var = vg8Var.U0;
+                if (qg8Var != null) {
+                    qg8Var.a();
+                    return;
+                }
+                return;
+            case 14:
+                qg8 qg8Var2 = (qg8) this.b;
+                qob qobVar = (qob) this.d;
+                ((c8) this.c).performHapticFeedback(3);
+                j41 Y = j41.Y();
+                if (Y != null) {
+                    Y.Q(2131624058, 36, bm.R2(wi6.M0(2131745523, null), -1, 0, new b08(qg8Var2, qobVar, (byte) 25), null)).j();
+                    return;
+                }
+                return;
+            case 15:
+                ((dh8) this.b).A0((TLRPC.ChatFull) this.c, (pj5) this.d);
+                return;
+            case 16:
+                xn8 xn8Var = (xn8) this.b;
+                Context context4 = (Context) this.c;
+                k0c k0cVar3 = (k0c) this.d;
+                py4 py4Var = xn8Var.h;
+                if (py4Var == null) {
+                    py4 py4Var2 = new py4(context4, k0cVar3, wi6.M0(2131743084, null), xn8Var.f);
+                    xn8Var.h = py4Var2;
+                    py4Var2.n(new zm8(xn8Var, (byte) 4));
+                    py4Var = xn8Var.h;
+                    py4Var.l1 = xn8Var.n;
+                }
+                py4Var.show();
+                return;
+            case 17:
+                x49 x49Var = (x49) this.b;
+                ((g16) this.c).v();
+                mra mraVar = x49Var.a;
+                s49 s49Var = new s49(x49Var, (TL_stars.SavedStarGift) this.d, (byte) 0);
+                HashMap hashMap = b59.a0;
+                mraVar.i(s49Var, null);
+                return;
+            case 18:
+                ((qac) this.b).b();
+                ((dx9) this.c).C((dq9) this.d);
+                return;
+            case 19:
+                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) this.b;
+                ((o8) this.c).d(true);
+                LongSparseArray l = saveToGallerySettingsActivity.getUserConfig().l(saveToGallerySettingsActivity.a);
+                l.remove(((b4a) this.d).d);
+                saveToGallerySettingsActivity.getUserConfig().z(saveToGallerySettingsActivity.a, l);
+                saveToGallerySettingsActivity.e0();
+                return;
+            case 20:
+                ((xda) this.b).a(view, (HashSet) this.c, (Runnable) this.d);
+                return;
+            case 21:
+                iea ieaVar = (iea) this.b;
+                vv0 vv0Var = new vv0(ieaVar, (byte) 12);
+                wea weaVar = ieaVar.b;
+                new l14(vv0Var, weaVar.getContext(), weaVar.s, (ArrayList) this.c).show();
+                ((g16) this.d).v();
+                return;
+            case 22:
+                final ry0 ry0Var4 = (ry0) this.c;
+                final l61 l61Var = (l61) this.d;
+                ry0Var4.b0 = false;
+                l61Var.setLoading(true);
+                ((n8b) this.b).a(new cqc() {
+                    @Override
+                    public final void a(Object obj) {
+                        byte b = r3;
+                        final l61 l61Var2 = l61Var;
+                        final ry0 ry0Var5 = ry0Var4;
+                        Boolean bool = (Boolean) obj;
+                        switch (b) {
+                            case 0:
+                                if (bool.booleanValue()) {
+                                    ry0Var5.dismiss();
+                                    return;
+                                } else {
+                                    bm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            byte b2 = r3;
+                                            l61 l61Var3 = l61Var2;
+                                            ry0 ry0Var6 = ry0Var5;
+                                            switch (b2) {
+                                                case 0:
+                                                    ry0Var6.b0 = false;
+                                                    l61Var3.setLoading(false);
+                                                    return;
+                                                default:
+                                                    ry0Var6.b0 = false;
+                                                    l61Var3.setLoading(false);
+                                                    return;
+                                            }
+                                        }
+                                    }, 400L);
+                                    return;
+                                }
+                            default:
+                                if (bool.booleanValue()) {
+                                    ry0Var5.dismiss();
+                                    return;
+                                } else {
+                                    bm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            byte b2 = r3;
+                                            l61 l61Var3 = l61Var2;
+                                            ry0 ry0Var6 = ry0Var5;
+                                            switch (b2) {
+                                                case 0:
+                                                    ry0Var6.b0 = false;
+                                                    l61Var3.setLoading(false);
+                                                    return;
+                                                default:
+                                                    ry0Var6.b0 = false;
+                                                    l61Var3.setLoading(false);
+                                                    return;
+                                            }
+                                        }
+                                    }, 400L);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 23:
+                final ry0 ry0Var5 = (ry0) this.c;
+                final l61 l61Var2 = (l61) this.d;
+                ry0Var5.b0 = false;
+                l61Var2.setLoading(true);
+                ((l8b) this.b).a(new cqc() {
+                    @Override
+                    public final void a(Object obj) {
+                        byte b = r3;
+                        final l61 l61Var22 = l61Var2;
+                        final ry0 ry0Var52 = ry0Var5;
+                        Boolean bool = (Boolean) obj;
+                        switch (b) {
+                            case 0:
+                                if (bool.booleanValue()) {
+                                    ry0Var52.dismiss();
+                                    return;
+                                } else {
+                                    bm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            byte b2 = r3;
+                                            l61 l61Var3 = l61Var22;
+                                            ry0 ry0Var6 = ry0Var52;
+                                            switch (b2) {
+                                                case 0:
+                                                    ry0Var6.b0 = false;
+                                                    l61Var3.setLoading(false);
+                                                    return;
+                                                default:
+                                                    ry0Var6.b0 = false;
+                                                    l61Var3.setLoading(false);
+                                                    return;
+                                            }
+                                        }
+                                    }, 400L);
+                                    return;
+                                }
+                            default:
+                                if (bool.booleanValue()) {
+                                    ry0Var52.dismiss();
+                                    return;
+                                } else {
+                                    bm.h3(new Runnable() {
+                                        @Override
+                                        public final void run() {
+                                            byte b2 = r3;
+                                            l61 l61Var3 = l61Var22;
+                                            ry0 ry0Var6 = ry0Var52;
+                                            switch (b2) {
+                                                case 0:
+                                                    ry0Var6.b0 = false;
+                                                    l61Var3.setLoading(false);
+                                                    return;
+                                                default:
+                                                    ry0Var6.b0 = false;
+                                                    l61Var3.setLoading(false);
+                                                    return;
+                                            }
+                                        }
+                                    }, 400L);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 24:
+                ngc ngcVar = (ngc) this.b;
+                ti6 ti6Var = (ti6) this.d;
+                qgc qgcVar = ngcVar.n;
+                Runnable runnable4 = ((Runnable[]) this.c)[0];
+                if (runnable4 != null) {
+                    runnable4.run();
+                }
+                String str2 = qgcVar.q1;
+                pgc pgcVar = qgcVar.D1;
+                if (!TextUtils.equals(str2, ti6Var.f)) {
+                    View view3 = pgcVar.d;
+                    if (view3 == qgcVar.u1 || view3 == qgcVar.o1) {
+                        qgcVar.r1 = qgcVar.q1;
+                    }
+                    lgc lgcVar = ngcVar.e;
+                    String str3 = ti6Var.f;
+                    qgcVar.q1 = str3;
+                    lgcVar.setText(qgc.B0(qgc.G0(str3, null, null)));
+                    if (qgcVar.m1 != null) {
+                        view2 = qgcVar.n1;
+                    } else {
+                        view2 = qgcVar.t1;
+                    }
+                    pgcVar.D(view2);
+                    qgc.L0(qgcVar.q1);
+                    qgcVar.P0();
+                    return;
+                }
+                return;
+            case 25:
+                bt1 bt1Var = (bt1) this.b;
+                aic aicVar = (aic) this.c;
+                o8 o8Var = (o8) this.d;
+                long j2 = bt1Var.b;
+                aicVar.K(j2, true, false);
+                TLRPC.Chat M03 = pk7.u1(bt1Var.a).M0(Long.valueOf(-j2));
+                if (M03 != null) {
+                    if (bf2.V(M03)) {
+                        M0 = wi6.M0(2131743427, null);
+                    } else {
+                        M0 = wi6.M0(2131743425, null);
+                    }
+                } else {
+                    M0 = wi6.M0(2131743426, null);
+                }
+                j41.b0(bt1Var.c).K(2131624106, bm.W2(M0), wi6.M0(2131743362, null), new pfc(bt1Var, aicVar, (byte) 3)).j();
+                o8Var.d(true);
+                return;
+            case 26:
+                ((s4d) this.b).z0((Context) this.c, (kxa) this.d, view);
+                return;
+            case 27:
+                g16 g16Var = (g16) this.d;
+                i73 i73Var = ((c) this.b).h;
+                String str4 = ((TL_wallet.currencyRate) this.c).currency;
+                if (!TextUtils.equals(i73Var.f, str4)) {
+                    i73Var.f = str4;
+                    try {
+                        a.b.getSharedPreferences("gram_wallet", 0).edit().putString("currency", i73Var.g()).apply();
+                    } catch (Exception e2) {
+                        zf4.e("[gram-wallet] failed to save currency prefs", e2);
+                    }
+                    i73Var.b.Z();
+                }
+                g16Var.v();
+                return;
+            default:
+                ((de[]) this.c)[0].dismiss();
+                bm.g(((l7d) this.b).s);
+                ((Runnable) this.d).run();
+                return;
         }
-        return null;
     }
 }

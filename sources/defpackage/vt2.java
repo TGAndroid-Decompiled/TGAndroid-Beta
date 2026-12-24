@@ -1,49 +1,162 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-public final class vt2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final ju2 f;
-    public final Set g;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.util.SparseArray;
+public final class vt2 extends oy3 {
+    public static final Paint i = new Paint(2);
+    public static final Rect j = new Rect();
+    public wt2 c;
+    public wt2 d;
+    public gn e;
+    public gn f;
+    public wt2 g;
+    public wt2 h;
 
-    public vt2(String str, Set set, Set set2, int i, int i2, ju2 ju2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = ju2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
-    }
-
-    public static ut2 a(kg9 kg9Var) {
-        return new ut2(kg9Var, new kg9[0]);
-    }
-
-    public static ut2 b(Class cls) {
-        return new ut2(cls, new Class[0]);
-    }
-
-    public static vt2 c(Object obj, Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(kg9.a(cls));
-        for (Class cls2 : clsArr) {
-            pif.a(cls2, "Null interface");
-            hashSet.add(kg9.a(cls2));
+    public static void c(Canvas canvas, wt2 wt2Var, Rect rect, float f) {
+        Paint paint;
+        int i2;
+        Bitmap bitmap = (Bitmap) wt2.e.get(wt2Var.c);
+        if (bitmap != null) {
+            if (wt2Var.d) {
+                paint = xt2.b;
+            } else {
+                paint = i;
+            }
+            int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            if (i3 < 0) {
+                i2 = paint.getAlpha();
+                paint.setAlpha((int) (i2 * f));
+            } else {
+                i2 = 255;
+            }
+            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
+            if (i3 < 0) {
+                paint.setAlpha(i2);
+            }
         }
-        return new vt2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new tt2(obj, (byte) 0), hashSet3);
     }
 
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
+    @Override
+    public final boolean a() {
+        wt2 wt2Var = this.c;
+        SparseArray sparseArray = wt2.e;
+        if (sparseArray.indexOfKey(wt2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void b() {
+        if (!a()) {
+            this.c.a();
+            this.d.a();
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if (!a()) {
+            b();
+            Paint paint = sy3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z = this.a;
+            if (z) {
+                i2 = sy3.c;
+            } else {
+                i2 = sy3.b;
+            }
+            bounds = j;
+            bounds.left = centerX - (i2 / 2);
+            if (z) {
+                i3 = sy3.c;
+            } else {
+                i3 = sy3.b;
+            }
+            bounds.right = (i3 / 2) + centerX;
+            if (z) {
+                i4 = sy3.c;
+            } else {
+                i4 = sy3.b;
+            }
+            bounds.top = centerY - (i4 / 2);
+            if (z) {
+                i5 = sy3.c;
+            } else {
+                i5 = sy3.b;
+            }
+            bounds.bottom = (i5 / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        Rect rect = bounds;
+        if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
+            if (this.g != null) {
+                gn gnVar = this.e;
+                if (gnVar == null) {
+                    gn gnVar2 = new gn(0.0f, new pe2(this, (byte) 15), 0L, 320L, a73.g);
+                    this.e = gnVar2;
+                    gnVar = gnVar2;
+                }
+                float f = gnVar.f(false, 1.0f);
+                c(canvas, this.g, rect, Math.min(1.0f, f * 1.5f));
+                c(canvas, this.c, rect, 1.0f - f);
+                if (f >= 1.0f) {
+                    this.c = this.g;
+                    this.g = null;
+                }
+            } else {
+                c(canvas, this.c, rect, 1.0f);
+            }
+            if (this.h != null) {
+                gn gnVar3 = this.f;
+                if (gnVar3 == null) {
+                    gn gnVar4 = new gn(0.0f, new pe2(this, (byte) 15), 0L, 320L, a73.g);
+                    this.f = gnVar4;
+                    gnVar3 = gnVar4;
+                }
+                float f2 = gnVar3.f(false, 1.0f);
+                c(canvas, this.h, rect, Math.min(1.0f, 1.5f * f2));
+                c(canvas, this.d, rect, 1.0f - f2);
+                if (f2 >= 1.0f) {
+                    this.d = this.h;
+                    this.h = null;
+                    return;
+                }
+                return;
+            }
+            c(canvas, this.d, rect, 1.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i2) {
+        i.setAlpha(i2);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

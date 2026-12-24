@@ -1,42 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class gs0 extends fs0 {
-    public final TL_keyboard.KeyboardInlineButton a;
+import android.content.Context;
+public final class gs0 extends ks0 {
+    public final ls0 s;
 
-    public gs0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-        this.a = keyboardInlineButton;
+    public gs0(ls0 ls0Var, Context context) {
+        super(ls0Var, context);
+        this.s = ls0Var;
     }
 
     @Override
-    public final int a() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle != null) {
-            if (keyboardButtonStyle.bg_success) {
-                return 3;
+    public final void f() {
+        boolean z;
+        super.f();
+        teb tebVar = this.s.s;
+        if (tebVar != null) {
+            lhb lhbVar = this.e;
+            if (lhbVar != null && lhbVar.C) {
+                z = true;
+            } else {
+                z = false;
             }
-            if (keyboardButtonStyle.bg_danger) {
-                return 4;
-            }
-            if (keyboardButtonStyle.bg_primary) {
-                return 2;
-            }
-            return 1;
+            tebVar.e(z, true);
         }
-        return 1;
-    }
-
-    @Override
-    public final long b() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle != null) {
-            return keyboardButtonStyle.icon;
-        }
-        return 0L;
-    }
-
-    @Override
-    public final String d() {
-        return this.a.text;
     }
 }

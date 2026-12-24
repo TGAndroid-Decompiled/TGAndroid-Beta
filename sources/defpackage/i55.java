@@ -1,33 +1,16 @@
 package defpackage;
+public final class i55 {
+    public static final i55 c = new i55(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-public final class i55 extends LinearLayout implements c6c {
-    public final int a;
-    public final m55 b;
-
-    public i55(m55 m55Var, Context context, int i) {
-        super(context);
-        this.b = m55Var;
-        this.a = i;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0 && !x9f.a(this, motionEvent, this.a)) {
-            return false;
+    public i55(boolean z, float f) {
+        if (!Float.isNaN(f) && f >= 0.0f) {
+            this.a = f;
+            this.b = z;
+            return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.b.a();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        vi6.i("distance must be >= 0");
+        throw null;
     }
 }

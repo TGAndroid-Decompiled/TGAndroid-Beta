@@ -1,30 +1,28 @@
 package defpackage;
-public final class s46 implements Runnable {
-    public final byte a;
-    public final n7 b;
+public final class s46 {
+    public static final s46 a;
+    public static final s46 b;
+    public static final s46 c;
+    public static final s46 d;
+    public static final s46[] e;
 
-    public s46(n7 n7Var, byte b) {
-        this.a = b;
-        this.b = n7Var;
+    static {
+        ?? r0 = new Enum("STATE_FULLY_HIDDEN", 0);
+        a = r0;
+        ?? r1 = new Enum("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = r1;
+        ?? r3 = new Enum("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = r3;
+        ?? r5 = new Enum("STATE_FULLY_VISIBLE", 3);
+        d = r5;
+        e = new s46[]{r0, r1, r3, r5};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        n7 n7Var = this.b;
-        switch (b) {
-            case 0:
-                cm.H3(n7Var);
-                return;
-            case 1:
-                cm.H3(n7Var);
-                return;
-            case 2:
-                cm.H3(n7Var);
-                return;
-            default:
-                cm.H3(n7Var);
-                return;
-        }
+    public static s46 valueOf(String str) {
+        return (s46) Enum.valueOf(s46.class, str);
+    }
+
+    public static s46[] values() {
+        return (s46[]) e.clone();
     }
 }

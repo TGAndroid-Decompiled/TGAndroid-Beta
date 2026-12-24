@@ -1,58 +1,69 @@
 package defpackage;
 
-import android.view.View;
-public final class pi2 implements mr7, wd, qm9, rm9 {
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_account;
+public final class pi2 implements Runnable {
     public final byte a;
-    public final mj2 b;
+    public final wi2 b;
 
-    public pi2(mj2 mj2Var, byte b) {
+    public pi2(wi2 wi2Var, byte b) {
         this.a = b;
-        this.b = mj2Var;
+        this.b = wi2Var;
     }
 
     @Override
-    public final boolean J(View view) {
-        return false;
-    }
-
-    @Override
-    public final boolean d(int i, View view) {
-        mj2 mj2Var = this.b;
-        if (mj2Var.getParentActivity() != null) {
-            gn9 adapter = mj2Var.c.getAdapter();
-            ij2 ij2Var = mj2Var.a;
-            if (adapter == ij2Var) {
-                return mj2Var.p0(ij2Var.E(i), false, view);
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void f(float f, float f2, int i, View view) {
-        this.b.A0(i, view);
-    }
-
-    @Override
-    public final void p(ee eeVar, int i) {
+    public final void run() {
         byte b = this.a;
-        mj2 mj2Var = this.b;
+        wi2 wi2Var = this.b;
         switch (b) {
+            case 0:
+                TL_account.TL_businessBotRights tL_businessBotRights = wi2Var.K;
+                tL_businessBotRights.manage_stories = !tL_businessBotRights.manage_stories;
+                wi2Var.c.g3.O(true);
+                wi2Var.a0(true);
+                return;
             case 1:
-                mj2Var.G0();
+                TL_account.TL_businessBotRights tL_businessBotRights2 = wi2Var.K;
+                tL_businessBotRights2.transfer_stars = true;
+                tL_businessBotRights2.transfer_and_upgrade_gifts = true;
+                tL_businessBotRights2.change_gift_settings = true;
+                tL_businessBotRights2.sell_gifts = true;
+                tL_businessBotRights2.view_gifts = true;
+                wi2Var.c.g3.O(true);
+                wi2Var.a0(true);
+                return;
+            case 2:
+                TL_account.TL_businessBotRights tL_businessBotRights3 = wi2Var.K;
+                tL_businessBotRights3.edit_username = true;
+                tL_businessBotRights3.edit_profile_photo = true;
+                tL_businessBotRights3.edit_bio = true;
+                tL_businessBotRights3.edit_name = true;
+                wi2Var.c.g3.O(true);
+                wi2Var.a0(true);
+                return;
+            case 3:
+                wi2Var.c.g3.O(true);
+                wi2Var.a0(true);
                 return;
             default:
-                mj2Var.finishFragment();
+                String obj = wi2Var.f.getText().toString();
+                String str = wi2Var.E;
+                if (str == null || !TextUtils.equals(str, obj)) {
+                    wi2Var.y = false;
+                    if (TextUtils.isEmpty(obj)) {
+                        wi2Var.E = null;
+                        wi2Var.d.b();
+                        wi2Var.c.g3.O(true);
+                        return;
+                    }
+                    m6a m6aVar = wi2Var.d;
+                    wi2Var.E = obj;
+                    int i = wi2Var.F;
+                    wi2Var.F = i + 1;
+                    m6aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final void run(long j) {
-        this.b.B0(j);
-    }
-
-    @Override
-    public final void y(View view, float f, float f2) {
     }
 }

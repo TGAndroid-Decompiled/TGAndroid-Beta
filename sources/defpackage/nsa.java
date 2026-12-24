@@ -1,18 +1,19 @@
 package defpackage;
-public final class nsa {
-    public final z40 a;
-    public final b20 b;
-    public final long c;
-    public final double d;
-    public final double e;
-    public final int f;
 
-    public nsa(long j, z40 z40Var, b20 b20Var, double d, double d2, int i) {
-        this.c = j;
-        this.a = z40Var;
-        this.b = b20Var;
-        this.d = d;
-        this.e = d2;
-        this.f = i;
+import android.view.View;
+public final class nsa implements View.OnLayoutChangeListener {
+    public final kua a;
+
+    public nsa(kua kuaVar) {
+        this.a = kuaVar;
+    }
+
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        t7 t7Var = this.a.b0;
+        if (t7Var == null) {
+            return;
+        }
+        t7Var.setTranslationX(((View) t7Var.getParent()).getMeasuredWidth() - t7Var.getRight());
     }
 }

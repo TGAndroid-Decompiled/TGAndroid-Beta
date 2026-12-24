@@ -1,21 +1,13 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpReceiver;
-public final class f8a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
-    public final RtpReceiver a;
-
-    public f8a(RtpReceiver rtpReceiver) {
-        this.a = rtpReceiver;
-    }
+import org.telegram.ui.Components.NumberTextView;
+public final class f8a extends NumberTextView {
+    public static final int x = 0;
+    public int w;
 
     @Override
-    public final void dispose(long j) {
-        RtpReceiver.f(this.a, j);
-    }
-
-    @Override
-    public final void run(long j) {
-        RtpReceiver.e(this.a, j);
+    public final void setTextColor(int i) {
+        super.setTextColor(i);
+        this.w = i;
     }
 }

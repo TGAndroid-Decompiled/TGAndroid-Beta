@@ -1,114 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class dhb extends h3d {
-    public final Context a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final f6c e;
-    public final long f;
-    public en9 g;
-    public b95 h;
-    public final ArrayList i = new ArrayList();
+import java.util.HashMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.tl.TL_stories;
+public final class dhb implements cqc {
+    public final byte a;
+    public final yhb b;
 
-    public dhb(Context context, int i, boolean z, long j, int i2, f6c f6cVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = f6cVar;
-        this.f = j;
-        i();
+    public dhb(yhb yhbVar, byte b) {
+        this.a = b;
+        this.b = yhbVar;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        en9 en9Var = this.g;
-        if (en9Var != null) {
-            en9Var.L(view);
-        }
-    }
-
-    @Override
-    public final View d(int i) {
-        chb chbVar = new chb(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            chbVar.setClipChildren(false);
-            chbVar.setClipToPadding(false);
-            qsc qscVar = chbVar.a;
-            qscVar.setClipToPadding(false);
-            qscVar.z1(cm.M(12.0f), cm.M(16.0f), false);
-            qscVar.k3.r = false;
-            qscVar.setCaptureSectionsDecoratorAllowed(true);
-            qscVar.setOverScrollMode(0);
-            b95 b95Var = this.h;
-            if (b95Var != null) {
-                b95Var.b(qscVar);
-            }
-        }
-        return chbVar;
-    }
-
-    @Override
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int h = h(i);
-        if (h != 0) {
-            if (h != 1) {
-                if (h != 2) {
-                    return "";
+    public final void a(Object obj) {
+        byte b = this.a;
+        yhb yhbVar = this.b;
+        switch (b) {
+            case 0:
+                rhb rhbVar = (rhb) obj;
+                HashMap hashMap = yhbVar.H;
+                byte b2 = rhbVar.e;
+                int i = rhbVar.f;
+                long j = rhbVar.d;
+                if (b2 == 0 && i > 0) {
+                    HashMap hashMap2 = (HashMap) hashMap.get(Long.valueOf(j));
+                    if (hashMap2 != null) {
+                        hashMap2.remove(Integer.valueOf(i));
+                        if (hashMap2.isEmpty()) {
+                            hashMap.remove(Long.valueOf(j));
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-                return on6.M0(2131744442, null);
-            }
-            return on6.M0(2131744443, null);
-        }
-        return on6.M0(2131744444, null);
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.i;
-            if (i < arrayList.size()) {
-                return ((zqc) arrayList.get(i)).A;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i2 = this.b;
-        if (i == 0) {
-            afb v = afb.v(i2, this.c);
-            arrayList.add(zqc.F(0));
-            if (v.K(1)) {
-                arrayList.add(zqc.F(1));
-            }
-            if (v.K(2)) {
-                arrayList.add(zqc.F(2));
+                HashMap hashMap3 = yhbVar.G[b2];
+                if (hashMap3 != null) {
+                    hashMap3.remove(Long.valueOf(j));
+                    return;
+                }
                 return;
-            }
-            return;
-        }
-        hv0 g = hv0.g(i2);
-        arrayList.add(zqc.F(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(zqc.F(1));
-        }
-        if (!g.k(j).a[2].isEmpty()) {
-            arrayList.add(zqc.F(2));
+            case 1:
+                yhbVar.f = (LongSparseIntArray) obj;
+                return;
+            default:
+                TL_stories.TL_stories_allStories tL_stories_allStories = (TL_stories.TL_stories_allStories) obj;
+                yhbVar.n = false;
+                if (tL_stories_allStories != null) {
+                    yhbVar.a0(tL_stories_allStories, false, true, false);
+                    yhbVar.S(false);
+                    yhbVar.S(true);
+                    return;
+                }
+                yhbVar.p();
+                yhbVar.V();
+                return;
         }
     }
 }

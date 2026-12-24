@@ -1,230 +1,218 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.RectF;
+import android.text.Spannable;
+import android.text.TextPaint;
+import android.view.Menu;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class pf8 implements RequestDelegate {
-    public final lu4 a;
-    public final String b;
-    public final TL_account.saveSecureValue c;
-    public final TLRPC.TL_secureRequiredType d;
-    public final TLRPC.TL_secureRequiredType e;
-    public final ArrayList f;
-    public final dfa g;
-    public final dfa h;
-    public final dfa i;
-    public final ArrayList j;
-    public final String k;
-    public final String l;
-    public final Runnable m;
-    public final qf8 n;
-    public final TLRPC.TL_inputSecureValue o;
-    public final qf8 p;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.NumberTextView;
+public final class pf8 extends ChatActivityEnterView {
+    public ValueAnimator W7;
+    public int X7;
+    public int Y7;
+    public int Z7;
+    public final vg8 a8;
 
-    public pf8(qf8 qf8Var, lu4 lu4Var, String str, TL_account.saveSecureValue savesecurevalue, TLRPC.TL_secureRequiredType tL_secureRequiredType, TLRPC.TL_secureRequiredType tL_secureRequiredType2, ArrayList arrayList, dfa dfaVar, dfa dfaVar2, dfa dfaVar3, ArrayList arrayList2, String str2, String str3, Runnable runnable, qf8 qf8Var2, TLRPC.TL_inputSecureValue tL_inputSecureValue) {
-        this.p = qf8Var;
-        this.a = lu4Var;
-        this.b = str;
-        this.c = savesecurevalue;
-        this.d = tL_secureRequiredType;
-        this.e = tL_secureRequiredType2;
-        this.f = arrayList;
-        this.g = dfaVar;
-        this.h = dfaVar2;
-        this.i = dfaVar3;
-        this.j = arrayList2;
-        this.k = str2;
-        this.l = str3;
-        this.m = runnable;
-        this.n = qf8Var2;
-        this.o = tL_inputSecureValue;
-    }
-
-    public final void a(final TLRPC.TL_error tL_error, final TLRPC.TL_secureValue tL_secureValue, final TLRPC.TL_secureValue tL_secureValue2) {
-        qf8 qf8Var = this.p;
-        final boolean z = qf8Var.b;
-        final int i = qf8Var.c;
-        final lu4 lu4Var = this.a;
-        final String str = this.b;
-        final TL_account.saveSecureValue savesecurevalue = this.c;
-        final TLRPC.TL_secureRequiredType tL_secureRequiredType = this.d;
-        final TLRPC.TL_secureRequiredType tL_secureRequiredType2 = this.e;
-        final ArrayList arrayList = this.f;
-        final dfa dfaVar = this.g;
-        final dfa dfaVar2 = this.h;
-        final dfa dfaVar3 = this.i;
-        final ArrayList arrayList2 = this.j;
-        final String str2 = this.k;
-        final String str3 = this.l;
-        final Runnable runnable = this.m;
-        cm.f3(new Runnable() {
-            @Override
-            public final void run() {
-                TLRPC.TL_secureRequiredType tL_secureRequiredType3;
-                int i2;
-                lg8 lg8Var = pf8.this.p.d;
-                TLRPC.TL_error tL_error2 = tL_error;
-                String str4 = str;
-                if (tL_error2 != null) {
-                    lu4 lu4Var2 = lu4Var;
-                    if (lu4Var2 != null) {
-                        lu4Var2.S(tL_error2.text, str4);
-                    }
-                    i2 = ((e) lg8Var).currentAccount;
-                    ek.c0(i2, tL_error2, lg8Var, savesecurevalue, str4);
-                    return;
-                }
-                boolean z2 = z;
-                TLRPC.TL_secureRequiredType tL_secureRequiredType4 = tL_secureRequiredType;
-                TLRPC.TL_secureRequiredType tL_secureRequiredType5 = tL_secureRequiredType2;
-                if (z2) {
-                    if (tL_secureRequiredType4 != null) {
-                        lg8Var.S1(tL_secureRequiredType4);
-                    } else {
-                        lg8Var.S1(tL_secureRequiredType5);
-                    }
-                } else {
-                    lg8Var.S1(tL_secureRequiredType5);
-                    lg8Var.S1(tL_secureRequiredType4);
-                }
-                TLRPC.TL_secureValue tL_secureValue3 = tL_secureValue;
-                if (tL_secureValue3 != null) {
-                    lg8Var.H.values.add(tL_secureValue3);
-                }
-                TLRPC.TL_secureValue tL_secureValue4 = tL_secureValue2;
-                if (tL_secureValue4 != null) {
-                    lg8Var.H.values.add(tL_secureValue4);
-                }
-                ArrayList arrayList3 = arrayList;
-                if (arrayList3 != null && !arrayList3.isEmpty()) {
-                    int size = arrayList3.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        dfa dfaVar4 = (dfa) arrayList3.get(i3);
-                        if (dfaVar4.d != null) {
-                            int size2 = tL_secureValue3.files.size();
-                            int i4 = 0;
-                            while (i4 < size2) {
-                                TLRPC.SecureFile secureFile = tL_secureValue3.files.get(i4);
-                                if (secureFile instanceof TLRPC.TL_secureFile) {
-                                    TLRPC.TL_secureFile tL_secureFile = (TLRPC.TL_secureFile) secureFile;
-                                    tL_secureRequiredType3 = tL_secureRequiredType5;
-                                    if (Utilities.d(dfaVar4.e, tL_secureFile.secret, 0)) {
-                                        qf8.b(dfaVar4, tL_secureFile);
-                                        break;
-                                    }
-                                } else {
-                                    tL_secureRequiredType3 = tL_secureRequiredType5;
-                                }
-                                i4++;
-                                tL_secureRequiredType5 = tL_secureRequiredType3;
-                            }
-                        }
-                        tL_secureRequiredType3 = tL_secureRequiredType5;
-                        i3++;
-                        tL_secureRequiredType5 = tL_secureRequiredType3;
-                    }
-                }
-                TLRPC.TL_secureRequiredType tL_secureRequiredType6 = tL_secureRequiredType5;
-                dfa dfaVar5 = dfaVar;
-                if (dfaVar5 != null && dfaVar5.d != null) {
-                    TLRPC.SecureFile secureFile2 = tL_secureValue3.selfie;
-                    if (secureFile2 instanceof TLRPC.TL_secureFile) {
-                        TLRPC.TL_secureFile tL_secureFile2 = (TLRPC.TL_secureFile) secureFile2;
-                        if (Utilities.d(dfaVar5.e, tL_secureFile2.secret, 0)) {
-                            qf8.b(dfaVar5, tL_secureFile2);
-                        }
-                    }
-                }
-                dfa dfaVar6 = dfaVar2;
-                if (dfaVar6 != null && dfaVar6.d != null) {
-                    TLRPC.SecureFile secureFile3 = tL_secureValue3.front_side;
-                    if (secureFile3 instanceof TLRPC.TL_secureFile) {
-                        TLRPC.TL_secureFile tL_secureFile3 = (TLRPC.TL_secureFile) secureFile3;
-                        if (Utilities.d(dfaVar6.e, tL_secureFile3.secret, 0)) {
-                            qf8.b(dfaVar6, tL_secureFile3);
-                        }
-                    }
-                }
-                dfa dfaVar7 = dfaVar3;
-                if (dfaVar7 != null && dfaVar7.d != null) {
-                    TLRPC.SecureFile secureFile4 = tL_secureValue3.reverse_side;
-                    if (secureFile4 instanceof TLRPC.TL_secureFile) {
-                        TLRPC.TL_secureFile tL_secureFile4 = (TLRPC.TL_secureFile) secureFile4;
-                        if (Utilities.d(dfaVar7.e, tL_secureFile4.secret, 0)) {
-                            qf8.b(dfaVar7, tL_secureFile4);
-                        }
-                    }
-                }
-                ArrayList arrayList4 = arrayList2;
-                if (arrayList4 != null && !arrayList4.isEmpty()) {
-                    int size3 = arrayList4.size();
-                    for (int i5 = 0; i5 < size3; i5++) {
-                        dfa dfaVar8 = (dfa) arrayList4.get(i5);
-                        if (dfaVar8.d != null) {
-                            int size4 = tL_secureValue3.translation.size();
-                            int i6 = 0;
-                            while (true) {
-                                if (i6 < size4) {
-                                    TLRPC.SecureFile secureFile5 = tL_secureValue3.translation.get(i6);
-                                    if (secureFile5 instanceof TLRPC.TL_secureFile) {
-                                        TLRPC.TL_secureFile tL_secureFile5 = (TLRPC.TL_secureFile) secureFile5;
-                                        if (Utilities.d(dfaVar8.e, tL_secureFile5.secret, 0)) {
-                                            qf8.b(dfaVar8, tL_secureFile5);
-                                            break;
-                                        }
-                                    }
-                                    i6++;
-                                }
-                            }
-                        }
-                    }
-                }
-                lg8Var.W1(tL_secureRequiredType6, str4, str2, tL_secureRequiredType4, str3, z2, i);
-                runnable.run();
-            }
-        });
+    public pf8(vg8 vg8Var, Activity activity, vg8 vg8Var2, uv0 uv0Var) {
+        super(activity, vg8Var2, null, true, uv0Var);
+        this.a8 = vg8Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        pf8 pf8Var;
+    public final void C2(int i, boolean z) {
+        super.C2(i, z);
+        W2();
+    }
+
+    @Override
+    public final boolean E1() {
+        long messageMinPrice;
         int i;
         int i2;
-        lg8 lg8Var = this.p.d;
-        if (tL_error != null) {
-            boolean equals = tL_error.text.equals("EMAIL_VERIFICATION_NEEDED");
-            String str = this.b;
-            if (equals) {
-                TL_account.sendVerifyEmailCode sendverifyemailcode = new TL_account.sendVerifyEmailCode();
-                sendverifyemailcode.purpose = new TLRPC.TL_emailVerifyPurposePassport();
-                sendverifyemailcode.email = str;
-                i2 = ((e) lg8Var).currentAccount;
-                ConnectionsManager.getInstance(i2).sendRequest(sendverifyemailcode, new hp0(this, this.b, this.e, this.n, this.a, (byte) 13));
-                return;
-            }
-            pf8Var = this;
-            if (tL_error.text.equals("PHONE_VERIFICATION_NEEDED")) {
-                cm.f3(new ln7(pf8Var.a, tL_error, str, (byte) 29));
-                return;
-            }
-        } else {
-            pf8Var = this;
-            TLRPC.TL_inputSecureValue tL_inputSecureValue = pf8Var.o;
-            if (tL_inputSecureValue != null) {
-                TL_account.saveSecureValue savesecurevalue = new TL_account.saveSecureValue();
-                savesecurevalue.value = tL_inputSecureValue;
-                savesecurevalue.secure_secret_id = lg8Var.f1;
-                i = ((e) lg8Var).currentAccount;
-                ConnectionsManager.getInstance(i).sendRequest(savesecurevalue, new ym7(pf8Var, (TLRPC.TL_secureValue) tLObject, (byte) 3));
-                return;
-            }
+        if (this.p2.getAlpha() < 0.5f) {
+            o1();
+            return false;
         }
-        pf8Var.a(tL_error, (TLRPC.TL_secureValue) tLObject, null);
+        vg8 vg8Var = this.a8;
+        if (vg8Var.p1.f) {
+            long j = vg8Var.l3;
+            messageMinPrice = vg8Var.getMessageMinPrice();
+            long max = Math.max(j, messageMinPrice);
+            TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
+            CharSequence k0 = fc7.k0(textWithEntities, false, false, new TextPaint());
+            int length = k0.length();
+            int[] iArr = pk7.u1(vg8Var.d2).W3;
+            if (iArr != null && iArr.length > 2) {
+                i = iArr[2];
+            } else {
+                i = 400;
+            }
+            if (length > i) {
+                NumberTextView numberTextView = this.c0;
+                if (numberTextView != null) {
+                    bm.E3(3.5f, numberTextView, null);
+                    try {
+                        this.c0.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                return false;
+            }
+            if (!vg8Var.p0(true)) {
+                if (k0 instanceof Spannable) {
+                    Spannable spannable = (Spannable) k0;
+                    i2 = ((bn[]) spannable.getSpans(0, k0.length(), bn.class)).length + ((py3[]) spannable.getSpans(0, k0.length(), py3.class)).length;
+                } else {
+                    i2 = 0;
+                }
+                int i3 = (int) max;
+                if (i2 > bn5.b(vg8Var.d2, i3, 2) || k0.length() > bn5.b(vg8Var.d2, i3, 1)) {
+                    vg8Var.B0();
+                    return false;
+                }
+            }
+            vg8Var.m0.n(textWithEntities, max);
+            this.F0.setText("");
+            bm.x1(this);
+            vg8Var.l3 = 0L;
+            vg8Var.b0(true);
+            Q(true);
+            return true;
+        }
+        return super.E1();
+    }
+
+    @Override
+    public final void F0(Menu menu) {
+        zv1.D6(menu, null, false, !this.a8.p1.f, true, true);
+    }
+
+    @Override
+    public final boolean F1(boolean z, int i, int i2, long j, boolean z2) {
+        vg8 vg8Var = this.a8;
+        if (pk7.u1(vg8Var.d2).y2()) {
+            i5.b(vg8Var.d2);
+            return false;
+        }
+        return super.F1(z, i, i2, j, z2);
+    }
+
+    @Override
+    public final void G2(boolean z) {
+        boolean z2;
+        vg8 vg8Var = this.a8;
+        if (!vg8Var.g1 && !vg8Var.h1) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        H2(z2, z);
+    }
+
+    @Override
+    public final void S1(float f, float f2, float f3, boolean z) {
+        LinearLayout linearLayout = this.a8.H1;
+        if (linearLayout != null) {
+            linearLayout.setTranslationX((1.0f - f3) * f);
+        }
+        super.S1(f, f2, f3, z);
+    }
+
+    public final void W2() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pf8.W2():void");
+    }
+
+    @Override
+    public final void Y0() {
+        W2();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float f;
+        TextView textView;
+        TextView textView2;
+        if (!isEnabled()) {
+            RectF rectF = bm.P;
+            float width = getWidth();
+            vg8 vg8Var = this.a8;
+            if (vg8Var.J1 != null) {
+                f = this.E * 1.5f;
+            } else {
+                f = 0.0f;
+            }
+            rectF.set(0.0f, 0.0f, width + f, getHeight());
+            boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+            if (motionEvent.getAction() == 0) {
+                if (contains && (textView2 = vg8Var.J1) != null) {
+                    textView2.setPressed(true);
+                }
+            } else if (motionEvent.getAction() == 1) {
+                TextView textView3 = vg8Var.J1;
+                if (textView3 != null) {
+                    if (contains && textView3.isPressed()) {
+                        vg8Var.S0();
+                    }
+                    vg8Var.J1.setPressed(false);
+                }
+            } else if (motionEvent.getAction() == 3 && (textView = vg8Var.J1) != null) {
+                textView.setPressed(false);
+            }
+            TextView textView4 = vg8Var.J1;
+            if (textView4 == null || !textView4.isPressed()) {
+                return false;
+            }
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean g2(Runnable runnable) {
+        this.a8.X(runnable);
+        return true;
+    }
+
+    @Override
+    public final int getMessagesCount() {
+        if (this.a8.p1.f) {
+            return 1;
+        }
+        return super.getMessagesCount();
+    }
+
+    @Override
+    public final long getStarsPrice() {
+        long messageMinPrice;
+        vg8 vg8Var = this.a8;
+        if (vg8Var.p1.f) {
+            messageMinPrice = vg8Var.getMessageMinPrice();
+            return Math.max(messageMinPrice, vg8Var.l3);
+        }
+        return super.getStarsPrice();
+    }
+
+    @Override
+    public final void h1(int i, int i2) {
+        vg8 vg8Var = this.a8;
+        if (vg8Var.C1 != null) {
+            this.c4 = true;
+            this.Y7 = this.F0.getMeasuredHeight();
+            this.Z7 = this.F0.getScrollY();
+            invalidate();
+            vg8Var.invalidate();
+            this.X7 = vg8Var.C1.getBackgroundTop();
+        }
+    }
+
+    @Override
+    public final boolean w() {
+        return this.a8.p0(true);
     }
 }

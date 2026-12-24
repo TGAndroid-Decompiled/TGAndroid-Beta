@@ -1,56 +1,82 @@
 package defpackage;
-public final class xtb implements s31 {
-    public final float[] a = new float[2];
-    public final ytb b;
 
-    public xtb(ytb ytbVar) {
-        this.b = ytbVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class xtb implements Vector.TLDeserializer {
+    public final byte a;
+
+    public xtb(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final boolean a() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        ytb ytbVar = this.b;
-        kub kubVar = ytbVar.m0;
-        xl8 x = kubVar.x();
-        if (x == null) {
-            return 0;
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.TL_stickerKeyword.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_iv.RichMessage.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.MessagePeerVote.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.TL_bankCardOpenUrl.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.TL_paymentFormMethod.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.TL_paymentSavedCredentialsCard.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.TL_shippingOption.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.Photo.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.PollAnswerVoters.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_keyboard.KeyboardButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_messageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.SecureRequiredType.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.TL_topPeer.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.Update.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
         }
-        el8 el8Var = x.G0;
-        ytb ytbVar2 = kubVar.s;
-        float[] fArr = this.a;
-        cm.s1(el8Var, ytbVar2, fArr);
-        return (int) (ytbVar.getMeasuredHeight() - (fArr[1] + el8Var.getMeasuredHeight()));
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(w41 w41Var) {
-    }
-
-    @Override
-    public final void g(w41 w41Var) {
     }
 }

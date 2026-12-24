@@ -1,26 +1,33 @@
 package defpackage;
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-public class f97 extends e97 {
-    @Override
-    public final oa7 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        ?? obj = new Object();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName != null) {
-            if (!TextUtils.isEmpty(packageName)) {
-                obj.a = new ra7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-                return obj;
-            }
-            nn6.k("packageName should be nonempty");
-            return null;
-        }
-        ild.c("package shouldn't be null");
-        return null;
+import org.telegram.tgnet.TLRPC;
+public final class f97 extends yp {
+    public final l97 c;
+
+    public f97(l97 l97Var) {
+        this.c = l97Var;
     }
 
     @Override
-    public final void d(oa7 oa7Var) {
+    public final int i(int i) {
+        l97 l97Var = this.c;
+        b97 b97Var = l97Var.f;
+        if (i != 0) {
+            int i2 = i - 1;
+            Object J = b97Var.J(i2);
+            if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
+                return 100;
+            }
+            if (J instanceof TLRPC.Document) {
+                return 20;
+            }
+            if (b97Var.I() != null || b97Var.V != null) {
+                i = i2;
+            }
+            e97 e97Var = l97Var.d;
+            e97Var.z1();
+            return e97Var.R.get(i);
+        }
+        return 100;
     }
 }

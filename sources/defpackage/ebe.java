@@ -1,51 +1,98 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ebe extends mbe implements Serializable {
-    public static final ebe b = new ebe((byte) 0);
-    public static final ebe c = new ebe((byte) 1);
-    public final byte a;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class ebe extends AbstractList implements eme {
+    public boolean a;
 
-    public ebe(byte b2) {
-        this.a = b2;
+    public ebe(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final mbe a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        hed.b();
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
+    public final void clear() {
+        c();
+        super.clear();
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

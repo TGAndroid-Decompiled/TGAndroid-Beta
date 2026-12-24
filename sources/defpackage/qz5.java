@@ -1,28 +1,23 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class qz5 extends n3 implements Serializable {
-    public final Object b;
-    public final Object c;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.ActionBar.e;
+public final class qz5 extends oc6 {
+    public final vz5 N;
 
-    public qz5(Object obj, Object obj2) {
-        super((byte) 0, false);
-        this.b = obj;
-        this.c = obj2;
+    public qz5(vz5 vz5Var, Context context, e eVar, ry0 ry0Var, boolean z) {
+        super(context, eVar, ry0Var, false, z);
+        this.N = vz5Var;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void f(SpannableStringBuilder spannableStringBuilder) {
+        a06 a06Var = this.N.c;
+        iy0 iy0Var = a06Var.c;
+        int i = a06.d2;
+        b41 Q = new j41(iy0Var, a06Var.H0).Q(2131624029, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

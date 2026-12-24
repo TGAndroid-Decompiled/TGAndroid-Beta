@@ -1,258 +1,115 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.AssetFileDescriptor;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class yi9 extends lh0 {
-    public final Context a;
-    public ob3 b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
-    public boolean f;
+import android.graphics.PointF;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class yi9 {
+    public int a = -1;
+    public RecyclerView b;
+    public ni9 c;
+    public boolean d;
+    public boolean e;
+    public View f;
+    public final xi9 g;
+    public boolean h;
 
-    public yi9(Context context) {
-        super(false);
-        this.a = context.getApplicationContext();
+    public yi9() {
+        ?? obj = new Object();
+        obj.d = -1;
+        obj.f = false;
+        obj.g = 0;
+        obj.a = 0;
+        obj.b = 0;
+        obj.c = Integer.MIN_VALUE;
+        obj.e = null;
+        this.g = obj;
     }
 
-    @Deprecated
-    public static Uri buildRawResourceUri(int i) {
-        return Uri.parse("rawresource:///" + i);
+    public static void b(PointF pointF) {
+        float f = pointF.x;
+        float f2 = pointF.y;
+        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+        pointF.x /= sqrt;
+        pointF.y /= sqrt;
     }
 
-    @Override
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
-                }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new lb3(null, e, 2000);
-                    }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                }
-            } catch (IOException e2) {
-                throw new lb3(null, e2, 2000);
-            }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new lb3(null, e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
+    public PointF a(int i) {
+        ni9 ni9Var = this.c;
+        if (ni9Var instanceof cc6) {
+            return ((cc6) ni9Var).D0(i);
         }
-    }
-
-    @Override
-    public final Uri getUri() {
-        ob3 ob3Var = this.b;
-        if (ob3Var != null) {
-            return ob3Var.a;
-        }
+        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + cc6.class.getCanonicalName());
         return null;
     }
 
-    @Override
-    public final long open(ob3 ob3Var) {
-        String host;
-        Resources resourcesForApplication;
-        int parseInt;
-        int i;
-        Resources resources;
-        long j;
-        long min;
-        this.b = ob3Var;
-        transferInitializing(ob3Var);
-        Uri uri = ob3Var.a;
-        long j2 = ob3Var.f;
-        long j3 = ob3Var.e;
-        Uri normalizeScheme = uri.normalizeScheme();
-        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
-        Context context = this.a;
-        if (equals) {
-            resources = context.getResources();
-            List<String> pathSegments = normalizeScheme.getPathSegments();
-            if (pathSegments.size() == 1) {
-                try {
-                    i = Integer.parseInt(pathSegments.get(0));
-                } catch (NumberFormatException unused) {
-                    throw new lb3("Resource identifier must be an integer.", null, 1004);
-                }
-            } else {
-                throw new lb3("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
-            }
-        } else if (TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
-            String path = normalizeScheme.getPath();
-            path.getClass();
-            if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            if (TextUtils.isEmpty(normalizeScheme.getHost())) {
-                host = context.getPackageName();
-            } else {
-                host = normalizeScheme.getHost();
-            }
-            if (host.equals(context.getPackageName())) {
-                resourcesForApplication = context.getResources();
-            } else {
-                try {
-                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(host);
-                } catch (PackageManager.NameNotFoundException e) {
-                    throw new lb3("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
-                }
-            }
-            if (path.matches("\\d+")) {
-                try {
-                    parseInt = Integer.parseInt(path);
-                } catch (NumberFormatException unused2) {
-                    throw new lb3("Resource identifier must be an integer.", null, 1004);
-                }
-            } else {
-                parseInt = resourcesForApplication.getIdentifier(ny6.m(host, ":", path), "raw", null);
-                if (parseInt == 0) {
-                    throw new lb3("Resource not found.", null, 2005);
-                }
-            }
-            i = parseInt;
-            resources = resourcesForApplication;
-        } else {
-            throw new lb3("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
+    public final void c(int i, int i2) {
+        PointF a;
+        RecyclerView recyclerView = this.b;
+        if (this.a == -1 || recyclerView == null) {
+            h();
         }
-        try {
-            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
-            if (openRawResourceFd != null) {
-                this.c = openRawResourceFd;
-                long length = openRawResourceFd.getLength();
-                FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
-                this.d = fileInputStream;
-                int i2 = (length > (-1L) ? 1 : (length == (-1L) ? 0 : -1));
-                try {
-                    if (i2 != 0 && j3 > length) {
-                        throw new lb3(null, null, 2008);
-                    }
-                    long startOffset = this.c.getStartOffset();
-                    long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                    if (skip == j3) {
-                        if (i2 == 0) {
-                            FileChannel channel = fileInputStream.getChannel();
-                            if (channel.size() == 0) {
-                                this.e = -1L;
-                                j = -1;
-                            } else {
-                                j = channel.size() - channel.position();
-                                this.e = j;
-                                if (j < 0) {
-                                    throw new lb3(null, null, 2008);
-                                }
-                            }
-                        } else {
-                            j = length - skip;
-                            this.e = j;
-                            if (j < 0) {
-                                throw new lb3(2008);
-                            }
-                        }
-                        int i3 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-                        if (i3 != 0) {
-                            if (j == -1) {
-                                min = j2;
-                            } else {
-                                min = Math.min(j, j2);
-                            }
-                            this.e = min;
-                        }
-                        this.f = true;
-                        transferStarted(ob3Var);
-                        if (i3 != 0) {
-                            return j2;
-                        }
-                        return this.e;
-                    }
-                    throw new lb3(null, null, 2008);
-                } catch (xi9 e2) {
-                    throw e2;
-                } catch (IOException e3) {
-                    throw new lb3(null, e3, 2000);
-                }
+        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
+            float f = a.x;
+            if (f != 0.0f || a.y != 0.0f) {
+                recyclerView.A0((int) Math.signum(f), (int) Math.signum(a.y), null);
             }
-            throw new lb3("Resource is compressed: " + normalizeScheme, null, 2000);
-        } catch (Resources.NotFoundException e4) {
-            throw new lb3(null, e4, 2005);
+        }
+        boolean z = false;
+        this.d = false;
+        View view = this.f;
+        xi9 xi9Var = this.g;
+        if (view != null) {
+            this.b.getClass();
+            if (RecyclerView.V(view) == this.a) {
+                View view2 = this.f;
+                zi9 zi9Var = recyclerView.v0;
+                g(view2, xi9Var);
+                xi9Var.a(recyclerView);
+                h();
+            } else {
+                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
+                this.f = null;
+            }
+        }
+        if (this.e) {
+            zi9 zi9Var2 = recyclerView.v0;
+            d(i, i2, xi9Var);
+            if (xi9Var.d >= 0) {
+                z = true;
+            }
+            xi9Var.a(recyclerView);
+            if (z && this.e) {
+                this.d = true;
+                recyclerView.s0.a();
+            }
         }
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public abstract void d(int i, int i2, xi9 xi9Var);
+
+    public abstract void f();
+
+    public abstract void g(View view, xi9 xi9Var);
+
+    public final void h() {
+        if (!this.e) {
+            return;
         }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new lb3(null, e, 2000);
-                }
-            }
-            FileInputStream fileInputStream = this.d;
-            String str = ovc.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            long j2 = this.e;
-            if (read == -1) {
-                if (j2 != -1) {
-                    throw new lb3("End of stream reached having not read sufficient data.", new EOFException(), 2000);
-                }
-            } else {
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
+        this.e = false;
+        f();
+        this.b.v0.a = -1;
+        this.f = null;
+        this.a = -1;
+        this.d = false;
+        ni9 ni9Var = this.c;
+        if (ni9Var.e == this) {
+            ni9Var.e = null;
         }
-        return -1;
+        this.c = null;
+        this.b = null;
+    }
+
+    public void e() {
     }
 }

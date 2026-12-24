@@ -1,33 +1,18 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
-public final class r6d implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final HashSet c;
-    public final String d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class r6d extends View {
+    public final x6d a;
 
-    public r6d(VoIPService voIPService, HashSet hashSet, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = hashSet;
-        this.d = str;
+    public r6d(x6d x6dVar, Context context) {
+        super(context);
+        this.a = x6dVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        HashSet hashSet = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
-                return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
-                return;
-        }
+    public final void onDraw(Canvas canvas) {
+        this.a.s(canvas);
     }
 }

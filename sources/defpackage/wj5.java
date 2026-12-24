@@ -1,101 +1,301 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.os.Build;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class wj5 implements gk9 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final rk5 c;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+public final class wj5 extends View implements h0c {
+    public static final TextPaint M = new TextPaint(1);
+    public static final Paint N = new Paint(1);
+    public boolean E;
+    public long F;
+    public final int[] G;
+    public final k0c H;
+    public final boolean I;
+    public final byte J;
+    public boolean K;
+    public int L;
+    public final String a;
+    public final long b;
+    public final String c;
+    public final boolean d;
+    public final Drawable e;
+    public final RectF f;
+    public final ImageReceiver h;
+    public final StaticLayout n;
+    public final ad0 r;
+    public final vx2 s;
+    public final int w;
+    public final float x;
+    public float y;
 
-    public wj5(rk5 rk5Var) {
-        this.c = rk5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    public wj5(android.content.Context r24, java.lang.Object r25, defpackage.vx2 r26, boolean r27, defpackage.k0c r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wj5.<init>(android.content.Context, java.lang.Object, vx2, boolean, k0c):void");
     }
 
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final boolean E() {
-        return false;
-    }
-
-    @Override
-    public final void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        Paint paint = this.b;
-        if (i2 > 0) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
+    public final void a() {
+        if (!this.E) {
+            return;
         }
-        if (Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
-            rk5 rk5Var = this.c;
-            if (rk5Var.F4 != null) {
-                canvas.save();
-                if (i2 > 0) {
-                    this.a.rewind();
-                    this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                    this.a.close();
-                    canvas.clipPath(this.a);
-                } else {
-                    canvas.clipRect(rectF);
-                }
-                canvas.translate(-rk5Var.C1.getX(), -rk5Var.C1.getY());
-                float f4 = rk5Var.G4;
-                canvas.scale(f4, f4);
-                canvas.drawRenderNode(rk5Var.F4);
-                canvas.restore();
+        this.E = false;
+        this.F = System.currentTimeMillis();
+        invalidate();
+    }
+
+    public final void b() {
+        if (this.E) {
+            return;
+        }
+        this.E = true;
+        this.F = System.currentTimeMillis();
+        invalidate();
+    }
+
+    public final void c() {
+        int b = this.r.b();
+        int i = p0c.A6;
+        k0c k0cVar = this.H;
+        int p1 = p0c.p1(0.05f, p0c.u0(i, k0cVar));
+        int u0 = p0c.u0(p0c.Mi, k0cVar);
+        int red = Color.red(p1);
+        int[] iArr = this.G;
+        iArr[0] = red;
+        iArr[1] = Color.red(b);
+        iArr[2] = Color.green(p1);
+        iArr[3] = Color.green(b);
+        iArr[4] = Color.blue(p1);
+        iArr[5] = Color.blue(b);
+        iArr[6] = Color.alpha(p1);
+        iArr[7] = Color.alpha(b);
+        if (!this.K || u0 != this.L) {
+            this.K = true;
+            this.L = u0;
+            this.e.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+        }
+        N.setColor(p1);
+    }
+
+    public vx2 getContact() {
+        return this.s;
+    }
+
+    public String getCountryIso2() {
+        return this.a;
+    }
+
+    public String getKey() {
+        return this.c;
+    }
+
+    public long getUid() {
+        return this.b;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        int i;
+        int i2;
+        int i3;
+        float f2;
+        float f3;
+        int i4;
+        float f4;
+        int b;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        boolean z = this.E;
+        float f9 = this.y;
+        if (!z ? f9 != 0.0f : f9 != 1.0f) {
+            long currentTimeMillis = System.currentTimeMillis() - this.F;
+            if (currentTimeMillis < 0 || currentTimeMillis > 17) {
+                currentTimeMillis = 17;
             }
+            boolean z2 = this.E;
+            float f10 = this.y;
+            float f11 = ((float) currentTimeMillis) / 120.0f;
+            if (z2) {
+                float f12 = f11 + f10;
+                this.y = f12;
+                if (f12 >= 1.0f) {
+                    this.y = 1.0f;
+                }
+            } else {
+                float f13 = f10 - f11;
+                this.y = f13;
+                if (f13 < 0.0f) {
+                    this.y = 0.0f;
+                }
+            }
+            invalidate();
         }
-    }
-
-    @Override
-    public final boolean S() {
-        return true;
-    }
-
-    @Override
-    public final void z(View view, vk9 vk9Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = vk9Var.f;
-        if (str == null) {
-            str = "👍";
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = vk9Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
-        }
-        rk5 rk5Var = this.c;
-        rk5Var.o1(tL_textWithEntities);
-        wi5 wi5Var = rk5Var.z1;
-        if (wi5Var.o()) {
-            wi5Var.k();
+        canvas.save();
+        float measuredWidth = getMeasuredWidth();
+        boolean z3 = this.I;
+        if (z3) {
+            f = 28.0f;
         } else {
-            wi5Var.l();
+            f = 32.0f;
         }
-        c93 reactionsWindow = rk5Var.C1.getReactionsWindow();
-        if (reactionsWindow != null && !reactionsWindow.r) {
-            rk5Var.C1.getReactionsWindow().e();
-            rk5Var.C1.k();
+        RectF rectF = this.f;
+        rectF.set(0.0f, 0.0f, measuredWidth, bm.M(f));
+        int[] iArr = this.G;
+        int i5 = iArr[6];
+        float f14 = this.y;
+        int argb = Color.argb(i5 + ((int) ((iArr[7] - i5) * f14)), iArr[0] + ((int) ((iArr[1] - i) * f14)), iArr[2] + ((int) ((iArr[3] - i2) * f14)), iArr[4] + ((int) ((iArr[5] - i3) * f14)));
+        Paint paint = N;
+        paint.setColor(argb);
+        float f15 = 14.0f;
+        if (z3) {
+            f2 = 14.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        float M2 = bm.M(f2);
+        if (z3) {
+            f3 = 14.0f;
+        } else {
+            f3 = 16.0f;
+        }
+        canvas.drawRoundRect(rectF, M2, bm.M(f3), paint);
+        if (this.y != 1.0f) {
+            this.h.g(canvas);
+        }
+        if (this.y != 0.0f) {
+            paint.setColor(this.r.b());
+            paint.setAlpha((int) (this.y * 255.0f * (Color.alpha(b) / 255.0f)));
+            if (z3) {
+                f5 = 14.0f;
+            } else {
+                f5 = 16.0f;
+            }
+            float M3 = bm.M(f5);
+            if (z3) {
+                f6 = 14.0f;
+            } else {
+                f6 = 16.0f;
+            }
+            float M4 = bm.M(f6);
+            if (!z3) {
+                f15 = 16.0f;
+            }
+            canvas.drawCircle(M3, M4, bm.M(f15), paint);
+            canvas.save();
+            canvas.rotate((1.0f - this.y) * 45.0f, bm.M(16.0f), bm.M(16.0f));
+            float f16 = 11.0f;
+            if (z3) {
+                f7 = 9.0f;
+            } else {
+                f7 = 11.0f;
+            }
+            int M5 = bm.M(f7);
+            if (z3) {
+                f16 = 9.0f;
+            }
+            int M6 = bm.M(f16);
+            float f17 = 21.0f;
+            if (z3) {
+                f8 = 19.0f;
+            } else {
+                f8 = 21.0f;
+            }
+            int M7 = bm.M(f8);
+            if (z3) {
+                f17 = 19.0f;
+            }
+            int M8 = bm.M(f17);
+            Drawable drawable = this.e;
+            drawable.setBounds(M5, M6, M7, M8);
+            drawable.setAlpha((int) (this.y * 255.0f));
+            drawable.draw(canvas);
+            canvas.restore();
+        }
+        if (z3) {
+            i4 = 26;
+        } else {
+            i4 = 32;
+        }
+        float M9 = this.x + bm.M(i4 + 9);
+        if (z3) {
+            f4 = 6.0f;
+        } else {
+            f4 = 8.0f;
+        }
+        canvas.translate(M9, bm.M(f4));
+        int i6 = p0c.Ki;
+        k0c k0cVar = this.H;
+        M.setColor(fp2.f(this.y, p0c.u0(i6, k0cVar), p0c.u0(p0c.D7, k0cVar)));
+        this.n.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(this.n.getText());
+        if (this.E) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(), wi6.M0(2131751554, null)));
         }
     }
 
     @Override
-    public final void O() {
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        float f;
+        boolean z = this.I;
+        if (z) {
+            i3 = 20;
+        } else {
+            i3 = 32;
+        }
+        int M2 = bm.M(i3 + 25) + this.w;
+        if (z) {
+            f = 28.0f;
+        } else {
+            f = 32.0f;
+        }
+        setMeasuredDimension(M2, bm.M(f));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            ad0 ad0Var = this.r;
+            if (ad0Var != null) {
+                byte b = this.J;
+                k0c k0cVar = this.H;
+                if (b == 1) {
+                    ad0Var.g(p0c.u0(p0c.zk, k0cVar));
+                } else if (b == 2) {
+                    ad0Var.h(p0c.u0(p0c.N7, k0cVar), p0c.u0(p0c.U7, k0cVar));
+                } else if (b == 3) {
+                    ad0Var.g(p0c.p1(0.7f, p0c.u0(p0c.j7, k0cVar)));
+                }
+            }
+            c();
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public wj5(Context context, Object obj) {
+        this(context, obj, null, false, null);
     }
 }

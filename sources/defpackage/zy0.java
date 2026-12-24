@@ -1,61 +1,54 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class zy0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class zy0 {
+    public final dz0 a;
+    public final RectF b = new RectF();
+    public final float[] c = new float[8];
+    private final Path d = new Path();
+    public final Paint e = new Paint(1);
 
-    public zy0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public zy0(dz0 dz0Var) {
+        this.a = dz0Var;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ((jz0) obj).r0(i2, intValue, intValue);
-                return;
-            case 1:
-                yz3 yz3Var = (yz3) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yz3Var.d.setTranslationY(floatValue);
-                float f = 1.0f - (floatValue / i2);
-                yz3Var.b0 = f;
-                if (i2 > 0 && ((i = yz3Var.O) == 2 || i == 3)) {
-                    yz3Var.d.setAlpha(f);
-                }
-                yz3Var.c();
-                return;
-            case 2:
-                fm9 fm9Var = (fm9) ((g62) obj).d;
-                fm9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
-                fm9Var.d = true;
-                fm9Var.a.invalidate();
-                return;
-            case 3:
-                b7b b7bVar = (b7b) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b7bVar.n = floatValue2;
-                b7bVar.setAlpha((int) ((1.0f - floatValue2) * i2));
-                b7bVar.p = true;
-                b7bVar.invalidateSelf();
-                return;
-            default:
-                bf2 bf2Var = (bf2) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (bf2Var.getMessageObject() != null && bf2Var.getMessageObject().f1() == i2) {
-                    bf2Var.setSelectedBackgroundProgress(floatValue3);
-                    return;
-                }
-                return;
+    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
+        int i2;
+        dz0 dz0Var = this.a;
+        if (z2) {
+            i2 = 0;
+        } else {
+            i2 = (int) dz0Var.H;
         }
+        int i3 = (int) (i2 * f);
+        int M = bm.M(10.0f) * Math.min(1, i3 / bm.M(60.0f));
+        if (i3 <= 0) {
+            return;
+        }
+        float[] fArr = this.c;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float f2 = M;
+        fArr[7] = f2;
+        fArr[6] = f2;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        this.d.rewind();
+        float y = (dz0Var.getY() + dz0Var.getHeight()) - i3;
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, i, y);
+        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
+        Paint paint = this.e;
+        paint.setAlpha(0);
+        if (z) {
+            paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(1.0f), 268435456);
+            canvas.drawPath(this.d, paint);
+        }
+        canvas.clipPath(this.d);
     }
 }

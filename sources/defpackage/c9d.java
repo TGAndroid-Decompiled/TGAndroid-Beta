@@ -1,43 +1,53 @@
 package defpackage;
 
-import java.util.Random;
-public final class c9d extends gm0 {
-    public final void g(float f, float f2) {
-        if (fk6.e(this.r)) {
-            int i = 0;
-            while (true) {
-                float f3 = i;
-                float f4 = this.n;
-                if (f3 < f4) {
-                    float[] fArr = this.i;
-                    float f5 = fArr[i];
-                    float[] fArr2 = this.j;
-                    float f6 = fArr2[i];
-                    float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
-                    fArr[i] = f7;
-                    if (f7 >= 1.0f) {
-                        fArr[i] = 0.0f;
-                        float[] fArr3 = this.g;
-                        this.e[i] = fArr3[i];
-                        float[] fArr4 = this.h;
-                        this.f[i] = fArr4[i];
-                        if (f2 < 1.0f) {
-                            float f8 = 360.0f / f4;
-                            float f9 = this.b;
-                            float f10 = this.a;
-                            Random random = this.m;
-                            fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
-                            fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
-                            fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
-                        } else {
-                            c(fArr3, fArr4, i);
-                        }
-                    }
-                    i++;
-                } else {
-                    return;
-                }
-            }
-        }
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class c9d extends FrameLayout implements h0c {
+    public final k0c a;
+    public final mf0 b;
+    public final TextView c;
+    public final TextView d;
+
+    public c9d(Context context, k0c k0cVar) {
+        super(context);
+        this.a = k0cVar;
+        mf0 mf0Var = new mf0(context);
+        this.b = mf0Var;
+        mf0Var.setRoundRadius(bm.M(10.0f));
+        addView(mf0Var, n6f.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n6f.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView j = nu9.j(linearLayout, textView, n6f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        this.d = j;
+        j.setTextSize(1, 14.0f);
+        linearLayout.addView(j, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        updateColors();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.A6));
+        hashSet.add(Integer.valueOf(p0c.t6));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = p0c.A6;
+        k0c k0cVar = this.a;
+        this.c.setTextColor(p0c.u0(i, k0cVar));
+        this.d.setTextColor(p0c.u0(p0c.t6, k0cVar));
     }
 }

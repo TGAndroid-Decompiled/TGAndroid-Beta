@@ -1,82 +1,129 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class kk7 implements rvc {
-    public final byte a;
-    public final ep7 b;
+import org.telegram.tlgen.TLMethod_account_saveMusic;
+import org.telegram.tlgen.TLMethod_users_getSavedMusic;
+public final class kk7 {
+    public final int a;
+    public final long b;
+    public final ArrayList c = new ArrayList();
+    public int d;
+    public boolean e;
+    public boolean f;
 
-    public kk7(ep7 ep7Var, byte b) {
-        this.a = b;
-        this.b = ep7Var;
+    public kk7(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        ep7 ep7Var = this.b;
-        switch (b) {
-            case 0:
-                Long l = (Long) obj;
-                cm.f3(new uk7(ep7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
-                return;
-            case 1:
-                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
-                    ep7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
-                    return;
-                }
-                return;
-            case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (updates != null) {
-                    ep7Var.Z3(updates, false);
-                }
-                cm.f3(new qk7(ep7Var, (byte) 29));
-                return;
-            case 3:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (updates2 != null) {
-                    ep7Var.Z3(updates2, false);
-                }
-                cm.f3(new pm7(ep7Var, (byte) 2));
-                return;
-            case 4:
-                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
-                    ep7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
-                    return;
-                }
-                return;
-            case 5:
-                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
-                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
-                if (emojiGameInfo != null) {
-                    ep7Var.t5 = emojiGameInfo;
-                }
-                ArrayList arrayList = ep7Var.s5;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj3 = arrayList.get(i);
-                    i++;
-                    ((yvc) obj3).a(Boolean.valueOf(ep7Var.t5 instanceof TLRPC.TL_emojiGameDiceInfo));
-                }
-                ep7Var.s5 = null;
-                return;
-            default:
-                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
-                if (updates3 != null) {
-                    ep7Var.Z3(updates3, false);
-                    return;
-                }
-                return;
+    public final TLRPC.Document a() {
+        fc7 fc7Var;
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty() || (fc7Var = (fc7) arrayList.get(0)) == null) {
+            return null;
         }
+        return fc7Var.I0();
+    }
+
+    public final void b() {
+        if (!this.f && !this.e) {
+            this.f = true;
+            TLMethod_users_getSavedMusic tLMethod_users_getSavedMusic = new TLMethod_users_getSavedMusic();
+            int i = this.a;
+            tLMethod_users_getSavedMusic.id = pk7.u1(i).q1(this.b);
+            tLMethod_users_getSavedMusic.offset = this.c.size();
+            tLMethod_users_getSavedMusic.limit = 30;
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod_users_getSavedMusic, new ef5(this, (byte) 13));
+        }
+    }
+
+    public final void c(int i, int i2) {
+        fc7 fc7Var;
+        TLRPC.Document I0;
+        TLRPC.Document a = a();
+        ArrayList arrayList = this.c;
+        fc7 fc7Var2 = (fc7) arrayList.get(i);
+        arrayList.set(i, (fc7) arrayList.get(i2));
+        arrayList.set(i2, fc7Var2);
+        if (a() != a) {
+            e();
+        }
+        if (i2 == 0) {
+            fc7Var = null;
+        } else {
+            fc7Var = (fc7) arrayList.get(i2 - 1);
+        }
+        TLRPC.Document I02 = fc7Var2.I0();
+        if (fc7Var == null) {
+            I0 = null;
+        } else {
+            I0 = fc7Var.I0();
+        }
+        TLMethod_account_saveMusic tLMethod_account_saveMusic = new TLMethod_account_saveMusic();
+        if (I02 == null) {
+            return;
+        }
+        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        tLMethod_account_saveMusic.id = tL_inputDocument;
+        tL_inputDocument.id = I02.id;
+        tL_inputDocument.access_hash = I02.access_hash;
+        byte[] bArr = I02.file_reference;
+        tL_inputDocument.file_reference = bArr;
+        if (bArr == null) {
+            tL_inputDocument.file_reference = new byte[0];
+        }
+        if (I0 != null) {
+            TLRPC.TL_inputDocument tL_inputDocument2 = new TLRPC.TL_inputDocument();
+            tLMethod_account_saveMusic.after_id = tL_inputDocument2;
+            tL_inputDocument2.id = I0.id;
+            tL_inputDocument2.access_hash = I0.access_hash;
+            byte[] bArr2 = I0.file_reference;
+            tL_inputDocument2.file_reference = bArr2;
+            if (bArr2 == null) {
+                tL_inputDocument2.file_reference = new byte[0];
+            }
+        }
+        tLMethod_account_saveMusic.unsave = false;
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_account_saveMusic, null);
+    }
+
+    public final fc7 d(TLRPC.Document document) {
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = hqa.p();
+        int i = this.a;
+        pk7 u1 = pk7.u1(i);
+        long j = this.b;
+        tL_message.peer_id = u1.A1(j);
+        tL_message.from_id = pk7.u1(i).A1(j);
+        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+        tL_message.media = tL_messageMediaDocument;
+        tL_messageMediaDocument.document = document;
+        fc7 fc7Var = new fc7(i, tL_message, false, false);
+        fc7Var.L(true);
+        return fc7Var;
+    }
+
+    public final void e() {
+        TLRPC.Document a = a();
+        int i = this.a;
+        pk7 u1 = pk7.u1(i);
+        long j = this.b;
+        TLRPC.UserFull a2 = u1.a2(j);
+        if (a2 == null) {
+            return;
+        }
+        int i2 = a2.flags2;
+        if (a == null) {
+            a2.flags2 = i2 & (-2097153);
+            a2.saved_music = null;
+        } else {
+            a2.flags2 = i2 | 2097152;
+            a2.saved_music = a;
+        }
+        en7.a0(i).p2(a2, false);
+        znc.h(i).u(true);
+        xw7.f(i).k(xw7.c4, Long.valueOf(j));
     }
 }

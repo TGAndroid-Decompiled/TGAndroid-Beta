@@ -1,34 +1,26 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class m56 implements m8 {
-    public final byte a;
-    public final y56 b;
+import android.content.Context;
+public final class m56 extends b04 {
+    public final y56 z1;
 
-    public m56(y56 y56Var, byte b) {
-        this.a = b;
-        this.b = y56Var;
+    public m56(y56 y56Var, Context context, y46 y46Var) {
+        super(y46Var, context, false, false);
+        this.z1 = y56Var;
     }
 
     @Override
-    public final void o(KeyEvent keyEvent) {
-        r56 r56Var;
-        r56 r56Var2;
-        byte b = this.a;
-        y56 y56Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (r56Var = y56Var.m) != null && r56Var.isShowing()) {
-                    y56Var.v();
-                    return;
-                }
-                return;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (r56Var2 = y56Var.m) != null && r56Var2.isShowing()) {
-                    y56Var.v();
-                    return;
-                }
-                return;
+    public final boolean A0(Integer num) {
+        if (num.intValue() == 6) {
+            qd1 qd1Var = this.z1.B1;
+            if (qd1Var != null && qd1Var.c()) {
+                return true;
+            }
+            return false;
+        } else if (num.intValue() == 2) {
+            return true;
+        } else {
+            return false;
         }
     }
 }

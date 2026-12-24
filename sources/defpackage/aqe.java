@@ -1,16 +1,17 @@
 package defpackage;
-public final class aqe extends psf {
-    public final byte a;
+public final class aqe implements m08 {
+    public static final aqe a = new Object();
+
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        switch (this.a) {
-            case 0:
-                exc.printStackTrace();
-                return;
-            default:
-                exc.printStackTrace();
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,41 +1,76 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
 import android.view.View;
-import org.telegram.ui.WallpapersListActivity;
-public final class ehd implements pm9 {
-    public final byte a;
-    public final Object b;
+import android.view.Window;
+import android.view.WindowInsetsController;
+public class ehd extends whf {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    public ehd(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ehd(Window window, wh8 wh8Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
     @Override
-    public final void d(int i, View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((WallpapersListActivity) obj).L0(i);
-                return;
-            default:
-                ohd ohdVar = (ohd) obj;
-                String M0 = on6.M0(2131753724, null);
-                StringBuilder l = y40.l(M0, " ");
-                String[] strArr = WallpapersListActivity.n0;
-                l.append(on6.M0(WallpapersListActivity.o0[i], strArr[i]));
-                SpannableString spannableString = new SpannableString(l.toString());
-                spannableString.setSpan(new ForegroundColorSpan(j6c.v0(null, j6c.v8, false)), M0.length(), spannableString.length(), 33);
-                WallpapersListActivity wallpapersListActivity = ohdVar.I;
-                wallpapersListActivity.N.setSearchFieldCaption(spannableString);
-                wallpapersListActivity.N.setSearchFieldHint(null);
-                wallpapersListActivity.N.P("", true);
-                ohdVar.n = strArr[i];
-                ohdVar.E("", true);
-                return;
+    public final void a() {
+        this.a.hide(519);
+    }
+
+    @Override
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override
+    public final void e(boolean z) {
+        if (z) {
+            h(8192);
+            this.a.setSystemBarsAppearance(8, 8);
+            return;
+        }
+        i(8192);
+        this.a.setSystemBarsAppearance(0, 8);
+    }
+
+    @Override
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(4096);
+    }
+
+    @Override
+    public final void g() {
+        this.a.show(519);
+    }
+
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

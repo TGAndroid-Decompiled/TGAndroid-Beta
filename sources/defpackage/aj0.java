@@ -1,45 +1,83 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class aj0 extends c4 {
-    public static final Parcelable.Creator<aj0> CREATOR = new ird((byte) 20);
-    public final boolean a;
-    public final String b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class aj0 extends View {
+    public Bitmap a;
+    public Bitmap b;
+    public Paint c;
+    public byte d;
+    public int e;
+    public zi0 f;
 
-    public aj0(String str, boolean z) {
-        if (z) {
-            mif.h(str);
-        }
-        this.a = z;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof aj0)) {
-            return false;
-        }
-        aj0 aj0Var = (aj0) obj;
-        if (this.a == aj0Var.a && ghf.a(this.b, aj0Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    public int getRating() {
+        return this.e;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        hkf.l(parcel, 2, this.b);
-        hkf.s(parcel, r);
+    public final void onDraw(Canvas canvas) {
+        int i;
+        Bitmap bitmap;
+        Paint paint = this.c;
+        for (int i2 = 0; i2 < this.d; i2++) {
+            if (i2 < this.e) {
+                i = p0c.g5;
+            } else {
+                i = p0c.n5;
+            }
+            paint.setColor(p0c.v0(null, i, false));
+            if (i2 < this.e) {
+                bitmap = this.a;
+            } else {
+                bitmap = this.b;
+            }
+            canvas.drawBitmap(bitmap, bm.M(48.0f) * i2, 0.0f, paint);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.d;
+        setMeasuredDimension(nu9.y(16.0f, b - 1, bm.M(32.0f) * b), bm.M(32.0f));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i;
+        int i2;
+        float M = bm.M(-8.0f);
+        boolean z = false;
+        for (int i3 = 0; i3 < this.d; i3++) {
+            if (motionEvent.getX() > M && motionEvent.getX() < bm.M(48.0f) + M && this.e != (i = i3 + 1)) {
+                this.e = i;
+                zi0 zi0Var = this.f;
+                if (zi0Var != null) {
+                    View view = ((ln0) zi0Var).a;
+                    if (i > 0) {
+                        z = true;
+                    }
+                    view.setEnabled(z);
+                    TextView textView = (TextView) view;
+                    if (i < 4) {
+                        i2 = 2131747847;
+                    } else {
+                        i2 = 2131745224;
+                    }
+                    textView.setText(wi6.M0(i2, null).toUpperCase());
+                }
+                invalidate();
+                return true;
+            }
+            M += bm.M(48.0f);
+        }
+        return true;
+    }
+
+    public void setOnRatingChangeListener(zi0 zi0Var) {
+        this.f = zi0Var;
     }
 }

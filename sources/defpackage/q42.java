@@ -1,25 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class q42 implements RequestDelegate {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import android.content.Context;
+import android.view.View;
+public final class q42 extends dc6 {
+    public final x32 r;
 
-    public q42(int i, ps2 ps2Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = ps2Var;
+    public q42(x32 x32Var, Context context) {
+        super(context);
+        this.r = x32Var;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q42.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        b52 b52Var = (b52) this.r.V;
+        return nu9.f(56.0f, b52Var.K.getPaddingTop() - b52Var.d.T.c, k);
     }
 
-    public q42(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

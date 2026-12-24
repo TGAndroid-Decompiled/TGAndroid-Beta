@@ -1,29 +1,17 @@
 package defpackage;
+public final class o5e implements m08 {
+    public static final o5e a = new Object();
 
-import java.util.AbstractMap;
-public final class o5e extends q2e {
-    public final t5e h;
-
-    public o5e(t5e t5eVar) {
-        super((byte) 1);
-        this.h = t5eVar;
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)));
     }
 
     @Override
-    public final Object get(int i) {
-        t5e t5eVar = this.h;
-        pwf.a(i, t5eVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = t5eVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

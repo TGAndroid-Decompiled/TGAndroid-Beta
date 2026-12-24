@@ -1,21 +1,15 @@
 package defpackage;
+public final class dqd {
+    public static final dqd a;
+    public static final dqd[] b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class dqd extends c4 {
-    public static final Parcelable.Creator<dqd> CREATOR = new k97((byte) 21);
-    public final String a;
-
-    public dqd(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new dqd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.s(parcel, r);
+    public static dqd[] values() {
+        return (dqd[]) b.clone();
     }
 }

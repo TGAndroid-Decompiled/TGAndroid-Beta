@@ -1,40 +1,38 @@
 package defpackage;
-public final class b98 implements vc9 {
-    public static final tr7 c = new tr7((byte) 14);
-    public static final lu2 d = new lu2((byte) 6);
-    public aj3 a;
-    public volatile vc9 b;
 
-    public b98(tr7 tr7Var, vc9 vc9Var) {
-        this.a = tr7Var;
-        this.b = vc9Var;
-    }
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class b98 implements Runnable {
+    public final byte a;
+    public final n98 b;
 
-    public final void a(aj3 aj3Var) {
-        vc9 vc9Var;
-        vc9 vc9Var2;
-        vc9 vc9Var3 = this.b;
-        lu2 lu2Var = d;
-        if (vc9Var3 != lu2Var) {
-            aj3Var.g(vc9Var3);
-            return;
-        }
-        synchronized (this) {
-            vc9Var = this.b;
-            if (vc9Var != lu2Var) {
-                vc9Var2 = vc9Var;
-            } else {
-                this.a = new mt6(this.a, aj3Var, (byte) 14);
-                vc9Var2 = null;
-            }
-        }
-        if (vc9Var2 != null) {
-            aj3Var.g(vc9Var);
-        }
+    public b98(n98 n98Var, byte b) {
+        this.a = b;
+        this.b = n98Var;
     }
 
     @Override
-    public final Object get() {
-        return this.b.get();
+    public final void run() {
+        byte b = this.a;
+        n98 n98Var = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = n98Var.r;
+                if (!n98Var.Q && n98Var.isAttachedToWindow() && n98Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    bm.I3(editTextBoldCursor);
+                    return;
+                }
+                return;
+            default:
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(n98Var.b0, 0.0f);
+                n98Var.T = ofFloat;
+                ofFloat.addUpdateListener(new c98(n98Var, (byte) 0));
+                ofFloat.addListener(new t58(n98Var, (byte) 2));
+                ofFloat.setDuration(420L);
+                ofFloat.setInterpolator(a73.h);
+                ofFloat.start();
+                return;
+        }
     }
 }

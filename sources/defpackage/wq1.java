@@ -1,59 +1,70 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wq1 implements Runnable {
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class wq1 implements View.OnTouchListener {
     public final byte a;
-    public final zw1 b;
-    public final int c;
-    public final TLObject d;
-    public final TLRPC.TL_error e;
-    public final int f;
-    public final ug7 h;
-    public final TLRPC.TL_messages_getDiscussionMessage n;
-    public final TLRPC.Chat r;
-    public final int s;
-    public final ug7 w;
+    public final int[] b;
+    public final Rect c;
+    public final Object d;
 
-    public wq1(zw1 zw1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, ug7 ug7Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, ug7 ug7Var2, byte b) {
-        this.a = b;
-        this.b = zw1Var;
-        this.c = i;
-        this.d = tLObject;
-        this.e = tL_error;
-        this.f = i2;
-        this.h = ug7Var;
-        this.n = tL_messages_getDiscussionMessage;
-        this.r = chat;
-        this.s = i3;
-        this.w = ug7Var2;
+    public wq1(jg5 jg5Var, Rect rect) {
+        this.a = (byte) 1;
+        this.d = jg5Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        mf5 mf5Var;
+        byte b = this.a;
+        Object obj = this.d;
+        int[] iArr = this.b;
+        Rect rect = this.c;
+        switch (b) {
             case 0:
-                zw1 zw1Var = this.b;
-                zw1Var.F6(new wq1(zw1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
-                return;
-            default:
-                zw1 zw1Var2 = this.b;
-                if (this.c == zw1Var2.qd) {
-                    zw1Var2.sd = -1;
-                    TLObject tLObject = this.d;
-                    if (tLObject != null) {
-                        zw1Var2.xd = (TLRPC.messages_Messages) tLObject;
-                    } else if ("CHANNEL_PRIVATE".equals(this.e.text)) {
-                        ep7.g5(on6.M0(2131752413, null), zw1Var2);
-                        zw1Var2.td = 0;
-                        zw1Var2.ud = false;
-                        zw1Var2.D0.m1();
-                        return;
+                zv1 zv1Var = (zv1) obj;
+                if (motionEvent.getActionMasked() == 0) {
+                    o8 o8Var = zv1Var.k9;
+                    if (o8Var != null && o8Var.isShowing()) {
+                        View contentView = zv1Var.k9.getContentView();
+                        contentView.getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            zv1Var.L5(true);
+                        }
                     }
-                    zw1Var2.Ta(zw1Var2.wd, zw1Var2.xd, this.f, this.h, this.n, this.r, this.s, this.w);
-                    return;
+                } else if (motionEvent.getActionMasked() == 4) {
+                    zv1Var.L5(true);
                 }
-                return;
+                return false;
+            default:
+                jg5 jg5Var = (jg5) obj;
+                if (motionEvent.getActionMasked() == 0) {
+                    mf5 mf5Var2 = jg5Var.Q4;
+                    if (mf5Var2 != null && mf5Var2.isShowing()) {
+                        View contentView2 = jg5Var.Q4.getContentView();
+                        contentView2.getLocationInWindow(iArr);
+                        int i2 = iArr[0];
+                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            jg5Var.Q4.dismiss();
+                        }
+                    }
+                } else if (motionEvent.getActionMasked() == 4 && (mf5Var = jg5Var.Q4) != null && mf5Var.isShowing()) {
+                    jg5Var.Q4.dismiss();
+                }
+                return false;
         }
+    }
+
+    public wq1(zv1 zv1Var, Rect rect) {
+        this.a = (byte) 0;
+        this.d = zv1Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 }

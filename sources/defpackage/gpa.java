@@ -1,91 +1,47 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class gpa implements Iterator, v03 {
-    public byte a;
-    public Object b;
-    public v03 c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class gpa extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final tpa c;
 
-    public final RuntimeException a() {
-        byte b = this.a;
-        if (b != 4) {
-            if (b != 5) {
-                return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
-            }
-            return new IllegalStateException("Iterator has failed.");
-        }
-        return new NoSuchElementException();
-    }
-
-    public final void c(Object obj, bu9 bu9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = bu9Var;
+    public gpa(tpa tpaVar) {
+        this.c = tpaVar;
     }
 
     @Override
-    public final i13 getContext() {
-        return o84.a;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float M = bm.M(25.0f);
+        tpa tpaVar = this.c;
+        float min = Math.min(bounds.top, tpaVar.n1 - tpaVar.h1.getY());
+        int u0 = p0c.u0(p0c.b5, tpaVar.H0);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        this.b.rewind();
+        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.drawPath(this.b, paint);
+        canvas.restore();
     }
 
     @Override
-    public final boolean hasNext() {
-        byte b;
-        while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
-            }
-            this.a = (byte) 5;
-            v03 v03Var = this.c;
-            v03Var.getClass();
-            this.c = null;
-            v03Var.resumeWith(fsc.a);
-        }
-        if (b != 1) {
-            if (b == 2 || b == 3) {
-                return true;
-            }
-            if (b == 4) {
-                return false;
-            }
-            throw a();
-        }
-        throw null;
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b != 0 && b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    this.a = (byte) 0;
-                    Object obj = this.b;
-                    this.b = null;
-                    return obj;
-                }
-                throw a();
-            }
-            this.a = (byte) 1;
-            throw null;
-        } else if (hasNext()) {
-            return next();
-        } else {
-            wd5.o();
-            return null;
-        }
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        wjf.b(obj);
-        this.a = (byte) 4;
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

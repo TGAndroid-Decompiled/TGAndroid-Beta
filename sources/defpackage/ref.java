@@ -1,17 +1,15 @@
 package defpackage;
-public final class ref implements j58 {
-    public static final ref a = new Object();
+public abstract class ref {
+    public static final vef a;
+    public static final vef b;
 
     static {
-        cyb.w(cyb.n(i8e.class, new d6e(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+        vef vefVar = null;
+        try {
+            vefVar = (vef) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = vefVar;
+        b = new Object();
     }
 }

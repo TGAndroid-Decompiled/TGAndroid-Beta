@@ -1,46 +1,47 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
-public final class qr8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final byte b;
-    public final PhotoViewer c;
+import org.telegram.messenger.ImageReceiver;
+public final class qr8 extends mr8 {
+    public final xv6 b;
+    public final oia c;
 
-    public qr8(PhotoViewer photoViewer, int i, byte b) {
-        this.a = b;
-        this.c = photoViewer;
-        this.b = i;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        byte b2 = this.b;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 0:
-                rr8 rr8Var = photoViewer.R1;
-                rr8Var.e.setVisibility(0);
-                FrameLayout frameLayout = rr8Var.r;
-                frameLayout.setVisibility(0);
-                frameLayout.setTranslationY(cm.M(18.0f));
-                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
-                i83 i83Var = i83.h;
-                wz8.u(translationY, i83Var, 320L);
-                rr8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(i83Var).setDuration(320L).start();
-                photoViewer.w4 = b2;
-                photoViewer.s6 = null;
-                photoViewer.q6 = -1;
-                return;
-            default:
-                photoViewer.w4 = b2;
-                photoViewer.s6 = null;
-                photoViewer.q6 = -1;
-                return;
+    public qr8(oia oiaVar) {
+        gu5 gu5Var;
+        this.c = oiaVar;
+        xv6 xv6Var = oiaVar.y;
+        this.b = xv6Var;
+        this.a.o0(bm.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.m0(0, 0, true);
+        String str = xv6Var.g;
+        int i = xv6Var.C;
+        if (str != null) {
+            gu5Var = gu5.g(str);
+        } else {
+            String str2 = xv6Var.c;
+            if (str2 != null) {
+                gu5Var = gu5.g(str2);
+            } else if (xv6Var.I != null) {
+                if (xv6Var.b && !xv6Var.d()) {
+                    StringBuilder m = nu9.m(i, "vthumb://", ":");
+                    m.append(xv6Var.I);
+                    gu5Var = gu5.g(m.toString());
+                } else {
+                    StringBuilder m2 = nu9.m(i, "thumb://", ":");
+                    m2.append(xv6Var.I);
+                    gu5Var = gu5.g(m2.toString());
+                    imageReceiver.m0(xv6Var.J, xv6Var.K, true);
+                }
+            } else {
+                imageReceiver.f();
+                gu5Var = null;
+            }
+        }
+        gu5 gu5Var2 = gu5Var;
+        if (gu5Var2 != null) {
+            imageReceiver.b0(gu5Var2, null, null, null, null, 0);
+        } else {
+            imageReceiver.f();
         }
     }
 }

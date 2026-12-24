@@ -1,6 +1,8 @@
 package defpackage;
-
-import java.io.Serializable;
 public interface wvc {
-    void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2);
+    void a(int i);
+
+    void b(float f, int i, int i2);
+
+    void c(int i);
 }

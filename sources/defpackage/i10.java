@@ -1,25 +1,66 @@
 package defpackage;
 
-import android.media.AudioDeviceCallback;
-import android.media.AudioDeviceInfo;
-public final class i10 extends AudioDeviceCallback {
-    public final k10 a;
+import android.media.AudioManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+public final class i10 implements AudioManager.OnAudioFocusChangeListener {
+    public final byte a;
+    public final Object b;
 
-    public i10(k10 k10Var) {
-        this.a = k10Var;
+    public i10(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
-        this.a.o();
-    }
-
-    @Override
-    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
-        k10 k10Var = this.a;
-        if (ovc.m(audioDeviceInfoArr, (AudioDeviceInfo) k10Var.s)) {
-            k10Var.s = null;
+    public final void onAudioFocusChange(int i) {
+        z00 z00Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                k10 k10Var = (k10) obj;
+                k10Var.getClass();
+                if (i != -3 && i != -2) {
+                    if (i != -1) {
+                        if (i != 1) {
+                            vu8.q(i, "Unknown focus change type: ", "AudioFocusManager");
+                            return;
+                        }
+                        k10Var.b(2);
+                        y94 y94Var = k10Var.c;
+                        if (y94Var != null) {
+                            y94Var.h.b(33, 1, 0).b();
+                            return;
+                        }
+                        return;
+                    }
+                    y94 y94Var2 = k10Var.c;
+                    if (y94Var2 != null) {
+                        y94Var2.h.b(33, -1, 0).b();
+                    }
+                    k10Var.a();
+                    k10Var.b(1);
+                    return;
+                } else if (i != -2 && ((z00Var = k10Var.d) == null || z00Var.a != 1)) {
+                    k10Var.b(4);
+                    return;
+                } else {
+                    y94 y94Var3 = k10Var.c;
+                    if (y94Var3 != null) {
+                        y94Var3.h.b(33, 0, 0).b();
+                    }
+                    k10Var.b(3);
+                    return;
+                }
+            default:
+                MediaController mediaController = (MediaController) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
+                if (i != 1) {
+                    mediaController.W = false;
+                    return;
+                }
+                return;
         }
-        k10Var.o();
     }
 }

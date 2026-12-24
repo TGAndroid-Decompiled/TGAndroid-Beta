@@ -1,151 +1,51 @@
 package defpackage;
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class en5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final gm0 f;
-    public final gm0 g;
-    public boolean h;
-    public byte i;
-    public float d = 0.0f;
-    public float j = 0.0f;
+public final class en5 extends View implements mo4 {
+    public final io a;
 
-    public en5(int i, int i2) {
-        gm0 gm0Var = new gm0(6);
-        this.f = gm0Var;
-        gm0 gm0Var2 = new gm0(8);
-        this.g = gm0Var2;
-        float f = i;
-        gm0Var.a = f;
-        float f2 = i2;
-        gm0Var.b = f2;
-        gm0Var2.a = f;
-        gm0Var2.b = f2;
-        gm0Var.b();
-        gm0Var2.b();
-        int i3 = j6c.Zg;
-        gm0Var.d.setColor(lq2.o(j6c.v0(null, i3, false), 38));
-        gm0Var2.d.setColor(lq2.o(j6c.v0(null, i3, false), 38));
+    public en5(Activity activity) {
+        super(activity);
+        io ioVar = new io(true, true, true);
+        this.a = ioVar;
+        ioVar.n(0.35f, 300L, a73.h);
+        ioVar.u(-1);
+        ioVar.w(bm.M(14.0f));
+        ioVar.s(bm.M(1.4f), bm.M(0.4f), 1275068416);
+        ioVar.b = 1;
+        ioVar.setCallback(this);
+        ioVar.N = bm.q.x;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        int i;
-        gm0 gm0Var = this.f;
-        Paint paint = gm0Var.d;
-        if (fk6.e(512)) {
-            float f3 = (this.a * 0.4f) + 0.8f;
-            if (this.e || this.d != 0.0f) {
-                canvas.save();
-                float interpolation = i83.f.getInterpolation(this.d) * f3;
-                canvas.scale(interpolation, interpolation, f, f2);
-                if (!this.h) {
-                    byte b = this.i;
-                    float f4 = this.j;
-                    if (b != 1) {
-                        if (f4 != 1.0f) {
-                            float f5 = f4 + 0.10666667f;
-                            this.j = f5;
-                            if (f5 > 1.0f) {
-                                this.j = 1.0f;
-                            }
-                        }
-                    } else if (f4 != 0.0f) {
-                        float f6 = f4 - 0.10666667f;
-                        this.j = f6;
-                        if (f6 < 0.0f) {
-                            this.j = 0.0f;
-                        }
-                    }
-                    int v0 = j6c.v0(null, j6c.Zg, false);
-                    if (this.i == 2) {
-                        i = j6c.bh;
-                    } else {
-                        i = j6c.Yg;
-                    }
-                    paint.setColor(lq2.o(lq2.f(this.j, v0, j6c.v0(null, i, false)), 38));
-                }
-                gm0Var.e(this.a, 1.0f);
-                gm0Var.a(f, f2, canvas, paint);
-                float f7 = this.a;
-                gm0 gm0Var2 = this.g;
-                gm0Var2.e(f7, 1.0f);
-                gm0Var2.a(f, f2, canvas, paint);
-                canvas.restore();
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
-        }
+    @Override
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        io ioVar = this.a;
+        ioVar.setBounds(0, 0, width, height);
+        ioVar.draw(canvas);
     }
 
-    public final float b() {
-        float interpolation = i83.g.getInterpolation(this.d);
-        return nk4.z(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.N = getMeasuredWidth();
     }
 
-    public final void c(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
+    @Override
+    public void setInvert(float f) {
+        this.a.u(fp2.f(f, -1, -16777216));
     }
 
-    public final void d(int i) {
-        this.h = true;
-        this.f.d.setColor(i);
-    }
-
-    public final void e(View view, boolean z) {
-        if (this.e != z) {
-            view.invalidate();
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        this.e = z;
-    }
-
-    public final void f() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        float f5 = this.d;
-        if (z) {
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                }
-            }
-        } else if (f5 != 0.0f) {
-            float f7 = f5 - 0.045714285f;
-            this.d = f7;
-            if (f7 < 0.0f) {
-                this.d = 0.0f;
-            }
-        }
+        return true;
     }
 }

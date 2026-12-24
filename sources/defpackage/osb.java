@@ -1,11 +1,10 @@
 package defpackage;
 
-import android.app.Activity;
-public final class osb extends uqb {
-    public final qtb H;
+import android.graphics.RectF;
+public final class osb {
+    public final RectF a;
 
-    public osb(qtb qtbVar, Activity activity) {
-        super(activity);
-        this.H = qtbVar;
+    public osb(RectF rectF) {
+        this.a = rectF;
     }
 }

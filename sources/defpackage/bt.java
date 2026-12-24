@@ -1,91 +1,159 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class bt extends oa {
-    public final ct d;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_setGlobalPrivacySettings;
+import org.telegram.ui.ActionBar.e;
+public final class bt extends e implements tw7 {
+    public bi9 a;
+    public at b;
+    public boolean c;
+    public TLRPC.GlobalPrivacySettings d;
+    public int e;
+    public final ArrayList f;
+    public final ArrayList h;
 
-    public bt(ct ctVar) {
-        this.d = ctVar;
+    public bt() {
+        super(null);
+        this.c = false;
+        this.e = -3;
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 
-    @Override
-    public final int b() {
-        return this.d.h.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        ArrayList arrayList = this.d.h;
-        if (i >= 0 && i < arrayList.size()) {
-            return ((at) arrayList.get(i)).a;
+    public final void Z(boolean z) {
+        ArrayList arrayList = this.f;
+        arrayList.clear();
+        ArrayList arrayList2 = this.h;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.add(new zs(0, 0, wi6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new zs(1, 1, wi6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new zs(2, 2, wi6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        if (getMessagesController().T0().size() > 1) {
+            arrayList2.add(new zs(0, 3, wi6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new zs(1, 4, wi6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new zs(2, 5, wi6.N0("ArchiveSettingUnmutedChatsInfo")));
         }
-        return 0;
-    }
-
-    @Override
-    public final void t(co9 co9Var, int i) {
-        boolean z;
-        boolean z2;
-        if (i >= 0 && i < this.d.h.size()) {
-            at atVar = (at) this.d.h.get(i);
-            int i2 = i + 1;
-            int i3 = 0;
-            if (i2 < this.d.h.size() && ((at) this.d.h.get(i2)).a == atVar.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int i4 = co9Var.f;
-            if (i4 == 0) {
-                ((qq5) co9Var.a).setText(atVar.c);
-            } else if (i4 == 2) {
-                r3c r3cVar = (r3c) co9Var.a;
-                if (TextUtils.isEmpty(atVar.c)) {
-                    r3cVar.setFixedSize(12);
-                    r3cVar.setText(null);
-                    return;
-                }
-                r3cVar.setFixedSize(0);
-                r3cVar.setText(atVar.c);
-            } else if (i4 == 1) {
-                f3c f3cVar = (f3c) co9Var.a;
-                byte b = atVar.d;
-                if (b == 1) {
-                    z2 = this.d.d.keep_archived_unmuted;
-                    f3cVar.setCheckBoxIcon(0);
-                } else if (b == 4) {
-                    z2 = this.d.d.keep_archived_folders;
-                    f3cVar.setCheckBoxIcon(0);
-                } else if (b == 7) {
-                    ct ctVar = this.d;
-                    boolean z3 = ctVar.d.archive_and_mute_new_noncontact_peers;
-                    if (!ctVar.getUserConfig().p() && !this.d.getMessagesController().q4.V0.f) {
-                        i3 = 2131232543;
-                    }
-                    f3cVar.setCheckBoxIcon(i3);
-                    z2 = z3;
-                } else {
-                    return;
-                }
-                f3cVar.f(atVar.c, z2, z);
-            }
+        arrayList2.add(new zs(0, 6, wi6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new zs(1, 7, wi6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new zs(2, 8, wi6.N0("ArchiveAndMuteInfo")));
+        at atVar = this.b;
+        if (atVar == null) {
+            return;
         }
-    }
-
-    @Override
-    public final co9 x(ViewGroup viewGroup, int i) {
-        View r3cVar;
-        ct ctVar = this.d;
-        if (i == 0) {
-            r3cVar = new qq5(ctVar.getParentActivity());
-        } else if (i == 1) {
-            r3cVar = new f3c(ctVar.getParentActivity());
+        if (z) {
+            atVar.E(arrayList, arrayList2);
         } else {
-            r3cVar = new r3c(ctVar.getParentActivity());
+            atVar.f();
         }
-        return new co9(r3cVar);
+    }
+
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231248);
+        this.simpleActionBar.setTitle(wi6.M0(2131754128, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        bi9 bi9Var = new bi9(context, null);
+        this.a = bi9Var;
+        bi9Var.z1();
+        this.a.setLayoutManager(new ys((byte) 0, 1, false));
+        this.a.setVerticalScrollBarEnabled(false);
+        this.a.setSectionsDrawBackground(true);
+        this.a.setLayoutAnimation(null);
+        bi9 bi9Var2 = this.a;
+        at atVar = new at(this);
+        this.b = atVar;
+        bi9Var2.setAdapter(atVar);
+        qe3 qe3Var = new qe3();
+        qe3Var.n(350L);
+        qe3Var.o(a73.h);
+        qe3Var.C = false;
+        qe3Var.m = false;
+        this.a.setItemAnimator(qe3Var);
+        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new u(this, (byte) 3));
+        getContactsController().B();
+        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
+        this.d = globalPrivacySettings;
+        if (globalPrivacySettings == null) {
+            this.d = new TLRPC.TL_globalPrivacySettings();
+        }
+        Z(false);
+        return this.fragmentView;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == xw7.m0) {
+            TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
+            this.d = globalPrivacySettings;
+            if (globalPrivacySettings == null) {
+                this.d = new TLRPC.TL_globalPrivacySettings();
+            }
+            if (this.a != null) {
+                for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
+                    View childAt = this.a.getChildAt(i3);
+                    this.a.getClass();
+                    int U = RecyclerView.U(childAt);
+                    if (U >= 0) {
+                        ArrayList arrayList = this.h;
+                        if (U < arrayList.size()) {
+                            byte b = ((zs) arrayList.get(U)).d;
+                            if (b == 1) {
+                                ((kxb) childAt).setChecked(this.d.keep_archived_unmuted);
+                            } else if (b == 4) {
+                                ((kxb) childAt).setChecked(this.d.keep_archived_folders);
+                            } else if (b == 7) {
+                                ((kxb) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
+                            }
+                        }
+                    }
+                }
+            }
+            this.c = false;
+        } else if (i == xw7.P2) {
+            Z(true);
+        }
+    }
+
+    @Override
+    public final bi9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, xw7.m0);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, xw7.m0);
+        super.onFragmentDestroy();
+        if (this.c) {
+            TLMethod_account_setGlobalPrivacySettings tLMethod_account_setGlobalPrivacySettings = new TLMethod_account_setGlobalPrivacySettings();
+            tLMethod_account_setGlobalPrivacySettings.settings = this.d;
+            getConnectionsManager().sendRequest(tLMethod_account_setGlobalPrivacySettings, new eh2((byte) 0));
+            this.c = false;
+        }
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

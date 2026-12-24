@@ -1,51 +1,40 @@
 package defpackage;
-public final class lz {
-    public static final lz j = new lz(0, 0, 0, 0, 0, 0, 0, 0, false);
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
 
-    public lz(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum lz implements Parcelable {
+    PLATFORM("platform"),
+    CROSS_PLATFORM("cross-platform");
+    
+    public static final Parcelable.Creator<lz> CREATOR = new fkd((byte) 26);
+    public final String a;
+
+    lz(String str) {
+        this.a = str;
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("SheetInsets{");
-        sb.append(this.b);
-        sb.append(",");
-        sb.append(this.c);
-        sb.append(",");
-        sb.append(this.d);
-        sb.append(",");
-        sb.append(this.e);
-        sb.append(" nav=");
-        sb.append(this.f);
-        sb.append(" ime=");
-        sb.append(this.g);
-        sb.append(" corners=");
-        sb.append(this.h);
-        sb.append(",");
-        sb.append(this.i);
-        if (this.a) {
-            str = "";
-        } else {
-            str = " none";
+    public static lz a(String str) {
+        lz[] values;
+        for (lz lzVar : values()) {
+            if (str.equals(lzVar.a)) {
+                return lzVar;
+            }
         }
-        return y40.k(sb, str, "}");
+        throw new Exception(ho4.x("Attachment ", str, " not supported"));
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

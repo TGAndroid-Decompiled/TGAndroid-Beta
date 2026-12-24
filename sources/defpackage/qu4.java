@@ -1,24 +1,30 @@
 package defpackage;
-public final class qu4 implements eu4 {
-    public final byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final gyb d;
 
-    public qu4(eu4 eu4Var, i13 i13Var) {
-        this.b = i13Var;
-        this.c = r3e.b(i13Var);
-        this.d = new ok1(eu4Var, null, (byte) 8);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class qu4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ru4 b;
+
+    public qu4(ru4 ru4Var, byte b) {
+        this.a = b;
+        this.b = ru4Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r12, defpackage.v03 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qu4.c(java.lang.Object, v03):java.lang.Object");
-    }
-
-    public qu4(jo9 jo9Var, eu4 eu4Var, xb3 xb3Var) {
-        this.b = jo9Var;
-        this.c = eu4Var;
-        this.d = xb3Var;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ru4 ru4Var = this.b;
+        switch (b) {
+            case 0:
+                xw7.f(ru4Var.r.a).j(ru4Var.f);
+                ru4Var.requestLayout();
+                return;
+            default:
+                ru4Var.d = null;
+                ru4Var.a = null;
+                ru4Var.b = false;
+                return;
+        }
     }
 }

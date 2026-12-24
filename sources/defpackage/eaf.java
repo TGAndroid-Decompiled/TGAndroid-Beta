@@ -1,18 +1,17 @@
 package defpackage;
-public enum eaf {
-    BROADCAST_ACTION_UNSPECIFIED(0),
-    PURCHASES_UPDATED_ACTION(1),
-    LOCAL_PURCHASES_UPDATED_ACTION(2),
-    ALTERNATIVE_BILLING_ACTION(3);
-    
-    public final byte a;
+public final class eaf implements m08 {
+    public static final eaf a = new Object();
 
-    eaf(int i) {
-        this.a = i;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

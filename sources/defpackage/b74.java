@@ -1,31 +1,53 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class b74 {
-    public final TLRPC.StickerSetCovered a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final TLRPC.StickerSet c;
-    public final ArrayList d;
-    public final TLRPC.Document e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class b74 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final e74 b;
 
-    public b74(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
-        TLRPC.Document document = null;
-        this.a = null;
-        this.b = tL_messages_stickerSet;
-        this.c = tL_messages_stickerSet.set;
-        this.d = arrayList;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            document = (TLRPC.Document) arrayList.get(0);
-        }
-        this.e = document;
+    public b74(e74 e74Var, byte b) {
+        this.a = b;
+        this.b = e74Var;
     }
 
-    public b74(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
-        this.a = stickerSetCovered;
-        this.b = null;
-        this.c = stickerSetCovered.set;
-        this.d = arrayList;
-        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        e74 e74Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == e74Var.c0) {
+                    e74Var.c0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                if (animator == e74Var.d0) {
+                    e74Var.d0 = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (animator == e74Var.R) {
+                    e74Var.R = null;
+                    e74Var.Q = 0.0f;
+                    return;
+                }
+                return;
+            case 3:
+                if (animator == e74Var.S) {
+                    e74Var.S = null;
+                    return;
+                }
+                return;
+            default:
+                if (!e74Var.n0) {
+                    bm.F2(e74Var.J);
+                    e74Var.J = null;
+                    return;
+                }
+                return;
+        }
     }
 }

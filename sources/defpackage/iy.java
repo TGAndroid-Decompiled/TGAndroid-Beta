@@ -1,62 +1,120 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Matrix;
-import android.widget.FrameLayout;
-public class iy extends FrameLayout {
-    public final hy a;
-    public float b;
-    public int c;
-    public boolean d;
-    public int e;
-    public final Matrix f;
+import android.content.res.AssetManager;
+import android.net.Uri;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+public final class iy extends ah0 {
+    public final AssetManager a;
+    public Uri b;
+    public InputStream c;
+    public long d;
+    public boolean e;
 
     public iy(Context context) {
-        super(context);
-        this.f = new Matrix();
-        this.c = 0;
-        this.a = new hy(this, (byte) 0);
-    }
-
-    public final void a(float f, int i) {
-        if (this.b != f) {
-            this.b = f;
-            this.e = i;
-            requestLayout();
-        }
-    }
-
-    public float getAspectRatio() {
-        return this.b;
-    }
-
-    public int getResizeMode() {
-        return this.c;
-    }
-
-    public int getVideoRotation() {
-        return this.e;
+        super(false);
+        this.a = context.getAssets();
     }
 
     @Override
-    public void onMeasure(int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iy.onMeasure(int, int):void");
-    }
-
-    public void setDrawingReady(boolean z) {
-        if (this.d == z) {
-            return;
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                InputStream inputStream = this.c;
+                if (inputStream != null) {
+                    inputStream.close();
+                }
+            } catch (IOException e) {
+                throw new aa3(e, 2000);
+            }
+        } finally {
+            this.c = null;
+            if (this.e) {
+                this.e = false;
+                transferEnded();
+            }
         }
-        this.d = z;
     }
 
-    public void setResizeMode(int i) {
-        if (this.c != i) {
-            this.c = i;
-            requestLayout();
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(da3 da3Var) {
+        int i;
+        try {
+            Uri uri = da3Var.a;
+            long j = da3Var.e;
+            this.b = uri;
+            String path = uri.getPath();
+            path.getClass();
+            if (path.startsWith("/android_asset/")) {
+                path = path.substring(15);
+            } else if (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            transferInitializing(da3Var);
+            InputStream open = this.a.open(path, 1);
+            this.c = open;
+            if (open.skip(j) >= j) {
+                long j2 = da3Var.f;
+                if (j2 != -1) {
+                    this.d = j2;
+                } else {
+                    long available = this.c.available();
+                    this.d = available;
+                    if (available == 2147483647L) {
+                        this.d = -1L;
+                    }
+                }
+                this.e = true;
+                transferStarted(da3Var);
+                return this.d;
+            }
+            throw new aa3((Exception) null, 2008);
+        } catch (hy e) {
+            throw e;
+        } catch (IOException e2) {
+            if (e2 instanceof FileNotFoundException) {
+                i = 2005;
+            } else {
+                i = 2000;
+            }
+            throw new aa3(e2, i);
         }
     }
 
-    public void setAspectRatioListener(gy gyVar) {
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.d;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new aa3(e, 2000);
+                }
+            }
+            InputStream inputStream = this.c;
+            String str = spc.a;
+            int read = inputStream.read(bArr, i, i2);
+            if (read != -1) {
+                long j2 = this.d;
+                if (j2 != -1) {
+                    this.d = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+        }
+        return -1;
     }
 }

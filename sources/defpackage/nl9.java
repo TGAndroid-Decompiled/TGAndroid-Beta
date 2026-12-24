@@ -1,19 +1,29 @@
 package defpackage;
+public final class nl9 {
+    public static final nl9 c = new nl9(0, false);
+    public final byte a;
+    public final boolean b;
 
-import android.content.Context;
-import android.view.View;
-public final class nl9 extends yqc {
-    public static final int b = 0;
-
-    static {
-        yqc.h(new yqc());
+    public nl9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        js4 js4Var = new js4(context, null);
-        js4Var.setViewType(16);
-        js4Var.setMinimumHeight(cm.M(48.0f));
-        return js4Var;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && nl9.class == obj.getClass()) {
+                nl9 nl9Var = (nl9) obj;
+                if (this.a == nl9Var.a && this.b == nl9Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

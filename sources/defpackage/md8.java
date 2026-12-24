@@ -1,45 +1,36 @@
 package defpackage;
+public final class md8 implements cqc {
+    public final byte a;
+    public final oe8 b;
 
-import java.io.IOException;
-public class md8 extends IOException {
-    public final boolean a;
-    public final byte b;
-
-    public md8(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
-    }
-
-    public static md8 a(String str, Exception exc) {
-        return new md8(str, exc, true, 1);
-    }
-
-    public static md8 b(String str, Exception exc) {
-        return new md8(str, exc, true, 4);
-    }
-
-    public static md8 c(String str) {
-        return new md8(str, null, true, 8);
-    }
-
-    public static md8 d(String str) {
-        return new md8(str, null, false, 1);
+    public md8(oe8 oe8Var, byte b) {
+        this.a = b;
+        this.b = oe8Var;
     }
 
     @Override
-    public String getMessage() {
-        String str;
-        String message = super.getMessage();
-        if (message != null) {
-            str = message.concat(" ");
-        } else {
-            str = "";
+    public final void a(Object obj) {
+        byte b = this.a;
+        oe8 oe8Var = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                ks1 ks1Var = oe8Var.J;
+                if (ks1Var != null) {
+                    ks1Var.E(num.intValue());
+                    return;
+                }
+                return;
+            default:
+                oe8Var.r = false;
+                oe8Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    oe8Var.B0();
+                    oe8Var.finishFragment();
+                    oe8Var.J0();
+                    return;
+                }
+                return;
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return cyb.h(sb, this.b, "}");
     }
 }

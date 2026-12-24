@@ -1,89 +1,151 @@
 package defpackage;
-public final class qqa {
-    public static final pqa Companion = new Object();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
 
-    public qqa(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 == (i & 31)) {
-            this.a = bool;
-            this.b = d;
-            this.c = num;
-            this.d = num2;
-            this.e = l;
-            return;
-        }
-        jif.a(i, 31, oqa.a.d());
-        throw null;
+import android.os.Bundle;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class qqa implements Runnable {
+    public final byte a;
+    public final kua b;
+
+    public qqa(kua kuaVar, byte b) {
+        this.a = b;
+        this.b = kuaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof qqa)) {
-            return false;
-        }
-        qqa qqaVar = (qqa) obj;
-        if (j36.a(this.a, qqaVar.a) && j36.a(this.b, qqaVar.b) && j36.a(this.c, qqaVar.c) && j36.a(this.d, qqaVar.d) && j36.a(this.e, qqaVar.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
+    @Override
+    public final void run() {
+        tra traVar;
+        byte b = this.a;
         int i = 0;
-        Boolean bool = this.a;
-        if (bool == null) {
-            hashCode = 0;
-        } else {
-            hashCode = bool.hashCode();
+        kua kuaVar = this.b;
+        switch (b) {
+            case 0:
+                kuaVar.b2 = (int) kuaVar.D0.c(kua.i2);
+                kuaVar.n();
+                if (kuaVar.L != null) {
+                    kuaVar.J1();
+                }
+                gta[] gtaVarArr = kuaVar.V;
+                if (gtaVarArr != null) {
+                    for (gta gtaVar : gtaVarArr) {
+                        if (gtaVar != null) {
+                            int paddingTop = gtaVar.h.getPaddingTop();
+                            tra traVar2 = gtaVar.h;
+                            int paddingLeft = traVar2.getPaddingLeft();
+                            int U = kuaVar.U(gtaVar.y);
+                            int paddingRight = gtaVar.h.getPaddingRight();
+                            tra traVar3 = gtaVar.h;
+                            int T = kuaVar.T(kuaVar.y0());
+                            traVar3.i3 = T;
+                            traVar2.setPadding(paddingLeft, U, paddingRight, T);
+                            bm.K(gtaVar.h, new tqa(gtaVar, paddingTop - gtaVar.h.getPaddingTop(), (byte) 0));
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                kuaVar.setVisibleHeight(kuaVar.A1);
+                return;
+            case 2:
+                dk.P(kuaVar.getContext(), kuaVar.h1, kuaVar.r1, new rqa(kuaVar));
+                return;
+            case 3:
+                Bundle j = j47.j(2, "type");
+                j.putLong("dialog_id", -kuaVar.T0.id);
+                bu6 bu6Var = new bu6(j, null);
+                bu6Var.c = kuaVar.T0;
+                kuaVar.h1.presentFragment(bu6Var);
+                return;
+            case 4:
+                e eVar = kuaVar.h1;
+                xnb D = xnb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
+                long j2 = kuaVar.Z0;
+                String currentLang = kuaVar.K.getCurrentLang();
+                D.w0 = j2;
+                D.x0 = currentLang;
+                D.R(null);
+                D.w0 = j2;
+                D.x0 = currentLang;
+                return;
+            case 5:
+                kuaVar.K.f();
+                return;
+            case 6:
+                lra lraVar = kuaVar.K;
+                if (lraVar.d()) {
+                    lraVar.h();
+                    return;
+                } else {
+                    lraVar.f();
+                    return;
+                }
+            case 7:
+                lra lraVar2 = kuaVar.K;
+                lraVar2.b(lraVar2.getCurrentLang());
+                return;
+            case 8:
+                e eVar2 = kuaVar.h1;
+                eVar2.getMessagesController().e5(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", eVar2.getUserConfig().e());
+                eVar2.presentFragment(new zv1(bundle), true);
+                return;
+            case 9:
+                e eVar3 = kuaVar.h1;
+                try {
+                    uz6 mediaDataController = eVar3.getMediaDataController();
+                    long e = eVar3.getUserConfig().e();
+                    Pattern pattern = uz6.U1;
+                    mediaDataController.A0(e, 0, null);
+                    return;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
+            case 10:
+                e eVar4 = kuaVar.h1;
+                TLRPC.User f = eVar4.getUserConfig().f();
+                dk.r(eVar4, false, null, f, false, true, false, true, new n2a(kuaVar, f, (byte) 7));
+                return;
+            case 11:
+                mra mraVar = kuaVar.L;
+                mraVar.getClass();
+                mraVar.i(new g49(mraVar, (byte) 1), null);
+                return;
+            case 12:
+                kuaVar.L.setReordering(true);
+                return;
+            case 13:
+                break;
+            case 14:
+                kuaVar.r1(false);
+                dxa dxaVar = kuaVar.f;
+                if (dxaVar != null) {
+                    dxaVar.w(true);
+                } else {
+                    kuaVar.e.r(true);
+                }
+                kuaVar.Q0 = 0;
+                return;
+            default:
+                kuaVar.j0();
+                return;
         }
-        int i2 = hashCode * 31;
-        Double d = this.b;
-        if (d == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = d.hashCode();
+        while (true) {
+            gta[] gtaVarArr2 = kuaVar.V;
+            if (i < gtaVarArr2.length) {
+                gta gtaVar2 = gtaVarArr2[i];
+                if (gtaVar2 == null || (traVar = gtaVar2.h) == null || !traVar.g0()) {
+                    i++;
+                } else {
+                    return;
+                }
+            } else {
+                kuaVar.G1();
+                return;
+            }
         }
-        int i3 = (i2 + hashCode2) * 31;
-        Integer num = this.c;
-        if (num == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = num.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = num2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Long l = this.e;
-        if (l != null) {
-            i = l.hashCode();
-        }
-        return i5 + i;
-    }
-
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public qqa(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
     }
 }

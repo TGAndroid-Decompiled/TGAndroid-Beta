@@ -1,29 +1,25 @@
 package defpackage;
 
 import android.content.Context;
-public final class vya extends j0b {
-    public final m0b K;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class vya extends FrameLayout {
+    public final rya a;
+    public final View b;
 
-    public vya(m0b m0bVar, Context context) {
-        super(m0bVar, context, 0, true);
-        this.K = m0bVar;
+    public vya(Context context, k0c k0cVar) {
+        super(context);
+        View view = new View(context);
+        this.b = view;
+        addView(view, n6f.o(-1, -1));
+        r1c.h(p0c.b5, k0cVar, view);
+        rya ryaVar = new rya(context, k0cVar);
+        this.a = ryaVar;
+        addView(ryaVar, n6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        r1c.Z(this, getContext(), 2131231239, p0c.V6);
     }
 
-    @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        m0b m0bVar = this.K;
-        hza P = m0bVar.P(9);
-        if (P != null) {
-            dya dyaVar = P.r;
-            onb onbVar = this.s;
-            if (onbVar != null && (onbVar.k() || (m0bVar.e0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            dyaVar.e(z, true);
-        }
+    public void setCallBack(qya qyaVar) {
+        this.a.setCallback(qyaVar);
     }
 }

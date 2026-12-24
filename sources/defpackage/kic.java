@@ -1,113 +1,115 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class kic extends b66 {
-    public boolean e;
-    public final lic f;
+public final class kic extends View {
+    public final cd9 a;
+    public final io b;
+    public final Paint c;
+    public final Paint d;
+    public final b61 e;
+    public boolean f;
+    public final gn h;
 
-    public kic(lic licVar) {
-        this.f = licVar;
+    public kic(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new b61(this);
+        a73 a73Var = a73.h;
+        this.h = new gn(this, 0L, 240L, a73Var);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.O(2.66f));
+        paint.setShadowLayer(bm.O(3.0f), 0.0f, bm.M(1.66f), 805306368);
+        paint2.setColor(855638016);
+        cd9 cd9Var = new cd9(2131624045, bm.M(48.0f), bm.M(48.0f), true, null);
+        this.a = cd9Var;
+        cd9Var.N(this);
+        cd9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        cd9Var.h = true;
+        cd9Var.L(0);
+        cd9Var.F(true);
+        cd9Var.start();
+        io ioVar = new io(true, true, false);
+        this.b = ioVar;
+        ioVar.n(0.3f, 250L, a73Var);
+        ioVar.N = bm.q.x;
+        ioVar.w(bm.M(14.0f));
+        ioVar.u(-1);
+        ioVar.s(bm.O(1.33f), bm.M(1.0f), 1073741824);
+        ioVar.t(wi6.M0(2131743422, null), true, true);
+        ioVar.b = 17;
     }
 
-    @Override
-    public final void a(RecyclerView recyclerView, co9 co9Var) {
-        super.a(recyclerView, co9Var);
-        co9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, co9 co9Var) {
-        lic licVar = this.f;
-        ArrayList arrayList = licVar.b;
-        int m = b66.m(0, 0);
-        int b = co9Var.b();
-        if (b >= 0 && b < arrayList.size() && ((eic) arrayList.get(b)).c != null && dg2.y(15, licVar.e())) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((eic) arrayList.get(b)).c;
-            if (licVar.e0.isEmpty()) {
-                View view = co9Var.a;
-                if ((view instanceof iic) && tL_forumTopic.id == 1) {
-                    this.e = true;
-                    ((iic) view).setSliding(true);
-                    return b66.m(0, 4);
-                }
-            }
-            if (tL_forumTopic.pinned) {
-                return b66.m(3, 0);
-            }
+    public final void a(boolean z, boolean z2) {
+        int i;
+        this.e.c(z);
+        if (!z && !z2) {
+            i = 2131743422;
+        } else {
+            i = 2131743421;
         }
-        return m;
-    }
-
-    @Override
-    public final boolean l() {
-        return !this.f.e0.isEmpty();
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, co9 co9Var, co9 co9Var2) {
-        int b;
-        lic licVar = this.f;
-        ArrayList arrayList = licVar.b;
-        if (co9Var.f == co9Var2.f && (b = co9Var2.b()) >= 0 && b < arrayList.size() && ((eic) arrayList.get(b)).c != null && ((eic) arrayList.get(b)).c.pinned) {
-            dic dicVar = licVar.r;
-            int b2 = co9Var.b();
-            int b3 = co9Var2.b();
-            lic licVar2 = dicVar.d;
-            ArrayList arrayList2 = licVar2.b;
-            arrayList2.add(b3, (eic) arrayList2.remove(b2));
-            ln9 itemAnimator = licVar2.R.getItemAnimator();
-            aic aicVar = licVar2.M0;
-            if (itemAnimator != aicVar) {
-                licVar2.R.setItemAnimator(aicVar);
-            }
-            dicVar.j(b2, b3);
-            return true;
+        boolean z3 = true;
+        this.b.t(wi6.M0(i, null), true, true);
+        int i2 = 0;
+        if (!z || z2) {
+            z3 = false;
         }
-        return false;
+        this.f = z3;
+        cd9 cd9Var = this.a;
+        if (z3) {
+            if (cd9Var.b0 > 34) {
+                cd9Var.J(0, false, false);
+            }
+            cd9Var.L(33);
+            cd9Var.start();
+        } else {
+            if (z2) {
+                i2 = 66;
+            }
+            cd9Var.L(i2);
+            cd9Var.start();
+        }
+        invalidate();
     }
 
     @Override
-    public final void q(co9 co9Var, int i) {
-        lic licVar = this.f;
-        if (i == 0) {
-            ArrayList arrayList = licVar.b;
-            ArrayList arrayList2 = new ArrayList();
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.TL_forumTopic tL_forumTopic = ((eic) arrayList.get(i2)).c;
-                if (tL_forumTopic != null && tL_forumTopic.pinned) {
-                    arrayList2.add(Integer.valueOf(tL_forumTopic.id));
-                }
-            }
-            licVar.getMessagesController().m4.w(arrayList2, licVar.a);
-            return;
-        }
-        licVar.R.O0(false);
-        co9Var.a.setPressed(true);
+    public final void dispatchDraw(Canvas canvas) {
+        float M = bm.M(30.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float e = (this.h.e(this.f) * bm.M(3.0f)) + M;
+        canvas.drawCircle(width, height, e, this.d);
+        canvas.drawCircle(width, height, e, this.c);
+        float M2 = bm.M(48.0f) / 2.0f;
+        cd9 cd9Var = this.a;
+        cd9Var.setBounds((int) (width - M2), (int) (height - M2), (int) (width + M2), (int) (M2 + height));
+        cd9Var.draw(canvas);
+        int width2 = getWidth();
+        int height2 = getHeight();
+        io ioVar = this.b;
+        ioVar.setBounds(0, (int) (height + M + bm.M(7.0f)), width2, height2);
+        ioVar.draw(canvas);
     }
 
     @Override
-    public final void r(co9 co9Var) {
-        if (co9Var != null) {
-            iic iicVar = (iic) co9Var.a;
-            TLRPC.TL_forumTopic tL_forumTopic = iicVar.Q;
-            lic licVar = this.f;
-            if (tL_forumTopic != null) {
-                khc khcVar = licVar.getMessagesController().m4;
-                long j = licVar.a;
-                TLRPC.TL_forumTopic tL_forumTopic2 = iicVar.Q;
-                khcVar.A(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
-            }
-            licVar.g1 = iicVar;
-            int i = jic.s3;
-            licVar.R.I1(!iicVar.Q.hidden, iicVar);
-            licVar.h1(true, true);
-            TLRPC.TL_forumTopic tL_forumTopic3 = iicVar.f5;
-            if (tL_forumTopic3 != null) {
-                iicVar.setTopicIcon(tL_forumTopic3);
-            }
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(i, bm.M(120.0f));
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b && !super.verifyDrawable(drawable)) {
+            return false;
         }
+        return true;
     }
 }

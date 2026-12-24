@@ -1,28 +1,53 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qv6 implements RequestDelegate {
+public final class qv6 implements Runnable {
     public final byte a;
-    public final fw6 b;
+    public final sv6 b;
+    public final int c;
 
-    public qv6(fw6 fw6Var, byte b) {
+    public qv6(sv6 sv6Var, int i, byte b) {
         this.a = b;
-        this.b = fw6Var;
+        this.b = sv6Var;
+        this.c = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        fw6 fw6Var = this.b;
+        int i = this.c;
+        sv6 sv6Var = this.b;
         switch (b) {
             case 0:
-                cm.f3(new ps6(fw6Var, tL_error, (byte) 8));
-                return;
+                try {
+                    sv6Var.b.o(i);
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            case 1:
+                try {
+                    sv6Var.b.o(i);
+                    return;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    sv6Var.b.o(i);
+                    return;
+                } catch (Exception e3) {
+                    zf4.g(e3, true);
+                    return;
+                }
             default:
-                cm.f3(new pv6(fw6Var, tL_error, tLObject, (byte) 1));
-                return;
+                try {
+                    sv6Var.b.o(i);
+                    return;
+                } catch (Exception e4) {
+                    zf4.g(e4, true);
+                    return;
+                }
         }
     }
 }

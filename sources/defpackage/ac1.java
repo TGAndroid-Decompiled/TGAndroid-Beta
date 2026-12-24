@@ -1,54 +1,38 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-public final class ac1 implements uj6 {
-    public final WeakReference a;
-    public final zb1 b = new zb1(this);
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.camera.CameraView;
+import org.webrtc.SurfaceTextureHelper;
+public final class ac1 implements SurfaceTexture.OnFrameAvailableListener {
+    public final byte a;
+    public final Object b;
 
-    public ac1(yb1 yb1Var) {
-        this.a = new WeakReference(yb1Var);
+    public ac1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        yb1 yb1Var = (yb1) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (cancel && yb1Var != null) {
-            yb1Var.a = null;
-            yb1Var.b = null;
-            yb1Var.c.k(null);
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                CameraView.CameraGLThread.c((CameraView.CameraGLThread) obj, surfaceTexture);
+                return;
+            case 1:
+                ((oj4) obj).b(false, true, true);
+                return;
+            case 2:
+                i0a i0aVar = (i0a) obj;
+                synchronized (i0aVar.b) {
+                    i0aVar.m = true;
+                    i0aVar.b.notifyAll();
+                }
+                return;
+            default:
+                SurfaceTextureHelper.d((SurfaceTextureHelper) obj, surfaceTexture);
+                return;
         }
-        return cancel;
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof u3;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
     }
 }

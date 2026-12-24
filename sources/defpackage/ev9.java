@@ -1,10 +1,51 @@
 package defpackage;
-public interface ev9 {
-    boolean a(int i, int i2);
 
-    void b();
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class ev9 extends wu9 {
+    public final Paint Z;
 
-    yv9 getCaptionEditText();
+    public ev9(aw9 aw9Var, Rect rect, int i) {
+        super(aw9Var, rect, i);
+        this.Z = new Paint(1);
+    }
 
-    mm0 getRow();
+    @Override
+    public final int J() {
+        Rect rect = this.b;
+        return bm.M(12.0f) + rect.top + rect.bottom;
+    }
+
+    @Override
+    public final int L() {
+        return bm.M(32.0f);
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        aw9 aw9Var = this.a;
+        int i2 = aw9Var.C;
+        int i3 = aw9Var.S;
+        int i4 = i2 + i3 + aw9Var.T;
+        Rect rect = this.b;
+        int i5 = rect.left;
+        int i6 = (i4 - i5) - rect.right;
+        int i7 = i6 / 2;
+        float f = (((i6 - i7) / 2.0f) - i3) + i5;
+        float M = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
+        if (aw9Var.D()) {
+            i = p0c.fl;
+        } else {
+            i = p0c.el;
+        }
+        int u0 = p0c.u0(i, aw9Var.D);
+        Paint paint = this.Z;
+        paint.setColor(u0);
+        RectF rectF = bm.P;
+        rectF.set(f, M, i7 + f, bm.M(1.0f) + M);
+        canvas.drawRoundRect(rectF, bm.M(0.5f), bm.M(0.5f), paint);
+    }
 }

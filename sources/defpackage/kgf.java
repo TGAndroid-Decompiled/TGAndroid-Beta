@@ -1,24 +1,28 @@
 package defpackage;
-public enum kgf implements aae {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
 
-    kgf(int i) {
-        this.a = i;
+import java.util.concurrent.Callable;
+public final class kgf implements Callable {
+    public final byte a;
+    public final pua b;
+
+    public kgf(pua puaVar, byte b) {
+        this.a = b;
+        this.b = puaVar;
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
+        }
     }
 }

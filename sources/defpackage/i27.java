@@ -1,63 +1,117 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class i27 implements Runnable {
-    public final byte a;
-    public final l47 b;
-    public final TLRPC.messages_Messages c;
-    public final boolean d;
-    public final long e;
-    public final ArrayList f;
-    public final int h;
-    public final int n;
-    public final boolean r;
-    public final int s;
-    public final int w;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+public final class i27 implements IBinder.DeathRecipient {
+    public final fw6 a = new fw6(this);
+    public hd3 b;
+    public gw6 c;
+    public final byte d;
+    public final dq e;
 
-    public i27(l47 l47Var, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
-        this.a = b;
-        this.b = l47Var;
-        this.c = messages_messages;
-        this.d = i;
-        this.e = j;
-        this.f = arrayList;
-        this.h = i2;
-        this.n = i3;
-        this.r = z;
-        this.s = i4;
-        this.w = i5;
+    public i27(dq dqVar, byte b) {
+        this.d = b;
+        this.e = dqVar;
+    }
+
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        MediaDescriptionCompat mediaDescriptionCompat = null;
+        dq dqVar = this.e;
+        switch (b) {
+            case 0:
+                l27 l27Var = (l27) dqVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
+                }
+                l27Var.m0 = mediaDescriptionCompat;
+                l27Var.r();
+                l27Var.q(false);
+                return;
+            default:
+                g37 g37Var = (g37) dqVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
+                }
+                g37Var.c0 = mediaDescriptionCompat;
+                g37Var.f();
+                g37Var.k();
+                return;
+        }
+    }
+
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                l27 l27Var = (l27) this.e;
+                l27Var.l0 = playbackStateCompat;
+                l27Var.q(false);
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        switch (this.a) {
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        dq dqVar = this.e;
+        switch (b) {
             case 0:
-                cm.f3(new i27(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+                l27 l27Var = (l27) dqVar;
+                xq4 xq4Var = l27Var.j0;
+                if (xq4Var != null) {
+                    xq4Var.o0(l27Var.k0);
+                    l27Var.j0 = null;
+                    return;
+                }
                 return;
             default:
-                TLRPC.messages_Messages messages_messages = this.c;
-                int i = messages_messages.count;
-                l47 l47Var = this.b;
-                ep7 messagesController = l47Var.getMessagesController();
-                ArrayList<TLRPC.User> arrayList = messages_messages.users;
-                boolean z2 = this.d;
-                messagesController.k4(arrayList, z2);
-                l47Var.getMessagesController().d4(messages_messages.chats, z2);
-                v18 notificationCenter = l47Var.getNotificationCenter();
-                Long valueOf = Long.valueOf(this.e);
-                Integer valueOf2 = Integer.valueOf(i);
-                Integer valueOf3 = Integer.valueOf(this.h);
-                Integer valueOf4 = Integer.valueOf(this.n);
-                Boolean valueOf5 = Boolean.valueOf(this.r);
-                if (this.s != 0) {
-                    z = true;
-                } else {
-                    z = false;
+                g37 g37Var = (g37) dqVar;
+                xq4 xq4Var2 = g37Var.a0;
+                if (xq4Var2 != null) {
+                    xq4Var2.o0(g37Var.b0);
+                    g37Var.a0 = null;
+                    return;
                 }
-                notificationCenter.k(35, valueOf, valueOf2, this.f, valueOf3, valueOf4, valueOf5, Boolean.valueOf(z), Integer.valueOf(this.w));
                 return;
         }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        hd3 hd3Var = this.b;
+        if (hd3Var != null) {
+            Message obtainMessage = hd3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler == null) {
+            hd3 hd3Var = this.b;
+            if (hd3Var != null) {
+                hd3Var.b = false;
+                hd3Var.removeCallbacksAndMessages(null);
+                this.b = null;
+                return;
+            }
+            return;
+        }
+        hd3 hd3Var2 = new hd3(this, handler.getLooper());
+        this.b = hd3Var2;
+        hd3Var2.b = true;
+    }
+
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

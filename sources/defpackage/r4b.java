@@ -1,51 +1,54 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.widget.LinearLayout;
-public abstract class r4b extends LinearLayout {
-    public boolean a() {
-        return this instanceof fr6;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_payments_getUniqueStarGift;
+public final class r4b extends ClickableSpan {
+    public final boolean[] a;
+    public final int b;
+    public final Context c;
+    public final k0c d;
+    public final long e;
+    public final String f;
+    public final String h;
+
+    public r4b(boolean[] zArr, int i, Context context, k0c k0cVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = k0cVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
-    public boolean b() {
-        return this instanceof fr6;
+    @Override
+    public final void onClick(View view) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        int i = this.b;
+        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        String str = this.f;
+        if (i2 != 0) {
+            fVar.a(Long.valueOf(j), str);
+            return;
+        }
+        TLMethod_payments_getUniqueStarGift tLMethod_payments_getUniqueStarGift = new TLMethod_payments_getUniqueStarGift();
+        tLMethod_payments_getUniqueStarGift.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getUniqueStarGift, new nwa(fVar, str, (byte) 5));
     }
 
-    public boolean c(boolean z) {
-        return true;
-    }
-
-    public String getHeaderName() {
-        return "";
-    }
-
-    public void d() {
-    }
-
-    public void e() {
-    }
-
-    public void g() {
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void updateColors() {
-    }
-
-    public void h(String str) {
-    }
-
-    public void k(Bundle bundle) {
-    }
-
-    public void l(Bundle bundle) {
-    }
-
-    public void m(Bundle bundle, boolean z) {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

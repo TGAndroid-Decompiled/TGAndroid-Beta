@@ -1,35 +1,68 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public abstract class k60 {
-    public static void a() {
-        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
-        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class k60 extends m60 {
+    public static final Parcelable.Creator<k60> CREATOR = new t0f((byte) 18);
+    public final ste a;
+    public final ste b;
+    public final ste c;
+    public final String[] d;
+
+    public k60(byte[] bArr, byte[] bArr2, byte[] bArr3, String[] strArr) {
+        raf.h(bArr);
+        ste o = ste.o(bArr.length, bArr);
+        raf.h(bArr2);
+        ste o2 = ste.o(bArr2.length, bArr2);
+        raf.h(bArr3);
+        ste o3 = ste.o(bArr3.length, bArr3);
+        this.a = o;
+        this.b = o2;
+        this.c = o3;
+        raf.h(strArr);
+        this.d = strArr;
     }
 
-    public static ArrayList b() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
-        int i = sharedPreferences.getInt("count", 0);
-        if (i == 0) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < i; i2++) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
-                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
-                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
-                }
-            } catch (Exception e) {
-                pj4.g(e, true);
+    public final org.json.JSONObject b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k60.b():org.json.JSONObject");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof k60) {
+            k60 k60Var = (k60) obj;
+            if (o9f.a(this.a, k60Var.a) && o9f.a(this.b, k60Var.b) && o9f.a(this.c, k60Var.c)) {
+                return true;
             }
+            return false;
         }
-        return arrayList;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(Arrays.hashCode(new Object[]{this.a})), Integer.valueOf(Arrays.hashCode(new Object[]{this.b})), Integer.valueOf(Arrays.hashCode(new Object[]{this.c}))});
+    }
+
+    public final String toString() {
+        on9 on9Var = new on9(getClass().getSimpleName(), (byte) 29);
+        xpe xpeVar = oqe.d;
+        byte[] p = this.a.p();
+        on9Var.O(xpeVar.c(p.length, p), "keyHandle");
+        byte[] p2 = this.b.p();
+        on9Var.O(xpeVar.c(p2.length, p2), "clientDataJSON");
+        byte[] p3 = this.c.p();
+        on9Var.O(xpeVar.c(p3.length, p3), "attestationObject");
+        on9Var.O(Arrays.toString(this.d), "transports");
+        return on9Var.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.c(parcel, 2, this.a.p());
+        ucf.c(parcel, 3, this.b.p());
+        ucf.c(parcel, 4, this.c.p());
+        ucf.m(parcel, 5, this.d);
+        ucf.s(parcel, r);
     }
 }

@@ -1,11 +1,11 @@
 package defpackage;
 public final class y3 implements Runnable {
-    public final nt9 a;
-    public final uj6 b;
+    public final mo9 a;
+    public final cf6 b;
 
-    public y3(nt9 nt9Var, uj6 uj6Var) {
-        this.a = nt9Var;
-        this.b = uj6Var;
+    public y3(mo9 mo9Var, cf6 cf6Var) {
+        this.a = mo9Var;
+        this.b = cf6Var;
     }
 
     @Override

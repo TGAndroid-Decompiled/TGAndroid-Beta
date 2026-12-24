@@ -1,22 +1,60 @@
 package defpackage;
-public interface x57 extends ipa {
-    long c(long j);
 
-    long e(id4[] id4VarArr, boolean[] zArr, o9a[] o9aVarArr, boolean[] zArr2, long j);
+import j$.util.Objects;
+public final class x57 implements f47 {
+    public final a67 a;
 
-    void h();
+    public x57(a67 a67Var) {
+        this.a = a67Var;
+    }
 
-    long j(long j, tfa tfaVar);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && obj.getClass() == x57.class) {
+            return Objects.equals(this.a, ((x57) obj).a);
+        }
+        return false;
+    }
 
-    void l();
+    public final int hashCode() {
+        return Objects.hash(this.a);
+    }
 
-    long m(long j);
+    @Override
+    public final void e() {
+    }
 
-    void n(long j);
+    @Override
+    public final void b(int i) {
+    }
 
-    long q();
+    @Override
+    public final void a(int i, lka lkaVar) {
+    }
 
-    void s(w57 w57Var, long j);
+    @Override
+    public final void d(int i, y96 y96Var) {
+    }
 
-    okc t();
+    @Override
+    public final void f(int i, mq8 mq8Var) {
+    }
+
+    @Override
+    public final void g(int i, mla mlaVar) {
+    }
+
+    @Override
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void h(int i, xq8 xq8Var, mq8 mq8Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void i(int i, hla hlaVar, boolean z, boolean z2, int i2) {
+    }
 }

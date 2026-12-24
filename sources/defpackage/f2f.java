@@ -1,10 +1,17 @@
 package defpackage;
-
-import java.util.logging.Logger;
-public abstract class f2f {
-    public static final int a = 0;
+public final class f2f implements m08 {
+    public static final f2f a = new Object();
 
     static {
-        Logger.getLogger(f2f.class.getName());
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

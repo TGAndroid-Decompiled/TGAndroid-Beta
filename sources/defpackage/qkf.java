@@ -1,17 +1,12 @@
 package defpackage;
-public final class qkf implements j58 {
-    public static final qkf a = new Object();
-
-    static {
-        cyb.w(cyb.n(i8e.class, new d6e(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+public abstract class qkf {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
     }
 }

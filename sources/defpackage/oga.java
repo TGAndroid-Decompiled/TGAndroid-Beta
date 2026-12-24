@@ -1,43 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class oga implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.tgnet.TLRPC;
+public final class oga implements Runnable {
     public final byte a;
-    public final iia b;
-    public final boolean c;
+    public final pia b;
+    public final TLRPC.Message c;
+    public final int d;
 
-    public oga(iia iiaVar, boolean z, byte b) {
+    public oga(pia piaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = iiaVar;
-        this.c = z;
+        this.b = piaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        iia iiaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        pia piaVar = this.b;
+        boolean z = true;
         switch (b) {
             case 0:
-                fha fhaVar = iiaVar.l0;
-                vga vgaVar = iiaVar.m0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
+                message.send_state = 2;
+                piaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                piaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
                 }
-                float f = 1.0f - floatValue;
-                fhaVar.setAlpha(f);
-                fhaVar.setTranslationY(cm.M(8.0f) * floatValue);
-                vgaVar.setAlpha(floatValue);
-                vgaVar.setTranslationY(cm.M(8.0f) * f);
-                iiaVar.n0.setAlpha(vgaVar.getAlpha() * floatValue);
+                piaVar.h0(i2, z);
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                iiaVar.n0.setAlpha(iiaVar.m0.getAlpha() * floatValue2);
+                message.send_state = 0;
+                piaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 return;
         }
     }

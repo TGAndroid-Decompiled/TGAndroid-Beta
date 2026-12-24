@@ -1,15 +1,21 @@
 package defpackage;
 
-import android.graphics.Path;
-public class n4c extends Path {
-    private Path a;
-
-    public n4c(Path path) {
-        this.a = path;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class n4c extends c4 {
+    public static final Parcelable.Creator<n4c> CREATOR = new t0f((byte) 23);
+    public long a;
+    public long b;
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        this.a.addRect(f, f2, f3, f4, direction);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        long j = this.a;
+        ucf.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        ucf.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        ucf.s(parcel, r);
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class gve implements j58 {
-    public static final gve a = new Object();
+
+import java.util.logging.Logger;
+public abstract class gve {
+    public static final int a = 0;
 
     static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(gve.class.getName());
     }
 }

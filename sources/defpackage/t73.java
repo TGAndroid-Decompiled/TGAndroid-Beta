@@ -1,57 +1,96 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class t73 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final z73 b;
-    public final float c;
-    public final float[] d;
-    public final float e;
-    public final float f;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class t73 extends FrameLayout implements h0c {
+    public final Drawable a;
+    public final Rect b;
+    public final Paint c;
+    public final int[] d;
+    public final HashMap e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
+    public float s;
+    private final Path w;
+    public final u73 x;
 
-    public t73(z73 z73Var, float f, float[] fArr, float f2, float f3, byte b) {
-        this.a = b;
-        this.b = z73Var;
-        this.c = f;
-        this.d = fArr;
-        this.e = f2;
-        this.f = f3;
+    public t73(u73 u73Var, Context context) {
+        super(context);
+        this.x = u73Var;
+        Rect rect = new Rect();
+        this.b = rect;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new int[4];
+        this.e = new HashMap();
+        this.f = 0.0f;
+        this.h = 0.0f;
+        this.n = 1.0f;
+        this.r = 0.0f;
+        this.s = 0.0f;
+        this.w = new Path();
+        Drawable mutate = context.getDrawable(2131232703).mutate();
+        this.a = mutate;
+        int M = bm.M(7.0f);
+        rect.bottom = M;
+        rect.right = M;
+        rect.top = M;
+        rect.left = M;
+        int i = p0c.Ee;
+        k0c k0cVar = u73Var.t;
+        r1c.x(this, mutate, i, k0cVar, PorterDuff.Mode.MULTIPLY);
+        if (u73Var.z == 2) {
+            paint.setColor(fp2.f(0.13f, -16777216, -1));
+        } else {
+            paint.setColor(p0c.u0(p0c.A8, k0cVar));
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float[] fArr = this.d;
-        float f3 = this.c;
-        z73 z73Var = this.b;
-        switch (b) {
-            case 0:
-                float z = nk4.z(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                float f4 = fArr[0];
-                float f5 = z / f4;
-                fArr[0] = f4 * f5;
-                z73Var.P.f(f5, f2, f);
-                z73Var.r(false);
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f6 = fArr[1];
-                float f7 = (f3 * floatValue) - f6;
-                fArr[1] = f6 + f7;
-                float f8 = fArr[2];
-                float f9 = (f2 * floatValue) - f8;
-                fArr[2] = f8 + f9;
-                x73 x73Var = z73Var.P;
-                float f10 = fArr[0];
-                x73Var.g(f7 * f10, f9 * f10);
-                float f11 = fArr[0];
-                float f12 = (((f - 1.0f) * floatValue) + 1.0f) / f11;
-                fArr[0] = f11 * f12;
-                z73Var.P.f(f12, 0.0f, 0.0f);
-                z73Var.r(false);
-                return;
+    public final void dispatchDraw(android.graphics.Canvas r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t73.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        u73 u73Var = this.x;
+        hf9 hf9Var = u73Var.n;
+        if (u73Var.z != 1 && (hf9Var == null || hf9Var.getDelegate() == null || !hf9Var.getDelegate().B())) {
+            return;
         }
+        u73Var.m.g0.invalidate();
+    }
+
+    @Override
+    public final void onMeasure(int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t73.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void updateColors() {
+        Paint paint;
+        try {
+            u73 u73Var = this.x;
+            if (u73Var.z != 2 && (paint = this.c) != null) {
+                paint.setColor(p0c.u0(p0c.A8, u73Var.t));
+                invalidate();
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

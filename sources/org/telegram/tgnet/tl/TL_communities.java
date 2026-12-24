@@ -3,7 +3,6 @@ package org.telegram.tgnet.tl;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
@@ -111,8 +110,8 @@ public class TL_communities {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.creator_chat_ids = Vector.deserializeLong(inputSerializedData, z);
             this.joined_chat_ids = Vector.deserializeLong(inputSerializedData, z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -148,12 +147,12 @@ public class TL_communities {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.total_count = inputSerializedData.readInt32(z);
-            this.requests = Vector.deserialize(inputSerializedData, new uzb((byte) 14), z);
+            this.requests = Vector.deserialize(inputSerializedData, new aub((byte) 14), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -176,210 +175,6 @@ public class TL_communities {
             }
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_communities_create extends TLMethod<TLRPC.Updates> {
-        public static final int constructor = -1506256404;
-        public String about;
-        public int flags;
-        public boolean hidden;
-        public TLRPC.InputPeer peer;
-        public String title;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-1506256404);
-            int flag = TLObject.setFlag(this.flags, 2, this.hidden);
-            this.flags = flag;
-            if (this.about != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 1, z);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            outputSerializedData.writeString(this.title);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.about);
-            }
-            this.peer.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_communities_getJoinedCommunities extends TLMethod<TLRPC.messages_Chats> {
-        public static final int constructor = -1503401936;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1503401936);
-        }
-
-        @Override
-        public TLRPC.messages_Chats deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.messages_Chats.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_communities_getParticipantJoinedChats extends TLMethod<ParticipantJoinedChats> {
-        public static final int constructor = -125916245;
-        public TLRPC.InputChannel community;
-        public TLRPC.InputPeer participant;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-125916245);
-            this.community.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public ParticipantJoinedChats deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return ParticipantJoinedChats.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_communities_getPeerLinkRequests extends TLMethod<PeerLinkRequests> {
-        public static final int constructor = -1820904636;
-        public TLRPC.InputChannel community;
-        public int limit;
-        public String offset;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1820904636);
-            this.community.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-
-        @Override
-        public PeerLinkRequests deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return PeerLinkRequests.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_communities_toggleAllPeerLinkRequestApproval extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -1075585731;
-        public TLRPC.InputChannel community;
-        public int flags;
-        public boolean reject;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1075585731);
-            int flag = TLObject.setFlag(this.flags, 1, this.reject);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.community.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_communities_toggleCommunityCollapsedInDialogs extends TLMethod<TLRPC.Updates> {
-        public static final int constructor = -681122838;
-        public boolean collapsed;
-        public TLRPC.InputChannel community;
-        public int flags;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-681122838);
-            int flag = TLObject.setFlag(this.flags, 1, this.collapsed);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.community.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_communities_toggleParticipantBanned extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -1721258737;
-        public TLRPC.InputChannel community;
-        public int flags;
-        public TLRPC.InputPeer participant;
-        public boolean unban;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1721258737);
-            int flag = TLObject.setFlag(this.flags, 1, this.unban);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.community.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_communities_togglePeerLink extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = 1936576490;
-        public TLRPC.InputChannel community;
-        public boolean deleted;
-        public int flags;
-        public boolean hidden;
-        public TLRPC.InputPeer peer;
-        public boolean visible;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1936576490);
-            int flag = TLObject.setFlag(this.flags, 1, this.visible);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.hidden);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.deleted);
-            this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            this.community.serializeToStream(outputSerializedData);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_communities_togglePeerLinkRequestApproval extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -1937630808;
-        public TLRPC.InputChannel community;
-        public int flags;
-        public TLRPC.InputPeer peer;
-        public boolean reject;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1937630808);
-            int flag = TLObject.setFlag(this.flags, 1, this.reject);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.community.serializeToStream(outputSerializedData);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

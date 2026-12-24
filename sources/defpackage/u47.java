@@ -1,20 +1,10 @@
 package defpackage;
-public final class u47 {
-    public long a;
-    public long b = Long.MIN_VALUE;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
 
-    public final void a(long j) {
-        boolean z;
-        if (j != Long.MIN_VALUE && j < 0) {
-            z = false;
-        } else {
-            z = true;
-        }
-        nif.f(z);
-        this.b = j;
+import android.content.Context;
+import android.media.session.MediaSession;
+public final class u47 extends s47 {
+    @Override
+    public final MediaSession a(Context context, String str) {
+        return bw1.e(context, str);
     }
 }

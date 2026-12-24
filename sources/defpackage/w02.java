@@ -1,407 +1,161 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.EditText;
-import android.widget.TextView;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.StickersActivity;
-public final class w02 implements j74 {
-    public final ChatActivityEnterView a;
+import org.telegram.ui.Components.FragmentContextView;
+public final class w02 extends jn {
+    public qm0 s;
+    private final Path w;
+    public final RectF x;
+    public FragmentContextView y;
 
-    public w02(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
-    }
-
-    @Override
-    public final boolean A() {
-        return this.a.r4;
-    }
-
-    public final void B(View view, Object obj, String str, Object obj2, boolean z, int i, int i2, p07 p07Var, boolean z2) {
-        k12 k12Var;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        k12 k12Var2 = chatActivityEnterView.J0;
-        zw1 zw1Var = chatActivityEnterView.H3;
-        ow1 ow1Var = chatActivityEnterView.N3;
-        if (ow1Var != null && zw1Var != null && ow1Var.f) {
-            zw1Var.Ac();
-        } else if (d() && i == 0) {
-            ek.I(chatActivityEnterView.G3, zw1Var.a(), new t02(this, view, obj, str, obj2, p07Var, z2), chatActivityEnterView.N4);
-        } else if (chatActivityEnterView.K0 > 0 && !d()) {
-            c12 c12Var = chatActivityEnterView.R3;
-            if (c12Var != null) {
-                if (view != null) {
-                    k12Var = view;
-                } else {
-                    k12Var = k12Var2;
-                }
-                c12Var.N0(k12Var, ((t3b) k12Var2.c).getText(), true);
-            }
-        } else {
-            ek.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new nx1(this, obj, p07Var, z, i, i2, z2, str, obj2));
+    public w02(Context context) {
+        super(context);
+        this.w = new Path();
+        this.x = new RectF();
+        setOrientation(1);
+        qm0 qm0Var = this.s;
+        if (qm0Var != null) {
+            qm0Var.updateColors();
         }
+        p0c.v0(null, p0c.X5, false);
+        invalidate();
     }
 
     @Override
-    public final long a() {
-        return this.a.I3;
-    }
-
-    @Override
-    public final boolean b() {
-        zw1 zw1Var = this.a.H3;
-        if (zw1Var != null && zw1Var.S4()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        v02 v02Var = chatActivityEnterView.S3;
-        if (v02Var != null && !v02Var.L) {
-            v02Var.m1.b(stickerSet, inputStickerSet);
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        FragmentContextView fragmentContextView;
+        int currentStyle;
+        FragmentContextView fragmentContextView2;
+        Canvas canvas2 = canvas;
+        if (getMetadata().c.a == 0.0f) {
             return;
         }
-        e eVar = chatActivityEnterView.H3;
-        if (eVar == null) {
-            eVar = LaunchActivity.Q();
+        qm0 qm0Var = this.s;
+        if (qm0Var != null) {
+            qm0Var.draw(canvas2);
         }
-        e eVar2 = eVar;
-        if (eVar2 != null && chatActivityEnterView.G3 != null) {
-            if (stickerSet != null) {
-                inputStickerSet = new TLRPC.TL_inputStickerSetID();
-                inputStickerSet.access_hash = stickerSet.access_hash;
-                inputStickerSet.id = stickerSet.id;
-            }
-            lmb lmbVar = new lmb(chatActivityEnterView.G3, eVar2, inputStickerSet, null, chatActivityEnterView, chatActivityEnterView.N4);
-            eVar2.showDialog(lmbVar);
-            if (z) {
-                lmbVar.C0();
-            }
-        }
-    }
-
-    @Override
-    public final boolean d() {
-        zw1 zw1Var = this.a.H3;
-        if (zw1Var != null && zw1Var.a8()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-        File file;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        zw1 zw1Var = chatActivityEnterView.H3;
-        if (zw1Var != null) {
-            PhotoViewer.q0().T1(null, zw1Var, zw1Var.Ka);
-            if (obj instanceof TLRPC.Document) {
-                kj4.H(chatActivityEnterView.U);
-                file = kj4.K((TLRPC.Document) obj);
-            } else {
-                file = null;
-            }
-            if (file != null) {
-                File file2 = new File(kj4.A(4), file.getName());
-                if (!file.exists()) {
-                    if (file2.exists()) {
-                        file = file2;
-                    } else {
-                        return;
-                    }
+        FragmentContextView fragmentContextView3 = this.y;
+        ge6 ge6Var = this.c;
+        if (fragmentContextView3 != null && ((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
+            int entriesCount = getEntriesCount();
+            boolean z2 = false;
+            for (int i = 0; i < entriesCount; i++) {
+                de6 i2 = ge6Var.i(i);
+                float paddingTop = getPaddingTop() + i2.b().top;
+                View view = ((in) i2.a).a;
+                float c = i2.c();
+                if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
+                    nc1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
+                    int M = bm.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                    int i3 = -M;
+                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, bm.M(36.0f) + (M << 1) + i3);
+                    capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
+                    canvas2.save();
+                    canvas2.translate(0.0f, paddingTop);
+                    capsuleBlobDrawable.draw(canvas2);
+                    canvas2.restore();
+                    z2 = true;
                 }
-                ArrayList arrayList = new ArrayList();
-                p07 p07Var = new p07(0, file.getAbsolutePath(), 0, false, 0, 0);
-                p07Var.a = null;
-                p07Var.b = true;
-                arrayList.add(p07Var);
-                PhotoViewer.q0().o1(arrayList, 0, 12, false, new u02(this, obj, obj2, p07Var), chatActivityEnterView.H3);
             }
-        }
-    }
-
-    @Override
-    public final int f() {
-        int threadMessageId;
-        threadMessageId = this.a.getThreadMessageId();
-        return threadMessageId;
-    }
-
-    @Override
-    public final void g(epc epcVar) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        e eVar = chatActivityEnterView.H3;
-        if (eVar == null) {
-            eVar = LaunchActivity.Q();
-        }
-        e eVar2 = eVar;
-        if (eVar2 != null) {
-            chatActivityEnterView.S3 = new v02(this, chatActivityEnterView.getContext(), eVar2, epcVar, chatActivityEnterView.N4);
-            c12 c12Var = chatActivityEnterView.R3;
-            if (c12Var != null) {
-                c12Var.j(true);
-            }
-            eVar2.showDialog(chatActivityEnterView.S3);
-        }
-    }
-
-    @Override
-    public final boolean h() {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (chatActivityEnterView.I3 == ztc.h(chatActivityEnterView.U).e()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        l47.d0(chatActivityEnterView.U).i2(chatActivityEnterView.G3, stickerSetCovered, 0, chatActivityEnterView.H3, false, false);
-    }
-
-    @Override
-    public final void j(int i) {
-        boolean z;
-        float f = ChatActivityEnterView.j9;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.b2(i, true);
-        if (i != 0) {
-            if (i == 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            chatActivityEnterView.c2(true, true, false, z);
-        }
-        if (chatActivityEnterView.q4 && chatActivityEnterView.J2 == 2) {
-            chatActivityEnterView.R();
-        }
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final boolean l() {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        TextView textView = chatActivityEnterView.G8;
-        if (textView == null) {
-            textView = chatActivityEnterView.I0;
-        }
-        if (textView == null || textView.length() == 0) {
-            return false;
-        }
-        textView.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        EditText editText = chatActivityEnterView.G8;
-        if (editText == null) {
-            editText = chatActivityEnterView.I0;
-        }
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            try {
-                chatActivityEnterView.K3 = (byte) 2;
-                CharSequence m = m14.m(str, editText.getPaint().getFontMetricsInt(), false, null, 0);
-                editText.setText(editText.getText().insert(selectionEnd, m));
-                int length = selectionEnd + m.length();
-                editText.setSelection(length, length);
-            } catch (Exception e) {
-                pj4.g(e, true);
-            }
-        } finally {
-            chatActivityEnterView.K3 = (byte) 0;
-        }
-    }
-
-    @Override
-    public final void n() {
-        Activity activity;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        zw1 zw1Var = chatActivityEnterView.H3;
-        if (zw1Var != null && (activity = chatActivityEnterView.G3) != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, chatActivityEnterView.N4, activity);
-            String M0 = on6.M0(2131752027, null);
-            ee eeVar = alertDialog$Builder.a;
-            eeVar.V = M0;
-            eeVar.X = on6.M0(2131752028, null);
-            alertDialog$Builder.j(on6.M0(2131752058, null), new wf1(this, (byte) 12));
-            alertDialog$Builder.g(on6.M0(2131752564, null), null);
-            zw1Var.showDialog(eeVar);
-        }
-    }
-
-    @Override
-    public final float o() {
-        return this.a.A0;
-    }
-
-    @Override
-    public final void p() {
-        e eVar = this.a.H3;
-        if (eVar == null) {
-            eVar = LaunchActivity.Q();
-        }
-        eVar.showDialog(new m09(eVar, 11, false));
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        l47.d0(chatActivityEnterView.U).i2(chatActivityEnterView.G3, stickerSetCovered, 2, chatActivityEnterView.H3, false, false);
-    }
-
-    @Override
-    public final void r(int i) {
-        boolean z;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.R3.w();
-        c12 c12Var = chatActivityEnterView.R3;
-        if (i == 3) {
-            z = true;
+            z = z2;
         } else {
             z = false;
         }
-        c12Var.o1(z);
-        chatActivityEnterView.post(chatActivityEnterView.k4);
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-        zw1 zw1Var = this.a.H3;
-        if (zw1Var != null) {
-            zw1Var.presentFragment(new StickersActivity(5, arrayList));
-        }
-    }
-
-    @Override
-    public final void t() {
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-        B(view, obj, str, obj2, z, i, i2, null, false);
-    }
-
-    @Override
-    public final void v() {
-        zw1 zw1Var = this.a.H3;
-        if (zw1Var != null) {
-            zw1Var.presentFragment(new StickersActivity(0, null));
-        }
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        lz3 lz3Var = chatActivityEnterView.G8;
-        if (lz3Var == null) {
-            lz3Var = chatActivityEnterView.I0;
-        }
-        cm.f3(new ru0(this, lz3Var, str, document, j, z));
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, int i) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        k12 k12Var = chatActivityEnterView.J0;
-        if (!chatActivityEnterView.f9) {
-            v02 v02Var = chatActivityEnterView.S3;
-            if (v02Var != null) {
-                v02Var.dismiss();
-                chatActivityEnterView.S3 = null;
+        canvas2.save();
+        canvas2.clipPath(this.w);
+        int entriesCount2 = getEntriesCount();
+        int i4 = 0;
+        while (i4 < entriesCount2) {
+            de6 i5 = ge6Var.i(i4);
+            float paddingTop2 = getPaddingTop() + i5.b().top;
+            View view2 = ((in) i5.a).a;
+            float min = Math.min(1.0f, i5.c.a) * i5.c();
+            if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
+                int alpha = p0c.h0.getAlpha();
+                p0c.h0.setAlpha((int) (alpha * min));
+                float f = 1.0f - min;
+                canvas2.drawLine(getPaddingLeft() + (bm.M(16.0f) * f), paddingTop2, getWidth() - ((bm.M(16.0f) * f) + getPaddingRight()), paddingTop2, p0c.h0);
+                p0c.h0.setAlpha(alpha);
             }
-            if (chatActivityEnterView.K0 > 0 && !d()) {
-                c12 c12Var = chatActivityEnterView.R3;
-                if (c12Var != null) {
-                    if (view == null) {
-                        view = k12Var;
-                    }
-                    c12Var.N0(view, ((t3b) k12Var.c).getText(), true);
-                    return;
-                }
-                return;
-            }
-            if (chatActivityEnterView.r4) {
-                if (chatActivityEnterView.J2 != 0) {
-                    chatActivityEnterView.b2(0, true);
-                    s02 s02Var = chatActivityEnterView.Y0;
-                    long j = -1;
-                    if (document != null) {
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= document.attributes.size()) {
-                                break;
-                            }
-                            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i2);
-                            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                                TLRPC.InputStickerSet inputStickerSet = documentAttribute.stickerset;
-                                if (!(inputStickerSet instanceof TLRPC.TL_inputStickerSetEmpty)) {
-                                    j = inputStickerSet.id;
-                                }
-                            } else {
-                                i2++;
-                            }
-                        }
-                    }
-                    s02Var.q(j, true);
-                    chatActivityEnterView.Y0.y();
-                }
-                chatActivityEnterView.c2(false, true, false, true);
-            }
-            chatActivityEnterView.e(document, str, obj, qg7Var, false, z, i, 0);
-            if (gl3.B(chatActivityEnterView.I3) && ug7.x3(document, false)) {
-                ep7.s1(chatActivityEnterView.V.a).F4(obj, document);
-            }
+            i4++;
+            canvas2 = canvas;
         }
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void y(long j) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        zw1 zw1Var = chatActivityEnterView.H3;
-        if (zw1Var != null) {
-            if (cm.R1()) {
-                chatActivityEnterView.P0(false);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        qm0 qm0Var;
+        if (!super.dispatchTouchEvent(motionEvent)) {
+            if (motionEvent.getAction() != 0 || (qm0Var = this.s) == null || !qm0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                return false;
             }
-            ro5 ro5Var = new ro5(j);
-            ro5Var.q0(chatActivityEnterView.V2);
-            zw1Var.presentFragment(ro5Var);
-        }
-    }
-
-    @Override
-    public final boolean z() {
-        if (this.a.J2 != 0) {
             return true;
         }
-        return false;
+        return true;
+    }
+
+    @Override
+    public final void f() {
+        k();
+        invalidate();
+    }
+
+    public final void k() {
+        float f = getMetadata().g.a;
+        float f2 = getMetadata().c.a;
+        RectF rectF = this.x;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
+        float min = Math.min(bm.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
+        qm0 qm0Var = this.s;
+        if (qm0Var != null) {
+            qm0Var.setAlpha((int) (f2 * 255.0f));
+            this.s.setBounds(getPaddingLeft() - bm.M(7.0f), 0, bm.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
+            this.s.s(Math.min(bm.M(18.0f), f / 2.0f));
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    public void setBlurredBackground(qm0 qm0Var) {
+        this.s = qm0Var;
+    }
+
+    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
+        this.y = fragmentContextView;
+        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
+    }
+
+    @Override
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        super.setPadding(i, i2, i3, i4);
+        k();
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable)) {
+            FragmentContextView fragmentContextView = this.y;
+            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
+                return false;
+            }
+            return true;
+        }
+        return true;
     }
 }

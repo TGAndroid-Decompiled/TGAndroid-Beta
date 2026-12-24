@@ -1,38 +1,25 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class p2d implements View.OnAttachStateChangeListener {
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        o2d a;
-        q2d q2dVar = (q2d) view.getTag(2131296699);
-        if (q2dVar != null && (a = yof.a(view, q2dVar)) != null) {
-            ArrayList arrayList = q2dVar.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((oo9) a.a.b).add((t85) obj);
-            }
-        }
+import java.util.Arrays;
+public final class p2d implements xo {
+    public final byte a;
+
+    public p2d(l10 l10Var) {
+        this.a = l10Var.a;
     }
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        o2d o2dVar;
-        q2d q2dVar = (q2d) view.getTag(2131296699);
-        if (q2dVar != null && (o2dVar = q2dVar.b) != null) {
-            ArrayList arrayList = q2dVar.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((oo9) o2dVar.a.b).remove((t85) obj);
+    public final boolean equals(Object obj) {
+        if ((obj instanceof p2d) && o9f.a(Integer.valueOf(this.a), Integer.valueOf(((p2d) obj).a)) && o9f.a(1, 1) && o9f.a(null, null)) {
+            Boolean bool = Boolean.TRUE;
+            if (o9f.a(bool, bool)) {
+                return true;
             }
-            q2dVar.b = null;
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

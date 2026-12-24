@@ -1,52 +1,56 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class c69 implements xg2 {
-    public final TLRPC.Chat a;
-    public final ah2 b;
-    public final ProfileActivity c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class c69 extends gxb {
+    public final qbb b0;
+    public final int c0;
+    public final zm8 d0;
 
-    public c69(ProfileActivity profileActivity, TLRPC.Chat chat, ah2 ah2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = ah2Var;
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.P;
-        long j = -profileActivity.i1;
-        if (profileActivity.I2.megagroup) {
-            i = 10;
+    public c69(int i, k0c k0cVar, Context context) {
+        super(context, k0cVar);
+        int i2;
+        this.b0 = new qbb(1, 15);
+        this.d0 = new zm8(this, (byte) 27);
+        if (i == 1) {
+            i2 = p0c.Ok;
         } else {
-            i = 9;
+            i2 = p0c.vk;
         }
-        undoView.m(j, user, i);
+        this.c0 = i2;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.h1));
-        if (X1 != null && (chat = this.a) != null && profileActivity.h1 != 0) {
-            ah2 ah2Var = this.b;
-            if (ah2Var.U && ah2Var.getParentLayout() != null) {
-                for (e eVar : ah2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof ci1) {
-                        ci1 ci1Var = (ci1) eVar;
-                        ci1Var.h1();
-                        cm.f3(new yf8(ci1Var, X1, chat, (byte) 21));
-                        return;
-                    }
-                }
-            }
+    public final void dispatchDraw(Canvas canvas) {
+        boolean e = nf6.e(131072);
+        zm8 zm8Var = this.d0;
+        if (e) {
+            qbb qbbVar = this.b0;
+            qbbVar.d();
+            qbbVar.a(canvas, p0c.v0(null, this.c0, false));
+            tj2.e().a(15, zm8Var);
+        } else {
+            tj2.e().h(zm8Var);
         }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        tj2.e().h(this.d0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        fd9 fd9Var = this.e;
+        float width = (fd9Var.getWidth() / 2.0f) + fd9Var.getX();
+        float y = fd9Var.getY();
+        float height = ((fd9Var.getHeight() / 2.0f) + (y + fd9Var.getPaddingTop())) - bm.M(3.0f);
+        RectF rectF = bm.P;
+        rectF.set(width - bm.M(16.0f), height - bm.M(16.0f), width + bm.M(16.0f), height + bm.M(16.0f));
+        this.b0.g(rectF);
     }
 }

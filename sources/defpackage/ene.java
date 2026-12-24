@@ -1,17 +1,12 @@
 package defpackage;
-public final class ene implements j58 {
-    public static final ene a = new Object();
+public final class ene {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ene(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

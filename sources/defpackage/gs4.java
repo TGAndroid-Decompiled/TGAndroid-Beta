@@ -1,6 +1,6 @@
 package defpackage;
 public interface gs4 {
-    void invalidate();
+    void a();
 
-    void setInvert(float f);
+    void b();
 }

@@ -1,14 +1,17 @@
 package defpackage;
+public final class g2f implements m08 {
+    public static final g2f a = new Object();
 
-import java.util.concurrent.Executor;
-public final class g2f {
-    public static final g2f d = new g2f(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public g2f c;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+    }
 
-    public g2f(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

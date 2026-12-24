@@ -1,17 +1,14 @@
 package defpackage;
-public final class zae implements j58 {
-    public static final zae a = new Object();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public abstract class zae {
+    public static List a(List list) {
+        if (list == null) {
+            return Collections.EMPTY_LIST;
         }
-        throw new ClassCastException();
+        return DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 }

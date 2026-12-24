@@ -1,20 +1,24 @@
 package defpackage;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class z5f {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ty3.b(edgeEffect);
-        }
-        return 0.0f;
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class z5f extends c4 {
+    public static final Parcelable.Creator<z5f> CREATOR = new t0f((byte) 17);
+    public Bundle a;
+    public vb4[] b;
+    public int c;
+    public mv2 d;
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ty3.c(edgeEffect, f, f2);
-        }
-        sy3.a(edgeEffect, f, f2);
-        return f;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.b(parcel, 1, this.a);
+        ucf.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        ucf.k(parcel, 4, this.d, i);
+        ucf.s(parcel, r);
     }
 }

@@ -1,15 +1,16 @@
 package defpackage;
-
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
 public final class p6b {
-    public int g;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final Paint c = new Paint();
-    public final ArrayList e = new ArrayList();
-    public float f = 1.0f;
-    public final float h = 1000.0f / cm.r;
-    public final float[] d = new float[800];
+    public final float a;
+    public final dxb b;
+    public final dxb c;
+
+    public p6b(float f, String str, CharSequence charSequence) {
+        this.b = new dxb(str, 12.0f, null);
+        this.c = new dxb(charSequence, 12.0f, bm.o());
+        this.a = (a() / 2.0f) + f;
+    }
+
+    public final float a() {
+        return Math.max(this.b.h(), this.c.h());
+    }
 }

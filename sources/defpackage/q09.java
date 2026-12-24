@@ -1,108 +1,135 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-public final class q09 {
-    public static q09 j;
-    public final p09 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public o09 f;
-    public o09 g;
-    public final o09 h;
-    public int i;
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class q09 extends bi9 implements eib {
+    public final ProfileActivity f3;
+    public VelocityTracker g3;
+    public final ProfileActivity h3;
 
-    public q09() {
-        p09 p09Var = new p09(j6c.uk, j6c.vk, j6c.wk, j6c.xk, null);
-        this.a = p09Var;
-        p09 p09Var2 = new p09(j6c.Ok, j6c.Pk, -1, -1, null);
-        this.b = p09Var.f;
-        this.e = a.b.getDrawable(2131232321).mutate();
-        this.f = c(a.b.getDrawable(2131232376), p09Var);
-        this.h = c(a.b.getDrawable(2131232376), p09Var2);
-        this.g = c(a.b.getDrawable(2131232323), p09Var);
-        this.d = a.b.getDrawable(2131232321).mutate();
-        p09Var.a();
-        b();
+    public q09(ProfileActivity profileActivity, Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        this.h3 = profileActivity;
+        this.f3 = profileActivity;
     }
 
-    public static o09 c(Drawable drawable, p09 p09Var) {
-        if (drawable == null) {
-            return null;
+    @Override
+    public final boolean M0(View view) {
+        if (view != this.h3.O) {
+            return true;
         }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        p09Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        p09Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, p09Var.f);
-        p09Var.f.setXfermode(null);
-        int[] iArr = p09Var.l;
-        ?? bitmapDrawable = new BitmapDrawable(a.b.getResources(), createBitmap);
-        bitmapDrawable.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        bitmapDrawable.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return bitmapDrawable;
+        return false;
     }
 
-    public static q09 d() {
-        q09 q09Var = j;
-        if (q09Var == null) {
-            q09 q09Var2 = new q09();
-            j = q09Var2;
-            return q09Var2;
+    @Override
+    public final boolean O0(View view, float f, float f2) {
+        return !(view instanceof t1);
+    }
+
+    @Override
+    public final void b(int[] iArr) {
+        a aVar;
+        aVar = ((e) this.f3).actionBar;
+        iArr[0] = aVar.getMeasuredHeight();
+        iArr[1] = getMeasuredHeight() - getPaddingBottom();
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        View view = this.h3.fragmentView;
+        if (view != null) {
+            view.invalidate();
         }
-        return q09Var;
     }
 
-    public final o09 a(o09 o09Var) {
-        p09 p09Var = this.a;
-        int[] iArr = p09Var.l;
-        int i = iArr[0];
-        int[] iArr2 = o09Var.a;
-        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
-            return o09Var;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        o09 o09Var = this.h3.O;
+        if (o09Var != null && o09Var.q0()) {
+            return false;
         }
-        return c(o09Var.b, p09Var);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    public final void b() {
-        int i = j6c.t9;
-        if (j6c.v0(null, i, false) != this.i) {
-            this.i = j6c.v0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
-        }
-        this.f = a(this.f);
-        this.g = a(this.g);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        RectF rectF = ProfileActivity.g7;
+        this.h3.W3();
     }
 
-    public final Paint e() {
-        if (ep7.s1(ztc.w0).N3()) {
-            Paint paint = this.c;
-            if (paint == null) {
-                paint = new Paint(1);
-                this.c = paint;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View m;
+        a aVar;
+        int i;
+        int c2;
+        int action = motionEvent.getAction();
+        ProfileActivity profileActivity = this.h3;
+        if (action == 0) {
+            VelocityTracker velocityTracker2 = this.g3;
+            if (velocityTracker2 == null) {
+                this.g3 = VelocityTracker.obtain();
+            } else {
+                velocityTracker2.clear();
             }
-            paint.setColor(j6c.v0(null, j6c.xi, false));
-            return this.c;
+            this.g3.addMovement(motionEvent);
+        } else if (action == 2) {
+            VelocityTracker velocityTracker3 = this.g3;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+                this.g3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+        } else if ((action == 1 || action == 3) && (velocityTracker = this.g3) != null) {
+            if (action == 1) {
+                velocityTracker.addMovement(motionEvent);
+                this.g3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+            this.g3.recycle();
+            this.g3 = null;
         }
-        return this.b;
+        boolean onTouchEvent = super.onTouchEvent(motionEvent);
+        if (action == 2) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight();
+            aVar = ((e) profileActivity).actionBar;
+            if (aVar.getOccupyStatusBar()) {
+                i = bm.m;
+            } else {
+                i = 0;
+            }
+            int i2 = currentActionBarHeight + i;
+            if (profileActivity.o2 && !profileActivity.J0) {
+                c2 = profileActivity.j2();
+            } else {
+                i2 = profileActivity.a.getMeasuredWidth();
+                c2 = profileActivity.c2();
+            }
+            if (profileActivity.Q1 >= (c2 + i2) - 1.0f) {
+                profileActivity.n3(true);
+                onTouchEvent = false;
+            }
+        }
+        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
+            if (profileActivity.O1) {
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+            }
+            profileActivity.N3(m, profileActivity.j2);
+        }
+        return onTouchEvent;
     }
 
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
+    @Override
+    public final void x0(View view, View view2) {
     }
 }

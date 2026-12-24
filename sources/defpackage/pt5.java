@@ -1,45 +1,29 @@
 package defpackage;
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
-public class pt5 extends lb3 {
-    public final byte b;
+import android.os.SystemClock;
+public final class pt5 {
+    public final int a;
+    public final fu5 b;
 
-    public pt5(java.io.IOException r2, int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pt5.<init>(java.io.IOException, int, int):void");
+    public pt5(fu5 fu5Var, int i) {
+        this.b = fu5Var;
+        this.a = i;
     }
 
-    public static pt5 a(IOException iOException, int i) {
-        int i2;
-        String message = iOException.getMessage();
-        if (iOException instanceof SocketTimeoutException) {
-            i2 = 2002;
-        } else if (iOException instanceof InterruptedIOException) {
-            i2 = 1004;
-        } else if (message != null && vde.c(message).matches("cleartext.*not permitted.*")) {
-            i2 = 2007;
-        } else {
-            i2 = 2001;
+    public final void a(lh4 lh4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = lh4Var.S;
+        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
+            return;
         }
-        if (i2 == 2007) {
-            return new pt5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
-        }
-        return new pt5(iOException, i2, i);
-    }
-
-    public pt5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
-    }
-
-    public pt5() {
-        super(2008);
-        this.b = (byte) 1;
-    }
-
-    public pt5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+        lh4Var.S = elapsedRealtime;
+        final int i = this.a;
+        bm.g3(new Runnable() {
+            @Override
+            public final void run() {
+                xw7.f(i).k(xw7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+            }
+        });
     }
 }

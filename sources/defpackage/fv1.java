@@ -1,25 +1,27 @@
 package defpackage;
+public final class fv1 extends r11 {
+    public final yd2 d;
+    public final jv1 e;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class fv1 extends ViewOutlineProvider {
-    public final float a;
-    public final float b;
-    public final float c;
-
-    public fv1(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public fv1(jv1 jv1Var, yd2 yd2Var) {
+        this.e = jv1Var;
+        this.d = yd2Var;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        float f = this.a;
-        float f2 = this.b;
-        float f3 = this.c;
-        outline.setOval((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
-        outline.setAlpha(0.28f);
+    public final void c(boolean z) {
+        if (!z) {
+            bm.h3(new eq1(this.e.a, (byte) 9), 250L);
+        }
+    }
+
+    @Override
+    public final void d() {
+        zv1 zv1Var = this.e.a;
+        yd2 yd2Var = this.d;
+        zv1Var.Ac = yd2Var.getMessageObject().i1();
+        zv1Var.Bc = 2;
+        zv1Var.Cc = null;
+        yd2Var.invalidate();
     }
 }

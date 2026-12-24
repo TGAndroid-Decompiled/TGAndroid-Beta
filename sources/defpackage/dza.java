@@ -1,50 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class dza implements Runnable {
-    public final byte a;
-    public final fza b;
-    public final String c;
+import j$.util.Objects;
+import java.util.Locale;
+public final class dza {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public dza(fza fzaVar, String str, byte b) {
-        this.a = b;
-        this.b = fzaVar;
-        this.c = str;
+    public dza(long j, int i, long j2) {
+        boolean z;
+        if (j < j2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        uaf.f(z);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
-    @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
-            case 0:
-                fza fzaVar = this.b;
-                String str = this.c;
-                fzaVar.getClass();
-                cm.f3(new dza(fzaVar, str, (byte) 1));
-                return;
-            default:
-                fza fzaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                fzaVar2.f = null;
-                if (!dg2.T(fzaVar2.n) && fzaVar2.s.U0 != null) {
-                    arrayList = new ArrayList(fzaVar2.s.U0.participants.participants);
-                }
-                fzaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.b(new es9(fzaVar2, str2, arrayList, (byte) 29));
-                } else {
-                    fzaVar2.r = 1;
-                }
-                ica icaVar = fzaVar2.e;
-                if (dg2.T(fzaVar2.n)) {
-                    j = fzaVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                icaVar.g(str2, false, false, true, false, j, false, 2, 1);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && dza.class == obj.getClass()) {
+            dza dzaVar = (dza) obj;
+            if (this.a == dzaVar.a && this.b == dzaVar.b && this.c == dzaVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
+    }
+
+    public final String toString() {
+        String str = spc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = vu8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

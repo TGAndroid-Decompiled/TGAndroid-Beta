@@ -1,45 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class un5 extends rkb {
-    public final byte O;
+import j$.util.Objects;
+public final class un5 {
+    public final String a;
+    public final byte b;
+    public final double c;
+    public final String d;
 
-    public un5(Context context, View view, int i, f6c f6cVar, byte b) {
-        super(context, view, i, f6cVar);
-        this.O = b;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.O) {
-            case 0:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().v0(false);
-                return;
-            case 1:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().v0(false);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
+    public un5(int i, String str, String str2) {
+        boolean z = true;
+        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
+            z = false;
         }
+        uaf.p(z);
+        this.a = str;
+        this.b = i;
+        this.d = str2;
+        this.c = 0.0d;
     }
 
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.O) {
-            case 2:
-                super.setVisibility(i);
-                if (i != 0) {
-                    e(false, false);
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof un5) {
+                un5 un5Var = (un5) obj;
+                if (this.b == un5Var.b && Double.compare(this.c, un5Var.c) == 0 && this.a.equals(un5Var.a) && Objects.equals(this.d, un5Var.d)) {
+                    return true;
                 }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    }
+
+    public un5(String str, double d) {
+        this.a = str;
+        this.b = (byte) 2;
+        this.c = d;
+        this.d = null;
     }
 }

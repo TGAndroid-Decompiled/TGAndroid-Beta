@@ -1,89 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class n45 extends an9 {
-    public final f6c c;
-    public boolean d;
-    public e e;
-    public TLRPC.TL_payments_checkedGiftCode f;
-    public String h;
-    public az0 n;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public abstract class n45 extends Drawable {
+    public final Rect a = new Rect();
+    public o55 b = x45.f();
+    public int c = 255;
+    public float d;
+    public float e;
 
-    public n45(f6c f6cVar) {
-        this.c = f6cVar;
+    public abstract void a();
+
+    public void b(Rect rect) {
+        rect.set(getBounds());
     }
 
-    @Override
-    public final boolean D(co9 co9Var) {
-        return false;
-    }
-
-    public abstract void E();
-
-    public abstract void F(TLObject tLObject);
-
-    @Override
-    public final int b() {
-        return 5;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i != 0) {
-            if (i == 1) {
-                return 1;
-            }
-            if (i == 2) {
-                return 2;
-            }
-            if (i == 3) {
-                return 3;
-            }
-            if (i == 4) {
-                return 4;
-            }
-            return 5;
-        }
+    public int c() {
         return 0;
     }
 
-    @Override
-    public final void t(defpackage.co9 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n45.t(co9, int):void");
+    public int d() {
+        return 0;
     }
 
+    public abstract boolean e();
+
+    public abstract void f(int i);
+
+    public abstract void g(o55 o55Var);
+
     @Override
-    public final co9 x(ViewGroup viewGroup, int i) {
-        View ih6Var;
-        Context context = viewGroup.getContext();
-        f6c f6cVar = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            ih6Var = new pq5(context, f6cVar);
-                        } else {
-                            ih6Var = new View(context);
-                        }
-                    } else {
-                        ih6Var = new p8(context, f6cVar);
-                        ih6Var.setPadding(0, 0, 0, cm.M(14.0f));
-                    }
-                } else {
-                    ih6Var = new q3c(context, f6cVar);
-                }
-            } else {
-                ih6Var = new r0c(context, f6cVar);
-            }
-        } else {
-            ih6Var = new ih6(context, f6cVar);
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    public final void i(float f, float f2) {
+        if (this.d == f && this.e == f2) {
+            return;
         }
-        return ny6.g(ih6Var, ih6Var, -1, -2);
+        this.d = f;
+        this.e = f2;
+        h();
+    }
+
+    public abstract boolean j();
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            f(i);
+        }
+    }
+
+    public abstract void updateColors();
+
+    public void h() {
     }
 }

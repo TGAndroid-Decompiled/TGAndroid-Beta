@@ -1,10 +1,11 @@
 package defpackage;
-public final class i7e {
-    public final mje a;
-    public final mb4 b;
+public abstract class i7e {
+    public void b() {
+    }
 
-    public i7e(mje mjeVar, mb4 mb4Var) {
-        this.a = mjeVar;
-        this.b = mb4Var;
+    public void c(pk0 pk0Var) {
+    }
+
+    public void a(int i, CharSequence charSequence) {
     }
 }

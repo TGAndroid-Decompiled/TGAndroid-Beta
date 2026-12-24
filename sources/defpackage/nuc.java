@@ -1,66 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class nuc implements Runnable {
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
+public final class nuc implements NativeLifecycleLock.NativePointerRunnable {
     public final byte a;
-    public final tuc b;
+    public final VideoTrack b;
+    public final VideoSink c;
 
-    public nuc(tuc tucVar, byte b) {
+    public nuc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
         this.a = b;
-        this.b = tucVar;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
     @Override
-    public final void run() {
+    public final void run(long j) {
         byte b = this.a;
-        tuc tucVar = this.b;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
         switch (b) {
             case 0:
-                tucVar.X0(true);
-                return;
-            case 1:
-                tucVar.X1.setVisibility(8);
-                return;
-            case 2:
-                tucVar.T0();
-                tucVar.b1(true, false);
-                return;
-            case 3:
-                vu7 vu7Var = tucVar.T1;
-                vu7Var.b.s(on6.M0(2131745440, null), true);
-                return;
-            case 4:
-                vu7 vu7Var2 = tucVar.T1;
-                vu7Var2.b.s(on6.M0(2131749382, null), true);
-                return;
-            case 5:
-                tucVar.T0();
-                tucVar.b1(true, false);
-                return;
-            case 6:
-                tucVar.X1.setVisibility(8);
-                return;
-            case 7:
-                ArrayList arrayList = tucVar.c2;
-                if (arrayList.isEmpty()) {
-                    arrayList.addAll(l47.d0(tucVar.a).m1);
-                    tucVar.a1(true, true);
-                    return;
-                }
-                return;
-            case 8:
-                tucVar.T0();
-                tucVar.b1(true, false);
-                return;
-            case 9:
-                tucVar.a1(true, true);
-                return;
-            case 10:
-                tucVar.dismiss();
+                VideoTrack.f(videoTrack, videoSink, j);
                 return;
             default:
-                tucVar.T0();
-                tucVar.b1(true, false);
+                VideoTrack.g(videoTrack, videoSink, j);
                 return;
         }
     }

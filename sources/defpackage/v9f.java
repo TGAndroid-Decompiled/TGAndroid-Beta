@@ -1,17 +1,30 @@
 package defpackage;
-public final class v9f implements j58 {
-    public static final v9f a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
+import java.util.Arrays;
+public final class v9f {
+    public final l9f a;
+    public final Integer b;
+
+    public v9f(awb awbVar) {
+        this.a = (l9f) awbVar.b;
+        this.b = (Integer) awbVar.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof v9f)) {
+            return false;
+        }
+        v9f v9fVar = (v9f) obj;
+        if (o9f.a(this.a, v9fVar.a) && o9f.a(this.b, v9fVar.b) && o9f.a(null, null) && o9f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

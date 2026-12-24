@@ -1,59 +1,28 @@
 package defpackage;
-
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class vs3 implements Runnable {
-    public final byte a = 4;
-    public final int b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-
-    public vs3(xs3 xs3Var, boolean z, float[] fArr, long j, int i) {
-        this.e = xs3Var;
-        this.d = z;
-        this.f = fArr;
-        this.c = j;
-        this.b = i;
-    }
+public final class vs3 extends xl1 {
+    public float[] l;
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vs3.run():void");
-    }
-
-    public vs3(sr7 sr7Var, long j, List list, boolean z, int i) {
-        this.e = sr7Var;
-        this.c = j;
-        this.f = list;
-        this.d = z;
-        this.b = i;
-    }
-
-    public vs3(sr7 sr7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = sr7Var;
-        this.d = z;
-        this.f = str;
-        this.c = j;
-        this.b = i;
-    }
-
-    public vs3(TLRPC.TL_error tL_error, boolean z, int i, long j, yvc yvcVar) {
-        this.e = tL_error;
-        this.d = z;
-        this.b = i;
-        this.c = j;
-        this.f = yvcVar;
-    }
-
-    public vs3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.f = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public final void e() {
+        super.e();
+        int size = this.d.size();
+        long j = 0;
+        for (int i = 0; i < size; i++) {
+            long j2 = ((wl1) this.d.get(i)).e;
+            if (j2 > j) {
+                j = j2;
+            }
+        }
+        this.l = new float[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            long j3 = ((wl1) this.d.get(i2)).e;
+            int i3 = (j > j3 ? 1 : (j == j3 ? 0 : -1));
+            float[] fArr = this.l;
+            if (i3 == 0) {
+                fArr[i2] = 1.0f;
+            } else {
+                fArr[i2] = (float) (j / j3);
+            }
+        }
     }
 }

@@ -1,38 +1,43 @@
 package defpackage;
-public final class x4b implements Runnable {
-    public final byte a;
-    public final z4b b;
 
-    public x4b(z4b z4bVar, byte b) {
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+public final class x4b extends LinearLayout {
+    public final byte a;
+    public final o6b b;
+
+    public x4b(o6b o6bVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = z4bVar;
+        this.b = o6bVar;
     }
 
     @Override
-    public final void run() {
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         byte b = this.a;
-        z4b z4bVar = this.b;
+        o6b o6bVar = this.b;
         switch (b) {
             case 0:
-                z4bVar.X0 = false;
-                if (!z4bVar.a1 && z4bVar.Y0) {
-                    z4bVar.y(true);
-                    return;
+                if (!o6bVar.Z2.c(0)) {
+                    return false;
                 }
-                return;
+                return super.dispatchTouchEvent(motionEvent);
             case 1:
-                z4bVar.X0 = false;
-                return;
-            case 2:
-                z4bVar.a1 = false;
-                if (!z4bVar.X0 && z4bVar.Y0) {
-                    z4bVar.y(true);
-                    return;
+                if (!o6bVar.Z2.c(1)) {
+                    return false;
                 }
-                return;
+                return super.dispatchTouchEvent(motionEvent);
+            case 2:
+                if (!o6bVar.Z2.c(2)) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
             default:
-                z4bVar.a1 = false;
-                return;
+                if (!o6bVar.Z2.c(3)) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 }

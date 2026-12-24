@@ -1,20 +1,14 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.KeyEvent;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class a4f {
-    public static KeyEvent a(Intent intent) {
-        Bundle extras = intent.getExtras();
-        if (extras != null) {
-            try {
-                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
-                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
-                }
-            } catch (RuntimeException e) {
-                v0e.h("DefaultActionFactory", "Failed to get parcelable key event", e);
-            }
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
         }
-        return null;
+        parcel.writeInt(0);
     }
 }

@@ -1,54 +1,52 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
-public final class f93 implements Runnable {
-    public final byte a;
-    public final i93 b;
+import android.content.SharedPreferences;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class f93 {
+    public final SharedPreferences a;
+    public final dm4 b;
+    public final Object c;
+    public TaskCompletionSource d;
+    public boolean e;
+    public boolean f;
+    public Boolean g;
+    public final TaskCompletionSource h;
 
-    public f93(i93 i93Var, byte b) {
-        this.a = b;
-        this.b = i93Var;
+    public f93(defpackage.dm4 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f93.<init>(dm4):void");
     }
 
-    @Override
-    public final void run() {
-        View view;
-        byte b = this.a;
-        i93 i93Var = this.b;
-        switch (b) {
-            case 0:
-                if (i93Var.b == null && (view = i93Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        i93Var.b = (EditText) findFocus;
-                    }
-                }
-                EditText editText = i93Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || i93Var.e) {
-                        try {
-                            i93Var.performHapticFeedback(3, 2);
-                            i93Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        i93Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        i93Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (i93Var.f) {
-                            i93Var.postDelayed(i93Var.h, 50L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                i93Var.n = false;
-                i93Var.f = true;
-                i93Var.h.run();
-                return;
+    public final synchronized boolean a() {
+        boolean z;
+        String str;
+        String str2;
+        Boolean bool = this.g;
+        if (bool != null) {
+            z = bool.booleanValue();
+        } else {
+            try {
+                z = this.b.h();
+            } catch (IllegalStateException unused) {
+                z = false;
+            }
         }
+        if (z) {
+            str = "ENABLED";
+        } else {
+            str = "DISABLED";
+        }
+        if (this.g == null) {
+            str2 = "global Firebase setting";
+        } else if (this.f) {
+            str2 = "firebase_crashlytics_collection_enabled manifest flag";
+        } else {
+            str2 = "API";
+        }
+        String k = o40.k("Crashlytics automatic data collection ", str, " by ", str2, ".");
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", k, null);
+        }
+        return z;
     }
 }

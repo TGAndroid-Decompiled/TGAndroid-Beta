@@ -1,40 +1,85 @@
 package defpackage;
-public final class gw0 implements Runnable {
-    public final byte a;
-    public final nx0 b;
-    public final String c;
 
-    public gw0(nx0 nx0Var, String str, byte b) {
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.webkit.PermissionRequest;
+import java.util.Arrays;
+public final class gw0 implements dw2 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public gw0(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = nx0Var;
-        this.c = str;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        nx0 nx0Var = this.b;
-        switch (b) {
+    public final void accept(Object obj) {
+        int b;
+        byte b2 = this.a;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
+        switch (b2) {
             case 0:
-                ix0 ix0Var = nx0Var.a;
-                if (ix0Var != null) {
-                    ix0Var.c(str);
+                nw0 nw0Var = (nw0) obj4;
+                PermissionRequest permissionRequest = (PermissionRequest) obj3;
+                String[] strArr = (String[]) obj2;
+                Boolean bool = (Boolean) obj;
+                if (nw0Var.a != null) {
+                    nw0Var.a = null;
+                    if (bool.booleanValue()) {
+                        gw0 gw0Var = new gw0(nw0Var, permissionRequest, strArr, (byte) 1);
+                        boolean z = vw0.R0;
+                        nw0Var.e.R.R(new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, gw0Var);
+                        return;
+                    }
+                    permissionRequest.deny();
                     return;
                 }
                 return;
-            default:
-                nx0Var.R = false;
-                nx0Var.T = 0L;
-                nx0Var.a0 = false;
-                nx0Var.b = str;
-                nx0Var.a();
-                ix0 ix0Var2 = nx0Var.a;
-                if (ix0Var2 != null) {
-                    ix0Var2.onResume();
-                    nx0Var.a.loadUrl(str);
+            case 1:
+                nw0 nw0Var2 = (nw0) obj4;
+                PermissionRequest permissionRequest2 = (PermissionRequest) obj3;
+                String[] strArr2 = (String[]) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    permissionRequest2.grant(new String[]{strArr2[0], strArr2[1]});
+                    nw0Var2.e.R.U = true;
                     return;
                 }
+                permissionRequest2.deny();
+                return;
+            default:
+                Path path = (Path) obj3;
+                float[] fArr = (float[]) obj2;
+                Canvas canvas = (Canvas) obj;
+                ew8 ew8Var = ((hw8) obj4).e;
+                View pressedChildView = ew8Var.getPressedChildView();
+                if (pressedChildView == null) {
+                    b = -1;
+                } else {
+                    b = ew8Var.W(pressedChildView).b();
+                }
+                path.rewind();
+                Rect selectorRect = ew8Var.getSelectorRect();
+                RectF rectF = bm.P;
+                rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
+                Arrays.fill(fArr, 0.0f);
+                if (b == 0) {
+                    Arrays.fill(fArr, 0, 4, bm.M(12.0f));
+                }
+                if (b == ew8Var.getAdapter().b() - 1) {
+                    Arrays.fill(fArr, 4, 8, bm.M(12.0f));
+                }
+                path.addRoundRect(rectF, fArr, Path.Direction.CW);
+                canvas.clipPath(path);
                 return;
         }
     }

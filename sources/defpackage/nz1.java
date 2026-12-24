@@ -1,50 +1,55 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class nz1 implements ck {
-    public final ChatActivityEnterView a;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nz1 implements bk, vd {
+    public final String a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public nz1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public nz1(qz1 qz1Var, View view, Object obj, String str, Object obj2, xv6 xv6Var, boolean z) {
+        this.c = qz1Var;
+        this.d = view;
+        this.e = obj;
+        this.a = str;
+        this.f = obj2;
+        this.h = xv6Var;
+        this.b = z;
     }
 
     @Override
-    public final void B(int i, int i2, boolean z) {
-        this.a.H1(z, i, i2, 0L, true);
+    public final void F(int i, int i2, boolean z) {
+        boolean z2 = this.b;
+        ((qz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (xv6) this.h, z2);
     }
 
-    public final void a() {
-        AnimatorSet animatorSet;
-        float f = ChatActivityEnterView.j9;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.F5 && (animatorSet = chatActivityEnterView.E5) != null) {
-            chatActivityEnterView.F5 = true;
-            chatActivityEnterView.E5 = null;
-            animatorSet.start();
+    @Override
+    public final void u(de deVar, int i) {
+        ji2 ji2Var = (ji2) this.c;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
+        ji2Var.getClass();
+        long j = ((TLRPC.User) this.d).id;
+        int i2 = 1;
+        if (ji2Var.e1 == 1) {
+            i2 = 0;
         }
-        ValueAnimator valueAnimator = chatActivityEnterView.I5;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        chatActivityEnterView.K5 = 0.0f;
-        chatActivityEnterView.J5 = 0.0f;
-        ei9 ei9Var = chatActivityEnterView.k1;
-        if (ei9Var != null) {
-            ei9Var.setRotation(0.0f);
-            ei9 ei9Var2 = chatActivityEnterView.k1;
-            ei9Var2.setPivotX(ei9Var2.getWidth() / 2.0f);
-            ei9 ei9Var3 = chatActivityEnterView.k1;
-            ei9Var3.setPivotY(ei9Var3.getHeight() / 2.0f);
-            if (chatActivityEnterView.k1.getAnimatedDrawable() == chatActivityEnterView.G5) {
-                chatActivityEnterView.k1.setProgress(0.0f);
-            }
-        }
-        e02 e02Var = chatActivityEnterView.D5;
-        chatActivityEnterView.D5 = null;
-        if (e02Var != null) {
-            e02Var.run();
-        }
+        ji2Var.y0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
+    }
+
+    public nz1(ji2 ji2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.c = ji2Var;
+        this.d = user;
+        this.e = tLObject;
+        this.f = tL_chatAdminRights;
+        this.h = tL_chatBannedRights;
+        this.a = str;
+        this.b = z;
     }
 }

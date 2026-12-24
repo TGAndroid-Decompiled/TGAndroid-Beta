@@ -1,5 +1,10 @@
 package defpackage;
-public final class gca {
-    public String a;
-    public int b;
+
+import org.telegram.tgnet.TLRPC;
+public final class gca extends TLRPC.Document {
+    public final CharSequence a;
+
+    public gca(CharSequence charSequence) {
+        this.a = charSequence;
+    }
 }

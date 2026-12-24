@@ -1,363 +1,229 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class f01 extends l4b {
-    public final byte a0;
-    public boolean b0;
-    public final Object c0;
+import android.util.Pair;
+import java.nio.charset.StandardCharsets;
+public abstract class f01 {
+    public static final byte[] a;
 
-    public f01(k01 k01Var, Context context, boolean z, boolean z2) {
-        super(context, null);
-        this.a0 = (byte) 0;
-        this.c0 = k01Var;
-        this.b0 = z;
+    static {
+        String str = spc.a;
+        a = "OpusHead".getBytes(StandardCharsets.UTF_8);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a0) {
-            case 0:
-                k01 k01Var = (k01) this.c0;
-                k01Var.M0(canvas, this);
-                super.dispatchDraw(canvas);
-                k01Var.L0(canvas, this);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public static void a(m88 m88Var) {
+        int i = m88Var.b;
+        m88Var.O(4);
+        if (m88Var.m() != 1751411826) {
+            i += 4;
         }
+        m88Var.N(i);
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a0) {
-            case 0:
-                k01 k01Var = (k01) this.c0;
-                if (motionEvent.getAction() == 0 && motionEvent.getY() < k01Var.t0.getBounds().top) {
-                    k01Var.dismiss();
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+    public static void b(defpackage.m88 r48, int r49, int r50, int r51, int r52, java.lang.String r53, boolean r54, defpackage.iu3 r55, defpackage.a01 r56, int r57) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f01.b(m88, int, int, int, int, java.lang.String, boolean, iu3, a01, int):void");
+    }
+
+    public static yz0 c(int i, m88 m88Var) {
+        long j;
+        m88Var.N(i + 12);
+        m88Var.O(1);
+        d(m88Var);
+        m88Var.O(2);
+        int A = m88Var.A();
+        if ((A & 128) != 0) {
+            m88Var.O(2);
         }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a0) {
-            case 0:
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
+        if ((A & 64) != 0) {
+            m88Var.O(m88Var.A());
         }
+        if ((A & 32) != 0) {
+            m88Var.O(2);
+        }
+        m88Var.O(1);
+        d(m88Var);
+        String e = yn7.e(m88Var.A());
+        if (!"audio/mpeg".equals(e) && !"audio/vnd.dts".equals(e) && !"audio/vnd.dts.hd".equals(e)) {
+            m88Var.O(4);
+            long C = m88Var.C();
+            long C2 = m88Var.C();
+            m88Var.O(1);
+            int d = d(m88Var);
+            long j2 = C2;
+            byte[] bArr = new byte[d];
+            m88Var.k(0, d, bArr);
+            if (j2 <= 0) {
+                j2 = -1;
+            }
+            if (C > 0) {
+                j = C;
+            } else {
+                j = -1;
+            }
+            return new yz0(e, bArr, j2, j);
+        }
+        return new yz0(e, null, -1L, -1L);
     }
 
-    @Override
-    public final void onLayout(boolean r20, int r21, int r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f01.onLayout(boolean, int, int, int, int):void");
+    public static int d(m88 m88Var) {
+        int A = m88Var.A();
+        int i = A & 127;
+        while ((A & 128) == 128) {
+            A = m88Var.A();
+            i = (i << 7) | (A & 127);
+        }
+        return i;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
+    public static int e(int i) {
+        return (i >> 24) & 255;
+    }
+
+    public static defpackage.pn7 f(defpackage.mp7 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f01.f(mp7):pn7");
+    }
+
+    public static sp7 g(m88 m88Var) {
+        long u;
+        long u2;
+        m88Var.N(8);
+        if (e(m88Var.m()) == 0) {
+            u = m88Var.C();
+            u2 = m88Var.C();
+        } else {
+            u = m88Var.u();
+            u2 = m88Var.u();
+        }
+        return new sp7(u, u2, m88Var.C());
+    }
+
+    public static Pair h(m88 m88Var, int i, int i2) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        Integer num;
+        qec qecVar;
+        Pair create;
         int i3;
-        float f;
         int i4;
-        zy3 zy3Var;
-        z2b z2bVar;
-        z2b z2bVar2;
-        float f2;
-        float f3;
-        z2b z2bVar3;
-        z2b z2bVar4;
-        float f4;
-        int i5;
-        float f5;
-        byte b = this.a0;
-        Object obj = this.c0;
-        int i6 = 0;
-        switch (b) {
-            case 0:
-                k01 k01Var = (k01) obj;
-                k01Var.p1 = View.MeasureSpec.getSize(i2);
-                k01Var.I0(i, i2);
-                if (this.b0) {
-                    i3 = View.MeasureSpec.makeMeasureSpec(k01Var.p1, 1073741824);
+        Integer num2;
+        boolean z4;
+        int i5 = m88Var.b;
+        while (i5 - i < i2) {
+            m88Var.N(i5);
+            int m = m88Var.m();
+            boolean z5 = false;
+            if (m > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            gze.a("childAtomSize must be positive", z);
+            if (m88Var.m() == 1936289382) {
+                int i6 = i5 + 8;
+                int i7 = 0;
+                int i8 = -1;
+                Integer num3 = null;
+                String str = null;
+                while (i6 - i5 < m) {
+                    m88Var.N(i6);
+                    int m2 = m88Var.m();
+                    int m3 = m88Var.m();
+                    if (m3 == 1718775137) {
+                        num3 = Integer.valueOf(m88Var.m());
+                    } else if (m3 == 1935894637) {
+                        m88Var.O(4);
+                        str = m88Var.y(4, StandardCharsets.UTF_8);
+                    } else if (m3 == 1935894633) {
+                        i8 = i6;
+                        i7 = m2;
+                    }
+                    i6 += m2;
+                }
+                byte[] bArr = null;
+                if (!"cenc".equals(str) && !"cbc1".equals(str) && !"cens".equals(str) && !"cbcs".equals(str)) {
+                    create = null;
                 } else {
-                    i3 = i2;
-                }
-                if (k01Var.J1 != null) {
-                    int size = View.MeasureSpec.getSize(i);
-                    int size2 = View.MeasureSpec.getSize(i3);
-                    setMeasuredDimension(size, size2);
-                    zy3 zy3Var2 = k01Var.J1;
-                    if (zy3Var2 != null && !zy3Var2.Q && cm.M(20.0f) >= 0) {
-                        zy3 zy3Var3 = k01Var.J1;
-                        if (!zy3Var3.e && !zy3Var3.R) {
-                            zy3Var3.k();
-                        }
+                    if (num3 != null) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
                     }
-                    if (cm.M(20.0f) >= 0) {
-                        if (!k01Var.d && (zy3Var = k01Var.J1) != null) {
-                            i4 = zy3Var.getEmojiPadding();
-                        } else {
-                            i4 = 0;
-                        }
-                        if (!cm.E) {
-                            size2 -= i4;
-                            i3 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
-                        }
+                    gze.a("frma atom is mandatory", z2);
+                    if (i8 != -1) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
                     }
-                    int i7 = i3;
-                    int i8 = size2;
-                    int childCount = getChildCount();
-                    while (i6 < childCount) {
-                        View childAt = getChildAt(i6);
-                        if (childAt != null && childAt.getVisibility() != 8) {
-                            zy3 zy3Var4 = k01Var.J1;
-                            if (zy3Var4 != null && zy3Var4.n(childAt)) {
-                                if (!cm.E && !cm.R1()) {
-                                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                                } else if (cm.R1()) {
-                                    int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                                    if (cm.R1()) {
-                                        f = 200.0f;
-                                    } else {
-                                        f = 320.0f;
-                                    }
-                                    childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(cm.M(f), getPaddingTop() + (i8 - cm.m)), 1073741824));
+                    gze.a("schi atom is mandatory", z3);
+                    int i9 = i8 + 8;
+                    while (true) {
+                        if (i9 - i8 < i7) {
+                            m88Var.N(i9);
+                            int m4 = m88Var.m();
+                            if (m88Var.m() == 1952804451) {
+                                int e = e(m88Var.m());
+                                m88Var.O(1);
+                                if (e == 0) {
+                                    m88Var.O(1);
+                                    i4 = 0;
+                                    i3 = 0;
                                 } else {
-                                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i8 - cm.m), 1073741824));
+                                    int A = m88Var.A();
+                                    i3 = A & 15;
+                                    i4 = (A & 240) >> 4;
                                 }
-                            } else {
-                                measureChildWithMargins(childAt, i, 0, i7, 0);
-                            }
-                        }
-                        i6++;
-                    }
-                    return;
-                }
-                super.onMeasure(i, i3);
-                return;
-            case 1:
-                int size3 = View.MeasureSpec.getSize(i);
-                int size4 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size3, size4);
-                int paddingTop = size4 - getPaddingTop();
-                mk1 mk1Var = (mk1) obj;
-                z2bVar = ((e) mk1Var).simpleActionBar;
-                measureChildWithMargins(z2bVar, i, 0, i2, 0);
-                if (J() > cm.M(20.0f)) {
-                    this.b0 = true;
-                    mk1Var.c.k();
-                    this.b0 = false;
-                }
-                int childCount2 = getChildCount();
-                while (i6 < childCount2) {
-                    View childAt2 = getChildAt(i6);
-                    if (childAt2 != null && childAt2.getVisibility() != 8) {
-                        z2bVar2 = ((e) mk1Var).simpleActionBar;
-                        if (childAt2 != z2bVar2) {
-                            kk1 kk1Var = mk1Var.c;
-                            if (kk1Var != null && kk1Var.n(childAt2)) {
-                                if (!cm.E && !cm.R1()) {
-                                    childAt2.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt2.getLayoutParams().height, 1073741824));
-                                } else if (cm.R1()) {
-                                    int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size3, 1073741824);
-                                    if (cm.R1()) {
-                                        f2 = 200.0f;
-                                    } else {
-                                        f2 = 320.0f;
-                                    }
-                                    childAt2.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.min(cm.M(f2), getPaddingTop() + (paddingTop - cm.m)), 1073741824));
+                                if (m88Var.A() == 1) {
+                                    num2 = num3;
+                                    z4 = true;
                                 } else {
-                                    childAt2.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (paddingTop - cm.m), 1073741824));
+                                    num2 = num3;
+                                    z4 = false;
                                 }
-                            } else {
-                                measureChildWithMargins(childAt2, i, 0, i2, 0);
-                            }
-                        }
-                    }
-                    i6++;
-                }
-                return;
-            case 2:
-                int size5 = View.MeasureSpec.getSize(i);
-                int size6 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size5, size6);
-                int paddingTop2 = size6 - getPaddingTop();
-                ic2 ic2Var = (ic2) obj;
-                measureChildWithMargins(ic2.g0(ic2Var), i, 0, i2, 0);
-                if (J() > cm.M(20.0f)) {
-                    this.b0 = true;
-                    ic2Var.w.k();
-                    this.b0 = false;
-                }
-                int childCount3 = getChildCount();
-                while (i6 < childCount3) {
-                    View childAt3 = getChildAt(i6);
-                    if (childAt3 != null && childAt3.getVisibility() != 8 && childAt3 != ic2.h0(ic2Var)) {
-                        yz3 yz3Var = ic2Var.w;
-                        if (yz3Var != null && yz3Var.n(childAt3)) {
-                            if (!cm.E && !cm.R1()) {
-                                childAt3.measure(View.MeasureSpec.makeMeasureSpec(size5, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt3.getLayoutParams().height, 1073741824));
-                            } else if (cm.R1()) {
-                                int makeMeasureSpec3 = View.MeasureSpec.makeMeasureSpec(size5, 1073741824);
-                                if (cm.R1()) {
-                                    f3 = 200.0f;
-                                } else {
-                                    f3 = 320.0f;
+                                int A2 = m88Var.A();
+                                byte[] bArr2 = new byte[16];
+                                m88Var.k(0, 16, bArr2);
+                                if (z4 && A2 == 0) {
+                                    int A3 = m88Var.A();
+                                    byte[] bArr3 = new byte[A3];
+                                    m88Var.k(0, A3, bArr3);
+                                    bArr = bArr3;
                                 }
-                                childAt3.measure(makeMeasureSpec3, View.MeasureSpec.makeMeasureSpec(Math.min(cm.M(f3), getPaddingTop() + (paddingTop2 - cm.m)), 1073741824));
+                                num = num2;
+                                qecVar = new qec(z4, str, A2, bArr2, i4, i3, bArr);
                             } else {
-                                childAt3.measure(View.MeasureSpec.makeMeasureSpec(size5, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (paddingTop2 - cm.m), 1073741824));
+                                i9 += m4;
                             }
                         } else {
-                            measureChildWithMargins(childAt3, i, 0, i2, 0);
+                            num = num3;
+                            qecVar = null;
+                            break;
                         }
                     }
-                    i6++;
-                }
-                return;
-            case 3:
-                int size7 = View.MeasureSpec.getSize(i);
-                int size8 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size7, size8);
-                int paddingTop3 = size8 - getPaddingTop();
-                co5 co5Var = (co5) obj;
-                z2bVar3 = ((e) co5Var).simpleActionBar;
-                measureChildWithMargins(z2bVar3, i, 0, i2, 0);
-                if (J() > cm.M(20.0f)) {
-                    kk1 kk1Var2 = co5Var.c;
-                    if (!kk1Var2.e) {
-                        this.b0 = true;
-                        kk1Var2.k();
-                        this.b0 = false;
+                    if (qecVar != null) {
+                        z5 = true;
                     }
+                    gze.a("tenc atom is mandatory", z5);
+                    String str2 = spc.a;
+                    create = Pair.create(num, qecVar);
                 }
-                int childCount4 = getChildCount();
-                while (i6 < childCount4) {
-                    View childAt4 = getChildAt(i6);
-                    if (childAt4 != null && childAt4.getVisibility() != 8) {
-                        z2bVar4 = ((e) co5Var).simpleActionBar;
-                        if (childAt4 != z2bVar4) {
-                            kk1 kk1Var3 = co5Var.c;
-                            if (kk1Var3 != null && kk1Var3.n(childAt4)) {
-                                if (!cm.E && !cm.R1()) {
-                                    childAt4.measure(View.MeasureSpec.makeMeasureSpec(size7, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt4.getLayoutParams().height, 1073741824));
-                                } else if (cm.R1()) {
-                                    int makeMeasureSpec4 = View.MeasureSpec.makeMeasureSpec(size7, 1073741824);
-                                    if (cm.R1()) {
-                                        f4 = 200.0f;
-                                    } else {
-                                        f4 = 320.0f;
-                                    }
-                                    childAt4.measure(makeMeasureSpec4, View.MeasureSpec.makeMeasureSpec(Math.min(cm.M(f4), getPaddingTop() + (paddingTop3 - cm.m)), 1073741824));
-                                } else {
-                                    childAt4.measure(View.MeasureSpec.makeMeasureSpec(size7, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (paddingTop3 - cm.m), 1073741824));
-                                }
-                            } else {
-                                measureChildWithMargins(childAt4, i, 0, i2, 0);
-                            }
-                        }
-                    }
-                    i6++;
+                if (create != null) {
+                    return create;
                 }
-                return;
-            default:
-                int size9 = View.MeasureSpec.getSize(i);
-                int size10 = View.MeasureSpec.getSize(i2);
-                setMeasuredDimension(size9, size10);
-                int paddingTop4 = size10 - getPaddingTop();
-                kx8 kx8Var = (kx8) obj;
-                int i9 = i;
-                measureChildWithMargins(kx8.l0(kx8Var), i9, 0, i2, 0);
-                int J = J();
-                if (J > cm.M(20.0f) && !kx8Var.T && !kx8Var.F0) {
-                    this.b0 = true;
-                    kx8Var.u0();
-                    this.b0 = false;
-                }
-                if (J <= cm.M(20.0f) && !cm.E && !cm.R1()) {
-                    i5 = kx8Var.Z;
-                } else {
-                    i5 = 0;
-                }
-                if (J > cm.M(20.0f) && kx8Var.F0) {
-                    i5 = cm.M(120.0f);
-                }
-                int i10 = i5;
-                int childCount5 = getChildCount();
-                while (i6 < childCount5) {
-                    View childAt5 = getChildAt(i6);
-                    if (childAt5 != null && childAt5.getVisibility() != 8 && childAt5 != kx8.m0(kx8Var)) {
-                        i84 i84Var = kx8Var.V;
-                        if (i84Var != null && i84Var == childAt5) {
-                            if (!cm.E && !cm.R1()) {
-                                childAt5.measure(View.MeasureSpec.makeMeasureSpec(size9, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt5.getLayoutParams().height, 1073741824));
-                            } else if (cm.R1()) {
-                                int makeMeasureSpec5 = View.MeasureSpec.makeMeasureSpec(size9, 1073741824);
-                                if (cm.R1()) {
-                                    f5 = 200.0f;
-                                } else {
-                                    f5 = 320.0f;
-                                }
-                                childAt5.measure(makeMeasureSpec5, View.MeasureSpec.makeMeasureSpec(Math.min(cm.M(f5), getPaddingTop() + (paddingTop4 - cm.m)), 1073741824));
-                            } else {
-                                childAt5.measure(View.MeasureSpec.makeMeasureSpec(size9, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (paddingTop4 - cm.m), 1073741824));
-                            }
-                        } else if (kx8Var.c == childAt5) {
-                            childAt5.measure(i9, View.MeasureSpec.makeMeasureSpec(paddingTop4 - i10, 1073741824));
-                        } else {
-                            measureChildWithMargins(childAt5, i9, 0, i2, 0);
-                        }
-                    }
-                    i6++;
-                    i9 = i;
-                }
-                return;
+            }
+            i5 += m;
         }
+        return null;
     }
 
-    @Override
-    public final void requestLayout() {
-        switch (this.a0) {
-            case 1:
-                if (!this.b0) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            case 2:
-                if (!this.b0) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            case 3:
-                if (!this.b0) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            case 4:
-                if (!this.b0) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                super.requestLayout();
-                return;
-        }
+    public static defpackage.a01 i(defpackage.m88 r65, defpackage.d01 r66, java.lang.String r67, defpackage.iu3 r68, boolean r69) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f01.i(m88, d01, java.lang.String, iu3, boolean):a01");
     }
 
-    public f01(e eVar, Context context, byte b) {
-        super(context, null);
-        this.a0 = b;
-        this.c0 = eVar;
+    public static java.util.ArrayList j(defpackage.mp7 r58, defpackage.az4 r59, long r60, defpackage.iu3 r62, boolean r63, boolean r64, defpackage.kw4 r65, boolean r66) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f01.j(mp7, az4, long, iu3, boolean, boolean, kw4, boolean):java.util.ArrayList");
+    }
+
+    public static defpackage.pn7 k(defpackage.np7 r24, boolean r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f01.k(np7, boolean):pn7");
     }
 }

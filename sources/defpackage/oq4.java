@@ -1,43 +1,15 @@
 package defpackage;
+public final class oq4 implements jq4 {
+    public final d65 a;
+    public final na3 b;
 
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class oq4 implements OnSuccessListener {
-    public final byte a;
-    public final FirebaseMessaging b;
-
-    public oq4(FirebaseMessaging firebaseMessaging, byte b) {
-        this.a = b;
-        this.b = firebaseMessaging;
+    public oq4(d65 d65Var, na3 na3Var) {
+        this.a = d65Var;
+        this.b = na3Var;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        boolean z;
-        byte b = this.a;
-        FirebaseMessaging firebaseMessaging = this.b;
-        switch (b) {
-            case 0:
-                ijc ijcVar = (ijc) obj;
-                if (firebaseMessaging.f.x() && ijcVar.g.a() != null) {
-                    synchronized (ijcVar) {
-                        z = ijcVar.f;
-                    }
-                    if (!z) {
-                        ijcVar.e(0L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                jn2 jn2Var = (jn2) obj;
-                if (jn2Var != null) {
-                    sff.b(jn2Var.a);
-                    firebaseMessaging.e();
-                    return;
-                }
-                return;
-        }
+    public final java.lang.Object e(defpackage.kq4 r9, defpackage.nz2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oq4.e(kq4, nz2):java.lang.Object");
     }
 }

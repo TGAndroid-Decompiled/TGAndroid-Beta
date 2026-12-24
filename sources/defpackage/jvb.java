@@ -1,53 +1,35 @@
 package defpackage;
-public abstract class jvb extends ivb {
-    public static Integer b(String str) {
-        boolean z;
-        int i;
-        int i2;
-        str.getClass();
-        int length = str.length();
-        if (length != 0) {
-            int i3 = 0;
-            char charAt = str.charAt(0);
-            int i4 = -2147483647;
-            if (j36.b(charAt, 48) < 0) {
-                i = 1;
-                if (length != 1) {
-                    if (charAt != '+') {
-                        if (charAt == '-') {
-                            i4 = Integer.MIN_VALUE;
-                            z = true;
-                        } else {
-                            return null;
-                        }
-                    } else {
-                        z = false;
-                    }
-                } else {
-                    return null;
-                }
-            } else {
-                z = false;
-                i = 0;
-            }
-            int i5 = -59652323;
-            while (i < length) {
-                int digit = Character.digit((int) str.charAt(i), 10);
-                if (digit >= 0) {
-                    if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
-                        return null;
-                    }
-                    i3 = i2 - digit;
-                    i++;
-                } else {
-                    return null;
-                }
-            }
-            if (z) {
-                return Integer.valueOf(i3);
-            }
-            return Integer.valueOf(-i3);
+
+import android.view.ViewGroup;
+public final class jvb extends ViewGroup.MarginLayoutParams {
+    public lvb a;
+    public lvb b;
+
+    public jvb() {
+        super(-2, -2);
+        lvb lvbVar = lvb.e;
+        this.a = lvbVar;
+        this.b = lvbVar;
+        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
+        this.a = lvbVar;
+        this.b = lvbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return null;
+        if (obj == null || jvb.class != obj.getClass()) {
+            return false;
+        }
+        jvb jvbVar = (jvb) obj;
+        if (this.b.equals(jvbVar.b) && this.a.equals(jvbVar.a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

@@ -1,11 +1,6 @@
 package defpackage;
+public interface bw5 {
+    void b(int i);
 
-import android.os.IBinder;
-public final class bw5 implements dw5 {
-    public IBinder a;
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    void c(float f);
 }

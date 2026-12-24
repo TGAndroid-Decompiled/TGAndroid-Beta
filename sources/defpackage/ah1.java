@@ -1,131 +1,169 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
-public final class ah1 extends mi6 {
-    public final byte P;
-    public final Object Q;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_getExportedChatInvite;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class ah1 implements fm1 {
+    public final ch1 a;
 
-    public ah1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.P = b;
-        this.Q = obj;
+    public ah1(ch1 ch1Var) {
+        this.a = ch1Var;
     }
 
     @Override
-    public final int a() {
-        switch (this.P) {
-            case 4:
-                return ((UndoView) this.Q).a;
-            default:
-                return super.a();
-        }
-    }
-
-    @Override
-    public final int c() {
-        switch (this.P) {
-            case 3:
-                Integer num = ((r3c) this.Q).d;
-                if (num != null) {
-                    return num.intValue();
+    public final void I(im1 im1Var) {
+        fh1 fh1Var = this.a.n;
+        if (fh1Var.w != null) {
+            ViewParent parent = im1Var.getParent();
+            cv cvVar = fh1Var.w;
+            if (parent == cvVar) {
+                cvVar.getClass();
+                int U = RecyclerView.U(im1Var);
+                if (U != -1) {
+                    fh1Var.F.g(U);
                 }
-                return super.c();
-            default:
-                return super.c();
+            }
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.P;
-        Object obj = this.Q;
-        switch (b) {
-            case 2:
-                super.onDraw(canvas);
-                ((gk2) obj).f();
-                return;
-            case 3:
-                r3c r3cVar = (r3c) obj;
-                r3cVar.b();
-                super.onDraw(canvas);
-                r3cVar.a();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public final boolean R(im1 im1Var, float f, float f2) {
+        fh1 fh1Var = this.a.n;
+        int i = fh1.R0;
+        return fh1Var.N0(im1Var, 0.0f, 0.0f);
+    }
+
+    @Override
+    public final long a() {
+        return -this.a.n.f.id;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final void n(im1 im1Var) {
+        fh1 fh1Var = this.a.n;
+        fc7 messageObject = im1Var.getMessageObject();
+        if (messageObject.D == 22) {
+            fj1 fj1Var = new fj1(a());
+            fj1Var.m0 = fh1Var;
+            fh1Var.presentFragment(fj1Var);
+            return;
+        }
+        PhotoViewer.s0().U1(null, fh1Var, null);
+        TLRPC.PhotoSize y = uf4.y(messageObject.p0, 640, false, null, false);
+        if (y != null) {
+            PhotoViewer.s0().l1(y.location, gu5.i(y, messageObject.k.action.photo), fh1Var.D0);
+            return;
+        }
+        PhotoViewer.s0().m1(messageObject, null, 0L, 0L, 0L, fh1Var.D0);
+    }
+
+    @Override
+    public final e q() {
+        return this.a.n;
+    }
+
+    @Override
+    public final void s(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        Object obj;
+        fh1 fh1Var = this.a.n;
+        if (fh1Var.C0) {
+            return;
+        }
+        if (fh1Var.A0.containsKey(tL_chatInviteExported.link)) {
+            obj = fh1Var.A0.get(tL_chatInviteExported.link);
+        } else {
+            obj = null;
+        }
+        if (obj == null) {
+            TLMethod_messages_getExportedChatInvite tLMethod_messages_getExportedChatInvite = new TLMethod_messages_getExportedChatInvite();
+            tLMethod_messages_getExportedChatInvite.peer = fh1Var.getMessagesController().l1(-fh1Var.f.id);
+            tLMethod_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
+            fh1Var.C0 = true;
+            final boolean[] zArr = new boolean[1];
+            de deVar = new de(3, null, fh1Var.getParentActivity());
+            deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public final void onCancel(DialogInterface dialogInterface) {
+                    ah1.this.a.n.C0 = false;
+                    zArr[0] = true;
+                }
+            });
+            deVar.r(300L);
+            fh1Var.getConnectionsManager().bindRequestToGuid(fh1Var.getConnectionsManager().sendRequest(tLMethod_messages_getExportedChatInvite, new fv0(this, tL_chatInviteExported, zArr, deVar, (byte) 2)), fh1.q0(fh1Var));
+        } else if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
+            fh1Var.e1((TLRPC.TL_messages_exportedChatInvite) obj, fh1Var.B0);
+        } else {
+            xu2.u(null, 2131748582, j41.b0(fh1Var), 2131624082, 36);
         }
     }
 
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        String str;
-        byte b = this.P;
-        Object obj = this.Q;
-        int i = 0;
-        switch (b) {
-            case 0:
-                if (charSequence != 0) {
-                    charSequence = cm.V2(charSequence.toString());
-                    int indexOf = charSequence.toString().indexOf(10);
-                    if (indexOf >= 0) {
-                        charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new bw4(j6c.j7, ((bh1) obj).e.getResourceProvider()), 0, indexOf, 33);
-                    }
-                    wqc[] wqcVarArr = (wqc[]) charSequence.getSpans(0, charSequence.length(), wqc.class);
-                    while (i < wqcVarArr.length) {
-                        charSequence.setSpan(new a51(this, (byte) 1), charSequence.getSpanStart(wqcVarArr[i]), charSequence.getSpanEnd(wqcVarArr[i]), 33);
-                        charSequence.removeSpan(wqcVarArr[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 1:
-                mk1 mk1Var = (mk1) obj;
-                if (charSequence != 0) {
-                    charSequence = cm.V2(charSequence.toString());
-                    int indexOf2 = charSequence.toString().indexOf(10);
-                    if (indexOf2 >= 0) {
-                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new bw4(j6c.j7, mk1Var.getResourceProvider()), 0, indexOf2, 33);
-                    }
-                    wqc[] wqcVarArr2 = (wqc[]) charSequence.getSpans(0, charSequence.length(), wqc.class);
-                    EditTextBoldCursor editTextBoldCursor = mk1Var.x;
-                    if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
-                        str = mk1Var.x.getText().toString();
-                    } else {
-                        str = "";
-                    }
-                    while (i < wqcVarArr2.length) {
-                        charSequence.setSpan(new q1((Object) this, str, (byte) 2), charSequence.getSpanStart(wqcVarArr2[i]), charSequence.getSpanEnd(wqcVarArr2[i]), 33);
-                        charSequence.removeSpan(wqcVarArr2[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 2:
-                super.setText(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            default:
-                super.setText(charSequence, bufferType);
-                return;
+    public final void y(long j) {
+        fh1 fh1Var = this.a.n;
+        if (j < 0) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -j);
+            if (pk7.u1(fh1.n0(fh1Var)).C(bundle, fh1Var, null, null)) {
+                fh1Var.presentFragment(new zv1(bundle), true);
+            }
+        } else if (j != znc.h(fh1.p0(fh1Var)).e()) {
+            Bundle k = j47.k(j, "user_id");
+            fh1Var.K0(k, j);
+            ProfileActivity profileActivity = new ProfileActivity(k, null);
+            profileActivity.L3(0);
+            fh1Var.presentFragment(profileActivity);
         }
     }
 
-    public ah1(r3c r3cVar, Context context, ji6 ji6Var, f6c f6cVar) {
-        super(context, ji6Var, f6cVar);
-        this.P = (byte) 3;
-        this.Q = r3cVar;
+    @Override
+    public final void A(im1 im1Var) {
     }
 
-    public ah1(UndoView undoView, Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        this.P = (byte) 4;
-        this.Q = undoView;
+    @Override
+    public final void J(im1 im1Var) {
+    }
+
+    @Override
+    public final void j(im1 im1Var) {
+    }
+
+    @Override
+    public final void l(im1 im1Var, String str) {
+    }
+
+    @Override
+    public final void v(im1 im1Var, int i) {
+    }
+
+    @Override
+    public final void M(ub2 ub2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void Q(im1 im1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void m(im1 im1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void u(im1 im1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

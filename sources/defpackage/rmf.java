@@ -1,17 +1,36 @@
 package defpackage;
-public final class rmf implements j58 {
-    public static final rmf a = new Object();
+public final class rmf extends xxf {
+    private static final rmf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
     static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
+        ?? xxfVar = new xxf();
+        zzb = xxfVar;
+        xxf.e(rmf.class, xxfVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new xxf();
+            }
+            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", bm2.s, "zzh"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

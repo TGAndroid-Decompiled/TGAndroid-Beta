@@ -1,26 +1,42 @@
 package defpackage;
 
-import java.util.LinkedHashSet;
-public final class h74 implements Runnable {
-    public final i74 a;
+import android.content.SharedPreferences;
+public final class h74 {
+    public final String a;
+    public final Enum b;
+    public volatile boolean c;
+    public volatile Enum d;
 
-    public h74(i74 i74Var) {
-        this.a = i74Var;
+    public h74(String str, Enum r2) {
+        this.a = str;
+        this.b = r2;
     }
 
-    public final boolean a() {
-        return this.a.J.c0.J;
-    }
-
-    @Override
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        s34 s34Var = new s34(this, str, (byte) 5);
-        if (m14.d(str)) {
-            lkb.K3.c(ztc.w0, str, new py1(linkedHashSet, s34Var, (byte) 18));
-        } else {
-            s34Var.run();
+    public final Enum a() {
+        if (!this.c) {
+            synchronized (this) {
+                if (!this.c) {
+                    SharedPreferences sharedPreferences = hna.a;
+                    String str = this.a;
+                    Enum r2 = this.b;
+                    String string = sharedPreferences.getString(str, r2.name());
+                    if (string != null) {
+                        try {
+                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
+                        } catch (IllegalArgumentException unused) {
+                        }
+                    }
+                    this.d = r2;
+                    this.c = true;
+                }
+            }
         }
+        return this.d;
+    }
+
+    public final synchronized void b(Enum r3) {
+        this.d = r3;
+        this.c = true;
+        hna.a.edit().putString(this.a, r3.name()).apply();
     }
 }

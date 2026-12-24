@@ -1,25 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class pp7 implements Runnable {
-    public final sr7 a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final ArrayList e;
-    public final int f;
+import j$.util.Objects;
+public final class pp7 {
+    public final oec a;
+    public final xec b;
+    public final wec c;
+    public final gjc d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public is4 h;
 
-    public pp7(sr7 sr7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
-        this.a = sr7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.e = arrayList;
-        this.f = i3;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp7.run():void");
+    public pp7(oec oecVar, xec xecVar, wec wecVar) {
+        boolean z;
+        gjc gjcVar;
+        this.a = oecVar;
+        this.b = xecVar;
+        this.c = wecVar;
+        int i = oecVar.b;
+        is4 is4Var = oecVar.g;
+        if (i == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e = z;
+        this.f = Objects.equals(is4Var.t, "application/x-itut-t35");
+        if ("audio/true-hd".equals(is4Var.t)) {
+            gjcVar = new gjc();
+        } else {
+            gjcVar = null;
+        }
+        this.d = gjcVar;
     }
 }

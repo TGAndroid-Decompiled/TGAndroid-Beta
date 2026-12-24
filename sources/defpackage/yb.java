@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class yb extends wcb {
+public final class yb extends v6b {
     public final byte r;
 
     public yb(Context context, byte b) {
@@ -14,77 +14,77 @@ public final class yb extends wcb {
         switch (this.r) {
             case 0:
                 super.a();
-                vcb vcbVar = this.a;
-                vcbVar.q = true;
-                vcbVar.J = false;
-                vcbVar.K = true;
-                vcbVar.H = true;
-                vcbVar.c();
+                u6b u6bVar = this.a;
+                u6bVar.q = true;
+                u6bVar.J = false;
+                u6bVar.K = true;
+                u6bVar.H = true;
+                u6bVar.c();
                 return;
             case 1:
                 super.a();
-                vcb vcbVar2 = this.a;
-                vcbVar2.q = true;
-                vcbVar2.J = false;
-                vcbVar2.K = true;
-                vcbVar2.H = true;
-                vcbVar2.c();
+                u6b u6bVar2 = this.a;
+                u6bVar2.q = true;
+                u6bVar2.J = false;
+                u6bVar2.K = true;
+                u6bVar2.H = true;
+                u6bVar2.c();
                 return;
             case 2:
-                vcb vcbVar3 = this.a;
-                vcbVar3.q = true;
-                vcbVar3.J = false;
-                vcbVar3.H = true;
-                vcbVar3.I = true;
-                vcbVar3.k = cm.M(-14.0f);
-                vcb vcbVar4 = this.a;
-                vcbVar4.x = (short) 2000;
-                vcbVar4.y = (short) 3000;
-                vcbVar4.r = (byte) 16;
-                vcbVar4.G = false;
-                vcbVar4.N = 28;
-                vcbVar4.P = j6c.vk;
-                vcbVar4.c();
+                u6b u6bVar3 = this.a;
+                u6bVar3.q = true;
+                u6bVar3.J = false;
+                u6bVar3.H = true;
+                u6bVar3.I = true;
+                u6bVar3.k = bm.M(-14.0f);
+                u6b u6bVar4 = this.a;
+                u6bVar4.x = (short) 2000;
+                u6bVar4.y = (short) 3000;
+                u6bVar4.r = (byte) 16;
+                u6bVar4.G = false;
+                u6bVar4.N = 28;
+                u6bVar4.P = p0c.vk;
+                u6bVar4.c();
                 return;
             case 3:
-                vcb vcbVar5 = new vcb(50);
-                this.a = vcbVar5;
-                vcbVar5.N = 100;
-                vcbVar5.L = false;
-                vcbVar5.G = false;
-                vcbVar5.J = true;
-                vcbVar5.H = true;
-                vcbVar5.I = false;
-                vcbVar5.r = (byte) 4;
-                vcbVar5.w = 0.98f;
-                vcbVar5.v = 0.98f;
-                vcbVar5.u = 0.98f;
-                vcbVar5.c();
+                u6b u6bVar5 = new u6b(50);
+                this.a = u6bVar5;
+                u6bVar5.N = 100;
+                u6bVar5.L = false;
+                u6bVar5.G = false;
+                u6bVar5.J = true;
+                u6bVar5.H = true;
+                u6bVar5.I = false;
+                u6bVar5.r = (byte) 4;
+                u6bVar5.w = 0.98f;
+                u6bVar5.v = 0.98f;
+                u6bVar5.u = 0.98f;
+                u6bVar5.c();
                 return;
             case 4:
-                vcb vcbVar6 = this.a;
-                vcbVar6.q = true;
-                vcbVar6.J = false;
-                vcbVar6.H = true;
-                vcbVar6.I = true;
-                vcbVar6.k = cm.M(-14.0f);
-                vcb vcbVar7 = this.a;
-                vcbVar7.x = (short) 2000;
-                vcbVar7.y = (short) 3000;
-                vcbVar7.r = (byte) 16;
-                vcbVar7.G = false;
-                vcbVar7.N = 28;
-                vcbVar7.P = j6c.vk;
-                vcbVar7.c();
+                u6b u6bVar6 = this.a;
+                u6bVar6.q = true;
+                u6bVar6.J = false;
+                u6bVar6.H = true;
+                u6bVar6.I = true;
+                u6bVar6.k = bm.M(-14.0f);
+                u6b u6bVar7 = this.a;
+                u6bVar7.x = (short) 2000;
+                u6bVar7.y = (short) 3000;
+                u6bVar7.r = (byte) 16;
+                u6bVar7.G = false;
+                u6bVar7.N = 28;
+                u6bVar7.P = p0c.vk;
+                u6bVar7.c();
                 return;
             default:
                 super.a();
-                vcb vcbVar8 = this.a;
-                vcbVar8.q = true;
-                vcbVar8.J = false;
-                vcbVar8.K = true;
-                vcbVar8.H = true;
-                vcbVar8.c();
+                u6b u6bVar8 = this.a;
+                u6bVar8.q = true;
+                u6bVar8.J = false;
+                u6bVar8.K = true;
+                u6bVar8.H = true;
+                u6bVar8.c();
                 return;
         }
     }
@@ -109,7 +109,7 @@ public final class yb extends wcb {
         switch (this.r) {
             case 2:
                 super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - cm.M(52.0f));
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
                 return;
             case 3:
             default:
@@ -117,11 +117,11 @@ public final class yb extends wcb {
                 return;
             case 4:
                 super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - cm.M(52.0f));
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
                 return;
             case 5:
                 super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - cm.M(52.0f));
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - bm.M(52.0f));
                 return;
         }
     }

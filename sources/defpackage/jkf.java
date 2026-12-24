@@ -1,15 +1,13 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 public abstract class jkf {
-    public static c9a a(byte[] bArr, Parcelable.Creator creator) {
-        mif.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        c9a c9aVar = (c9a) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return c9aVar;
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, g3e g3eVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(g3eVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(g3eVar) != obj && atomicReferenceFieldUpdater.get(g3eVar) != obj) {
+                return false;
+            }
+        }
+        return true;
     }
 }

@@ -1,33 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class gx8 extends nx8 {
-    public final ix8 J;
+import android.util.SparseArray;
+import java.util.HashMap;
+public abstract class gx8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
 
-    public gx8(ix8 ix8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = ix8Var;
-    }
-
-    @Override
-    public final void h(g00 g00Var, ActionMode actionMode) {
-        if (g00Var.isFocused() && g00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                zw1.K6(menu, this.J.d.f.h, false, true, true, true);
-            }
+    static {
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(fx8.a, 0);
+        hashMap.put(fx8.b, 1);
+        hashMap.put(fx8.c, 2);
+        for (fx8 fx8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(fx8Var)).intValue(), fx8Var);
         }
     }
 
-    @Override
-    public final void j(boolean z) {
-        this.J.d.v0(this, z);
+    public static int a(fx8 fx8Var) {
+        Integer num = (Integer) b.get(fx8Var);
+        if (num != null) {
+            return num.intValue();
+        }
+        nm4.i(fx8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
     }
 
-    @Override
-    public final void k(nx8 nx8Var) {
-        this.J.d.w0(nx8Var);
+    public static fx8 b(int i) {
+        fx8 fx8Var = (fx8) a.get(i);
+        if (fx8Var != null) {
+            return fx8Var;
+        }
+        vi6.i(nu9.k(i, "Unknown Priority for value "));
+        return null;
     }
 }

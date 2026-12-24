@@ -1,18 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-public final class bz7 implements zvc {
-    public final pz7 a;
-    public final boolean b;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+public final class bz7 extends qe3 {
+    public final NotificationsCustomSettingsActivity F;
 
-    public bz7(pz7 pz7Var, boolean z) {
-        this.a = pz7Var;
-        this.b = z;
+    public bz7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.F = notificationsCustomSettingsActivity;
     }
 
     @Override
-    public final Object a(Object obj) {
-        boolean z = this.b;
-        return this.a.r1((Context) obj, z);
+    public final void P(cj9 cj9Var) {
+        this.F.a.invalidate();
     }
 }

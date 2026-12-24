@@ -1,16 +1,17 @@
 package defpackage;
+public final class qde implements m08 {
+    public static final qde a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class qde extends j1e implements cje {
-    public static cje asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof cje) {
-            return (cje) queryLocalInterface;
-        }
-        return new k7e(iBinder);
+        throw new ClassCastException();
     }
 }

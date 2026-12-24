@@ -1,6 +1,19 @@
 package defpackage;
-public interface lzd {
-    void j(String str, long j, long j2, long j3);
+public final class lzd extends kqd {
+    public final transient Object[] e;
 
-    void x(String str, long j, int i, ymd ymdVar, long j2, long j3);
+    public lzd(Object[] objArr) {
+        super((byte) 2);
+        this.e = objArr;
+    }
+
+    @Override
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lzd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
 }

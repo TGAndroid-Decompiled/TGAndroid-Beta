@@ -2,46 +2,42 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.widget.ImageView;
-import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 public final class hr1 extends AnimatorListenerAdapter {
-    public final boolean a;
+    public int a;
     public final boolean b;
-    public final boolean c;
-    public final zw1 d;
+    public final Runnable c;
+    public final zv1 d;
 
-    public hr1(zw1 zw1Var, boolean z, boolean z2, boolean z3) {
-        this.d = zw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public hr1(zv1 zv1Var, boolean z, Runnable runnable) {
+        this.d = zv1Var;
+        this.b = z;
+        this.c = runnable;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        zw1 zw1Var = this.d;
-        zw1Var.e3 = null;
-        ImageView imageView = zw1Var.b3;
-        int i3 = 4;
-        if (this.a) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        imageView.setVisibility(i);
-        ImageView imageView2 = zw1Var.d3;
+        a aVar;
+        zv1 zv1Var = this.d;
+        zv1Var.h6 = true;
+        ((e) zv1Var).fragmentBeginToShow = true;
+        zv1Var.za = null;
         if (this.b) {
-            i2 = 0;
-        } else {
-            i2 = 4;
+            zv1Var.Oa = false;
         }
-        imageView2.setVisibility(i2);
-        RadialProgressView radialProgressView = zw1Var.c3;
-        if (this.c) {
-            i3 = 0;
-        }
-        radialProgressView.setVisibility(i3);
+        aVar = ((e) zv1Var).actionBar;
+        aVar.invalidate();
+        zv1Var.n1.invalidate();
+        bm.h3(new ep1(this, (byte) 5), 32L);
+        this.c.run();
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        int i;
+        super.onAnimationStart(animator);
+        i = ((e) this.d).currentAccount;
+        this.a = xw7.f(i).p(null, this.a, true);
     }
 }

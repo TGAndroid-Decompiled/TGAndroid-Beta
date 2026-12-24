@@ -6,16 +6,16 @@ import java.util.NavigableSet;
 import java.util.SortedMap;
 import java.util.SortedSet;
 public final class h3 extends k3 implements NavigableSet {
-    public final pv7 e;
+    public final wq7 e;
 
-    public h3(pv7 pv7Var, NavigableMap navigableMap) {
-        super(pv7Var, navigableMap);
-        this.e = pv7Var;
+    public h3(wq7 wq7Var, NavigableMap navigableMap) {
+        super(wq7Var, navigableMap);
+        this.e = wq7Var;
     }
 
     @Override
     public final Object ceiling(Object obj) {
-        return f().ceilingKey(obj);
+        return c().ceilingKey(obj);
     }
 
     @Override
@@ -25,32 +25,32 @@ public final class h3 extends k3 implements NavigableSet {
 
     @Override
     public final NavigableSet descendingSet() {
-        return new h3(this.e, f().descendingMap());
+        return new h3(this.e, c().descendingMap());
     }
 
     @Override
     public final Object floor(Object obj) {
-        return f().floorKey(obj);
-    }
-
-    @Override
-    public final NavigableMap f() {
-        return (NavigableMap) ((SortedMap) this.b);
+        return c().floorKey(obj);
     }
 
     @Override
     public final NavigableSet headSet(Object obj, boolean z) {
-        return new h3(this.e, f().headMap(obj, z));
+        return new h3(this.e, c().headMap(obj, z));
     }
 
     @Override
     public final Object higher(Object obj) {
-        return f().higherKey(obj);
+        return c().higherKey(obj);
+    }
+
+    @Override
+    public final NavigableMap c() {
+        return (NavigableMap) ((SortedMap) this.b);
     }
 
     @Override
     public final Object lower(Object obj) {
-        return f().lowerKey(obj);
+        return c().lowerKey(obj);
     }
 
     @Override
@@ -77,12 +77,12 @@ public final class h3 extends k3 implements NavigableSet {
 
     @Override
     public final NavigableSet subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        return new h3(this.e, f().subMap(obj, z, obj2, z2));
+        return new h3(this.e, c().subMap(obj, z, obj2, z2));
     }
 
     @Override
     public final NavigableSet tailSet(Object obj, boolean z) {
-        return new h3(this.e, f().tailMap(obj, z));
+        return new h3(this.e, c().tailMap(obj, z));
     }
 
     @Override

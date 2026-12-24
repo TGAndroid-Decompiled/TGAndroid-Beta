@@ -1,3 +1,5 @@
 package defpackage;
-public final class ftd extends kpd {
+
+import android.os.IInterface;
+public interface ftd extends IInterface {
 }

@@ -1,20 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-public final class mja extends vja {
-    public final nja O;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Logger;
+public final class mja implements Executor {
+    public static final Logger f = Logger.getLogger(mja.class.getName());
+    public final Executor a;
+    public final ArrayDeque b = new ArrayDeque();
+    public int c = 1;
+    public long d = 0;
+    public final dx4 e = new dx4(this);
 
-    public mja(nja njaVar, Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        this.O = njaVar;
+    public mja(Executor executor) {
+        raf.h(executor);
+        this.a = executor;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int measuredHeight = getMeasuredHeight();
-        nja njaVar = this.O;
-        njaVar.j2 = cm.M(78.0f) + measuredHeight;
-        njaVar.i2.G();
+    public final void execute(Runnable runnable) {
+        raf.h(runnable);
+        synchronized (this.b) {
+            int i = this.c;
+            if (i != 4 && i != 3) {
+                long j = this.d;
+                boolean z = true;
+                i3a i3aVar = new i3a(runnable, (byte) 1);
+                this.b.add(i3aVar);
+                this.c = 2;
+                try {
+                    this.a.execute(this.e);
+                    if (this.c == 2) {
+                        synchronized (this.b) {
+                            if (this.d == j && this.c == 2) {
+                                this.c = 3;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Error | RuntimeException e) {
+                    synchronized (this.b) {
+                        int i2 = this.c;
+                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(i3aVar)) {
+                            z = false;
+                        }
+                        if (!(e instanceof RejectedExecutionException) || z) {
+                            throw e;
+                        }
+                    }
+                    return;
+                }
+            }
+            this.b.add(runnable);
+        }
+    }
+
+    public final String toString() {
+        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
     }
 }

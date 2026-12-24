@@ -1,25 +1,44 @@
 package defpackage;
-public final class zm9 {
-    public static final zm9 a;
-    public static final zm9 b;
-    public static final zm9[] c;
-    zm9 EF0;
+
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+public abstract class zm9 {
+    public static final long[] a;
 
     static {
-        Enum r0 = new Enum("FULL_BACKGROUND", 0);
-        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
-        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
-        a = r3;
-        ?? r5 = new Enum("DRAW_VERTICES", 3);
-        b = r5;
-        c = new zm9[]{r0, r1, r3, r5};
-    }
-
-    public static zm9 valueOf(String str) {
-        return (zm9) Enum.valueOf(zm9.class, str);
-    }
-
-    public static zm9[] values() {
-        return (zm9[]) c.clone();
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 == 0) {
+                    int i = available / 8;
+                    long[] jArr = new long[i];
+                    SerializedData serializedData = new SerializedData(bufferedInputStream);
+                    for (int i2 = 0; i2 < i; i2++) {
+                        jArr[i2] = serializedData.readInt64(true);
+                    }
+                    bufferedInputStream.close();
+                    a = jArr;
+                    return;
+                }
+                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        } catch (IOException e) {
+            gic.h("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (l21.a) {
+                zf4.e("Unable to load lottie_meta.bin", e2);
+            }
+            throw e2;
+        }
     }
 }

@@ -1,41 +1,47 @@
 package defpackage;
 
-import android.util.SparseArray;
-import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class ev2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+public final class ev2 extends idd {
+    public final byte b;
 
-    public ev2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
-        }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+    public ev2(String str, cdd cddVar, int i, byte b) {
+        super(str, cddVar, i);
+        this.b = b;
     }
 
+    @Override
     public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
+        byte b = this.b;
+        cdd cddVar = this.a;
+        switch (b) {
+            case 0:
+                try {
+                    cddVar.b();
+                    return;
+                } catch (ddd e) {
+                    sl4 sl4Var = cddVar.d;
+                    sl4Var.e(e);
+                    ArrayList arrayList = (ArrayList) sl4Var.u();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ha5 ha5Var = (ha5) obj;
+                        try {
+                            try {
+                                bm.g3(new rw6(ha5Var.c, (cdd) sl4Var.b, ha5Var.a, "connect error: ".concat(ia5.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
+                            }
+                        } catch (Throwable unused2) {
+                            ha5Var.getClass();
+                        }
+                    }
+                    return;
+                }
+            default:
+                cddVar.d();
+                return;
         }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.b(new og2(this, (byte) 15));
-    }
-
-    public final int hashCode() {
-        return this.c;
     }
 }

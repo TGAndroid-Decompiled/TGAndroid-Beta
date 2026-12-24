@@ -1,3 +1,3 @@
 package defpackage;
-public final class i79 extends u89 {
+public abstract class i79 implements ge1 {
 }

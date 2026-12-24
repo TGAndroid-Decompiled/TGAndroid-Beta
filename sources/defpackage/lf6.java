@@ -1,32 +1,53 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class lf6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final of6 b;
-    public final nf6 c;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class lf6 extends AbstractList implements RandomAccess, Serializable {
+    public final List a;
+    public final kw4 b;
 
-    public lf6(of6 of6Var, nf6 nf6Var, byte b) {
-        this.a = b;
-        this.b = of6Var;
-        this.c = nf6Var;
+    public lf6(List list, kw4 kw4Var) {
+        list.getClass();
+        this.a = list;
+        this.b = kw4Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nf6 nf6Var = this.c;
-        of6 of6Var = this.b;
-        switch (b) {
-            case 0:
-                nf6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                of6Var.invalidate();
-                return;
-            default:
-                of6Var.getClass();
-                nf6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                of6Var.invalidate();
-                return;
-        }
+    public final Object get(int i) {
+        return this.b.apply(this.a.get(i));
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator();
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new kf6(this, this.a.listIterator(i), (byte) 0);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        return this.b.apply(this.a.remove(i));
+    }
+
+    @Override
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
     }
 }

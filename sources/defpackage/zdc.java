@@ -1,67 +1,32 @@
 package defpackage;
-public enum zdc extends lfc {
-    public zdc() {
-        super("BeforeAttributeValue", 36);
+
+import androidx.recyclerview.widget.RecyclerView;
+public final class zdc extends si9 {
+    public final byte a;
+    public final kec b;
+
+    public zdc(kec kecVar, byte b) {
+        this.a = b;
+        this.b = kecVar;
     }
 
     @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        char d = qm1Var.d();
-        dec decVar = lfc.g0;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"') {
-                    if (d != '`') {
-                        gdc gdcVar = lfc.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                if (d != '&') {
-                                    if (d != '\'') {
-                                        switch (d) {
-                                            case '<':
-                                            case '=':
-                                                break;
-                                            case '>':
-                                                vccVar.m(this);
-                                                vccVar.k();
-                                                vccVar.c = gdcVar;
-                                                return;
-                                            default:
-                                                qm1Var.q();
-                                                vccVar.c = decVar;
-                                                return;
-                                        }
-                                    } else {
-                                        vccVar.c = lfc.f0;
-                                        return;
-                                    }
-                                } else {
-                                    qm1Var.q();
-                                    vccVar.c = decVar;
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            vccVar.l(this);
-                            vccVar.k();
-                            vccVar.c = gdcVar;
-                            return;
-                        }
-                    }
-                    vccVar.m(this);
-                    vccVar.i.v(d);
-                    vccVar.c = decVar;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        kec kecVar = this.b;
+        switch (b) {
+            case 0:
+                if (kecVar.i()) {
+                    kecVar.j();
                     return;
                 }
-                vccVar.c = lfc.e0;
                 return;
-            }
-            return;
+            default:
+                if (kecVar.i()) {
+                    kecVar.j();
+                    return;
+                }
+                return;
         }
-        vccVar.m(this);
-        vccVar.i.v((char) 65533);
-        vccVar.c = decVar;
     }
 }

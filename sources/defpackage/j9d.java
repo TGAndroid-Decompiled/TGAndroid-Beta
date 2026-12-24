@@ -1,170 +1,106 @@
 package defpackage;
-public final class j9d implements cs7 {
-    public final String a;
-    public final String b;
 
-    public j9d(String str, String str2) {
-        this.a = vde.d(str);
-        this.b = str2;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class j9d {
+    public static final Rect h = new Rect();
+    public cp7 c;
+    public wh8 d;
+    public final u55 a = new u55();
+    public final t55 b = new t55();
+    public final b57 e = new b57(new gic((byte) 17));
+    public final b57 f = new b57(new gic((byte) 18));
+    public final b57 g = new b57(new gic((byte) 19));
 
-    @Override
-    public final ew4 a() {
-        return null;
-    }
-
-    @Override
-    public final void b(m57 m57Var) {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1935137620:
-                if (str.equals("TOTALTRACKS")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -215998278:
-                if (str.equals("TOTALDISCS")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -113312716:
-                if (str.equals("TRACKNUMBER")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 62359119:
-                if (str.equals("ALBUM")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 67703139:
-                if (str.equals("GENRE")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 79833656:
-                if (str.equals("TITLE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 428414940:
-                if (str.equals("DESCRIPTION")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 905239725:
-                if (str.equals("DISCSUBTITLE")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 993300766:
-                if (str.equals("DISCNUMBER")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 1746739798:
-                if (str.equals("ALBUMARTIST")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 1939198791:
-                if (str.equals("ARTIST")) {
-                    c = '\n';
-                    break;
-                }
-                break;
+    public final int a(p55 p55Var) {
+        if (p55Var instanceof u55) {
+            return ((u55) p55Var).b;
         }
-        String str2 = this.b;
-        switch (c) {
-            case 0:
-                Integer g = bcf.g(str2);
-                if (g != null) {
-                    m57Var.p = g;
-                    return;
-                }
-                return;
-            case 1:
-                Integer g2 = bcf.g(str2);
-                if (g2 != null) {
-                    m57Var.E = g2;
-                    return;
-                }
-                return;
-            case 2:
-                Integer g3 = bcf.g(str2);
-                if (g3 != null) {
-                    m57Var.o = g3;
-                    return;
-                }
-                return;
-            case 3:
-                m57Var.c = str2;
-                return;
-            case 4:
-                m57Var.F = str2;
-                return;
-            case 5:
-                m57Var.a = str2;
-                return;
-            case 6:
-                m57Var.g = str2;
-                return;
-            case 7:
-                m57Var.C = str2;
-                return;
-            case '\b':
-                Integer g4 = bcf.g(str2);
-                if (g4 != null) {
-                    m57Var.D = g4;
-                    return;
-                }
-                return;
-            case '\t':
-                m57Var.d = str2;
-                return;
-            case '\n':
-                m57Var.b = str2;
-                return;
-            default:
-                return;
+        if (p55Var instanceof t55) {
+            return ((Integer) this.f.H(((t55) p55Var).f)).intValue();
+        } else if (p55Var instanceof z55) {
+            return a(((z55) p55Var).a);
+        } else {
+            return 0;
         }
     }
 
-    @Override
-    public final byte[] c() {
-        return null;
+    public final int b(p55 p55Var) {
+        if (p55Var instanceof u55) {
+            return ((u55) p55Var).b;
+        }
+        if (p55Var instanceof t55) {
+            return ((Integer) this.g.H(((t55) p55Var).f)).intValue();
+        } else if (p55Var instanceof z55) {
+            return b(((z55) p55Var).a);
+        } else {
+            return 0;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final p55 c(Drawable drawable) {
+        boolean z = drawable instanceof ColorDrawable;
+        u55 u55Var = this.a;
+        if (z) {
+            u55Var.a(((ColorDrawable) drawable).getColor());
+            return u55Var;
         }
-        if (obj != null && j9d.class == obj.getClass()) {
-            j9d j9dVar = (j9d) obj;
-            if (this.a.equals(j9dVar.a) && this.b.equals(j9dVar.b)) {
-                return true;
+        boolean z2 = drawable instanceof cp7;
+        s55 s55Var = t55.s;
+        t55 t55Var = this.b;
+        if (z2) {
+            cp7 cp7Var = (cp7) drawable;
+            if (cp7Var.s < 0) {
+                u55Var.a(-16777216);
+                return u55Var;
             }
+            t55Var.b(cp7Var.h);
+            if (this.c != cp7Var) {
+                this.c = cp7Var;
+                int i = oya.T;
+                this.d = new wh8(cp7Var, (byte) 19);
+            }
+            s55 s55Var2 = this.d;
+            if (s55Var2 != null) {
+                s55Var = s55Var2;
+            }
+            t55Var.d = s55Var;
+            return t55Var;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + xv2.k(527, 31, this.a);
-    }
-
-    public final String toString() {
-        return "VC: " + this.a + "=" + this.b;
+        boolean z3 = drawable instanceof BitmapDrawable;
+        b57 b57Var = this.e;
+        if (z3) {
+            t55Var.b((Bitmap) b57Var.H(((BitmapDrawable) drawable).getBitmap()));
+            t55Var.d = s55Var;
+            return t55Var;
+        } else if (drawable instanceof aa2) {
+            return c(((aa2) drawable).c(false));
+        } else {
+            if (drawable != null) {
+                Bitmap bitmap = t55Var.r;
+                if (bitmap != null && !bitmap.isRecycled() && t55Var.r.getWidth() == 120 && t55Var.r.getHeight() == 120) {
+                    t55Var.r.eraseColor(0);
+                } else {
+                    t55Var.r = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
+                }
+                Canvas canvas = new Canvas(t55Var.r);
+                canvas.scale(1.0f, 1.3333334f);
+                Rect bounds = drawable.getBounds();
+                Rect rect = h;
+                rect.set(bounds);
+                drawable.setBounds(0, 0, 120, 160);
+                drawable.draw(canvas);
+                drawable.setBounds(rect);
+                t55Var.b(t55Var.r);
+                t55Var.r = null;
+                t55Var.b((Bitmap) b57Var.H(t55Var.f));
+                t55Var.d = s55Var;
+            }
+            return t55Var;
+        }
     }
 }

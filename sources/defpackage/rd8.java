@@ -1,41 +1,39 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class rd8 implements Runnable {
-    public final byte a;
-    public final PasscodeActivity b;
-    public final boolean c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+public final class rd8 extends td8 {
+    public int H;
+    public final oe8 I;
 
-    public rd8(PasscodeActivity passcodeActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
-        this.c = z;
+    public rd8(oe8 oe8Var, Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        this.I = oe8Var;
+        this.H = 0;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.getMediaDataController().o();
-                if (z) {
-                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                    uh6 uh6Var = passcodeActivity.Y;
-                    if (uh6Var != null) {
-                        cm.f3(uh6Var);
-                        passcodeActivity.Y = null;
-                    }
-                } else {
-                    passcodeActivity.finishFragment();
-                }
-                v18.e().k(53, new Object[0]);
-                return;
-            default:
-                passcodeActivity.x.e(true, z);
-                cm.r(passcodeActivity.X);
-                return;
+    public final void a() {
+        oe8 oe8Var = this.I;
+        if (oe8Var.getParentActivity() != null) {
+            bm.o3(oe8Var.getParentActivity(), oe8Var.isLightStatusBar());
         }
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.H != actionBarButtonColor) {
+            ImageView imageView = oe8Var.K;
+            if (imageView != null) {
+                this.H = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = oe8Var.L;
+            if (imageView2 != null) {
+                this.H = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        oe8Var.L0();
+        oe8Var.E0();
     }
 }

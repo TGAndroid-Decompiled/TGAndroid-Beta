@@ -1,39 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-public final class uza extends bf2 {
-    public final byte qe = 1;
+import java.nio.ByteBuffer;
+public interface uza {
+    void a(int i, ByteBuffer byteBuffer);
 
-    public uza(Context context, int i) {
-        super(context, i);
-    }
+    void b(int i, ByteBuffer byteBuffer);
 
-    @Override
-    public final int getParentWidth() {
-        int i;
-        int M;
-        switch (this.qe) {
-            case 1:
-                if (getMeasuredWidth() != 0) {
-                    i = getMeasuredWidth();
-                    M = cm.M(24.0f);
-                } else {
-                    i = cm.q.x;
-                    M = cm.M(24.0f);
-                }
-                return i - M;
-            default:
-                return super.getParentWidth();
-        }
-    }
+    void c(int i, int i2);
 
-    @Override
-    public final boolean isPressed() {
-        byte b = this.qe;
-        return false;
-    }
+    void d(int i, int i2);
 
-    public uza(Context context, int i, boolean z, p97 p97Var, f6c f6cVar) {
-        super(context, i, z, p97Var, f6cVar);
-    }
+    int e(int i, int i2, int i3);
+
+    void f();
+
+    void flush();
+
+    Object g();
+
+    Object h();
+
+    void i(int i);
+
+    boolean j();
+
+    void k(long j, int i, long j2);
+
+    Object l();
+
+    void m(int i, int i2, int i3, int i4, int i5);
+
+    void n(int i);
+
+    int o();
+
+    void p(int i);
+
+    int q(int i, int i2);
 }

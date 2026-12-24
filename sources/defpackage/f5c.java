@@ -1,42 +1,44 @@
 package defpackage;
+public interface f5c {
+    void C(float f);
 
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
-public class f5c extends ViewSwitcher {
-    public final void a(CharSequence charSequence, boolean z, boolean z2) {
-        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
-            if (z) {
-                getNextView().setText(charSequence);
-                showNext();
-                return;
-            }
-            getCurrentView().setText(charSequence);
-        }
-    }
+    void E(boolean z);
 
-    @Override
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        if (view instanceof TextView) {
-            super.addView(view, i, layoutParams);
-        } else {
-            ce8.d();
-        }
-    }
+    void H(float f, int i);
 
-    @Override
-    public TextView getCurrentView() {
-        return (TextView) super.getCurrentView();
-    }
+    void I(float f);
 
-    @Override
-    public TextView getNextView() {
-        return (TextView) super.getNextView();
-    }
+    void O(long j);
 
-    public void setText(CharSequence charSequence) {
-        a(charSequence, true, false);
-    }
+    void P(boolean z);
+
+    void T(float f, int i);
+
+    void V(float f);
+
+    void Y(float f);
+
+    void a0(float f, int i);
+
+    void b(int i);
+
+    void b0(float f);
+
+    void c0();
+
+    void f(float f);
+
+    void g0(float f);
+
+    void h0(int i, long j);
+
+    void i0(long j);
+
+    void k(float f);
+
+    void p(long j, boolean z);
+
+    void t();
+
+    void v(boolean z, float f);
 }

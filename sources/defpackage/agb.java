@@ -1,29 +1,34 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-public final class agb implements d2b {
+public final class agb implements Runnable {
     public final byte a;
-    public final xb5 b;
+    public final ngb b;
 
-    public agb(xb5 xb5Var, byte b) {
+    public agb(ngb ngbVar, byte b) {
         this.a = b;
-        this.b = xb5Var;
+        this.b = ngbVar;
     }
 
     @Override
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    public final void run() {
         byte b = this.a;
-        xb5 xb5Var = this.b;
+        ngb ngbVar = this.b;
         switch (b) {
             case 0:
-                bn9 bn9Var = (bn9) recyclerView;
-                um0.a(bn9Var, canvas, rectF, bn9Var, xb5Var);
+                ngbVar.j1.f();
+                return;
+            case 1:
+                ngbVar.j1.f();
+                return;
+            case 2:
+                ngbVar.dismiss();
+                uz6.e0(ngbVar.a).j2(ngbVar.getContext(), ngbVar.I1, 1, ngbVar.B1, false, false);
+                return;
+            case 3:
+                pk7.u1(ngbVar.a).K3("stickers", ngbVar.B1, 1, null);
                 return;
             default:
-                bn9 bn9Var2 = (bn9) recyclerView;
-                um0.a(bn9Var2, canvas, rectF, bn9Var2, xb5Var);
+                ngbVar.dismiss();
+                uz6.e0(ngbVar.a).j2(ngbVar.getContext(), ngbVar.I1, 1, ngbVar.B1, false, false);
                 return;
         }
     }

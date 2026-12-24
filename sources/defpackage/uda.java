@@ -1,20 +1,38 @@
 package defpackage;
 
-import android.app.Activity;
-public final class uda extends iq5 {
-    public final io3 i0;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class uda implements View.OnKeyListener {
+    public boolean a;
+    public final HashSet b;
+    public final Runnable c;
+    public final xda d;
 
-    public uda(io3 io3Var, bn9 bn9Var, Activity activity, int i) {
-        super(bn9Var, activity, i);
-        this.i0 = io3Var;
+    public uda(xda xdaVar, HashSet hashSet, Runnable runnable) {
+        this.d = xdaVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
     @Override
-    public final void O(boolean z) {
-        super.O(z);
-        qda qdaVar = this.i0.y0;
-        qdaVar.e(false, z);
-        qdaVar.d.setText(on6.M0(2131747777, null));
-        qdaVar.e.setVisibility(8);
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        xda xdaVar = this.d;
+        ArrayList arrayList = xdaVar.e;
+        if (i == 67) {
+            boolean z = true;
+            if (keyEvent.getAction() == 0) {
+                if (xdaVar.b.length() != 0) {
+                    z = false;
+                }
+                this.a = z;
+                return false;
+            } else if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                xdaVar.a((wj5) o40.h(1, arrayList), this.b, this.c);
+                return true;
+            }
+        }
+        return false;
     }
 }

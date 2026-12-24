@@ -1,109 +1,35 @@
 package defpackage;
+public final class lj3 implements xm7 {
+    public final byte a;
+    public final om3 b;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class lj3 implements ScheduledExecutorService, AutoCloseable {
-    public final ExecutorService a;
-    public final ScheduledExecutorService b;
-
-    public lj3(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
-        this.a = executorService;
-        this.b = scheduledExecutorService;
+    public lj3(om3 om3Var, byte b) {
+        this.a = b;
+        this.b = om3Var;
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public final void close() {
-        a3.c(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        return new nj3(new yp1(this, runnable, j, timeUnit, (byte) 1));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        return new nj3(new ij3(this, runnable, j, j2, timeUnit, (byte) 0));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        return new nj3(new ij3(this, runnable, j, j2, timeUnit, (byte) 1));
-    }
-
-    @Override
-    public final void shutdown() {
-        throw new UnsupportedOperationException("Shutting down is not allowed.");
-    }
-
-    @Override
-    public final List shutdownNow() {
-        throw new UnsupportedOperationException("Shutting down is not allowed.");
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
-    }
-
-    @Override
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        return new nj3(new yp1(this, callable, j, timeUnit, (byte) 2));
+    public final void a(int i) {
+        byte b = this.a;
+        boolean z = true;
+        om3 om3Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    z = false;
+                }
+                om3Var.W1 = z;
+                pk7.f1().edit().putBoolean("askAboutContacts", om3Var.W1).apply();
+                om3Var.C2(false);
+                return;
+            default:
+                if (i == 0) {
+                    z = false;
+                }
+                om3Var.W1 = z;
+                pk7.f1().edit().putBoolean("askAboutContacts", om3Var.W1).commit();
+                om3Var.C2(false);
+                return;
+        }
     }
 }

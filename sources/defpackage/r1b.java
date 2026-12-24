@@ -1,37 +1,94 @@
 package defpackage;
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.concurrent.Callable;
-public final class r1b implements Callable {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
+import android.graphics.Color;
+public final class r1b {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    public r1b(ys7 ys7Var, q16 q16Var) {
-        this.b = ys7Var;
-        this.c = q16Var;
+    public r1b(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return (t1b) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
-            default:
-                int i = jpf.a;
-                jsf.g2();
-                int i2 = fsf.a;
-                jsf.g2();
-                int i3 = jpf.a;
-                return ((ys7) obj2).b.u((q16) obj);
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
+                    break;
+                default:
+                    z = false;
+                    break;
+            }
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        xr1.t("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            if (parseInt != 1 && parseInt != -1) {
+                return false;
+            }
+            return true;
+        } catch (NumberFormatException e) {
+            rtd.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
         }
     }
 
-    public r1b(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
-        this.c = shortcutInfoCompatSaverImpl;
-        this.b = str;
+    public static Integer c(String str) {
+        long parseLong;
+        boolean z;
+        try {
+            if (str.startsWith("&H")) {
+                parseLong = Long.parseLong(str.substring(2), 16);
+            } else {
+                parseLong = Long.parseLong(str);
+            }
+            if (parseLong <= 4294967295L) {
+                z = true;
+            } else {
+                z = false;
+            }
+            uaf.f(z);
+            int b = o4f.b(((parseLong >> 24) & 255) ^ 255);
+            int b2 = o4f.b((parseLong >> 16) & 255);
+            return Integer.valueOf(Color.argb(b, o4f.b(parseLong & 255), o4f.b((parseLong >> 8) & 255), b2));
+        } catch (IllegalArgumentException e) {
+            rtd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
+        }
     }
 }

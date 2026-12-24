@@ -1,11 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public abstract class one {
-    public static final int a = 0;
+public final class one implements m08 {
+    public static final one a = new Object();
 
     static {
-        Map map = Collections.EMPTY_MAP;
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

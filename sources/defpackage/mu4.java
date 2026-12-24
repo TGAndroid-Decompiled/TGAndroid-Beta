@@ -1,13 +1,10 @@
 package defpackage;
-public final class mu4 extends w03 {
-    public mo9 a;
-    public Object b;
-    public int c;
+public final class mu4 extends RuntimeException {
+    public final et4 a;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return y8f.a(null, null, this);
+    public mu4(et4 et4Var, String str) {
+        super(str);
+        et4Var.getClass();
+        this.a = et4Var;
     }
 }

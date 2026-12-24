@@ -1,18 +1,68 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-public final class ol implements View.OnLayoutChangeListener {
-    public final bn9 a;
-    public final Runnable b;
+import org.telegram.messenger.a;
+public final class ol extends ClickableSpan {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public ol(bn9 bn9Var, Runnable runnable) {
-        this.a = bn9Var;
-        this.b = runnable;
+    public ol(de[] deVarArr, Context context, String str) {
+        this.a = (byte) 2;
+        this.b = deVarArr;
+        this.d = context;
+        this.c = str;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                gj0 gj0Var = (gj0) this.b;
+                if (gj0Var != null) {
+                    gj0Var.run();
+                }
+                s11.u(a.b, (String) this.c);
+                return;
+            case 1:
+                ((up5) this.b).a((ay) this.c, (dyb) this.d);
+                return;
+            default:
+                de deVar = ((de[]) this.b)[0];
+                if (deVar != null) {
+                    deVar.dismiss();
+                }
+                s11.u((Context) this.d, "https://t.me/" + ((String) this.c));
+                return;
+        }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setColor(p0c.u0(p0c.Rc, (k0c) this.d));
+                textPaint.setUnderlineText(false);
+                return;
+            case 1:
+            default:
+                super.updateDrawState(textPaint);
+                return;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+        }
+    }
+
+    public ol(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

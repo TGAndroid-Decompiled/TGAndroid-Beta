@@ -1,69 +1,88 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class o42 implements Runnable {
-    public final byte a;
-    public final x42 b;
+import android.content.Context;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+public final class o42 extends teb {
+    public final byte L = 1;
+    public final Object M;
 
-    public o42(x42 x42Var, byte b) {
-        this.a = b;
-        this.b = x42Var;
+    public o42(scc sccVar, Context context, po4 po4Var) {
+        super(context, po4Var, 0, null);
+        this.M = sccVar;
     }
 
     @Override
-    public final void run() {
-        TLRPC.ChatFull N0;
-        TLRPC.Peer peer;
-        byte b = this.a;
-        x42 x42Var = this.b;
-        switch (b) {
-            case 0:
-                x42Var.M.O();
-                return;
-            case 1:
-                x42Var.d0();
-                return;
+    public final void e(boolean z, boolean z2) {
+        switch (this.L) {
             case 2:
-                if (!x42Var.j0) {
-                    TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
-                    tL_messages_prolongWebView.bot = ep7.s1(x42Var.T).o1(x42Var.O);
-                    tL_messages_prolongWebView.peer = ep7.s1(x42Var.T).j1(x42Var.P);
-                    tL_messages_prolongWebView.query_id = x42Var.Q;
-                    tL_messages_prolongWebView.silent = false;
-                    if (x42Var.R != 0) {
-                        noa.B(x42Var.T);
-                        int i = x42Var.R;
-                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
-                        tL_inputReplyToMessage.reply_to_msg_id = i;
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
-                        if (x42Var.S != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = ep7.s1(x42Var.T).j1(x42Var.S);
-                            tL_messages_prolongWebView.reply_to.flags |= 32;
-                        }
-                        tL_messages_prolongWebView.flags |= 1;
-                    } else if (x42Var.S != 0) {
-                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = ep7.s1(x42Var.T).j1(x42Var.S);
-                        tL_messages_prolongWebView.flags |= 1;
+                super.e(z, z2);
+                scc sccVar = (scc) this.M;
+                wac wacVar = sccVar.n;
+                float f = 1.0f;
+                if (z2) {
+                    ViewPropertyAnimator animate = ((TextView) wacVar.d).animate();
+                    if (z) {
+                        f = 0.0f;
                     }
-                    if (x42Var.P < 0 && (N0 = ep7.s1(x42Var.T).N0(-x42Var.P)) != null && (peer = N0.default_send_as) != null) {
-                        tL_messages_prolongWebView.send_as = ep7.s1(x42Var.T).m1(peer);
-                        tL_messages_prolongWebView.flags |= 8192;
-                    }
-                    ConnectionsManager.getInstance(x42Var.T).sendRequest(tL_messages_prolongWebView, new uf(x42Var, (byte) 11));
+                    animate.alpha(f).start();
                     return;
                 }
-                return;
-            case 3:
-                x42Var.d.q1(x42Var, 0);
-                x42Var.M.l(false, false);
-                System.currentTimeMillis();
+                ((TextView) wacVar.d).animate().cancel();
+                TextView textView = (TextView) sccVar.n.d;
+                if (z) {
+                    f = 0.0f;
+                }
+                textView.setAlpha(f);
                 return;
             default:
-                x42Var.M.l(true, false);
+                super.e(z, z2);
                 return;
         }
+    }
+
+    @Override
+    public final float getTranslationY() {
+        switch (this.L) {
+            case 0:
+                return super.getTranslationY() - ((b52) this.M).b0;
+            default:
+                return super.getTranslationY();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.L) {
+            case 1:
+                wea weaVar = ((sea) this.M).d;
+                super.onMeasure(i, vu8.g(weaVar.e, weaVar.n - weaVar.r.getPaddingTop(), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.L) {
+            case 0:
+                super.setTranslationY(f + ((b52) this.M).b0);
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
+    }
+
+    public o42(int i, n83 n83Var, sea seaVar, Context context) {
+        super(context, null, i, n83Var);
+        this.M = seaVar;
+    }
+
+    public o42(b52 b52Var, Context context, po4 po4Var, k0c k0cVar) {
+        super(context, po4Var, 1, k0cVar);
+        this.M = b52Var;
     }
 }

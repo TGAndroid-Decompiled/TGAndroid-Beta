@@ -1,36 +1,60 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 public abstract class yof {
-    public static o2d a(View view, q2d q2dVar) {
-        o2d o2dVar = q2dVar.b;
-        if (o2dVar != null) {
-            return o2dVar;
-        }
-        View rootView = view.getRootView();
-        if (view != rootView) {
-            if (!(rootView instanceof ViewGroup)) {
-                return null;
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String sb;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
             }
-            ViewGroup viewGroup = (ViewGroup) rootView;
-            o2d o2dVar2 = (o2d) viewGroup.getTag(2131296698);
-            if (o2dVar2 == null) {
-                dt1 dt1Var = new dt1(viewGroup.getContext());
-                o2d o2dVar3 = new o2d(dt1Var);
-                viewGroup.setTag(2131296698, o2dVar3);
-                if (viewGroup instanceof FrameLayout) {
-                    viewGroup.addView(dt1Var, new FrameLayout.LayoutParams(1, 1, 17));
-                } else {
-                    viewGroup.addView(dt1Var, new ViewGroup.LayoutParams(1, 1));
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = vu8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
                 }
-                o2dVar2 = o2dVar3;
             }
-            q2dVar.b = o2dVar2;
-            return o2dVar2;
+            objArr[i2] = sb;
+            i2++;
         }
-        nn6.k("Cannot add OnPostDrawListener to root view");
-        return null;
+        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb2.append((CharSequence) str, i3, indexOf);
+            sb2.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb2.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

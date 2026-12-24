@@ -1,36 +1,22 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-public final class rp5 implements Executor {
-    public final byte a;
-    public final Object b;
-
-    public rp5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new yo9(looper, (byte) 4);
-    }
-
+import android.view.TextureView;
+public abstract class rp5 extends TextureView {
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((yo9) obj).post(runnable);
-                return;
-            case 1:
-                ((ExecutorService) obj).execute(new b9a(runnable, (byte) 0));
-                return;
-            default:
-                ((yo9) obj).post(runnable);
-                return;
+    public void invalidate() {
+        if (pp5.c) {
+            pp5.b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
-    public rp5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (pp5.c) {
+            pp5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

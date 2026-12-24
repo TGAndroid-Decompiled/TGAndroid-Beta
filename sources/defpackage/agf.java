@@ -1,48 +1,63 @@
 package defpackage;
-public final class agf extends dse {
-    private static final agf zzb;
-    private int zzd;
-    private g9f zze;
-    private long zzf;
 
-    static {
-        ?? dseVar = new dse();
-        zzb = dseVar;
-        dse.k(agf.class, dseVar);
-    }
-
-    public static void n(agf agfVar, g9f g9fVar) {
-        agfVar.zze = g9fVar;
-        agfVar.zzd |= 1;
-    }
-
-    public static void o(agf agfVar, long j) {
-        agfVar.zzd |= 2;
-        agfVar.zzf = j;
-    }
-
-    public static pff p() {
-        return (pff) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new fqe(zzb);
-                }
-                return new dse();
-            }
-            return new v0f(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+public abstract class agf {
+    public static Bitmap a(eyf eyfVar, int i, int i2) {
+        int ceil = (int) Math.ceil(bm.p * 1.9f);
+        int b = b(eyfVar) << 1;
+        float max = Math.max(1.0f, bm.p * 2.5f);
+        float f = 1.9f * bm.p;
+        float f2 = i;
+        int ceil2 = (int) Math.ceil(f2 / max);
+        int i3 = ceil2 + 1;
+        float[] fArr = new float[i3];
+        int i4 = 0;
+        while (i4 < i3) {
+            int i5 = ((i2 ^ 40503) * 668265263) + (374761393 * i4);
+            int i6 = (i5 ^ (i5 >>> 13)) * 1274126177;
+            int i7 = i4;
+            fArr[i7] = (float) (((((i6 ^ (i6 >>> 16)) >>> 8) / 1.6777216E7d) - 0.5d) * 2.0d * f);
+            i4 = i7 + 1;
         }
-        return (byte) 1;
+        Bitmap createBitmap = Bitmap.createBitmap(i, b, Bitmap.Config.ALPHA_8);
+        Canvas canvas = new Canvas(createBitmap);
+        float f3 = ceil;
+        float f4 = b - ceil;
+        float max2 = Math.max(1.0f, 2.5f * bm.p);
+        Path path = new Path();
+        for (int i8 = 0; i8 < i3; i8++) {
+            float min = Math.min(i8 * max2, f2);
+            float f5 = fArr[i8] + f3;
+            if (i8 == 0) {
+                path.moveTo(min, f5);
+            } else {
+                path.lineTo(min, f5);
+            }
+        }
+        while (ceil2 >= 0) {
+            path.lineTo(Math.min(ceil2 * max2, f2), fArr[ceil2] + f4);
+            ceil2--;
+        }
+        path.close();
+        Paint paint = new Paint(1);
+        paint.setColor(-16777216);
+        canvas.drawPath(path, paint);
+        return createBitmap;
+    }
+
+    public static int b(eyf eyfVar) {
+        eyfVar.getClass();
+        return Math.max(1, (int) Math.ceil(0.5f * bm.p)) + (((int) Math.ceil(1.9f * bm.p)) << 1);
+    }
+
+    public static void c(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
+        int min = Math.min(i, bitmap.getWidth());
+        int i4 = (int) f;
+        int i5 = (int) f2;
+        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
     }
 }

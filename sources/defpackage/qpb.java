@@ -1,51 +1,53 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-public final class qpb extends yqc {
-    public static final int c = 0;
-    public nu2 b;
-
-    static {
-        yqc.h(new yqc());
-    }
-
-    @Override
-    public final void a(bn9 bn9Var, View view, zqc zqcVar) {
+public abstract class qpb extends ppb {
+    public static Integer b(String str) {
         boolean z;
-        p0b p0bVar = (p0b) view;
-        if (zqcVar != null && zqcVar.h) {
-            z = true;
-        } else {
-            z = false;
+        int i;
+        int i2;
+        str.getClass();
+        int length = str.length();
+        if (length != 0) {
+            int i3 = 0;
+            char charAt = str.charAt(0);
+            int i4 = -2147483647;
+            if (ry5.b(charAt, 48) < 0) {
+                i = 1;
+                if (length != 1) {
+                    if (charAt != '+') {
+                        if (charAt == '-') {
+                            i4 = Integer.MIN_VALUE;
+                            z = true;
+                        } else {
+                            return null;
+                        }
+                    } else {
+                        z = false;
+                    }
+                } else {
+                    return null;
+                }
+            } else {
+                z = false;
+                i = 0;
+            }
+            int i5 = -59652323;
+            while (i < length) {
+                int digit = Character.digit((int) str.charAt(i), 10);
+                if (digit >= 0) {
+                    if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                        return null;
+                    }
+                    i3 = i2 - digit;
+                    i++;
+                } else {
+                    return null;
+                }
+            }
+            if (z) {
+                return Integer.valueOf(i3);
+            }
+            return Integer.valueOf(-i3);
         }
-        p0bVar.l(z, false);
-    }
-
-    @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        p0b p0bVar = (p0b) view;
-        p0bVar.k(zqcVar.w, (ug7) zqcVar.H, false);
-        p0bVar.j(zqcVar.e, false);
-        p0bVar.l(zqcVar.h, false);
-    }
-
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        if (this.b == null) {
-            this.b = new nu2(context, f6cVar);
-        }
-        p0b p0bVar = new p0b(context, this.b, i);
-        p0bVar.A0 = true;
-        p0bVar.h0 = true;
-        return p0bVar;
-    }
-
-    @Override
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        if (zqcVar.r == zqcVar2.r && zqcVar.e == zqcVar2.e && zqcVar.C == zqcVar2.C) {
-            return true;
-        }
-        return false;
+        return null;
     }
 }

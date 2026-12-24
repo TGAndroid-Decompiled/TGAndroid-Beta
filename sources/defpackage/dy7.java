@@ -1,112 +1,188 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.ViewGroup;
-import java.util.HashSet;
-public class dy7 extends k01 implements c6c {
-    public ksc R1;
-    public final ViewGroup S1;
-    public final Paint T1;
-    public float U1;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class dy7 extends c4 {
+    public static final Parcelable.Creator<dy7> CREATOR;
+    public static final moe Z;
+    public static final int[] a0;
+    public final int E;
+    public final int F;
+    public final int G;
+    public final int H;
+    public final int I;
+    public final int J;
+    public final int K;
+    public final int L;
+    public final int M;
+    public final int N;
+    public final int O;
+    public final int P;
+    public final int Q;
+    public final int R;
+    public final int S;
+    public final int T;
+    public final int U;
+    public final int V;
+    public final hce W;
+    public final boolean X;
+    public final boolean Y;
+    public final ArrayList a;
+    public final int[] b;
+    public final long c;
+    public final String d;
+    public final int e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public dy7(Context context, ViewGroup viewGroup, f6c f6cVar) {
-        super(context, null, true, false, f6cVar);
-        this.T1 = new Paint();
-        this.t1 = 0.1f;
-        this.S1 = viewGroup;
-        bn9 bn9Var = this.m1;
-        int i = this.v0;
-        bn9Var.setPadding(i, 0, i, 0);
-        updateColors();
-        this.R1.O(false);
-    }
-
-    @Override
-    public final an9 B0(bn9 bn9Var) {
-        ksc kscVar = new ksc(bn9Var, getContext(), this.a, 0, true, new k25(this, (byte) 22), this.K0);
-        this.R1 = kscVar;
-        return kscVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return null;
-    }
-
-    @Override
-    public void J0(float f) {
-        this.U1 = f;
-        if (this.H != null) {
-            this.H.setTranslationY(Math.max((this.b.getY() + f) + this.u0, this.H.getHeight() + (cm.M(56.0f) + cm.m)) - this.H.getBottom());
+    static {
+        mme mmeVar = yme.n;
+        Object[] objArr = {"com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK", "com.google.android.gms.cast.framework.action.STOP_CASTING"};
+        for (int i = 0; i < 2; i++) {
+            if (objArr[i] == null) {
+                hed.f(nu9.k(i, "at index "));
+                return;
+            }
         }
+        Z = yme.z(2, objArr);
+        a0 = new int[]{0, 1};
+        CREATOR = new ynd((byte) 5);
     }
 
-    @Override
-    public final void R(Canvas canvas) {
-        float width;
-        float f;
-        az0 az0Var = this.c;
-        float height = az0Var.getHeight();
-        float max = Math.max(height - cm.n, this.b.getY() + this.U1 + this.u0);
-        if (max >= height) {
-            return;
-        }
-        if (this.b.getWidth() < az0Var.getWidth()) {
-            f = this.b.getX() + this.v0;
-            width = (this.b.getX() + this.b.getWidth()) - this.v0;
+    public dy7(List list, int[] iArr, long j, String str, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, int i24, int i25, int i26, int i27, IBinder iBinder, boolean z, boolean z2) {
+        hce iidVar;
+        this.a = new ArrayList(list);
+        this.b = Arrays.copyOf(iArr, iArr.length);
+        this.c = j;
+        this.d = str;
+        this.e = i;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.E = i10;
+        this.F = i11;
+        this.G = i12;
+        this.H = i13;
+        this.I = i14;
+        this.J = i15;
+        this.K = i16;
+        this.L = i17;
+        this.M = i18;
+        this.N = i19;
+        this.O = i20;
+        this.P = i21;
+        this.Q = i22;
+        this.R = i23;
+        this.S = i24;
+        this.T = i25;
+        this.U = i26;
+        this.V = i27;
+        this.X = z;
+        this.Y = z2;
+        if (iBinder == null) {
+            iidVar = 0;
         } else {
-            width = az0Var.getWidth();
-            f = 0.0f;
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.INotificationActionsProvider");
+            if (queryLocalInterface instanceof hce) {
+                iidVar = (hce) queryLocalInterface;
+            } else {
+                iidVar = new iid(iBinder, "com.google.android.gms.cast.framework.media.INotificationActionsProvider", (byte) 3);
+            }
         }
-        canvas.drawRect(f, max, width, height, this.T1);
-    }
-
-    public int T0() {
-        return j6c.u0(j6c.U6, this.K0);
+        this.W = iidVar;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.U6));
-    }
-
-    @Override
-    public final void s0(int i) {
-        super.s0(i);
-        cm.r3(this, 0, false, null);
-    }
-
-    @Override
-    public void show() {
-        boolean z;
-        if (getWindow() != null) {
-            cm.T(getWindow());
-        }
-        super.show();
-        int T0 = T0();
-        s0(T0);
-        if (cm.B(T0) > 0.721f) {
-            z = true;
+    public final void writeToParcel(Parcel parcel, int i) {
+        IBinder iBinder;
+        int r = ucf.r(parcel, 20293);
+        ucf.n(parcel, 2, this.a);
+        int[] iArr = this.b;
+        ucf.g(parcel, 3, Arrays.copyOf(iArr, iArr.length));
+        ucf.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        ucf.l(parcel, 5, this.d);
+        ucf.q(parcel, 6, 4);
+        parcel.writeInt(this.e);
+        ucf.q(parcel, 7, 4);
+        parcel.writeInt(this.f);
+        ucf.q(parcel, 8, 4);
+        parcel.writeInt(this.h);
+        ucf.q(parcel, 9, 4);
+        parcel.writeInt(this.n);
+        ucf.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        ucf.q(parcel, 11, 4);
+        parcel.writeInt(this.s);
+        ucf.q(parcel, 12, 4);
+        parcel.writeInt(this.w);
+        ucf.q(parcel, 13, 4);
+        parcel.writeInt(this.x);
+        ucf.q(parcel, 14, 4);
+        parcel.writeInt(this.y);
+        ucf.q(parcel, 15, 4);
+        parcel.writeInt(this.E);
+        ucf.q(parcel, 16, 4);
+        parcel.writeInt(this.F);
+        ucf.q(parcel, 17, 4);
+        parcel.writeInt(this.G);
+        ucf.q(parcel, 18, 4);
+        parcel.writeInt(this.H);
+        ucf.q(parcel, 19, 4);
+        parcel.writeInt(this.I);
+        ucf.q(parcel, 20, 4);
+        parcel.writeInt(this.J);
+        ucf.q(parcel, 21, 4);
+        parcel.writeInt(this.K);
+        ucf.q(parcel, 22, 4);
+        parcel.writeInt(this.L);
+        ucf.q(parcel, 23, 4);
+        parcel.writeInt(this.M);
+        ucf.q(parcel, 24, 4);
+        parcel.writeInt(this.N);
+        ucf.q(parcel, 25, 4);
+        parcel.writeInt(this.O);
+        ucf.q(parcel, 26, 4);
+        parcel.writeInt(this.P);
+        ucf.q(parcel, 27, 4);
+        parcel.writeInt(this.Q);
+        ucf.q(parcel, 28, 4);
+        parcel.writeInt(this.R);
+        ucf.q(parcel, 29, 4);
+        parcel.writeInt(this.S);
+        ucf.q(parcel, 30, 4);
+        parcel.writeInt(this.T);
+        ucf.q(parcel, 31, 4);
+        parcel.writeInt(this.U);
+        ucf.q(parcel, 32, 4);
+        parcel.writeInt(this.V);
+        hce hceVar = this.W;
+        if (hceVar == null) {
+            iBinder = null;
         } else {
-            z = false;
+            iBinder = hceVar.b;
         }
-        cm.l3(this, z);
-        if (getWindow() != null) {
-            getWindow().getDecorView().requestApplyInsets();
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        int T0 = T0();
-        this.T1.setColor(T0);
-        n0(T0);
-        E(T0);
-        ViewGroup viewGroup = this.S1;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
-        }
+        ucf.f(parcel, 33, iBinder);
+        ucf.q(parcel, 34, 4);
+        parcel.writeInt(this.X ? 1 : 0);
+        ucf.q(parcel, 35, 4);
+        parcel.writeInt(this.Y ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

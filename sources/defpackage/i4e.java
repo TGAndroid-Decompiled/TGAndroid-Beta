@@ -1,37 +1,51 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class i4e extends b1e {
-    public final transient o4e h;
-    public final transient l4e n;
+import java.io.Serializable;
+public final class i4e extends q4e implements Serializable {
+    public static final i4e b = new i4e((byte) 0);
+    public static final i4e c = new i4e((byte) 1);
+    public final byte a;
 
-    public i4e(o4e o4eVar, l4e l4eVar) {
-        super((byte) 0);
-        this.h = o4eVar;
-        this.n = l4eVar;
+    public i4e(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final q4e a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
         }
-        return false;
     }
 
     @Override
-    public final int f(Object[] objArr) {
-        return this.n.f(objArr);
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
     }
 
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
     }
 }

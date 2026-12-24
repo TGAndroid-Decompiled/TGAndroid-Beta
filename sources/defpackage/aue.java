@@ -1,23 +1,17 @@
 package defpackage;
-public enum aue {
-    VOID(Void.class),
-    INT(Integer.class),
-    LONG(Long.class),
-    FLOAT(Float.class),
-    DOUBLE(Double.class),
-    BOOLEAN(Boolean.class),
-    STRING(String.class),
-    BYTE_STRING(ale.class),
-    ENUM(Integer.class),
-    MESSAGE(Object.class);
-    
-    public final Class a;
+public final class aue implements m08 {
+    public static final aue a = new Object();
 
     static {
-        ale aleVar = ale.c;
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
     }
 
-    aue(Class cls) {
-        this.a = cls;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

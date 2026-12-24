@@ -1,48 +1,69 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class l31 implements Runnable {
-    public final byte a;
-    public final w41 b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class l31 implements gf9 {
+    public final m31 a;
 
-    public l31(w41 w41Var, byte b) {
-        this.a = b;
-        this.b = w41Var;
+    public l31(m31 m31Var) {
+        this.a = m31Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        w41 w41Var = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = w41Var.h;
-                a41 a41Var = w41Var.e;
-                s31 s31Var = w41Var.q;
-                if (s31Var != null && !a41Var.top) {
-                    s31Var.b(0.0f);
-                    w41Var.q.c(w41Var);
-                }
-                a41Var.transitionRunningExit = false;
-                a41Var.onExitTransitionEnd();
-                a41Var.onHide();
-                frameLayout.removeView(w41Var.f);
-                frameLayout.removeOnLayoutChangeListener(w41Var.c);
-                a41Var.onDetach();
-                Runnable runnable = w41Var.w;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 1:
-                FrameLayout frameLayout2 = w41Var.h;
-                frameLayout2.removeView(w41Var.f);
-                frameLayout2.removeOnLayoutChangeListener(w41Var.c);
-                return;
-            default:
-                w41Var.b();
-                return;
+    public final boolean B() {
+        return false;
+    }
+
+    @Override
+    public final void b(View view, vf9 vf9Var, boolean z, boolean z2) {
+        boolean z3;
+        m31 m31Var = this.a;
+        e eVar = m31Var.f;
+        if (m31Var.e == null) {
+            return;
         }
+        long e = znc.h(eVar.getCurrentAccount()).e();
+        if ((eVar instanceof zv1) && ((zv1) eVar).a() == e) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < m31Var.e.size(); i2++) {
+            int keyAt = m31Var.e.keyAt(i2);
+            TLRPC.Message message = new TLRPC.Message();
+            message.dialog_id = eVar.getUserConfig().e();
+            message.id = keyAt;
+            fc7 fc7Var = new fc7(eVar.getCurrentAccount(), message, false, false);
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(vf9Var);
+            eVar.getSendMessagesHelper().r0(fc7Var, arrayList, vf9Var, false, false, m31Var.f, null);
+            i = message.id;
+        }
+        m31Var.j();
+        b41.e();
+        bm.h3(new k31(this, vf9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+    }
+
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean p() {
+        return false;
+    }
+
+    @Override
+    public final void y() {
+    }
+
+    @Override
+    public final void w(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

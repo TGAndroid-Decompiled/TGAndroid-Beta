@@ -1,6 +1,6 @@
 package defpackage;
-public final class w43 extends t43 {
-    public w43(CharSequence charSequence) {
-        super(charSequence, "android.credentials.CreateCredentialException.TYPE_NO_CREATE_OPTIONS");
-    }
+public interface w43 {
+    void b(Object obj);
+
+    void onResult(Object obj);
 }

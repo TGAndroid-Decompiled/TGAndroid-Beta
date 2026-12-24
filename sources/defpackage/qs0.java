@@ -1,25 +1,24 @@
 package defpackage;
+public final class qs0 implements Runnable {
+    public final byte a;
+    public final vs0 b;
 
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
-public final class qs0 implements LocationListener {
-    public final LocationManager a;
-    public final LocationListener[] b;
-    public final yvc c;
-    public final ss0 d;
-
-    public qs0(ss0 ss0Var, LocationManager locationManager, LocationListener[] locationListenerArr, yvc yvcVar) {
-        this.d = ss0Var;
-        this.a = locationManager;
-        this.b = locationListenerArr;
-        this.c = yvcVar;
+    public qs0(vs0 vs0Var, byte b) {
+        this.a = b;
+        this.b = vs0Var;
     }
 
     @Override
-    public final void onLocationChanged(Location location) {
-        this.a.removeUpdates(this.b[0]);
-        this.d.getClass();
-        this.c.a(ss0.g(location));
+    public final void run() {
+        byte b = this.a;
+        vs0 vs0Var = this.b;
+        switch (b) {
+            case 0:
+                vs0Var.l0();
+                return;
+            default:
+                vs0Var.getSendMessagesHelper().q0(nia.b("/start", vs0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                return;
+        }
     }
 }

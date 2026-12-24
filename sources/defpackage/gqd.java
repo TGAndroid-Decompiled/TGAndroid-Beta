@@ -1,21 +1,48 @@
 package defpackage;
+public final class gqd implements nrd {
+    public final byte a;
 
-import android.util.Log;
-public final class gqd {
-    static {
-        String[] strArr = {"TestSessionManager"};
-        if (strArr.length != 0) {
-            StringBuilder sb = new StringBuilder();
-            sb.append('[');
-            for (String str : strArr) {
-                if (sb.length() > 1) {
-                    sb.append(",");
+    public gqd(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final Class annotationType() {
+        return nrd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof nrd) {
+                nrd nrdVar = (nrd) obj;
+                if (this.a == nrdVar.zza() && hrd.a.equals(nrdVar.zzb())) {
+                    return true;
                 }
-                sb.append(str);
+                return false;
             }
-            sb.append("] ");
+            return false;
         }
-        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
-        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (hrd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + hrd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final hrd zzb() {
+        return hrd.a;
     }
 }

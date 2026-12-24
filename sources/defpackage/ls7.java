@@ -1,50 +1,113 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ls7 extends c4 {
-    public static final Parcelable.Creator<ls7> CREATOR = new ird((byte) 13);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final String f;
-    public final String h;
-    public final int n;
-    public final int r;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class ls7 extends ry0 {
+    public final ks1 h1;
+    public final ArrayList i1;
+    public boolean j1;
+    public FrameLayout k1;
+    public Integer l1;
 
-    public ls7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = j2;
-        this.f = str;
-        this.h = str2;
-        this.n = i4;
-        this.r = i5;
+    public ls7(Context context, k0c k0cVar, View... viewArr) {
+        super(1, k0cVar, context, true);
+        List asList = Arrays.asList(viewArr);
+        ArrayList arrayList = new ArrayList();
+        this.i1 = arrayList;
+        if (asList != null) {
+            arrayList.addAll(asList);
+        }
+        js7 js7Var = new js7(this, context);
+        this.b = js7Var;
+        ks1 ks1Var = new ks1((byte) 3, context, this);
+        this.h1 = ks1Var;
+        int i = this.s0;
+        ks1Var.setPadding(i, 0, i, bm.n);
+        js7Var.addView(ks1Var, n6f.e(-1, -1, 119));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        hkf.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        hkf.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        hkf.l(parcel, 6, this.f);
-        hkf.l(parcel, 7, this.h);
-        hkf.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        hkf.q(parcel, 9, 4);
-        parcel.writeInt(this.r);
-        hkf.s(parcel, r);
+    public final boolean A() {
+        if (this.h1.getCurrentPosition() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void A0(int i) {
+        this.l1 = Integer.valueOf(i);
+        p0(i);
+        G(i);
+        ((js7) this.b).invalidate();
+    }
+
+    public final void B0(LinearLayout linearLayout) {
+        FrameLayout frameLayout = this.k1;
+        if (frameLayout == null) {
+            FrameLayout frameLayout2 = new FrameLayout(getContext());
+            this.k1 = frameLayout2;
+            frameLayout2.setClipChildren(false);
+            this.k1.setClipToPadding(false);
+            this.b.addView(this.k1, n6f.e(-1, -2, 80));
+        } else {
+            frameLayout.removeAllViews();
+        }
+        this.k1.addView(linearLayout, n6f.e(-1, -2, 80));
+        ks1 ks1Var = this.h1;
+        int i = this.s0;
+        ks1Var.setPadding(i, 0, i, 0);
+        ((js7) this.b).requestLayout();
+    }
+
+    @Override
+    public final boolean D(MotionEvent motionEvent) {
+        if (this.h1.getCurrentPosition() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onBackPressed() {
+        View[] viewPages;
+        ks1 ks1Var = this.h1;
+        if (ks1Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
+            return;
+        }
+        for (View view : ks1Var.getViewPages()) {
+            if (view != null) {
+                bm.x1(view);
+            }
+        }
+        ks1Var.E(ks1Var.getCurrentPosition() - 1);
+    }
+
+    @Override
+    public final void show() {
+        if (!this.j1) {
+            this.j1 = true;
+            this.h1.setAdapter(new wo2(this, (byte) 3));
+        }
+        super.show();
+        Integer num = this.l1;
+        if (num != null) {
+            u0(num.intValue());
+        }
+    }
+
+    public final void z0(ks7 ks7Var) {
+        this.i1.add(ks7Var);
+        if (this.j1) {
+            ks1 ks1Var = this.h1;
+            ks1Var.D(false);
+            ks1Var.o(false);
+        }
     }
 }

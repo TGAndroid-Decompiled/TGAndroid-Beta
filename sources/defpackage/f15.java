@@ -1,85 +1,82 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public final class f15 implements Runnable {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final Object d;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class f15 extends LinearLayout {
+    public final a15 a;
+    public final mf0 b;
+    public final h15 c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public final i15 h;
 
-    public f15(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
-    }
-
-    @Override
-    public final void run() {
-        View view;
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                h15 h15Var = (h15) obj;
-                m15 m15Var = h15Var.b;
-                ValueAnimator valueAnimator = m15Var.g0;
-                d15 d15Var = m15Var.l0;
-                d15 d15Var2 = m15Var.k0;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    m15Var.g0.cancel();
-                    m15Var.g0 = null;
-                }
-                AnimatorSet animatorSet = m15Var.h0;
-                if (animatorSet != null) {
-                    animatorSet.removeAllListeners();
-                    m15Var.h0.cancel();
-                    m15Var.h0 = null;
-                }
-                if (Math.abs(m15Var.b.d) > 10.0f) {
-                    m15Var.l();
-                    return;
-                }
-                cm.r(m15Var.i0);
-                m15Var.h0 = new AnimatorSet();
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(m15Var.b.d, f2);
-                ofFloat.addUpdateListener(d15Var2);
-                ofFloat.setDuration(220L);
-                i83 i83Var = i83.h;
-                ofFloat.setInterpolator(i83Var);
-                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 0.0f);
-                ofFloat2.addUpdateListener(d15Var2);
-                ofFloat2.setStartDelay(220L);
-                ofFloat2.setDuration(600L);
-                OvershootInterpolator overshootInterpolator = cm.H;
-                ofFloat2.setInterpolator(overshootInterpolator);
-                ValueAnimator ofFloat3 = ValueAnimator.ofFloat(m15Var.b.i, f);
-                ofFloat3.addUpdateListener(d15Var);
-                ofFloat3.setDuration(220L);
-                ofFloat3.setInterpolator(i83Var);
-                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(f, 0.0f);
-                ofFloat4.addUpdateListener(d15Var);
-                ofFloat4.setStartDelay(220L);
-                ofFloat4.setDuration(600L);
-                ofFloat4.setInterpolator(overshootInterpolator);
-                m15Var.h0.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4);
-                m15Var.h0.addListener(new g15(h15Var, (byte) 0));
-                m15Var.h0.start();
-                return;
-            default:
-                bn9 bn9Var = (bn9) ((z56) obj).b;
-                if (bn9Var.g1 != null && (view = bn9Var.P1) != null) {
-                    bn9Var.r1(view, f2, f, true);
-                    bn9Var.g1 = null;
-                    return;
-                }
-                return;
+    public f15(i15 i15Var, Context context) {
+        super(context);
+        int i;
+        this.h = i15Var;
+        setOrientation(0);
+        setGravity(16);
+        setOutlineProvider(null);
+        Object obj = i15.N1;
+        k0c k0cVar = i15Var.H0;
+        int i2 = i15Var.x1;
+        a15 a15Var = new a15(context, k0cVar);
+        this.a = a15Var;
+        addView(a15Var, n6f.t(18, 18, 16, 20, 0, 0, 0));
+        FrameLayout frameLayout = new FrameLayout(context);
+        mf0 mf0Var = new mf0(context);
+        this.b = mf0Var;
+        byte b = i15Var.h1;
+        if (b == 3) {
+            i = 24;
+        } else {
+            i = 28;
         }
+        frameLayout.addView(mf0Var, n6f.e(i, i, 17));
+        h15 h15Var = new h15(context);
+        this.c = h15Var;
+        frameLayout.addView(h15Var, n6f.e(24, 24, 17));
+        if (b == 3) {
+            mf0Var.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+        }
+        addView(frameLayout, n6f.t(28, 28, 16, 14, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 15.0f);
+        textView.setTextColor(i2);
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (b == 0) {
+            textView.setTypeface(bm.o());
+        }
+        addView(textView, n6f.q(-2, -2, 0.0f, 16, 10, 0, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 10.0f);
+        textView2.setTextColor(-14509328);
+        textView2.setGravity(17);
+        textView2.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
+        textView2.setBackground(p0c.Z(bm.M(7.0f), p0c.p1(0.1f, -14509328)));
+        addView(textView2, n6f.q(-2, 15, 0.0f, 16, 6, 0, 0, 0));
+        addView(new View(context), n6f.l(1.0f, 0, 1));
+        TextView textView3 = new TextView(context);
+        this.f = textView3;
+        textView3.setTextSize(1, 15.0f);
+        textView3.setTypeface(bm.o());
+        textView3.setTextColor(i2);
+        textView3.setSingleLine();
+        Drawable mutate = context.getResources().getDrawable(2131231967).mutate();
+        mutate.setBounds(0, 0, bm.M(13.0f), bm.M(13.0f));
+        textView3.setCompoundDrawables(mutate, null, null, null);
+        textView3.setCompoundDrawablePadding(bm.M(3.0f));
+        addView(textView3, n6f.q(-2, -2, 0.0f, 16, 8, 0, 20, 0));
     }
 }

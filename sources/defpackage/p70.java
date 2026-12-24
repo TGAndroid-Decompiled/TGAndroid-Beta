@@ -1,14 +1,17 @@
 package defpackage;
-public final class p70 implements j58 {
+public final class p70 implements m08 {
     public static final p70 a = new Object();
-    public static final fi4 b = fi4.c("filename");
-    public static final fi4 c = fi4.c("contents");
+    public static final pe4 b = pe4.c("name");
+    public static final pe4 c = pe4.c("code");
+    public static final pe4 d = pe4.c("address");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        z23 z23Var = (z23) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, ((da0) z23Var).a);
-        k58Var.a(c, ((da0) z23Var).b);
+        b23 b23Var = (b23) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, ((ia0) b23Var).a);
+        ia0 ia0Var = (ia0) b23Var;
+        n08Var.a(c, ia0Var.b);
+        n08Var.g(d, ia0Var.c);
     }
 }

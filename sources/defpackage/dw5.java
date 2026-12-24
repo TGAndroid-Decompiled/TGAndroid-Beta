@@ -1,6 +1,6 @@
 package defpackage;
+public interface dw5 {
+    dw7 b();
 
-import android.os.IInterface;
-public interface dw5 extends IInterface {
-    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
+    boolean isActive();
 }

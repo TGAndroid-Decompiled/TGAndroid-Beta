@@ -1,4 +1,11 @@
 package defpackage;
-public interface vvc {
-    void a(Object obj, Object obj2, Object obj3, Object obj4);
+
+import android.view.ViewGroup;
+public final class vvc extends ViewGroup.LayoutParams {
+    public boolean a;
+    public int b;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
 }

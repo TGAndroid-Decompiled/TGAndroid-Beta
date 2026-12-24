@@ -1,46 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class z27 implements Runnable {
-    public final byte a;
-    public final l47 b;
-    public final ArrayList c;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+public final class z27 extends cj9 {
+    public s37 A;
+    public final e37 B;
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final float z;
 
-    public z27(l47 l47Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = l47Var;
-        this.c = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        l47 l47Var = this.b;
-        switch (b) {
-            case 0:
-                l47Var.getNotificationCenter().k(59, Long.valueOf(ug7.B0(((ug7) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
-                return;
-            default:
-                try {
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    cu6 cu6Var = new cu6();
-                    cu6 cu6Var2 = new cu6();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        try {
-                            sr7.c((TLRPC.Message) arrayList.get(i), cu6Var, cu6Var2);
-                        } catch (Exception e) {
-                            l47Var.getMessagesStorage().p(e, true);
-                        }
-                    }
-                    l47Var.getMessagesStorage().N0(cu6Var, cu6Var2, arrayList2, arrayList3, 0);
-                    return;
-                } catch (Exception e2) {
-                    pj4.g(e2, true);
-                    return;
-                }
-        }
+    public z27(e37 e37Var, View view) {
+        super(view);
+        this.B = e37Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(2131296522);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296524);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(2131296523);
+        g37 g37Var = e37Var.x;
+        this.z = d8f.c(g37Var.E);
+        d8f.i(g37Var.E, progressBar);
     }
 }

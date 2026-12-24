@@ -1,27 +1,21 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class kp0 implements Comparator {
-    public final byte a;
-    public final Comparator b;
+import android.content.Context;
+public final class kp0 extends uq6 {
+    public final byte n;
 
-    public kp0(Comparator comparator, byte b) {
-        this.a = b;
-        this.b = comparator;
+    public kp0(Context context, k0c k0cVar, byte b) {
+        super(context, k0cVar);
+        this.n = b;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        Comparator comparator = this.b;
-        switch (b) {
+    public final int getFullHeight() {
+        switch (this.n) {
             case 0:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
-            case 1:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
+                return bm.M(50.0f);
             default:
-                return comparator.compare(((c23) obj).a, ((c23) obj2).a);
+                return bm.M(50.0f);
         }
     }
 }

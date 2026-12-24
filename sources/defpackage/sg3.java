@@ -1,50 +1,31 @@
 package defpackage;
-public final class sg3 {
-    public final long a;
-    public final long b;
-    public long c = -9223372036854775807L;
-    public long d = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public float j = 0.97f;
-    public float i = 1.03f;
-    public float k = 1.0f;
-    public long l = -9223372036854775807L;
-    public long e = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public long m = -9223372036854775807L;
-    public long n = -9223372036854775807L;
 
-    public sg3(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import java.util.concurrent.Callable;
+import org.telegram.ui.Dictation.DictationLid;
+public final class sg3 implements Callable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public sg3(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    public final void a() {
-        long j;
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            j = this.d;
-            if (j == -9223372036854775807L) {
-                long j3 = this.f;
-                if (j3 != -9223372036854775807L && j2 < j3) {
-                    j2 = j3;
-                }
-                j = this.g;
-                if (j == -9223372036854775807L || j2 <= j) {
-                    j = j2;
-                }
-            }
-        } else {
-            j = -9223372036854775807L;
+    @Override
+    public final Object call() {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                return ((tg3) obj3).a.submit(new qy2((Callable) obj2, (mnd) obj, (byte) 28));
+            default:
+                return DictationLid.e((byte[]) obj3, (int[]) obj2, (String) obj);
         }
-        if (this.e == j) {
-            return;
-        }
-        this.e = j;
-        this.h = j;
-        this.m = -9223372036854775807L;
-        this.n = -9223372036854775807L;
-        this.l = -9223372036854775807L;
     }
 }

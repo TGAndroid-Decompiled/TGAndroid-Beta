@@ -1,116 +1,85 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.p;
-public final class zh8 implements TextWatcher {
-    public final byte a;
-    public final p b;
+import android.animation.AnimatorSet;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class zh8 extends ry0 {
+    public static final int E1 = 0;
+    public z32 A1;
+    public final ArrayList B1;
+    public final ArrayList C1;
+    public final TLRPC.TL_userContact_old2 D1;
+    public final wh8 h1;
+    public final rh8 i1;
+    public final LinearLayout j1;
+    public final sh8 k1;
+    public final View l1;
+    public final View m1;
+    public final TextView n1;
+    public final e o1;
+    public boolean p1;
+    public final Paint q1;
+    public int r1;
+    public AnimatorSet s1;
+    public AnimatorSet t1;
+    public final int u1;
+    public final int v1;
+    public final int w1;
+    public final int x1;
+    public final int y1;
+    public final boolean z1;
 
-    public zh8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public zh8(org.telegram.ui.ActionBar.e r19, defpackage.vx2 r20, org.telegram.tgnet.TLRPC.User r21, android.net.Uri r22, java.io.File r23, java.lang.String r24, java.lang.String r25, java.lang.String r26, final defpackage.k0c r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zh8.<init>(org.telegram.ui.ActionBar.e, vx2, org.telegram.tgnet.TLRPC$User, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, k0c):void");
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        String str2;
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                if (pVar.g0 != 0 && editable.length() == pVar.g0) {
-                    pVar.O0(false);
-                    return;
-                }
-                return;
-            default:
-                HashMap hashMap = pVar.c;
-                if (!pVar.q0) {
-                    pVar.q0 = true;
-                    String i = om8.i(pVar.f[8].getText().toString(), false);
-                    pVar.f[8].setText(i);
-                    kr5 kr5Var = (kr5) pVar.f[9];
-                    if (i.length() == 0) {
-                        kr5Var.setHintText((String) null);
-                        kr5Var.setHint(on6.M0(2131746978, null));
-                    } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        pVar.f[8].setText(substring);
-                                        str = i.substring(i2) + pVar.f[9].getText().toString();
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = i.substring(1) + pVar.f[9].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str3 = (String) hashMap.get(i);
-                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(i)) != null) {
-                            kr5Var.setHintText(str2.replace('X', (char) 8211));
-                            kr5Var.setHint((CharSequence) null);
-                        } else {
-                            kr5Var.setHintText((String) null);
-                            kr5Var.setHint(on6.M0(2131746978, null));
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            kr5Var.requestFocus();
-                            kr5Var.setText(str);
-                            kr5Var.setSelection(kr5Var.length());
-                        }
-                    }
-                    pVar.q0 = false;
-                    return;
-                }
-                return;
+    public final boolean A() {
+        return false;
+    }
+
+    public final void A0(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zh8.A0(boolean):void");
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            z0();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void onStart() {
+        super.onStart();
+        b41.a((FrameLayout) this.b, new a00((byte) 10));
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void onStop() {
+        super.onStop();
+        b41.h((FrameLayout) this.b);
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final void z0() {
+        TextView textView = this.n1;
+        if (textView != null) {
+            int u0 = p0c.u0(p0c.Bi, this.H0);
+            if (!textView.isEnabled()) {
+                u0 &= Integer.MAX_VALUE;
+            }
+            if (textView.getCurrentTextColor() != u0) {
+                textView.setTextColor(u0);
+            }
+        }
     }
 }

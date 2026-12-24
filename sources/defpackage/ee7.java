@@ -1,65 +1,54 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
-public final class ee7 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, we7 {
-    public de7 a;
-    public fe b;
-    public jj6 c;
+import android.content.Context;
+public final class ee7 extends yd2 {
+    public int Ae;
+    public int Be;
+    public final fe7 Ce;
+    public int ze;
+
+    public ee7(fe7 fe7Var, Context context, int i, k0c k0cVar) {
+        super(context, i, true, null, k0cVar);
+        this.Ce = fe7Var;
+        this.ze = Integer.MAX_VALUE;
+        this.Ae = Integer.MAX_VALUE;
+        this.Be = -1;
+    }
 
     @Override
-    public final boolean P(de7 de7Var) {
+    public final c1b i3() {
+        return c1b.d(1, this, this.Ce.F);
+    }
+
+    @Override
+    public final boolean isPressed() {
         return false;
     }
 
     @Override
-    public final void f(de7 de7Var, boolean z) {
-        fe feVar;
-        if ((z || de7Var == this.a) && (feVar = this.b) != null) {
-            feVar.dismiss();
-        }
-    }
-
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        de7 de7Var = this.a;
-        jj6 jj6Var = this.c;
-        ij6 ij6Var = jj6Var.f;
-        if (ij6Var == null) {
-            ij6Var = new ij6(jj6Var);
-            jj6Var.f = ij6Var;
-        }
-        de7Var.q(ij6Var.getItem(i), null, 0);
-    }
-
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        this.c.f(this.a, true);
-    }
-
-    @Override
-    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
-        Window window;
-        View decorView;
-        KeyEvent.DispatcherState keyDispatcherState;
-        View decorView2;
-        KeyEvent.DispatcherState keyDispatcherState2;
-        de7 de7Var = this.a;
-        if (i == 82 || i == 4) {
-            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-                Window window2 = this.b.getWindow();
-                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
-                    keyDispatcherState2.startTracking(keyEvent, this);
-                    return true;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i1;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.Ab.x0 && i2 != 0 && this.ze != Integer.MAX_VALUE && i4 != 0 && this.Ae != Integer.MAX_VALUE) {
+            int i5 = this.Be;
+            int i6 = 0;
+            if (getMessageObject() == null) {
+                i1 = 0;
+            } else {
+                i1 = getMessageObject().i1();
+            }
+            if (i5 == i1) {
+                if (!this.Ce.A0) {
+                    setTranslationY(-(i2 - this.ze));
+                    animate().translationY(0.0f).setDuration(320L).setInterpolator(a73.h).start();
                 }
-            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
-                de7Var.c(true);
-                dialogInterface.dismiss();
-                return true;
+                this.ze = getTop();
+                this.Ae = getBottom();
+                if (getMessageObject() != null) {
+                    i6 = getMessageObject().i1();
+                }
+                this.Be = i6;
             }
         }
-        return de7Var.performShortcut(i, keyEvent, 0);
     }
 }

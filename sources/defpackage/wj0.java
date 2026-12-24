@@ -1,44 +1,13 @@
 package defpackage;
+public final class wj0 {
+    public static final wj0 d = new wj0(-9223372036854775807L, -3, -1);
+    public final int a;
+    public final long b;
+    public final long c;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class wj0 implements Runnable {
-    public final byte a;
-    public final AtomicInteger b;
-    public final AtomicInteger c;
-    public final e47 d;
-
-    public wj0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, e47 e47Var, byte b) {
-        this.a = b;
-        this.b = atomicInteger;
-        this.c = atomicInteger2;
-        this.d = e47Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        e47 e47Var = this.d;
-        AtomicInteger atomicInteger = this.c;
-        AtomicInteger atomicInteger2 = this.b;
-        switch (b) {
-            case 0:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && e47Var != null) {
-                    e47Var.run();
-                    return;
-                }
-                return;
-            case 1:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && e47Var != null) {
-                    e47Var.run();
-                    return;
-                }
-                return;
-            default:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && e47Var != null) {
-                    e47Var.run();
-                    return;
-                }
-                return;
-        }
+    public wj0(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

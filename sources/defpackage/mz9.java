@@ -1,18 +1,12 @@
 package defpackage;
+public final class mz9 {
+    public final long a;
+    public final long b;
+    public final String c;
 
-import org.telegram.tgnet.TLRPC;
-public interface mz9 {
-    void a();
-
-    void b(int i, int i2);
-
-    void c(TLRPC.Photo photo);
-
-    void d(TLRPC.Document document);
-
-    void e(TLRPC.Document document);
-
-    void f(TLRPC.Document document);
-
-    void g(float f);
+    public mz9(long j, long j2, String str) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+    }
 }

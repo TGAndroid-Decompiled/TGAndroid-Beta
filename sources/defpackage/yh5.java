@@ -1,15 +1,20 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class yh5 extends sn9 {
-    public final rk5 a;
+import org.webrtc.RendererCommon;
+public final class yh5 implements RendererCommon.RendererEvents {
+    public final zh5 a;
 
-    public yh5(rk5 rk5Var) {
-        this.a = rk5Var;
+    public yh5(zh5 zh5Var) {
+        this.a = zh5Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    public final void onFirstFrameRendered() {
+        bm.g3(new ya5(this.a, (byte) 9));
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        bm.g3(new ya5(this.a, (byte) 9));
     }
 }

@@ -1,101 +1,35 @@
 package defpackage;
 
-import android.media.VolumeProvider;
-import android.os.Build;
-public final class k44 {
-    public byte a;
-    public int b;
-    public int c;
-    public final Object d;
-    public Object e;
-    public Object f;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_messages_getEmojiURL;
+public final class k44 implements View.OnClickListener {
+    public final boolean[] a;
+    public final mnd b;
+    public final h6 c;
 
-    public k44(re3 re3Var, int i, int i2, int i3, String str) {
-        this.f = re3Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = str;
+    public k44(h6 h6Var, boolean[] zArr, mnd mndVar) {
+        this.c = h6Var;
+        this.a = zArr;
+        this.b = mndVar;
     }
 
-    public final int a(int i) {
-        ks7 ks7Var = (ks7) ((ks7) this.e).a.get(i);
-        int i2 = 1;
-        int i3 = 2;
-        if (this.a != 2) {
-            if (ks7Var == null) {
-                c();
-            } else {
-                this.a = (byte) 2;
-                this.e = ks7Var;
-                this.c = 1;
-                i2 = i3;
-            }
-        } else {
-            if (ks7Var != null) {
-                this.e = ks7Var;
-                this.c++;
-            } else if (i == 65038) {
-                c();
-            } else if (i != 65039) {
-                ks7 ks7Var2 = (ks7) this.e;
-                if (ks7Var2.b != null) {
-                    i3 = 3;
-                    if (this.c == 1) {
-                        if (d()) {
-                            this.f = (ks7) this.e;
-                            c();
-                        } else {
-                            c();
-                        }
-                    } else {
-                        this.f = ks7Var2;
-                        c();
-                    }
-                } else {
-                    c();
-                }
-            }
-            i2 = i3;
+    @Override
+    public final void onClick(View view) {
+        n44 n44Var = (n44) this.c.b;
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
-        this.b = i;
-        return i2;
-    }
-
-    public final VolumeProvider b() {
-        k44 k44Var;
-        if (((VolumeProvider) this.e) == null) {
-            if (Build.VERSION.SDK_INT >= 30) {
-                k44Var = this;
-                k44Var.e = new g9d(k44Var, this.a, this.b, this.c, (String) this.d);
-            } else {
-                k44Var = this;
-                k44Var.e = new h9d(k44Var, k44Var.a, k44Var.b, k44Var.c);
-            }
-        } else {
-            k44Var = this;
+        zArr[0] = true;
+        de[] deVarArr = {new de(3, null, n44Var.G.getContext())};
+        TLMethod_messages_getEmojiURL tLMethod_messages_getEmojiURL = new TLMethod_messages_getEmojiURL();
+        n54 n54Var = n44Var.G;
+        String str = n44Var.x;
+        if (str == null) {
+            str = n54Var.X0[0];
         }
-        return (VolumeProvider) k44Var.e;
-    }
-
-    public final void c() {
-        this.a = (byte) 1;
-        this.e = (ks7) this.d;
-        this.c = 0;
-    }
-
-    public final boolean d() {
-        hs7 b = ((ks7) this.e).b.b();
-        int a = b.a(6);
-        if ((a != 0 && b.b.get(a + b.a) != 0) || this.b == 65039) {
-            return true;
-        }
-        return false;
-    }
-
-    public k44(ks7 ks7Var) {
-        this.a = (byte) 1;
-        this.d = ks7Var;
-        this.e = ks7Var;
+        tLMethod_messages_getEmojiURL.lang_code = str;
+        bm.h3(new um7(this, deVarArr, ConnectionsManager.getInstance(n54Var.d1).sendRequest(tLMethod_messages_getEmojiURL, new mo0(this, deVarArr, this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

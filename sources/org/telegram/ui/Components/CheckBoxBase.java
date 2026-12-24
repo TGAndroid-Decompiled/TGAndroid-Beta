@@ -10,16 +10,18 @@ import android.graphics.RectF;
 import android.text.TextPaint;
 import android.view.View;
 public class CheckBoxBase {
-    public static Paint I;
-    public static Paint J;
+    public static Paint K;
+    public static Paint L;
     public int A;
-    public float B;
-    public String C;
-    public dk2 D;
-    public sf7 E;
-    public f6c F;
-    public h35 G;
-    public long H;
+    public int B;
+    public int C;
+    public float D;
+    public String E;
+    public aj2 F;
+    public eb7 G;
+    public k0c H;
+    public kz4 I;
+    public long J;
     public View a;
     public final Paint d;
     public final Paint f;
@@ -45,23 +47,24 @@ public class CheckBoxBase {
     private Path j = new Path();
     public boolean k = true;
     public float m = 1.0f;
-    public int r = j6c.e7;
+    public int r = p0c.e7;
 
-    public CheckBoxBase(int i, f6c f6cVar, View view) {
-        int i2 = j6c.Wc;
+    public CheckBoxBase(int i, k0c k0cVar, View view) {
+        int i2 = p0c.Wc;
         this.s = i2;
         this.t = i2;
-        this.u = j6c.b5;
+        this.u = p0c.b5;
         this.v = 0.0f;
         this.w = 1.0f;
         this.z = true;
-        this.G = new dz1((byte) 14);
-        this.H = 200L;
-        this.F = f6cVar;
+        this.A = -1;
+        this.I = new i32((byte) 11);
+        this.J = 200L;
+        this.H = k0cVar;
         this.a = view;
-        this.B = i;
-        if (I == null) {
-            I = new Paint(1);
+        this.D = i;
+        if (K == null) {
+            K = new Paint(1);
         }
         Paint paint = new Paint(1);
         this.d = paint;
@@ -69,14 +72,14 @@ public class CheckBoxBase {
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(cm.M(1.9f));
+        paint.setStrokeWidth(bm.M(1.9f));
         Paint paint2 = new Paint(1);
         this.f = paint2;
         paint2.setStyle(style);
-        paint2.setStrokeWidth(cm.M(1.2f));
+        paint2.setStrokeWidth(bm.M(1.2f));
     }
 
-    public final void a(android.graphics.Canvas r32) {
+    public final void a(android.graphics.Canvas r34) {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.CheckBoxBase.a(android.graphics.Canvas):void");
     }
 
@@ -100,26 +103,26 @@ public class CheckBoxBase {
     }
 
     public final void d(int i) {
-        if (this.A == i) {
+        if (this.C == i) {
             return;
         }
-        this.A = i;
+        this.C = i;
         Paint paint = this.f;
         if (i != 12 && i != 13) {
             if (i != 4 && i != 5) {
                 if (i == 3) {
-                    paint.setStrokeWidth(cm.M(3.0f));
+                    paint.setStrokeWidth(bm.M(3.0f));
                 } else if (i != 0) {
-                    paint.setStrokeWidth(cm.M(1.5f));
+                    paint.setStrokeWidth(bm.M(1.5f));
                 }
             } else {
-                paint.setStrokeWidth(cm.M(1.9f));
+                paint.setStrokeWidth(bm.M(1.9f));
                 if (i == 5) {
-                    this.d.setStrokeWidth(cm.M(1.5f));
+                    this.d.setStrokeWidth(bm.M(1.5f));
                 }
             }
         } else {
-            paint.setStrokeWidth(cm.M(1.0f));
+            paint.setStrokeWidth(bm.M(1.0f));
         }
         b();
     }
@@ -141,9 +144,9 @@ public class CheckBoxBase {
     public final void f(int i, boolean z, boolean z2) {
         if (i >= 0) {
             String valueOf = String.valueOf(i + 1);
-            String str = this.C;
+            String str = this.E;
             if (str == null || !str.equals(valueOf)) {
-                this.C = valueOf;
+                this.E = valueOf;
                 b();
             }
         }
@@ -158,9 +161,9 @@ public class CheckBoxBase {
             }
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f);
             this.p = ofFloat;
-            ofFloat.addListener(new bk2(this, (byte) 1));
-            this.p.setInterpolator(i83.g);
-            this.p.setDuration(this.H);
+            ofFloat.addListener(new zi2(this, (byte) 0));
+            this.p.setInterpolator(a73.g);
+            this.p.setDuration(this.J);
             this.p.start();
             return;
         }
@@ -225,10 +228,10 @@ public class CheckBoxBase {
     }
 
     public final void l(float f) {
-        if (this.B == f) {
+        if (this.D == f) {
             return;
         }
-        this.B = f;
+        this.D = f;
         b();
     }
 
@@ -236,9 +239,9 @@ public class CheckBoxBase {
         if (this.o != f) {
             this.o = f;
             b();
-            dk2 dk2Var = this.D;
-            if (dk2Var != null) {
-                dk2Var.e();
+            aj2 aj2Var = this.F;
+            if (aj2Var != null) {
+                aj2Var.d();
             }
         }
     }

@@ -1,31 +1,20 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class tz4 implements mw7 {
-    public static final String a;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+public final class tz4 extends g53 {
+    public final Context e;
+    public w43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final f43 i;
 
-    static {
-        StringBuilder sb = new StringBuilder("android.media:");
-        int i = Build.VERSION.SDK_INT;
-        sb.append(i);
-        a = sb.toString();
-        ?? nz5Var = new nz5(4);
-        nz5Var.f("video/avc", "video/3gpp", "video/mp4v-es");
-        if (i >= 24) {
-            nz5Var.c("video/hevc");
-        }
-        if (i >= 33) {
-            nz5Var.c("video/dolby-vision");
-        }
-        if (i >= 34) {
-            nz5Var.c("video/av01");
-        }
-        if (i >= 36) {
-            nz5Var.c("video/apv");
-        }
-        nz5Var.g();
-        Object[] objArr = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb"};
-        ygf.a(3, objArr);
-        uz5.o(3, objArr);
+    public tz4(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new f43(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

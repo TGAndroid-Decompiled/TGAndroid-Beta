@@ -1,28 +1,32 @@
 package defpackage;
-public final class vj6 {
-    public final Object a;
-    public final String b;
 
-    public vj6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
+public final class vj6 extends kua {
+    public final ck6 k2;
+
+    public vj6(ck6 ck6Var, Context context, cua cuaVar, ck6 ck6Var2, uj6 uj6Var, k0c k0cVar) {
+        super(context, 0L, cuaVar, 0, null, null, null, 8, 0, ck6Var2, uj6Var, 0, k0cVar, null);
+        this.k2 = ck6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof vj6) {
-                vj6 vj6Var = (vj6) obj;
-                if (this.a == vj6Var.a && this.b.equals(vj6Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
+    @Override
+    public final boolean I() {
         return true;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
+    @Override
+    public final int O0() {
+        return 32;
+    }
+
+    @Override
+    public final int f1() {
+        return 3;
+    }
+
+    @Override
+    public final TL_stories.MediaArea getStoriesArea() {
+        return this.k2.T0;
     }
 }

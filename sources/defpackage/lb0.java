@@ -1,79 +1,37 @@
 package defpackage;
 
 import java.util.Arrays;
-import java.util.HashMap;
-public final class lb0 {
-    public final String a;
+public final class lb0 extends jl6 {
+    public final long a;
     public final Integer b;
-    public final d94 c;
+    public final j90 c;
     public final long d;
-    public final long e;
-    public final HashMap f;
-    public final Integer g;
-    public final String h;
-    public final byte[] i;
-    public final byte[] j;
+    public final byte[] e;
+    public final String f;
+    public final long g;
+    public final ob0 h;
+    public final cb0 i;
 
-    public lb0(String str, Integer num, d94 d94Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
-        this.a = str;
+    public lb0(long j, Integer num, j90 j90Var, long j2, byte[] bArr, String str, long j3, ob0 ob0Var, cb0 cb0Var) {
+        this.a = j;
         this.b = num;
-        this.c = d94Var;
-        this.d = j;
-        this.e = j2;
-        this.f = hashMap;
-        this.g = num2;
-        this.h = str2;
-        this.i = bArr;
-        this.j = bArr2;
-    }
-
-    public final String a(String str) {
-        String str2 = (String) this.f.get(str);
-        if (str2 == null) {
-            return "";
-        }
-        return str2;
-    }
-
-    public final int b(String str) {
-        String str2 = (String) this.f.get(str);
-        if (str2 == null) {
-            return 0;
-        }
-        return Integer.valueOf(str2).intValue();
-    }
-
-    public final kb0 c() {
-        ?? obj = new Object();
-        String str = this.a;
-        if (str != null) {
-            obj.a = str;
-            obj.c = this.b;
-            obj.d = this.g;
-            obj.b = this.h;
-            obj.i = this.i;
-            obj.j = this.j;
-            d94 d94Var = this.c;
-            if (d94Var != null) {
-                obj.e = d94Var;
-                obj.f = Long.valueOf(this.d);
-                obj.g = Long.valueOf(this.e);
-                obj.h = new HashMap(this.f);
-                return obj;
-            }
-            ild.c("Null encodedPayload");
-            return null;
-        }
-        ild.c("Null transportName");
-        return null;
+        this.c = j90Var;
+        this.d = j2;
+        this.e = bArr;
+        this.f = str;
+        this.g = j3;
+        this.h = ob0Var;
+        this.i = cb0Var;
     }
 
     public final boolean equals(Object obj) {
+        lb0 lb0Var;
         if (obj != this) {
-            if (obj instanceof lb0) {
-                lb0 lb0Var = (lb0) obj;
-                if (this.a.equals(lb0Var.a)) {
-                    Integer num = lb0Var.b;
+            if (obj instanceof jl6) {
+                jl6 jl6Var = (jl6) obj;
+                lb0 lb0Var2 = (lb0) jl6Var;
+                if (this.a == lb0Var2.a) {
+                    Integer num = lb0Var2.b;
                     Integer num2 = this.b;
                     if (num2 == null) {
                         if (num != null) {
@@ -82,27 +40,55 @@ public final class lb0 {
                     } else if (!num2.equals(num)) {
                         return false;
                     }
-                    if (this.c.equals(lb0Var.c) && this.d == lb0Var.d && this.e == lb0Var.e && this.f.equals(lb0Var.f)) {
-                        Integer num3 = lb0Var.g;
-                        Integer num4 = this.g;
-                        if (num4 == null) {
-                            if (num3 != null) {
-                                return false;
-                            }
-                        } else if (!num4.equals(num3)) {
+                    j90 j90Var = lb0Var2.c;
+                    j90 j90Var2 = this.c;
+                    if (j90Var2 == null) {
+                        if (j90Var != null) {
                             return false;
                         }
-                        String str = lb0Var.h;
-                        String str2 = this.h;
-                        if (str2 == null) {
-                            if (str != null) {
+                    } else if (!j90Var2.equals(j90Var)) {
+                        return false;
+                    }
+                    if (this.d == lb0Var2.d) {
+                        if (jl6Var instanceof lb0) {
+                            lb0Var = (lb0) jl6Var;
+                        } else {
+                            lb0Var = lb0Var2;
+                        }
+                        if (Arrays.equals(this.e, lb0Var.e)) {
+                            String str = lb0Var2.f;
+                            String str2 = this.f;
+                            if (str2 == null) {
+                                if (str != null) {
+                                    return false;
+                                }
+                            } else if (!str2.equals(str)) {
                                 return false;
                             }
-                        } else if (!str2.equals(str)) {
+                            if (this.g == lb0Var2.g) {
+                                ob0 ob0Var = lb0Var2.h;
+                                ob0 ob0Var2 = this.h;
+                                if (ob0Var2 == null) {
+                                    if (ob0Var != null) {
+                                        return false;
+                                    }
+                                } else if (!ob0Var2.equals(ob0Var)) {
+                                    return false;
+                                }
+                                cb0 cb0Var = lb0Var2.i;
+                                cb0 cb0Var2 = this.i;
+                                if (cb0Var2 == null) {
+                                    if (cb0Var == null) {
+                                        return true;
+                                    }
+                                    return false;
+                                } else if (cb0Var2.equals(cb0Var)) {
+                                    return true;
+                                } else {
+                                    return false;
+                                }
+                            }
                             return false;
-                        }
-                        if (Arrays.equals(this.i, lb0Var.i) && Arrays.equals(this.j, lb0Var.j)) {
-                            return true;
                         }
                         return false;
                     }
@@ -118,32 +104,49 @@ public final class lb0 {
     public final int hashCode() {
         int hashCode;
         int hashCode2;
-        int hashCode3 = (this.a.hashCode() ^ 1000003) * 1000003;
-        int i = 0;
+        int hashCode3;
+        int hashCode4;
+        long j = this.a;
+        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
+        int i2 = 0;
         Integer num = this.b;
         if (num == null) {
             hashCode = 0;
         } else {
             hashCode = num.hashCode();
         }
-        long j = this.d;
-        long j2 = this.e;
-        int hashCode4 = (((((((((hashCode3 ^ hashCode) * 1000003) ^ this.c.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.f.hashCode()) * 1000003;
-        Integer num2 = this.g;
-        if (num2 == null) {
+        int i3 = (i ^ hashCode) * 1000003;
+        j90 j90Var = this.c;
+        if (j90Var == null) {
             hashCode2 = 0;
         } else {
-            hashCode2 = num2.hashCode();
+            hashCode2 = j90Var.hashCode();
         }
-        int i2 = (hashCode4 ^ hashCode2) * 1000003;
-        String str = this.h;
-        if (str != null) {
-            i = str.hashCode();
+        long j2 = this.d;
+        int hashCode5 = (((((i3 ^ hashCode2) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ Arrays.hashCode(this.e)) * 1000003;
+        String str = this.f;
+        if (str == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = str.hashCode();
         }
-        return ((((i2 ^ i) * 1000003) ^ Arrays.hashCode(this.i)) * 1000003) ^ Arrays.hashCode(this.j);
+        long j3 = this.g;
+        int i4 = (((hashCode5 ^ hashCode3) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
+        ob0 ob0Var = this.h;
+        if (ob0Var == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = ob0Var.hashCode();
+        }
+        int i5 = (i4 ^ hashCode4) * 1000003;
+        cb0 cb0Var = this.i;
+        if (cb0Var != null) {
+            i2 = cb0Var.hashCode();
+        }
+        return i5 ^ i2;
     }
 
     public final String toString() {
-        return "EventInternal{transportName=" + this.a + ", code=" + this.b + ", encodedPayload=" + this.c + ", eventMillis=" + this.d + ", uptimeMillis=" + this.e + ", autoMetadata=" + this.f + ", productId=" + this.g + ", pseudonymousId=" + this.h + ", experimentIdsClear=" + Arrays.toString(this.i) + ", experimentIdsEncrypted=" + Arrays.toString(this.j) + "}";
+        return "LogEvent{eventTimeMs=" + this.a + ", eventCode=" + this.b + ", complianceData=" + this.c + ", eventUptimeMs=" + this.d + ", sourceExtension=" + Arrays.toString(this.e) + ", sourceExtensionJsonProto3=" + this.f + ", timezoneOffsetSeconds=" + this.g + ", networkConnectionInfo=" + this.h + ", experimentIds=" + this.i + "}";
     }
 }

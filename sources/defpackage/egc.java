@@ -1,41 +1,33 @@
 package defpackage;
+public final class egc implements Runnable {
+    public final byte a;
+    public final vpc b;
+    public final String c;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class egc extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public stb d;
-
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i3 += view2.getTop();
-            i2 += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i2) - (getMeasuredWidth() / 2);
-        if (width >= 0) {
-            if (getMeasuredWidth() + width > view.getMeasuredWidth()) {
-                i = (view.getMeasuredWidth() - getMeasuredWidth()) - cm.M(16.0f);
-            } else {
-                i = width;
-            }
-        }
-        setTranslationX(i);
-        setTranslationY(i3 - getMeasuredHeight());
+    public egc(vpc vpcVar, String str, byte b) {
+        this.a = b;
+        this.b = vpcVar;
+        this.c = str;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        vpc vpcVar = this.b;
+        switch (b) {
+            case 0:
+                vpcVar.a(str, Boolean.FALSE);
+                return;
+            case 1:
+                vpcVar.a(null, str);
+                return;
+            case 2:
+                vpcVar.a(null, str);
+                return;
+            default:
+                vpcVar.a(null, str);
+                return;
+        }
     }
 }

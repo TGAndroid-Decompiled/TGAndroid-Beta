@@ -1,169 +1,64 @@
 package defpackage;
+public final class hcc extends qe3 {
+    public Runnable F;
+    public int G;
+    public final scc H;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.concurrent.atomic.AtomicBoolean;
-public class hcc extends View implements gs4 {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public boolean d;
-    public final hn e;
-    public Drawable f;
-    public Bitmap h;
-    public int n;
-    public ValueAnimator r;
-
-    public hcc(Activity activity) {
-        super(activity);
-        this.a = new Path();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(3);
-        this.c = paint2;
-        this.e = new hn(this, 0L, 380L, i83.h);
-        paint.setColor(-1);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-    }
-
-    public final void a(qo2 qo2Var, boolean z) {
-        if (this.f == qo2Var) {
-            return;
-        }
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r = null;
-        }
-        if (z) {
-            this.r = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-            this.r.addUpdateListener(new il(this, new AtomicBoolean(), qo2Var, (byte) 7));
-            this.r.start();
-            return;
-        }
-        setDrawable(qo2Var);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        this.d = z;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.e.e(true, f);
-        }
-        invalidate();
+    public hcc(scc sccVar) {
+        this.H = sccVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f != null) {
-            float d = this.e.d(this.d);
-            int intrinsicWidth = this.f.getIntrinsicWidth();
-            int intrinsicHeight = this.f.getIntrinsicHeight();
-            Rect rect = cm.Q;
-            rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
-            if (d <= 0.0f) {
-                this.f.setBounds(rect);
-                this.f.draw(canvas);
-            } else if (d < 1.0f) {
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, cm.M(16.0f) * d, Path.Direction.CW);
-                canvas.clipPath(this.a, Region.Op.DIFFERENCE);
-                this.f.setBounds(rect);
-                this.f.draw(canvas);
-                canvas.restore();
-            }
-            if (d > 0.0f) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-                canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, cm.M(16.0f) * d, this.b);
-                canvas.save();
-                Bitmap bitmap = this.h;
-                if (bitmap != null) {
-                    canvas.drawBitmap(bitmap, (Rect) null, rect, this.c);
-                }
-                canvas.restore();
-                canvas.restore();
+    public final void F() {
+        if (this.G == -1) {
+            this.G = this.H.getNotificationCenter().p(null, this.G, false);
+            Runnable runnable = this.F;
+            if (runnable != null) {
+                bm.r(runnable);
+                this.F = null;
             }
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.h == null && this.n != 0) {
-            this.h = BitmapFactory.decodeResource(getResources(), this.n);
+    public final void N() {
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            bm.r(runnable);
+            this.F = null;
         }
+        gcc gccVar = new gcc(this, (byte) 0);
+        this.F = gccVar;
+        bm.g3(gccVar);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
+    public final void g() {
+        super.g();
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            bm.r(runnable);
         }
-    }
-
-    public void setDrawable(Drawable drawable) {
-        this.f = drawable;
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-        if (this.h == null && drawable != null && drawable.getIntrinsicWidth() > 0 && drawable.getIntrinsicHeight() > 0) {
-            Bitmap createBitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
-            this.h = createBitmap;
-            drawable.setBounds(0, 0, createBitmap.getWidth(), this.h.getHeight());
-            drawable.draw(new Canvas(this.h));
-        }
-        invalidate();
+        gcc gccVar = new gcc(this, (byte) 1);
+        this.F = gccVar;
+        bm.g3(gccVar);
     }
 
     @Override
-    public void setInvert(float f) {
-        Drawable drawable = this.f;
-        if (drawable != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(lq2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+    public final void z(cj9 cj9Var) {
+        scc sccVar = this.H;
+        pcc pccVar = sccVar.d1;
+        if (pccVar == cj9Var.a) {
+            pccVar.setTranslationX(0.0f);
+            ybc ybcVar = sccVar.P;
+            if (ybcVar != null) {
+                ybcVar.G.clear();
+            }
+            pcc pccVar2 = sccVar.d1;
+            if (vu8.B(pccVar2)) {
+                pccVar2.setTopicIcon(pccVar2.c5);
+            }
+            sccVar.d1 = null;
         }
-        this.b.setColor(lq2.f(f, -1, -16777216));
-        invalidate();
-    }
-
-    @Override
-    public void setSelected(boolean z) {
-        this.d = z;
-        invalidate();
-    }
-
-    public void setDrawable(int i) {
-        this.f = getContext().getResources().getDrawable(i).mutate();
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-        if (this.h == null && i != 0) {
-            this.h = BitmapFactory.decodeResource(getResources(), i);
-        }
-        invalidate();
     }
 }

@@ -1,10 +1,13 @@
 package defpackage;
+public final class c8a extends qe3 {
+    public final ul3 F;
 
-import android.view.Surface;
-public interface c8a {
-    void a(int i, int i2);
+    public c8a(ul3 ul3Var) {
+        this.F = ul3Var;
+    }
 
-    boolean b();
-
-    Surface getSurface();
+    @Override
+    public final void P(cj9 cj9Var) {
+        this.F.invalidate();
+    }
 }

@@ -1,48 +1,31 @@
 package defpackage;
+public final class o83 extends ac8 {
+    public final byte c;
+    public final float d;
 
-import java.util.List;
-public final class o83 implements owb {
-    public static final g71 c = new g71(new p51((byte) 3), jx7.b);
-    public final uz5 a;
-    public final long[] b;
-
-    public o83(defpackage.hp9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o83.<init>(hp9):void");
-    }
-
-    @Override
-    public final int a(long j) {
-        int b = ovc.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
+    public o83(float f, byte b) {
+        super(0, Float.valueOf(Math.max(f, 0.0f)));
+        this.c = b;
+        switch (b) {
+            case 1:
+                super(2, Float.valueOf(Math.max(f, 0.0f)));
+                this.d = Math.max(f, 0.0f);
+                return;
+            default:
+                this.d = Math.max(f, 0.0f);
+                return;
         }
-        return -1;
     }
 
     @Override
-    public final long d(int i) {
-        boolean z;
-        if (i < this.a.size()) {
-            z = true;
-        } else {
-            z = false;
+    public final String toString() {
+        byte b = this.c;
+        float f = this.d;
+        switch (b) {
+            case 0:
+                return "[Dash: length=" + f + "]";
+            default:
+                return "[Gap: length=" + f + "]";
         }
-        nif.f(z);
-        return this.b[i];
-    }
-
-    @Override
-    public final List h(long j) {
-        int f = ovc.f(this.b, j, false);
-        if (f == -1) {
-            xu4 xu4Var = uz5.b;
-            return hp9.e;
-        }
-        return (uz5) this.a.get(f);
-    }
-
-    @Override
-    public final int l() {
-        return this.a.size();
     }
 }

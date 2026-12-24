@@ -1,17 +1,14 @@
 package defpackage;
-public final class h3f implements j58 {
-    public static final h3f a = new Object();
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class h3f {
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(0);
     }
 }

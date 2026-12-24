@@ -1,92 +1,62 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-public final class n8b extends lcb {
-    public final float[] L0;
-    Path M0;
-    public final float[] N0;
-    public final t8b O0;
+import org.telegram.tgnet.TLRPC;
+public final class n8b implements cqc {
+    public final a9b a;
+    public final long b;
+    public final int c;
+    public final boolean[] d;
+    public final vpc e;
+    public final Context f;
+    public final k0c g;
+    public final TLRPC.ChatInvite h;
+    public final String i;
 
-    public n8b(t8b t8bVar, Context context, f6c f6cVar, cla claVar, p20 p20Var, p20 p20Var2, p20 p20Var3, p20 p20Var4, p20 p20Var5, p20 p20Var6) {
-        super(context, f6cVar, claVar, p20Var, null, p20Var2, p20Var3, p20Var4, p20Var5, p20Var6);
-        this.O0 = t8bVar;
-        this.L0 = new float[3];
-        this.M0 = new Path();
-        this.N0 = new float[8];
+    public n8b(a9b a9bVar, long j, int i, boolean[] zArr, vpc vpcVar, Context context, k0c k0cVar, TLRPC.ChatInvite chatInvite, String str) {
+        this.a = a9bVar;
+        this.b = j;
+        this.c = i;
+        this.d = zArr;
+        this.e = vpcVar;
+        this.f = context;
+        this.g = k0cVar;
+        this.h = chatInvite;
+        this.i = str;
     }
 
     @Override
-    public final void d(rbb rbbVar) {
-        super.d(rbbVar);
-        this.O0.X0(true);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.M0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getFinalHeight() {
-        return cm.M(315.0f);
-    }
-
-    @Override
-    public final float getRealHeight() {
-        return cm.M(315.0f);
-    }
-
-    @Override
-    public final void k(int i) {
-        ga1[] ga1VarArr;
-        t8b t8bVar = this.O0;
-        ImageView imageView = t8bVar.h2;
-        ImageView imageView2 = t8bVar.g2;
-        if (imageView2 != null && j6c.F1(imageView2.getBackground(), i, false)) {
-            imageView2.invalidate();
-        }
-        if (imageView != null && j6c.F1(imageView.getBackground(), i, false)) {
-            imageView.invalidate();
-        }
-        for (ga1 ga1Var : t8bVar.T1) {
-            Drawable background = ga1Var.getBackground();
-            ko koVar = (ko) ga1Var.d;
-            if (j6c.F1(background, i, false)) {
-                ga1Var.invalidate();
+    public final void a(Object obj) {
+        cqc cqcVar = (cqc) obj;
+        a9b a9bVar = this.a;
+        long j = a9bVar.f.amount;
+        long j2 = this.b;
+        int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+        boolean[] zArr = this.d;
+        vpc vpcVar = this.e;
+        TLRPC.ChatInvite chatInvite = this.h;
+        String str = this.i;
+        if (i < 0) {
+            boolean l5 = pk7.u1(this.c).l5();
+            Context context = this.f;
+            k0c k0cVar = this.g;
+            if (!l5) {
+                if (cqcVar != null) {
+                    cqcVar.a(Boolean.FALSE);
+                }
+                if (!zArr[0]) {
+                    vpcVar.a("cancelled", 0L);
+                    zArr[0] = true;
+                }
+                a9b.d0(context, k0cVar);
+                return;
             }
-            int f = lq2.f(0.33f, i, -1);
-            float[] fArr = this.L0;
-            Color.colorToHSV(f, fArr);
-            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
-            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
-            int HSVToColor = Color.HSVToColor(fArr);
-            if (koVar.getSizeableBackground() instanceof ccb) {
-                ((ccb) koVar.getSizeableBackground()).b.setColor(HSVToColor);
-                koVar.invalidate();
-            } else if (j6c.F1(koVar.getSizeableBackground(), HSVToColor, false)) {
-                koVar.invalidate();
-            }
+            boolean[] zArr2 = {false};
+            uab uabVar = new uab(context, k0cVar, j2, 1, chatInvite.title, new li7(a9bVar, zArr2, str, chatInvite, zArr, vpcVar, cqcVar, (byte) 17), 0L);
+            uabVar.setOnDismissListener(new rv0(a9bVar, cqcVar, zArr2, zArr, vpcVar, (byte) 2));
+            uabVar.show();
+            return;
         }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = cm.M(12.0f);
-        float[] fArr = this.N0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.M0.rewind();
-        this.M0.addRoundRect(0.0f, 0.0f, i, i2, this.N0, Path.Direction.CW);
+        a9bVar.Z(str, chatInvite, new f7b(cqcVar, zArr, vpcVar));
     }
 }

@@ -1,9 +1,10 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ev4 extends AnimatorListenerAdapter {
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class ev4 extends CharacterStyle {
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.baselineShift = Math.round(textPaint.getTextSize() * 0.0375f) + textPaint.baselineShift;
     }
 }

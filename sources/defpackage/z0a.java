@@ -1,47 +1,69 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class z0a {
-    public float a;
-    public boolean b;
-    public float c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    private final Path g = new Path();
+import j$.util.Objects;
+import org.telegram.messenger.a;
+public final class z0a implements Runnable {
+    public final byte a;
+    public final e1a b;
 
-    public final void a(Canvas canvas) {
-        if (this.a > 0.0f) {
-            this.g.rewind();
-            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
-            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
-        }
+    public z0a(e1a e1aVar, byte b) {
+        this.a = b;
+        this.b = e1aVar;
     }
 
-    public final boolean b() {
-        if (this.b && this.a >= 1.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(View view, float f, float f2, float f3, float f4) {
-        if (!this.b && this.f == null) {
-            this.c = f;
-            this.d = f2;
-            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
-            this.f.setInterpolator(i83.j);
-            this.f.addUpdateListener(new gl(this, view, (byte) 29));
-            this.f.addListener(new sf8((Object) this, (Object) view, (byte) 12));
-            this.f.start();
+    @Override
+    public final void run() {
+        d1a d1aVar;
+        byte b = this.a;
+        e1a e1aVar = this.b;
+        switch (b) {
+            case 0:
+                e1aVar.Q = null;
+                e1aVar.J();
+                return;
+            default:
+                boolean z = e1aVar.w;
+                if (!z) {
+                    k2a k2aVar = e1aVar.O;
+                    if (k2aVar != null) {
+                        if (e1aVar.P) {
+                            e1aVar.P = false;
+                            d11 d11Var = k2aVar.e;
+                            Objects.requireNonNull(d11Var);
+                            k2aVar.b.post(new m01(d11Var, (byte) 7));
+                            return;
+                        }
+                        return;
+                    }
+                    e1aVar.P = false;
+                    if (!z && k2aVar == null) {
+                        if (!e1aVar.G) {
+                            e1aVar.G = true;
+                            bm.g3(new ch6(e1aVar, (byte) 3));
+                        }
+                        k2a k2aVar2 = new k2a(e1aVar.e, e1aVar.f, e1aVar.k(), new c1a(e1aVar));
+                        e1aVar.O = k2aVar2;
+                        j2a j2aVar = e1aVar.U;
+                        if (j2aVar != null) {
+                            d1aVar = new d1a(e1aVar, j2aVar);
+                        } else {
+                            d1aVar = null;
+                        }
+                        e1aVar.V = d1aVar;
+                        k2aVar2.l(d1aVar, null);
+                        k2a k2aVar3 = e1aVar.O;
+                        float f = e1aVar.H;
+                        k2aVar3.getClass();
+                        k2aVar3.b.post(new gu(k2aVar3, f, (byte) 5));
+                        e1aVar.O.k(a.o());
+                        k2a k2aVar4 = e1aVar.O;
+                        k2aVar4.getClass();
+                        k2aVar4.b.post(new b1a(k2aVar4, (byte) 3));
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

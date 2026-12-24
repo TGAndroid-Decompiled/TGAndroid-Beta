@@ -1,32 +1,34 @@
 package defpackage;
+public final class dk9 {
+    public pk9 a;
+    public pk9 b;
+    public ff6 c;
+    public vb4[] d;
+    public boolean e;
+    public short f;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class dk9 extends ImageReceiver {
-    public final byte Q1;
-
-    public dk9(View view, byte b) {
-        super(view);
-        this.Q1 = b;
-    }
-
-    @Override
-    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
-        switch (this.Q1) {
-            case 0:
-                if (drawable instanceof bi9) {
-                    ((bi9) drawable).J(0, false, true);
-                }
-                return super.g0(drawable, str, i, z, i2);
-            default:
-                boolean g0 = super.g0(drawable, str, i, z, i2);
-                if (g0 && (drawable instanceof bi9)) {
-                    bi9 bi9Var = (bi9) drawable;
-                    bi9Var.J(0, false, true);
-                    bi9Var.stop();
-                }
-                return g0;
+    public final xq4 a() {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        raf.a("Must set register function", z);
+        if (this.b != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        raf.a("Must set unregister function", z2);
+        if (this.c != null) {
+            z3 = true;
+        }
+        raf.a("Must set holder", z3);
+        df6 df6Var = this.c.b;
+        raf.i(df6Var, "Key must not be null");
+        return new xq4(new lld(this, this.c, this.d, this.e, this.f), new awb(this, df6Var, (byte) 7), (byte) 22);
     }
 }

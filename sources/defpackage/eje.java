@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class eje {
-    public static final bp a = new bp("AppDataSearch.LIGHTWEIGHT_API", new g36((byte) 15), new Object());
+public final class eje implements m08 {
+    public static final eje a = new Object();
+
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

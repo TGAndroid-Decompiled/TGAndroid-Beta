@@ -1,24 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 public final class zt4 {
-    public final LinearLayout a;
-    public final int b;
-    public final int c;
-    public final Context d;
-    public final au4 e;
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public yv4 c;
+    public final hu4 d;
 
-    public zt4(au4 au4Var, Context context, int i) {
-        this.e = au4Var;
-        this.d = context;
-        this.b = i;
-        int M = cm.M(18.0f);
-        this.c = M;
-        cu4 cu4Var = au4Var.Q;
-        ot4 ot4Var = cu4.p;
-        LinearLayout b = cu4Var.b(context, null, true, false, false);
-        b.setPadding(M, 0, M, 0);
-        this.a = b;
+    public zt4(hu4 hu4Var) {
+        this.d = hu4Var;
+    }
+
+    public final void a() {
+        boolean K = hu4.K(3);
+        hu4 hu4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + hu4Var);
+        }
+        if (hu4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + hu4Var.h);
+        }
+        te0 te0Var = hu4Var.h;
+        if (te0Var != null) {
+            te0Var.r = false;
+            te0Var.d();
+            te0 te0Var2 = hu4Var.h;
+            mn4 mn4Var = new mn4(hu4Var, (byte) 8);
+            ArrayList arrayList = te0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                te0Var2.p = arrayList;
+            }
+            arrayList.add(mn4Var);
+            hu4Var.h.e(false, true);
+            hu4Var.i = true;
+            hu4Var.A(true);
+            hu4Var.E();
+            hu4Var.i = false;
+            hu4Var.h = null;
+        }
     }
 }

@@ -1,38 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class xw2 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import org.telegram.ui.ContactsActivity;
+public final class xw2 extends cx2 {
+    public final ContactsActivity P;
 
-    public xw2(boolean z, int i, int i2) {
-        this.a = (byte) 1;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
+    public xw2(ContactsActivity contactsActivity, Context context, int i, boolean z, kp6 kp6Var, int i2) {
+        super(context, i, z, kp6Var, i2);
+        this.P = contactsActivity;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
-                return;
-            default:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
-                return;
-        }
+    public final int R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xw2.R():int");
     }
 
-    public xw2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = z;
-        this.d = i2;
+    @Override
+    public final void f() {
+        boolean z = false;
+        X(false);
+        ContactsActivity contactsActivity = this.P;
+        bi9 bi9Var = contactsActivity.d;
+        if (bi9Var != null && bi9Var.getAdapter() == this) {
+            int b = b();
+            boolean z2 = contactsActivity.G;
+            bi9 bi9Var2 = contactsActivity.d;
+            if (z2) {
+                if (b != 2) {
+                    z = true;
+                }
+                bi9Var2.setFastScrollVisible(z);
+                return;
+            }
+            if (b != 0) {
+                z = true;
+            }
+            bi9Var2.setFastScrollVisible(z);
+        }
     }
 }

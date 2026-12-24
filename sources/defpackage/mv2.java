@@ -1,29 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.voip.ConferenceCall;
-public final class mv2 implements Runnable {
-    public final byte a;
-    public final ConferenceCall b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mv2 extends c4 {
+    public static final Parcelable.Creator<mv2> CREATOR = new t0f((byte) 24);
+    public final wx9 a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
 
-    public mv2(ConferenceCall conferenceCall, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
+    public mv2(wx9 wx9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = wx9Var;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                ConferenceCall.e(conferenceCall);
-                return;
-            case 1:
-                ConferenceCall.c(conferenceCall);
-                return;
-            default:
-                ConferenceCall.a(conferenceCall);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 1, this.a, i);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.g(parcel, 4, this.d);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        ucf.g(parcel, 6, this.f);
+        ucf.s(parcel, r);
     }
 }

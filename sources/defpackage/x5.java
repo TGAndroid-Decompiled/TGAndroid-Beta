@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 public final class x5 extends AnimatorListenerAdapter {
-    public final byte a = 0;
+    public final byte a = 1;
     public final boolean b;
     public final boolean c;
     public final Object d;
@@ -24,10 +24,10 @@ public final class x5 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         float f;
-        yz1 yz1Var;
-        bf2 bf2Var;
+        ty1 ty1Var;
+        yd2 yd2Var;
         ViewGroup viewGroup;
-        li7 li7Var;
+        wd7 wd7Var;
         byte b = this.a;
         boolean z = this.c;
         boolean z2 = this.b;
@@ -37,7 +37,7 @@ public final class x5 extends AnimatorListenerAdapter {
             case 0:
                 ArrayList arrayList = (ArrayList) obj;
                 a aVar = (a) callback;
-                t3b[] t3bVarArr = aVar.n;
+                xxa[] xxaVarArr = aVar.n;
                 for (int i = 0; i < arrayList.size(); i++) {
                     View view = (View) arrayList.get(i);
                     if (z2) {
@@ -48,72 +48,72 @@ public final class x5 extends AnimatorListenerAdapter {
                     }
                 }
                 if (z2 && !z) {
-                    t3b t3bVar = t3bVarArr[0];
-                    if (t3bVar != null) {
-                        t3bVar.setVisibility(8);
+                    xxa xxaVar = xxaVarArr[0];
+                    if (xxaVar != null) {
+                        xxaVar.setVisibility(8);
                     }
-                    t3b t3bVar2 = t3bVarArr[1];
-                    if (t3bVar2 != null) {
-                        t3bVar2.setVisibility(8);
+                    xxa xxaVar2 = xxaVarArr[1];
+                    if (xxaVar2 != null) {
+                        xxaVar2.setVisibility(8);
                     }
                 }
-                xf0 xf0Var = aVar.f;
-                if (xf0Var != null && !z2) {
-                    xf0Var.setVisibility(8);
+                mf0 mf0Var = aVar.f;
+                if (mf0Var != null && !z2) {
+                    mf0Var.setVisibility(8);
                     return;
                 }
                 return;
             default:
                 Runnable runnable = (Runnable) obj;
-                ui7 ui7Var = (ui7) callback;
-                qi7 qi7Var = ui7Var.N;
+                fe7 fe7Var = (fe7) callback;
+                be7 be7Var = fe7Var.K;
                 if (z2) {
                     f = 1.0f;
                 } else {
                     f = 0.0f;
                 }
-                ui7Var.H = f;
-                ui7Var.x = false;
-                ui7Var.y = false;
-                ui7Var.K.setAlpha(f);
+                fe7Var.E = f;
+                fe7Var.x = false;
+                fe7Var.y = false;
+                fe7Var.H.setAlpha(f);
                 if (z2) {
-                    ui7Var.w = false;
-                    ui7Var.s = false;
+                    fe7Var.w = false;
+                    fe7Var.s = false;
                 }
-                yz1 yz1Var2 = ui7Var.V;
-                if (yz1Var2 != null) {
-                    yz1Var2.setAlpha(1.0f);
+                ty1 ty1Var2 = fe7Var.S;
+                if (ty1Var2 != null) {
+                    ty1Var2.setAlpha(1.0f);
                 }
-                pp4 pp4Var = ui7Var.p0;
-                if (pp4Var != null && !z2) {
-                    pp4Var.F(false);
+                sl4 sl4Var = fe7Var.m0;
+                if (sl4Var != null && !z2) {
+                    sl4Var.H(false);
                 }
-                bf2 bf2Var2 = ui7Var.y0;
-                if (bf2Var2 != null) {
-                    bf2Var2.setVisibility(0);
+                yd2 yd2Var2 = fe7Var.v0;
+                if (yd2Var2 != null) {
+                    yd2Var2.setVisibility(0);
                 }
-                if (!ui7Var.r) {
-                    ui7Var.o(false, 1.0f);
+                if (!fe7Var.r) {
+                    fe7Var.o(false, 1.0f);
                 }
-                if (!z2 && (li7Var = ui7Var.a0) != null) {
-                    li7Var.setAlpha(0.0f);
+                if (!z2 && (wd7Var = fe7Var.X) != null) {
+                    wd7Var.setAlpha(0.0f);
                 }
-                if (!z && (viewGroup = ui7Var.c0) != null) {
-                    viewGroup.setAlpha(ui7Var.H);
+                if (!z && (viewGroup = fe7Var.Z) != null) {
+                    viewGroup.setAlpha(fe7Var.E);
                 }
-                qi7Var.invalidate();
-                qi7Var.setAlpha(ui7Var.H);
-                ui7Var.I.invalidate();
-                ui7Var.J.invalidate();
+                be7Var.invalidate();
+                be7Var.setAlpha(fe7Var.E);
+                fe7Var.F.invalidate();
+                fe7Var.G.invalidate();
                 if (runnable != null) {
-                    if (!z2 && (bf2Var = ui7Var.y0) != null && bf2Var.isAttachedToWindow()) {
-                        ui7Var.y0.post(runnable);
+                    if (!z2 && (yd2Var = fe7Var.v0) != null && yd2Var.isAttachedToWindow()) {
+                        fe7Var.v0.post(runnable);
                         return;
-                    } else if (!z2 && (yz1Var = ui7Var.V) != null && yz1Var.isAttachedToWindow()) {
-                        ui7Var.V.post(runnable);
+                    } else if (!z2 && (ty1Var = fe7Var.S) != null && ty1Var.isAttachedToWindow()) {
+                        fe7Var.S.post(runnable);
                         return;
                     } else {
-                        cm.f3(runnable);
+                        bm.g3(runnable);
                         return;
                     }
                 }
@@ -121,8 +121,8 @@ public final class x5 extends AnimatorListenerAdapter {
         }
     }
 
-    public x5(ui7 ui7Var, boolean z, boolean z2, Runnable runnable) {
-        this.e = ui7Var;
+    public x5(fe7 fe7Var, boolean z, boolean z2, Runnable runnable) {
+        this.e = fe7Var;
         this.b = z;
         this.c = z2;
         this.d = runnable;

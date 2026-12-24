@@ -1,520 +1,343 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.Property;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import j$.util.Objects;
 import java.util.ArrayList;
-public final class et8 extends x7b {
-    public float[] M1;
-    public float[] N1;
-    public float O1;
-    public boolean P1;
-    public int Q1;
-    public RectF R1;
-    public TextPaint S1;
-    public float T1;
-    public float U1;
-    public String[] V1;
-    public gt8 W1;
-    public float X1;
-    public int Y1;
-    public int Z1;
-    public int a2;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.PollVotesAlert$UserCell;
+public final class et8 extends wh9 {
+    public final Context r;
+    public final it8 s;
 
-    @Override
-    public final void A(boolean z, boolean z2, boolean z3) {
-        super.A(z, z2, z3);
-        wm1 wm1Var = this.l0;
-        if (wm1Var != null && ((w7b) wm1Var).b != null) {
-            cn1 cn1Var = this.k0;
-            N(cn1Var.k, cn1Var.l, z2);
-        }
+    public et8(it8 it8Var, Context context) {
+        this.s = it8Var;
+        this.r = context;
     }
 
     @Override
-    public final void C(int i, int i2) {
-        ArrayList arrayList;
-        double d;
-        double d2;
-        RectF rectF = this.R1;
-        if (this.l0 != null && !this.P1) {
-            RectF rectF2 = this.L0;
-            float degrees = (float) (Math.toDegrees(Math.atan2((rectF2.centerY() + cm.M(16.0f)) - i2, rectF2.centerX() - i)) - 90.0d);
-            float f = 0.0f;
-            if (degrees < 0.0f) {
-                degrees = (float) (degrees + 360.0d);
-            }
-            float f2 = degrees / 360.0f;
-            int i3 = 0;
-            float f3 = 0.0f;
-            int i4 = 0;
-            while (true) {
-                arrayList = this.d;
-                if (i4 < arrayList.size()) {
-                    if (((ft8) arrayList.get(i4)).n || ((ft8) arrayList.get(i4)).o != 0.0f) {
-                        if (f2 > f3) {
-                            float f4 = this.N1[i4] + f3;
-                            if (f2 < f4) {
-                                f = f4;
-                                break;
-                            }
-                        }
-                        f3 += this.N1[i4];
-                    }
-                    i4++;
-                } else {
-                    i4 = -1;
-                    f3 = 0.0f;
-                    break;
-                }
-            }
-            if (this.Q1 != i4 && i4 >= 0) {
-                this.Q1 = i4;
-                invalidate();
-                this.W1.setVisibility(0);
-                lg6 lg6Var = (lg6) arrayList.get(i4);
-                gt8 gt8Var = this.W1;
-                String str = lg6Var.a.d;
-                int i5 = lg6Var.m;
-                gt8Var.Q.setText(str);
-                TextView textView = gt8Var.R;
-                textView.setText(Integer.toString((int) this.M1[this.Q1]));
-                textView.setTextColor(i5);
-                this.W1.measure(View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), Integer.MIN_VALUE));
-                double width = rectF.width() / 2.0f;
-                int min = (int) Math.min(rectF.centerX() + (Math.cos(Math.toRadians((f * 360.0f) - 90.0f)) * width), rectF.centerX() + (Math.cos(Math.toRadians((f3 * 360.0f) - 90.0f)) * width));
-                if (min >= 0) {
-                    i3 = min;
-                }
-                if (this.W1.getMeasuredWidth() + i3 > getMeasuredWidth() - cm.M(16.0f)) {
-                    i3 -= (this.W1.getMeasuredWidth() + i3) - (getMeasuredWidth() - cm.M(16.0f));
-                }
-                int min2 = ((int) Math.min(rectF.centerY(), (int) Math.min((Math.sin(Math.toRadians(d2)) * width) + rectF.centerY(), (Math.sin(Math.toRadians(d)) * width) + rectF.centerY()))) - cm.M(50.0f);
-                this.W1.setTranslationX(i3);
-                this.W1.setTranslationY(min2);
-                cm.Z3(this);
-            }
-            x((this.K0 * this.k0.k) - ih0.o1);
-        }
+    public final String F(int i) {
+        return null;
     }
 
     @Override
-    public final boolean D(wm1 wm1Var) {
-        w7b w7bVar = (w7b) wm1Var;
-        boolean D = super.D(w7bVar);
-        if (w7bVar != null) {
-            this.M1 = new float[w7bVar.d.size()];
-            this.N1 = new float[w7bVar.d.size()];
-            A(false, true, false);
-        }
-        return D;
+    public final void G(bi9 bi9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
     }
 
     @Override
-    public final void J(wm1 wm1Var, long j) {
-        float length;
-        int length2 = wm1Var.a.length;
-        long j2 = j - (j % 86400000);
-        int i = 0;
-        for (int i2 = 0; i2 < length2; i2++) {
-            if (j2 >= wm1Var.a[i2]) {
-                i = i2;
-            }
-        }
-        if (wm1Var.b.length < 2) {
-            length = 0.5f;
-        } else {
-            length = 1.0f / wm1Var.a.length;
-        }
-        cn1 cn1Var = this.k0;
+    public final int M(int i) {
+        int i2 = 1;
         if (i == 0) {
-            cn1Var.k = 0.0f;
-            cn1Var.l = length;
-        } else if (i >= wm1Var.a.length - 1) {
-            cn1Var.k = 1.0f - length;
-            cn1Var.l = 1.0f;
-        } else {
-            float f = i * length;
-            cn1Var.k = f;
-            float f2 = f + length;
-            cn1Var.l = f2;
-            if (f2 > 1.0f) {
-                cn1Var.l = 1.0f;
-            }
-            A(true, true, false);
+            return 1;
         }
+        ht8 ht8Var = (ht8) this.s.s1.get(i - 1);
+        int b = ht8Var.b() + 1;
+        if (TextUtils.isEmpty(ht8Var.c) && !ht8Var.e) {
+            i2 = 0;
+        }
+        return b + i2;
     }
 
     @Override
-    public final y7b L(vm1 vm1Var) {
-        return new y7b(vm1Var);
-    }
-
-    public final void N(float f, float f2, boolean z) {
-        float f3;
-        if (this.M1 != null) {
-            int length = ((w7b) this.l0).b.length;
-            ArrayList arrayList = this.d;
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = -1;
-            int i3 = -1;
-            for (int i4 = 0; i4 < length; i4++) {
-                float f4 = ((w7b) this.l0).b[i4];
-                if (f4 >= f && i3 == -1) {
-                    i3 = i4;
-                }
-                if (f4 <= f2) {
-                    i2 = i4;
-                }
-            }
-            if (i2 < i3) {
-                i3 = i2;
-            }
-            if (z || this.a2 != i2 || this.Z1 != i3) {
-                this.a2 = i2;
-                this.Z1 = i3;
-                this.P1 = true;
-                this.O1 = 0.0f;
-                for (int i5 = 0; i5 < size; i5++) {
-                    this.M1[i5] = 0.0f;
-                }
-                while (i3 <= i2) {
-                    for (int i6 = 0; i6 < size; i6++) {
-                        float[] fArr = this.M1;
-                        fArr[i6] = fArr[i6] + ((float) ((vm1) ((w7b) this.l0).d.get(i6)).a[i3]);
-                        this.O1 += (float) ((vm1) ((w7b) this.l0).d.get(i6)).a[i3];
-                        if (this.P1 && ((ft8) arrayList.get(i6)).n && ((vm1) ((w7b) this.l0).d.get(i6)).a[i3] > 0) {
-                            this.P1 = false;
-                        }
-                    }
-                    i3++;
-                }
-                if (!z) {
-                    while (i < size) {
-                        ft8 ft8Var = (ft8) arrayList.get(i);
-                        ValueAnimator valueAnimator = ft8Var.s;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                        }
-                        float f5 = this.O1;
-                        if (f5 == 0.0f) {
-                            f3 = 0.0f;
-                        } else {
-                            f3 = this.M1[i] / f5;
-                        }
-                        ValueAnimator e = ih0.e(ft8Var.r, f3, new gl(this, ft8Var, (byte) 22));
-                        ft8Var.s = e;
-                        e.start();
-                        i++;
-                    }
-                    return;
-                }
-                while (i < size) {
-                    if (this.O1 == 0.0f) {
-                        ((ft8) arrayList.get(i)).r = 0.0f;
-                    } else {
-                        ((ft8) arrayList.get(i)).r = this.M1[i] / this.O1;
-                    }
-                    i++;
-                }
-            }
+    public final Object O(int i, int i2) {
+        int i3;
+        ArrayList arrayList = this.s.s1;
+        if (i == 0) {
+            return 293145;
         }
+        int i4 = i - 1;
+        if (i2 == 0) {
+            return -928312;
+        }
+        if (i4 >= 0 && i4 < arrayList.size() && (i3 = i2 - 1) < ((ht8) arrayList.get(i4)).b()) {
+            return Integer.valueOf(Objects.hash(Long.valueOf(qi3.n(((TLRPC.MessagePeerVote) ((ht8) arrayList.get(i4)).b.get(i3)).peer))));
+        }
+        return -182734;
     }
 
     @Override
-    public final void a(float f, float f2, boolean z) {
-        if (this.l0 == null) {
+    public final int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i2 == 0) {
+            return 2;
+        }
+        if (i2 - 1 < ((ht8) this.s.s1.get(i - 1)).b()) {
+            return 0;
+        }
+        return 3;
+    }
+
+    @Override
+    public final int R() {
+        return this.s.s1.size() + 1;
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        ArrayList<TLRPC.MessageEntity> arrayList;
+        String str;
+        TLRPC.Message message;
+        it8 it8Var = this.s;
+        TLRPC.Poll poll = it8Var.o1;
+        fc7 fc7Var = it8Var.n1;
+        if (view == null) {
+            view = new dt8(this, this.r);
+        }
+        gt8 gt8Var = (gt8) view;
+        if (i == 0) {
+            gt8Var.setAlpha(0.0f);
+            return view;
+        }
+        view.setAlpha(1.0f);
+        ht8 ht8Var = (ht8) it8Var.s1.get(i - 1);
+        int size = poll.answers.size();
+        int i2 = 0;
+        for (int i3 = 0; i3 < size; i3++) {
+            TLRPC.PollAnswer pollAnswer = poll.answers.get(i3);
+            if (Arrays.equals(pollAnswer.option, ht8Var.d) && ((ft8) it8Var.r1.get(ht8Var)) != null) {
+                TLRPC.TL_textWithEntities tL_textWithEntities = pollAnswer.text;
+                if (fc7Var != null && fc7Var.M2 && (message = fc7Var.k) != null && message.translatedPoll != null) {
+                    while (true) {
+                        if (i2 >= fc7Var.k.translatedPoll.b.size()) {
+                            break;
+                        }
+                        TLRPC.PollAnswer pollAnswer2 = (TLRPC.PollAnswer) fc7Var.k.translatedPoll.b.get(i2);
+                        if (Arrays.equals(pollAnswer2.option, pollAnswer.option)) {
+                            tL_textWithEntities = pollAnswer2.text;
+                            break;
+                        }
+                        i2++;
+                    }
+                }
+                if (tL_textWithEntities == null) {
+                    str = "";
+                    arrayList = null;
+                } else {
+                    String str2 = tL_textWithEntities.text;
+                    arrayList = tL_textWithEntities.entities;
+                    str = str2;
+                }
+                gt8Var.a(str, arrayList, it8Var.A0(ht8Var.d), ht8Var.a, ht8Var.a(), false);
+                gt8Var.setTag(2131296587, ht8Var);
+                return view;
+            }
+        }
+        return view;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, cj9 cj9Var) {
+        if (i != 0 && i2 != 0) {
+            ArrayList arrayList = this.s.v1;
+            if (arrayList == null || arrayList.isEmpty()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void W(int i, int i2, cj9 cj9Var) {
+        ArrayList<TLRPC.MessageEntity> arrayList;
+        String str;
+        TLRPC.Message message;
+        it8 it8Var = this.s;
+        TLRPC.Poll poll = it8Var.o1;
+        ArrayList arrayList2 = it8Var.s1;
+        fc7 fc7Var = it8Var.n1;
+        int i3 = cj9Var.f;
+        View view = cj9Var.a;
+        int i4 = 0;
+        if (i3 != 2) {
+            if (i3 == 3) {
+                ht8 ht8Var = (ht8) arrayList2.get(i - 1);
+                ((gxb) view).o(2131230874, wi6.G(ht8Var.a - ht8Var.b(), "ShowVotes", new Object[0]), false);
+                return;
+            }
             return;
         }
-        if (z) {
-            N(f, f2, false);
-            return;
-        }
-        H();
-        invalidate();
-    }
-
-    @Override
-    public final me6 g() {
-        ?? me6Var = new me6(getContext(), null);
-        LinearLayout linearLayout = new LinearLayout(me6Var.getContext());
-        linearLayout.setPadding(cm.M(4.0f), cm.M(2.0f), cm.M(4.0f), cm.M(2.0f));
-        TextView textView = new TextView(me6Var.getContext());
-        me6Var.Q = textView;
-        linearLayout.addView(textView);
-        textView.getLayoutParams().width = cm.M(96.0f);
-        TextView textView2 = new TextView(me6Var.getContext());
-        me6Var.R = textView2;
-        linearLayout.addView(textView2);
-        me6Var.addView(linearLayout);
-        textView2.setTypeface(Typeface.create("sans-serif-medium", 0));
-        me6Var.setPadding(cm.M(12.0f), cm.M(12.0f), cm.M(12.0f), cm.M(12.0f));
-        me6Var.f.setVisibility(8);
-        me6Var.J = false;
-        this.W1 = me6Var;
-        return me6Var;
-    }
-
-    @Override
-    public final lg6 h(vm1 vm1Var) {
-        return new y7b(vm1Var);
-    }
-
-    @Override
-    public final void k(android.graphics.Canvas r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.et8.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        int i;
-        et8 et8Var = this;
-        wm1 wm1Var = et8Var.l0;
-        if (wm1Var != null) {
-            int length = ((w7b) wm1Var).b.length;
-            ArrayList arrayList = et8Var.d;
-            int size = arrayList.size();
-            int i2 = 0;
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                ((lg6) arrayList.get(i3)).j = 0;
-            }
-            float length2 = (1.0f / ((w7b) et8Var.l0).b.length) * et8Var.G0;
-            int i4 = 0;
-            while (i4 < length) {
-                float z = nk4.z(et8Var.G0, length2, ((w7b) et8Var.l0).b[i4], length2 / 2.0f);
-                int i5 = 1;
-                int i6 = i2;
-                int i7 = i6;
-                boolean z2 = true;
-                float f4 = 0.0f;
-                while (i6 < size) {
-                    lg6 lg6Var = (lg6) arrayList.get(i6);
-                    boolean z3 = lg6Var.n;
-                    if (!z3 && lg6Var.o == 0.0f) {
-                        i = i4;
-                    } else {
-                        i = i4;
-                        float f5 = ((float) lg6Var.a.a[i]) * lg6Var.o;
-                        f4 += f5;
-                        if (f5 > 0.0f) {
-                            i7++;
-                            if (z3) {
-                                z2 = false;
-                            }
+        gt8 gt8Var = (gt8) view;
+        ht8 ht8Var2 = (ht8) arrayList2.get(i - 1);
+        ArrayList arrayList3 = ht8Var2.b;
+        byte[] bArr = ht8Var2.d;
+        TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) arrayList3.get(0);
+        int size = poll.answers.size();
+        for (int i5 = 0; i5 < size; i5++) {
+            TLRPC.PollAnswer pollAnswer = poll.answers.get(i5);
+            if (Arrays.equals(pollAnswer.option, bArr) && ((ft8) it8Var.r1.get(ht8Var2)) != null) {
+                TLRPC.TL_textWithEntities tL_textWithEntities = pollAnswer.text;
+                if (fc7Var != null && fc7Var.M2 && (message = fc7Var.k) != null && message.translatedPoll != null) {
+                    while (true) {
+                        if (i4 >= fc7Var.k.translatedPoll.b.size()) {
+                            break;
                         }
-                    }
-                    i6++;
-                    i4 = i;
-                }
-                int i8 = i4;
-                float f6 = 0.0f;
-                int i9 = 0;
-                while (i9 < size) {
-                    lg6 lg6Var2 = (lg6) arrayList.get(i9);
-                    if (lg6Var2.n || lg6Var2.o != 0.0f) {
-                        long[] jArr = lg6Var2.a.a;
-                        if (i7 == i5) {
-                            if (jArr[i8] != 0) {
-                                f3 = lg6Var2.o;
-                                int i10 = et8Var.F0;
-                                float f7 = f3 * i10;
-                                float[] fArr = lg6Var2.k;
-                                int i11 = lg6Var2.j;
-                                int i12 = i11 + 1;
-                                lg6Var2.j = i12;
-                                fArr[i11] = z;
-                                int i13 = i11 + 2;
-                                lg6Var2.j = i13;
-                                fArr[i12] = (i10 - f7) - f6;
-                                int i14 = i11 + 3;
-                                lg6Var2.j = i14;
-                                fArr[i13] = z;
-                                lg6Var2.j = i11 + 4;
-                                fArr[i14] = i10 - f6;
-                                f6 += f7;
-                            }
-                            f3 = 0.0f;
-                            int i102 = et8Var.F0;
-                            float f72 = f3 * i102;
-                            float[] fArr2 = lg6Var2.k;
-                            int i112 = lg6Var2.j;
-                            int i122 = i112 + 1;
-                            lg6Var2.j = i122;
-                            fArr2[i112] = z;
-                            int i132 = i112 + 2;
-                            lg6Var2.j = i132;
-                            fArr2[i122] = (i102 - f72) - f6;
-                            int i142 = i112 + 3;
-                            lg6Var2.j = i142;
-                            fArr2[i132] = z;
-                            lg6Var2.j = i112 + 4;
-                            fArr2[i142] = i102 - f6;
-                            f6 += f72;
-                        } else {
-                            if (f4 != 0.0f) {
-                                if (z2) {
-                                    f2 = lg6Var2.o;
-                                    f = (((float) jArr[i8]) / f4) * f2;
-                                } else {
-                                    f = ((float) jArr[i8]) / f4;
-                                    f2 = lg6Var2.o;
-                                }
-                                f3 = f * f2;
-                                int i1022 = et8Var.F0;
-                                float f722 = f3 * i1022;
-                                float[] fArr22 = lg6Var2.k;
-                                int i1122 = lg6Var2.j;
-                                int i1222 = i1122 + 1;
-                                lg6Var2.j = i1222;
-                                fArr22[i1122] = z;
-                                int i1322 = i1122 + 2;
-                                lg6Var2.j = i1322;
-                                fArr22[i1222] = (i1022 - f722) - f6;
-                                int i1422 = i1122 + 3;
-                                lg6Var2.j = i1422;
-                                fArr22[i1322] = z;
-                                lg6Var2.j = i1122 + 4;
-                                fArr22[i1422] = i1022 - f6;
-                                f6 += f722;
-                            }
-                            f3 = 0.0f;
-                            int i10222 = et8Var.F0;
-                            float f7222 = f3 * i10222;
-                            float[] fArr222 = lg6Var2.k;
-                            int i11222 = lg6Var2.j;
-                            int i12222 = i11222 + 1;
-                            lg6Var2.j = i12222;
-                            fArr222[i11222] = z;
-                            int i13222 = i11222 + 2;
-                            lg6Var2.j = i13222;
-                            fArr222[i12222] = (i10222 - f7222) - f6;
-                            int i14222 = i11222 + 3;
-                            lg6Var2.j = i14222;
-                            fArr222[i13222] = z;
-                            lg6Var2.j = i11222 + 4;
-                            fArr222[i14222] = i10222 - f6;
-                            f6 += f7222;
+                        TLRPC.PollAnswer pollAnswer2 = (TLRPC.PollAnswer) fc7Var.k.translatedPoll.b.get(i4);
+                        if (Arrays.equals(pollAnswer2.option, pollAnswer.option)) {
+                            tL_textWithEntities = pollAnswer2.text;
+                            break;
                         }
+                        i4++;
                     }
-                    i9++;
-                    i5 = 1;
-                    et8Var = this;
                 }
-                i4 = i8 + 1;
-                et8Var = this;
-                i2 = 0;
-            }
-            for (int i15 = 0; i15 < size; i15++) {
-                lg6 lg6Var3 = (lg6) arrayList.get(i15);
-                Paint paint = lg6Var3.c;
-                Paint paint2 = lg6Var3.c;
-                paint.setStrokeWidth(length2);
-                paint2.setAlpha(255);
-                paint2.setAntiAlias(false);
-                canvas.drawLines(lg6Var3.k, 0, lg6Var3.j, paint2);
-            }
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.l0 != null) {
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.d;
-                if (i >= arrayList.size()) {
-                    break;
+                if (tL_textWithEntities == null) {
+                    str = "";
+                    arrayList = null;
+                } else {
+                    String str2 = tL_textWithEntities.text;
+                    arrayList = tL_textWithEntities.entities;
+                    str = str2;
                 }
-                if (i == this.Q1) {
-                    if (((ft8) arrayList.get(i)).q < 1.0f) {
-                        ((ft8) arrayList.get(i)).q += 0.1f;
-                        if (((ft8) arrayList.get(i)).q > 1.0f) {
-                            ((ft8) arrayList.get(i)).q = 1.0f;
-                        }
-                        invalidate();
-                    }
-                } else if (((ft8) arrayList.get(i)).q > 0.0f) {
-                    ((ft8) arrayList.get(i)).q -= 0.1f;
-                    if (((ft8) arrayList.get(i)).q < 0.0f) {
-                        ((ft8) arrayList.get(i)).q = 0.0f;
-                    }
-                    invalidate();
-                }
-                i++;
-            }
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float width;
-        super.onMeasure(i, i2);
-        if (getMeasuredWidth() != this.Y1) {
-            this.Y1 = getMeasuredWidth();
-            RectF rectF = this.L0;
-            if (rectF.width() > rectF.height()) {
-                width = rectF.height();
-            } else {
-                width = rectF.width();
-            }
-            int i3 = (int) (width * 0.45f);
-            this.T1 = i3 / 13;
-            this.U1 = i3 / 7;
-        }
-    }
-
-    @Override
-    public final void q(zlc zlcVar) {
-        k(null);
-        float f = 0.0f;
-        int i = 0;
-        while (true) {
-            float[] fArr = this.N1;
-            if (i < fArr.length) {
-                f += fArr[i];
-                zlcVar.k[i] = (360.0f * f) - 180.0f;
-                i++;
-            } else {
+                gt8Var.a(str, arrayList, it8Var.A0(bArr), ht8Var2.a, ht8Var2.a(), false);
+                gt8Var.setTag(2131296587, ht8Var2);
                 return;
             }
         }
     }
 
     @Override
-    public final void y() {
-        this.Q1 = -1;
-        this.W1.setVisibility(8);
-        invalidate();
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        gxb gxbVar;
+        it8 it8Var = this.s;
+        View view = it8Var.t1;
+        Context context = this.r;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    gxb gxbVar2 = new gxb(23, context, true);
+                    gxbVar2.setOffsetFromImage(65);
+                    r1c.h(p0c.b5, it8Var.H0, gxbVar2);
+                    gxbVar2.g(p0c.H6, p0c.k6);
+                    gxbVar = gxbVar2;
+                } else {
+                    View dt8Var = new dt8(this, context);
+                    dt8Var.setTag(-33024);
+                    gxbVar = dt8Var;
+                }
+            } else {
+                ViewParent parent = view.getParent();
+                gxbVar = view;
+                if (parent != null) {
+                    ((ViewGroup) view.getParent()).removeView(view);
+                    gxbVar = view;
+                }
+            }
+        } else {
+            gxbVar = new PollVotesAlert$UserCell(it8Var, context);
+        }
+        return new cj9(gxbVar);
     }
 
     @Override
-    public final void i(Canvas canvas) {
-    }
-
-    @Override
-    public final void j(Canvas canvas) {
-    }
-
-    @Override
-    public final void o(Canvas canvas) {
-    }
-
-    @Override
-    public final void l(Canvas canvas, zm1 zm1Var) {
-    }
-
-    @Override
-    public final void p(Canvas canvas, zm1 zm1Var) {
+    public final void y(cj9 cj9Var) {
+        boolean z;
+        if (cj9Var.f == 0) {
+            int b = cj9Var.b();
+            int S = S(b);
+            int Q = Q(b) - 1;
+            PollVotesAlert$UserCell pollVotesAlert$UserCell = (PollVotesAlert$UserCell) cj9Var.a;
+            it8 it8Var = this.s;
+            ht8 ht8Var = (ht8) it8Var.s1.get(S - 1);
+            TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) ht8Var.b.get(Q);
+            TLObject d2 = pk7.u1(it8Var.a).d2(qi3.n(messagePeerVote.peer));
+            int i = messagePeerVote.date;
+            boolean z2 = true;
+            if (Q == ht8Var.b() - 1 && TextUtils.isEmpty(ht8Var.c) && !ht8Var.e) {
+                z = false;
+            } else {
+                z = true;
+            }
+            mf0 mf0Var = pollVotesAlert$UserCell.a;
+            xxa xxaVar = pollVotesAlert$UserCell.b;
+            if (d2 instanceof TLRPC.User) {
+                pollVotesAlert$UserCell.h = (TLRPC.User) d2;
+                pollVotesAlert$UserCell.n = null;
+            } else if (d2 instanceof TLRPC.Chat) {
+                pollVotesAlert$UserCell.n = (TLRPC.Chat) d2;
+                pollVotesAlert$UserCell.h = null;
+            } else {
+                pollVotesAlert$UserCell.h = null;
+                pollVotesAlert$UserCell.n = null;
+            }
+            long j = i;
+            pollVotesAlert$UserCell.d.setText(wi6.D0().o0().format(1000 * j));
+            pollVotesAlert$UserCell.c.setText(wi6.r(j, true));
+            pollVotesAlert$UserCell.s = z;
+            if (d2 != null) {
+                z2 = false;
+            }
+            pollVotesAlert$UserCell.x = z2;
+            pollVotesAlert$UserCell.w = Q;
+            if (d2 == null) {
+                xxaVar.l("", false);
+                mf0Var.setImageDrawable(null);
+            } else {
+                ad0 ad0Var = pollVotesAlert$UserCell.e;
+                TLRPC.User user = pollVotesAlert$UserCell.h;
+                if (user != null) {
+                    ad0Var.q(user);
+                    TLRPC.UserStatus userStatus = pollVotesAlert$UserCell.h.status;
+                } else {
+                    TLRPC.Chat chat = pollVotesAlert$UserCell.n;
+                    if (chat != null) {
+                        ad0Var.p(chat);
+                    }
+                }
+                TLRPC.User user2 = pollVotesAlert$UserCell.h;
+                if (user2 != null) {
+                    String r = moc.r(user2);
+                    pollVotesAlert$UserCell.r = r;
+                    pollVotesAlert$UserCell.r = o40.f(xxaVar, r, false, null, 0);
+                } else {
+                    TLRPC.Chat chat2 = pollVotesAlert$UserCell.n;
+                    if (chat2 != null) {
+                        String str = chat2.title;
+                        pollVotesAlert$UserCell.r = str;
+                        pollVotesAlert$UserCell.r = o40.f(xxaVar, str, false, null, 0);
+                    } else {
+                        pollVotesAlert$UserCell.r = "";
+                    }
+                }
+                xxaVar.l(pollVotesAlert$UserCell.r, false);
+                vdb vdbVar = pollVotesAlert$UserCell.f;
+                TLRPC.User user3 = pollVotesAlert$UserCell.h;
+                TLRPC.Chat chat3 = pollVotesAlert$UserCell.n;
+                int i2 = p0c.t9;
+                it8 it8Var2 = pollVotesAlert$UserCell.F;
+                pn pnVar = it8.H1;
+                xxaVar.i(vdbVar.b(user3, chat3, p0c.u0(i2, it8Var2.H0), false));
+                TLRPC.Chat chat4 = pollVotesAlert$UserCell.n;
+                if (chat4 != null) {
+                    mf0Var.g(chat4, ad0Var);
+                } else {
+                    TLRPC.User user4 = pollVotesAlert$UserCell.h;
+                    if (user4 != null) {
+                        mf0Var.g(user4, ad0Var);
+                    } else {
+                        mf0Var.setImageDrawable(ad0Var);
+                    }
+                }
+            }
+            ArrayList arrayList = pollVotesAlert$UserCell.E;
+            if (arrayList != null) {
+                Property property = View.ALPHA;
+                arrayList.add(ObjectAnimator.ofFloat(mf0Var, property, 0.0f, 1.0f));
+                pollVotesAlert$UserCell.E.add(ObjectAnimator.ofFloat(xxaVar, property, 0.0f, 1.0f));
+                pollVotesAlert$UserCell.E.add(ObjectAnimator.ofFloat(pollVotesAlert$UserCell, it8.H1, 1.0f, 0.0f));
+            } else if (!pollVotesAlert$UserCell.x) {
+                pollVotesAlert$UserCell.y = 0.0f;
+            }
+        }
     }
 }

@@ -1,28 +1,14 @@
 package defpackage;
+public abstract class yyd {
+    public static final oyd a = new Object();
+    public static final oyd b;
 
-import j$.util.Objects;
-public final class yyd extends ywd {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
-
-    public yyd(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
-    }
-
-    @Override
-    public final Object get(int i) {
-        qwf.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+    static {
+        oyd oydVar = null;
+        try {
+            oydVar = (oyd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        b = oydVar;
     }
 }

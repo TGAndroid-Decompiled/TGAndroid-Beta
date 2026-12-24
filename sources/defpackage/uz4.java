@@ -1,62 +1,25 @@
 package defpackage;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class uz4 extends LinkedHashMap {
-    public static final int b = 0;
-    public final byte a;
-
-    public uz4(int i, float f, boolean z, byte b2) {
-        super(i, f, z);
-        this.a = b2;
-    }
-
-    public final Matcher b(Pattern pattern, String str) {
-        Matcher matcher = (Matcher) get(pattern);
-        if (matcher == null) {
-            Matcher matcher2 = pattern.matcher(str);
-            put(pattern, matcher2);
-            return matcher2;
-        }
-        matcher.reset(str);
-        return matcher;
-    }
-
-    @Override
-    public final boolean removeEldestEntry(Map.Entry entry) {
-        switch (this.a) {
-            case 0:
-                if (size() > 4) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (size() > 32) {
-                    return true;
-                }
-                return false;
+public final class uz4 extends vz4 {
+    public uz4(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
             case 2:
-                if (size() > 600) {
-                    return true;
-                }
-                return false;
+                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
+                return;
             case 3:
-                if (size() > 512) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if (size() > 100) {
-                    return true;
-                }
-                return false;
+                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                return;
             default:
-                if (size() > 8192) {
-                    return true;
-                }
-                return false;
+                return;
         }
+    }
+
+    public uz4(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        vi6.i("type must not be empty");
+        throw null;
     }
 }

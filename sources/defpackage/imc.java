@@ -1,19 +1,23 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class imc extends rmc {
-    public final jp1 S1;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
+public final class imc extends ColorDrawable {
+    public final int a;
+    public final k0c b;
 
-    public imc(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, jp1 jp1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.S1 = jp1Var;
+    public imc(int i, k0c k0cVar) {
+        super(p0c.u0(i, k0cVar));
+        this.a = i;
+        this.b = k0cVar;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
+    public final void draw(Canvas canvas) {
+        int u0 = p0c.u0(this.a, this.b);
+        if (getColor() != u0) {
+            setColor(u0);
+        }
+        super.draw(canvas);
     }
 }

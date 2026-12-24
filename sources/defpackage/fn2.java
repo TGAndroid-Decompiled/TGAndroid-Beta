@@ -1,63 +1,73 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public abstract class fn2 extends Drawable {
-    public final Paint a;
-    public long b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public int f;
-    public int g;
+import java.io.IOException;
+public abstract class fn2 {
+    public int a;
+    public lg0 b;
 
-    public fn2(float f) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new RectF();
-        this.g = 255;
-        paint.setColor(-1);
-        paint.setStrokeWidth(cm.M(f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        this.f = cm.M(8.0f);
-    }
+    public abstract void a(int i);
 
-    public int a() {
-        return j6c.v0(null, j6c.Zf, false);
-    }
+    public abstract int b();
 
-    @Override
-    public final void draw(android.graphics.Canvas r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn2.draw(android.graphics.Canvas):void");
-    }
+    public abstract boolean c();
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return cm.M(24.0f);
-    }
+    public abstract void d(int i);
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return cm.M(24.0f);
-    }
+    public abstract int e(int i);
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
+    public abstract boolean f();
 
-    @Override
-    public final void setAlpha(int i) {
-    }
+    public abstract w61 g();
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
+    public abstract double h();
 
-    public fn2() {
-        this(2.0f);
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u != 0) {
+                int i = this.a;
+                if (i < 100) {
+                    this.a = i + 1;
+                    this.a--;
+                } else {
+                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+                }
+            } else {
+                return;
+            }
+        } while (x(u));
     }
 }

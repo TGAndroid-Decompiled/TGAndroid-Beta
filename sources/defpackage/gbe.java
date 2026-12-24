@@ -1,17 +1,19 @@
 package defpackage;
-public final class gbe implements j58 {
-    public static final gbe a = new Object();
-
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+public abstract class gbe {
+    public static int a(int i) {
+        if (i != 0) {
+            if (i != 90) {
+                if (i != 180) {
+                    if (i == 270) {
+                        return 3;
+                    }
+                    vi6.i(nu9.k(i, "Invalid rotation: "));
+                    return 0;
+                }
+                return 2;
+            }
+            return 1;
         }
-        throw new ClassCastException();
+        return 0;
     }
 }

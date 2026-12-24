@@ -2,42 +2,80 @@ package defpackage;
 
 import java.math.RoundingMode;
 public abstract class txe {
-    public static final int[] a;
+    public static boolean a(double d) {
+        if (xxe.b(d)) {
+            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(xxe.a(d)) <= Math.getExponent(d)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public static boolean b(double d) {
+        if (d > 0.0d && xxe.b(d)) {
+            long a = xxe.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
+            }
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        return false;
+    }
+
+    public static int c(double d) {
+        boolean z;
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        boolean z2 = false;
+        if (d > 0.0d && xxe.b(d)) {
+            z = true;
+        } else {
+            z = false;
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+        uaf.e("x must be positive and finite", z);
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) >= -1022) {
+            switch (xs3.a[roundingMode.ordinal()]) {
+                case 1:
+                    q7f.b(b(d));
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    z2 = !b(d);
+                    break;
+                case 4:
+                    if (exponent < 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 5:
+                    if (exponent >= 0) {
+                        z2 = true;
+                    }
+                    b = b(d);
+                    z2 &= !b;
+                    break;
+                case 6:
+                case 7:
+                case 8:
+                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                        z2 = true;
+                        break;
+                    }
+                    break;
+                default:
+                    ad5.h();
+                    return 0;
+            }
+            if (z2) {
+                return exponent + 1;
+            }
+            return exponent;
         }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+        return c(d * 4.503599627370496E15d) - 52;
     }
 }

@@ -1,41 +1,63 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class zh2 implements Executor {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zh2 implements ci2 {
+    public final ji2 a;
 
-    public zh2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public zh2(ji2 ji2Var) {
+        this.a = ji2Var;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((iu3) obj).b(runnable);
-                return;
-            case 1:
-                ((ia5) obj).post(runnable);
-                return;
-            case 2:
-                ovc.c0(((w97) obj).l, runnable);
-                return;
-            case 3:
-                ((na7) obj).m0(runnable);
-                return;
-            case 4:
-                ((pb7) obj).R(runnable);
-                return;
-            case 5:
-                ((d8a) obj).b.post(runnable);
-                return;
-            default:
-                ((ju3) obj).postRunnable(runnable);
-                return;
+    public final void a(TLRPC.User user) {
+        this.a.x0(user);
+    }
+
+    @Override
+    public final void b(long j) {
+        ji2 ji2Var = this.a;
+        pk7 messagesController = ji2Var.getMessagesController();
+        ArrayList arrayList = ji2Var.F;
+        kp6 kp6Var = ji2Var.K;
+        TLRPC.User Z1 = messagesController.Z1(Long.valueOf(j));
+        if (Z1 != null) {
+            bm.h3(new jc2(this, Z1, (byte) 14), 200L);
         }
+        if (kp6Var.f(j) == null) {
+            di2 B0 = ji2Var.B0();
+            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
+            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+            tL_channelParticipantAdmin.peer = tL_peerUser;
+            tL_peerUser.user_id = Z1.id;
+            tL_channelParticipantAdmin.date = ji2Var.getConnectionsManager().getCurrentTime();
+            tL_channelParticipantAdmin.promoted_by = znc.h(ji2Var.getAccountInstance().a).n;
+            arrayList.add(tL_channelParticipantAdmin);
+            kp6Var.k(Z1.id, tL_channelParticipantAdmin);
+            Collections.sort(arrayList, new wa((byte) 26));
+            ji2Var.E0(B0);
+        }
+    }
+
+    @Override
+    public final void c(long j, TLObject tLObject) {
+        if (tLObject != null) {
+            ji2 ji2Var = this.a;
+            kp6 kp6Var = ji2Var.K;
+            ArrayList arrayList = ji2Var.F;
+            if (kp6Var.f(j) == null) {
+                di2 B0 = ji2Var.B0();
+                arrayList.add(tLObject);
+                ji2Var.K.k(j, tLObject);
+                Collections.sort(arrayList, new wa((byte) 26));
+                ji2Var.E0(B0);
+            }
+        }
+    }
+
+    @Override
+    public final void d(long j) {
     }
 }

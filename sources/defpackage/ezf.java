@@ -1,10 +1,11 @@
 package defpackage;
-public final class ezf extends jpd {
-    public final rqe b;
+public abstract class ezf {
+    public static final int a = 0;
 
-    public ezf(rqe rqeVar) {
-        super((byte) 11, false);
-        this.b = rqeVar;
-        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
+    static {
+        try {
+            dzf dzfVar = (dzf) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
     }
 }

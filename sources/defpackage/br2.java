@@ -1,73 +1,78 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class br2 implements rvc {
-    public final byte a;
-    public final gr2 b;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.ActionBar.a;
+public final class br2 extends er2 {
+    public final mf0 h;
+    public final ad0 n;
+    public final gr2 r;
 
-    public br2(gr2 gr2Var, byte b) {
-        this.a = b;
-        this.b = gr2Var;
+    public br2(gr2 gr2Var, Context context) {
+        super(gr2Var, context);
+        this.r = gr2Var;
+        pmc pmcVar = new pmc(context, gr2Var.a, 0, false, new uq2(gr2Var, (byte) 4), new vq2(gr2Var, (byte) 3), new vq2(gr2Var, (byte) 4), gr2Var.H0);
+        this.d = pmcVar;
+        pmcVar.z1();
+        pmc pmcVar2 = this.d;
+        pmcVar2.g3.r = false;
+        pmcVar2.setClipToPadding(false);
+        this.d.setPadding(0, 0, 0, bm.M(60.0f) + bm.n);
+        bm.F2(this.b);
+        this.c.addView(gr2Var.v1, n6f.g());
+        this.c.addView(this.d, n6f.g());
+        this.c.addView(gr2Var.x1, n6f.g());
+        a aVar = new a(context, gr2Var.H0);
+        this.a = aVar;
+        aVar.setOccupyStatusBar(false);
+        r1c.l(this.a, 5, p0c.A6, gr2Var.H0);
+        r1c.l(this.a, 3, p0c.t8, gr2Var.H0);
+        this.a.setBackButtonImage(2131231248);
+        r1c.l(this.a, 1, p0c.s8, gr2Var.H0);
+        this.a.setTitle(qi3.l(gr2Var.l1));
+        this.a.getTitleTextView().setTranslationX(-bm.M(18.0f));
+        this.a.setActionBarMenuOnItemClick(new ui2(this, (byte) 5));
+        ad0 ad0Var = new ad0(gr2Var.l1);
+        this.n = ad0Var;
+        mf0 mf0Var = new mf0(getContext());
+        this.h = mf0Var;
+        mf0Var.setRoundRadius(bm.M(9.0f));
+        mf0Var.g(gr2Var.l1, ad0Var);
+        this.a.addView(mf0Var, n6f.b(27.33f, 27.33f, 83, 14.33f, 0.0f, 0.0f, 14.33f));
+        this.c.addView(this.a, n6f.e(-1, 56, 48));
+        this.c.addView(gr2Var.t1, n6f.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
+        s6 w = this.a.w();
+        w.setGlassMode(true);
+        w.setTranslationX(-bm.M(7.0f));
+        w.a(3, 2131232516);
+        if (bf2.N(gr2Var.l1)) {
+            w.a(2, 2131232129);
+        }
+        l61 l61Var = new l61(gr2Var.H0, getContext(), true);
+        l61Var.f();
+        if (bf2.w(27, gr2Var.l1)) {
+            gp2 gp2Var = new gp2(2131231083, 0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+            spannableStringBuilder.append((CharSequence) wi6.M0(2131751945, null));
+            spannableStringBuilder.setSpan(gp2Var, 0, 1, 33);
+            l61Var.setText(spannableStringBuilder);
+        } else {
+            l61Var.setText(wi6.M0(2131747424, null));
+        }
+        gr2Var.n1 = l61Var;
+        l61Var.setOnClickListener(new u81(this, (byte) 21));
+        this.c.addView(l61Var, n6f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
+        a();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        String M0;
-        int i;
-        byte b = this.a;
-        gr2 gr2Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                ksc kscVar = (ksc) obj2;
-                arrayList.add(zqc.l(0, gr2Var.h));
-                zqc c = zqc.c(1, 2131232190, on6.M0(2131751898, null));
-                c.r = true;
-                arrayList.add(c);
-                arrayList.add(zqc.G(2, cm.M(14.0f)));
-                ArrayList arrayList2 = gr2Var.n;
-                if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(zqc.u(3, on6.M0(2131751928, null)));
-                    ArrayList arrayList3 = gr2Var.n;
-                    int size = arrayList3.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj3 = arrayList3.get(i2);
-                        i2++;
-                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                        TLRPC.ChatFull N0 = gr2Var.getMessagesController().N0(chat.id);
-                        zqc x = zqc.x(chat);
-                        long j = chat.id;
-                        x.d = (int) (j ^ (j >>> 32));
-                        if (N0 != null) {
-                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
-                            if (arrayList4 != null) {
-                                i = arrayList4.size();
-                            } else {
-                                i = 0;
-                            }
-                            M0 = on6.G(i, "Chats", new Object[0]);
-                        } else {
-                            M0 = on6.M0(2131748461, null);
-                        }
-                        x.n = M0;
-                        arrayList.add(x);
-                    }
-                    return;
-                }
-                return;
-            default:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    d51.b0(gr2Var).g0(tL_error, false);
-                    return;
-                } else {
-                    ws2.d(0, gr2Var.b, gr2Var);
-                    return;
-                }
-        }
+    public final float b() {
+        return kze.a(this.r.h1.e) * super.b();
+    }
+
+    @Override
+    public final void c() {
+        super.c();
+        this.r.t1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, b() + bm.M(4.0f)));
     }
 }

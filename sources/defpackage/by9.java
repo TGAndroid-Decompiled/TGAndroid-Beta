@@ -1,68 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class by9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final ky9 e;
+import android.os.Handler;
+import j$.util.Objects;
+public final class by9 implements Runnable {
+    public final byte a;
+    public final ky9 b;
+    public final vz9 c;
+    public final long d;
 
-    public by9(ky9 ky9Var, int i, int i2, int i3, int i4) {
-        this.e = ky9Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public by9(ky9 ky9Var, vz9 vz9Var, long j, byte b) {
+        this.a = b;
+        this.b = ky9Var;
+        this.c = vz9Var;
+        this.d = j;
     }
 
-    public final TL_iv.RichMessage a() {
-        int i;
-        TL_iv.PageBlock R4;
-        ky9 ky9Var = this.e;
-        ArrayList arrayList = ky9Var.x3;
-        int i2 = this.a;
-        mm0 mm0Var = (mm0) arrayList.get(i2);
-        ArrayList arrayList2 = ky9Var.x3;
-        int i3 = this.b;
-        mm0 mm0Var2 = (mm0) arrayList2.get(i3);
-        TL_iv.PageBlock pageBlock = mm0Var.b;
-        TL_iv.PageBlock pageBlock2 = mm0Var2.b;
-        int i4 = this.d;
-        if (i2 == i3) {
-            i = i4;
-        } else {
-            i = -1;
-        }
-        TL_iv.PageBlock R42 = ky9Var.R4(mm0Var, this.c, i);
-        if (i2 == i3) {
-            R4 = null;
-        } else {
-            R4 = ky9Var.R4(mm0Var2, 0, i4);
-        }
-        if (R42 != null) {
-            mm0Var.b = R42;
-        }
-        if (R4 != null) {
-            mm0Var2.b = R4;
-        }
-        try {
-            ArrayList<TL_iv.PageBlock> b3 = ky9Var.b3(i2, i3 + 1, 0, false);
-            ArrayList<TLRPC.Photo> D2 = ky9Var.D2(i2, i3);
-            ArrayList<TLRPC.Document> C2 = ky9Var.C2(i2, i3);
-            mm0Var.b = pageBlock;
-            mm0Var2.b = pageBlock2;
-            TL_iv.RichMessage richMessage = new TL_iv.RichMessage();
-            richMessage.blocks = b3;
-            richMessage.photos = D2;
-            richMessage.documents = C2;
-            return richMessage;
-        } catch (Throwable th) {
-            mm0Var.b = pageBlock;
-            mm0Var2.b = pageBlock2;
-            throw th;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ky9 ky9Var = this.b;
+                ky9Var.c.post(new by9(ky9Var, this.c, this.d, (byte) 1));
+                return;
+            default:
+                ky9 ky9Var2 = this.b;
+                vz9 vz9Var = this.c;
+                long j = this.d;
+                if (ky9Var2.U && ky9Var2.F == vz9Var) {
+                    oy9 oy9Var = ky9Var2.j;
+                    oy9Var.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + ky9.y(j));
+                    c0a c0aVar = (c0a) ky9Var2.k.b;
+                    Handler handler = c0aVar.i;
+                    pr4 pr4Var = c0aVar.d;
+                    Objects.requireNonNull(pr4Var);
+                    handler.post(new gx9(pr4Var, (byte) 3));
+                    return;
+                }
+                return;
         }
     }
 }

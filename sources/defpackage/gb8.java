@@ -1,28 +1,33 @@
 package defpackage;
-public final class gb8 implements Runnable {
-    public final byte a;
-    public final vsb b;
 
-    public gb8(vsb vsbVar, byte b) {
-        this.a = b;
-        this.b = vsbVar;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+public final class gb8 extends View implements h0c {
+    public Paint a;
+    public Paint b;
+    public float c;
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = (int) (getMeasuredWidth() * this.c);
+        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
+        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vsb vsbVar = this.b;
-        switch (b) {
-            case 0:
-                xb8 xb8Var = vsbVar.S1;
-                if (xb8Var != null) {
-                    xb8Var.D0();
-                    return;
-                }
-                return;
-            default:
-                vsbVar.i2.t1.setVisibility(8);
-                return;
+    public final void updateColors() {
+        try {
+            this.a.setColor(p0c.v0(null, p0c.Pi, false));
+            this.b.setColor(p0c.v0(null, p0c.Qi, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

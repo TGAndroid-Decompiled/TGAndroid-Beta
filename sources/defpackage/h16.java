@@ -1,51 +1,111 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class h16 extends AnimatorListenerAdapter {
-    public final jw8 a;
-    public final float b;
-    public final v21 c;
-    public final boolean d;
-    public final hq9 e;
-    public final i16 f;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import androidx.recyclerview.widget.RecyclerView;
+public final class h16 implements ri9 {
+    public final byte a = 1;
+    public final Object b;
 
-    public h16(i16 i16Var, jw8 jw8Var, float f, v21 v21Var, boolean z, hq9 hq9Var) {
-        this.f = i16Var;
-        this.a = jw8Var;
-        this.b = f;
-        this.c = v21Var;
-        this.d = z;
-        this.e = hq9Var;
+    public h16(bi9 bi9Var, Context context) {
+        this.b = bi9Var;
+        gm3 gm3Var = new gm3(context, new uh9(this));
+        bi9Var.L1 = gm3Var;
+        ((pz4) gm3Var.b).t = false;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int currentColor;
-        mq9 mq9Var;
-        i16 i16Var = this.f;
-        i16Var.x = null;
-        tg8 tg8Var = new tg8(new jw8[]{this.a});
-        nq9 nq9Var = i16Var.a;
-        tg8Var.c = nq9Var.getCurrentColor();
-        tg8Var.d = this.b * 1.0f;
-        v21 v21Var = this.c;
-        tg8Var.e = v21Var;
-        v21Var.getClass();
-        if (v21Var instanceof r21) {
-            currentColor = -1;
-        } else {
-            currentColor = nq9Var.getCurrentColor();
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                m16 m16Var = (m16) this.b;
+                gx3 gx3Var = m16Var.J;
+                ((GestureDetector) m16Var.O.b).onTouchEvent(motionEvent);
+                VelocityTracker velocityTracker = m16Var.K;
+                if (velocityTracker != null) {
+                    velocityTracker.addMovement(motionEvent);
+                }
+                if (m16Var.x != -1) {
+                    int actionMasked = motionEvent.getActionMasked();
+                    int findPointerIndex = motionEvent.findPointerIndex(m16Var.x);
+                    if (findPointerIndex >= 0) {
+                        m16Var.j(actionMasked, findPointerIndex, motionEvent);
+                    }
+                    cj9 cj9Var = m16Var.c;
+                    if (cj9Var != null) {
+                        int i = 0;
+                        if (actionMasked != 1) {
+                            if (actionMasked != 2) {
+                                if (actionMasked != 3) {
+                                    if (actionMasked == 6) {
+                                        int actionIndex = motionEvent.getActionIndex();
+                                        if (motionEvent.getPointerId(actionIndex) == m16Var.x) {
+                                            if (actionIndex == 0) {
+                                                i = 1;
+                                            }
+                                            m16Var.x = motionEvent.getPointerId(i);
+                                            m16Var.t(m16Var.F, actionIndex, motionEvent);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                VelocityTracker velocityTracker2 = m16Var.K;
+                                if (velocityTracker2 != null) {
+                                    velocityTracker2.clear();
+                                }
+                            } else if (findPointerIndex >= 0) {
+                                m16Var.t(m16Var.F, findPointerIndex, motionEvent);
+                                m16Var.p(cj9Var);
+                                m16Var.I.removeCallbacks(gx3Var);
+                                gx3Var.run();
+                                m16Var.I.invalidate();
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                        m16Var.q(null, 0);
+                        m16Var.x = -1;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        sc8 painting = nq9Var.getPainting();
-        boolean z = this.d;
-        painting.c(tg8Var, currentColor, z, null);
-        if (z && (mq9Var = nq9Var.a) != null) {
-            mq9Var.p0();
+    }
+
+    @Override
+    public final boolean b(androidx.recyclerview.widget.RecyclerView r22, android.view.MotionEvent r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h16.b(androidx.recyclerview.widget.RecyclerView, android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void c(boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    ((m16) obj).q(null, 0);
+                    return;
+                }
+                return;
+            default:
+                ((bi9) obj).P0(true);
+                return;
         }
-        hq9 hq9Var = this.e;
-        if (hq9Var != null) {
-            hq9Var.run();
-        }
+    }
+
+    public h16(m16 m16Var) {
+        this.b = m16Var;
+    }
+
+    private final void d(RecyclerView recyclerView, MotionEvent motionEvent) {
     }
 }

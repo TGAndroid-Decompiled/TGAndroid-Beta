@@ -1,8 +1,3 @@
 package defpackage;
-public final class mpb {
-    public long a;
-    public long b;
-    public CharSequence c;
-    public int[] d;
-    public boolean e;
+public abstract class mpb extends lpb {
 }

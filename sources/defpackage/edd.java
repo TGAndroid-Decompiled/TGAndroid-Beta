@@ -1,32 +1,32 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class edd implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final rvc c;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public class edd {
+    public final String a;
+    public final LinkedHashMap b;
 
-    public edd(WalletEngine2 walletEngine2, rvc rvcVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = rvcVar;
+    public edd(String str) {
+        if (bff.a(str)) {
+            this.a = str;
+            this.b = new LinkedHashMap();
+            return;
+        }
+        vi6.i("'name' is not a valid token.");
+        throw null;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        rvc rvcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$33(rvcVar);
-                return;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(rvcVar);
-                return;
-            default:
-                walletEngine2.lambda$balance$17(rvcVar);
-                return;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
         }
+        return sb.toString();
     }
 }

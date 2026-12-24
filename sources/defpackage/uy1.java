@@ -1,91 +1,16 @@
 package defpackage;
 
-import android.util.Property;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class uy1 extends Property {
-    public final byte a;
-    public final ChatActivityEnterView b;
+public final class uy1 implements View.OnKeyListener {
+    public final ChatActivityEnterView a;
 
-    public uy1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        super(Float.class, "attach_scale");
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_alpha");
-                return;
-            case 2:
-                this.b = chatActivityEnterView;
-                super(Float.class, "attach_layout_translation_x");
-                return;
-            case 3:
-                this.b = chatActivityEnterView;
-                super(Float.class, "message_text_translation_x");
-                return;
-            case 4:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_scale");
-                return;
-            default:
-                this.b = chatActivityEnterView;
-                return;
-        }
+    public uy1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
     @Override
-    public final Object get(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) obj;
-                return Float.valueOf(chatActivityEnterView.I);
-            case 1:
-                View view2 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.n);
-            case 2:
-                View view3 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.y);
-            case 3:
-                View view4 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.K);
-            default:
-                View view5 = (View) obj;
-                return Float.valueOf(chatActivityEnterView.h);
-        }
-    }
-
-    @Override
-    public final void set(Object obj, Object obj2) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) obj;
-                chatActivityEnterView.I = ((Float) obj2).floatValue();
-                chatActivityEnterView.t2();
-                return;
-            case 1:
-                View view2 = (View) obj;
-                chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.y2();
-                return;
-            case 2:
-                View view3 = (View) obj;
-                chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.t2();
-                return;
-            case 3:
-                View view4 = (View) obj;
-                chatActivityEnterView.K = ((Float) obj2).floatValue();
-                chatActivityEnterView.C2();
-                return;
-            default:
-                View view5 = (View) obj;
-                chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.y2();
-                return;
-        }
+    public final boolean onKey(android.view.View r5, int r6, android.view.KeyEvent r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uy1.onKey(android.view.View, int, android.view.KeyEvent):boolean");
     }
 }

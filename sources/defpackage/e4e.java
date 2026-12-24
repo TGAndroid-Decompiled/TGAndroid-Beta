@@ -1,54 +1,17 @@
 package defpackage;
+public final class e4e implements m08 {
+    public static final e4e a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public final class e4e extends b1e {
-    public final transient mxd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public e4e(mxd mxdVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = mxdVar;
-        this.n = objArr;
-        this.r = true;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int f(Object[] objArr) {
-        g0e g0eVar = this.f;
-        if (g0eVar == null) {
-            g0eVar = new z3e(this);
-            this.f = g0eVar;
-        }
-        return g0eVar.f(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        g0e g0eVar = this.f;
-        if (g0eVar == null) {
-            g0eVar = new z3e(this);
-            this.f = g0eVar;
-        }
-        return g0eVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+        throw new ClassCastException();
     }
 }

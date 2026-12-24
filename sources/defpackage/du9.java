@@ -1,39 +1,44 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class du9 implements Serializable {
-    public final Object a;
+import android.content.Context;
+import android.view.View;
+public final class du9 extends xkc {
+    public static final int b = 0;
 
-    public static final Throwable a(Object obj) {
-        if (obj instanceof cu9) {
-            return ((cu9) obj).a;
-        }
-        return null;
+    static {
+        xkc.h(new xkc());
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof du9) {
-            if (!j36.a(this.a, ((du9) obj).a)) {
-                return false;
-            }
+    @Override
+    public final void b(android.view.View r1, defpackage.ykc r2, boolean r3, defpackage.jmc r4, defpackage.pmc r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.du9.b(android.view.View, ykc, boolean, jmc, pmc):void");
+    }
+
+    @Override
+    public final boolean c(ykc ykcVar, ykc ykcVar2) {
+        if (ykcVar.d == ykcVar2.d) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        Object obj = this.a;
-        if (obj == null) {
-            return 0;
-        }
-        return obj.hashCode();
+    @Override
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        eu9 eu9Var = new eu9(context, k0cVar);
+        eu9Var.setBackground(new pr9(p0c.u0(p0c.X5, k0cVar)));
+        return eu9Var;
     }
 
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof cu9) {
-            return ((cu9) obj).toString();
+    @Override
+    public final boolean e(ykc ykcVar, ykc ykcVar2) {
+        if (ykcVar.d == ykcVar2.d) {
+            return true;
         }
-        return "Success(" + obj + ')';
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

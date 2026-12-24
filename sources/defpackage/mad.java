@@ -1,17 +1,64 @@
 package defpackage;
-public final class mad implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public mad(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.WallpapersListActivity;
+public final class mad extends ai9 {
+    public final Context c;
+    public final WallpapersListActivity d;
+
+    public mad(WallpapersListActivity wallpapersListActivity, Context context) {
+        this.d = wallpapersListActivity;
+        this.c = context;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mad.run():void");
+    public final boolean D(cj9 cj9Var) {
+        if (cj9Var.f == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.a;
+    }
+
+    @Override
+    public final int d(int i) {
+        int i2;
+        WallpapersListActivity wallpapersListActivity = this.d;
+        i2 = wallpapersListActivity.uploadImageRow;
+        if (i != i2 && i != wallpapersListActivity.h && i != wallpapersListActivity.b && i != wallpapersListActivity.e) {
+            if (i != wallpapersListActivity.f && i != wallpapersListActivity.n) {
+                return 2;
+            }
+            return 3;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.cj9 r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mad.t(cj9, int):void");
+    }
+
+    @Override
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        View gxbVar;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 3) {
+                gxbVar = new s32(this, context, (byte) 1);
+                gxbVar.setTag(-33024);
+            } else {
+                gxbVar = new wxb(context);
+            }
+        } else {
+            gxbVar = new gxb(context);
+        }
+        return new cj9(gxbVar);
     }
 }

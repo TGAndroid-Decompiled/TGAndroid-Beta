@@ -60,6 +60,10 @@ public class NativeInstance {
 
     public static native long createVideoCapturer(VideoSink videoSink, int i);
 
+    public static void d(NativeInstance nativeInstance, int i, String str) {
+        nativeInstance.lambda$onEmitJoinPayload$3(i, str);
+    }
+
     public static native void destroyVideoCapturer(long j);
 
     public static native String[] getAllVersions();
@@ -89,18 +93,18 @@ public class NativeInstance {
 
     public static NativeInstance make(String str, Instance.Config config, String str2, Instance.Endpoint[] endpointArr, Instance.Proxy proxy, int i, Instance.EncryptionKey encryptionKey, VideoSink videoSink, long j, AudioLevelsCallback audioLevelsCallback, int i2, String str3) {
         String str4;
-        if (g31.a) {
+        if (l21.a) {
             StringBuilder sb = new StringBuilder("create new tgvoip instance, version ");
             str4 = str;
             sb.append(str4);
-            pj4.b(sb.toString());
+            zf4.b(sb.toString());
         } else {
             str4 = str;
         }
         NativeInstance nativeInstance = new NativeInstance();
         nativeInstance.persistentStateFilePath = str2;
         nativeInstance.audioLevelsCallback = audioLevelsCallback;
-        Point point = cm.q;
+        Point point = bm.q;
         nativeInstance.nativePtr = makeNativeInstance(str4, nativeInstance, config, str2, endpointArr, proxy, i, encryptionKey, videoSink, j, Math.min(point.x, point.y) / Math.max(point.x, point.y), i2, str3);
         return nativeInstance;
     }
@@ -112,7 +116,7 @@ public class NativeInstance {
         nativeInstance.audioLevelsCallback = audioLevelsCallback;
         nativeInstance.unknownParticipantsCallback = videoSourcesCallback;
         nativeInstance.isGroup = true;
-        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, hwa.U, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
+        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, hqa.T, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
         return nativeInstance;
     }
 
@@ -151,7 +155,7 @@ public class NativeInstance {
         if (this.isGroup && iArr != null && iArr.length == 0) {
             return;
         }
-        cm.f3(new j37(this, iArr, fArr, zArr, (byte) 14));
+        bm.g3(new h67(this, iArr, fArr, zArr, (byte) 11));
     }
 
     private void onBroadcastStateChanged(boolean z, boolean z2) {
@@ -163,15 +167,15 @@ public class NativeInstance {
 
     private void onEmitJoinPayload(String str, int i) {
         try {
-            cm.f3(new rh5(this, i, str, (byte) 17));
+            bm.g3(new ga5(this, i, str, (byte) 18));
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
         }
     }
 
     private void onNetworkStateUpdated(boolean z, boolean z2) {
         if (this.onStateUpdatedListener != null) {
-            cm.f3(new i54(this, z, z2, (byte) 1));
+            bm.g3(new m24(this, z, z2, (byte) 1));
         }
     }
 
@@ -179,7 +183,7 @@ public class NativeInstance {
         if (this.unknownParticipantsCallback == null) {
             return;
         }
-        cm.f3(new xn6(this, j, iArr, (byte) 23));
+        bm.g3(new kx6(this, j, iArr, (byte) 21));
     }
 
     public static void onRecordedSamples(byte[] bArr, int i, int i2) {
@@ -260,14 +264,14 @@ public class NativeInstance {
     public static native void switchCameraCapturer(long j, boolean z);
 
     private static synchronized void updateRecordedSamplesCallback() {
-        tr7 tr7Var;
+        o67 o67Var;
         synchronized (NativeInstance.class) {
             if (!ownAudioCapture && !ownAudioLevelMeter) {
-                tr7Var = null;
+                o67Var = null;
             } else {
-                tr7Var = new tr7((byte) 3);
+                o67Var = new o67((byte) 28);
             }
-            CallAudioDevice.setOnRecordedSamples(tr7Var);
+            CallAudioDevice.setOnRecordedSamples(o67Var);
         }
     }
 
@@ -397,7 +401,7 @@ public class NativeInstance {
         try {
             this.stopBarrier.await();
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
         }
         return this.finalState;
     }

@@ -1,31 +1,13 @@
 package defpackage;
-
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class rq4 implements OnSuccessListener, OnFailureListener {
-    public final gp3 a;
-
-    public rq4(gp3 gp3Var) {
-        this.a = gp3Var;
-    }
+public final class rq4 extends oz2 {
+    public mj9 a;
+    public Object b;
+    public int c;
 
     @Override
-    public final void onFailure(Exception exc) {
-        pj4.g(exc, true);
-        this.a.a(Collections.EMPTY_LIST);
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        ArrayList arrayList = new ArrayList();
-        for (hxc hxcVar : (List) obj) {
-            if (hxcVar.c == 1) {
-                arrayList.add(hxcVar);
-            }
-        }
-        this.a.a(arrayList);
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return e1f.a(null, null, this);
     }
 }

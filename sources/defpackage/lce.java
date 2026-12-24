@@ -1,17 +1,64 @@
 package defpackage;
-public final class lce implements j58 {
-    public static final lce a = new Object();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class lce extends iid {
+    public final nud Z() {
+        nud iidVar;
+        Parcel Q = Q(R(), 4);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        if (readStrongBinder == null) {
+            iidVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
+            if (queryLocalInterface instanceof nud) {
+                iidVar = (nud) queryLocalInterface;
+            } else {
+                iidVar = new iid(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
+            }
+        }
+        Q.recycle();
+        return iidVar;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final mff a0(o08 o08Var) {
+        mff iidVar;
+        Parcel R = R();
+        xzd.c(R, o08Var);
+        R.writeInt(0);
+        Parcel Q = Q(R, 3);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        if (readStrongBinder == null) {
+            iidVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
+            if (queryLocalInterface instanceof mff) {
+                iidVar = (mff) queryLocalInterface;
+            } else {
+                iidVar = new iid(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
+            }
         }
-        throw new ClassCastException();
+        Q.recycle();
+        return iidVar;
+    }
+
+    public final r0f b0() {
+        r0f iidVar;
+        Parcel Q = Q(R(), 5);
+        IBinder readStrongBinder = Q.readStrongBinder();
+        int i = eve.b;
+        if (readStrongBinder == null) {
+            iidVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
+            if (queryLocalInterface instanceof r0f) {
+                iidVar = (r0f) queryLocalInterface;
+            } else {
+                iidVar = new iid(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
+            }
+        }
+        Q.recycle();
+        return iidVar;
     }
 }

@@ -1,48 +1,44 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.ConnectionsManager;
-public final class zw2 implements Runnable {
-    public final byte a;
-    public final Runnable b;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class zw2 implements TextWatcher {
+    public final EditTextBoldCursor a;
 
-    public zw2(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public zw2(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$cancelRequest$9(runnable);
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
+    public final void afterTextChanged(Editable editable) {
+        try {
+            String obj = editable.toString();
+            if (!obj.isEmpty()) {
+                int intValue = Utilities.z(obj).intValue();
+                EditTextBoldCursor editTextBoldCursor = this.a;
+                if (intValue < 0) {
+                    editTextBoldCursor.setText("0");
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                } else if (intValue > 300) {
+                    editTextBoldCursor.setText("300");
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                } else if (!obj.equals(String.valueOf(intValue))) {
+                    editTextBoldCursor.setText(String.valueOf(intValue));
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
                 }
-                return;
-            case 3:
-                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
-                return;
-            case 4:
-                cm.r(runnable);
-                cm.f3(runnable);
-                return;
-            case 5:
-                cm.r(runnable);
-                cm.f3(runnable);
-                return;
-            default:
-                cm.r(runnable);
-                cm.f3(runnable);
-                return;
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

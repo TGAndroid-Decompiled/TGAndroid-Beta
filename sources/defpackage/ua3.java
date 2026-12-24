@@ -1,36 +1,43 @@
 package defpackage;
-public final class ua3 {
-    public final ta3 a;
-    public final ta3 b;
-    public final double c;
+public final class ua3 extends lsb implements ow4 {
+    public final byte a;
+    public byte b;
+    public final eb3 c;
 
-    public ua3(ta3 ta3Var, ta3 ta3Var2, double d) {
-        this.a = ta3Var;
-        this.b = ta3Var2;
-        this.c = d;
+    public ua3(eb3 eb3Var, nz2 nz2Var, byte b) {
+        super(2, nz2Var);
+        this.a = b;
+        this.c = eb3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ua3) {
-                ua3 ua3Var = (ua3) obj;
-                if (this.a != ua3Var.a || this.b != ua3Var.b || Double.compare(this.c, ua3Var.c) != 0) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    @Override
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        byte b = this.a;
+        eb3 eb3Var = this.c;
+        switch (b) {
+            case 0:
+                return new ua3(eb3Var, nz2Var, (byte) 0);
+            default:
+                return new ua3(eb3Var, nz2Var, (byte) 1);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int hashCode = this.b.hashCode();
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        i03 i03Var = (i03) obj;
+        nz2 nz2Var = (nz2) obj2;
+        switch (b) {
+            case 0:
+                return ((ua3) create(i03Var, nz2Var)).invokeSuspend(emcVar);
+            default:
+                return ((ua3) create(i03Var, nz2Var)).invokeSuspend(emcVar);
+        }
     }
 
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ua3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

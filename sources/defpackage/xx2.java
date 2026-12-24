@@ -1,4 +1,7 @@
 package defpackage;
-public interface xx2 {
-    void b();
+public final class xx2 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 }

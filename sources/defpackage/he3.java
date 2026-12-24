@@ -1,23 +1,31 @@
 package defpackage;
-public final class he3 implements yj6 {
-    public final byte a = 1;
-    public final b1d b;
 
-    @Override
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                b1d b1dVar = this.b;
-                ((qk) obj).o(b1dVar);
-                int i = b1dVar.a;
-                return;
-            default:
-                ((pv8) obj).b(this.b);
-                return;
+import java.util.concurrent.Executor;
+public final class he3 extends k84 implements Executor {
+    public static final he3 c = new d03();
+    public static final d03 d;
+
+    static {
+        tmc tmcVar = tmc.c;
+        int i = ptb.a;
+        if (64 >= i) {
+            i = 64;
         }
+        d = tmcVar.f(jef.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
-    public he3(b1d b1dVar) {
-        this.b = b1dVar;
+    @Override
+    public final void close() {
+        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        d(t54.a, runnable);
+    }
+
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

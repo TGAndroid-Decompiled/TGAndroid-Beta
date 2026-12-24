@@ -1,76 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class iab implements Runnable {
-    public final byte a = 0;
-    public final pcb b;
-    public final TLRPC.TL_error c;
-    public final TwoStepVerificationActivity d;
-    public final TLObject e;
-    public final boolean f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class iab extends ReplacementSpan {
+    public final Paint a;
+    public final dxb b;
+    public final int c;
 
-    public iab(pcb pcbVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
-        this.b = pcbVar;
-        this.e = tLObject;
-        this.d = twoStepVerificationActivity;
-        this.f = z;
-        this.c = tL_error;
+    public iab(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(p0c.p1(0.1f, i));
+        this.b = new dxb(str, 13.0f, bm.o());
     }
 
     @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        boolean z = this.f;
-        TLObject tLObject = this.e;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        pcb pcbVar = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof TL_account.tmpPassword) {
-                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
-                    ztc.h(pcbVar.a).y = tmppassword;
-                    ztc.h(pcbVar.a).u(false);
-                    pcbVar.A1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
-                    return;
-                }
-                pcbVar.N1(tL_error, twoStepVerificationActivity, z);
-                return;
-            default:
-                if (tL_error == null && twoStepVerificationActivity != null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    twoStepVerificationActivity.H = password;
-                    TwoStepVerificationActivity.m0(password);
-                    TLRPC.TL_inputCheckPasswordSRP l0 = twoStepVerificationActivity.l0();
-                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
-                    gettmppassword.password = l0;
-                    gettmppassword.period = 600;
-                    ConnectionsManager.getInstance(pcbVar.a).sendRequest(gettmppassword, new fab(pcbVar, twoStepVerificationActivity, z, (byte) 0));
-                    return;
-                }
-                if (twoStepVerificationActivity != null) {
-                    twoStepVerificationActivity.B0();
-                }
-                if (tL_error != null) {
-                    str = tL_error.text;
-                } else {
-                    str = "NULL_ERROR";
-                }
-                d51.c0(str);
-                return;
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = bm.P;
+        int i6 = i3 + i5;
+        rectF.set(f, (i6 - bm.M(20.0f)) / 2.0f, bm.M(12.0f) + f + this.b.c, (bm.M(20.0f) + i6) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), this.a);
+        int i7 = this.c;
+        this.b.c(f + bm.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
     }
 
-    public iab(pcb pcbVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
-        this.b = pcbVar;
-        this.c = tL_error;
-        this.d = twoStepVerificationActivity;
-        this.e = tLObject;
-        this.f = z;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (bm.M(12.0f) + this.b.c);
     }
 }

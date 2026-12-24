@@ -1,34 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ov2 implements RequestDelegate {
+import org.telegram.tgnet.ConnectionsManager;
+public final class ov2 implements Runnable {
     public final byte a;
-    public final ConferenceCall b;
-    public final long c;
+    public final ConnectionsManager b;
+    public final int c;
 
-    public ov2(ConferenceCall conferenceCall, long j, byte b) {
+    public ov2(ConnectionsManager connectionsManager, int i, byte b) {
         this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+        this.b = connectionsManager;
+        this.c = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
+        int i = this.c;
+        ConnectionsManager connectionsManager = this.b;
         switch (b) {
             case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                ConnectionsManager.u(connectionsManager, i);
                 return;
             case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                ConnectionsManager.A(connectionsManager, i);
+                return;
+            case 2:
+                connectionsManager.cancelRequest(i, true);
+                return;
+            case 3:
+                connectionsManager.cancelRequest(i, true);
+                return;
+            case 4:
+                connectionsManager.cancelRequest(i, true);
                 return;
             default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                connectionsManager.cancelRequest(i, true);
                 return;
         }
     }

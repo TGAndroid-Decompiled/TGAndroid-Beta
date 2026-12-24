@@ -1,71 +1,170 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class vt6 extends View implements c6c {
-    public final TextPaint a;
-    public final Paint b;
-    public final String c;
-    public final Rect d;
-    public View e;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class vt6 implements nn7 {
+    public final String a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public vt6(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        this.d = new Rect();
-        this.c = on6.M0(2131748409, null);
-        textPaint.setTextSize(cm.M(14.0f));
-        updateColors();
+    public vt6(String str, byte[] bArr, int i, int i2) {
+        byte b;
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1949883051:
+                if (str.equals("com.android.capture.fps")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case -269399509:
+                if (str.equals("auxiliary.tracks.interleaved")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 1011693540:
+                if (str.equals("auxiliary.tracks.length")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 1098277265:
+                if (str.equals("auxiliary.tracks.offset")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 2002123038:
+                if (str.equals("auxiliary.tracks.map")) {
+                    c = 4;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+                if (i2 == 23 && bArr.length == 4) {
+                    r2 = true;
+                }
+                uaf.f(r2);
+                break;
+            case 1:
+                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
+                    r2 = true;
+                }
+                uaf.f(r2);
+                break;
+            case 2:
+            case 3:
+                if (i2 == 78 && bArr.length == 8) {
+                    r2 = true;
+                }
+                uaf.f(r2);
+                break;
+            case 4:
+                uaf.f(i2 == 0);
+                break;
+        }
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        super.onDraw(canvas);
-        View view = this.e;
-        Rect rect = this.d;
-        if (view != null) {
-            M = ((((getWidth() - rect.width()) - cm.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f;
+    public final is4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final ArrayList d() {
+        uaf.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
+        byte[] bArr = this.b;
+        byte b = bArr[1];
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < b; i = ho4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
+        }
+        return arrayList;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && vt6.class == obj.getClass()) {
+                vt6 vt6Var = (vt6) obj;
+                if (this.a.equals(vt6Var.a) && Arrays.equals(this.b, vt6Var.b) && this.c == vt6Var.c && this.d == vt6Var.d) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + xu2.h(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        String sb;
+        boolean z;
+        boolean z2;
+        String str = this.a;
+        byte[] bArr = this.b;
+        int i = this.d;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 23) {
+                    if (i != 67) {
+                        if (i != 75) {
+                            if (i == 78) {
+                                sb = String.valueOf(new m88(bArr).G());
+                            }
+                            sb = spc.g0(bArr);
+                        } else {
+                            sb = String.valueOf(bArr[0] & 255);
+                        }
+                    } else {
+                        if (bArr.length >= 4) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        uaf.b(bArr.length, 4, "array too small: %s < %s", z2);
+                        sb = String.valueOf(o4f.c(bArr[0], bArr[1], bArr[2], bArr[3]));
+                    }
+                } else {
+                    if (bArr.length >= 4) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    uaf.b(bArr.length, 4, "array too small: %s < %s", z);
+                    sb = String.valueOf(Float.intBitsToFloat(o4f.c(bArr[0], bArr[1], bArr[2], bArr[3])));
+                }
+            } else {
+                sb = spc.r(bArr);
+            }
         } else {
-            M = cm.M(64.0f);
+            if (str.equals("auxiliary.tracks.map")) {
+                ArrayList d = d();
+                StringBuilder r = ho4.r("track types = ");
+                new o36(String.valueOf(',')).a(r, d.iterator());
+                sb = r.toString();
+            }
+            sb = spc.g0(bArr);
         }
-        Paint paint = this.b;
-        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - cm.M(8.0f)) - M, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - cm.M(8.0f), getHeight() / 2.0f, paint);
-        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + cm.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + cm.M(8.0f) + M, getHeight() / 2.0f, paint);
-        int height = getHeight();
-        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + height) / 2.0f, this.a);
+        return ho4.q("mdta: key=", str, ", value=", sb);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view = this.e;
-        if (view != null) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), 1073741824);
-        }
-        super.onMeasure(i, i2);
-        String str = this.c;
-        this.a.getTextBounds(str, 0, str.length(), this.d);
-    }
-
-    public void setMeasureAfter(View view) {
-        this.e = view;
-    }
-
-    @Override
-    public final void updateColors() {
-        this.a.setColor(j6c.v0(null, j6c.s6, false));
-        this.b.setColor(j6c.v0(null, j6c.rj, false));
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void b(v07 v07Var) {
     }
 }

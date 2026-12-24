@@ -1,36 +1,17 @@
 package defpackage;
+public final class yff implements m08 {
+    public static final yff a = new Object();
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public abstract class yff {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((skc) obj).a.g.t;
-            if (ns7.m(str2)) {
-                return "video/mp4";
-            }
-            if (ns7.i(str2)) {
-                z = true;
-            } else if (ns7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
-            }
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        if (z) {
-            return "audio/mp4";
-        }
-        if (str != null) {
-            return str;
-        }
-        return "application/mp4";
+        throw new ClassCastException();
     }
 }

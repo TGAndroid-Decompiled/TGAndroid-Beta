@@ -1,7 +1,17 @@
 package defpackage;
-public final class lde extends ys7 implements jwb {
+public final class lde implements m08 {
+    public static final lde a = new Object();
+
+    static {
+        m0c.y(m0c.n(lqd.class, new ipd(1)));
+    }
+
     @Override
-    public final lf4[] a() {
-        return new lf4[]{a98.c};
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

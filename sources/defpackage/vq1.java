@@ -1,41 +1,21 @@
 package defpackage;
+public final class vq1 implements sh9 {
+    public final zv1 a;
 
-import org.telegram.tgnet.TLRPC;
-public final class vq1 implements Runnable {
-    public final byte a = 1;
-    public final zw1 b;
-    public final TLRPC.TL_attachMenuBot c;
-    public final TLRPC.TL_error d;
-    public final TLRPC.User e;
-
-    public vq1(zw1 zw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = zw1Var;
-        this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+    public vq1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        zw1 zw1Var = this.b;
-        switch (b) {
-            case 0:
-                zw1Var.o9(tL_attachMenuBot, tL_error, user);
-                return;
-            default:
-                zw1Var.m9(tL_attachMenuBot, tL_error, user);
-                return;
-        }
+    public final boolean mo14f(float r10, float r11, int r12, android.view.View r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vq1.mo14f(float, float, int, android.view.View):boolean");
     }
 
-    public vq1(zw1 zw1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = zw1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
+    @Override
+    public final void g() {
+    }
+
+    @Override
+    public final void m(float f) {
     }
 }

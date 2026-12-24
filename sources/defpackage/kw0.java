@@ -1,40 +1,38 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
-public final class kw0 implements rvc {
+import android.content.DialogInterface;
+import android.webkit.JsResult;
+public final class kw0 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final boolean[] b;
+    public final JsResult c;
 
-    public kw0(nfd nfdVar, c cVar, TLRPC.User user, String str) {
-        this.a = (byte) 18;
-        this.b = nfdVar;
-        this.c = cVar;
-        this.e = user;
-        this.d = str;
+    public kw0(boolean[] zArr, JsResult jsResult, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
     @Override
-    public final void a(java.lang.Object r25, java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kw0.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public kw0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public kw0(Object obj, String str, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = str;
-        this.c = obj2;
-        this.e = obj3;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
+                return;
+        }
     }
 }

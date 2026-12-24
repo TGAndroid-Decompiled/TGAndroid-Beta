@@ -1,66 +1,37 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Selection;
-import android.text.Spannable;
-import android.widget.TextView;
-import java.lang.ref.WeakReference;
-public final class i34 extends z24 {
-    public final WeakReference a;
-    public final WeakReference b;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class i34 extends l14 {
+    public final TLRPC.StickerSet M1;
+    public final n54 N1;
 
-    public i34(TextView textView, j34 j34Var) {
-        this.a = new WeakReference(textView);
-        this.b = new WeakReference(j34Var);
+    public i34(n54 n54Var, e eVar, Context context, k0c k0cVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, k0cVar, arrayList);
+        this.N1 = n54Var;
+        this.M1 = stickerSet;
     }
 
     @Override
-    public final void a() {
-        InputFilter[] filters;
-        int length;
-        TextView textView = (TextView) this.a.get();
-        InputFilter inputFilter = (InputFilter) this.b.get();
-        if (inputFilter != null && textView != null && (filters = textView.getFilters()) != null) {
-            for (InputFilter inputFilter2 : filters) {
-                if (inputFilter2 == inputFilter) {
-                    if (textView.isAttachedToWindow()) {
-                        CharSequence text = textView.getText();
-                        c34 a = c34.a();
-                        if (text == null) {
-                            length = 0;
-                        } else {
-                            a.getClass();
-                            length = text.length();
-                        }
-                        CharSequence e = a.e(0, length, text);
-                        if (text != e) {
-                            int selectionStart = Selection.getSelectionStart(e);
-                            int selectionEnd = Selection.getSelectionEnd(e);
-                            textView.setText(e);
-                            if (e instanceof Spannable) {
-                                Spannable spannable = (Spannable) e;
-                                if (selectionStart >= 0) {
-                                    if (selectionEnd >= 0) {
-                                        Selection.setSelection(spannable, selectionStart, selectionEnd);
-                                        return;
-                                    } else {
-                                        Selection.setSelection(spannable, selectionStart);
-                                        return;
-                                    }
-                                } else if (selectionEnd >= 0) {
-                                    Selection.setSelection(spannable, selectionEnd);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
+    public final void B0(boolean z) {
+        n54 n54Var = this.N1;
+        ArrayList arrayList = n54Var.q1;
+        TLRPC.StickerSet stickerSet = this.M1;
+        if (z) {
+            if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+                arrayList.add(Long.valueOf(stickerSet.id));
             }
+        } else {
+            arrayList.remove(Long.valueOf(stickerSet.id));
         }
+        n54Var.T();
+    }
+
+    @Override
+    public final void dismiss() {
+        this.N1.v2 = false;
+        super.dismiss();
     }
 }

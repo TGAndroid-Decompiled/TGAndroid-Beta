@@ -1,75 +1,86 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.location.Address;
+import android.location.Geocoder;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-public final class dva extends AnimatorListenerAdapter {
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.a;
+public final class dva implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final tva c;
+    public final FrameLayout b;
+    public final double c;
+    public final double d;
 
-    public dva(tva tvaVar, boolean z, byte b) {
+    public dva(FrameLayout frameLayout, double d, double d2, byte b) {
         this.a = b;
-        this.c = tvaVar;
-        this.b = z;
+        this.b = frameLayout;
+        this.c = d;
+        this.d = d2;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        tva tvaVar = this.c;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                AnimatorSet[] animatorSetArr = tvaVar.N1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                if (animator.equals(tvaVar.x1)) {
-                    tvaVar.x1 = null;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        tva tvaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = tvaVar.N1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        tvaVar.M1[0].setVisibility(4);
-                    }
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                FrameLayout frameLayout = tvaVar.p1;
-                if (animator.equals(tvaVar.x1)) {
-                    if (!z) {
-                        tvaVar.l1.setVisibility(4);
-                        FrameLayout frameLayout2 = tvaVar.W1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
+                eva evaVar = (eva) this.b;
+                double d = this.c;
+                double d2 = this.d;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, wi6.D0().y).getFromLocation(d, d2, 1);
+                    if (fromLocation.isEmpty()) {
+                        String c = qk6.c(d2, d);
+                        evaVar.L = c;
+                        if (c == null) {
+                            evaVar.L = "";
+                        } else {
+                            evaVar.L = "🌊 " + ((Object) evaVar.L);
                         }
-                        tvaVar.o1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
+                    } else {
+                        Address address = fromLocation.get(0);
+                        StringBuilder sb = new StringBuilder();
+                        HashSet hashSet = new HashSet();
+                        hashSet.add(address.getSubAdminArea());
+                        hashSet.add(address.getAdminArea());
+                        hashSet.add(address.getLocality());
+                        hashSet.add(address.getCountryName());
+                        Iterator it = hashSet.iterator();
+                        while (it.hasNext()) {
+                            String str = (String) it.next();
+                            if (!TextUtils.isEmpty(str)) {
+                                if (sb.length() > 0) {
+                                    sb.append(", ");
+                                }
+                                sb.append(str);
+                            }
+                        }
+                        evaVar.L = sb.toString();
+                        String b = qk6.b(address.getCountryCode());
+                        if (b != null && sy3.g(b) != null) {
+                            evaVar.L = b + " " + ((Object) evaVar.L);
+                        }
                     }
-                    tvaVar.x1 = null;
-                    return;
+                } catch (Exception unused) {
                 }
+                bm.g3(new dva(evaVar, d, d2, (byte) 1));
+                return;
+            case 1:
+                eva evaVar2 = (eva) this.b;
+                double d3 = this.c;
+                double d4 = this.d;
+                evaVar2.I = d3;
+                evaVar2.J = d4;
+                evaVar2.H = false;
+                CharSequence charSequence = evaVar2.L;
+                xxa xxaVar = evaVar2.d;
+                CharSequence m = sy3.m(charSequence, xxaVar.getPaint().getFontMetricsInt(), false, null, 0);
+                evaVar2.L = m;
+                xxaVar.l(m, false);
+                return;
+            default:
+                ((c62) this.b).w0(this.c, this.d);
                 return;
         }
     }

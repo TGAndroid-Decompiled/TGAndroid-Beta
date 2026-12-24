@@ -1,38 +1,30 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class xp3 implements ValueAnimator.AnimatorUpdateListener {
+public final class xp3 implements Runnable {
     public final byte a;
-    public final zp3 b;
+    public final cq3 b;
+    public final String c;
 
-    public xp3(zp3 zp3Var, byte b) {
+    public xp3(cq3 cq3Var, String str, byte b) {
         this.a = b;
-        this.b = zp3Var;
+        this.b = cq3Var;
+        this.c = str;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        zp3 zp3Var = this.b;
+        String str = this.c;
+        cq3 cq3Var = this.b;
         switch (b) {
             case 0:
-                zp3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zp3Var.requestLayout();
-                lx2 lx2Var = zp3Var.c;
-                if (lx2Var != null) {
-                    lx2Var.accept(Float.valueOf(zp3Var.a));
-                    return;
-                }
+                cq3Var.D(str);
                 return;
             default:
-                zp3Var.getClass();
-                zp3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zp3Var.requestLayout();
-                lx2 lx2Var2 = zp3Var.c;
-                if (lx2Var2 != null) {
-                    lx2Var2.accept(Float.valueOf(zp3Var.a));
-                    return;
-                }
+                cq3Var.L = str;
+                vo3 vo3Var = new vo3(qgc.B0(qgc.G0(str, null, null)), 0L, null, false);
+                vo3Var.e = str;
+                vo3Var.f = 2131232506;
+                cq3Var.c(vo3Var);
                 return;
         }
     }

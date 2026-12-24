@@ -1,181 +1,146 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.view.MenuItem;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class egd extends msc implements r18 {
-    @Override
-    public final View createView(Context context) {
-        this.fragmentView = super.createView(context);
-        this.actionBar.setAdaptiveBackground(this.a);
-        this.a.y1();
-        this.a.setClipToPadding(false);
-        return this.fragmentView;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
+public final class egd extends i9 implements n97 {
+    public final Context c;
+    public final p97 d;
+    public vj2 e;
+    public WeakReference f;
+    public final fgd h;
+
+    public egd(fgd fgdVar, Context context, vj2 vj2Var) {
+        this.h = fgdVar;
+        this.c = context;
+        this.e = vj2Var;
+        p97 p97Var = new p97(context);
+        p97Var.l = true;
+        this.d = p97Var;
+        p97Var.e = this;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        za zaVar;
-        if (i == v18.e4 && (zaVar = this.a) != null) {
-            zaVar.k3.O(true);
+    public final boolean D(p97 p97Var, MenuItem menuItem) {
+        vj2 vj2Var = this.e;
+        if (vj2Var != null) {
+            return ((xcd) vj2Var.b).j(this, menuItem);
         }
-    }
-
-    @Override
-    public final void g0(ArrayList arrayList, ksc kscVar) {
-        wf5 wf5Var = c.D(this.currentAccount).g;
-        if (!wf5Var.d.isEmpty()) {
-            arrayList.add(zqc.v(on6.M0(2131742723, null)));
-        }
-        ArrayList arrayList2 = wf5Var.d;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            int i2 = cgd.b;
-            zqc M = zqc.M(cgd.class);
-            M.H = (TL_wallet.tonConnectSession) obj;
-            arrayList.add(M);
-        }
-        arrayList.add(zqc.E(on6.M0(2131742671, null)));
-    }
-
-    @Override
-    public final CharSequence h0() {
-        return on6.M0(2131742672, null);
-    }
-
-    @Override
-    public final void i0(zqc zqcVar, View view) {
-        String M0;
-        String str;
-        TLRPC.WebDocument webDocument;
-        Object obj = zqcVar.H;
-        if (obj instanceof TL_wallet.tonConnectSession) {
-            TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
-            Activity parentActivity = getParentActivity();
-            f6c resourceProvider = getResourceProvider();
-            tv9 tv9Var = new tv9(this, tonconnectsession, (byte) 28);
-            LinearLayout m = nk4.m(parentActivity, 1);
-            FrameLayout frameLayout = new FrameLayout(parentActivity);
-            ImageView imageView = new ImageView(parentActivity);
-            imageView.setImageResource(2131231249);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            int i = j6c.c6;
-            w2a c0 = j6c.c0(j6c.u0(i, resourceProvider), 1, -1);
-            i7c M = m7c.M(i);
-            imageView.setBackground(c0);
-            m7c.j(imageView, c0, null, M, resourceProvider);
-            int i2 = j6c.A6;
-            m7c.s(imageView, i2, resourceProvider, PorterDuff.Mode.SRC_IN);
-            nkf.a(imageView);
-            frameLayout.addView(imageView, zdf.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
-            xf0 xf0Var = new xf0(parentActivity);
-            xf0Var.setRoundRadius(cm.M(38.0f));
-            TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-            if (tonconnectmanifest != null && (webDocument = tonconnectmanifest.icon) != null) {
-                xf0Var.q(qy5.p(vid.c(webDocument)), "76_76", null, tonconnectsession.manifest);
-            }
-            frameLayout.addView(xf0Var, zdf.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
-            m.addView(frameLayout, zdf.o(-1, -2));
-            TextView textView = new TextView(parentActivity);
-            textView.setTypeface(cm.o());
-            textView.setTextSize(1, 20.0f);
-            textView.setGravity(17);
-            TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
-            if (tonconnectmanifest2 != null) {
-                M0 = tonconnectmanifest2.name;
-            } else {
-                M0 = on6.M0(2131742674, null);
-            }
-            textView.setText(M0);
-            m7c.X(textView, i2, resourceProvider);
-            m.addView(textView, zdf.t(-2, -2, 49, 36, 16, 36, 0));
-            TL_wallet.tonConnectManifest tonconnectmanifest3 = tonconnectsession.manifest;
-            if (tonconnectmanifest3 != null) {
-                str = tonconnectmanifest3.url;
-            } else {
-                str = null;
-            }
-            String K0 = cm.K0(str, false);
-            if (!TextUtils.isEmpty(K0)) {
-                TextView textView2 = new TextView(parentActivity);
-                wz8.w(textView2, 1, 14.0f);
-                m7c.X(textView2, j6c.xi, resourceProvider);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                spannableStringBuilder.append((CharSequence) K0);
-                textView2.setText(spannableStringBuilder);
-                m.addView(textView2, zdf.t(-2, -2, 49, 36, 6, 36, 0));
-            }
-            TextView textView3 = new TextView(parentActivity);
-            textView3.setTextSize(1, 14.0f);
-            textView3.setGravity(17);
-            textView3.setText(on6.M0(2131742673, null));
-            m7c.X(textView3, i2, resourceProvider);
-            m.addView(textView3, zdf.t(-2, -2, 49, 36, 16, 36, 28));
-            f71 f71Var = new f71(resourceProvider, parentActivity, true);
-            f71Var.setRoundRadius(24);
-            f71Var.setText(on6.M0(2131742646, null));
-            int i3 = j6c.k7;
-            f71Var.setColor(j6c.u0(i3, resourceProvider));
-            if (f71Var.getBackground() != null) {
-                Drawable background = f71Var.getBackground();
-                i7c M2 = m7c.M(i3);
-                f71Var.setBackground(background);
-                m7c.j(f71Var, background, M2, null, resourceProvider);
-            }
-            m.addView(f71Var, zdf.t(-1, 44, 1, 16, 0, 16, 16));
-            dy7 dy7Var = new dy7(parentActivity, m, resourceProvider);
-            dy7Var.show();
-            imageView.setOnClickListener(new ze5(dy7Var, (byte) 1));
-            f71Var.setOnClickListener(new xg(f71Var, tv9Var, dy7Var, resourceProvider, (byte) 22));
-        }
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean j0(zqc zqcVar, View view) {
         return false;
     }
 
-    public final void k0(TL_wallet.tonConnectSession tonconnectsession, yvc yvcVar) {
-        wf5 wf5Var = c.D(this.currentAccount).g;
-        wf5Var.getClass();
-        cm.f3(new dn4(wf5Var, tonconnectsession, yvcVar, (byte) 12));
+    @Override
+    public final void b() {
+        fgd fgdVar = this.h;
+        if (fgdVar.i != this) {
+            return;
+        }
+        if (fgdVar.p) {
+            fgdVar.j = this;
+            fgdVar.k = this.e;
+        } else {
+            this.e.P(this);
+        }
+        this.e = null;
+        fgdVar.a(false);
+        ActionBarContextView actionBarContextView = fgdVar.f;
+        if (actionBarContextView.w == null) {
+            actionBarContextView.e();
+        }
+        fgdVar.c.setHideOnContentScrollEnabled(fgdVar.t);
+        fgdVar.i = null;
     }
 
     @Override
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, v18.e4);
-        return super.onFragmentCreate();
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, v18.e4);
-        super.onFragmentDestroy();
+    public final p97 d() {
+        return this.d;
     }
 
     @Override
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        this.a.setPadding(0, 0, 0, i4);
-        this.a.setClipToPadding(false);
+    public final void d2(p97 p97Var) {
+        if (this.e != null) {
+            h();
+            e9 e9Var = this.h.f.d;
+            if (e9Var != null) {
+                e9Var.l();
+            }
+        }
+    }
+
+    @Override
+    public final gsb e() {
+        return new gsb(this.c);
+    }
+
+    @Override
+    public final CharSequence f() {
+        return this.h.f.getSubtitle();
+    }
+
+    @Override
+    public final CharSequence g() {
+        return this.h.f.getTitle();
+    }
+
+    @Override
+    public final void h() {
+        if (this.h.i != this) {
+            return;
+        }
+        p97 p97Var = this.d;
+        p97Var.w();
+        try {
+            this.e.T(this, p97Var);
+        } finally {
+            p97Var.v();
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        return this.h.f.J;
+    }
+
+    @Override
+    public final void l(View view) {
+        this.h.f.setCustomView(view);
+        this.f = new WeakReference(view);
+    }
+
+    @Override
+    public final void m(int i) {
+        n(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void n(CharSequence charSequence) {
+        this.h.f.setSubtitle(charSequence);
+    }
+
+    @Override
+    public final void o(int i) {
+        p(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void p(CharSequence charSequence) {
+        this.h.f.setTitle(charSequence);
+    }
+
+    @Override
+    public final void q(boolean z) {
+        this.a = z;
+        this.h.f.setTitleOptional(z);
     }
 }

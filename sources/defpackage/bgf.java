@@ -1,15 +1,26 @@
 package defpackage;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.ScheduledExecutorService;
-public abstract class bgf {
-    public static jt7 a(ExecutorService executorService) {
-        if (executorService instanceof jt7) {
-            return (jt7) executorService;
+import android.content.Context;
+import java.util.ArrayList;
+public final class bgf implements rgf {
+    public final ArrayList a;
+
+    public bgf(Context context, jff jffVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        jffVar.getClass();
+        arrayList.add(new vhf(context, jffVar));
+    }
+
+    @Override
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((rgf) obj).a(oyVar);
         }
-        if (executorService instanceof ScheduledExecutorService) {
-            return new mt7((ScheduledExecutorService) executorService);
-        }
-        return new jt7(executorService);
     }
 }

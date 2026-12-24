@@ -1,45 +1,24 @@
 package defpackage;
+public final class qc4 implements Runnable {
+    public final byte a;
+    public final cd4 b;
 
-import android.media.MediaFormat;
-public final class qc4 implements jyc, zv8 {
-    public jyc a;
-    public qc4 b;
-
-    @Override
-    public final void a(long j, long j2, ew4 ew4Var, MediaFormat mediaFormat) {
-        jyc jycVar = this.a;
-        if (jycVar != null) {
-            jycVar.a(j, j2, ew4Var, mediaFormat);
-        }
-    }
-
-    public final void b() {
-        qc4 qc4Var = this.b;
-        if (qc4Var != null) {
-            qc4Var.b();
-        }
-    }
-
-    public final void c() {
-        qc4 qc4Var = this.b;
-        if (qc4Var != null) {
-            qc4Var.c();
-        }
+    public qc4(cd4 cd4Var, byte b) {
+        this.a = b;
+        this.b = cd4Var;
     }
 
     @Override
-    public final void d(int i, Object obj) {
-        if (i != 7) {
-            if (i != 8) {
-                if (i != 10000 || obj == null) {
-                    return;
-                }
-                nhc.g();
+    public final void run() {
+        byte b = this.a;
+        cd4 cd4Var = this.b;
+        switch (b) {
+            case 0:
+                cd4Var.C();
                 return;
-            }
-            this.b = (qc4) obj;
-            return;
+            default:
+                cd4Var.requestLayout();
+                return;
         }
-        this.a = (jyc) obj;
     }
 }

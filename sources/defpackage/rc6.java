@@ -1,34 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class rc6 implements Runnable {
+import java.util.ArrayList;
+public final class rc6 implements bk, vd, qya {
     public final byte a;
-    public final zw1 b;
-    public final long c;
-    public final TLRPC.Chat d;
+    public final bd6 b;
 
-    public rc6(zw1 zw1Var, long j, TLRPC.Chat chat, byte b) {
+    public rc6(bd6 bd6Var, byte b) {
         this.a = b;
-        this.b = zw1Var;
-        this.c = j;
-        this.d = chat;
+        this.b = bd6Var;
     }
 
     @Override
-    public final void run() {
+    public final void F(int i, int i2, boolean z) {
+        this.b.a0(i);
+    }
+
+    @Override
+    public final void l(int i) {
         byte b = this.a;
-        TLRPC.Chat chat = this.d;
-        long j = this.c;
-        zw1 zw1Var = this.b;
+        bd6 bd6Var = this.b;
         switch (b) {
-            case 0:
-                String str = LaunchActivity.G1;
-                d51.b0(zw1Var).I(2131624236, on6.M0(2131744518, null), cm.V2(on6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+            case 2:
+                ArrayList arrayList = bd6Var.P;
+                if (i < arrayList.size()) {
+                    bd6Var.x.setText(wi6.s(bd6Var.getConnectionsManager().getCurrentTime() + ((Integer) arrayList.get(i)).intValue(), false));
+                    return;
+                }
+                bd6Var.x.setText("");
                 return;
             default:
-                d51.b0(zw1Var).I(2131624236, on6.M0(2131744518, null), cm.V2(on6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                bd6Var.G.clearFocus();
+                bd6Var.O = true;
+                ArrayList arrayList2 = bd6Var.R;
+                int size = arrayList2.size();
+                wc6 wc6Var = bd6Var.G;
+                if (i < size) {
+                    wc6Var.setText(((Integer) arrayList2.get(i)).toString());
+                } else {
+                    wc6Var.setText("");
+                }
+                bd6Var.O = false;
                 return;
         }
+    }
+
+    @Override
+    public final void p() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void u(de deVar, int i) {
+        bd6 bd6Var = this.b;
+        bd6Var.T.a(bd6Var.e);
+        bd6Var.finishFragment();
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
     }
 }

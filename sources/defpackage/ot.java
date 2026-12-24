@@ -1,25 +1,52 @@
 package defpackage;
 
 import java.util.Iterator;
-public final class ot implements Iterator {
+import java.util.Map;
+public final class ot implements Iterator, Map.Entry {
     public int a;
-    public int b;
+    public int b = -1;
     public boolean c;
-    public final byte d;
-    public final Object e;
+    public final pt d;
 
-    public ot(rt rtVar, byte b) {
-        this(rtVar.c);
-        this.d = b;
-        switch (b) {
-            case 1:
-                this.e = rtVar;
-                this(rtVar.c);
-                return;
-            default:
-                this.e = rtVar;
-                return;
+    public ot(pt ptVar) {
+        this.d = ptVar;
+        this.a = ptVar.c - 1;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this.c) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                int i = this.b;
+                pt ptVar = this.d;
+                if (ry5.a(key, ptVar.f(i)) && ry5.a(entry.getValue(), ptVar.i(this.b))) {
+                    return true;
+                }
+            }
+            return false;
         }
+        cub.b("This container does not support retaining Map.Entry objects");
+        return false;
+    }
+
+    @Override
+    public final Object getKey() {
+        if (this.c) {
+            return this.d.f(this.b);
+        }
+        cub.b("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override
+    public final Object getValue() {
+        if (this.c) {
+            return this.d.i(this.b);
+        }
+        cub.b("This container does not support retaining Map.Entry objects");
+        return null;
     }
 
     @Override
@@ -31,63 +58,61 @@ public final class ot implements Iterator {
     }
 
     @Override
-    public final Object next() {
-        Object f;
-        if (hasNext()) {
-            int i = this.b;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    f = ((rt) obj).f(i);
-                    break;
-                case 1:
-                    f = ((rt) obj).i(i);
-                    break;
-                default:
-                    f = ((tt) obj).b[i];
-                    break;
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        if (this.c) {
+            int i2 = this.b;
+            pt ptVar = this.d;
+            Object f = ptVar.f(i2);
+            Object i3 = ptVar.i(this.b);
+            if (f == null) {
+                hashCode = 0;
+            } else {
+                hashCode = f.hashCode();
             }
+            if (i3 != null) {
+                i = i3.hashCode();
+            }
+            return hashCode ^ i;
+        }
+        cub.b("This container does not support retaining Map.Entry objects");
+        return 0;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
             this.b++;
             this.c = true;
-            return f;
+            return this;
         }
-        wd5.o();
+        ad5.n();
         return null;
     }
 
     @Override
     public final void remove() {
         if (this.c) {
-            int i = this.b - 1;
-            this.b = i;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    ((rt) obj).g(i);
-                    break;
-                case 1:
-                    ((rt) obj).g(i);
-                    break;
-                default:
-                    ((tt) obj).f(i);
-                    break;
-            }
+            this.d.g(this.b);
+            this.b--;
             this.a--;
             this.c = false;
             return;
         }
-        wzb.b("Call next() before removing an element.");
+        cub.a();
     }
 
-    public ot(tt ttVar) {
-        this(ttVar.c);
-        this.d = (byte) 2;
-        this.e = ttVar;
+    @Override
+    public final Object setValue(Object obj) {
+        if (this.c) {
+            return this.d.h(this.b, obj);
+        }
+        cub.b("This container does not support retaining Map.Entry objects");
+        return null;
     }
 
-    public ot(int i) {
-        this.a = i;
+    public final String toString() {
+        return getKey() + "=" + getValue();
     }
 }

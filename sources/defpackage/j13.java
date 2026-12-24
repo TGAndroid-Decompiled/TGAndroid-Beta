@@ -1,80 +1,60 @@
 package defpackage;
 
 import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class j13 implements xz4 {
-    public final byte a;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.io.File;
+import java.io.IOException;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicReference;
+public final class j13 implements Callable {
+    public final long a;
+    public final Throwable b;
+    public final Thread c;
+    public final rd1 d;
+    public final l13 e;
 
-    public j13(yq5 yq5Var) {
-        this.a = (byte) 2;
+    public j13(l13 l13Var, long j, Throwable th, Thread thread, rd1 rd1Var) {
+        this.e = l13Var;
+        this.a = j;
+        this.b = th;
+        this.c = thread;
+        this.d = rd1Var;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                g13 g13Var = (g13) obj;
-                if (!(g13Var instanceof l13)) {
-                    return null;
-                }
-                return (l13) g13Var;
-            case 1:
-                v13 v13Var = (v13) obj;
-                v13Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", v13Var);
-                return en2.e;
-            default:
-                fw7 fw7Var = (fw7) obj;
-                Map a = fw7Var.a();
-                LinkedHashMap linkedHashMap = fw7Var.a;
-                Iterator it = a.entrySet().iterator();
-                long j = 0;
-                while (true) {
-                    if (it.hasNext()) {
-                        Map.Entry entry = (Map.Entry) it.next();
-                        if (entry.getValue() instanceof Set) {
-                            nz8 nz8Var = (nz8) entry.getKey();
-                            String c = yq5.c(System.currentTimeMillis());
-                            if (((Set) entry.getValue()).contains(c)) {
-                                Object[] objArr = {c};
-                                HashSet hashSet = new HashSet(1);
-                                Object obj2 = objArr[0];
-                                Objects.requireNonNull(obj2);
-                                if (hashSet.add(obj2)) {
-                                    fw7Var.c(nz8Var, DesugarCollections.unmodifiableSet(hashSet));
-                                    j++;
-                                } else {
-                                    nn6.j(obj2, "duplicate element: ");
-                                }
-                            } else {
-                                nz8Var.getClass();
-                                fw7Var.b();
-                                linkedHashMap.remove(nz8Var);
-                            }
-                        }
-                    } else {
-                        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                        nz8 nz8Var2 = yq5.c;
-                        if (i == 0) {
-                            nz8Var2.getClass();
-                            fw7Var.b();
-                            linkedHashMap.remove(nz8Var2);
-                        } else {
-                            fw7Var.c(nz8Var2, Long.valueOf(j));
-                        }
-                    }
-                }
-                return null;
+    public final Object call() {
+        long j = this.a;
+        long j2 = j / 1000;
+        l13 l13Var = this.e;
+        String e = l13Var.e();
+        if (e == null) {
+            Log.e("FirebaseCrashlytics", "Tried to write a fatal exception while no session was open.", null);
+            return Tasks.forResult(null);
         }
-    }
-
-    public j13(byte b) {
-        this.a = b;
+        l13Var.c.u();
+        lla llaVar = l13Var.m;
+        String concat = "Persisting fatal event for session ".concat(e);
+        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+            Log.v("FirebaseCrashlytics", concat, null);
+        }
+        llaVar.g(this.b, this.c, "crash", new c84(e, j2, x54.a), true);
+        try {
+            eh4 eh4Var = l13Var.g;
+            if (!new File((File) eh4Var.c, ".ae" + j).createNewFile()) {
+                throw new IOException("Create new file failed.");
+            }
+        } catch (IOException e2) {
+            Log.w("FirebaseCrashlytics", "Could not create app exception marker file.", e2);
+        }
+        rd1 rd1Var = this.d;
+        l13Var.a(false, rd1Var, false);
+        l13Var.b(new a71().a, Boolean.FALSE);
+        if (!l13Var.b.a()) {
+            return Tasks.forResult(null);
+        }
+        ?? obj = new Object();
+        obj.a = this;
+        return ((TaskCompletionSource) ((AtomicReference) rd1Var.h).get()).getTask().onSuccessTask((w23) l13Var.e.b, obj);
     }
 }

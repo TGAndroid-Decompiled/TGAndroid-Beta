@@ -1,17 +1,10 @@
 package defpackage;
-public final class z8e implements j58 {
-    public static final z8e a = new Object();
-
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+public abstract class z8e {
+    public static final h46 a(h46 h46Var) {
+        h46Var.getClass();
+        if (h46Var.d().c()) {
+            return h46Var;
         }
-        throw new ClassCastException();
+        return new oz7(h46Var);
     }
 }

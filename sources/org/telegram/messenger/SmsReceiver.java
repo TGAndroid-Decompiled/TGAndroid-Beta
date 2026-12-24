@@ -4,11 +4,34 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.text.TextUtils;
+import com.google.android.gms.common.api.Status;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 public class SmsReceiver extends BroadcastReceiver {
-    public static final int a = 0;
+    public static volatile int a = -1;
+    public static volatile String b;
+    public static volatile String c;
+    public static volatile boolean d;
+    public static volatile String e;
+
+    public static void a(Throwable th) {
+        d = true;
+        b = "error";
+        String str = "OTHER";
+        if (th instanceof bp) {
+            String a2 = kbe.a(((bp) th).getStatusCode());
+            if (a2.matches("[A-Z_]{1,32}")) {
+                str = a2;
+            }
+            c = str;
+        } else if (th instanceof SecurityException) {
+            c = "SECURITY_ERROR";
+        } else {
+            c = "OTHER";
+        }
+    }
 
     @Override
     public final void onReceive(Context context, Intent intent) {
@@ -19,11 +42,31 @@ public class SmsReceiver extends BroadcastReceiver {
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
                 String string = sharedPreferences.getString("sms_hash", null);
                 if ("com.google.android.gms.auth.api.phone.SMS_RETRIEVED".equals(intent.getAction())) {
-                    synchronized (cm.k) {
-                        z = cm.j;
+                    synchronized (bm.k) {
+                        z = bm.j;
                     }
                     if (z) {
-                        str = (String) intent.getExtras().get("com.google.android.gms.auth.api.phone.EXTRA_SMS_MESSAGE");
+                        Bundle extras = intent.getExtras();
+                        Object obj = extras.get("com.google.android.gms.auth.api.phone.EXTRA_STATUS");
+                        if (obj instanceof Status) {
+                            int i = ((Status) obj).a;
+                            if (i == 0) {
+                                b = "received";
+                            } else if (i == 15) {
+                                b = "timeout";
+                                c = "TIMEOUT";
+                            } else {
+                                b = "error";
+                                String a2 = kbe.a(i);
+                                if (!a2.matches("[A-Z_]{1,32}")) {
+                                    a2 = "OTHER";
+                                }
+                                c = a2;
+                            }
+                        }
+                        String str2 = (String) extras.get("com.google.android.gms.auth.api.phone.EXTRA_SMS_MESSAGE");
+                        a = extras.getInt("com.google.android.gms.auth.api.phone.EXTRA_SIM_SUBSCRIPTION_ID", -1);
+                        str = str2;
                     } else {
                         return;
                     }
@@ -33,16 +76,17 @@ public class SmsReceiver extends BroadcastReceiver {
                     if (matcher.find()) {
                         String replace = matcher.group(0).replace("-", "");
                         if (replace.length() >= 3) {
+                            e = replace;
                             if (string != null) {
                                 SharedPreferences.Editor edit = sharedPreferences.edit();
                                 edit.putString("sms_hash_code", string + "|" + replace).commit();
                             }
-                            cm.f3(new my2(replace, (byte) 7));
+                            bm.g3(new fx2(replace, (byte) 7));
                         }
                     }
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
         }
     }

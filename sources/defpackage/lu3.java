@@ -1,31 +1,27 @@
 package defpackage;
+public final class lu3 implements Runnable {
+    public final byte a;
+    public final nu3 b;
+    public final ou3 c;
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.PriorityBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class lu3 extends ThreadPoolExecutor implements AutoCloseable {
-    public final o03 a;
-
-    public lu3(o03 o03Var, PriorityBlockingQueue priorityBlockingQueue) {
-        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
-        this.a = o03Var;
+    public lu3(nu3 nu3Var, ou3 ou3Var, byte b) {
+        this.a = b;
+        this.b = nu3Var;
+        this.c = ou3Var;
     }
 
     @Override
-    public final void beforeExecute(Thread thread, Runnable runnable) {
-        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
-        if (countDownLatch != null) {
-            try {
-                countDownLatch.await();
-            } catch (InterruptedException e) {
-                pj4.g(e, true);
-            }
+    public final void run() {
+        byte b = this.a;
+        ou3 ou3Var = this.c;
+        nu3 nu3Var = this.b;
+        switch (b) {
+            case 0:
+                ou3Var.I(nu3Var.a, nu3Var.b);
+                return;
+            default:
+                ou3Var.y(nu3Var.a, nu3Var.b);
+                return;
         }
-    }
-
-    @Override
-    public final void close() {
-        a3.d(this);
     }
 }

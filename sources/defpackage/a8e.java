@@ -1,17 +1,32 @@
 package defpackage;
-public final class a8e implements j58 {
-    public static final a8e a = new Object();
+public final class a8e implements s9e {
+    public s9e[] a;
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (s9e s9eVar : this.a) {
+            if (s9eVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final ide zzb(Class cls) {
+        s9e[] s9eVarArr;
+        String str;
+        for (s9e s9eVar : this.a) {
+            if (s9eVar.zza(cls)) {
+                return s9eVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

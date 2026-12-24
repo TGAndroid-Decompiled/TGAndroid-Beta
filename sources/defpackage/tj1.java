@@ -1,79 +1,146 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class tj1 extends FrameLayout implements c6c {
-    public final f6c a;
-    public final a7c b;
-    public final ug6 c;
-    public final int d;
-    public int e;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class tj1 extends ng0 {
+    public hv5 i;
+    public hv5 j;
 
-    public tj1(int i, f6c f6cVar, Activity activity) {
-        super(activity);
-        this.d = i;
-        this.a = f6cVar;
-        a7c a7cVar = new a7c(activity, f6cVar, (byte) 1);
-        this.b = a7cVar;
-        a7cVar.setPadding(cm.M(6.0f), cm.M(5.0f), cm.M(6.0f), 0);
-        a7cVar.setClipToPadding(false);
-        a7cVar.setAdapter(new rj1(this, activity, f6cVar, i));
-        ug6 ug6Var = new ug6();
-        this.c = ug6Var;
-        ug6Var.i1(0);
-        a7cVar.setLayoutManager(ug6Var);
-        addView(a7cVar, zdf.c(-1.0f, -1));
-    }
-
-    public final void a(int i, boolean z) {
-        vo7 vo7Var = ep7.s1(this.d).K3;
-        int i2 = 0;
-        if (vo7Var != null) {
-            ArrayList arrayList = vo7Var.c;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                } else if (((uo7) arrayList.get(i3)).c == i) {
-                    i2 = i3;
-                    break;
-                } else {
-                    i3++;
+    @Override
+    public final void d(ByteBuffer byteBuffer) {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        hv5 hv5Var = this.j;
+        hv5Var.getClass();
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
+        while (position < limit) {
+            for (int i4 = 0; i4 < hv5Var.b; i4++) {
+                int u = (spc.u(this.b.c) * hv5Var.b(i4)) + position;
+                int i5 = this.b.c;
+                if (i5 != 2) {
+                    if (i5 != 3) {
+                        if (i5 != 4) {
+                            if (i5 != 21) {
+                                if (i5 != 22) {
+                                    if (i5 != 268435456) {
+                                        if (i5 != 1342177280) {
+                                            if (i5 != 1610612736) {
+                                                if (i5 != 1879048192) {
+                                                    if (i5 != 1895825408) {
+                                                        if (i5 != 1912602624) {
+                                                            hed.d(this.b.c, "Unexpected encoding: ");
+                                                            return;
+                                                        }
+                                                    }
+                                                }
+                                                l.putDouble(byteBuffer.getDouble(u));
+                                            }
+                                        }
+                                    }
+                                }
+                                l.putInt(byteBuffer.getInt(u));
+                            }
+                            ByteOrder order = byteBuffer.order();
+                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+                            if (order == byteOrder) {
+                                i = u;
+                            } else {
+                                i = u + 2;
+                            }
+                            byte b = byteBuffer.get(i);
+                            byte b2 = byteBuffer.get(u + 1);
+                            if (byteBuffer.order() == byteOrder) {
+                                u += 2;
+                            }
+                            int i6 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
+                            boolean z2 = true;
+                            if (((-16777216) & i6) != 0 && (i6 & (-8388608)) != -8388608) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            uaf.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
+                            if (l.remaining() < 3) {
+                                z2 = false;
+                            }
+                            uaf.f(z2);
+                            if (l.order() == byteOrder) {
+                                i2 = (i6 & 16711680) >> 16;
+                            } else {
+                                i2 = i6 & 255;
+                            }
+                            byte b3 = (byte) i2;
+                            byte b4 = (byte) ((65280 & i6) >> 8);
+                            if (l.order() == byteOrder) {
+                                i3 = i6 & 255;
+                            } else {
+                                i3 = (i6 & 16711680) >> 16;
+                            }
+                            l.put(b3).put(b4).put((byte) i3);
+                        }
+                        l.putFloat(byteBuffer.getFloat(u));
+                    } else {
+                        l.put(byteBuffer.get(u));
+                    }
                 }
+                l.putShort(byteBuffer.getShort(u));
             }
+            position += this.b.d;
         }
-        if (i2 != this.e) {
-            this.e = i2;
-            if (!z) {
-                this.c.g1(i2, (cm.q.x - cm.M(56.0f)) / 2);
-            }
-            cm.e0(this.b, new va((byte) 1, this, z));
-        }
+        byteBuffer.position(limit);
+        l.flip();
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            ViewParent parent = getParent();
-            boolean z = true;
-            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+    public final s30 h(s30 s30Var) {
+        boolean z;
+        boolean z2;
+        int i = s30Var.c;
+        hv5 hv5Var = this.i;
+        if (hv5Var == null) {
+            return s30.e;
+        }
+        int i2 = s30Var.b;
+        if (spc.N(i)) {
+            int i3 = hv5Var.b;
+            if (i2 != i3) {
+                z = true;
+            } else {
                 z = false;
             }
-            parent.requestDisallowInterceptTouchEvent(z);
+            for (int i4 = 0; i4 < i3; i4++) {
+                int b = hv5Var.b(i4);
+                if (b < i2) {
+                    if (b != i4) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    z |= z2;
+                } else {
+                    throw new v30("Channel map (" + hv5Var + ") trying to access non-existent input channel.", s30Var);
+                }
+            }
+            if (z) {
+                return new s30(s30Var.a, i3, i);
+            }
+            return s30.e;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        throw new v30(s30Var);
     }
 
     @Override
-    public final void updateColors() {
-        cm.e0(this.b, new x0(this, ep7.s1(this.d).K3, (byte) 16));
+    public final void i() {
+        this.j = this.i;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void k() {
+        this.j = null;
+        this.i = null;
     }
 }

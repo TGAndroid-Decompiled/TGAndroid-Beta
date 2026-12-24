@@ -1,107 +1,70 @@
 package defpackage;
-public abstract class b2 extends n76 implements v03, q13 {
-    public final i13 d;
 
-    public b2(i13 i13Var, boolean z) {
-        super(z);
-        y((z66) i13Var.get(bt7.b));
-        this.d = i13Var.plus(this);
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+import java.util.ArrayList;
+public abstract class b2 extends ii0 implements vz0 {
+    public ii0 d;
+    public final String e;
+
+    public b2(String str) {
+        this.a = null;
+        this.b = new ArrayList();
+        this.e = str;
+    }
+
+    public final ByteBuffer e() {
+        ByteBuffer wrap;
+        int i = (getSize() > 4294967296L ? 1 : (getSize() == 4294967296L ? 0 : -1));
+        String str = this.e;
+        if (i >= 0) {
+            byte[] bArr = new byte[16];
+            bArr[3] = 1;
+            bArr[4] = str.getBytes()[0];
+            bArr[5] = str.getBytes()[1];
+            bArr[6] = str.getBytes()[2];
+            bArr[7] = str.getBytes()[3];
+            wrap = ByteBuffer.wrap(bArr);
+            wrap.position(8);
+            wrap.putLong(getSize());
+        } else {
+            wrap = ByteBuffer.wrap(new byte[]{0, 0, 0, 0, str.getBytes()[0], str.getBytes()[1], str.getBytes()[2], str.getBytes()[3]});
+            wrap.putInt((int) getSize());
+        }
+        wrap.rewind();
+        return wrap;
     }
 
     @Override
-    public String D() {
-        return super.D();
+    public void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        d(writableByteChannel);
     }
 
     @Override
-    public final void G(Object obj) {
-        boolean z;
-        if (obj instanceof ot2) {
-            ot2 ot2Var = (ot2) obj;
-            Throwable th = ot2Var.a;
-            if (ey.a.getIntVolatile(ot2Var, ot2.b) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            P(th, z);
-            return;
-        }
-        Q(obj);
-    }
-
-    public final void R(t13 t13Var, b2 b2Var, l05 l05Var) {
-        int ordinal = t13Var.ordinal();
-        fsc fscVar = fsc.a;
-        if (ordinal != 0) {
-            if (ordinal != 1) {
-                if (ordinal != 2) {
-                    if (ordinal == 3) {
-                        try {
-                            i13 i13Var = this.d;
-                            Object c = r3e.c(i13Var, null);
-                            oqc.a(2, l05Var);
-                            Object invoke = l05Var.invoke(b2Var, this);
-                            r3e.a(i13Var, c);
-                            if (invoke != r13.a) {
-                                resumeWith(invoke);
-                                return;
-                            }
-                            return;
-                        } catch (Throwable th) {
-                            return;
-                        }
-                    }
-                    throw new RuntimeException();
-                }
-                wbf.a(((jh0) l05Var).create(b2Var, this)).resumeWith(fscVar);
-                return;
-            }
-            return;
-        }
-        try {
-            hd8.b(wbf.a(((jh0) l05Var).create(b2Var, this)), fscVar);
-        } finally {
-            resumeWith(new cu9(th));
-        }
-    }
-
-    @Override
-    public final i13 c() {
+    public final dy2 getParent() {
         return this.d;
     }
 
     @Override
-    public final i13 getContext() {
-        return this.d;
-    }
-
-    @Override
-    public final String l() {
-        return getClass().getSimpleName().concat(" was cancelled");
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        Throwable a = du9.a(obj);
-        if (a != null) {
-            obj = new ot2(a, false);
+    public long getSize() {
+        int i;
+        long b = b();
+        if (8 + b >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
         }
-        Object C = C(obj);
-        if (C == q0e.b) {
-            return;
-        }
-        g(C);
+        return b + i;
     }
 
     @Override
-    public final void x(pt2 pt2Var) {
-        c1f.a(this.d, pt2Var);
+    public final String getType() {
+        return this.e;
     }
 
-    public void Q(Object obj) {
-    }
-
-    public void P(Throwable th, boolean z) {
+    @Override
+    public final void setParent(dy2 dy2Var) {
+        this.d = (ii0) dy2Var;
     }
 }

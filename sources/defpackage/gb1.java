@@ -1,39 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class gb1 extends tva {
-    public final jz0 T2;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+public final class gb1 implements cf6 {
+    public final WeakReference a;
+    public final fb1 b = new fb1(this);
 
-    public gb1(Context context, String str, String str2, f6c f6cVar, jz0 jz0Var) {
-        super(context, null, str, false, str2, false, f6cVar);
-        this.T2 = jz0Var;
+    public gb1(eb1 eb1Var) {
+        this.a = new WeakReference(eb1Var);
     }
 
     @Override
-    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        int m;
-        String a0;
-        if (!z) {
-            return;
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        eb1 eb1Var = (eb1) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && eb1Var != null) {
+            eb1Var.a = null;
+            eb1Var.b = null;
+            eb1Var.c.k(null);
         }
-        if (cu6Var != null && cu6Var.m() == 1) {
-            long j = ((TLRPC.Dialog) cu6Var.n(0)).id;
-            if (j != 0 && j != ztc.h(this.a).e()) {
-                a0 = on6.a0(null, null, 2131748869, ep7.s1(this.a).A1(j, true));
-            } else {
-                a0 = on6.M0(2131748870, null);
-            }
-        } else {
-            if (cu6Var == null) {
-                m = 1;
-            } else {
-                m = cu6Var.m();
-            }
-            a0 = on6.a0(null, null, 2131748872, on6.G(m, "Chats", new Object[0]));
-        }
-        w41 Q = new d51(this.T2.H, this.K0).Q(2131624029, 36, cm.V2(a0));
-        Q.s = false;
-        Q.j();
+        return cancel;
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.a instanceof u3;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

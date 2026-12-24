@@ -1,10 +1,6 @@
 package defpackage;
-public final class lpc {
-    public final String a;
-    public final byte[] b;
 
-    public lpc(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-    }
+import java.util.ArrayList;
+public interface lpc {
+    void d(int i, ArrayList arrayList);
 }

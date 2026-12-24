@@ -1,80 +1,53 @@
 package defpackage;
-public final class ou7 implements x04 {
-    public String e;
-    public rkc f;
-    public boolean i;
-    public int k;
-    public int l;
-    public int n;
-    public int o;
-    public int s;
+
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_feed;
+public final class ou7 {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public boolean H;
+    public TL_feed.FeedPosition I;
+    public TL_feed.FeedPosition J;
+    public cu7 K;
+    public nu7 h;
+    public q37 i;
+    public hu7 j;
+    public FrameLayout k;
+    public qu7 l;
+    public LinearLayout m;
+    public ImageView n;
+    public TextView o;
+    public Boolean p;
+    public ViewGroup q;
+    public po4 r;
+    public boolean t;
     public boolean u;
-    public byte d = 0;
-    public final jd8 a = new jd8(2, new byte[15]);
-    public final eg1 b = new eg1();
-    public final jd8 c = new jd8();
-    public final p11 p = new p11();
-    public int q = -2147483647;
-    public int r = -1;
-    public long t = -1;
-    public boolean j = true;
-    public boolean m = true;
-    public double g = -9.223372036854776E18d;
-    public double h = -9.223372036854776E18d;
-
-    @Override
-    public final void b(defpackage.jd8 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ou7.b(jd8):void");
-    }
-
-    @Override
-    public final void d() {
-        this.d = (byte) 0;
-        this.l = 0;
-        this.a.K(2);
-        this.n = 0;
-        this.o = 0;
-        this.q = -2147483647;
-        this.r = -1;
-        this.s = 0;
-        this.t = -1L;
-        this.u = false;
-        this.i = false;
-        this.m = true;
-        this.j = true;
-        this.g = -9.223372036854776E18d;
-        this.h = -9.223372036854776E18d;
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        this.k = i;
-        if (!this.j && (this.o != 0 || !this.m)) {
-            this.i = true;
-        }
-        if (j != -9223372036854775807L) {
-            if (this.i) {
-                this.h = j;
-            } else {
-                this.g = j;
-            }
-        }
-    }
-
-    @Override
-    public final void h(re4 re4Var, mpc mpcVar) {
-        mpcVar.a();
-        mpcVar.b();
-        this.e = mpcVar.e;
-        mpcVar.b();
-        this.f = re4Var.I1(mpcVar.d, 1);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void f() {
-    }
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList a = new ArrayList();
+    public final HashSet b = new HashSet();
+    public final IdentityHashMap c = new IdentityHashMap();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashSet f = new HashSet();
+    public final HashSet g = new HashSet();
+    public int s = Utilities.b.nextInt(3);
+    public final HashMap L = new HashMap();
 }

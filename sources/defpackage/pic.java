@@ -1,54 +1,96 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.View;
-import android.widget.TextView;
+import android.widget.ImageView;
+import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class pic implements pm9 {
-    public final sic a;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+public class pic extends ry0 {
+    public final int h1;
+    public final GradientDrawable i1;
+    public final djc j1;
+    public int k1;
 
-    public pic(sic sicVar) {
-        this.a = sicVar;
+    public pic(Context context, e eVar, djc djcVar, k0c k0cVar) {
+        super(1, k0cVar, context, true);
+        this.h1 = bm.M(12.0f);
+        this.i1 = new GradientDrawable();
+        oic oicVar = new oic(this, context);
+        oicVar.addView(djcVar, n6f.c(-1.0f, -1));
+        this.b = oicVar;
+        this.j1 = djcVar;
+        djcVar.setParentFragment(eVar);
+        djcVar.setOnScrollListener(new mic(this));
     }
 
     @Override
-    public final void d(int i, View view) {
-        sic sicVar = this.a;
-        ArrayList arrayList = sicVar.d;
-        if (((ric) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -sicVar.c);
-            bundle.putBoolean("for_select", true);
-            lic licVar = new lic(bundle);
-            licVar.E0 = sicVar.e;
-            licVar.w = new mic(this);
-            sicVar.presentFragment(licVar);
-        }
-        if (((ric) arrayList.get(i)).a == 2) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((ric) arrayList.get(i)).c;
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", sicVar.c);
-            bundle2.putLong("topic_id", tL_forumTopic.id);
-            bundle2.putBoolean("exception", false);
-            za9 za9Var = new za9(bundle2, null);
-            za9Var.s = new oic(this, tL_forumTopic);
-            sicVar.presentFragment(za9Var);
-        }
-        if (((ric) arrayList.get(i)).a == 4) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(sicVar.getParentActivity());
-            String M0 = on6.M0(2131747519, null);
-            ee eeVar = alertDialog$Builder.a;
-            eeVar.V = M0;
-            eeVar.X = on6.M0(2131747520, null);
-            alertDialog$Builder.j(on6.M0(2131751557, null), new mic(this));
-            alertDialog$Builder.g(on6.M0(2131752564, null), null);
-            sicVar.showDialog(eeVar);
-            TextView textView = (TextView) eeVar.d(-1);
-            if (textView != null) {
-                m7c.X(textView, j6c.k7, null);
-            }
-        }
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final ArrayList P() {
+        ArrayList arrayList = new ArrayList();
+        djc djcVar = this.j1;
+        Objects.requireNonNull(djcVar);
+        b20 b20Var = new b20(djcVar, (byte) 24);
+        sic sicVar = djcVar.h;
+        arrayList.add(new t1c(sicVar.a, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.I5));
+        arrayList.add(new t1c(sicVar.b, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.K5));
+        cjc cjcVar = djcVar.s;
+        tic ticVar = djcVar.n;
+        cjcVar.getClass();
+        cc4.a(arrayList, b20Var);
+        arrayList.add(new t1c(ticVar, 4, new Class[]{zb4.class}, new String[]{"delButton"}, (Drawable[]) null, (s1c) null, p0c.Ai));
+        arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, p0c.wi));
+        arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, p0c.zi));
+        ugb ugbVar = djcVar.w;
+        ugbVar.getClass();
+        cc4.a(arrayList, b20Var);
+        int i = p0c.Ff;
+        arrayList.add(new t1c(ticVar, 4, new Class[]{pfb.class}, new String[]{"textView"}, (Drawable[]) null, (s1c) null, i));
+        arrayList.add(new t1c(ticVar, 4, new Class[]{pfb.class}, new String[]{"urlTextView"}, (Drawable[]) null, (s1c) null, i));
+        arrayList.add(new t1c(ticVar, 8, new Class[]{pfb.class}, new String[]{"buttonView"}, (Drawable[]) null, (s1c) null, p0c.Hf));
+        arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, p0c.Gf));
+        arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, i));
+        ImageView imageView = ugbVar.M;
+        int i2 = p0c.xf;
+        arrayList.add(new t1c(imageView, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, i2));
+        arrayList.add(new t1c(ugbVar.N, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, i2));
+        arrayList.add(new t1c(djcVar.f, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.P5));
+        arrayList.add(new t1c(djcVar.x, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.b5));
+        return arrayList;
+    }
+
+    @Override
+    public void dismiss() {
+        super.dismiss();
+        djc djcVar = this.j1;
+        xw7 f = xw7.f(djcVar.a);
+        f.n(djcVar, xw7.z0);
+        f.n(djcVar, xw7.B0);
+        xw7.e().k(xw7.m1, 2);
+    }
+
+    @Override
+    public final void n0(boolean z) {
+        this.p0 = true;
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        xw7.e().k(xw7.l1, 2);
+    }
+
+    @Override
+    public final void x(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.rj));
+        hashSet.add(Integer.valueOf(p0c.b5));
     }
 }

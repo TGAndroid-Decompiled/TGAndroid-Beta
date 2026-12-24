@@ -1,31 +1,14 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoTrack;
-public final class n1d implements NativeLifecycleLock.NativePointerRunnable {
-    public final byte a;
-    public final VideoTrack b;
-    public final VideoSink c;
-
-    public n1d(VideoTrack videoTrack, VideoSink videoSink, byte b) {
-        this.a = b;
-        this.b = videoTrack;
-        this.c = videoSink;
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        VideoSink videoSink = this.c;
-        VideoTrack videoTrack = this.b;
-        switch (b) {
-            case 0:
-                VideoTrack.f(videoTrack, videoSink, j);
-                return;
-            default:
-                VideoTrack.g(videoTrack, videoSink, j);
-                return;
-        }
-    }
+import java.util.ArrayList;
+public final class n1d {
+    public final ArrayList a = new ArrayList();
+    public long b;
+    public float c;
+    public float d;
+    public String e;
+    public String f;
+    public int g;
+    public boolean h;
+    public String i;
 }

@@ -1,44 +1,41 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class j15 extends AnimatorListenerAdapter {
+public final class j15 implements Runnable {
     public final byte a;
-    public final m15 b;
+    public final s15 b;
 
-    public j15(m15 m15Var, byte b) {
+    public j15(s15 s15Var, byte b) {
         this.a = b;
-        this.b = m15Var;
+        this.b = s15Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        m15 m15Var = this.b;
+        s15 s15Var = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                m15Var.b.d = 0.0f;
-                m15Var.h0 = null;
-                m15Var.j(m15Var.P);
+                s15Var.n.setVisibility(8);
                 return;
             case 1:
-                super.onAnimationEnd(animator);
-                m15Var.b.d = 0.0f;
-                m15Var.h0 = null;
-                m15Var.j(m15Var.P);
+                if (!s15Var.B) {
+                    s15Var.o.setVisibility(8);
+                    return;
+                }
                 return;
             case 2:
-                super.onAnimationEnd(animator);
-                m15Var.b.d = 0.0f;
-                m15Var.h0 = null;
-                m15Var.j(m15Var.P);
+                s15Var.b.presentFragment(new fbb());
+                return;
+            case 3:
+                s15Var.b.presentFragment(new hub());
+                return;
+            case 4:
+                if (!s15Var.A) {
+                    s15Var.i.setVisibility(8);
+                }
+                s15Var.f.a.C0();
                 return;
             default:
-                super.onAnimationEnd(animator);
-                m15Var.b.d = 0.0f;
-                m15Var.h0 = null;
-                m15Var.j(m15Var.P);
+                s15Var.f();
                 return;
         }
     }

@@ -1,0 +1,7 @@
+package defpackage;
+
+import android.widget.FrameLayout;
+public final class j54 {
+    public byte a;
+    public FrameLayout b;
+}

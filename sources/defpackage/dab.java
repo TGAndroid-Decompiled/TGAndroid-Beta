@@ -1,29 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class dab implements Runnable {
-    public final byte a;
-    public final pcb b;
-    public final TLRPC.TL_payments_paymentResult c;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class dab extends ClickableSpan {
+    public final ry0[] a;
+    public final Context b;
+    public final boolean c;
 
-    public dab(pcb pcbVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
-        this.a = b;
-        this.b = pcbVar;
-        this.c = tL_payments_paymentResult;
+    public dab(ry0[] ry0VarArr, Context context, boolean z) {
+        this.a = ry0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        pcb pcbVar = this.b;
-        switch (b) {
-            case 0:
-                ep7.s1(pcbVar.a).Z3(tL_payments_paymentResult.updates, false);
-                return;
-            default:
-                ep7.s1(pcbVar.a).Z3(tL_payments_paymentResult.updates, false);
-                return;
+    public final void onClick(View view) {
+        int i;
+        this.a[0].dismiss();
+        if (this.c) {
+            i = 2131744408;
+        } else {
+            i = 2131744405;
         }
+        s11.u(this.b, wi6.M0(i, null));
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

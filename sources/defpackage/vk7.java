@@ -1,35 +1,35 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-public final class vk7 implements RequestDelegate {
+public final class vk7 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
+    public final en7 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final long h;
 
-    public vk7(yeb yebVar, ep7 ep7Var, long j) {
-        this.a = (byte) 18;
-        this.d = yebVar;
-        this.b = ep7Var;
-        this.c = j;
+    public vk7(en7 en7Var, int i, int i2, int i3, int i4, long j) {
+        this.a = (byte) 1;
+        this.b = en7Var;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = j;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r25, org.telegram.tgnet.TLRPC.TL_error r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk7.run():void");
     }
 
-    public vk7(Object obj, long j, Object obj2, byte b) {
+    public vk7(en7 en7Var, long j, int i, int i2, int i3, int i4, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = j;
-        this.d = obj2;
-    }
-
-    public vk7(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = j;
+        this.b = en7Var;
+        this.h = j;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 }

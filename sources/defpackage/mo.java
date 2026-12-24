@@ -1,27 +1,48 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
 public final class mo extends Drawable.ConstantState {
-    public axc a;
-    public AnimatorSet b;
-    public ArrayList c;
-    public rt d;
+    public final Drawable.ConstantState a;
+
+    public mo(Drawable.ConstantState constantState) {
+        this.a = constantState;
+    }
+
+    @Override
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
+    }
 
     @Override
     public final int getChangingConfigurations() {
-        return 0;
+        return this.a.getChangingConfigurations();
     }
 
     @Override
     public final Drawable newDrawable() {
-        throw new IllegalStateException("No constant state support for SDK < 24.");
+        no noVar = new no(null);
+        Drawable newDrawable = this.a.newDrawable();
+        noVar.b = newDrawable;
+        newDrawable.setCallback(noVar.e);
+        return noVar;
     }
 
     @Override
     public final Drawable newDrawable(Resources resources) {
-        throw new IllegalStateException("No constant state support for SDK < 24.");
+        no noVar = new no(null);
+        Drawable newDrawable = this.a.newDrawable(resources);
+        noVar.b = newDrawable;
+        newDrawable.setCallback(noVar.e);
+        return noVar;
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        no noVar = new no(null);
+        Drawable newDrawable = this.a.newDrawable(resources, theme);
+        noVar.b = newDrawable;
+        newDrawable.setCallback(noVar.e);
+        return noVar;
     }
 }

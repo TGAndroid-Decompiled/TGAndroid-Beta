@@ -1,44 +1,61 @@
 package defpackage;
 public final class z39 {
-    public static final y39 Companion = new Object();
-    public final int a;
-    public final String b;
+    public double A;
+    public double B;
+    public double C;
+    public double D;
+    public double E;
+    public boolean F;
+    public double G;
+    public double H;
+    public double I;
+    public boolean K;
+    public double L;
+    public double M;
+    public boolean N;
+    public final long a;
+    public int b;
+    public final r66 c;
+    public final byte d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public double j;
+    public double k;
+    public double l;
+    public double m;
+    public double n;
+    public double p;
+    public double q;
+    public double r;
+    public double s;
+    public double t;
+    public double u;
+    public double v;
+    public double w;
+    public boolean x;
+    public double y;
+    public double z;
+    public double o = Double.NaN;
+    public double J = 1.0d;
 
-    public z39(int i, int i2, String str) {
-        if (3 == (i & 3)) {
-            this.a = i2;
-            this.b = str;
-            return;
+    public z39(long j, int i, double d, double d2) {
+        this.a = j;
+        this.b = i;
+        int i2 = i % 3;
+        byte b = 1;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                b = 0;
+            } else {
+                b = 2;
+            }
         }
-        jif.a(i, 3, x39.a.d());
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z39)) {
-            return false;
-        }
-        z39 z39Var = (z39) obj;
-        if (this.a == z39Var.a && j36.a(this.b, z39Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a * 31);
-    }
-
-    public final String toString() {
-        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
-    }
-
-    public z39(int i, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
+        this.d = b;
+        this.c = a49.y[b];
+        this.e = d;
+        this.f = d2;
     }
 }

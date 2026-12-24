@@ -1,118 +1,152 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.ui.PhotoViewer;
-public final class ln3 extends j12 {
-    public final byte C0 = 0;
-    public final Object D0;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
+public final class ln3 extends LinearLayout {
+    public float a;
+    public Runnable b;
+    public dw2 c;
+    public boolean d;
+    public ValueAnimator e;
+    public final fd9 f;
+    public final TextView h;
+    public final lzb n;
+    public int r;
+    public int s;
+    public final int w;
 
-    public ln3(py9 py9Var, Context context, f6c f6cVar) {
-        super(2131232724, f6cVar, context, true);
-        this.D0 = py9Var;
+    public ln3(Context context) {
+        super(context);
+        this.r = -1;
+        this.w = znc.t0;
+        setGravity(17);
+        setOrientation(1);
+        setOnTouchListener(new s52((byte) 4));
+        ?? imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView((View) imageView, n6f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
+        imageView.setOnClickListener(new th3(this, (byte) 3));
+        TextView textView = new TextView(context);
+        this.h = textView;
+        xu2.s(textView, p0c.g9, null, 1, 20.0f);
+        textView.setGravity(17);
+        addView(textView, n6f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
+        ?? viewSwitcher = new ViewSwitcher(context);
+        this.n = viewSwitcher;
+        viewSwitcher.setFactory(new in3(context, (byte) 0));
+        viewSwitcher.setInAnimation(context, 2130771980);
+        viewSwitcher.setOutAnimation(context, 2130771981);
+        addView((View) viewSwitcher, n6f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
     }
 
-    @Override
-    public final boolean b() {
-        switch (this.C0) {
-            case 0:
-            case 1:
-                return false;
-            case 2:
-                return ((tw9) this.D0).p0();
-            default:
-                return super.b();
+    public final void a(boolean z) {
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-    }
-
-    @Override
-    public final boolean e() {
-        byte b = this.C0;
-        Object obj = this.D0;
-        switch (b) {
-            case 0:
-            case 1:
-                return true;
-            case 2:
-                if (!((tw9) obj).P0 && this.w <= 0) {
-                    return false;
-                }
-                return true;
-            case 3:
-                if (!((py9) obj).d0 && this.w <= 0) {
-                    return false;
-                }
-                return true;
-            default:
-                return true;
+        this.d = true;
+        if (z) {
+            String M0 = wi6.M0(2131747826, null);
+            if (bm.S1() && !bm.R1()) {
+                M0 = M0.replace('\n', ' ');
+            }
+            this.n.a(M0, true, false);
         }
+        ValueAnimator duration = ValueAnimator.ofFloat(this.a, 1.0f).setDuration(250L);
+        this.e = duration;
+        duration.setInterpolator(fw3.d);
+        this.e.addUpdateListener(new jn3(this, (byte) 0));
+        this.e.addListener(new kn3(this, (byte) 1));
+        this.e.start();
     }
 
-    @Override
-    public final int getFillColor() {
-        byte b = this.C0;
-        Object obj = this.D0;
-        switch (b) {
-            case 1:
-                int i = j6c.ig;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                return ((PhotoViewer) obj).x0(i);
-            case 4:
-                return j6c.u0(j6c.M5, ((tva) obj).K0);
-            default:
-                return super.getFillColor();
+    public final void b() {
+        int i;
+        int i2 = 0;
+        if ((getParent() instanceof View) && (((i = this.r) == 2 || i == 3 || i == 4) && ((View) getParent()).getPaddingTop() != 0)) {
+            i2 = 0 - (getTop() / 2);
         }
-    }
-
-    @Override
-    public final boolean j() {
-        switch (this.C0) {
-            case 0:
-            case 1:
-            case 4:
-                return true;
-            case 2:
-            case 3:
-            default:
-                return super.j();
+        int i3 = this.r;
+        if (i3 == 0 || i3 == 1) {
+            i2 -= (int) ((1.0f - this.a) * (a.getCurrentActionBarHeight() / 2.0f));
         }
+        float f = i2;
+        this.f.setTranslationY(f);
+        this.h.setTranslationY(f);
+        this.n.setTranslationY(f);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.C0) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(on6.G(((bp3) this.D0).N2.size(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
+    public final void offsetTopAndBottom(int i) {
+        super.offsetTopAndBottom(i);
+        b();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size;
+        int size2;
+        int i3 = this.r;
+        if (i3 != 0 && i3 != 1) {
+            if (i3 != 2 && i3 != 3 && i3 != 4) {
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(166.0f), 1073741824));
                 return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
+            }
+            if (getParent() instanceof View) {
+                View view = (View) getParent();
+                size2 = view.getMeasuredHeight();
+                if (view.getPaddingTop() != 0) {
+                    size2 -= bm.m;
+                }
+            } else {
+                size2 = View.MeasureSpec.getSize(i2);
+            }
+            if (size2 == 0) {
+                size2 = (bm.q.y - a.getCurrentActionBarHeight()) - bm.m;
+            }
+            if (getParent() instanceof zm0) {
+                size2 -= ((zm0) getParent()).f3;
+            }
+            ArrayList arrayList = pk7.u1(this.w).s;
+            if (!arrayList.isEmpty()) {
+                int M = bm.M(72.0f);
+                size2 = vu8.C(50.0f, (arrayList.size() + (arrayList.size() * M)) - 1, size2);
+            }
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+            return;
         }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (getParent() instanceof View) {
+            View view2 = (View) getParent();
+            size = (view2.getMeasuredHeight() - view2.getPaddingTop()) - view2.getPaddingBottom();
+        } else {
+            size = View.MeasureSpec.getSize(i2);
+        }
+        if (size == 0) {
+            size = (bm.q.y - a.getCurrentActionBarHeight()) - bm.m;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((int) (((bm.M(320.0f) - size) * this.a) + size), 1073741824));
     }
 
-    public ln3(tw9 tw9Var, Context context, int i, f6c f6cVar) {
-        super(i, f6cVar, context, true);
-        this.D0 = tw9Var;
+    public void setOnUtyanAnimationEndListener(Runnable runnable) {
+        this.b = runnable;
     }
 
-    public ln3(tva tvaVar, Context context, f6c f6cVar) {
-        super(2131232724, f6cVar, context, false);
-        this.D0 = tvaVar;
-    }
-
-    public ln3(bp3 bp3Var, Context context, f6c f6cVar) {
-        super(2131232724, f6cVar, context, false);
-        this.D0 = bp3Var;
-    }
-
-    public ln3(PhotoViewer photoViewer, Context context, f6c f6cVar) {
-        super(2131232724, f6cVar, context, false);
-        this.D0 = photoViewer;
+    public void setOnUtyanAnimationUpdateListener(dw2 dw2Var) {
+        this.c = dw2Var;
     }
 }

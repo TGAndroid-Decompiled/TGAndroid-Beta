@@ -1,6 +1,5 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public interface t95 {
-    void t(float f, float f2, float f3, float f4, Canvas canvas);
+import org.telegram.tgnet.tl.TL_wallet;
+public final class t95 extends TL_wallet.walletTransactionPeerStaking {
 }

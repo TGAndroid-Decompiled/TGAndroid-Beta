@@ -1,38 +1,29 @@
 package defpackage;
-public final class x0f extends v4g {
-    private static final x0f zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private xze zzi;
-    private int zzj;
 
-    static {
-        ?? v4gVar = new v4g();
-        zzb = v4gVar;
-        v4g.e(x0f.class, v4gVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class x0f extends c4 {
+    public static final Parcelable.Creator<x0f> CREATOR = new t0f((byte) 13);
+    public final String a;
+    public final String b;
+    public final String c;
+
+    public x0f(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final String toString() {
+        return o40.l(m0c.l("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
     }
 
     @Override
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new u4g(zzb);
-                }
-                return new v4g();
-            }
-            return new s6g(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", ewe.f, "zzg", "zzh", "zzi", "zzj", bt7.f});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 1, this.a);
+        ucf.l(parcel, 2, this.b);
+        ucf.l(parcel, 3, this.c);
+        ucf.s(parcel, r);
     }
 }

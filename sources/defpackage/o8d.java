@@ -1,16 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class o8d {
-    public final String a;
-    public final ArrayList b;
-    public final int c;
-    public final ps2 d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class o8d extends FrameLayout {
+    public final q8d a;
 
-    public o8d(String str, ArrayList arrayList, int i, ps2 ps2Var) {
-        this.a = str;
-        this.b = arrayList;
-        this.c = i;
-        this.d = ps2Var;
+    public o8d(q8d q8dVar, Context context) {
+        super(context);
+        this.a = q8dVar;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        g8d g8dVar = this.a.j;
+        g8dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (g8dVar.d()) {
+            postInvalidateOnAnimation();
+        }
     }
 }

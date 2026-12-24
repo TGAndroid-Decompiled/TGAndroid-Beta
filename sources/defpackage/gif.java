@@ -1,32 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Bundle;
 import java.util.ArrayList;
-public final class gif extends c4 {
-    public static final Parcelable.Creator<gif> CREATOR = new s7f((byte) 26);
-    public final String a;
-    public final r2g b;
-    public final int c;
-    public final byte[] d;
+public abstract class gif {
+    public static zhf a;
 
-    static {
-        ArrayList arrayList = new ArrayList();
-        wpf[] wpfVarArr = (wpf[]) arrayList.toArray(new wpf[arrayList.size()]);
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            djd djdVar = (djd) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", djdVar.a);
+            bundle.putLong("event_timestamp", djdVar.b);
+            arrayList2.add(bundle);
+        }
+        return arrayList2;
     }
 
-    public gif(java.lang.String r8, defpackage.r2g r9, int r10, byte[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gif.<init>(java.lang.String, r2g, int, byte[]):void");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.k(parcel, 3, this.b, i);
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        hkf.c(parcel, 5, this.d);
-        hkf.s(parcel, r);
+    public static synchronized vgf b(jff jffVar) {
+        vgf vgfVar;
+        synchronized (gif.class) {
+            zhf zhfVar = a;
+            if (zhfVar == null) {
+                zhfVar = new zhf((byte) 0);
+                a = zhfVar;
+            }
+            vgfVar = (vgf) zhfVar.c(jffVar);
+        }
+        return vgfVar;
     }
 }

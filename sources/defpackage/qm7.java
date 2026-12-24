@@ -1,27 +1,29 @@
 package defpackage;
-public final class qm7 implements Runnable {
-    public final byte a;
-    public final lx2 b;
-    public final int c;
 
-    public qm7(lx2 lx2Var, int i, byte b) {
-        this.a = b;
-        this.b = lx2Var;
-        this.c = i;
+import org.telegram.tgnet.TLRPC;
+public final class qm7 implements Runnable {
+    public final en7 a;
+    public final String b;
+    public final long c;
+    public final TLRPC.Reaction d;
+    public final short e;
+    public final int f;
+    public final boolean h;
+    public final zpc n;
+
+    public qm7(en7 en7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, zpc zpcVar) {
+        this.a = en7Var;
+        this.b = str;
+        this.c = j;
+        this.d = reaction;
+        this.e = i;
+        this.f = i2;
+        this.h = z;
+        this.n = zpcVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        lx2 lx2Var = this.b;
-        switch (b) {
-            case 0:
-                lx2Var.accept(Integer.valueOf(i));
-                return;
-            default:
-                lx2Var.accept(Integer.valueOf(i));
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qm7.run():void");
     }
 }

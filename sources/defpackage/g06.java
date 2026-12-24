@@ -1,151 +1,108 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Set;
-import java.util.SortedSet;
-public abstract class g06 extends pz5 implements Set, j$.util.Set {
-    public static final int c = 0;
-    public transient uz5 b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class g06 extends ai9 {
+    public ArrayList c = new ArrayList();
+    public ArrayList d = new ArrayList();
+    public final m6a e;
+    public int f;
+    public Runnable h;
+    public final k06 n;
 
-    public static int o(int i) {
-        int max = Math.max(i, 2);
-        boolean z = true;
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1) << 1;
-            while (highestOneBit * 0.7d < max) {
-                highestOneBit <<= 1;
-            }
-            return highestOneBit;
-        }
-        if (max >= 1073741824) {
-            z = false;
-        }
-        nif.e("collection too large", z);
-        return 1073741824;
-    }
-
-    public static g06 p(int i, Object... objArr) {
-        if (i != 0) {
-            if (i != 1) {
-                int o = o(i);
-                Object[] objArr2 = new Object[o];
-                int i2 = o - 1;
-                int i3 = 0;
-                int i4 = 0;
-                for (int i5 = 0; i5 < i; i5++) {
-                    Object obj = objArr[i5];
-                    if (obj != null) {
-                        int hashCode = obj.hashCode();
-                        int a = gaf.a(hashCode);
-                        while (true) {
-                            int i6 = a & i2;
-                            Object obj2 = objArr2[i6];
-                            if (obj2 == null) {
-                                objArr[i4] = obj;
-                                objArr2[i6] = obj;
-                                i3 += hashCode;
-                                i4++;
-                                break;
-                            } else if (obj2.equals(obj)) {
-                                break;
-                            } else {
-                                a++;
-                            }
-                        }
-                    } else {
-                        ild.c(le9.l(i5, "at index "));
-                        return null;
-                    }
-                }
-                Arrays.fill(objArr, i4, i, (Object) null);
-                if (i4 == 1) {
-                    Object obj3 = objArr[0];
-                    Objects.requireNonNull(obj3);
-                    return new e4b(obj3);
-                } else if (o(i4) < o / 2) {
-                    return p(i4, objArr);
-                } else {
-                    int length = objArr.length;
-                    if (i4 < (length >> 1) + (length >> 2)) {
-                        objArr = Arrays.copyOf(objArr, i4);
-                    }
-                    return new op9(i3, i2, i4, objArr, objArr2);
-                }
-            }
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new e4b(obj4);
-        }
-        return op9.s;
-    }
-
-    public static g06 q(Collection collection) {
-        if ((collection instanceof g06) && !(collection instanceof SortedSet)) {
-            g06 g06Var = (g06) collection;
-            if (!g06Var.m()) {
-                return g06Var;
-            }
-        }
-        Object[] array = collection.toArray();
-        return p(array.length, array);
-    }
-
-    public static g06 t(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
-        boolean z;
-        if (objArr.length <= 2147483641) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.e("the total number of elements must fit in an int", z);
-        int length = objArr.length + 6;
-        Object[] objArr2 = new Object[length];
-        objArr2[0] = obj;
-        objArr2[1] = obj2;
-        objArr2[2] = obj3;
-        objArr2[3] = obj4;
-        objArr2[4] = obj5;
-        objArr2[5] = obj6;
-        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
-        return p(length, objArr2);
+    public g06(k06 k06Var) {
+        this.n = k06Var;
+        m6a m6aVar = new m6a(false);
+        this.e = m6aVar;
+        m6aVar.a = new c45(this, (byte) 16);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+    public final boolean D(cj9 cj9Var) {
+        if (cj9Var.f == 1) {
             return true;
         }
-        if ((obj instanceof g06) && s() && ((g06) obj).s() && hashCode() != obj.hashCode()) {
-            return false;
-        }
-        return vkf.a(this, obj);
+        return false;
     }
 
     @Override
-    public uz5 f() {
-        uz5 uz5Var = this.b;
-        if (uz5Var == null) {
-            uz5 r = r();
-            this.b = r;
-            return r;
+    public final int b() {
+        int size = this.c.size();
+        m6a m6aVar = this.e;
+        int size2 = m6aVar.d.size();
+        int size3 = m6aVar.e.size();
+        int i = size + size2;
+        if (size3 != 0) {
+            i += size3 + 1;
         }
-        return uz5Var;
+        int i2 = i + 2;
+        this.f = i2;
+        return i2;
     }
 
     @Override
-    public int hashCode() {
-        return vkf.c(this);
+    public final int d(int i) {
+        if (i == 0) {
+            return 2;
+        }
+        if (i == this.f - 1) {
+            return 4;
+        }
+        if (i - 1 != this.e.d.size() + this.c.size()) {
+            return 1;
+        }
+        return 0;
     }
 
-    public uz5 r() {
-        Object[] array = toArray(pz5.a);
-        xu4 xu4Var = uz5.b;
-        return uz5.o(array.length, array);
+    @Override
+    public final void t(defpackage.cj9 r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g06.t(cj9, int):void");
     }
 
-    public final boolean s() {
-        return this instanceof op9;
+    @Override
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        View view;
+        int i2;
+        Context context = viewGroup.getContext();
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 4) {
+                    ?? frameLayout = new FrameLayout(context);
+                    r1c.h(p0c.Y6, null, frameLayout);
+                    Drawable drawable = frameLayout.getResources().getDrawable(2131232754);
+                    frameLayout.a = drawable;
+                    r1c.x(frameLayout, drawable, p0c.Ii, null, PorterDuff.Mode.MULTIPLY);
+                    TextView textView = new TextView(frameLayout.getContext());
+                    frameLayout.b = textView;
+                    xu2.r(textView, 1, 14.0f);
+                    r1c.X(textView, p0c.Ji, null);
+                    int i3 = 3;
+                    if (wi6.a0) {
+                        i2 = 5;
+                    } else {
+                        i2 = 3;
+                    }
+                    textView.setGravity(i2 | 16);
+                    if (wi6.a0) {
+                        i3 = 5;
+                    }
+                    frameLayout.addView(textView, n6f.d(-1, -1.0f, i3 | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+                    view = frameLayout;
+                } else {
+                    view = new View(context);
+                }
+            } else {
+                view = new wb((byte) 18, context, this);
+            }
+        } else {
+            view = new xj5(context, 1, 0, false);
+        }
+        return new cj9(view);
     }
 }

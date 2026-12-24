@@ -1,46 +1,74 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public abstract class tv0 implements r18, uh0, a01 {
-    public static void l(int i, long j) {
-        TL_bots.BotInfo botInfo;
-        TLRPC.UserFull Y1 = ep7.s1(i).Y1(j);
-        if (Y1 != null && (botInfo = Y1.bot_info) != null) {
-            String str = botInfo.privacy_policy_url;
-            if (str == null && str == null) {
-                ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 < size) {
-                        TLRPC.BotCommand botCommand = arrayList.get(i2);
-                        i2++;
-                        if ("privacy".equals(botCommand.command)) {
-                            break;
+import android.app.Activity;
+import java.lang.ref.WeakReference;
+import org.json.JSONObject;
+public final class tv0 implements tw7, uw7 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public tv0(xw7 xw7Var, tw7 tw7Var) {
+        this.a = (byte) 2;
+        this.b = new xcd(xw7Var, this);
+        this.c = new WeakReference(tw7Var);
+    }
+
+    @Override
+    public final void a() {
+        ((xcd) this.b).a();
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                if (i == 315) {
+                    int intValue = ((Integer) objArr[0]).intValue();
+                    int[] iArr = (int[]) objArr[2];
+                    if (intValue == 5000) {
+                        xw7.e().n(this, 315);
+                        vw0 vw0Var = (vw0) obj2;
+                        if (iArr[0] == 0) {
+                            Activity activity = vw0Var.a0;
+                            if (activity != null) {
+                                vw0Var.h0 = wb1.j0(activity, 3, new cq6(vw0Var, (byte) 8));
+                                return;
+                            }
+                            return;
                         }
-                    } else {
-                        str = on6.M0(2131753085, null);
-                        break;
+                        vw0Var.u((sw0) obj, "scan_qr_popup_closed", new JSONObject());
+                        return;
                     }
+                    return;
                 }
-            }
-            if (str != null) {
-                l21.u(a.b, str);
                 return;
-            }
-            e S = LaunchActivity.S();
-            if (S == null) {
+            case 1:
+                if (i == 283) {
+                    ((de) obj).dismiss();
+                    xw7.e().n(this, i);
+                    bm.h3(new ya5(this, (byte) 23), 100L);
+                    return;
+                }
                 return;
-            }
-            if (!(S instanceof zw1) || ((zw1) S).a() != j) {
-                S.presentFragment(zw1.ka(j));
-            }
-            cm.g3(new bo0(i, j, (byte) 1), 150L);
+            default:
+                tw7 tw7Var = (tw7) ((WeakReference) obj2).get();
+                if (tw7Var != null) {
+                    tw7Var.didReceivedNotification(i, i2, objArr);
+                    return;
+                }
+                zf4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                a();
+                return;
         }
+    }
+
+    public tv0(tw7 tw7Var, Object obj, byte b) {
+        this.a = b;
+        this.c = tw7Var;
+        this.b = obj;
     }
 }

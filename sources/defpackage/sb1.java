@@ -1,48 +1,56 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.app.Activity;
 import android.view.ViewGroup;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class sb1 implements VideoSink {
-    public final byte a;
-    public final ViewGroup b;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+public final class sb1 extends ry0 {
+    public final rb1 h1;
+    public final tr5[] i1;
+    public final vb1 j1;
 
-    public sb1(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
+    public sb1(Activity activity, tr5[] tr5VarArr, int i, vb1 vb1Var) {
+        super(activity, false);
+        this.i1 = tr5VarArr;
+        this.j1 = vb1Var;
+        tr5VarArr[0].setFragmentStack(new ArrayList());
+        rb1 rb1Var = new rb1(this, i);
+        this.h1 = rb1Var;
+        rb1Var.E = true;
+        ((ActionBarLayout) tr5VarArr[0]).b(-1, rb1Var);
+        ((ActionBarLayout) tr5VarArr[0]).d0();
+        ViewGroup view = tr5VarArr[0].getView();
+        int i2 = this.s0;
+        view.setPadding(i2, 0, i2, 0);
+        rb1Var.O = vb1Var;
+        if (vb1Var.D0() != null) {
+            rb1Var.c.setText(vb1Var.D0());
+        }
+        this.b = tr5VarArr[0].getView();
+        this.u0 = false;
+        setOnDismissListener(new o1(this, (byte) 10));
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                if (SystemClock.elapsedRealtime() - ((tb1) this.b).r > 1000) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                ((tb1) this.b).r = SystemClock.elapsedRealtime();
-                ((tb1) this.b).s = videoFrame.getRotatedWidth();
-                ((tb1) this.b).w = videoFrame.getRotatedHeight();
-                ((tb1) this.b).b.d.onFrame(videoFrame);
-                if (z && !((tb1) this.b).x) {
-                    ((tb1) this.b).x = true;
-                    cm.f3(((tb1) this.b).y);
-                    return;
-                }
-                return;
-            default:
-                ((hm5) this.b).s = SystemClock.elapsedRealtime();
-                ((hm5) this.b).w = videoFrame.getRotatedWidth();
-                ((hm5) this.b).x = videoFrame.getRotatedHeight();
-                e7d e7dVar = ((hm5) this.b).c;
-                if (e7dVar != null) {
-                    e7dVar.d.onFrame(videoFrame);
-                    return;
-                }
-                return;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        this.i1[0] = null;
+        this.j1.onDismiss();
+    }
+
+    @Override
+    public final void onBackPressed() {
+        tr5[] tr5VarArr = this.i1;
+        tr5 tr5Var = tr5VarArr[0];
+        if (tr5Var != null && tr5Var.getFragmentStack().size() > 1) {
+            ((ActionBarLayout) tr5VarArr[0]).F();
+        } else {
+            super.onBackPressed();
         }
     }
 }

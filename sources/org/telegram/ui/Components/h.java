@@ -14,36 +14,36 @@ public final class h extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         ChatActivityEnterView chatActivityEnterView = this.b;
-        if (animator.equals(chatActivityEnterView.l3)) {
-            chatActivityEnterView.l3 = null;
+        if (animator.equals(chatActivityEnterView.i3)) {
+            chatActivityEnterView.i3 = null;
         }
-        chatActivityEnterView.a1();
+        chatActivityEnterView.Y0();
         float f = 1.0f;
-        chatActivityEnterView.c2.setAlpha(1.0f);
-        chatActivityEnterView.c2.setTranslationX(0.0f);
-        l lVar = chatActivityEnterView.G2;
-        if (lVar != null && hwa.N < 3) {
-            ChatActivityEnterView chatActivityEnterView2 = lVar.n1;
-            chatActivityEnterView2.V4 = true;
-            chatActivityEnterView2.W4 = System.currentTimeMillis();
+        chatActivityEnterView.Z1.setAlpha(1.0f);
+        chatActivityEnterView.Z1.setTranslationX(0.0f);
+        l lVar = chatActivityEnterView.D2;
+        if (lVar != null && hqa.M < 3) {
+            ChatActivityEnterView chatActivityEnterView2 = lVar.W0;
+            chatActivityEnterView2.S4 = true;
+            chatActivityEnterView2.T4 = System.currentTimeMillis();
         }
-        yz1 yz1Var = chatActivityEnterView.I0;
-        if (yz1Var != null) {
+        ty1 ty1Var = chatActivityEnterView.F0;
+        if (ty1Var != null) {
             if (!chatActivityEnterView.k0()) {
                 f = 0.0f;
             }
-            yz1Var.setAlpha(f);
+            ty1Var.setAlpha(f);
         }
         if (this.a) {
-            vl9 vl9Var = chatActivityEnterView.l1;
-            if (vl9Var != null) {
-                vl9Var.setVisibility(8);
+            vg9 vg9Var = chatActivityEnterView.i1;
+            if (vg9Var != null) {
+                vg9Var.setVisibility(8);
             }
-            vy1 vy1Var = chatActivityEnterView.i1;
-            if (vy1Var != null) {
-                vy1Var.setVisibility(8);
+            sx1 sx1Var = chatActivityEnterView.f1;
+            if (sx1Var != null) {
+                sx1Var.setVisibility(8);
             }
-            chatActivityEnterView.a1();
+            chatActivityEnterView.Y0();
         }
     }
 }

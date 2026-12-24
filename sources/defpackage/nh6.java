@@ -1,28 +1,27 @@
 package defpackage;
+public final class nh6 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class nh6 extends t1 {
-    public final byte b = 1;
-
-    public nh6(Context context) {
-        super(context, (byte) 9);
+    public nh6(boolean z, int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = z;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                invalidate();
-                return;
+    public final boolean a(int i) {
+        if (i == 1) {
+            if (this.a - this.b <= 1) {
+                return false;
+            }
+        } else if (this.c - this.d <= 1) {
+            return false;
         }
-    }
-
-    public nh6(th6 th6Var, Context context) {
-        super(context, (byte) 9);
+        return true;
     }
 }

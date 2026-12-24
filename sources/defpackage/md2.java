@@ -1,24 +1,14 @@
 package defpackage;
-public final class md2 implements Runnable {
-    public final byte a;
-    public final od2 b;
+public final class md2 extends n9a {
+    public final yd2 H;
 
-    public md2(od2 od2Var, byte b) {
-        this.a = b;
-        this.b = od2Var;
+    public md2(yd2 yd2Var, yd2 yd2Var2) {
+        super(yd2Var2);
+        this.H = yd2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        od2 od2Var = this.b;
-        switch (b) {
-            case 0:
-                od2Var.y.d.T = false;
-                return;
-            default:
-                od2Var.y.d.T = false;
-                return;
-        }
+    public final void d(clc clcVar) {
+        this.H.E3(clcVar);
     }
 }

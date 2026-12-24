@@ -1,77 +1,53 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class sl5 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final View b;
-    public final ViewGroup c;
-    public final FrameLayout d;
-    public final Object e;
-    public final Object f;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class sl5 implements aqc, bqc {
+    public final tl5 a;
 
-    public sl5(t3c t3cVar, uf7 uf7Var, bf2 bf2Var, ot1 ot1Var, zw1 zw1Var) {
-        this.f = t3cVar;
-        this.b = uf7Var;
-        this.c = bf2Var;
-        this.d = ot1Var;
-        this.e = zw1Var;
+    public sl5(tl5 tl5Var) {
+        this.a = tl5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj2 = this.f;
-        switch (b) {
-            case 0:
-                ld ldVar = (ld) viewGroup;
-                WindowManager windowManager = (WindowManager) obj;
-                wl5 wl5Var = (wl5) view;
-                if (wl5Var.getParent() != null) {
-                    wl5Var.setVisibility(8);
-                    ldVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(wl5Var);
-                    windowManager.removeView(ldVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((da1) obj2);
-                    return;
-                }
-                return;
-            default:
-                t3c t3cVar = (t3c) obj2;
-                t3cVar.E.e();
-                uf7 uf7Var = (uf7) view;
-                uf7Var.a.remove(t3cVar);
-                uf7Var.a();
-                uf7Var.c.invalidate();
-                bf2 bf2Var = (bf2) viewGroup;
-                bf2Var.setEnterTransitionInProgress(false);
-                bf2Var.getTransitionParams().E0.set(bf2Var.getBackgroundDrawableLeft(), bf2Var.getBackgroundDrawableTop(), bf2Var.getBackgroundDrawableRight(), bf2Var.getBackgroundDrawableBottom());
-                ot1 ot1Var = (ot1) frameLayout;
-                ot1Var.setTextTransitionIsRunning(false);
-                ot1Var.getEditField().setAlpha(1.0f);
-                zw1 zw1Var = (zw1) obj;
-                ((qg2[]) zw1Var.f0.b)[0].c.setAlpha(1.0f);
-                ((qg2[]) zw1Var.f0.b)[0].d.setAlpha(1.0f);
-                cn.release((View) null, t3cVar.I);
-                return;
+    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
+        int i = ykcVar.d;
+        boolean z = false;
+        if (i != 0) {
+            tl5 tl5Var = this.a;
+            String str = (String) tl5Var.c.get(i - 1);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tl5Var.b, tl5Var.getContext());
+            String M0 = wi6.M0(2131752010, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M0;
+            deVar.U = wi6.a0(null, null, 2131752008, str);
+            alertDialog$Builder.j(wi6.M0(2131752011, null), new t64(tl5Var, str, (byte) 9));
+            alertDialog$Builder.g(wi6.M0(2131752564, null), null);
+            deVar.show();
+            z = true;
         }
+        return Boolean.valueOf(z);
     }
 
-    public sl5(wl5 wl5Var, ld ldVar, FrameLayout frameLayout, WindowManager windowManager, da1 da1Var) {
-        this.b = wl5Var;
-        this.c = ldVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = da1Var;
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        int i = ((ykc) obj).d;
+        tl5 tl5Var = this.a;
+        if (i == 0) {
+            am5 a = am5.a(tl5Var.a);
+            a.f.clear();
+            a.d();
+            tl5Var.f.O(true);
+            return;
+        }
+        cqc cqcVar = tl5Var.h;
+        if (cqcVar != null) {
+            cqcVar.a((String) tl5Var.c.get(i - 1));
+        }
     }
 }

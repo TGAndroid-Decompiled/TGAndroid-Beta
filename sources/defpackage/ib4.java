@@ -1,35 +1,63 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ib4 extends c4 {
-    public static final Parcelable.Creator<ib4> CREATOR = new pzd((byte) 12);
-    public String a;
-    public String b;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class ib4 implements TextView.OnEditorActionListener {
+    public final hb4 a;
+    public final int b;
+    public final fc7 c;
+    public final boolean d;
+    public final de[] e;
+    public final View f;
+    public final lb4 g;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ib4) {
-            ib4 ib4Var = (ib4) obj;
-            if (ghf.a(this.a, ib4Var.a) && ghf.a(this.b, ib4Var.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public ib4(lb4 lb4Var, hb4 hb4Var, int i, fc7 fc7Var, boolean z, de[] deVarArr, View view) {
+        this.g = lb4Var;
+        this.a = hb4Var;
+        this.b = i;
+        this.c = fc7Var;
+        this.d = z;
+        this.e = deVarArr;
+        this.f = view;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.l(parcel, 2, this.b);
-        hkf.s(parcel, r);
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        String charSequence;
+        if (i != 6) {
+            return false;
+        }
+        hb4 hb4Var = this.a;
+        if (hb4Var.getText().toString().length() > this.b) {
+            bm.D3(hb4Var);
+            return true;
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {hb4Var.getText()};
+        lb4 lb4Var = this.g;
+        tL_textWithEntities.entities = uz6.e0(lb4Var.a).Z(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
+        } else {
+            charSequence = charSequence2.toString();
+        }
+        tL_textWithEntities.text = charSequence;
+        lb4Var.a(this.c, tL_textWithEntities, this.d);
+        de[] deVarArr = this.e;
+        de deVar = deVarArr[0];
+        if (deVar != null) {
+            deVar.dismiss();
+        }
+        if (deVarArr[0] == lb4.i) {
+            lb4.i = null;
+        }
+        View view = this.f;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

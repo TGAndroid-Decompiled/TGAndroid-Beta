@@ -1,34 +1,64 @@
 package defpackage;
 
-import android.content.Context;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class bw6 extends tva {
-    public final cw6 T2;
-
-    public bw6(cw6 cw6Var, Context context, String str, String str2, f6c f6cVar) {
-        super(context, null, str, false, str2, false, f6cVar);
-        this.T2 = cw6Var;
-    }
+public final class bw6 extends pv6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
     @Override
-    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String a0;
-        fw6 fw6Var = this.T2.O;
-        if (!z) {
-            return;
-        }
-        if (cu6Var != null && cu6Var.m() == 1) {
-            long j = ((TLRPC.Dialog) cu6Var.n(0)).id;
-            if (j != 0 && j != fw6Var.getUserConfig().e()) {
-                a0 = on6.a0(null, null, 2131748869, fw6Var.getMessagesController().A1(j, true));
-            } else {
-                a0 = on6.M0(2131748870, null);
-            }
+    public final String a() {
+        if (this.L != null) {
+            uf4.I(znc.t0);
+            return uf4.M(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            uf4.I(znc.t0);
+            return uf4.M(this.J, null, true, true).getAbsolutePath();
         } else {
-            a0 = on6.a0(null, null, 2131748872, on6.G(i, "Chats", new Object[0]));
+            return fu5.w(this.C).getAbsolutePath();
         }
-        w41 Q = d51.b0(fw6Var).Q(2131624029, 36, cm.V2(a0));
-        Q.s = false;
-        Q.k(true);
+    }
+
+    public final bw6 clone() {
+        ?? obj = new Object();
+        obj.B = this.B;
+        obj.C = this.C;
+        obj.D = this.D;
+        obj.E = this.E;
+        obj.F = this.F;
+        obj.G = this.G;
+        obj.H = this.H;
+        obj.I = this.I;
+        obj.J = this.J;
+        obj.K = this.K;
+        obj.L = this.L;
+        obj.M = this.M;
+        obj.N = this.N;
+        obj.O = this.O;
+        return obj;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            uf4.I(znc.t0);
+            return uf4.M(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            uf4.I(znc.t0);
+            return uf4.M(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return this.C;
+        }
     }
 }

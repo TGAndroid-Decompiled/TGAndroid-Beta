@@ -1,37 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class h22 implements ValueAnimator.AnimatorUpdateListener {
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class h22 {
     public final byte a;
-    public final d42 b;
+    public final i22 b;
 
-    public h22(d42 d42Var, byte b) {
+    public h22(i22 i22Var, byte b) {
         this.a = b;
-        this.b = d42Var;
+        this.b = i22Var;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void a(Canvas canvas, RectF rectF) {
         byte b = this.a;
-        d42 d42Var = this.b;
+        i22 i22Var = this.b;
         switch (b) {
             case 0:
-                d42Var.P1.invalidate();
+                i22Var.g(canvas, rectF);
                 return;
             case 1:
-                ((Float) valueAnimator.getAnimatedValue()).getClass();
-                d42Var.F();
-                d42Var.b.invalidate();
-                return;
-            case 2:
-                d42Var.C3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d42Var.E(d42Var.r3.a);
-                return;
-            case 3:
-                d42Var.w1();
+                bi9 bi9Var = (bi9) i22Var.y;
+                int width = bi9Var.getWidth();
+                int height = bi9Var.getHeight();
+                if ((bi9Var.getParent() instanceof ViewGroup) && ((ViewGroup) bi9Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
+                }
+                if (bi9Var.getClipToPadding()) {
+                    canvas.clipRect(bi9Var.getPaddingLeft(), bi9Var.getPaddingTop(), width - bi9Var.getPaddingRight(), height - bi9Var.getPaddingBottom());
+                }
+                bi9Var.e(canvas, rectF);
                 return;
             default:
-                d42Var.w1();
+                i22Var.f(canvas, rectF);
                 return;
         }
     }

@@ -1,83 +1,34 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class co3 extends AnimatorListenerAdapter {
+public final class co3 implements Runnable {
     public final byte a;
-    public final float b;
-    public final bp3 c;
+    public final mo3 b;
 
-    public co3(bp3 bp3Var, float f, byte b) {
+    public co3(mo3 mo3Var, byte b) {
         this.a = b;
-        this.c = bp3Var;
-        this.b = f;
+        this.b = mo3Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        float f = this.b;
-        int i = 81;
-        int i2 = 0;
-        bp3 bp3Var = this.c;
+        mo3 mo3Var = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                bp3Var.A3 = null;
-                bp3Var.S = false;
-                bp3Var.U = true;
-                bp3Var.V = true;
-                bp3Var.fragmentView.invalidate();
-                if (!bp3Var.O) {
-                    i = 0;
+                lk4 lk4Var = mo3Var.B0;
+                if (lk4Var != null) {
+                    ((sj3) lk4Var).h(false, null, mo3Var.z0, mo3Var.A0);
+                    return;
                 }
-                bp3Var.D3 = -(cm.M(i + 48) - f);
-                bp3Var.i0[0].setTranslationY(0.0f);
-                while (true) {
-                    ap3[] ap3VarArr = bp3Var.i0;
-                    if (i2 < ap3VarArr.length) {
-                        ap3 ap3Var = ap3VarArr[i2];
-                        if (ap3Var != null) {
-                            ap3Var.a.requestLayout();
-                        }
-                        i2++;
-                    } else {
-                        bp3Var.fragmentView.requestLayout();
-                        oo3 oo3Var = bp3Var.b0;
-                        if (oo3Var != null && bp3Var.b.f) {
-                            oo3Var.r.requestFocus();
-                            cm.H3(bp3Var.b0.r);
-                            return;
-                        }
-                        return;
-                    }
-                }
-                break;
+                return;
             default:
-                super.onAnimationEnd(animator);
-                bp3Var.A3 = null;
-                bp3Var.T = 0;
-                bp3Var.S = true;
-                if (!bp3Var.O) {
-                    i = 0;
+                mo3Var.c = jo3.d;
+                mo3Var.J.clear();
+                int i = mo3Var.G0;
+                if (i >= 0 && i < mo3Var.b()) {
+                    mo3Var.g(mo3Var.G0);
                 }
-                bp3Var.D3 = cm.M(i + 48) - f;
-                bp3Var.i0[0].setTranslationY(0.0f);
-                int i3 = 0;
-                while (true) {
-                    ap3[] ap3VarArr2 = bp3Var.i0;
-                    if (i3 < ap3VarArr2.length) {
-                        ap3 ap3Var2 = ap3VarArr2[i3];
-                        if (ap3Var2 != null) {
-                            ap3Var2.a.requestLayout();
-                        }
-                        i3++;
-                    } else {
-                        bp3Var.I0.l(false, 1.0f);
-                        bp3Var.fragmentView.requestLayout();
-                        return;
-                    }
-                }
+                mo3Var.P();
+                return;
         }
     }
 }

@@ -1,47 +1,41 @@
 package defpackage;
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
-public final class wqd {
-    public final String a;
+import java.util.Set;
+public abstract class wqd extends oid implements Set, j$.util.Set {
+    public transient wpd n;
 
-    public wqd(String str) {
-        int myUid = Process.myUid();
-        int myPid = Process.myPid();
-        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
-    }
-
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
             try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = ny6.n(str2, " [", TextUtils.join(", ", objArr), "]");
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
             }
         }
-        return ny6.m(str, " : ", str2);
+        return false;
     }
 
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
         }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
-    }
-
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+        return i2;
     }
 }

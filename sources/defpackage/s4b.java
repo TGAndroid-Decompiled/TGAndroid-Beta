@@ -1,25 +1,33 @@
 package defpackage;
 
 import android.content.Context;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class s4b extends FrameLayout {
-    public final o4b a;
-    public final View b;
+import android.widget.TextView;
+public final class s4b extends TextView {
+    public final float a;
 
-    public s4b(Context context, f6c f6cVar) {
+    public s4b(Context context, float f) {
         super(context);
-        View view = new View(context);
-        this.b = view;
-        addView(view, zdf.o(-1, -1));
-        m7c.h(j6c.b5, f6cVar, view);
-        o4b o4bVar = new o4b(context, f6cVar);
-        this.a = o4bVar;
-        addView(o4bVar, zdf.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        m7c.Z(this, getContext(), 2131231239, j6c.V6);
+        this.a = f;
     }
 
-    public void setCallBack(n4b n4bVar) {
-        this.a.setCallback(n4bVar);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float measureText;
+        float f;
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f2 = this.a;
+            textPaint.setTextSize(f2);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f2 = (float) Math.floor((f2 * f) / measureText);
+            }
+            if (getTextSize() != f2) {
+                setTextSize(0, f2);
+            }
+        }
+        super.onMeasure(i, i2);
     }
 }

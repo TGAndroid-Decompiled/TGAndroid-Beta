@@ -1,16 +1,17 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class yt1 extends q14 {
-    public final zw1 R;
+import android.app.Activity;
+public final class yt1 extends in5 {
+    public final zv1 l1;
 
-    public yt1(zw1 zw1Var, zw1 zw1Var2, FrameLayout frameLayout, xs1 xs1Var, int i, long j, long j2) {
-        super(zw1Var2, frameLayout, xs1Var, i, j, j2);
-        this.R = zw1Var;
+    public yt1(zv1 zv1Var, Activity activity) {
+        super(activity, 3);
+        this.l1 = zv1Var;
     }
 
     @Override
-    public final void h() {
-        this.R.kd();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        setTranslationY(((-getTop()) - bm.M(120.0f)) + this.l1.S1);
     }
 }

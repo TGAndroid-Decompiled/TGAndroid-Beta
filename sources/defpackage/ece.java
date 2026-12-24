@@ -1,126 +1,14 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public final class ece extends j0e implements pce, RandomAccess {
-    public final ArrayList b;
+import android.os.IInterface;
+public interface ece extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
 
-    static {
-        new ece(10).a = false;
-    }
+    int getIntFlagValue(String str, int i, int i2);
 
-    public ece(int i) {
-        this(new ArrayList(i));
-    }
+    long getLongFlagValue(String str, long j, int i);
 
-    @Override
-    public final void add(int i, Object obj) {
-        f();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
+    String getStringFlagValue(String str, String str2, int i);
 
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        f();
-        if (collection instanceof pce) {
-            collection = ((pce) collection).c();
-        }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
-    }
-
-    @Override
-    public final List c() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    @Override
-    public final void clear() {
-        f();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final java.lang.Object get(int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ece.get(int):java.lang.Object");
-    }
-
-    @Override
-    public final oae h(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new ece(arrayList2);
-        }
-        ce8.d();
-        return null;
-    }
-
-    @Override
-    public final pce i() {
-        if (this.a) {
-            return new fpe(this);
-        }
-        return this;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        f();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
-        }
-        if (remove instanceof g3e) {
-            g3e g3eVar = (g3e) remove;
-            Charset charset = g9e.a;
-            if (g3eVar.size() == 0) {
-                return "";
-            }
-            return new String(g3eVar.b, g3eVar.f(), g3eVar.size(), charset);
-        }
-        return new String((byte[]) remove, g9e.a);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        f();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (obj2 instanceof g3e) {
-            g3e g3eVar = (g3e) obj2;
-            Charset charset = g9e.a;
-            if (g3eVar.size() == 0) {
-                return "";
-            }
-            return new String(g3eVar.b, g3eVar.f(), g3eVar.size(), charset);
-        }
-        return new String((byte[]) obj2, g9e.a);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
-    }
-
-    public ece(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
-    }
+    void init(xr5 xr5Var);
 }

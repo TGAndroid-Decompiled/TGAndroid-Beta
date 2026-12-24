@@ -1,10 +1,12 @@
 package defpackage;
-public class pt2 extends RuntimeException {
-    public pt2(java.lang.String r5, android.os.Parcel r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pt2.<init>(java.lang.String, android.os.Parcel):void");
-    }
+public final class pt2 {
+    public final bi0 a;
+    public final nt2 b;
+    public final ot2 c;
 
-    public pt2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    public pt2(bi0 bi0Var, nt2 nt2Var, ot2 ot2Var) {
+        this.a = bi0Var;
+        this.b = nt2Var;
+        this.c = ot2Var;
     }
 }

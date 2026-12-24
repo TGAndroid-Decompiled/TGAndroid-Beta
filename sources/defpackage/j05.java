@@ -1,3 +1,6 @@
 package defpackage;
-public interface j05 extends m05 {
+
+import java.util.ArrayList;
+public interface j05 {
+    void c(ArrayList arrayList);
 }

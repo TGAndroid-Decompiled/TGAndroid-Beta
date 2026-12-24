@@ -1,43 +1,43 @@
 package defpackage;
-public final class tgd implements Runnable {
-    public final byte a = 0;
-    public final vgd b;
-    public final ugd c;
-    public final jgd d;
 
-    public tgd(vgd vgdVar, jgd jgdVar, ugd ugdVar) {
-        this.b = vgdVar;
-        this.d = jgdVar;
-        this.c = ugdVar;
+import android.view.WindowInsets;
+public class tgd extends sgd {
+    public hx5 n;
+
+    public tgd(bhd bhdVar, WindowInsets windowInsets) {
+        super(bhdVar, windowInsets);
+        this.n = null;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jgd jgdVar = this.d;
-        ugd ugdVar = this.c;
-        vgd vgdVar = this.b;
-        switch (b) {
-            case 0:
-                if (jgdVar != null) {
-                    vgdVar.a(ugdVar, jgdVar);
-                    return;
-                } else if (ugdVar.e != null) {
-                    vgdVar.c(ugdVar);
-                    return;
-                } else {
-                    vgdVar.e(ugdVar);
-                    return;
-                }
-            default:
-                vgdVar.a(ugdVar, jgdVar);
-                return;
-        }
+    public bhd b() {
+        return bhd.h(null, this.c.consumeStableInsets());
     }
 
-    public tgd(vgd vgdVar, ugd ugdVar, jgd jgdVar) {
-        this.b = vgdVar;
-        this.c = ugdVar;
-        this.d = jgdVar;
+    @Override
+    public bhd c() {
+        return bhd.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override
+    public final hx5 i() {
+        hx5 hx5Var = this.n;
+        if (hx5Var == null) {
+            WindowInsets windowInsets = this.c;
+            hx5 b = hx5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            this.n = b;
+            return b;
+        }
+        return hx5Var;
+    }
+
+    @Override
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override
+    public void s(hx5 hx5Var) {
+        this.n = hx5Var;
     }
 }

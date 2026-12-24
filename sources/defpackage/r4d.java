@@ -1,40 +1,49 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class r4d implements View.OnClickListener {
-    public final byte a;
-    public final i5d b;
-    public final VoIPService c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class r4d extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final RectF c = new RectF();
+    public final float[] d = {bm.M(24.0f), bm.M(24.0f), bm.M(24.0f), bm.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
 
-    public r4d(i5d i5dVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = i5dVar;
-        this.c = voIPService;
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.b, this.a);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        i5d i5dVar = this.b;
-        switch (b) {
-            case 0:
-                cm.f3(new t4d(i5dVar, (byte) 8));
-                int i = i5dVar.P;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    return;
-                }
-                return;
-            default:
-                cm.f3(new t4d(i5dVar, (byte) 10));
-                int i2 = i5dVar.P;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    return;
-                }
-                return;
-        }
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.c;
+        rectF.set(rect);
+        this.b.reset();
+        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
+        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

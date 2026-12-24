@@ -1,28 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-public final class o77 extends co9 {
-    public h87 A;
-    public final t77 B;
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final float z;
+import android.util.Pair;
+public final class o77 implements Runnable {
+    public final byte a;
+    public final p77 b;
+    public final Pair c;
 
-    public o77(t77 t77Var, View view) {
-        super(view);
-        this.B = t77Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(2131296522);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296524);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(2131296523);
-        v77 v77Var = t77Var.x;
-        this.z = nff.c(v77Var.H);
-        nff.i(v77Var.H, progressBar);
+    public o77(p77 p77Var, Pair pair, byte b) {
+        this.a = b;
+        this.b = p77Var;
+        this.c = pair;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Pair pair = this.c;
+        p77 p77Var = this.b;
+        switch (b) {
+            case 0:
+                p77Var.b.i.I(((Integer) pair.first).intValue(), (f77) pair.second);
+                return;
+            default:
+                p77Var.b.i.y(((Integer) pair.first).intValue(), (f77) pair.second);
+                return;
+        }
     }
 }

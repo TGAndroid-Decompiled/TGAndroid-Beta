@@ -1,16 +1,32 @@
 package defpackage;
-public final class gga extends hga {
-    public final long d;
-    public final long e;
 
-    public gga(oi9 oi9Var, long j, long j2, long j3, long j4) {
-        super(oi9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+import org.telegram.tgnet.tl.TL_update;
+public final class gga implements Runnable {
+    public final byte a;
+    public final pia b;
+    public final TL_update.TL_updateNewMessage c;
+
+    public gga(pia piaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+        this.a = b;
+        this.b = piaVar;
+        this.c = tL_updateNewMessage;
     }
 
     @Override
-    public final hga a() {
-        return new gga(this.a, this.b, 0L, this.d, this.e);
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        pia piaVar = this.b;
+        switch (b) {
+            case 0:
+                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            case 1:
+                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            default:
+                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+        }
     }
 }

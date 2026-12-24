@@ -1,68 +1,289 @@
 package defpackage;
 
-import android.webkit.PermissionRequest;
-public final class xw0 implements lx2 {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xw0 implements RequestDelegate {
     public final byte a;
-    public final fx0 b;
-    public final PermissionRequest c;
-    public final String d;
+    public final by0 b;
 
-    public xw0(fx0 fx0Var, PermissionRequest permissionRequest, String str, byte b) {
+    public xw0(by0 by0Var, byte b) {
         this.a = b;
-        this.b = fx0Var;
-        this.c = permissionRequest;
-        this.d = str;
+        this.b = by0Var;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        String str = this.d;
-        PermissionRequest permissionRequest = this.c;
-        fx0 fx0Var = this.b;
-        Boolean bool = (Boolean) obj;
+        final by0 by0Var = this.b;
         switch (b) {
             case 0:
-                if (fx0Var.a != null) {
-                    fx0Var.a = null;
-                    if (bool.booleanValue()) {
-                        xw0 xw0Var = new xw0(fx0Var, permissionRequest, str, (byte) 2);
-                        boolean z = nx0.U0;
-                        fx0Var.e.U.R(new String[]{"android.permission.RECORD_AUDIO"}, xw0Var);
-                        return;
+                bm.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        sdd sddVar;
+                        sdd sddVar2;
+                        sdd sddVar3;
+                        sdd sddVar4;
+                        sdd sddVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        by0 by0Var2 = by0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (sddVar = by0Var2.x0) != null) {
+                                    sddVar.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (sddVar2 = by0Var2.x0) != null) {
+                                    sddVar2.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (sddVar3 = by0Var2.x0) != null) {
+                                    sddVar3.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (sddVar4 = by0Var2.x0) != null) {
+                                    sddVar4.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (sddVar5 = by0Var2.x0) != null) {
+                                    sddVar5.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
                     }
-                    permissionRequest.deny();
-                    return;
-                }
+                });
                 return;
             case 1:
-                if (fx0Var.a != null) {
-                    fx0Var.a = null;
-                    if (bool.booleanValue()) {
-                        xw0 xw0Var2 = new xw0(fx0Var, permissionRequest, str, (byte) 3);
-                        boolean z2 = nx0.U0;
-                        fx0Var.e.U.R(new String[]{"android.permission.CAMERA"}, xw0Var2);
-                        return;
-                    }
-                    permissionRequest.deny();
-                    return;
-                }
+                bm.g3(new d40(by0Var, tL_error, (byte) 22));
                 return;
             case 2:
-                if (bool.booleanValue()) {
-                    permissionRequest.grant(new String[]{str});
-                    fx0Var.e.U.a0 = true;
-                    return;
-                }
-                permissionRequest.deny();
+                bm.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        sdd sddVar;
+                        sdd sddVar2;
+                        sdd sddVar3;
+                        sdd sddVar4;
+                        sdd sddVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        by0 by0Var2 = by0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (sddVar = by0Var2.x0) != null) {
+                                    sddVar.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (sddVar2 = by0Var2.x0) != null) {
+                                    sddVar2.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (sddVar3 = by0Var2.x0) != null) {
+                                    sddVar3.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (sddVar4 = by0Var2.x0) != null) {
+                                    sddVar4.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (sddVar5 = by0Var2.x0) != null) {
+                                    sddVar5.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                bm.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        sdd sddVar;
+                        sdd sddVar2;
+                        sdd sddVar3;
+                        sdd sddVar4;
+                        sdd sddVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        by0 by0Var2 = by0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (sddVar = by0Var2.x0) != null) {
+                                    sddVar.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (sddVar2 = by0Var2.x0) != null) {
+                                    sddVar2.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (sddVar3 = by0Var2.x0) != null) {
+                                    sddVar3.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (sddVar4 = by0Var2.x0) != null) {
+                                    sddVar4.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (sddVar5 = by0Var2.x0) != null) {
+                                    sddVar5.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 4:
+                bm.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        sdd sddVar;
+                        sdd sddVar2;
+                        sdd sddVar3;
+                        sdd sddVar4;
+                        sdd sddVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        by0 by0Var2 = by0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (sddVar = by0Var2.x0) != null) {
+                                    sddVar.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (sddVar2 = by0Var2.x0) != null) {
+                                    sddVar2.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (sddVar3 = by0Var2.x0) != null) {
+                                    sddVar3.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (sddVar4 = by0Var2.x0) != null) {
+                                    sddVar4.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (sddVar5 = by0Var2.x0) != null) {
+                                    sddVar5.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                if (bool.booleanValue()) {
-                    permissionRequest.grant(new String[]{str});
-                    fx0Var.e.U.a0 = true;
-                    return;
-                }
-                permissionRequest.deny();
+                bm.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        sdd sddVar;
+                        sdd sddVar2;
+                        sdd sddVar3;
+                        sdd sddVar4;
+                        sdd sddVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        by0 by0Var2 = by0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (sddVar = by0Var2.x0) != null) {
+                                    sddVar.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (sddVar2 = by0Var2.x0) != null) {
+                                    sddVar2.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (sddVar3 = by0Var2.x0) != null) {
+                                    sddVar3.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (sddVar4 = by0Var2.x0) != null) {
+                                    sddVar4.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (sddVar5 = by0Var2.x0) != null) {
+                                    sddVar5.a(tLObject2);
+                                    by0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

@@ -1,47 +1,38 @@
 package defpackage;
-public final class otc implements g13 {
-    public final otc a;
-    public final pc3 b;
+public final class otc implements Runnable {
+    public final byte a;
+    public final zob b;
+    public final fc3 c;
 
-    public otc(otc otcVar, pc3 pc3Var) {
-        this.a = otcVar;
-        this.b = pc3Var;
+    public otc(zob zobVar, fc3 fc3Var, byte b) {
+        this.a = b;
+        this.b = zobVar;
+        this.c = fc3Var;
     }
 
-    public final void a(pc3 pc3Var) {
-        if (this.b != pc3Var) {
-            otc otcVar = this.a;
-            if (otcVar != null) {
-                otcVar.a(pc3Var);
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                zob zobVar = this.b;
+                fc3 fc3Var = this.c;
+                String str = spc.a;
+                uc3 uc3Var = ((j94) ((qtc) zobVar.c)).a.s;
+                ok U = uc3Var.U();
+                uc3Var.V(U, 1015, new qc3(U, fc3Var, (byte) 24));
                 return;
-            }
-            return;
+            default:
+                zob zobVar2 = this.b;
+                fc3 fc3Var2 = this.c;
+                synchronized (fc3Var2) {
+                }
+                String str2 = spc.a;
+                o94 o94Var = ((j94) ((qtc) zobVar2.c)).a;
+                uc3 uc3Var2 = o94Var.s;
+                ok R = uc3Var2.R((f77) uc3Var2.d.e);
+                uc3Var2.V(R, 1020, new uv2(R, fc3Var2, (byte) 17));
+                o94Var.S = null;
+                return;
         }
-        wzb.b("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
-    }
-
-    @Override
-    public final Object fold(Object obj, l05 l05Var) {
-        return l05Var.invoke(obj, this);
-    }
-
-    @Override
-    public final g13 get(h13 h13Var) {
-        return f0f.a(this, h13Var);
-    }
-
-    @Override
-    public final h13 getKey() {
-        return ipf.e;
-    }
-
-    @Override
-    public final i13 minusKey(h13 h13Var) {
-        return f0f.b(this, h13Var);
-    }
-
-    @Override
-    public final i13 plus(i13 i13Var) {
-        return f0f.c(this, i13Var);
     }
 }

@@ -1,37 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class s1a extends ViewGroup {
-    public final int a;
-    public final t1a b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class s1a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final y1a b;
 
-    public s1a(t1a t1aVar, Context context) {
-        super(context);
-        this.b = t1aVar;
-        this.a = cm.M(16.0f);
-        setClipChildren(false);
-        setClipToPadding(false);
+    public s1a(y1a y1aVar, byte b) {
+        this.a = b;
+        this.b = y1aVar;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        v1a v1aVar = this.b.w;
-        int measuredWidth = v1aVar.getMeasuredWidth();
-        int measuredHeight = v1aVar.getMeasuredHeight();
-        int i5 = this.a;
-        v1aVar.layout(-i5, 0, measuredWidth - i5, measuredHeight);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = this.a;
-        int max = Math.max(0, size + i3);
-        v1a v1aVar = this.b.w;
-        v1aVar.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), i2);
-        int measuredWidth = v1aVar.getMeasuredWidth();
-        setMeasuredDimension(Math.max(0, measuredWidth - i3), v1aVar.getMeasuredHeight());
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        y1a y1aVar = this.b;
+        switch (b) {
+            case 0:
+                y1aVar.Y = null;
+                return;
+            case 1:
+                y1aVar.V = null;
+                return;
+            default:
+                y1aVar.p0 = null;
+                return;
+        }
     }
 }

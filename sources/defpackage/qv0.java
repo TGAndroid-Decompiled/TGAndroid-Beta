@@ -1,88 +1,84 @@
 package defpackage;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class qv0 implements wd {
-    public final byte a = 1;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final Object e;
-    public final Object f;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tlgen.TLMethod_messages_sendBotRequestedPeer;
+public final class qv0 implements fq7, im3 {
+    public final vw0 a;
+    public final boolean[] b;
+    public final String c;
+    public final TL_keyboard.TL_buttonTypeRequestPeer d;
+    public final sw0 e;
 
-    public qv0(long j, yvc yvcVar, int i, long j2, x78 x78Var) {
-        this.b = j;
-        this.e = yvcVar;
-        this.c = i;
-        this.d = j2;
-        this.f = x78Var;
+    public qv0(vw0 vw0Var, boolean[] zArr, String str, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, sw0 sw0Var) {
+        this.a = vw0Var;
+        this.b = zArr;
+        this.c = str;
+        this.d = tL_buttonTypeRequestPeer;
+        this.e = sw0Var;
     }
 
     @Override
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                boolean[] zArr = (boolean[]) obj2;
-                nv0 nv0Var = (nv0) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    TL_bots.setCustomVerification setcustomverification = new TL_bots.setCustomVerification();
-                    setcustomverification.enabled = false;
-                    setcustomverification.flags |= 1;
-                    int i2 = this.c;
-                    setcustomverification.bot = ep7.s1(i2).o1(this.b);
-                    setcustomverification.peer = ep7.s1(i2).j1(this.d);
-                    ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new lm(zArr, nv0Var, (byte) 7));
-                    return;
-                }
-                return;
-            default:
-                final yvc yvcVar = (yvc) obj2;
-                final x78 x78Var = (x78) obj;
-                final e S = LaunchActivity.S();
-                if (S != null) {
-                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                    final long j = this.b;
-                    final int i3 = this.c;
-                    final long j2 = this.d;
-                    cqc cqcVar = new cqc() {
-                        @Override
-                        public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            yvc yvcVar2 = yvcVar;
-                            int i4 = i3;
-                            long j3 = j2;
-                            e eVar = e.this;
-                            m00 m00Var = new m00(yvcVar2, i4, j3, eVar, x78Var, (byte) 4);
-                            int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = lc5.a;
-                            if (zArr2[currentAccount]) {
-                                return;
-                            }
-                            zArr2[currentAccount] = true;
-                            lc5.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, m00Var);
-                        }
-                    };
-                    twoStepVerificationActivity.c0 = (byte) 1;
-                    twoStepVerificationActivity.e0 = cqcVar;
-                    twoStepVerificationActivity.F0(new bc5(S, twoStepVerificationActivity, (byte) 1));
-                    return;
-                }
-                return;
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final void a(ArrayList arrayList) {
+        if (!arrayList.isEmpty()) {
+            this.b[0] = true;
+            TLMethod_messages_sendBotRequestedPeer tLMethod_messages_sendBotRequestedPeer = new TLMethod_messages_sendBotRequestedPeer();
+            vw0 vw0Var = this.a;
+            pk7.u1(vw0Var.N);
+            tLMethod_messages_sendBotRequestedPeer.peer = pk7.p1(vw0Var.V);
+            String str = this.c;
+            tLMethod_messages_sendBotRequestedPeer.webapp_req_id = str;
+            tLMethod_messages_sendBotRequestedPeer.button_id = this.d.button_id;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                tLMethod_messages_sendBotRequestedPeer.requested_peers.add(pk7.u1(vw0Var.N).l1(((Long) obj).longValue()));
+            }
+            ConnectionsManager.getInstance(vw0Var.N).sendRequestTyped(tLMethod_messages_sendBotRequestedPeer, new tc((byte) 0), new iv0(vw0Var, this.e, str, (byte) 2));
         }
     }
 
-    public qv0(boolean[] zArr, int i, long j, long j2, nv0 nv0Var) {
-        this.e = zArr;
-        this.c = i;
-        this.b = j;
-        this.d = j2;
-        this.f = nv0Var;
+    @Override
+    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, scc sccVar) {
+        if (!arrayList.isEmpty()) {
+            this.b[0] = true;
+            TLMethod_messages_sendBotRequestedPeer tLMethod_messages_sendBotRequestedPeer = new TLMethod_messages_sendBotRequestedPeer();
+            vw0 vw0Var = this.a;
+            pk7.u1(vw0Var.N);
+            tLMethod_messages_sendBotRequestedPeer.peer = pk7.p1(vw0Var.V);
+            String str = this.c;
+            tLMethod_messages_sendBotRequestedPeer.webapp_req_id = str;
+            tLMethod_messages_sendBotRequestedPeer.button_id = this.d.button_id;
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                hashSet.add(Long.valueOf(((dn7) obj).a));
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                tLMethod_messages_sendBotRequestedPeer.requested_peers.add(pk7.u1(vw0Var.N).l1(((Long) it.next()).longValue()));
+            }
+            ConnectionsManager.getInstance(vw0Var.N).sendRequestTyped(tLMethod_messages_sendBotRequestedPeer, new tc((byte) 0), new iv0(vw0Var, this.e, str, (byte) 1));
+        }
+        om3Var.finishFragment();
+        return true;
+    }
+
+    @Override
+    public final boolean t(om3 om3Var) {
+        return false;
     }
 }

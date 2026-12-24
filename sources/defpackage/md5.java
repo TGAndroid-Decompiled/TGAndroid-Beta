@@ -1,13 +1,8 @@
 package defpackage;
+public final class md5 {
+    public final jg5 a;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class md5 implements AutoCloseable {
-    public TL_wallet.sendTransfer a;
-    public pd5 b;
-    public byte[] c;
-
-    @Override
-    public final void close() {
-        this.b.close();
+    public md5(jg5 jg5Var) {
+        this.a = jg5Var;
     }
 }

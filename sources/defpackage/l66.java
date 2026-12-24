@@ -1,25 +1,29 @@
 package defpackage;
-public final class l66 extends xsc {
-    public final Object b;
-    public boolean c;
 
-    public l66(Object obj) {
-        super((byte) 0);
-        this.b = obj;
+import org.telegram.ui.LanguageSelectActivity;
+public final class l66 implements Runnable {
+    public final byte a;
+    public final LanguageSelectActivity b;
+
+    public l66(LanguageSelectActivity languageSelectActivity, byte b) {
+        this.a = b;
+        this.b = languageSelectActivity;
     }
 
     @Override
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.c) {
-            this.c = true;
-            return this.b;
+    public final void run() {
+        byte b = this.a;
+        LanguageSelectActivity languageSelectActivity = this.b;
+        switch (b) {
+            case 0:
+                languageSelectActivity.l0();
+                return;
+            case 1:
+                languageSelectActivity.a.f();
+                return;
+            default:
+                languageSelectActivity.h0();
+                return;
         }
-        wd5.o();
-        return null;
     }
 }

@@ -1,4 +1,8 @@
 package defpackage;
-public interface nv6 {
-    boolean c(ov6 ov6Var, boolean z);
+public final class nv6 {
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public fc7 e;
 }

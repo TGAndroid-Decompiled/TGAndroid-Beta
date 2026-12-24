@@ -1,148 +1,106 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ProfileActivity;
-public final class r79 extends nta {
-    public final s79 h;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
+public final class r79 extends t3 implements RandomAccess {
+    public static final r79 d = new r79(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    public r79(s79 s79Var, Context context, e79 e79Var) {
-        super(context);
-        int i;
+    public r79(Object[] objArr, int i, boolean z) {
+        this.a = z;
+        this.b = objArr;
+        this.c = i;
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
         int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        this.h = s79Var;
-        this.f = ztc.w0;
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        xv2.t(textView, 1, 15.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (on6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        m7c.X(textView, j6c.F6, e79Var);
-        if (on6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, zdf.t(-1, -2, i2 | 48, 21, 15, 21, 0));
-        mi6 mi6Var = new mi6(context, e79Var);
-        this.b = mi6Var;
-        m7c.X(mi6Var, j6c.A6, e79Var);
-        mi6Var.setTextSize(1, 14.0f);
-        m7c.G(mi6Var, j6c.D6, e79Var);
-        m7c.C(mi6Var, j6c.E6, e79Var);
-        mi6Var.setMovementMethod(new yl((byte) 0));
-        if (on6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        mi6Var.setGravity(i3);
-        if (on6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        addView(mi6Var, zdf.t(-2, -2, i4, 21, 14, 21, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, zdf.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
-        for (int i7 = 0; i7 < 2; i7++) {
-            TextView textView2 = new TextView(context);
-            textView2.setBackground(b6c.f(j6c.xi, 8.0f));
-            nkf.b(textView2, 0.02f, 1.5f);
-            textView2.setLines(1);
-            textView2.setSingleLine(true);
-            textView2.setGravity(1);
-            textView2.setEllipsize(TextUtils.TruncateAt.END);
-            textView2.setGravity(17);
-            m7c.X(textView2, j6c.Bi, e79Var);
-            textView2.setTextSize(1, 14.0f);
-            textView2.setTypeface(cm.o());
-            if (i7 == 0) {
-                i5 = 0;
+        c();
+        if (i >= 0 && i <= (i2 = this.c)) {
+            Object[] objArr = this.b;
+            if (i2 < objArr.length) {
+                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
             } else {
-                i5 = 4;
+                Object[] objArr2 = new Object[j47.y(i2, 3, 2, 1)];
+                System.arraycopy(objArr, 0, objArr2, 0, i);
+                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+                this.b = objArr2;
             }
-            if (i7 == 0) {
-                i6 = 4;
-            } else {
-                i6 = 0;
-            }
-            linearLayout.addView(textView2, zdf.m(0.5f, 0, 44, i5, i6, 0));
-            if (i7 == 0) {
-                this.c = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) {
-                    public final r79 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b = r2;
-                        r79 r79Var = this.b;
-                        switch (b) {
-                            case 0:
-                                cm.f3(new do7(r79Var, r79Var.e, (byte) 13));
-                                return;
-                            default:
-                                int i8 = r79Var.e;
-                                ProfileActivity profileActivity = r79Var.h.f;
-                                if (i8 == 0) {
-                                    profileActivity.presentFragment(new x8(3));
-                                    return;
-                                } else {
-                                    profileActivity.presentFragment(new mqc(8, null));
-                                    return;
-                                }
-                        }
-                    }
-                });
-            } else {
-                this.d = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) {
-                    public final r79 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b = r2;
-                        r79 r79Var = this.b;
-                        switch (b) {
-                            case 0:
-                                cm.f3(new do7(r79Var, r79Var.e, (byte) 13));
-                                return;
-                            default:
-                                int i8 = r79Var.e;
-                                ProfileActivity profileActivity = r79Var.h.f;
-                                if (i8 == 0) {
-                                    profileActivity.presentFragment(new x8(3));
-                                    return;
-                                } else {
-                                    profileActivity.presentFragment(new mqc(8, null));
-                                    return;
-                                }
-                        }
-                    }
-                });
-            }
+            this.b[i] = obj;
+            this.c++;
+            ((AbstractList) this).modCount++;
+            return;
         }
+        vi6.g(this.c, nu9.m(i, "Index:", ", Size:"));
+    }
+
+    @Override
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i >= 0 && i < this.c) {
+            return;
+        }
+        vi6.g(this.c, nu9.m(i, "Index:", ", Size:"));
+    }
+
+    public final r79 j(int i) {
+        if (i >= this.c) {
+            return new r79(Arrays.copyOf(this.b, i), this.c, true);
+        }
+        ze8.h();
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        int i2;
+        c();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        c();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.c;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        c();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

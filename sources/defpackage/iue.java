@@ -1,61 +1,94 @@
 package defpackage;
-public abstract class iue {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (obj instanceof iue) {
-            byte[] bArr = ((cue) this).b;
-            int length = bArr.length << 3;
-            byte[] bArr2 = ((cue) ((iue) obj)).b;
-            if (length == (bArr2.length << 3)) {
-                if (bArr.length == bArr2.length) {
-                    z = true;
-                    for (int i = 0; i < bArr.length; i++) {
-                        if (bArr[i] == bArr2[i]) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        z &= z2;
+import java.io.IOException;
+public final class iue extends b2e {
+    private static volatile dce zzbg;
+    private static final iue zzbir;
+    private s3e zzbiq = cde.c;
+
+    static {
+        iue iueVar = new iue();
+        zzbir = iueVar;
+        b2e.c(iue.class, iueVar);
+    }
+
+    public static iue f() {
+        return zzbir;
+    }
+
+    public static iue g(byte[] bArr) {
+        b2e b2eVar = (b2e) zzbir.a(4);
+        try {
+            wce wceVar = wce.c;
+            wceVar.getClass();
+            wceVar.a(b2eVar.getClass()).c(b2eVar, bArr, 0, bArr.length, new Object());
+            wceVar.a(b2eVar.getClass()).b(b2eVar);
+            if (b2eVar.zzex == 0) {
+                boolean z = true;
+                byte byteValue = ((Byte) b2eVar.a(1)).byteValue();
+                if (byteValue != 1) {
+                    if (byteValue == 0) {
+                        z = false;
+                    } else {
+                        z = wceVar.a(b2eVar.getClass()).g(b2eVar);
+                        b2eVar.a(2);
                     }
-                } else {
-                    z = false;
                 }
                 if (z) {
-                    return true;
+                    return (iue) b2eVar;
                 }
+                throw new IOException(new is2().getMessage());
             }
+            throw new RuntimeException();
+        } catch (IOException e) {
+            if (e.getCause() instanceof b4e) {
+                throw ((b4e) e.getCause());
+            }
+            throw new IOException(e.getMessage());
+        } catch (IndexOutOfBoundsException unused) {
+            throw b4e.a();
         }
-        return false;
     }
 
-    public final int hashCode() {
-        byte[] bArr = ((cue) this).b;
-        if ((bArr.length << 3) >= 32) {
-            int length = bArr.length;
-            if (length >= 4) {
-                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
-            }
-            wzb.b(jrf.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
-            return 0;
+    @Override
+    public final Object a(int i) {
+        dce dceVar;
+        switch (sue.a[i - 1]) {
+            case 1:
+                return new iue();
+            case 2:
+                return new z1e(zzbir);
+            case 3:
+                return new ide(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", hue.class});
+            case 4:
+                return zzbir;
+            case 5:
+                dce dceVar2 = zzbg;
+                if (dceVar2 == null) {
+                    synchronized (iue.class) {
+                        dce dceVar3 = zzbg;
+                        dceVar = dceVar3;
+                        if (dceVar3 == null) {
+                            ?? obj = new Object();
+                            zzbg = obj;
+                            dceVar = obj;
+                        }
+                    }
+                    return dceVar;
+                }
+                return dceVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                hed.b();
+                break;
         }
-        int i = bArr[0] & 255;
-        for (int i2 = 1; i2 < bArr.length; i2++) {
-            i |= (bArr[i2] & 255) << (i2 << 3);
-        }
-        return i;
+        return null;
     }
 
-    public final String toString() {
-        byte[] bArr = ((cue) this).b;
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            char[] cArr = a;
-            sb.append(cArr[(b >> 4) & 15]);
-            sb.append(cArr[b & 15]);
-        }
-        return sb.toString();
+    public final s3e e() {
+        return this.zzbiq;
     }
 }

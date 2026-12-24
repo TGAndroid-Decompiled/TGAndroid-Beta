@@ -1,4 +1,16 @@
 package defpackage;
-public abstract class yvf extends jpd implements awf {
-    public static final int b = 0;
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class yvf implements IInterface {
+    public final IBinder a;
+
+    public yvf(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

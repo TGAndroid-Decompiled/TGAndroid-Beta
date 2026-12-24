@@ -1,26 +1,50 @@
 package defpackage;
-public interface o50 {
-    void A();
 
-    void C();
+import android.media.AudioDeviceInfo;
+import android.media.AudioRouting;
+import android.media.AudioTrack;
+import android.os.Handler;
+public final class o50 {
+    public final AudioTrack a;
+    public final cq6 b;
+    public final Handler c;
+    public m50 d;
 
-    void T(ewe eweVar);
+    public o50(AudioTrack audioTrack, cq6 cq6Var) {
+        this.a = audioTrack;
+        this.b = cq6Var;
+        Handler q = spc.q(null);
+        this.c = q;
+        ?? r0 = new AudioRouting.OnRoutingChangedListener() {
+            @Override
+            public final void onRoutingChanged(final AudioRouting audioRouting) {
+                final o50 o50Var = o50.this;
+                if (o50Var.d == null) {
+                    return;
+                }
+                af0.a().execute(new Runnable() {
+                    @Override
+                    public final void run() {
+                        o50.this.a(audioRouting);
+                    }
+                });
+            }
+        };
+        this.d = r0;
+        audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, q);
+    }
 
-    void a0();
+    public final void a(AudioRouting audioRouting) {
+        AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
+        if (routedDevice != null) {
+            this.c.post(new d40(this, routedDevice, (byte) 4));
+        }
+    }
 
-    void b0(Exception exc);
-
-    void h(int i);
-
-    void h0();
-
-    void j(boolean z);
-
-    void j0(ewe eweVar);
-
-    void l(long j);
-
-    void s0();
-
-    void x0(long j, int i, long j2);
+    public final void b() {
+        m50 m50Var = this.d;
+        m50Var.getClass();
+        this.a.removeOnRoutingChangedListener(m50Var);
+        this.d = null;
+    }
 }

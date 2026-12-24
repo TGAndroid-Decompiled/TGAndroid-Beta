@@ -1,263 +1,254 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Looper;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import j$.util.DesugarCollections;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
 import java.util.Map;
-import org.json.JSONObject;
-import org.telegram.utils.twidget.z;
-public final class omd implements Runnable {
-    public final byte a;
-    public final z b;
+import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.concurrent.locks.ReentrantLock;
+public final class omd implements dld {
+    public final Context a;
+    public final qkd b;
+    public final Looper c;
+    public final vkd d;
+    public final vkd e;
+    public final Map f;
+    public final k65 j;
+    public Bundle k;
+    public final ReentrantLock o;
+    public final Set i = Collections.newSetFromMap(new WeakHashMap());
+    public kv2 l = null;
+    public kv2 m = null;
+    public boolean n = false;
+    public byte p = 0;
 
-    public omd(z zVar, byte b) {
-        this.a = b;
-        this.b = zVar;
+    public omd(Context context, qkd qkdVar, ReentrantLock reentrantLock, Looper looper, p65 p65Var, pt ptVar, pt ptVar2, eh4 eh4Var, oy5 oy5Var, k65 k65Var, ArrayList arrayList, ArrayList arrayList2, pt ptVar3, pt ptVar4) {
+        this.a = context;
+        this.b = qkdVar;
+        this.o = reentrantLock;
+        this.c = looper;
+        this.j = k65Var;
+        this.d = new vkd(context, qkdVar, reentrantLock, looper, p65Var, ptVar2, null, ptVar4, null, arrayList2, new rdd(this, (byte) 3));
+        this.e = new vkd(context, qkdVar, reentrantLock, looper, p65Var, ptVar, eh4Var, ptVar3, oy5Var, arrayList, new dgd(this, (byte) 3));
+        ?? nxaVar = new nxa(0);
+        Iterator it = ((nt) ptVar2.keySet()).iterator();
+        while (it.hasNext()) {
+            nxaVar.put((yo) it.next(), this.d);
+        }
+        Iterator it2 = ((nt) ptVar.keySet()).iterator();
+        while (it2.hasNext()) {
+            nxaVar.put((yo) it2.next(), this.e);
+        }
+        this.f = DesugarCollections.unmodifiableMap(nxaVar);
     }
 
-    private final void a() {
-        qmd qmdVar;
-        JSONObject jSONObject;
-        hmd hmdVar;
-        hmd hmdVar2;
-        mmd mmdVar;
-        z zVar;
-        boolean z;
-        String str;
-        xld g;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        z zVar2 = this.b;
-        synchronized (zVar2.s) {
-            qmdVar = zVar2.O;
-            zVar2.O = null;
-            jSONObject = zVar2.P;
-            zVar2.P = null;
-            zVar2.Q = false;
-        }
-        if (zVar2.A) {
-            if (qmdVar != null) {
-                qmdVar.a.b();
-                return;
-            }
-            return;
-        }
-        if (qmdVar != null && (i3 = zVar2.M) != 0 && Math.abs(qmdVar.d - i3) > 1) {
-            qmdVar.a.b();
-            zVar2.K = false;
-            qmdVar = null;
-        }
-        if (qmdVar != null) {
-            zVar2.N = qmdVar;
-            zVar2.K = false;
-            hmd hmdVar3 = zVar2.R;
-            if (hmdVar3 != null) {
-                hmdVar3.h(zVar2);
-            }
-        }
-        if (jSONObject != null && (hmdVar = zVar2.R) != null) {
-            String str2 = hmdVar.a;
-            if (hmdVar.d != null) {
-                xld g2 = amd.g(hmdVar);
-                if (g31.a && g2 != null) {
-                    int optInt = jSONObject.optInt("throttled");
-                    double optDouble = jSONObject.optDouble("jsMs", 0.0d);
-                    double optDouble2 = jSONObject.optDouble("validatorMs", 0.0d);
-                    z = true;
-                    str = str2;
-                    double optDouble3 = jSONObject.optDouble("queryMs", 0.0d);
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    int i4 = g2.F;
-                    int i5 = hmdVar.p;
-                    if (i4 == i5 && optInt >= (i2 = g2.G)) {
-                        d = optDouble3;
-                        i = i2;
-                        hmdVar2 = hmdVar;
-                    } else {
-                        g2.F = i5;
-                        i = 0;
-                        g2.G = 0;
-                        hmdVar2 = hmdVar;
-                        d = optDouble3;
-                        g2.J = 0.0d;
-                        g2.I = 0.0d;
-                        g2.H = 0.0d;
-                        g2.K = elapsedRealtime;
-                    }
-                    if (optInt > i) {
-                        if (elapsedRealtime - g2.K >= 5000) {
-                            StringBuilder p = wz8.p("widget ", str, " held by the CPU quota: ");
-                            p.append(optInt - g2.G);
-                            p.append(" tasks deferred in ");
-                            p.append(elapsedRealtime - g2.K);
-                            p.append(" ms (JavaScript ");
-                            p.append(Math.round(optDouble - g2.H));
-                            p.append(" ms, validator ");
-                            p.append(Math.round(optDouble2 - g2.I));
-                            p.append(" ms, layout queries ");
-                            p.append(Math.round(d - g2.J));
-                            p.append(" ms; ");
-                            p.append(optInt);
-                            p.append(" deferred in all); last: ");
-                            p.append(jSONObject.optString("throttle"));
-                            pj4.b(p.toString());
-                            g2.G = optInt;
-                        }
-                    }
-                    g2.H = optDouble;
-                    g2.I = optDouble2;
-                    g2.J = d;
-                    g2.K = elapsedRealtime;
-                } else {
-                    hmdVar2 = hmdVar;
-                    z = true;
-                    str = str2;
-                }
-                String optString = jSONObject.optString("dead");
-                if (!TextUtils.isEmpty(optString) && (g = amd.g(hmdVar2)) != null) {
-                    int i6 = g.E;
-                    int i7 = hmdVar2.p;
-                    if (i6 != i7) {
-                        g.E = i7;
-                        g.D++;
-                        g.L = z;
-                        StringBuilder p2 = wz8.p("widget ", str, " stopped (");
-                        p2.append(g.D);
-                        p2.append("): ");
-                        p2.append(optString);
-                        pj4.b(p2.toString());
-                        amd.s(g);
-                        amd.b();
-                    }
-                }
+    @Override
+    public final void a() {
+        this.p = (byte) 2;
+        this.n = false;
+        this.m = null;
+        this.l = null;
+        this.d.a();
+        this.e.a();
+    }
+
+    @Override
+    public final th0 b(th0 th0Var) {
+        PendingIntent activity;
+        vkd vkdVar = (vkd) this.f.get(th0Var.o);
+        raf.i(vkdVar, "GoogleApiClient is not configured to use the API required for this call.");
+        if (vkdVar != this.e) {
+            vkd vkdVar2 = this.d;
+            vkdVar2.getClass();
+            th0Var.l();
+            return vkdVar2.m.b(th0Var);
+        } else if (i()) {
+            k65 k65Var = this.j;
+            if (k65Var == null) {
+                activity = null;
             } else {
-                hmdVar2 = hmdVar;
+                activity = PendingIntent.getActivity(this.a, System.identityHashCode(this.b), k65Var.m(), fmd.a | 134217728);
             }
-            if (jSONObject.optBoolean("loaded") && hmdVar2.f != null && (zVar = hmdVar2.e) != null) {
-                hmdVar2.h(zVar);
-            } else if (hmdVar2.f() && (mmdVar = hmdVar2.g) != null) {
-                lmd lmdVar = mmdVar.a;
-                lmdVar.j();
-                lmdVar.h();
-            }
+            th0Var.o(new Status(4, null, activity, null));
+            return th0Var;
+        } else {
+            vkd vkdVar3 = this.e;
+            vkdVar3.getClass();
+            th0Var.l();
+            return vkdVar3.m.b(th0Var);
         }
     }
 
     @Override
-    public final void run() {
-        HashMap hashMap;
-        xld g;
-        String str;
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                this.b.e();
-                return;
-            case 2:
-                z zVar = this.b;
-                zVar.r.set(true);
-                zVar.e();
-                return;
-            case 3:
-                z zVar2 = this.b;
-                zVar2.a0 = false;
-                long j = zVar2.v;
-                if (!zVar2.A && j != 0 && zVar2.o.get()) {
-                    if (zVar2.L && SystemClock.uptimeMillis() - zVar2.Z > 15000) {
-                        zVar2.c.f(j);
-                        return;
+    public final boolean c(zmd zmdVar) {
+        boolean z;
+        this.o.lock();
+        try {
+            ReentrantLock reentrantLock = this.o;
+            reentrantLock.lock();
+            boolean z2 = true;
+            if (this.p == 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            reentrantLock.unlock();
+            if (z || g()) {
+                vkd vkdVar = this.e;
+                if (!(vkdVar.m instanceof hkd)) {
+                    this.i.add(zmdVar);
+                    if (this.p == 0) {
+                        this.p = (byte) 1;
                     }
-                    zVar2.a0 = true;
-                    zVar2.a.postDelayed(zVar2.b0, 5000L);
-                    return;
+                    this.m = null;
+                    vkdVar.a();
+                    return z2;
                 }
-                return;
-            case 4:
-                z zVar3 = this.b;
-                long j2 = zVar3.v;
-                long nanoTime = System.nanoTime();
-                long max = (long) (1.0E9d / Math.max(30.0f, cm.r));
-                if (!zVar3.A && j2 != 0 && zVar3.L && zVar3.p.get() && nanoTime - zVar3.c0 >= (max * 9) / 10 && zVar3.o.compareAndSet(false, true)) {
-                    zVar3.p.set(false);
-                    zVar3.c0 = nanoTime;
-                    zVar3.Z = SystemClock.uptimeMillis();
-                    if (!zVar3.a0) {
-                        zVar3.a0 = true;
-                        zVar3.a.postDelayed(zVar3.b0, 5000L);
-                    }
-                    zVar3.c.j(j2, ((float) (nanoTime - zVar3.m)) / 1000000.0f, true, false, false);
-                    return;
-                }
-                zVar3.e();
-                return;
-            case 5:
-                z zVar4 = this.b;
-                zVar4.y.set(false);
-                float f = zVar4.x;
-                if (!zVar4.A) {
-                    zVar4.a.removeCallbacks(zVar4.X);
-                    int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                    if (i > 0) {
-                        zVar4.a.postDelayed(zVar4.X, (long) Math.ceil(Math.min(f, 3600000.0f)));
-                        return;
-                    } else if (i == 0) {
-                        zVar4.e();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                z zVar5 = this.b;
-                synchronized (zVar5.w) {
-                    hashMap = new HashMap(zVar5.w);
-                    zVar5.w.clear();
-                }
-                if (zVar5.T != null) {
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        hmd hmdVar = zVar5.T;
-                        String str2 = (String) entry.getKey();
-                        JSONObject jSONObject = (JSONObject) entry.getValue();
-                        if (hmdVar.d != null && (g = amd.g(hmdVar)) != null) {
-                            String a = g.a();
-                            JSONObject jSONObject2 = (JSONObject) amd.c.get(a);
-                            if (jSONObject2 == null) {
-                                jSONObject2 = new JSONObject();
-                            }
-                            try {
-                                jSONObject2.put(str2, jSONObject);
-                            } catch (Exception unused) {
-                            }
-                            amd.c.put(a, jSONObject2);
-                            for (xld xldVar : amd.a.values()) {
-                                if (xldVar.v != null && a.equals(xldVar.a())) {
-                                    hmd hmdVar2 = xldVar.v;
-                                    try {
-                                        str = on6.D0().y.toLanguageTag();
-                                    } catch (Exception unused2) {
-                                        str = null;
-                                    }
-                                    String jSONObject3 = jSONObject2.toString();
-                                    hmdVar2.s = str;
-                                    hmdVar2.t = jSONObject3;
-                                }
-                            }
-                            if ("local".equals(str2)) {
-                                amd.d.put(a, g);
-                                f5b f5bVar = amd.e;
-                                cm.r(f5bVar);
-                                cm.g3(f5bVar, 1000L);
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
+            }
+            z2 = false;
+            return z2;
+        } finally {
+            this.o.unlock();
         }
+    }
+
+    @Override
+    public final void d() {
+        this.m = null;
+        this.l = null;
+        this.p = (byte) 0;
+        this.d.d();
+        this.e.d();
+        h();
+    }
+
+    @Override
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        printWriter.append((CharSequence) str).append("authClient").println(":");
+        this.e.e(str.concat("  "), fileDescriptor, printWriter, strArr);
+        printWriter.append((CharSequence) str).append("anonClient").println(":");
+        this.d.e(str.concat("  "), fileDescriptor, printWriter, strArr);
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        ReentrantLock reentrantLock = this.o;
+        reentrantLock.lock();
+        try {
+            reentrantLock.lock();
+            if (this.p == 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            reentrantLock.unlock();
+            this.e.d();
+            this.m = new kv2(4, null, null);
+            if (z) {
+                new yj9(this.c, (byte) 1).post(new uva(this, (byte) 26));
+            } else {
+                h();
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    @Override
+    public final boolean g() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.omd.g():boolean");
+    }
+
+    public final void h() {
+        Set<zmd> set = this.i;
+        for (zmd zmdVar : set) {
+            zmdVar.i.release();
+        }
+        set.clear();
+    }
+
+    public final boolean i() {
+        kv2 kv2Var = this.m;
+        if (kv2Var != null && kv2Var.b == 4) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void j() {
+        kv2 kv2Var;
+        kv2 kv2Var2;
+        kv2 kv2Var3 = this.l;
+        vkd vkdVar = this.d;
+        if (kv2Var3 != null && kv2Var3.d()) {
+            kv2 kv2Var4 = this.m;
+            if ((kv2Var4 != null && kv2Var4.d()) || i()) {
+                byte b = this.p;
+                if (b != 1) {
+                    if (b != 2) {
+                        Log.wtf("CompositeGAC", "Attempted to call success callbacks in CONNECTION_MODE_NONE. Callbacks should be disabled via GmsClientSupervisor", new AssertionError());
+                        this.p = (byte) 0;
+                        return;
+                    }
+                    qkd qkdVar = this.b;
+                    raf.h(qkdVar);
+                    qkdVar.o(this.k);
+                }
+                h();
+                this.p = (byte) 0;
+                return;
+            }
+            kv2 kv2Var5 = this.m;
+            if (kv2Var5 != null) {
+                if (this.p == 1) {
+                    h();
+                    return;
+                }
+                k(kv2Var5);
+                vkdVar.d();
+                return;
+            }
+            return;
+        }
+        kv2 kv2Var6 = this.l;
+        vkd vkdVar2 = this.e;
+        if (kv2Var6 != null && (kv2Var2 = this.m) != null && kv2Var2.d()) {
+            vkdVar2.d();
+            kv2 kv2Var7 = this.l;
+            raf.h(kv2Var7);
+            k(kv2Var7);
+            return;
+        }
+        kv2 kv2Var8 = this.l;
+        if (kv2Var8 != null && (kv2Var = this.m) != null) {
+            if (vkdVar2.n < vkdVar.n) {
+                kv2Var8 = kv2Var;
+            }
+            k(kv2Var8);
+        }
+    }
+
+    public final void k(kv2 kv2Var) {
+        byte b = this.p;
+        if (b != 1) {
+            if (b != 2) {
+                Log.wtf("CompositeGAC", "Attempted to call failure callbacks in CONNECTION_MODE_NONE. Callbacks should be disabled via GmsClientSupervisor", new Exception());
+                this.p = (byte) 0;
+            }
+            this.b.c(kv2Var);
+        }
+        h();
+        this.p = (byte) 0;
     }
 }

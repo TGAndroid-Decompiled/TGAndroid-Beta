@@ -1,18 +1,22 @@
 package defpackage;
-public final class p8c extends f9c {
-    public final zw1 p2;
-    public final boolean q2;
-
-    public p8c(Object obj, zw1 zw1Var, boolean z) {
-        super(obj, null, true);
-        this.p2 = zw1Var;
-        this.q2 = z;
+public enum p8c extends t9c {
+    public p8c() {
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        xw1 xw1Var = this.p2.Ka;
-        xw1Var.r(xw1Var.f, xw1Var.g, false, Boolean.valueOf(this.q2), false);
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        if (rl1Var.k("--")) {
+            d7cVar.n.s();
+            d7cVar.c = t9c.i0;
+        } else if (rl1Var.l("DOCTYPE")) {
+            d7cVar.c = t9c.o0;
+        } else if (rl1Var.k("[CDATA[")) {
+            d7cVar.e();
+            d7cVar.c = t9c.E0;
+        } else {
+            d7cVar.m(this);
+            d7cVar.a(t9c.g0);
+        }
     }
 }

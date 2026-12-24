@@ -1,30 +1,50 @@
 package defpackage;
+
+import java.util.List;
 public interface aa4 {
-    void A(ca4 ca4Var);
+    boolean a(int i, long j);
 
-    void B(boolean z);
+    void b(long j, long j2, long j3, List list, du6[] du6VarArr);
 
-    void C();
+    sec c();
 
-    void d(boolean z);
+    int d();
 
-    void e(boolean z);
+    int e(is4 is4Var);
+
+    void enable();
 
     void f();
 
-    void g();
+    boolean g(long j, bk2 bk2Var, List list);
 
-    boolean i(ca4 ca4Var);
+    void h(boolean z);
 
-    void j(boolean z);
+    is4 i(int i);
 
-    boolean o();
+    int j(int i);
 
-    boolean p();
+    int k(long j, List list);
 
-    void u(float f, float f2, float[] fArr);
+    void l();
 
-    int[] v(ca4 ca4Var);
+    int length();
 
-    void x();
+    int m();
+
+    is4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

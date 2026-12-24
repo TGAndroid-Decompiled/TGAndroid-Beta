@@ -1,44 +1,115 @@
 package defpackage;
-public final class b5a implements Runnable {
-    public final byte a;
-    public final r5a b;
-    public final n5a c;
 
-    public b5a(r5a r5aVar, n5a n5aVar, Exception exc) {
-        this.a = (byte) 2;
-        this.b = r5aVar;
-        this.c = n5aVar;
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import java.util.Arrays;
+import java.util.List;
+public final class b5a extends SQLiteOpenHelper {
+    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
+    public static final byte d = 7;
+    public static final List e = Arrays.asList(new a5a((byte) 0), new a5a((byte) 1), new a5a((byte) 2), new a5a((byte) 3), new a5a((byte) 4), new a5a((byte) 5), new a5a((byte) 6));
+    public final int a;
+    public boolean b;
+
+    public b5a(int i, Context context, String str) {
+        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
+        this.b = false;
+        this.a = i;
+    }
+
+    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        List list = e;
+        if (i2 <= list.size()) {
+            while (i < i2) {
+                switch (((a5a) list.get(i)).a) {
+                    case 0:
+                        sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
+                        sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
+                        sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
+                        sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
+                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
+                        break;
+                    case 1:
+                        sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
+                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
+                        sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
+                        break;
+                    case 2:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
+                        break;
+                    case 3:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+                        sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
+                        break;
+                    case 4:
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+                        sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
+                        sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
+                        sQLiteDatabase.execSQL(c);
+                        break;
+                    case 5:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
+                        break;
+                    default:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
+                        break;
+                }
+                i++;
+            }
+            return;
+        }
+        StringBuilder n = xu2.n("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
+        n.append(list.size());
+        n.append(" migrations are provided");
+        throw new IllegalArgumentException(n.toString());
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                r5a r5aVar = this.b;
-                n5a n5aVar = this.c;
-                ((o2c) r5aVar.e).c(n5aVar.a);
-                return;
-            case 1:
-                r5a r5aVar2 = this.b;
-                n5a n5aVar2 = this.c;
-                ((o2c) r5aVar2.e).c(n5aVar2.a);
-                return;
-            default:
-                r5a r5aVar3 = this.b;
-                n5a n5aVar3 = this.c;
-                o5a o5aVar = r5aVar3.e;
-                long j = n5aVar3.a;
-                o2c o2cVar = (o2c) o5aVar;
-                synchronized (o2cVar) {
-                    o2cVar.c(j);
-                }
-                return;
+    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
+        this.b = true;
+        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
+        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
+    }
+
+    @Override
+    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, 0, this.a);
+    }
+
+    @Override
+    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        sQLiteDatabase.execSQL("DROP TABLE events");
+        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
+        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, 0, i2);
+    }
+
+    @Override
+    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
         }
     }
 
-    public b5a(r5a r5aVar, n5a n5aVar, int i, byte b) {
-        this.a = b;
-        this.b = r5aVar;
-        this.c = n5aVar;
+    @Override
+    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, i, i2);
     }
 }

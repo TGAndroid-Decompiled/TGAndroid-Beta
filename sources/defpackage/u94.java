@@ -1,6 +1,14 @@
 package defpackage;
-public interface u94 {
-    void H();
+public final class u94 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final tva d;
 
-    ca4 s0();
+    public u94(int i, int i2, int i3, tva tvaVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = tvaVar;
+    }
 }

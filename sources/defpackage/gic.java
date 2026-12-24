@@ -1,124 +1,108 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class gic extends an9 {
-    public final hic c;
+import android.media.AudioRecordingConfiguration;
+import com.google.firebase.datatransport.TransportRegistrar;
+import java.io.InputStream;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TurnCustomizer;
+public final class gic implements jic, ct2, NativeLifecycleLock.NativeDisposer, kz4, Vector.TLDeserializer, vd, v9d {
+    public final byte a;
 
-    public gic(hic hicVar) {
-        this.c = hicVar;
+    public gic(byte b) {
+        this.a = b;
+    }
+
+    public static AudioRecordingConfiguration b(Object obj) {
+        return (AudioRecordingConfiguration) obj;
+    }
+
+    public static void e() {
+        throw new ClassCastException();
+    }
+
+    public static void f(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static void g(String str) {
+        throw new UnsupportedOperationException(str);
+    }
+
+    public static void h(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static void i(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static void l(Object obj, String str) {
+        throw new RuntimeException(str + obj);
     }
 
     @Override
-    public final boolean D(co9 co9Var) {
-        int i = co9Var.f;
-        if (i != 3 && i != 2) {
-            return false;
+    public final Object K(ko2 ko2Var) {
+        eic lambda$getComponents$0;
+        eic lambda$getComponents$1;
+        eic lambda$getComponents$2;
+        switch (this.a) {
+            case 1:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(ko2Var);
+                return lambda$getComponents$0;
+            case 2:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(ko2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(ko2Var);
+                return lambda$getComponents$2;
         }
-        return true;
     }
 
     @Override
-    public final int b() {
-        hic hicVar = this.c;
-        if (hicVar.r0) {
-            return 0;
-        }
-        return hicVar.q0;
+    public final InputStream a() {
+        return a.b.getResources().openRawResource(2131623998);
     }
 
     @Override
-    public final int d(int i) {
-        hic hicVar = this.c;
-        if (i != hicVar.n0 && i != hicVar.k0) {
-            if (i >= hicVar.l0 && i < hicVar.m0) {
-                return 2;
-            }
-            if (i >= hicVar.o0 && i < hicVar.p0) {
-                return 3;
-            }
-            return 0;
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 10:
+                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+            default:
+                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
         }
-        return 1;
     }
 
     @Override
-    public final void t(co9 co9Var, int i) {
-        boolean z;
-        int i2;
-        boolean z2;
-        View view = co9Var.a;
-        hic hicVar = this.c;
-        lic licVar = hicVar.z0;
-        if (d(i) == 1) {
-            og5 og5Var = (og5) view;
-            if (i == hicVar.k0) {
-                og5Var.setText(on6.M0(2131743518, null));
-            }
-            if (i == hicVar.n0) {
-                og5Var.setText(on6.M0(2131745360, null));
-            }
-        }
-        if (d(i) == 2) {
-            tgc tgcVar = (tgc) view;
-            tgcVar.setTopic((TLRPC.TL_forumTopic) hicVar.i0.get(i - hicVar.l0));
-            if (i != hicVar.m0 - 1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            tgcVar.d = z2;
-        }
-        if (d(i) == 3) {
-            ug7 ug7Var = (ug7) hicVar.j0.get(i - hicVar.o0);
-            iic iicVar = (iic) view;
-            if (i != hicVar.p0 - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            iicVar.d5 = z;
-            i2 = ((e) licVar).currentAccount;
-            long e2 = ug7.e2(i2, ug7Var.k, true, false);
-            if (e2 == 0) {
-                e2 = 1;
-            }
-            TLRPC.TL_forumTopic f = licVar.s.f(licVar.a, e2);
-            if (f == null) {
-                pj4.b("cant find topic " + e2);
+    public final void dispose(long j) {
+        TurnCustomizer.lambda$dispose$0(j);
+    }
+
+    @Override
+    public final Object k(Object obj) {
+        Integer num = (Integer) obj;
+        int i = wmc.T1;
+        return 0;
+    }
+
+    @Override
+    public final void u(de deVar, int i) {
+        switch (this.a) {
+            case 16:
+                deVar.dismiss();
                 return;
-            }
-            iicVar.e0(f, ug7.B0(ug7Var.k), ug7Var, false, false);
-            iicVar.setTopicIcon(f);
+            default:
+                deVar.dismiss();
+                return;
         }
     }
 
     @Override
-    public final co9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        boolean z;
-        lic licVar = this.c.z0;
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    ?? iicVar = new iic(licVar, viewGroup.getContext(), true);
-                    z = ((e) licVar).inPreviewMode;
-                    iicVar.n0 = z;
-                    frameLayout = iicVar;
-                } else {
-                    cq4.i("unsupported view type");
-                    return null;
-                }
-            } else {
-                frameLayout = new tgc(viewGroup.getContext());
-            }
-        } else {
-            frameLayout = new og5(viewGroup.getContext(), null);
-        }
-        frameLayout.setLayoutParams(new on9(-1, -2));
-        return new co9(frameLayout);
+    public final void c(Exception exc) {
     }
 }

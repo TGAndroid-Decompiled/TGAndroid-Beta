@@ -1,10 +1,8 @@
 package defpackage;
 
-import android.view.View;
-public final class p82 extends kd0 {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-    }
+import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public interface p82 {
+    void c(TLRPC.MessageMedia messageMedia, Editable editable, vr8 vr8Var, ArrayList arrayList, boolean z, int i, long j);
 }

@@ -1,32 +1,17 @@
 package defpackage;
+public final class cfe implements m08 {
+    public static final cfe a = new Object();
 
-import java.util.Arrays;
-public final class cfe {
-    public final zif a;
-    public final Boolean b;
-    public final knf c;
-
-    public cfe(r2e r2eVar) {
-        this.a = (zif) r2eVar.b;
-        this.b = (Boolean) r2eVar.c;
-        this.c = (knf) r2eVar.d;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        if (!(obj instanceof cfe)) {
-            return false;
-        }
-        cfe cfeVar = (cfe) obj;
-        if (ghf.a(this.a, cfeVar.a) && ghf.a(this.b, cfeVar.b) && ghf.a(null, null) && ghf.a(this.c, cfeVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw new ClassCastException();
     }
 }

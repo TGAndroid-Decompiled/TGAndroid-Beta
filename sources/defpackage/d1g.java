@@ -1,25 +1,47 @@
 package defpackage;
 
-import android.util.LruCache;
-import java.util.ArrayList;
-public final class d1g extends LruCache {
-    public final t47 a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class d1g extends c4 {
+    public static final Parcelable.Creator<d1g> CREATOR = new ynd((byte) 6);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-    public d1g(t47 t47Var) {
-        super(20);
-        this.a = t47Var;
+    public d1g(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof d1g)) {
+            return false;
+        }
+        d1g d1gVar = (d1g) obj;
+        if (this.a == d1gVar.a && this.b == d1gVar.b && this.c == d1gVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
     }
 
     @Override
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) this.a.g;
-        Integer num = (Integer) obj;
-        d67 d67Var = (d67) obj2;
-        d67 d67Var2 = (d67) obj3;
-        if (!z) {
-            return;
-        }
-        mif.h(arrayList);
-        arrayList.add(num);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

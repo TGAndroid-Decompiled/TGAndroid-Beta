@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class bqa implements ef6 {
+public interface bqa {
 }

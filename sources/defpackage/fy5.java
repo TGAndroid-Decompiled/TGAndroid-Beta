@@ -1,35 +1,61 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class fy5 implements Runnable {
-    public final byte a;
-    public final gy5 b;
-    public final long c;
-    public final long d;
+import java.util.Iterator;
+public final class fy5 implements Iterable {
+    public static final fy5 d = new fy5(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public fy5(gy5 gy5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = gy5Var;
-        this.c = j;
-        this.d = j2;
+    public fy5(int i, int i2, int i3) {
+        if (i3 != 0) {
+            if (i3 != Integer.MIN_VALUE) {
+                this.a = i;
+                this.b = jbf.a(i, i2, i3);
+                this.c = i3;
+                return;
+            }
+            vi6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
+        }
+        vi6.i("Step must be non-zero.");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof fy5) {
+            if (!isEmpty() || !((fy5) obj).isEmpty()) {
+                fy5 fy5Var = (fy5) obj;
+                if (this.a == fy5Var.a && this.b == fy5Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        if (this.a > this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                gy5 gy5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = gy5Var.i.u;
-                String str = gy5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                cm.f3(new fy5(gy5Var, j, j2, (byte) 1));
-                return;
-            default:
-                gy5 gy5Var2 = this.b;
-                v18.f(gy5Var2.h).k(144, gy5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                return;
-        }
+    public final Iterator iterator() {
+        return new ey5(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

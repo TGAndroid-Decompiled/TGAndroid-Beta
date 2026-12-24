@@ -1,17 +1,21 @@
 package defpackage;
-public final class c3f implements j58 {
-    public static final c3f a = new Object();
 
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class c3f {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(0);
     }
 }

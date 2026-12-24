@@ -1,247 +1,152 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.MotionEvent;
-import android.view.SearchEvent;
-import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityEvent;
-import java.util.ArrayList;
-import java.util.List;
-public final class xp implements Window.Callback {
-    public final Window.Callback a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public final cq e;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.location.Location;
+import android.location.LocationManager;
+import android.os.PowerManager;
+import android.util.Log;
+import java.util.Calendar;
+public final class xp extends yp {
+    public final byte c = 0;
+    public final bq d;
+    public final Object e;
 
-    public xp(cq cqVar, Window.Callback callback) {
-        this.e = cqVar;
-        if (callback != null) {
-            this.a = callback;
-        } else {
-            nn6.k("Window callback may not be null");
-            throw null;
-        }
-    }
-
-    public final void a(Window.Callback callback) {
-        try {
-            this.b = true;
-            callback.onContentChanged();
-        } finally {
-            this.b = false;
-        }
-    }
-
-    public final boolean b(int i, Menu menu) {
-        return this.a.onMenuOpened(i, menu);
-    }
-
-    public final void c(int i, Menu menu) {
-        this.a.onPanelClosed(i, menu);
-    }
-
-    public final void d(List list, Menu menu, int i) {
-        cnd.a(this.a, list, menu, i);
+    public xp(bq bqVar, Context context) {
+        super(bqVar);
+        this.d = bqVar;
+        this.e = (PowerManager) context.getApplicationContext().getSystemService("power");
     }
 
     @Override
-    public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
-        return this.a.dispatchGenericMotionEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        boolean z = this.c;
-        Window.Callback callback = this.a;
-        if (z) {
-            return callback.dispatchKeyEvent(keyEvent);
-        }
-        if (!this.e.i(keyEvent) && !callback.dispatchKeyEvent(keyEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean dispatchKeyShortcutEvent(android.view.KeyEvent r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp.dispatchKeyShortcutEvent(android.view.KeyEvent):boolean");
-    }
-
-    @Override
-    public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        return this.a.dispatchPopulateAccessibilityEvent(accessibilityEvent);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean dispatchTrackballEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTrackballEvent(motionEvent);
-    }
-
-    @Override
-    public final void onActionModeFinished(ActionMode actionMode) {
-        this.a.onActionModeFinished(actionMode);
-    }
-
-    @Override
-    public final void onActionModeStarted(ActionMode actionMode) {
-        this.a.onActionModeStarted(actionMode);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        this.a.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onContentChanged() {
-        if (this.b) {
-            this.a.onContentChanged();
+    public final IntentFilter d() {
+        switch (this.c) {
+            case 0:
+                IntentFilter intentFilter = new IntentFilter();
+                intentFilter.addAction("android.os.action.POWER_SAVE_MODE_CHANGED");
+                return intentFilter;
+            default:
+                IntentFilter intentFilter2 = new IntentFilter();
+                intentFilter2.addAction("android.intent.action.TIME_SET");
+                intentFilter2.addAction("android.intent.action.TIMEZONE_CHANGED");
+                intentFilter2.addAction("android.intent.action.TIME_TICK");
+                return intentFilter2;
         }
     }
 
     @Override
-    public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i == 0 && !(menu instanceof de7)) {
-            return false;
-        }
-        return this.a.onCreatePanelMenu(i, menu);
-    }
-
-    @Override
-    public final View onCreatePanelView(int i) {
-        return this.a.onCreatePanelView(i);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        this.a.onDetachedFromWindow();
-    }
-
-    @Override
-    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
-        return this.a.onMenuItemSelected(i, menuItem);
-    }
-
-    @Override
-    public final boolean onMenuOpened(int i, Menu menu) {
-        gnd p;
-        b(i, menu);
-        if (i == 108 && (p = this.e.p()) != null) {
-            ArrayList arrayList = p.m;
-            if (true != p.l) {
-                p.l = true;
-                if (arrayList.size() > 0) {
-                    arrayList.get(0).getClass();
-                    nhc.g();
-                    return false;
+    public final int e() {
+        Location location;
+        boolean z;
+        long j;
+        Location location2;
+        byte b = this.c;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                if (((PowerManager) obj).isPowerSaveMode()) {
+                    return 2;
                 }
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final void onPanelClosed(int i, Menu menu) {
-        if (this.d) {
-            this.a.onPanelClosed(i, menu);
-            return;
-        }
-        c(i, menu);
-        cq cqVar = this.e;
-        if (i == 108) {
-            gnd p = cqVar.p();
-            if (p != null) {
-                ArrayList arrayList = p.m;
-                if (p.l) {
-                    p.l = false;
-                    if (arrayList.size() > 0) {
-                        arrayList.get(0).getClass();
-                        nhc.g();
+                return 1;
+            default:
+                on9 on9Var = (on9) obj;
+                erb erbVar = (erb) on9Var.d;
+                LocationManager locationManager = (LocationManager) on9Var.c;
+                if (erbVar.a > System.currentTimeMillis()) {
+                    z = erbVar.b;
+                } else {
+                    Context context = (Context) on9Var.b;
+                    Location location3 = null;
+                    if (daf.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                        try {
+                        } catch (Exception e) {
+                            Log.d("TwilightManager", "Failed to get last known location", e);
+                        }
+                        if (locationManager.isProviderEnabled("network")) {
+                            location2 = locationManager.getLastKnownLocation("network");
+                            location = location2;
+                        }
+                        location2 = null;
+                        location = location2;
+                    } else {
+                        location = null;
+                    }
+                    if (daf.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                        try {
+                            if (locationManager.isProviderEnabled("gps")) {
+                                location3 = locationManager.getLastKnownLocation("gps");
+                            }
+                        } catch (Exception e2) {
+                            Log.d("TwilightManager", "Failed to get last known location", e2);
+                        }
+                    }
+                    if (location3 != null && (location == null || location3.getTime() > location.getTime())) {
+                        location = location3;
+                    }
+                    z = false;
+                    if (location != null) {
+                        long currentTimeMillis = System.currentTimeMillis();
+                        sjc sjcVar = sjc.d;
+                        sjc sjcVar2 = sjcVar;
+                        if (sjcVar == null) {
+                            ?? obj2 = new Object();
+                            sjc.d = obj2;
+                            sjcVar2 = obj2;
+                        }
+                        sjc sjcVar3 = sjcVar2;
+                        sjcVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
+                        sjcVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
+                        if (sjcVar3.c) {
+                            z = true;
+                        }
+                        long j2 = sjcVar3.b;
+                        long j3 = sjcVar3.a;
+                        sjcVar3.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
+                        long j4 = sjcVar3.b;
+                        if (j2 != -1 && j3 != -1) {
+                            if (currentTimeMillis > j3) {
+                                j2 = j4;
+                            } else if (currentTimeMillis > j2) {
+                                j2 = j3;
+                            }
+                            j = j2 + 60000;
+                        } else {
+                            j = currentTimeMillis + 43200000;
+                        }
+                        erbVar.b = z;
+                        erbVar.a = j;
+                    } else {
+                        Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
+                        int i = Calendar.getInstance().get(11);
+                        if (i < 6 || i >= 22) {
+                            z = true;
+                        }
                     }
                 }
-            }
-        } else if (i == 0) {
-            bq o = cqVar.o(i);
-            if (o.m) {
-                cqVar.h(o, false);
-            }
+                if (z) {
+                    return 2;
+                }
+                return 1;
         }
     }
 
     @Override
-    public final void onPointerCaptureChanged(boolean z) {
-        dnd.a(this.a, z);
-    }
-
-    @Override
-    public final boolean onPreparePanel(int i, View view, Menu menu) {
-        de7 de7Var;
-        if (menu instanceof de7) {
-            de7Var = (de7) menu;
-        } else {
-            de7Var = null;
-        }
-        if (i == 0 && de7Var == null) {
-            return false;
-        }
-        if (de7Var != null) {
-            de7Var.x = true;
-        }
-        boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (de7Var != null) {
-            de7Var.x = false;
-        }
-        return onPreparePanel;
-    }
-
-    @Override
-    public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        de7 de7Var = this.e.o(0).h;
-        if (de7Var != null) {
-            d(list, de7Var, i);
-        } else {
-            d(list, menu, i);
+    public final void k() {
+        byte b = this.c;
+        bq bqVar = this.d;
+        switch (b) {
+            case 0:
+                bqVar.d(true);
+                return;
+            default:
+                bqVar.d(true);
+                return;
         }
     }
 
-    @Override
-    public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return bnd.a(this.a, searchEvent);
-    }
-
-    @Override
-    public final void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
-        this.a.onWindowAttributesChanged(layoutParams);
-    }
-
-    @Override
-    public final void onWindowFocusChanged(boolean z) {
-        this.a.onWindowFocusChanged(z);
-    }
-
-    @Override
-    public final android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp.onWindowStartingActionMode(android.view.ActionMode$Callback, int):android.view.ActionMode");
-    }
-
-    @Override
-    public final boolean onSearchRequested() {
-        return this.a.onSearchRequested();
-    }
-
-    @Override
-    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
-        return null;
+    public xp(bq bqVar, on9 on9Var) {
+        super(bqVar);
+        this.d = bqVar;
+        this.e = on9Var;
     }
 }

@@ -1,206 +1,164 @@
 package defpackage;
 
-import android.widget.ImageView;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.ImageReceiver;
-public class ei9 extends ImageView {
-    public HashMap a;
-    public bi9 b;
-    public ci9 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Integer h;
-    public boolean n;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public class ei9 extends owc {
+    public final bwa W;
+    public boolean a0;
+    public View b0;
+    public View c0;
 
-    public final void a() {
-        bi9 bi9Var = this.b;
-        if (bi9Var != null) {
-            bi9Var.stop();
-        }
-        ci9 ci9Var = this.c;
-        if (ci9Var != null) {
-            ci9Var.J();
-            this.c = null;
-        }
-        this.b = null;
-        setImageDrawable(null);
+    public ei9(Context context, k0c k0cVar, bwa bwaVar) {
+        super(context, k0cVar);
+        this.W = bwaVar;
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public final boolean b() {
-        bi9 bi9Var = this.b;
-        if (bi9Var != null && bi9Var.m0) {
+    @Override
+    public final void A(int i) {
+        bwa bwaVar = this.W;
+        bwaVar.g("PAGER_TAB_END");
+        bwaVar.s();
+    }
+
+    @Override
+    public final boolean B(MotionEvent motionEvent) {
+        boolean z = this.I;
+        boolean B = super.B(motionEvent);
+        if (z && !this.I && motionEvent != null && motionEvent.getActionMasked() == 2) {
+            View[] viewPages = getViewPages();
+            View view = viewPages[0];
+            View view2 = viewPages[1];
+            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
+                this.b0 = view;
+                this.c0 = view2;
+                bwa bwaVar = this.W;
+                bwaVar.g("PAGER_DRAG_ABORTED");
+                bwaVar.s();
+            }
+        }
+        return B;
+    }
+
+    @Override
+    public final void F(View view, float f) {
+        if (view.getTranslationX() == f) {
+            return;
+        }
+        super.F(view, f);
+        invalidate();
+    }
+
+    public final void L(View view) {
+        this.b0 = null;
+        this.c0 = null;
+        bwa bwaVar = this.W;
+        bwaVar.f("PAGE_BOUND", view, 0, 0, true);
+        if (bwaVar.P == null) {
+            return;
+        }
+        if (bwaVar.e0) {
+            bwaVar.i("page_bound");
+        }
+        RecyclerView h = bwaVar.P.h(view);
+        bwaVar.b(h);
+        bwaVar.P.r(h);
+        bwaVar.s();
+    }
+
+    public final void M(MotionEvent motionEvent) {
+        String str;
+        if (motionEvent != null && motionEvent.getActionMasked() == 0) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            bwa bwaVar = this.W;
+            boolean o = bwaVar.o(x, y);
+            this.a0 = o;
+            if (o) {
+                str = "PAGER_DOWN_COMMON";
+            } else {
+                str = "PAGER_DOWN_PAGE";
+            }
+            bwaVar.g(str);
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int save = canvas.save();
+        float x = view.getX();
+        bwa bwaVar = this.W;
+        canvas.clipRect(x, -bwaVar.getTopBleed(), view.getX() + view.getWidth(), bwaVar.getBottomBleed() + getHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
+    }
+
+    @Override
+    public final boolean g(MotionEvent motionEvent) {
+        if (!this.a0 && this.W.c()) {
             return true;
         }
         return false;
     }
 
-    public final void d() {
-        bi9 bi9Var = this.b;
-        if (bi9Var != null || this.c != null) {
-            this.f = true;
-            if (this.e) {
-                if (bi9Var != null) {
-                    bi9Var.start();
-                }
-                ci9 ci9Var = this.c;
-                if (ci9Var != null) {
-                    ci9Var.v0(false);
-                }
-            }
-        }
-    }
-
-    public final void e(int i, int i2, int i3) {
-        f(i, i2, i3, null);
-    }
-
-    public final void f(int i, int i2, int i3, int[] iArr) {
-        setAnimation(new bi9(i, cm.M(i2), cm.M(i3), false, iArr));
-    }
-
-    public final void g(int r19, int r20, org.telegram.tgnet.TLRPC.Document r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ei9.g(int, int, org.telegram.tgnet.TLRPC$Document):void");
-    }
-
-    public bi9 getAnimatedDrawable() {
-        return this.b;
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.c;
-    }
-
-    public final void h(int i, String str) {
-        HashMap hashMap = this.a;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            this.a = hashMap;
-        }
-        hashMap.put(str, Integer.valueOf(i));
-        bi9 bi9Var = this.b;
-        if (bi9Var != null) {
-            bi9Var.M(i, str);
-        }
-    }
-
-    public final void i() {
-        bi9 bi9Var = this.b;
-        if (bi9Var != null || this.c != null) {
-            this.f = false;
-            if (this.e) {
-                if (bi9Var != null) {
-                    bi9Var.stop();
-                }
-                ci9 ci9Var = this.c;
-                if (ci9Var != null) {
-                    ci9Var.w0();
-                }
-            }
-        }
+    @Override
+    public float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth());
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        ci9 ci9Var = this.c;
-        if (ci9Var != null) {
-            ci9Var.H();
-            if (this.f) {
-                this.c.v0(false);
-            }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        M(motionEvent);
+        if (!this.a0 && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
         }
-        bi9 bi9Var = this.b;
-        if (bi9Var != null) {
-            bi9Var.setCallback(this);
-            if (this.f) {
-                this.b.start();
-            }
-        }
+        return false;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        bi9 bi9Var = this.b;
-        if (bi9Var != null) {
-            bi9Var.stop();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        String str;
+        bwa bwaVar = this.W;
+        if (motionEvent == null) {
+            bwaVar.g("PAGER_CANCEL_NULL");
+            this.a0 = false;
+            return B(null);
         }
-        ci9 ci9Var = this.c;
-        if (ci9Var != null) {
-            ci9Var.J();
-        }
-    }
-
-    public void setAnimation(bi9 bi9Var) {
-        if (this.b == bi9Var) {
-            return;
-        }
-        ci9 ci9Var = this.c;
-        if (ci9Var != null) {
-            ci9Var.J();
-            this.c = null;
-        }
-        this.b = bi9Var;
-        bi9Var.N(this);
-        if (this.d) {
-            this.b.G(1);
-        }
-        HashMap hashMap = this.a;
-        if (hashMap != null) {
-            this.b.d0 = true;
-            for (Map.Entry entry : hashMap.entrySet()) {
-                bi9 bi9Var2 = this.b;
-                Integer num = (Integer) entry.getValue();
-                num.getClass();
-                bi9Var2.s.put((String) entry.getKey(), num);
-                bi9Var2.C();
+        M(motionEvent);
+        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            if (motionEvent.getActionMasked() == 1) {
+                str = "PAGER_UP";
+            } else {
+                str = "PAGER_CANCEL";
             }
-            this.b.j();
+            bwaVar.g(str);
         }
-        this.b.F(true);
-        setImageDrawable(this.b);
-    }
-
-    public void setAutoRepeat(boolean z) {
-        this.d = z;
+        if (this.a0 || !B(motionEvent)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public void setImageResource(int i) {
-        super.setImageResource(i);
-        this.b = null;
+    public final void u() {
+        bwa bwaVar = this.W;
+        bwaVar.g("PAGER_SCROLL_END");
+        bwaVar.s();
     }
 
-    public void setLayerNum(Integer num) {
-        this.h = num;
-        ci9 ci9Var = this.c;
-        if (ci9Var != null) {
-            ci9Var.l0(num.intValue());
-        }
+    @Override
+    public final void v() {
+        this.b0 = null;
+        this.c0 = null;
     }
 
-    public void setOnAnimationEndListener(Runnable runnable) {
-        bi9 bi9Var = this.b;
-        if (bi9Var != null) {
-            bi9Var.v0 = runnable;
-        }
-    }
-
-    public void setOnlyLastFrame(boolean z) {
-        this.n = z;
-    }
-
-    public void setProgress(float f) {
-        bi9 bi9Var = this.b;
-        if (bi9Var != null) {
-            bi9Var.P(true, f);
-        }
-    }
-
-    public void c() {
+    @Override
+    public final void w(boolean z) {
+        this.W.s();
     }
 }

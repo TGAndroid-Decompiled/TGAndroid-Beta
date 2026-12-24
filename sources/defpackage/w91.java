@@ -1,20 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-public final class w91 extends fwa {
-    public final r91 p0;
-    public final x91 q0;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class w91 implements View.OnClickListener {
+    public final byte a;
+    public final ta1 b;
 
-    public w91(x91 x91Var, Context context, r91 r91Var) {
-        super(0, null, context);
-        this.q0 = x91Var;
-        this.p0 = r91Var;
+    public w91(ta1 ta1Var, byte b) {
+        this.a = b;
+        this.b = ta1Var;
     }
 
     @Override
-    public final void a() {
-        aa1 aa1Var = this.q0.n;
-        r91 r91Var = this.p0;
-        aa1Var.b((f91) r91Var.getTag(), r91Var);
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                Long l = (Long) view.getTag();
+                ta1 ta1Var = this.b;
+                ze2 g1 = ta1Var.getMessagesController().g1(l.longValue(), false, null);
+                TLRPC.Chat M0 = ta1Var.getMessagesController().M0(l);
+                ta1Var.M = M0;
+                if (g1 != null) {
+                    syc.l(M0, null, false, null, ta1Var.getParentActivity(), ta1Var, ta1Var.getAccountInstance());
+                    return;
+                }
+                ta1Var.N = l;
+                ta1Var.getMessagesController().g3(0, l.longValue(), true);
+                return;
+            default:
+                ta1.k0(this.b);
+                return;
+        }
     }
 }

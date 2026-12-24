@@ -1,34 +1,55 @@
 package defpackage;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class x25 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public final class x25 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public final RectF c;
+    public final boolean d;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (matcher.find()) {
-            try {
-                String group = matcher.group(1);
-                String str2 = ovc.a;
-                int parseInt = Integer.parseInt(group, 16);
-                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-                if (parseInt > 0 || parseInt2 > 0) {
-                    this.a = parseInt;
-                    this.b = parseInt2;
-                    return true;
-                }
-                return false;
-            } catch (NumberFormatException unused) {
-                return false;
-            }
-        }
-        return false;
+    public x25(int i, boolean z) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.d = z;
+        textPaint.setTypeface(bm.r1("fonts/rmono.ttf"));
+        textPaint.setTextSize(bm.M(13.0f));
+        textPaint.setColor(i);
+        paint.setColor(p0c.p1(0.08f, i));
     }
 
-    public final void b(defpackage.es7 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x25.b(es7):void");
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.a;
+        float measureText = textPaint.measureText(charSequence, i, i2);
+        float f2 = (i3 + i5) / 2.0f;
+        RectF rectF = this.c;
+        rectF.set(f, f2 - bm.M(9.5f), f + measureText + bm.M(8.0f), bm.M(9.5f) + f2);
+        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), this.b);
+        if (this.d) {
+            int color = textPaint.getColor();
+            int p1 = p0c.p1(0.0f, color);
+            float M = f + bm.M(4.0f);
+            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, p1, p1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
+        }
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        canvas.drawText(charSequence, i, i2, f + bm.M(4.0f), xu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
+        textPaint.setShader(null);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return bm.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

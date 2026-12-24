@@ -1,46 +1,99 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class eu3 implements rkc {
-    public final byte[] a = new byte[4096];
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.messenger.ImageReceiver;
+public abstract class eu3 {
+    public static final Rect a = new Rect();
 
-    @Override
-    public final void b(jd8 jd8Var, int i, int i2) {
-        jd8Var.O(i);
+    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
+        float O = f3 / bm.O(72.0f);
+        d(drawable, bm.O(9.66f) + (f - bm.O(36.0f)), bm.O(4.66f) + (f2 - bm.O(36.0f)), 53);
+        canvas.save();
+        canvas.scale(O, O, f, f2);
+        drawable.draw(canvas);
+        canvas.restore();
     }
 
-    @Override
-    public final int c(ab3 ab3Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = ab3Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read == -1) {
-            if (z) {
-                return -1;
+    public static void b(Canvas canvas, Drawable drawable, float f) {
+        if (drawable != null && f != 0.0f) {
+            if (f == 1.0f) {
+                drawable.draw(canvas);
+                return;
             }
-            throw new EOFException();
+            canvas.save();
+            canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+            drawable.draw(canvas);
+            canvas.restore();
         }
-        return read;
     }
 
-    @Override
-    public final void e(int i, jd8 jd8Var) {
-        cyb.d(this, jd8Var, i);
+    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
+        int round;
+        int round2;
+        int i4 = i3 & 7;
+        if (i4 != 3) {
+            if (i4 != 5) {
+                round = Math.round(f - (i / 2.0f));
+            } else {
+                round = Math.round(f - i);
+            }
+        } else {
+            round = Math.round(f);
+        }
+        int i5 = i3 & 112;
+        if (i5 != 48) {
+            if (i5 != 80) {
+                round2 = Math.round(f2 - (i2 / 2.0f));
+            } else {
+                round2 = Math.round(f2 - i2);
+            }
+        } else {
+            round2 = Math.round(f2);
+        }
+        rect.set(round, round2, i + round, i2 + round2);
     }
 
-    @Override
-    public final int f(ab3 ab3Var, int i, boolean z) {
-        return c(ab3Var, i, z);
+    public static void d(Drawable drawable, float f, float f2, int i) {
+        if (drawable == null) {
+            return;
+        }
+        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
     }
 
-    @Override
-    public final void d(long j) {
+    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
+        if (drawable != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, i3);
+            drawable.setBounds(rect);
+        }
     }
 
-    @Override
-    public final void g(ew4 ew4Var) {
+    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
+        if (imageReceiver != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, 17);
+            imageReceiver.h0(rect);
+        }
     }
 
-    @Override
-    public final void a(long j, int i, int i2, int i3, qkc qkcVar) {
+    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
+        Rect rect = a;
+        if (drawable.getPadding(rect)) {
+            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
+        } else {
+            drawable.setBounds(i, i2, i3, i4);
+        }
+    }
+
+    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
+        Rect rect2 = a;
+        if (ninePatchDrawable.getPadding(rect2)) {
+            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
+        } else {
+            ninePatchDrawable.setBounds(rect);
+        }
     }
 }

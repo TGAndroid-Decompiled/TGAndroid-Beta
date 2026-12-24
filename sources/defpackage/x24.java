@@ -1,104 +1,39 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-import java.lang.reflect.Field;
-public final class x24 extends PopupWindow {
-    public static Field f;
-    public static final g8 g = new Object();
-    public ViewTreeObserver.OnScrollChangedListener a;
-    public ViewTreeObserver b;
-    public final w24 c;
-    public boolean d;
-    public final int e;
+import androidx.recyclerview.widget.RecyclerView;
+public final class x24 extends jc5 {
+    public final n54 Q;
 
-    public x24(w24 w24Var) {
-        super(w24Var);
-        float f2;
-        if (cm.R1()) {
-            f2 = 40.0f;
-        } else {
-            f2 = 32.0f;
-        }
-        this.e = cm.M(f2);
-        this.c = w24Var;
-        setOutsideTouchable(true);
-        setClippingEnabled(true);
-        setInputMethodMode(2);
-        setSoftInputMode(0);
-        w24Var.setFocusableInTouchMode(true);
-        w24Var.setOnKeyListener(new y6(this, (byte) 3));
-    }
-
-    public final void a(View view) {
-        ViewTreeObserver viewTreeObserver;
-        if (this.a != null) {
-            if (view.getWindowToken() != null) {
-                viewTreeObserver = view.getViewTreeObserver();
-            } else {
-                viewTreeObserver = null;
-            }
-            ViewTreeObserver viewTreeObserver2 = this.b;
-            if (viewTreeObserver != viewTreeObserver2) {
-                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                    this.b.removeOnScrollChangedListener(this.a);
-                }
-                this.b = viewTreeObserver;
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.addOnScrollChangedListener(this.a);
-                }
-            }
-        }
+    public x24(n54 n54Var) {
+        super(5);
+        this.Q = n54Var;
     }
 
     @Override
-    public final void dismiss() {
-        ViewTreeObserver viewTreeObserver;
-        setFocusable(false);
-        try {
-            super.dismiss();
-        } catch (Exception unused) {
+    public final int n0(int i, yj2 yj2Var, zi9 zi9Var) {
+        int n0 = super.n0(i, yj2Var, zi9Var);
+        n54 n54Var = this.Q;
+        if (n0 != 0 && n54Var.E0.getScrollState() == 1) {
+            n54Var.Y1 = false;
+            n54Var.Y();
         }
-        if (this.a != null && (viewTreeObserver = this.b) != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.b.removeOnScrollChangedListener(this.a);
-            }
-            this.b = null;
+        if (n54Var.U0 == null) {
+            h34 h34Var = new h34(n54Var, n54Var.d1, n54Var.u1.a(), n54Var.u1.f(), (byte) 0);
+            n54Var.U0 = h34Var;
+            h34Var.a();
         }
+        n54Var.U0.b();
+        return n0;
     }
 
     @Override
-    public final void showAsDropDown(View view, int i, int i2) {
+    public final void u0(RecyclerView recyclerView, zi9 zi9Var, int i) {
         try {
-            super.showAsDropDown(view, i, i2);
-            a(view);
+            ec6 ec6Var = new ec6(recyclerView.getContext(), 2);
+            ec6Var.a = i;
+            v0(ec6Var);
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
         }
-    }
-
-    @Override
-    public final void showAtLocation(View view, int i, int i2, int i3) {
-        ViewTreeObserver viewTreeObserver;
-        super.showAtLocation(view, i, i2, i3);
-        if (this.a != null && (viewTreeObserver = this.b) != null) {
-            if (viewTreeObserver.isAlive()) {
-                this.b.removeOnScrollChangedListener(this.a);
-            }
-            this.b = null;
-        }
-    }
-
-    @Override
-    public final void update(View view, int i, int i2, int i3, int i4) {
-        super.update(view, i, i2, i3, i4);
-        a(view);
-    }
-
-    @Override
-    public final void update(View view, int i, int i2) {
-        super.update(view, i, i2);
-        a(view);
     }
 }

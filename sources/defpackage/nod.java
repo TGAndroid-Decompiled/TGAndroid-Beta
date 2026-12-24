@@ -1,3 +1,5 @@
 package defpackage;
-public enum nod extends pod {
+
+import android.os.IInterface;
+public interface nod extends IInterface {
 }

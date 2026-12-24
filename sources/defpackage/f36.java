@@ -1,36 +1,29 @@
 package defpackage;
-public final class f36 extends bx5 {
-    public final String b;
-    public final String c;
-    public final String d;
 
-    public f36(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
+import android.content.DialogInterface;
+public final class f36 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final j36 b;
+    public final boolean c;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && f36.class == obj.getClass()) {
-                f36 f36Var = (f36) obj;
-                if (this.c.equals(f36Var.c) && this.b.equals(f36Var.b) && this.d.equals(f36Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.d.hashCode() + xv2.k(xv2.k(527, 31, this.b), 31, this.c);
+    public f36(j36 j36Var, boolean z, byte b) {
+        this.a = b;
+        this.b = j36Var;
+        this.c = z;
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = this.c;
+        j36 j36Var = this.b;
+        switch (b) {
+            case 0:
+                j36.A0(j36Var.getContext(), j36Var.j1, j36Var.o1, z);
+                return;
+            default:
+                j36.A0(j36Var.getContext(), j36Var.j1, j36Var.o1, z);
+                return;
+        }
     }
 }

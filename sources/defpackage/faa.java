@@ -1,51 +1,31 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.Map;
-public final class faa implements jaa {
-    public final pp a;
-    public boolean b;
-    public Bundle c;
-    public final bzb d;
+import java.util.ArrayList;
+public final class faa extends eaa {
+    public final ArrayList j;
 
-    public faa(pp ppVar, n2d n2dVar) {
-        ppVar.getClass();
-        this.a = ppVar;
-        this.d = new bzb(new qk4(n2dVar, (byte) 3));
-    }
-
-    public final void a() {
-        if (!this.b) {
-            Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-            Bundle bundle = new Bundle();
-            Bundle bundle2 = this.c;
-            if (bundle2 != null) {
-                bundle.putAll(bundle2);
-            }
-            if (c != null) {
-                bundle.putAll(c);
-            }
-            this.c = bundle;
-            this.b = true;
-            gaa gaaVar = (gaa) this.d.getValue();
-        }
+    public faa(od9 od9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(od9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        for (Map.Entry entry : ((gaa) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((daa) entry.getValue()).e.c();
-            if (!j36.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
+    public final jaa a() {
+        return new faa(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override
+    public final od9 i(rm9 rm9Var, long j) {
+        return (od9) this.j.get((int) (j - this.d));
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
     }
 }

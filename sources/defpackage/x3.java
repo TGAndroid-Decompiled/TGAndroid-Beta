@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class x3 extends tbe {
+public final class x3 extends o4e {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;

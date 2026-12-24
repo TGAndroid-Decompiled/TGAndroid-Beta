@@ -1,33 +1,17 @@
 package defpackage;
-public final class bxf extends v4g {
-    private static final bxf zzb;
-    private int zzd;
-    private int zze;
+public abstract class bxf {
+    public static zhf a;
 
-    static {
-        ?? v4gVar = new v4g();
-        zzb = v4gVar;
-        v4g.e(bxf.class, v4gVar);
-    }
-
-    @Override
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new u4g(zzb);
-                }
-                return new v4g();
+    public static synchronized jwf a(mvf mvfVar) {
+        jwf jwfVar;
+        synchronized (bxf.class) {
+            zhf zhfVar = a;
+            if (zhfVar == null) {
+                zhfVar = new zhf((byte) 3);
+                a = zhfVar;
             }
-            return new s6g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", e4g.s});
+            jwfVar = (jwf) zhfVar.c(mvfVar);
         }
-        return (byte) 1;
+        return jwfVar;
     }
 }

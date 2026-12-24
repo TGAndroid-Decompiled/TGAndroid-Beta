@@ -1,73 +1,143 @@
 package defpackage;
-public class ex2 implements sfa {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final long f;
-    public final boolean g;
-    public final boolean h;
 
-    public ex2(long j, long j2, int i, int i2, boolean z, boolean z2) {
-        this.a = j;
-        this.b = j2;
-        this.c = i2 == -1 ? 1 : i2;
-        this.e = i;
-        this.g = z;
-        this.h = z2;
-        if (j == -1) {
-            this.d = -1L;
-            this.f = -9223372036854775807L;
+import android.accounts.Account;
+import android.accounts.AccountManager;
+import android.provider.ContactsContract;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class ex2 implements Runnable {
+    public final byte a;
+    public final yx2 b;
+
+    public ex2(yx2 yx2Var, byte b) {
+        this.a = b;
+        this.b = yx2Var;
+    }
+
+    private final void a() {
+        yx2 yx2Var = this.b;
+        if (yx2Var.f0.isEmpty() && !yx2Var.h) {
+            yx2Var.A(0L, true);
             return;
         }
-        long j3 = j - j2;
-        this.d = j3;
-        this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
+        synchronized (yx2Var.c) {
+            yx2Var.b = false;
+        }
+    }
+
+    private final void b() {
+        yx2 yx2Var = this.b;
+        synchronized (yx2Var.c) {
+            yx2Var.b = false;
+        }
+        yx2Var.getNotificationCenter().k(xw7.N, new Object[0]);
     }
 
     @Override
-    public final boolean c() {
-        if (this.d == -1 && !this.g) {
-            return false;
+    public final void run() {
+        TLRPC.User f;
+        switch (this.a) {
+            case 0:
+                yx2 yx2Var = this.b;
+                AccountManager accountManager = AccountManager.get(a.b);
+                try {
+                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
+                    for (int i = 0; i < accountsByType.length; i++) {
+                        Account account = accountsByType[i];
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < 4) {
+                                if (znc.h(i2).f() != null) {
+                                    if (account.name.equals("" + f.id)) {
+                                        if (i2 == yx2Var.currentAccount) {
+                                            yx2Var.a = account;
+                                        }
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                try {
+                                    accountManager.removeAccount(accountsByType[i], null, null);
+                                } catch (Exception unused) {
+                                }
+                            }
+                        }
+                    }
+                } catch (Throwable unused2) {
+                }
+                if (yx2Var.getUserConfig().o()) {
+                    synchronized (yx2Var.c) {
+                        if (!yx2Var.b) {
+                            yx2Var.b = true;
+                            Utilities.d.b(new ex2(yx2Var, (byte) 5));
+                        }
+                    }
+                    if (yx2Var.a == null) {
+                        try {
+                            Account account2 = new Account("" + yx2Var.getUserConfig().e(), "org.telegram.messenger");
+                            yx2Var.a = account2;
+                            accountManager.addAccountExplicitly(account2, "", null);
+                            return;
+                        } catch (Exception unused3) {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                yx2 yx2Var2 = this.b;
+                if (l21.a) {
+                    zf4.b("force import contacts");
+                }
+                yx2Var2.F(new HashMap(), true, true, true, true, false, false);
+                return;
+            case 2:
+                this.b.A(0L, false);
+                return;
+            case 3:
+                yx2 yx2Var3 = this.b;
+                if (yx2Var3.e()) {
+                    if (l21.a) {
+                        zf4.b("detected contacts change");
+                    }
+                    yx2Var3.F(yx2.q(yx2Var3.Z), true, false, true, false, true, false);
+                    return;
+                }
+                return;
+            case 4:
+                yx2 yx2Var4 = this.b;
+                yx2Var4.s = false;
+                yx2Var4.n0 = 0;
+                return;
+            case 5:
+                a();
+                return;
+            case 6:
+                yx2 yx2Var5 = this.b;
+                try {
+                    if (yx2.w()) {
+                        a.b.getContentResolver().registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, new wx2(yx2Var5));
+                        return;
+                    }
+                    return;
+                } catch (Throwable unused4) {
+                    return;
+                }
+            case 7:
+                b();
+                return;
+            case 8:
+                en7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.b(new em7(messagesStorage, true, (byte) 0));
+                return;
+            default:
+                yx2 yx2Var6 = this.b;
+                yx2Var6.n = true;
+                yx2Var6.getNotificationCenter().k(25, new Object[0]);
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean e() {
-        return this.h;
-    }
-
-    @Override
-    public rfa f(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-        long j3 = this.b;
-        if (i == 0 && !this.g) {
-            ufa ufaVar = new ufa(0L, j3);
-            return new rfa(ufaVar, ufaVar);
-        }
-        int i2 = this.e;
-        long j4 = this.c;
-        long j5 = (((i2 * j) / 8000000) / j4) * j4;
-        if (i != 0) {
-            j5 = Math.min(j5, j2 - j4);
-        }
-        long max = Math.max(j5, 0L) + j3;
-        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
-        ufa ufaVar2 = new ufa(max2, max);
-        if (i != 0 && max2 < j) {
-            long j6 = max + j4;
-            if (j6 < this.a) {
-                return new rfa(ufaVar2, new ufa(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
-            }
-        }
-        return new rfa(ufaVar2, ufaVar2);
-    }
-
-    @Override
-    public long h() {
-        return this.f;
     }
 }

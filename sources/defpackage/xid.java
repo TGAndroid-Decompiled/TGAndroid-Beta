@@ -1,36 +1,30 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xid implements yvc {
-    public final byte a;
-    public final Object b;
-    public final TLObject c;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class xid extends Binder implements IInterface {
+    public xid(String str) {
+        attachInterface(this, str);
+    }
 
-    public xid(Object obj, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = tLObject;
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        }
+        return a(i, parcel, parcel2, i2);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLObject tLObject = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                fjd fjdVar = (fjd) obj2;
-                fjdVar.getClass();
-                cm.f3(new i4d(fjdVar, (ejd) tLObject, (Bitmap) obj, (byte) 17));
-                return;
-            default:
-                TLRPC.Message message = (TLRPC.Message) tLObject;
-                ep7 messagesController = ((jw1) obj2).a.getMessagesController();
-                long n = gl3.n(message.peer_id);
-                messagesController.t(message.id, -1, n, (String) obj, true);
-                return;
-        }
+    public final IBinder asBinder() {
+        return this;
     }
 }

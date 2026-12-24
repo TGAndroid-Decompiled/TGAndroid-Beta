@@ -1,33 +1,100 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.PhotoViewer;
-public final class fq8 implements t95, in0 {
-    public final xn0 a;
-    public final PhotoViewer b;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+public final class fq8 implements Parcelable {
+    public static final Parcelable.Creator<fq8> CREATOR = new w47((byte) 9);
+    public final int a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final long e;
+    public final int f;
+    public final CharSequence h;
+    public final long n;
+    public final List r;
+    public final long s;
+    public final Bundle w;
+    public PlaybackState x;
 
-    public fq8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new xn0(photoViewer.f0, photoViewer.i0, 0, false);
+    public fq8(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readLong();
+        this.d = parcel.readFloat();
+        this.n = parcel.readLong();
+        this.c = parcel.readLong();
+        this.e = parcel.readLong();
+        this.h = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        List createTypedArrayList = parcel.createTypedArrayList(eq8.CREATOR);
+        if (createTypedArrayList == null) {
+            jv5 jv5Var = lv5.b;
+            createTypedArrayList = gk9.e;
+        }
+        this.r = createTypedArrayList;
+        this.s = parcel.readLong();
+        this.w = parcel.readBundle(a57.class.getClassLoader());
+        this.f = parcel.readInt();
     }
 
     @Override
-    public final hn0 b() {
-        hn0 hn0Var = new hn0(this, this, this);
-        this.b.d0.add(hn0Var);
-        return hn0Var;
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PlaybackState {state=");
+        sb.append(this.a);
+        sb.append(", position=");
+        sb.append(this.b);
+        sb.append(", buffered position=");
+        sb.append(this.c);
+        sb.append(", speed=");
+        sb.append(this.d);
+        sb.append(", updated=");
+        sb.append(this.n);
+        sb.append(", actions=");
+        sb.append(this.e);
+        sb.append(", error code=");
+        sb.append(this.f);
+        sb.append(", error message=");
+        sb.append(this.h);
+        sb.append(", custom actions=");
+        sb.append(this.r);
+        sb.append(", active item id=");
+        return j47.p(sb, this.s, "}");
     }
 
     @Override
-    public final void t(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.P(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeLong(this.b);
+        parcel.writeFloat(this.d);
+        parcel.writeLong(this.n);
+        parcel.writeLong(this.c);
+        parcel.writeLong(this.e);
+        TextUtils.writeToParcel(this.h, parcel, i);
+        parcel.writeTypedList(this.r);
+        parcel.writeLong(this.s);
+        parcel.writeBundle(this.w);
+        parcel.writeInt(this.f);
     }
 
-    @Override
-    public final void c(hn0 hn0Var) {
+    public fq8(int i, long j, long j2, float f, long j3, int i2, CharSequence charSequence, long j4, ArrayList arrayList, long j5, Bundle bundle) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = f;
+        this.e = j3;
+        this.f = i2;
+        this.h = charSequence;
+        this.n = j4;
+        this.r = new ArrayList(arrayList);
+        this.s = j5;
+        this.w = bundle;
     }
 }

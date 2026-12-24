@@ -1,18 +1,12 @@
 package defpackage;
-public enum vr7 implements lc9 {
-    UNKNOWN(0),
-    DATA_MESSAGE(1),
-    TOPIC(2),
-    DISPLAY_NOTIFICATION(3);
-    
-    public final byte a;
+public final class vr7 {
+    public final int a;
+    public final byte b;
+    public final int c;
 
-    vr7(int i) {
+    public vr7(int i, int i2, int i3) {
         this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+        this.b = i2;
+        this.c = i3;
     }
 }

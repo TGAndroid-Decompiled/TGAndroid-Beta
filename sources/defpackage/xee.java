@@ -1,32 +1,17 @@
 package defpackage;
-public final class xee implements pge {
-    public pge[] a;
+public final class xee implements m08 {
+    public static final xee a = new Object();
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (pge pgeVar : this.a) {
-            if (pgeVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
     }
 
     @Override
-    public final fke zzb(Class cls) {
-        pge[] pgeVarArr;
-        String str;
-        for (pge pgeVar : this.a) {
-            if (pgeVar.zza(cls)) {
-                return pgeVar.zzb(cls);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+        throw new ClassCastException();
     }
 }

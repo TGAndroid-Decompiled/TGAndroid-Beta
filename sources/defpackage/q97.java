@@ -1,63 +1,65 @@
 package defpackage;
 
-import android.os.RemoteException;
-public final class q97 implements Runnable {
-    public final byte a;
-    public final w97 b;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
+public final class q97 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, ia7 {
+    public p97 a;
+    public ee b;
+    public re6 c;
 
-    public q97(w97 w97Var, byte b) {
-        this.a = b;
-        this.b = w97Var;
+    @Override
+    public final void g(p97 p97Var, boolean z) {
+        ee eeVar;
+        if ((z || p97Var == this.a) && (eeVar = this.b) != null) {
+            eeVar.dismiss();
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        w97 w97Var = this.b;
-        switch (b) {
-            case 0:
-                w97Var.getClass();
-                return;
-            case 1:
-                synchronized (w97Var.a) {
-                    if (!w97Var.v) {
-                        final ira R0 = w97Var.t.R0();
-                        if (!w97Var.c.hasMessages(1)) {
-                            ira iraVar = w97Var.s.c;
-                            qv8 qv8Var = R0.a;
-                            int i = qv8Var.b;
-                            qv8 qv8Var2 = iraVar.a;
-                            if (i == qv8Var2.b && qv8Var.e == qv8Var2.e && qv8Var.h == qv8Var2.h && qv8Var.i == qv8Var2.i) {
-                                p97 p97Var = w97Var.g.b;
-                                uz5 P = p97Var.P();
-                                for (int i2 = 0; i2 < P.size(); i2++) {
-                                    final v87 v87Var = (v87) P.get(i2);
-                                    p97Var.H0();
-                                    qw2 qw2Var = (qw2) ((rt) p97Var.c).get(v87Var);
-                                    final boolean d0 = p97Var.d0(v87Var, 16);
-                                    final boolean d02 = p97Var.d0(v87Var, 17);
-                                    w97Var.c(v87Var, new v97() {
-                                        @Override
-                                        public final void f(u87 u87Var, int i3) {
-                                            u87Var.j(i3, ira.this, d0, d02, v87Var.c);
-                                        }
-                                    });
-                                }
-                                try {
-                                    w97Var.h.l.j(0, R0, true, true, 0);
-                                } catch (RemoteException e) {
-                                    v0e.e("MediaSessionImpl", "Exception in using media1 API", e);
-                                }
-                            }
-                        }
-                        w97Var.r();
-                        return;
-                    }
-                    return;
-                }
-            default:
-                w97Var.r();
-                return;
+    public final boolean g0(p97 p97Var) {
+        return false;
+    }
+
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        p97 p97Var = this.a;
+        re6 re6Var = this.c;
+        qe6 qe6Var = re6Var.f;
+        if (qe6Var == null) {
+            qe6Var = new qe6(re6Var);
+            re6Var.f = qe6Var;
         }
+        p97Var.q(qe6Var.getItem(i), null, 0);
+    }
+
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        this.c.g(this.a, true);
+    }
+
+    @Override
+    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+        Window window;
+        View decorView;
+        KeyEvent.DispatcherState keyDispatcherState;
+        View decorView2;
+        KeyEvent.DispatcherState keyDispatcherState2;
+        p97 p97Var = this.a;
+        if (i == 82 || i == 4) {
+            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+                Window window2 = this.b.getWindow();
+                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
+                    keyDispatcherState2.startTracking(keyEvent, this);
+                    return true;
+                }
+            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
+                p97Var.c(true);
+                dialogInterface.dismiss();
+                return true;
+            }
+        }
+        return p97Var.performShortcut(i, keyEvent, 0);
     }
 }

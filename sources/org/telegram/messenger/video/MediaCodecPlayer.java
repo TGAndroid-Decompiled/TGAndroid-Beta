@@ -52,7 +52,7 @@ public class MediaCodecPlayer {
             createDecoderByType.start();
             return;
         }
-        nn6.k("No video track found in file.");
+        vi6.i("No video track found in file.");
         throw null;
     }
 

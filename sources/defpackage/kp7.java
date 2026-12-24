@@ -1,35 +1,61 @@
 package defpackage;
-public final class kp7 implements Runnable {
-    public final byte a;
-    public final sr7 b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final long h;
 
-    public kp7(sr7 sr7Var, int i, int i2, int i3, int i4, long j) {
-        this.a = (byte) 1;
-        this.b = sr7Var;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.h = j;
+import j$.util.Objects;
+public final class kp7 implements nn7 {
+    public final float a;
+    public final jp7 b;
+    public final jp7 c;
+
+    public kp7(float f, jp7 jp7Var, jp7 jp7Var2) {
+        this.a = f;
+        this.b = jp7Var;
+        this.c = jp7Var2;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kp7.run():void");
+    public final is4 a() {
+        return null;
     }
 
-    public kp7(sr7 sr7Var, long j, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.b = sr7Var;
-        this.h = j;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kp7)) {
+            return false;
+        }
+        kp7 kp7Var = (kp7) obj;
+        if (Float.compare(this.a, kp7Var.a) != 0 || !Objects.equals(this.b, kp7Var.b) || !Objects.equals(this.c, kp7Var.c)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
+        int i2 = 0;
+        jp7 jp7Var = this.b;
+        if (jp7Var != null) {
+            i = jp7Var.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = (floatToIntBits + i) * 31;
+        jp7 jp7Var2 = this.c;
+        if (jp7Var2 != null) {
+            i2 = jp7Var2.hashCode();
+        }
+        return i3 + i2;
+    }
+
+    public final String toString() {
+        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
+    }
+
+    @Override
+    public final void b(v07 v07Var) {
     }
 }

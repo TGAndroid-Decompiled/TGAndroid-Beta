@@ -1,50 +1,17 @@
 package defpackage;
+public final class qbe implements m08 {
+    public static final qbe a = new Object();
 
-import j$.util.Objects;
-public final class qbe extends z7e {
-    public static final qbe w = new qbe(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public qbe(int i, Object[] objArr) {
-        super((byte) 4);
-        this.r = objArr;
-        this.s = i;
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final Object get(int i) {
-        irf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

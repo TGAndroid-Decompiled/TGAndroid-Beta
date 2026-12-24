@@ -1,40 +1,51 @@
 package defpackage;
-public final class nla implements Runnable {
-    public final byte a;
-    public final wla b;
 
-    public nla(wla wlaVar, byte b) {
-        this.a = b;
-        this.b = wlaVar;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class nla extends c4 {
+    public static final Parcelable.Creator<nla> CREATOR = new u8e((byte) 4);
+    public final u07 a;
+    public String b;
+    public final JSONObject c;
+
+    public nla(u07 u07Var, JSONObject jSONObject) {
+        this.a = u07Var;
+        this.c = jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof nla)) {
+            return false;
+        }
+        nla nlaVar = (nla) obj;
+        if (!a46.a(this.c, nlaVar.c)) {
+            return false;
+        }
+        return o9f.a(this.a, nlaVar.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wla wlaVar = this.b;
-        switch (b) {
-            case 0:
-                wlaVar.V0(false);
-                return;
-            case 1:
-                wlaVar.V0(true);
-                return;
-            case 2:
-                pcb pcbVar = new pcb(wlaVar.getContext(), wlaVar.S1, wlaVar.T1, wlaVar.K0, null);
-                long j = wlaVar.W1.id;
-                String str = wlaVar.Z1;
-                pcbVar.p3 = true;
-                afb.v(pcbVar.a, false).H(j, new tv9(pcbVar, str, (byte) 12));
-                return;
-            case 3:
-                v00.W0(wlaVar.K0, wlaVar.getContext(), wlaVar.W1);
-                return;
-            case 4:
-                new vgb(wlaVar.getContext(), wlaVar.K0).show();
-                return;
-            default:
-                wlaVar.dismiss();
-                return;
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.c;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
         }
+        this.b = jSONObject;
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 2, this.a, i);
+        ucf.l(parcel, 3, this.b);
+        ucf.s(parcel, r);
     }
 }

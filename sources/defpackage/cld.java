@@ -1,15 +1,10 @@
 package defpackage;
-public final class cld implements Comparable {
-    public final int a;
-    public final ykd b;
 
-    public cld(int i, ykd ykdVar) {
-        this.a = i;
-        this.b = ykdVar;
-    }
+import android.os.Bundle;
+public interface cld {
+    void c(kv2 kv2Var);
 
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.a, ((cld) obj).a);
-    }
+    void n(int i);
+
+    void o(Bundle bundle);
 }

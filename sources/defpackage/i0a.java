@@ -1,212 +1,172 @@
 package defpackage;
 
-import android.content.Intent;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class i0a extends yz9 {
-    public static Paint j0;
-    public final TL_iv.pageBlockMap c0;
-    public final ImageReceiver d0;
-    public final int e0;
-    public final int f0;
-    public final int g0;
-    public boolean h0;
-    public Drawable i0;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+public final class i0a {
+    public static final float[] n = {-1.0f, -1.0f, 0.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
+    public final short a;
+    public final FloatBuffer d;
+    public final HandlerThread e;
+    public int i;
+    public int j;
+    public SurfaceTexture k;
+    public Surface l;
+    public boolean m;
+    public final Object b = new Object();
+    public final float[] c = new float[16];
+    public EGLDisplay f = EGL14.EGL_NO_DISPLAY;
+    public EGLContext g = EGL14.EGL_NO_CONTEXT;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
 
-    public i0a(d1a d1aVar, Rect rect, int i, TL_iv.pageBlockMap pageblockmap) {
-        super(d1aVar, rect, i);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.d0 = imageReceiver;
-        this.c0 = pageblockmap;
-        imageReceiver.C1 = true;
-        int i2 = pageblockmap.w;
-        i2 = i2 <= 0 ? 100 : i2;
-        int i3 = pageblockmap.h;
-        int i4 = i3 > 0 ? i3 : 100;
-        int i5 = this.c;
-        int max = (int) ((i5 / Math.max(1, i2)) * i4);
-        Point point = cm.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i5 = (int) ((max2 / Math.max(1, i4)) * i2);
-            max = max2;
+    public i0a(Surface surface, int i) {
+        this.a = i;
+        FloatBuffer asFloatBuffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asFloatBuffer();
+        this.d = asFloatBuffer;
+        asFloatBuffer.put(n).position(0);
+        HandlerThread handlerThread = new HandlerThread("RoundVideoTranscoderFrames");
+        this.e = handlerThread;
+        handlerThread.start();
+        try {
+            c(surface);
+            this.i = b();
+            int[] iArr = new int[1];
+            GLES20.glGenTextures(1, iArr, 0);
+            int i2 = iArr[0];
+            this.j = i2;
+            GLES20.glBindTexture(36197, i2);
+            GLES20.glTexParameteri(36197, 10241, 9729);
+            GLES20.glTexParameteri(36197, 10240, 9729);
+            GLES20.glTexParameteri(36197, 10242, 33071);
+            GLES20.glTexParameteri(36197, 10243, 33071);
+            SurfaceTexture surfaceTexture = new SurfaceTexture(this.j);
+            this.k = surfaceTexture;
+            surfaceTexture.setOnFrameAvailableListener(new ac1(this, (byte) 2), new Handler(handlerThread.getLooper()));
+            this.l = new Surface(this.k);
+        } catch (RuntimeException e) {
+            d();
+            throw e;
         }
-        this.e0 = i5;
-        this.f0 = max;
-        float f = i5;
-        float f2 = max;
-        imageReceiver.h0(0.0f, 0.0f, f, f2);
-        d1a d1aVar2 = this.a;
-        if (pageblockmap.geo == null) {
+    }
+
+    public static int a(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
+        }
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        GLES20.glDeleteShader(glCreateShader);
+        cub.b(o40.j("Unable to compile shader: ", glGetShaderInfoLog));
+        return 0;
+    }
+
+    public static int b() {
+        int a = a(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * aTextureCoord).xy;\n}\n");
+        int a2 = a(35632, "#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, a);
+        GLES20.glAttachShader(glCreateProgram, a2);
+        GLES20.glLinkProgram(glCreateProgram);
+        GLES20.glDeleteShader(a);
+        GLES20.glDeleteShader(a2);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateProgram;
+        }
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        cub.b(o40.j("Unable to link program: ", glGetProgramInfoLog));
+        return 0;
+    }
+
+    public final void c(Surface surface) {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        this.f = eglGetDisplay;
+        int[] iArr = new int[2];
+        if (eglGetDisplay != EGL14.EGL_NO_DISPLAY && EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            int[] iArr2 = new int[1];
+            if (EGL14.eglChooseConfig(this.f, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, 12610, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
+                EGLContext eglCreateContext = EGL14.eglCreateContext(this.f, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
+                this.g = eglCreateContext;
+                if (eglCreateContext != EGL14.EGL_NO_CONTEXT) {
+                    EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.f, eGLConfigArr[0], surface, new int[]{12344}, 0);
+                    this.h = eglCreateWindowSurface;
+                    if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
+                        if (EGL14.eglMakeCurrent(this.f, eglCreateWindowSurface, eglCreateWindowSurface, this.g)) {
+                            return;
+                        }
+                        cub.b("Unable to make EGL context current");
+                        return;
+                    }
+                    cub.b("Unable to create EGL surface");
+                    return;
+                }
+                cub.b("Unable to create EGL context");
+                return;
+            }
+            cub.b("Unable to choose EGL config");
             return;
         }
-        int i6 = d1aVar2.a;
-        int i7 = ep7.s1(i6).k3;
-        this.g0 = i7;
-        float f3 = cm.p;
-        int i8 = (int) (f / f3);
-        int i9 = (int) (f2 / f3);
-        int i10 = pageblockmap.zoom;
-        int i11 = i10 <= 0 ? 15 : i10;
-        TLRPC.GeoPoint geoPoint = pageblockmap.geo;
-        if (i7 == 2) {
-            imageReceiver.c0(qy5.p(vid.b(geoPoint, i8, i9, i11, Math.min(2, (int) Math.ceil(f3)))), null, null, null, d1aVar2.b, 0);
-        } else {
-            imageReceiver.d0(cm.f0(i6, geoPoint.lat, geoPoint._long, i8, i9, true, i11, -1), null, null, null, 0L);
-        }
+        cub.b("Unable to initialize EGL");
     }
 
-    @Override
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.f0 + rect.bottom;
-    }
-
-    @Override
-    public final int K() {
-        return L();
-    }
-
-    @Override
-    public final int L() {
-        Rect rect = this.b;
-        return rect.left + this.e0 + rect.right;
-    }
-
-    @Override
-    public final void U() {
-        View view = this.b0;
-        ImageReceiver imageReceiver = this.d0;
-        imageReceiver.o0(view);
-        imageReceiver.H();
-    }
-
-    @Override
-    public final void W() {
-        this.d0.J();
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        int i;
-        Canvas canvas2;
-        View view;
-        Paint paint = j0;
-        if (paint == null) {
-            paint = new Paint(1);
-            j0 = paint;
-        }
-        int i2 = j6c.af;
-        d1a d1aVar = this.a;
-        paint.setColor(j6c.u0(i2, d1aVar.D));
-        boolean R = R();
-        boolean C = d1aVar.C();
-        int i3 = 0;
-        if (!R && !C) {
-            i = d1aVar.S;
-        } else {
-            i = 0;
-        }
-        if (!R && !C) {
-            i3 = d1aVar.T;
-        }
-        ImageReceiver imageReceiver = this.d0;
-        int i4 = this.f0;
-        int i5 = this.e0;
-        if (C) {
-            RectF rectF = cm.P;
-            rectF.set(0.0f, 0.0f, i5, i4);
-            canvas.drawRoundRect(rectF, cm.M(12.0f), cm.M(12.0f), j0);
-            imageReceiver.p0(cm.M(12.0f));
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.drawRect(-i, 0.0f, i5 + i3, i4, j0);
-        }
-        Drawable drawable = j6c.M4[d1aVar.D() ? 1 : 0];
-        if (drawable != null) {
-            int intrinsicWidth = drawable.getIntrinsicWidth();
-            int intrinsicHeight = drawable.getIntrinsicHeight();
-            int i6 = (i5 - intrinsicWidth) / 2;
-            int i7 = (i4 - intrinsicHeight) / 2;
-            drawable.setBounds(i6, i7, intrinsicWidth + i6, intrinsicHeight + i7);
-            drawable.draw(canvas2);
-        }
-        imageReceiver.h0(-i, 0.0f, i + i5 + i3, i4);
-        imageReceiver.g(canvas2);
-        if (this.g0 == 2 && imageReceiver.D()) {
-            Drawable drawable2 = this.i0;
-            if (drawable2 == null && (view = this.b0) != null) {
-                drawable2 = view.getContext().getDrawable(2131231655).mutate();
-                this.i0 = drawable2;
+    public final void d() {
+        EGLDisplay eGLDisplay = this.f;
+        if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
+            EGLSurface eGLSurface = this.h;
+            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.g);
+            int i = this.i;
+            if (i != 0) {
+                GLES20.glDeleteProgram(i);
             }
-            if (drawable2 != null) {
-                int intrinsicWidth2 = (int) (drawable2.getIntrinsicWidth() * 0.8f);
-                int intrinsicHeight2 = (int) (this.i0.getIntrinsicHeight() * 0.8f);
-                int i8 = (i5 - intrinsicWidth2) / 2;
-                int i9 = (i4 / 2) - intrinsicHeight2;
-                this.i0.setAlpha((int) (imageReceiver.l1 * 255.0f));
-                this.i0.setBounds(i8, i9, intrinsicWidth2 + i8, intrinsicHeight2 + i9);
-                this.i0.draw(canvas2);
+            int i2 = this.j;
+            if (i2 != 0) {
+                GLES20.glDeleteTextures(1, new int[]{i2}, 0);
             }
+            EGLDisplay eGLDisplay2 = this.f;
+            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
+            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
+            EGLSurface eGLSurface3 = this.h;
+            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
+                EGL14.eglDestroySurface(this.f, eGLSurface3);
+            }
+            EGLContext eGLContext = this.g;
+            if (eGLContext != EGL14.EGL_NO_CONTEXT) {
+                EGL14.eglDestroyContext(this.f, eGLContext);
+            }
+            EGL14.eglReleaseThread();
         }
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        boolean z;
-        View view;
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        Rect rect = this.b;
-        float f = x - rect.left;
-        float y = motionEvent.getY() - rect.top;
-        if (f >= 0.0f && f <= this.e0 && y >= 0.0f && y <= this.f0) {
-            z = true;
-        } else {
-            z = false;
+        this.f = EGL14.EGL_NO_DISPLAY;
+        this.g = EGL14.EGL_NO_CONTEXT;
+        this.h = EGL14.EGL_NO_SURFACE;
+        this.i = 0;
+        this.j = 0;
+        Surface surface = this.l;
+        if (surface != null) {
+            surface.release();
+            this.l = null;
         }
-        if (actionMasked == 0) {
-            if (z) {
-                this.h0 = true;
-                return true;
-            }
-        } else if (actionMasked == 1) {
-            if (this.h0) {
-                this.h0 = false;
-                if (z) {
-                    TL_iv.pageBlockMap pageblockmap = this.c0;
-                    if (pageblockmap.geo != null && (view = this.b0) != null) {
-                        view.playSoundEffect(0);
-                        try {
-                            TLRPC.GeoPoint geoPoint = pageblockmap.geo;
-                            double d = geoPoint.lat;
-                            double d2 = geoPoint._long;
-                            this.b0.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-                            return true;
-                        } catch (Exception e) {
-                            pj4.g(e, true);
-                            return true;
-                        }
-                    }
-                }
-            }
-        } else {
-            if (actionMasked == 3) {
-                this.h0 = false;
-            }
-            return this.h0;
+        SurfaceTexture surfaceTexture = this.k;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
+            this.k = null;
         }
-        return false;
+        this.e.quitSafely();
     }
 }

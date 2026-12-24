@@ -1,96 +1,69 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class nr9 extends FrameLayout implements c6c {
-    public int a;
-    public TLRPC.TL_channels_sponsoredMessageReportResultChooseOption b;
-    public TLRPC.TL_reportResultChooseOption c;
-    public TLRPC.TL_reportResultAddComment d;
-    public final FrameLayout e;
-    public final qsc f;
-    public final iq0 h;
-    public mr9 n;
-    public FrameLayout r;
-    public f71 s;
-    public final or9 w;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+public final class nr9 extends HorizontalScrollView {
+    public final ue3 a;
+    public final gn b;
+    public final gn c;
+    public final sr9 d;
 
-    public nr9(or9 or9Var, Context context) {
+    public nr9(sr9 sr9Var, Context context) {
         super(context);
-        this.w = or9Var;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        frameLayout.setPadding(0, cm.m, 0, 0);
-        frameLayout.setClipToPadding(true);
-        addView(frameLayout, zdf.e(-1, -1, 119));
-        int i = or9.u1;
-        iq0 iq0Var = new iq0(context, or9Var.K0);
-        TextView textView = (TextView) iq0Var.b;
-        this.h = iq0Var;
-        iq0Var.e = new lr9(this, (byte) 0);
-        if (or9Var.n1) {
-            textView.setText(on6.M0(2131745838, null));
-        } else if (or9Var.o1) {
-            textView.setText(on6.M0(2131745799, null));
-        } else {
-            textView.setText(on6.M0(2131745847, null));
-        }
-        ((af0) iq0Var.d).a(j6c.u0(j6c.A6, or9Var.K0));
-        m7c.h(j6c.b5, or9Var.K0, iq0Var);
-        addView(iq0Var, zdf.e(-1, -2, 55));
-        qsc qscVar = new qsc(context, or9Var.a, 0, true, new zx8(this, (byte) 9), new dp9(this, (byte) 1), null, or9Var.K0);
-        this.f = qscVar;
-        qscVar.setClipToPadding(false);
-        qscVar.j3.j1(true);
-        qscVar.setOnScrollListener(new xu7(this, (byte) 13));
-        frameLayout.addView(qscVar, zdf.c(-1.0f, -1));
-    }
-
-    public final void a(int i) {
-        boolean z;
-        this.a = i;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h.a(z);
-        qsc qscVar = this.f;
-        if (qscVar != null) {
-            qscVar.k3.O(true);
-        }
-    }
-
-    public final void b(TLRPC.TL_reportResultAddComment tL_reportResultAddComment) {
-        this.b = null;
-        this.c = null;
-        this.d = tL_reportResultAddComment;
-        this.f.k3.O(false);
-        if (this.n != null) {
-            cm.g3(new lr9(this, (byte) 1), 120L);
-        }
+        this.d = sr9Var;
+        this.a = new ue3((byte) 9);
+        a73 a73Var = a73.h;
+        this.b = new gn(300L, this, a73Var);
+        this.c = new gn(300L, this, a73Var);
     }
 
     @Override
-    public final void updateColors() {
-        af0 af0Var;
-        try {
-            iq0 iq0Var = this.h;
-            if (iq0Var != null && (af0Var = (af0) iq0Var.d) != null) {
-                int i = j6c.A6;
-                or9 or9Var = this.w;
-                int i2 = or9.u1;
-                af0Var.a(j6c.u0(i, or9Var.K0));
-            }
-        } catch (Exception e) {
-            pj4.g(e, true);
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(canScrollHorizontally(-1));
+        float e2 = this.c.e(canScrollHorizontally(1));
+        int i = (e > 0.0f ? 1 : (e == 0.0f ? 0 : -1));
+        if (i <= 0 && e2 <= 0.0f) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
         }
+        super.dispatchDraw(canvas2);
+        if (i <= 0 && e2 <= 0.0f) {
+            return;
+        }
+        canvas2.save();
+        ue3 ue3Var = this.a;
+        if (i > 0) {
+            RectF rectF = bm.P;
+            rectF.set(getScrollX(), 0.0f, bm.M(48.0f) + getScrollX(), getHeight());
+            ue3Var.q(canvas2, rectF, 0, e);
+        }
+        if (e2 > 0.0f) {
+            RectF rectF2 = bm.P;
+            rectF2.set((getWidth() + getScrollX()) - bm.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+            ue3Var.q(canvas2, rectF2, 2, e2);
+        }
+        canvas2.restore();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

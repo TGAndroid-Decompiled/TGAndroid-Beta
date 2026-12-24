@@ -1,46 +1,39 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class g82 implements pn9 {
-    public final byte a;
-    public final Object b;
+public final class g82 extends dc6 {
+    public final x32 r;
 
-    public g82(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public g82(x32 x32Var, Context context) {
+        super(context);
+        this.r = x32Var;
     }
 
     @Override
-    public final void b(View view) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                ((b95) this.b).i++;
-                return;
+    public final int k(int i, View view) {
+        int i2;
+        q82 q82Var = (q82) this.r.V;
+        if (q82Var.h1) {
+            i = -1;
         }
+        int k = super.k(i, view);
+        if (q82Var.h1) {
+            k += bm.M(160.0f);
+        }
+        if (!q82Var.h1) {
+            k = nu9.f(7.0f, q82Var.d1 - q82Var.d.T.c, k);
+        }
+        if (q82Var.h1 && k == 0 && (i2 = q82Var.i1) >= 0) {
+            q82Var.z0(i2);
+            q82Var.i1 = -1;
+        }
+        q82Var.h1 = false;
+        return k;
     }
 
     @Override
-    public final void c(View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                if ((view instanceof mn8) && (view.getTag() instanceof Integer)) {
-                    chatAttachAlertPhotoLayout.V.L((mn8) view, ((Integer) view.getTag()).intValue());
-                }
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.V0(view, chatAttachAlertPhotoLayout.r0());
-                return;
-            default:
-                ((b95) obj).i++;
-                return;
-        }
-    }
-
-    private final void a(View view) {
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

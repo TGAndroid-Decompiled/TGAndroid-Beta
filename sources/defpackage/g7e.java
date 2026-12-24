@@ -1,40 +1,17 @@
 package defpackage;
+public final class g7e implements m08 {
+    public static final g7e a = new Object();
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class g7e implements OnCompleteListener, Runnable {
-    public static final yo9 d = new Handler(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public hde b;
-    public Task c;
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
+    }
 
-    public final void a() {
-        if (this.c != null && this.b != null) {
-            e.delete(this.a);
-            d.removeCallbacks(this);
-            hde hdeVar = this.b;
-            if (hdeVar != null) {
-                Task task = this.c;
-                int i = hde.d;
-                hdeVar.a(task);
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
-    }
-
-    @Override
-    public final void run() {
-        e.delete(this.a);
+        throw new ClassCastException();
     }
 }

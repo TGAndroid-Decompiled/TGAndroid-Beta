@@ -1,24 +1,47 @@
 package defpackage;
-public final class t93 {
-    public final kg9 a;
-    public final boolean b;
 
-    public t93(kg9 kg9Var, boolean z) {
-        this.a = kg9Var;
-        this.b = z;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.DataSettingsActivity;
+public final class t93 implements DialogInterface.OnClickListener {
+    public final DataSettingsActivity a;
+    public final SharedPreferences b;
+    public final int c;
+
+    public t93(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof t93) {
-            t93 t93Var = (t93) obj;
-            if (t93Var.a.equals(this.a) && t93Var.b == this.b) {
-                return true;
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        i2 = -1;
+                    } else {
+                        i2 = 2;
+                    }
+                } else {
+                    i2 = 1;
+                }
             }
+        } else {
+            i2 = 0;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.V = true;
+        }
+        o82 o82Var = dataSettingsActivity.a;
+        if (o82Var != null) {
+            o82Var.g(this.c);
+        }
     }
 }

@@ -1,48 +1,17 @@
 package defpackage;
-public final class j5e extends q2e {
-    public static final j5e r = new j5e(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class j5e implements m08 {
+    public static final j5e a = new Object();
 
-    public j5e(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
     }
 
     @Override
-    public final int f(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int g() {
-        return this.n;
-    }
-
-    @Override
-    public final Object get(int i) {
-        pwf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

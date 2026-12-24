@@ -1,83 +1,52 @@
 package defpackage;
+public final class yk5 {
+    public final wec a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
+    public long g;
+    public long h;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public abstract class yk5 extends FrameLayout {
-    public int a;
-    public ym5 b;
-    public rl5 c;
-    public cg2 d;
-    public boolean e;
-    public final boolean f;
-
-    public yk5(Context context, boolean z) {
-        super(context);
-        this.f = z;
+    public yk5(wec wecVar) {
+        this.a = wecVar;
     }
 
-    public float getItemHeight() {
-        int measuredHeight;
-        ym5 ym5Var = this.b;
-        if (ym5Var != null) {
-            measuredHeight = ym5Var.F();
+    public final void a(int i, int i2, byte[] bArr) {
+        boolean z;
+        if (this.c) {
+            int i3 = this.f;
+            int i4 = (i + 1) - i3;
+            if (i4 < i2) {
+                if (((bArr[i4] & 192) >> 6) == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                this.d = z;
+                this.c = false;
+                return;
+            }
+            this.f = (i2 - i) + i3;
+        }
+    }
+
+    public final void b(int i, long j, boolean z) {
+        boolean z2;
+        if (this.h != -9223372036854775807L) {
+            z2 = true;
         } else {
-            measuredHeight = getMeasuredHeight();
+            z2 = false;
         }
-        return measuredHeight;
-    }
-
-    public cg2 getParticipant() {
-        return this.d;
-    }
-
-    public rl5 getRenderer() {
-        return this.c;
-    }
-
-    @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-    }
-
-    @Override
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int i3;
-        float f2;
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), 1073741824));
-            return;
+        uaf.p(z2);
+        if (this.e == 182 && z && this.b) {
+            boolean z3 = this.d;
+            long j2 = this.h;
+            this.a.a(j2, z3 ? 1 : 0, (int) (j - this.g), i, null);
         }
-        if (rk5.t5) {
-            f = 3.0f;
-        } else {
-            f = 2.0f;
+        if (this.e != 179) {
+            this.g = j;
         }
-        int M = cm.q.x - (cm.M(14.0f) << 1);
-        if (rk5.t5) {
-            i3 = -cm.M(90.0f);
-        } else {
-            i3 = 0;
-        }
-        float f3 = M + i3;
-        if (rk5.u5) {
-            f2 = f3 / 2.0f;
-        } else {
-            f2 = f3 / f;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + cm.M(4.0f)), 1073741824));
-    }
-
-    public void setRenderer(rl5 rl5Var) {
-        this.c = rl5Var;
     }
 }

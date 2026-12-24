@@ -1,68 +1,60 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Set;
-import java.util.SortedSet;
-public abstract class vkf {
-    public static boolean a(Set set, Object obj) {
-        if (set != obj) {
-            if (obj instanceof Set) {
-                Set set2 = (Set) obj;
-                try {
-                    if (set.size() == set2.size()) {
-                        if (set.containsAll(set2)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
-                }
-            }
-            return false;
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+public final class vkf implements rjf {
+    public final m96 a;
+    public final mjf b;
+
+    public vkf(Context context, mjf mjfVar) {
+        this.b = mjfVar;
+        z61 z61Var = z61.e;
+        iic.b(context);
+        fic c = iic.a().c(z61Var);
+        if (z61.d.contains(new m64("json"))) {
+            new m96(new lhf(c, (byte) 2));
         }
-        return true;
+        this.a = new m96(new lhf(c, (byte) 3));
     }
 
-    public static jsa b(Set set, dz8 dz8Var) {
-        if (set instanceof SortedSet) {
-            SortedSet sortedSet = (SortedSet) set;
-            if (sortedSet instanceof jsa) {
-                jsa jsaVar = (jsa) sortedSet;
-                dz8 dz8Var2 = jsaVar.b;
-                dz8Var2.getClass();
-                return new jsa((SortedSet) jsaVar.a, new ez8(Arrays.asList(dz8Var2, dz8Var)));
+    @Override
+    public final void a(zob zobVar) {
+        drd drdVar;
+        m08 m08Var;
+        mjf mjfVar = this.b;
+        mjfVar.getClass();
+        hic hicVar = (hic) this.a.get();
+        mjfVar.getClass();
+        klf klfVar = klf.n;
+        b0e b0eVar = (b0e) zobVar.b;
+        ((rbf) zobVar.c).h = false;
+        rbf rbfVar = (rbf) zobVar.c;
+        rbfVar.f = Boolean.FALSE;
+        b0eVar.b = new rff(rbfVar);
+        try {
+            klf.M3();
+            h5f h5fVar = new h5f(b0eVar);
+            t79 t79Var = new t79();
+            klfVar.f(t79Var);
+            HashMap hashMap = new HashMap(t79Var.a);
+            HashMap hashMap2 = new HashMap(t79Var.b);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                drdVar = new drd(byteArrayOutputStream, hashMap, hashMap2);
+                m08Var = (m08) hashMap.get(h5f.class);
+            } catch (IOException unused) {
             }
-            return new jsa(sortedSet, dz8Var);
-        } else if (set instanceof jsa) {
-            jsa jsaVar2 = (jsa) set;
-            dz8 dz8Var3 = jsaVar2.b;
-            dz8Var3.getClass();
-            return new jsa(jsaVar2.a, new ez8(Arrays.asList(dz8Var3, dz8Var)));
-        } else {
-            set.getClass();
-            return new jsa(set, dz8Var);
-        }
-    }
-
-    public static int c(Set set) {
-        int i;
-        int i2 = 0;
-        for (Object obj : set) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
+            if (m08Var != null) {
+                m08Var.a(h5fVar, drdVar);
+                hicVar.a(new ya0(null, byteArrayOutputStream.toByteArray(), fx8.b, null), new gic((byte) 0));
+                return;
             }
-            i2 = ~(~(i2 + i));
+            throw new RuntimeException("No encoder for ".concat(String.valueOf(h5f.class)));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
         }
-        return i2;
-    }
-
-    public static isa d(g06 g06Var, g06 g06Var2) {
-        nif.l(g06Var, "set1");
-        nif.l(g06Var2, "set2");
-        return new isa(g06Var, g06Var2, (byte) 0);
     }
 }

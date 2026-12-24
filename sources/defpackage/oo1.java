@@ -1,39 +1,43 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
+import org.telegram.ui.PhotoViewer;
 public final class oo1 implements View.OnClickListener {
     public final byte a;
-    public final zw1 b;
-    public final ArrayList c;
+    public final g16 b;
 
-    public oo1(zw1 zw1Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = zw1Var;
-        this.c = arrayList;
+    public oo1(g16 g16Var, vc vcVar) {
+        this.a = (byte) 1;
+        this.b = g16Var;
     }
 
     @Override
     public final void onClick(View view) {
-        switch (this.a) {
+        byte b = this.a;
+        g16 g16Var = this.b;
+        switch (b) {
             case 0:
-                zw1 zw1Var = this.b;
-                if (zw1Var.getParentActivity() != null && zw1Var.getParentActivity() != null) {
-                    new h44(zw1Var, zw1Var.getParentActivity(), zw1Var.Ka, this.c).show();
-                    zw1Var.S5(true);
+                g16Var.s();
+                return;
+            case 1:
+                if (g16Var.Q) {
+                    g16Var.v();
                     return;
                 }
                 return;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.f9;
+                g16Var.s();
+                return;
             default:
-                zw1 zw1Var2 = this.b;
-                xr1 xr1Var = new xr1(zw1Var2, zw1Var2, zw1Var2.getParentActivity(), zw1Var2.Ka, this.c);
-                boolean b8 = zw1Var2.b8();
-                xr1Var.j0 = b8;
-                xr1Var.h = b8;
-                xr1Var.q0 = false;
-                zw1Var2.S5(false);
-                zw1Var2.showDialog(xr1Var);
+                g16Var.s();
                 return;
         }
+    }
+
+    public oo1(g16 g16Var, byte b) {
+        this.a = b;
+        this.b = g16Var;
     }
 }

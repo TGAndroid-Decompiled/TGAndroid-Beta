@@ -1,60 +1,30 @@
 package defpackage;
-public final class rm6 extends ew7 {
-    public final fud l;
-    public ef6 m;
-    public n51 n;
 
-    public rm6(fud fudVar) {
-        this.l = fudVar;
-        if (fudVar.a == null) {
-            fudVar.a = this;
-        } else {
-            wzb.b("There is already a listener registered");
-            throw null;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rm6 implements RequestDelegate {
+    public final byte a;
+    public final sm6 b;
+    public final String c;
+    public final String d;
+
+    public rm6(sm6 sm6Var, String str, String str2, byte b) {
+        this.a = b;
+        this.b = sm6Var;
+        this.c = str;
+        this.d = str2;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                bm.g3(new om6(this.b, tL_error, this.c, this.d, tLObject));
+                return;
+            default:
+                bm.g3(new om6(this.b, tL_error, tLObject, this.c, this.d));
+                return;
         }
-    }
-
-    @Override
-    public final void e() {
-        fud fudVar = this.l;
-        fudVar.b = true;
-        fudVar.d = false;
-        fudVar.c = false;
-        fudVar.i.drainPermits();
-        fudVar.c();
-    }
-
-    @Override
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override
-    public final void h(m58 m58Var) {
-        super.h(m58Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        ef6 ef6Var = this.m;
-        n51 n51Var = this.n;
-        if (ef6Var != null && n51Var != null) {
-            super.h(n51Var);
-            d(ef6Var, n51Var);
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
     }
 }

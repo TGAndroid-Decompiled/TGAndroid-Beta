@@ -1,17 +1,11 @@
 package defpackage;
-public final class c0f implements j58 {
-    public static final c0f a = new Object();
+public final class c0f {
+    public static final kx5 a;
 
     static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        int i = s1e.r;
+        Object[] objArr = z4e.F;
+        new e6e("FIDO");
+        a = new kx5(Boolean.FALSE);
     }
 }

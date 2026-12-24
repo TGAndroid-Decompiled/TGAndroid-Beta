@@ -1,24 +1,200 @@
 package defpackage;
 
-import android.text.Editable;
-public final class gz3 implements yvc {
-    public final lz3 a;
-    public final int b;
-    public final int c;
-
-    public gz3(lz3 lz3Var, int i, int i2) {
-        this.a = lz3Var;
-        this.b = i;
-        this.c = i2;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+public final class gz3 implements dz2 {
+    @Override
+    public final boolean B() {
+        return false;
     }
 
     @Override
-    public final void a(Object obj) {
-        CharSequence charSequence = (CharSequence) obj;
-        lz3 lz3Var = this.a;
-        Editable text = lz3Var.getText();
-        int i = this.b;
-        text.replace(i, this.c, charSequence);
-        lz3Var.setSelection(i, charSequence.length() + i);
+    public final boolean C(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final String E(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final g16 I(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean M() {
+        return false;
+    }
+
+    @Override
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean T(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
+    }
+
+    @Override
+    public final boolean k(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean o() {
+        return false;
+    }
+
+    @Override
+    public final boolean u() {
+        return true;
+    }
+
+    @Override
+    public final fc7 y() {
+        return null;
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    @Override
+    public final void N() {
+    }
+
+    @Override
+    public final void P() {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void A(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void D(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void G(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(iia iiaVar) {
+    }
+
+    @Override
+    public final void S(String str) {
+    }
+
+    @Override
+    public final void m(String str) {
+    }
+
+    @Override
+    public final void n(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void p(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void s(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void w(String str) {
+    }
+
+    @Override
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void t(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void i(CharSequence charSequence, String str, nx1 nx1Var) {
+    }
+
+    @Override
+    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

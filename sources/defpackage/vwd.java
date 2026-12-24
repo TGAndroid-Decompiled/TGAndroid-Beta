@@ -1,9 +1,18 @@
 package defpackage;
-public final class vwd extends Exception {
-    public final sw2 a;
+public abstract class vwd {
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-    public vwd(sw2 sw2Var) {
-        mif.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", sw2Var.b());
-        this.a = sw2Var;
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new g4b((byte) 23), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
+        }
     }
 }

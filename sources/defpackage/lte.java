@@ -1,17 +1,12 @@
 package defpackage;
-public final class lte implements j58 {
-    public static final lte a = new Object();
 
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class lte {
+    public static final lte c = new lte();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final d65 a = new d65((byte) 2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final defpackage.due a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lte.a(java.lang.Class):due");
     }
 }

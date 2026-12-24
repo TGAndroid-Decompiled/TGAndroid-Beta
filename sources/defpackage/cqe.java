@@ -1,17 +1,24 @@
 package defpackage;
-public final class cqe implements j58 {
-    public static final cqe a = new Object();
+public final class cqe extends kqd {
+    public static final cqe n = new cqe(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    static {
-        cyb.w(cyb.l(nxd.class, new mwd(1)));
+    public cqe(Object obj, Object[] objArr, int i) {
+        super((byte) 4);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cqe.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

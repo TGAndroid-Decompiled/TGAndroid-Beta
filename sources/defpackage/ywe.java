@@ -1,17 +1,28 @@
 package defpackage;
-public final class ywe implements j58 {
-    public static final ywe a = new Object();
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class ywe extends c4 {
+    public static final Parcelable.Creator<ywe> CREATOR = new uhe((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
+
+    public ywe(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        ucf.p(parcel, 4, this.c);
+        ucf.s(parcel, r);
     }
 }

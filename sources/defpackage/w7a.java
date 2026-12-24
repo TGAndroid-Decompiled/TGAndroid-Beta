@@ -1,45 +1,28 @@
 package defpackage;
-public final class w7a implements Runnable {
-    public final byte a;
-    public final d8a b;
-    public final Runnable c;
 
-    public w7a(d8a d8aVar, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = d8aVar;
-        this.c = runnable;
+import android.app.Activity;
+import java.util.ArrayList;
+public final class w7a extends fn3 {
+    public final ul3 l0;
+
+    public w7a(ul3 ul3Var, bi9 bi9Var, Activity activity, int i, int i2) {
+        super(bi9Var, activity, i, i2, false, null);
+        this.l0 = ul3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        d8a d8aVar = this.b;
-        switch (b) {
-            case 0:
-                if (!d8aVar.h) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                if (!d8aVar.h) {
-                    d8aVar.h = true;
-                    d8aVar.e.C();
-                    d8aVar.b.removeCallbacks(d8aVar.n);
-                    vc4 vc4Var = d8aVar.f;
-                    if (vc4Var != null) {
-                        vc4Var.h1();
-                        d8aVar.f = null;
-                    }
-                    d8aVar.g = null;
-                    d8aVar.a.quitSafely();
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
+    public final void O(boolean z) {
+        boolean z2;
+        ArrayList arrayList;
+        super.O(z);
+        v7a v7aVar = this.l0.o0;
+        if (!this.c0 && !this.d0 && (arrayList = this.W) != null && arrayList.isEmpty()) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
+        v7aVar.e(z2, z);
+        v7aVar.d.setText(wi6.M0(2131747764, null));
+        v7aVar.e.setVisibility(8);
     }
 }

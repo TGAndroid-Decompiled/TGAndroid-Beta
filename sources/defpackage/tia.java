@@ -1,19 +1,25 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class tia extends sn9 {
-    public final wia a;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class tia extends LinearLayout {
+    public final int a;
+    public final int b;
 
-    public tia(wia wiaVar) {
-        this.a = wiaVar;
+    public tia(Context context, int i, int i2) {
+        super(context);
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        wia wiaVar = this.a;
-        if (wiaVar.m1.M1) {
-            cm.w1(wiaVar.W1);
-        }
-        wiaVar.V0();
+    public final int getSuggestedMinimumWidth() {
+        return bm.M(260.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
     }
 }

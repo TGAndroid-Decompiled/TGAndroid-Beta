@@ -1,21 +1,33 @@
 package defpackage;
-public final class ze3 extends mi0 {
-    public final ye3 d;
+public final class ze3 implements zrb {
+    public final byte a;
+    public final Object b;
 
-    public ze3(ye3 ye3Var, long j, long j2) {
-        super(j, j2);
-        this.d = ye3Var;
+    public ze3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final long B() {
-        a();
-        return this.d.e(this.c);
-    }
-
-    @Override
-    public final long n0() {
-        a();
-        return this.d.d(this.c);
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    return (e77) ((Class) obj).getConstructor(null).newInstance(null);
+                } catch (Exception e) {
+                    ila.m(e);
+                    return null;
+                }
+            case 1:
+                return (we3) obj;
+            case 2:
+                return (eg3) obj;
+            case 3:
+                return (gf3) obj;
+            default:
+                return (h2a) obj;
+        }
     }
 }

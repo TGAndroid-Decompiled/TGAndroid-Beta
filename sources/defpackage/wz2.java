@@ -1,13 +1,3 @@
 package defpackage;
-
-import android.content.ClipData;
-import android.view.ContentInfo;
-public interface wz2 {
-    int a();
-
-    ClipData b();
-
-    ContentInfo e();
-
-    int f();
+public interface wz2 extends yz2 {
 }

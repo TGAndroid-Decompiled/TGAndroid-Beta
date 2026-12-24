@@ -1,52 +1,44 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.ClipData;
-import android.os.Build;
-import android.text.Selection;
-import android.text.Spannable;
-import android.view.DragEvent;
-import android.view.View;
-import android.widget.TextView;
-public abstract class rq {
-    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
-        tz2 tz2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
-        textView.beginBatchEdit();
-        try {
-            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
-            ClipData clipData = dragEvent.getClipData();
-            if (Build.VERSION.SDK_INT >= 31) {
-                tz2Var = new sz2(clipData, 3);
-            } else {
-                uz2 uz2Var = new uz2();
-                uz2Var.b = clipData;
-                uz2Var.c = (byte) 3;
-                tz2Var = uz2Var;
-            }
-            c2d.j(textView, tz2Var.build());
-            textView.endBatchEdit();
-            return true;
-        } catch (Throwable th) {
-            textView.endBatchEdit();
-            throw th;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.widget.SeekBar;
+public class rq extends SeekBar {
+    public final sq a;
+
+    public rq(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968924);
+        x3c.a(getContext(), this);
+        sq sqVar = new sq(this);
+        this.a = sqVar;
+        sqVar.O(attributeSet, 2130968924);
+    }
+
+    @Override
+    public void drawableStateChanged() {
+        super.drawableStateChanged();
+        sq sqVar = this.a;
+        rq rqVar = sqVar.r;
+        Drawable drawable = sqVar.s;
+        if (drawable != null && drawable.isStateful() && drawable.setState(rqVar.getDrawableState())) {
+            rqVar.invalidateDrawable(drawable);
         }
     }
 
-    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
-        tz2 tz2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        ClipData clipData = dragEvent.getClipData();
-        if (Build.VERSION.SDK_INT >= 31) {
-            tz2Var = new sz2(clipData, 3);
-        } else {
-            uz2 uz2Var = new uz2();
-            uz2Var.b = clipData;
-            uz2Var.c = (byte) 3;
-            tz2Var = uz2Var;
+    @Override
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.a.s;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
         }
-        c2d.j(view, tz2Var.build());
-        return true;
+    }
+
+    @Override
+    public final synchronized void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.h0(canvas);
     }
 }

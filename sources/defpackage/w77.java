@@ -1,35 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class w77 implements Runnable {
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
+public final class w77 implements NativeLifecycleLock.NativePointerCallable {
     public final byte a;
-    public final ah3 b;
-    public final d77 c;
-    public final ArrayList d;
-    public final y77 e;
+    public final MediaStream b;
+    public final long c;
+    public final VideoTrack d;
 
-    public w77(y77 y77Var, ah3 ah3Var, d77 d77Var, ArrayList arrayList, byte b) {
+    public w77(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
         this.a = b;
-        this.e = y77Var;
-        this.b = ah3Var;
-        this.c = d77Var;
-        this.d = arrayList;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        d77 d77Var = this.c;
-        y77 y77Var = this.e;
-        ah3 ah3Var = this.b;
-        switch (b) {
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
             case 0:
-                ah3Var.H0(y77Var, d77Var, arrayList);
-                return;
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
             default:
-                ah3Var.H0(y77Var, d77Var, arrayList);
-                return;
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
     }
 }

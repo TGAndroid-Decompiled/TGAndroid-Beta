@@ -1,211 +1,227 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class co2 extends EditTextBoldCursor {
-    public static final q3b h2;
-    public static final q3b i2;
-    public static final q3b j2;
-    public static final q3b k2;
-    public float Q1;
-    public float R1;
-    public float S1;
-    public float T1;
-    public j7b U1;
-    public j7b V1;
-    public j7b W1;
-    public j7b X1;
-    public boolean Y1;
-    public float Z1;
-    public float a2;
-    public boolean b2;
-    public Bitmap c2;
-    public Canvas d2;
-    public ValueAnimator e2;
-    public ValueAnimator f2;
-    public boolean g2;
-
-    static {
-        q3b q3bVar = new q3b(new dz1((byte) 20), new dz1((byte) 21));
-        q3bVar.c = 100.0f;
-        h2 = q3bVar;
-        q3b q3bVar2 = new q3b(new dz1((byte) 22), new dz1((byte) 23));
-        q3bVar2.c = 100.0f;
-        i2 = q3bVar2;
-        q3b q3bVar3 = new q3b(new dz1((byte) 24), new dz1((byte) 25));
-        q3bVar3.c = 100.0f;
-        j2 = q3bVar3;
-        q3b q3bVar4 = new q3b(new dz1((byte) 26), new dz1((byte) 27));
-        q3bVar4.c = 100.0f;
-        k2 = q3bVar4;
-    }
-
-    public static void D(j7b j7bVar, float f) {
-        k7b k7bVar = j7bVar.m;
-        if (k7bVar != null && f == ((float) k7bVar.i)) {
-            return;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Set;
+public abstract class co2 extends io2 {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, aw4 aw4Var) {
+        iterable.getClass();
+        sb.append(charSequence2);
+        int i = 0;
+        for (Object obj : iterable) {
+            i++;
+            if (i > 1) {
+                sb.append(charSequence);
+            }
+            kpb.a(sb, obj, aw4Var);
         }
-        j7bVar.d();
-        k7b k7bVar2 = new k7b(f);
-        k7bVar2.b(400.0f);
-        k7bVar2.a(1.0f);
-        k7bVar2.i = f;
-        j7bVar.m = k7bVar2;
-        j7bVar.h();
+        sb.append(charSequence3);
     }
 
-    public final void B(float f) {
-        D(this.V1, f * 100.0f);
-    }
-
-    public final void C(float f) {
-        D(this.U1, f * 100.0f);
-    }
-
-    public final void E(float f) {
-        D(this.W1, f * 100.0f);
-        j7b j7bVar = this.X1;
-        j7bVar.d();
-        if (f != 0.0f) {
-            k7b k = fr1.k(1.0f, 500.0f, 0.75f);
-            k.i = 100.0d;
-            j7bVar.m = k;
-            j7bVar.b = 100.0f;
-            j7bVar.c = true;
-            j7bVar.a = 4000.0f;
-            j7bVar.h();
-            return;
+    public static String f(Iterable iterable, String str, String str2, String str3, aw4 aw4Var, int i) {
+        String str4;
+        String str5;
+        if ((i & 1) != 0) {
+            str = ", ";
         }
-        this.T1 = 1.0f;
+        String str6 = str;
+        if ((i & 2) != 0) {
+            str4 = "";
+        } else {
+            str4 = str2;
+        }
+        if ((i & 4) != 0) {
+            str5 = "";
+        } else {
+            str5 = str3;
+        }
+        if ((i & 32) != 0) {
+            aw4Var = null;
+        }
+        iterable.getClass();
+        StringBuilder sb = new StringBuilder();
+        e(iterable, sb, str6, str4, str5, "...", aw4Var);
+        return sb.toString();
     }
 
-    public final void F() {
-        if (getMeasuredHeight() != 0 && getMeasuredWidth() != 0 && getLayout() != null) {
-            Bitmap bitmap = this.c2;
-            if (bitmap == null || bitmap.getHeight() != getMeasuredHeight() || this.c2.getWidth() != getMeasuredWidth()) {
-                Bitmap bitmap2 = this.c2;
-                if (bitmap2 != null) {
-                    bitmap2.recycle();
+    public static List g(Iterable iterable, int i) {
+        Object next;
+        iterable.getClass();
+        if (i >= 0) {
+            w54 w54Var = w54.a;
+            if (i == 0) {
+                return w54Var;
+            }
+            if (iterable instanceof Collection) {
+                if (i >= ((Collection) iterable).size()) {
+                    return k(iterable);
                 }
-                this.c2 = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                this.d2 = new Canvas(this.c2);
-            }
-            this.c2.eraseColor(0);
-            CharSequence transformation = getTransformationMethod().getTransformation(getText(), this);
-            StaticLayout staticLayout = new StaticLayout(transformation, getLayout().getPaint(), (int) Math.ceil(getLayout().getPaint().measureText(transformation, 0, transformation.length())), Layout.Alignment.ALIGN_NORMAL, getLineSpacingMultiplier(), getLineSpacingExtra(), getIncludeFontPadding());
-            this.d2.save();
-            this.d2.translate((getMeasuredWidth() - staticLayout.getWidth()) / 2.0f, (getMeasuredHeight() - staticLayout.getHeight()) / 2.0f);
-            staticLayout.draw(this.d2);
-            this.d2.restore();
-            this.a2 = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.f2 = ofFloat;
-            ofFloat.addUpdateListener(new h12(this, (byte) 14));
-            this.f2.setDuration(220L);
-            this.f2.start();
-        }
-    }
-
-    public float getErrorProgress() {
-        return this.R1;
-    }
-
-    public float getFocusedProgress() {
-        return this.Q1;
-    }
-
-    public float getSuccessProgress() {
-        return this.S1;
-    }
-
-    public float getSuccessScaleProgress() {
-        return this.T1;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.U1.d();
-        this.V1.d();
-    }
-
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        super.onFocusChanged(z, i, rect);
-        if (!isFocused()) {
-            m();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        on2 on2Var;
-        ClipDescription primaryClipDescription;
-        String str;
-        int i;
-        if (motionEvent.getAction() == 0) {
-            this.g2 = true;
-            motionEvent.getX();
-            motionEvent.getY();
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (getParent() instanceof on2) {
-                on2Var = (on2) getParent();
-            } else {
-                on2Var = null;
-            }
-            if (motionEvent.getAction() == 1 && this.g2) {
-                if (isFocused() && on2Var != null) {
-                    ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(ClipboardManager.class);
-                    if (clipboardManager == null || clipboardManager.getPrimaryClipDescription() == null || (primaryClipDescription = clipboardManager.getPrimaryClipDescription()) == null) {
-                        return false;
-                    }
-                    primaryClipDescription.hasMimeType("text/plain");
-                    ClipData.Item itemAt = clipboardManager.getPrimaryClip().getItemAt(0);
-                    if (itemAt != null && itemAt.getText() != null) {
-                        str = itemAt.getText().toString();
+                if (i == 1) {
+                    if (iterable instanceof List) {
+                        List list = (List) iterable;
+                        if (!list.isEmpty()) {
+                            next = list.get(0);
+                        } else {
+                            throw new NoSuchElementException("List is empty.");
+                        }
                     } else {
-                        str = "";
+                        Iterator it = iterable.iterator();
+                        if (it.hasNext()) {
+                            next = it.next();
+                        } else {
+                            throw new NoSuchElementException("Collection is empty.");
+                        }
                     }
-                    try {
-                        i = Integer.parseInt(str);
-                    } catch (Exception unused) {
-                        i = -1;
-                    }
-                    if (i > 0) {
-                        startActionMode(new bo2(this, (byte) 0));
-                    }
-                } else {
-                    requestFocus();
-                }
-                setSelection(0);
-                if (this.Y1) {
-                    cm.H3(this);
+                    return do2.a(next);
                 }
             }
-            this.g2 = false;
+            ArrayList arrayList = new ArrayList(i);
+            int i2 = 0;
+            for (Object obj : iterable) {
+                arrayList.add(obj);
+                i2++;
+                if (i2 == i) {
+                    break;
+                }
+            }
+            int size = arrayList.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return arrayList;
+                }
+                return do2.a(arrayList.get(0));
+            }
+            return w54Var;
         }
-        return this.g2;
+        ila.j(ho4.n(i, "Requested element count ", " is less than zero."));
+        return null;
     }
 
-    @Override
-    public final boolean requestFocus(int i, Rect rect) {
-        ((ViewGroup) getParent()).invalidate();
-        return super.requestFocus(i, rect);
+    public static byte[] h(ArrayList arrayList) {
+        byte[] bArr = new byte[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            bArr[i] = ((Number) obj).byteValue();
+            i++;
+        }
+        return bArr;
     }
 
-    public void setShowSoftInputOnFocusCompat(boolean z) {
-        this.Y1 = z;
-        setShowSoftInputOnFocus(z);
+    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
+        iterable.getClass();
+        for (Object obj : iterable) {
+            abstractCollection.add(obj);
+        }
+    }
+
+    public static int[] j(ArrayList arrayList) {
+        int[] iArr = new int[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            iArr[i] = ((Number) obj).intValue();
+            i++;
+        }
+        return iArr;
+    }
+
+    public static List k(Iterable iterable) {
+        ArrayList arrayList;
+        Object next;
+        iterable.getClass();
+        boolean z = iterable instanceof Collection;
+        w54 w54Var = w54.a;
+        if (z) {
+            Collection collection = (Collection) iterable;
+            int size = collection.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return new ArrayList(collection);
+                }
+                if (iterable instanceof List) {
+                    next = ((List) iterable).get(0);
+                } else {
+                    next = collection.iterator().next();
+                }
+                return do2.a(next);
+            }
+            return w54Var;
+        }
+        if (z) {
+            arrayList = new ArrayList((Collection) iterable);
+        } else {
+            arrayList = new ArrayList();
+            i(iterable, arrayList);
+        }
+        int size2 = arrayList.size();
+        if (size2 != 0) {
+            if (size2 != 1) {
+                return arrayList;
+            }
+            return do2.a(arrayList.get(0));
+        }
+        return w54Var;
+    }
+
+    public static long[] l(Collection collection) {
+        collection.getClass();
+        long[] jArr = new long[collection.size()];
+        Iterator it = collection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            jArr[i] = ((Number) it.next()).longValue();
+            i++;
+        }
+        return jArr;
+    }
+
+    public static Set m(Iterable iterable) {
+        Object next;
+        iterable.getClass();
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            int size = collection.size();
+            if (size != 0) {
+                if (size != 1) {
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(ss6.b(collection.size()));
+                    i(iterable, linkedHashSet);
+                    return linkedHashSet;
+                }
+                if (iterable instanceof List) {
+                    next = ((List) iterable).get(0);
+                } else {
+                    next = collection.iterator().next();
+                }
+                Set singleton = Collections.singleton(next);
+                singleton.getClass();
+                return singleton;
+            }
+        } else {
+            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
+            i(iterable, linkedHashSet2);
+            int size2 = linkedHashSet2.size();
+            if (size2 != 0) {
+                if (size2 != 1) {
+                    return linkedHashSet2;
+                }
+                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
+                singleton2.getClass();
+                return singleton2;
+            }
+        }
+        return z54.a;
     }
 }

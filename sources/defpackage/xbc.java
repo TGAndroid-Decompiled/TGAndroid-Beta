@@ -1,27 +1,15 @@
 package defpackage;
-public final class xbc implements Runnable {
-    public final byte a;
-    public final ecc b;
+public final class xbc extends si9 {
+    public int a;
+    public int b;
+    public final scc c;
 
-    public xbc(ecc eccVar, byte b) {
-        this.a = b;
-        this.b = eccVar;
+    public xbc(scc sccVar) {
+        this.c = sccVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ecc eccVar = this.b;
-        switch (b) {
-            case 0:
-                eccVar.b(false);
-                return;
-            case 1:
-                eccVar.c();
-                return;
-            default:
-                eccVar.b(false);
-                return;
-        }
+    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xbc.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
     }
 }

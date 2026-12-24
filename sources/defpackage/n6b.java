@@ -1,111 +1,95 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public final class n6b extends Drawable implements Drawable.Callback {
-    public final jo a;
-    public final Paint b;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+public final class n6b extends View implements h0c {
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    public n6b() {
-        jo joVar = new jo(false, true, true);
-        this.a = joVar;
-        joVar.setCallback(this);
-        joVar.n(0.3f, 165L, i83.h);
-        joVar.b = 1;
-        joVar.x(cm.o());
-        joVar.w(cm.M(10.0f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        TextPaint textPaint = joVar.a;
-        textPaint.setStyle(style);
-        textPaint.setStrokeWidth(cm.O(0.6f));
+    public n6b(Context context, TLObject tLObject, TLObject tLObject2) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
         Paint paint = new Paint(1);
-        this.b = paint;
+        this.d = paint;
+        q1c q1cVar = r1c.a;
+        ad0 ad0Var = new ad0((k0c) null);
+        ad0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        imageReceiver.o0(bm.M(30.0f));
+        imageReceiver.S(tLObject, ad0Var, null);
+        ad0 ad0Var2 = new ad0((k0c) null);
+        ad0Var2.k(tLObject2);
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.b = imageReceiver2;
+        imageReceiver2.o0(bm.M(30.0f));
+        imageReceiver2.S(tLObject2, ad0Var2, null);
+        paint.setColor(p0c.v0(null, p0c.y6, false));
         paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public static String a(float f) {
-        float round = Math.round(f * 10.0f) / 10.0f;
-        long j = round;
-        if (round == ((float) j)) {
-            return String.valueOf(j);
-        }
-        return String.valueOf(round);
-    }
-
-    public final void b(boolean z, float f) {
-        String concat = a(f).concat("X");
-        jo joVar = this.a;
-        if (z && TextUtils.equals(joVar.i, concat)) {
-            return;
-        }
-        joVar.a();
-        joVar.t(concat, z, true);
-        invalidateSelf();
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -bm.M(8.0f));
+        path.lineTo(bm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, bm.M(8.0f));
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        jo joVar = this.a;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setStrokeWidth(cm.O(1.6f));
-            RectF rectF = cm.P;
-            float M = ((cm.M(24.0f) - joVar.c()) / 2.0f) - cm.O(3.0f);
-            float O = cm.O(0.2f) + ((cm.M(24.0f) - joVar.e) / 2.0f);
-            float c = joVar.c();
-            rectF.set(M, O, cm.O(3.0f) + ((c + cm.M(24.0f)) / 2.0f), (cm.M(24.0f) + joVar.e) / 2.0f);
-            canvas.drawRoundRect(rectF, cm.O(3.0f), cm.O(3.0f), paint);
-        }
-        joVar.a.setStrokeWidth(cm.O(0.3f));
-        joVar.setBounds(0, (int) ((cm.M(24.0f) - joVar.e) / 2.0f), cm.M(24.0f), (int) ((cm.M(24.0f) + joVar.e) / 2.0f));
-        joVar.draw(canvas);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+        this.b.H();
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return cm.M(24.0f);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+        this.b.J();
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return cm.M(24.0f);
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (bm.M(156.0f) / 2);
+        float height = (getHeight() / 2) - bm.M(30.0f);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(width, height, bm.M(60.0f), bm.M(60.0f));
+        imageReceiver.g(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (bm.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        ImageReceiver imageReceiver2 = this.b;
+        imageReceiver2.g0(bm.M(96.0f) + width, height, bm.M(60.0f), bm.M(60.0f));
+        imageReceiver2.g(canvas);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), 1073741824));
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.C = i;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setAlpha(i);
+    public final void updateColors() {
+        try {
+            this.d.setColor(p0c.v0(null, p0c.y6, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 
     @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

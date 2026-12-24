@@ -1,41 +1,48 @@
 package defpackage;
-public final class h01 extends in9 {
-    public final in9 a;
-    public final i01 b;
 
-    public h01(i01 i01Var, in9 in9Var) {
-        this.b = i01Var;
-        this.a = in9Var;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class h01 extends q9a {
+    public final byte n0;
+
+    public h01(Context context, l2c l2cVar) {
+        super(l2cVar, context, false);
+        this.n0 = (byte) 3;
     }
 
     @Override
-    public final void a() {
-        this.a.a();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.n0) {
+            case 0:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return d(motionEvent);
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return d(motionEvent);
+            case 2:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return d(motionEvent);
+            default:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return d(motionEvent);
+        }
     }
 
-    @Override
-    public final void b(int i, int i2) {
-        this.a.b(i + (!((k01) this.b.f).I1 ? 1 : 0), i2);
+    public h01(Context context, boolean z, k0c k0cVar, byte b) {
+        super(k0cVar, context, z);
+        this.n0 = b;
     }
 
-    @Override
-    public final void c(int i, int i2, Object obj) {
-        this.a.c(i + (!((k01) this.b.f).I1 ? 1 : 0), i2, obj);
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        this.a.d(i + (!((k01) this.b.f).I1 ? 1 : 0), i2);
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        int i3 = !((k01) this.b.f).I1 ? 1 : 0;
-        this.a.e(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final void f(int i, int i2) {
-        this.a.f(i + (!((k01) this.b.f).I1 ? 1 : 0), i2);
+    public h01(Context context) {
+        super(context);
+        this.n0 = (byte) 1;
     }
 }

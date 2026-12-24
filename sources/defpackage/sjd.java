@@ -1,24 +1,22 @@
 package defpackage;
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-public interface sjd {
-    void a(boolean z, ojd ojdVar, float f, boolean z2);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
+public final class sjd extends c4 {
+    public static final Parcelable.Creator<sjd> CREATOR = new w47((byte) 26);
+    public final List a;
 
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
+    public sjd(List list) {
+        list.getClass();
+        this.a = list;
+    }
 
-    void c();
-
-    void d(float f);
-
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(vjd vjdVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = ucf.r(parcel, 20293);
+        ucf.h(parcel, 1, this.a);
+        ucf.s(parcel, r);
+    }
 }

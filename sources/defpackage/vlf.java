@@ -1,16 +1,83 @@
 package defpackage;
-public abstract class vlf {
-    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vlf.a(java.lang.String, long, long, long):long");
+
+import java.util.ListIterator;
+public final class vlf extends xmc implements ListIterator {
+    public final int b;
+    public int c;
+    public final hqf d;
+
+    public vlf(hqf hqfVar, int i) {
+        super((byte) 3);
+        int size = hqfVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = hqfVar;
+            return;
+        }
+        xu3.e(zkf.c(i, size, "index"));
+        throw null;
     }
 
-    public static int b(int i, int i2, String str) {
-        int i3;
-        if ((i2 & 8) != 0) {
-            i3 = Integer.MAX_VALUE;
-        } else {
-            i3 = 2097150;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        return (int) a(str, i, 1L, i3);
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ad5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ad5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

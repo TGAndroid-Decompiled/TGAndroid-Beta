@@ -1,8 +1,16 @@
 package defpackage;
+public enum eu8 extends iu8 {
+    public eu8() {
+        super("ALWAYS_TRUE", 0);
+    }
 
-import android.graphics.Bitmap;
-import android.graphics.RectF;
-public final class eu8 {
-    public Bitmap a;
-    public final RectF b = new RectF();
+    @Override
+    public final boolean apply(Object obj) {
+        return true;
+    }
+
+    @Override
+    public final String toString() {
+        return "Predicates.alwaysTrue()";
+    }
 }

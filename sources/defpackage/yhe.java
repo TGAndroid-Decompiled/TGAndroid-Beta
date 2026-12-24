@@ -1,59 +1,63 @@
 package defpackage;
-public final class yhe implements wke {
-    public final x8e a;
-    public final koe b;
-    public final l5e c;
 
-    public yhe(koe koeVar, l5e l5eVar, x8e x8eVar) {
-        this.b = koeVar;
-        l5eVar.getClass();
-        this.c = l5eVar;
-        this.a = x8eVar;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.util.Log;
+public final class yhe extends rnd {
+    public final IBinder g;
+    public final rh0 h;
+
+    public yhe(rh0 rh0Var, int i, IBinder iBinder, Bundle bundle) {
+        super(rh0Var, i, bundle);
+        this.h = rh0Var;
+        this.g = iBinder;
     }
 
     @Override
-    public final Object a() {
-        return ((v8e) this.a.a(5)).c();
-    }
-
-    @Override
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((x8e) obj).zzjp.d = false;
-        this.c.getClass();
-        xv2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final void c(java.lang.Object r7, byte[] r8, int r9, int r10, defpackage.y0e r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yhe.c(java.lang.Object, byte[], int, int, y0e):void");
-    }
-
-    @Override
-    public final void d(x8e x8eVar, x8e x8eVar2) {
-        hle.a(this.b, x8eVar, x8eVar2);
-    }
-
-    @Override
-    public final int e(x8e x8eVar) {
-        this.b.getClass();
-        return x8eVar.zzjp.hashCode();
-    }
-
-    @Override
-    public final boolean f(x8e x8eVar, x8e x8eVar2) {
-        this.b.getClass();
-        if (!x8eVar.zzjp.equals(x8eVar2.zzjp)) {
+    public final boolean a() {
+        IBinder iBinder = this.g;
+        try {
+            raf.h(iBinder);
+            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
+            rh0 rh0Var = this.h;
+            String l = rh0Var.l();
+            k59 k59Var = rh0Var.t;
+            if (!l.equals(interfaceDescriptor)) {
+                String l2 = rh0Var.l();
+                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
+                sb.append("service descriptor mismatch: ");
+                sb.append(l2);
+                sb.append(" vs. ");
+                sb.append(interfaceDescriptor);
+                Log.w("GmsClient", sb.toString());
+                return false;
+            }
+            IInterface b = rh0Var.b(iBinder);
+            if (b == null || (!rh0Var.y(2, 4, b) && !rh0Var.y(3, 4, b))) {
+                return false;
+            }
+            rh0Var.z = null;
+            Bundle g = rh0Var.g();
+            if (k59Var != null) {
+                ((q65) k59Var.b).onConnected(g);
+                return true;
+            }
+            return true;
+        } catch (RemoteException unused) {
+            Log.w("GmsClient", "service probably died");
             return false;
         }
-        return true;
     }
 
     @Override
-    public final boolean g(Object obj) {
-        this.c.getClass();
-        xv2.u(obj);
-        throw null;
+    public final void b(kv2 kv2Var) {
+        rh0 rh0Var = this.h;
+        rdd rddVar = rh0Var.u;
+        if (rddVar != null) {
+            ((r65) rddVar.b).onConnectionFailed(kv2Var);
+        }
+        rh0Var.s(kv2Var);
     }
 }

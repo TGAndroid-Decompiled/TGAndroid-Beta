@@ -1,10 +1,12 @@
 package defpackage;
-
-import androidx.recyclerview.widget.RecyclerView;
-public abstract class sn9 {
-    public void a(RecyclerView recyclerView, int i) {
+public final class sn9 extends qm {
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
     }
 
-    public void b(RecyclerView recyclerView, int i, int i2) {
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
     }
 }

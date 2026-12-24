@@ -1,91 +1,25 @@
 package defpackage;
-
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.NativeInstance;
 public final class d21 {
-    public final NativeInstance a;
-    public volatile boolean f;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
-    public volatile Set d = Collections.EMPTY_SET;
-    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
-    public final HashMap g = new HashMap();
-    public final HashMap h = new HashMap();
-    public final HashMap i = new HashMap();
-    public final HashSet j = new HashSet();
+    public static final d21 a;
+    public static final d21 b;
+    public static final d21 c;
+    public static final d21[] d;
 
-    public d21(NativeInstance nativeInstance) {
-        this.a = nativeInstance;
+    static {
+        ?? r0 = new Enum("SUSPEND", 0);
+        a = r0;
+        ?? r1 = new Enum("DROP_OLDEST", 1);
+        b = r1;
+        ?? r3 = new Enum("DROP_LATEST", 2);
+        c = r3;
+        d = new d21[]{r0, r1, r3};
     }
 
-    public static java.lang.String c(java.lang.String r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d21.c(java.lang.String):java.lang.String");
+    public static d21 valueOf(String str) {
+        return (d21) Enum.valueOf(d21.class, str);
     }
 
-    public final boolean a(long r11, defpackage.v11 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d21.a(long, v11):boolean");
-    }
-
-    public final void b(String str, Throwable th) {
-        if (g31.a) {
-            pj4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
-        }
-        this.c.add(str);
-        HashSet hashSet = new HashSet(this.d);
-        hashSet.remove(str);
-        this.d = hashSet;
-        e(str);
-    }
-
-    public final void d(long j, int i, long j2) {
-        long[] jArr = {j, j2, i};
-        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
-        copyOnWriteArrayList.add(jArr);
-        long nanoTime = System.nanoTime() / 1000000;
-        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
-            copyOnWriteArrayList.remove(0);
-        }
-        Iterator it = copyOnWriteArrayList.iterator();
-        long[] jArr2 = null;
-        while (it.hasNext()) {
-            long[] jArr3 = (long[]) it.next();
-            if (jArr3[1] > nanoTime) {
-                break;
-            }
-            jArr2 = jArr3;
-        }
-        if (jArr2 != null) {
-            HashSet hashSet = this.j;
-            ArrayList arrayList = new ArrayList(hashSet);
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                String str = (String) obj;
-                HashMap hashMap = this.h;
-                Long l = (Long) hashMap.get(str);
-                if (l == null || jArr2[0] > l.longValue()) {
-                    hashSet.remove(str);
-                    hashMap.remove(str);
-                    this.i.remove(str);
-                    e(str);
-                }
-            }
-        }
-    }
-
-    public final void e(String str) {
-        c21 c21Var = (c21) this.b.remove(str);
-        if (c21Var != null) {
-            c21Var.c.post(new a21(c21Var, (byte) 0));
-        }
+    public static d21[] values() {
+        return (d21[]) d.clone();
     }
 }

@@ -1,23 +1,56 @@
 package defpackage;
-public final class god extends fod {
-    @Override
-    public final boolean b() {
-        if ((this.a.getSystemBarsAppearance() & 16) != 0) {
-            return true;
-        }
-        return false;
+
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class god {
+    public static final ql6 a = new ql6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
+
+    static {
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    @Override
-    public final boolean c() {
-        if ((this.a.getSystemBarsAppearance() & 8) != 0) {
-            return true;
-        }
-        return false;
+    public static java.util.Calendar a(java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.god.a(java.lang.String):java.util.Calendar");
     }
 
-    @Override
-    public final void f() {
-        this.a.setSystemBarsBehavior(2);
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            wbd wbdVar = (wbd) obj;
+            wbdVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", wbdVar.b.toString());
+                jSONObject.put("width", wbdVar.c);
+                jSONObject.put("height", wbdVar.d);
+            } catch (JSONException unused) {
+            }
+            jSONArray.put(jSONObject);
+        }
+        return jSONArray;
+    }
+
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+        try {
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new wbd(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
+            }
+        } catch (JSONException unused2) {
+        }
     }
 }

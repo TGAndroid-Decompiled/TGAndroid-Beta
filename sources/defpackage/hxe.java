@@ -1,14 +1,12 @@
 package defpackage;
-public enum hxe {
-    DEFAULT(0),
-    UNMETERED_ONLY(1),
-    UNMETERED_OR_DAILY(2),
-    FAST_IF_RADIO_AWAKE(3),
-    NEVER(4);
-    
-    public final byte a;
-
-    hxe(int i) {
-        this.a = i;
+public abstract class hxe {
+    public boolean a(int i, int i2) {
+        return true;
     }
+
+    public abstract boolean b(int i, int i2);
+
+    public abstract int c();
+
+    public abstract int d();
 }

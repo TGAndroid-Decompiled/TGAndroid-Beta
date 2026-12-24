@@ -1,8 +1,4 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class q2d {
-    public o2d b;
-    public final ArrayList a = new ArrayList();
-    public final p2d c = new Object();
+public abstract class q2d {
+    public static final ap a = new ap("Wallet.API", new oy5((byte) 12), new Object());
 }

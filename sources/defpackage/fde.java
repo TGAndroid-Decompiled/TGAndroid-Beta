@@ -1,16 +1,17 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class fde {
-    public static final int a;
+public final class fde implements m08 {
+    public static final fde a = new Object();
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        a = i;
+        throw new ClassCastException();
     }
 }

@@ -1,211 +1,124 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class p29 implements AutoCloseable {
-    public long e;
-    public boolean f;
-    public rn2 h;
-    public Throwable n;
-    public volatile Set r;
-    public final Object a = new Object();
-    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
-    public final HashMap d = new HashMap();
-    public final ExecutorService b = Executors.newSingleThreadExecutor(new q40((byte) 4));
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class p29 extends View implements u39 {
+    public final float[] E;
+    public boolean F;
+    public float G;
+    public float H;
+    public float[] I;
+    public long J;
+    public float K;
+    public int L;
+    public float M;
+    public int N;
+    public float O;
+    public int P;
+    public final ProfileActivity Q;
+    public final int a;
+    public final Rect b;
+    public final Rect c;
+    public final RectF d;
+    public final GradientDrawable e;
+    public final GradientDrawable f;
+    public final ValueAnimator h;
+    public final float[] n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final GradientDrawable[] x;
+    public final boolean[] y;
 
-    public p29(dz1 dz1Var, dz1 dz1Var2) {
+    public p29(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p29.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
     }
 
-    public static String b(String str) {
-        if (str == null) {
-            return "";
-        }
-        String lowerCase = str.trim().toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        char c = 65535;
-        switch (lowerCase.hashCode()) {
-            case 3104:
-                if (lowerCase.equals("c#")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 3261:
-                if (lowerCase.equals("fc")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 96515:
-                if (lowerCase.equals("c++")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 101379:
-                if (lowerCase.equals("fif")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 3561037:
-                if (lowerCase.equals("tl-b")) {
-                    c = 4;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                return "csharp";
-            case 1:
-                return "func";
-            case 2:
-                return "cpp";
-            case 3:
-                return "fift";
-            case 4:
-                return "tlb";
-            default:
-                return lowerCase;
-        }
+    @Override
+    public final void a() {
+        Arrays.fill(this.y, false);
+        postInvalidateOnAnimation();
     }
 
-    public final boolean a() {
-        synchronized (this.a) {
-            if (this.f) {
-                return false;
-            }
-            if (this.h != null) {
-                return true;
-            }
-            if (this.n == null) {
-                try {
-                    try {
-                        rn2 a = dz1.a();
-                        try {
-                            LinkedHashSet linkedHashSet = new LinkedHashSet();
-                            Collections.addAll(linkedHashSet, a.a.a());
-                            if (linkedHashSet.contains("func")) {
-                                linkedHashSet.add("fc");
-                            }
-                            if (linkedHashSet.contains("fift")) {
-                                linkedHashSet.add("fif");
-                            }
-                            if (linkedHashSet.contains("tlb")) {
-                                linkedHashSet.add("tl-b");
-                            }
-                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
-                            this.h = a;
-                            return true;
-                        } catch (Error | RuntimeException e) {
-                            a.close();
-                            throw e;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        this.n = e;
-                        try {
-                            pj4.g(e, true);
-                        } catch (LinkageError | RuntimeException unused) {
-                        }
-                        return false;
-                    }
-                } catch (LinkageError e3) {
-                    e = e3;
-                    this.n = e;
-                    pj4.g(e, true);
-                    return false;
-                } catch (OutOfMemoryError e4) {
-                    e = e4;
-                    this.n = e;
-                    pj4.g(e, true);
-                    return false;
-                }
-            }
-            return false;
-        }
+    @Override
+    public final void b(boolean z) {
+        this.y[!z ? 1 : 0] = true;
+        postInvalidateOnAnimation();
     }
 
-    public final void c(n29 n29Var, lu4 lu4Var) {
-        l29 l29Var = new l29(n29Var, lu4Var);
-        long j = l29Var.b;
-        if (j <= 8388608) {
-            LinkedHashMap linkedHashMap = this.c;
-            linkedHashMap.put(n29Var, l29Var);
-            this.e += j;
-            while (true) {
-                if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
-                    return;
-                }
-                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-                this.e -= ((l29) entry.getValue()).b;
-                linkedHashMap.remove(entry.getKey());
+    @Override
+    public final void c() {
+        RectF rectF = ProfileActivity.g7;
+        this.Q.r4(false);
+    }
+
+    @Override
+    public final void d() {
+        invalidate();
+    }
+
+    public final void e(boolean z, float f) {
+        int i = (int) (255.0f * f);
+        this.e.setAlpha(i);
+        this.f.setAlpha(i);
+        this.r.setAlpha((int) (66.0f * f));
+        this.s.setAlpha((int) (85.0f * f));
+        this.w.setAlpha(i);
+        this.H = f;
+        if (!z) {
+            this.G = f;
+        }
+        invalidate();
+    }
+
+    public final void f(boolean z, float f) {
+        if (z != this.F) {
+            this.F = z;
+            ValueAnimator valueAnimator = this.h;
+            valueAnimator.cancel();
+            float f2 = this.G;
+            float[] fArr = this.n;
+            float W1 = bm.W1(f2, fArr);
+            float f3 = 1.0f;
+            if (z) {
+                valueAnimator.setDuration(((1.0f - W1) * 250.0f) / f);
+            } else {
+                valueAnimator.setDuration((250.0f * W1) / f);
             }
+            fArr[0] = W1;
+            if (!z) {
+                f3 = 0.0f;
+            }
+            fArr[1] = f3;
+            valueAnimator.start();
         }
     }
 
     @Override
-    public final void close() {
-        synchronized (this.a) {
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            Iterator it = this.d.values().iterator();
-            while (true) {
-                int i = 0;
-                if (it.hasNext()) {
-                    ArrayList arrayList = (ArrayList) it.next();
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((o29) obj).a = null;
-                    }
-                } else {
-                    this.d.clear();
-                    this.c.clear();
-                    this.e = 0L;
-                    this.b.execute(new k29(this, (byte) 0));
-                    this.b.shutdown();
-                    return;
-                }
-            }
-        }
+    public final void onDraw(android.graphics.Canvas r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p29.onDraw(android.graphics.Canvas):void");
     }
 
-    public final o29 d(String str, String str2, m29 m29Var) {
-        if (str != null) {
-            n29 n29Var = new n29(str, b(str2));
-            ?? obj = new Object();
-            obj.a = m29Var;
-            synchronized (this.a) {
-                if (!this.f) {
-                    ArrayList arrayList = (ArrayList) this.d.get(n29Var);
-                    if (arrayList != null) {
-                        arrayList.add(obj);
-                        return obj;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    arrayList2.add(obj);
-                    this.d.put(n29Var, arrayList2);
-                    this.b.execute(new ik8(this, n29Var, (byte) 25));
-                    return obj;
-                }
-                throw new IllegalStateException("Service is closed");
-            }
-        }
-        throw null;
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
+        Rect rect = this.b;
+        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
+        Rect rect2 = this.c;
+        rect2.set(0, (int) (i2 - (bm.M(72.0f) * 0.5f)), i, i2);
+        this.e.setBounds(0, rect.bottom, i, bm.M(16.0f) + currentActionBarHeight);
+        RectF rectF = ProfileActivity.g7;
+        this.f.setBounds(0, ((i2 - this.Q.c2()) - bm.M(72.0f)) - bm.M(24.0f), i, rect2.top);
+        GradientDrawable[] gradientDrawableArr = this.x;
+        int i5 = i / 5;
+        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
+        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 }

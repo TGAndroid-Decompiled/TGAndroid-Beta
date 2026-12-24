@@ -1,46 +1,76 @@
 package defpackage;
 
-import android.net.Uri;
-public final class od8 implements nm6 {
-    public final long a;
-    public final ob3 b;
-    public final byte c;
-    public final sjb d;
-    public final nd8 e;
-    public volatile Object f;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class od8 implements cqc {
+    public final byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final long d;
+    public final Object e;
+    public final Object f;
 
-    public od8(zjd zjdVar) {
-        this.d = new sjb((ib3) zjdVar.b);
-        this.b = (ob3) zjdVar.c;
-        this.c = (byte) 4;
-        this.e = (nd8) zjdVar.d;
-        this.a = im6.h.getAndIncrement();
+    public od8(oe8 oe8Var, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, md8 md8Var) {
+        this.e = oe8Var;
+        this.b = jkVar;
+        this.c = tL_starGiftUnique;
+        this.d = j;
+        this.f = md8Var;
     }
 
     @Override
-    public final void a() {
-        this.d.b = 0L;
-        mb3 mb3Var = new mb3(this.d, this.b);
-        try {
-            mb3Var.a.open(mb3Var.b);
-            mb3Var.d = true;
-            Uri uri = this.d.a.getUri();
-            uri.getClass();
-            this.f = this.e.b1(uri, mb3Var);
-        } finally {
-            ovc.h(mb3Var);
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.f;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
+        Object obj5 = this.e;
+        switch (b) {
+            case 0:
+                ((oe8) obj5).H0((jk) obj4, (TL_stars.TL_starGiftUnique) obj3, this.d, (md8) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
+                return;
+            case 1:
+                go9 go9Var = (go9) obj5;
+                jk jkVar = (jk) obj4;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
+                ((de) obj2).dismiss();
+                if (tL_payments_paymentFormStarGift != null) {
+                    r5b r5bVar = new r5b(jkVar, tL_payments_paymentFormStarGift);
+                    Context context = go9Var.getContext();
+                    k0c k0cVar = go9Var.H0;
+                    int i = go9Var.a;
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(tL_starGiftUnique.title);
+                    sb.append(" #");
+                    String m = j47.m(tL_starGiftUnique.num, ',', sb);
+                    long j = this.d;
+                    new t5b(context, k0cVar, tL_starGiftUnique, r5bVar, i, j, m, true, new f05(go9Var, tL_starGiftUnique, j, (byte) 5)).b();
+                    return;
+                }
+                return;
+            default:
+                long longValue = ((Long) obj3).longValue();
+                long j2 = this.d;
+                ((o6b) obj5).i1(j2, (TL_stars.starGiftDepositPayload) obj4, longValue, (r11) obj, (e35) obj2);
+                return;
         }
     }
 
-    @Override
-    public final void g() {
+    public od8(go9 go9Var, de deVar, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        this.e = go9Var;
+        this.f = deVar;
+        this.b = jkVar;
+        this.c = tL_starGiftUnique;
+        this.d = j;
     }
 
-    public od8(ib3 ib3Var, ob3 ob3Var, int i, nd8 nd8Var) {
-        this.d = new sjb(ib3Var);
-        this.b = ob3Var;
-        this.c = i;
-        this.e = nd8Var;
-        this.a = im6.h.getAndIncrement();
+    public od8(o6b o6bVar, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload, Long l, e35 e35Var) {
+        this.e = o6bVar;
+        this.d = j;
+        this.b = stargiftdepositpayload;
+        this.c = l;
+        this.f = e35Var;
     }
 }

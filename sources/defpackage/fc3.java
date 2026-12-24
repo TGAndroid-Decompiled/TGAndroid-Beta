@@ -1,43 +1,44 @@
 package defpackage;
-public final class fc3 extends gyb implements l05 {
-    public final byte a;
-    public byte b;
-    public final pc3 c;
 
-    public fc3(pc3 pc3Var, v03 v03Var, byte b) {
-        super(2, v03Var);
-        this.a = b;
-        this.c = pc3Var;
-    }
+import java.util.Locale;
+public final class fc3 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public long k;
+    public int l;
 
-    @Override
-    public final v03 create(Object obj, v03 v03Var) {
-        byte b = this.a;
-        pc3 pc3Var = this.c;
-        switch (b) {
-            case 0:
-                return new fc3(pc3Var, v03Var, (byte) 0);
-            default:
-                return new fc3(pc3Var, v03Var, (byte) 1);
-        }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        fsc fscVar = fsc.a;
-        q13 q13Var = (q13) obj;
-        v03 v03Var = (v03) obj2;
-        switch (b) {
-            case 0:
-                return ((fc3) create(q13Var, v03Var)).invokeSuspend(fscVar);
-            default:
-                return ((fc3) create(q13Var, v03Var)).invokeSuspend(fscVar);
-        }
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fc3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final String toString() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        int i4 = this.d;
+        int i5 = this.e;
+        int i6 = this.f;
+        int i7 = this.g;
+        int i8 = this.h;
+        int i9 = this.i;
+        int i10 = this.j;
+        long j = this.k;
+        int i11 = this.l;
+        String str = spc.a;
+        Locale locale = Locale.US;
+        StringBuilder n = xu2.n("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
+        xu2.v(n, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");
+        xu2.v(n, i5, "\n skippedOutputBuffers=", i6, "\n droppedBuffers=");
+        xu2.v(n, i7, "\n droppedInputBuffers=", i8, "\n maxConsecutiveDroppedBuffers=");
+        xu2.v(n, i9, "\n droppedToKeyframeEvents=", i10, "\n totalVideoFrameProcessingOffsetUs=");
+        n.append(j);
+        n.append("\n videoFrameProcessingOffsetCount=");
+        n.append(i11);
+        n.append("\n}");
+        return n.toString();
     }
 }

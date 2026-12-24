@@ -1,26 +1,29 @@
 package defpackage;
-
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class s8c extends tva {
-    public final u8c T2;
-
-    public s8c(u8c u8cVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.T2 = u8cVar;
+public enum s8c extends t9c {
+    public s8c() {
+        super("Comment", 46);
     }
 
     @Override
-    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        t6c t6cVar = d7cVar.n;
+        char i = rl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != 65535) {
+                    t6cVar.e.append(rl1Var.g('-', 0));
+                    return;
+                }
+                d7cVar.l(this);
+                d7cVar.i();
+                d7cVar.c = t9c.a;
+                return;
+            }
+            d7cVar.a(t9c.l0);
             return;
         }
-        int m = cu6Var.m();
-        f9c f9cVar = this.T2.a;
-        if (m == 1) {
-            f9cVar.q0.m(((TLRPC.Dialog) cu6Var.n(0)).id, Integer.valueOf(i), 61);
-        } else {
-            f9cVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(cu6Var.m()), null, null);
-        }
+        d7cVar.m(this);
+        rl1Var.a();
+        t6cVar.e.append((char) 65533);
     }
 }

@@ -1,48 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.FragmentContextView;
-public final class hn3 extends FragmentContextView {
-    public final byte a1;
-    public final bp3 b1;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class hn3 extends jmc {
+    public final int Q;
+    public final int R;
+    public final ArrayList S;
+    public final ArrayList T;
+    public final ArrayList U;
+    public final ArrayList V;
+    public boolean W;
+    public boolean X;
+    public final ArrayList Y;
+    public boolean Z;
+    public boolean a0;
+    public boolean b0;
+    public int c0;
+    public int d0;
+    public String e0;
+    public final uf3 f0;
 
-    public hn3(bp3 bp3Var, Context context, bp3 bp3Var2, byte b) {
-        super(context, bp3Var2, true);
-        this.a1 = b;
-        switch (b) {
-            case 1:
-                this.b1 = bp3Var;
-                super(context, bp3Var2, false);
-                return;
-            default:
-                this.b1 = bp3Var;
-                return;
-        }
+    public hn3(bi9 bi9Var, Activity activity, int i, int i2) {
+        super(bi9Var, activity, i, 0, false, null, null);
+        this.S = new ArrayList();
+        this.T = new ArrayList();
+        this.U = new ArrayList();
+        this.V = new ArrayList();
+        this.Y = new ArrayList();
+        d8a d8aVar = (d8a) this;
+        this.f0 = new uf3(d8aVar, (byte) 12);
+        this.w = new ka2(d8aVar, (byte) 20);
+        this.Q = i;
+        this.R = i2;
+        O(false);
     }
 
-    @Override
-    public final void setVisibility(int i) {
-        byte b = this.a1;
-        boolean z = false;
-        bp3 bp3Var = this.b1;
-        switch (b) {
-            case 0:
-                ep3 ep3Var = bp3Var.O1;
-                FrameLayout frameLayout = bp3Var.L1;
-                if (i == 0) {
-                    z = true;
+    public final void W(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hn3.W(boolean):void");
+    }
+
+    public final void X() {
+        ArrayList arrayList = new ArrayList();
+        int i = this.Q;
+        ArrayList arrayList2 = pk7.u1(i).y;
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            TLRPC.Chat M0 = pk7.u1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
+            if (M0 != null && bf2.V(M0) && bf2.t0(M0) && !bf2.r0(M0)) {
+                arrayList.add(M0);
+                if (arrayList.size() >= 100) {
+                    break;
                 }
-                ep3Var.j(frameLayout, z, true);
-                return;
-            default:
-                ep3 ep3Var2 = bp3Var.O1;
-                FrameLayout frameLayout2 = bp3Var.N1;
-                if (i == 0) {
-                    z = true;
-                }
-                ep3Var2.j(frameLayout2, z, true);
-                return;
+            }
         }
+        ArrayList arrayList3 = this.Y;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
     }
 }

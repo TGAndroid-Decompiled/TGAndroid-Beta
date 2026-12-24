@@ -1,41 +1,56 @@
 package defpackage;
 
-import android.view.View;
-public final class pn3 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class pn3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final qn3 b;
-    public final View c;
+    public final cj9 b;
+    public final ii3 c;
+    public final mk3 d;
 
-    public pn3(qn3 qn3Var, View view, byte b) {
+    public pn3(mk3 mk3Var, cj9 cj9Var, ii3 ii3Var, byte b) {
         this.a = b;
-        this.b = qn3Var;
-        this.c = view;
+        this.d = mk3Var;
+        this.b = cj9Var;
+        this.c = ii3Var;
     }
 
-    public final void a(boolean z) {
+    @Override
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        View view = this.c;
-        qn3 qn3Var = this.b;
+        cj9 cj9Var = this.b;
+        mk3 mk3Var = this.d;
+        ii3 ii3Var = this.c;
         switch (b) {
             case 0:
-                if (view instanceof yl3) {
-                    qn3Var.S0.I0.i((yl3) view, false);
-                    if (z) {
-                        cm.g3(new vc((byte) 28), 500L);
-                        return;
-                    }
-                    return;
-                }
+                animator.removeAllListeners();
+                ii3Var.setClipProgress(0.0f);
+                ii3Var.setElevation(0.0f);
+                mk3Var.d(cj9Var);
+                mk3Var.x.remove(cj9Var);
+                mk3Var.A();
                 return;
             default:
-                if (view instanceof yl3) {
-                    qn3Var.S0.I0.i((yl3) view, false);
-                    if (z) {
-                        cm.g3(new vc((byte) 28), 500L);
-                        return;
-                    }
-                    return;
-                }
+                animator.removeAllListeners();
+                ii3Var.setClipProgress(0.0f);
+                ii3Var.setElevation(0.0f);
+                mk3Var.d(cj9Var);
+                mk3Var.x.remove(cj9Var);
+                mk3Var.A();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        mk3 mk3Var = this.d;
+        switch (b) {
+            case 0:
+                mk3Var.y();
+                return;
+            default:
+                mk3Var.y();
                 return;
         }
     }

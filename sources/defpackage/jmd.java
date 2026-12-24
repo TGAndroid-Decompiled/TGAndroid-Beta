@@ -1,11 +1,8 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-public interface jmd {
-    Bitmap canvas(int i);
+import android.content.DialogInterface;
+public abstract class jmd extends ga6 implements DialogInterface.OnCancelListener {
+    public abstract void a(kv2 kv2Var, int i);
 
-    Paint deviceFont(int i);
-
-    Bitmap image(int i);
+    public abstract void b();
 }

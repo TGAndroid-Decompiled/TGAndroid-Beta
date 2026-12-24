@@ -1,16 +1,34 @@
 package defpackage;
 public abstract class bff {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
+    public static boolean a(String str) {
+        if (str == null || str.length() == 0) {
+            return false;
         }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
-    }
-
-    public static void b(boolean z) {
-        if (z) {
-            return;
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
+                switch (charAt) {
+                    case ':':
+                    case ';':
+                    case '<':
+                    case '=':
+                    case '>':
+                    case '?':
+                    case '@':
+                        break;
+                    default:
+                        switch (charAt) {
+                            case '[':
+                            case '\\':
+                            case ']':
+                                break;
+                            default:
+                        }
+                }
+            }
+            return false;
         }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+        return true;
     }
 }

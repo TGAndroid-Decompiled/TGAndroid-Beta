@@ -3,8 +3,8 @@ package org.telegram.ui;
 import android.content.Intent;
 import android.os.Bundle;
 public class ChatsWidgetConfigActivity extends ExternalActionActivity {
-    public static final int J = 0;
-    public int I = 0;
+    public static final int G = 0;
+    public int F = 0;
 
     @Override
     public final void d(Intent intent, boolean z, boolean z2, boolean z3, int i, int i2) {
@@ -13,24 +13,24 @@ public class ChatsWidgetConfigActivity extends ExternalActionActivity {
         }
         Bundle extras = intent.getExtras();
         if (extras != null) {
-            this.I = extras.getInt("appWidgetId", 0);
+            this.F = extras.getInt("appWidgetId", 0);
         }
-        if (this.I != 0) {
-            nk4.k(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
-            h04 h04Var = new h04(0, this.I);
-            h04Var.H = new wf1(this, (byte) 26);
-            if (cm.R1()) {
+        if (this.F != 0) {
+            ho4.j(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
+            vx3 vx3Var = new vx3(0, this.F);
+            vx3Var.E = new bf1(this, (byte) 28);
+            if (bm.S1()) {
                 if (this.d.getFragmentStack().isEmpty()) {
-                    this.d.b(-1, h04Var);
+                    this.d.b(-1, vx3Var);
                 }
             } else if (this.c.getFragmentStack().isEmpty()) {
-                this.c.b(-1, h04Var);
+                this.c.b(-1, vx3Var);
             }
-            if (!cm.R1()) {
+            if (!bm.S1()) {
                 this.e.setVisibility(8);
             }
             this.c.d0();
-            if (cm.R1()) {
+            if (bm.S1()) {
                 this.d.d0();
             }
             intent.setAction(null);

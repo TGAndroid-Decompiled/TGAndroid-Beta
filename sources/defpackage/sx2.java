@@ -1,63 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 public final class sx2 implements Runnable {
-    public final byte a = 1;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final byte a;
+    public final yx2 b;
+    public final HashMap c;
+    public final HashMap d;
 
-    public sx2(yx2 yx2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = yx2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public sx2(yx2 yx2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = yx2Var;
+        this.c = hashMap;
+        this.d = hashMap2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ((yx2) obj5).n0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
-                return;
-            default:
-                l47 l47Var = (l47) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        l47Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
-                    }
+                yx2 yx2Var = this.b;
+                Utilities.e.b(new sx2(yx2Var, this.c, this.d, (byte) 1));
+                if (!yx2Var.e) {
+                    yx2Var.e = true;
+                    en7 messagesStorage = yx2Var.getMessagesStorage();
+                    messagesStorage.a.b(new em7(messagesStorage, false, (byte) 0));
                     return;
                 }
                 return;
+            default:
+                yx2 yx2Var2 = this.b;
+                HashMap hashMap = this.c;
+                HashMap hashMap2 = this.d;
+                yx2Var2.l0 = hashMap;
+                yx2Var2.m0 = hashMap2;
+                return;
         }
-    }
-
-    public sx2(l47 l47Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = l47Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
     }
 }

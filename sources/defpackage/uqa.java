@@ -1,36 +1,36 @@
 package defpackage;
+public final class uqa implements Runnable {
+    public final byte a;
+    public final kua b;
+    public final int c;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-public final class uqa implements spa {
-    public final era a;
-
-    public uqa(era eraVar) {
-        eraVar.getClass();
-        this.a = eraVar;
+    public uqa(kua kuaVar, int i, byte b) {
+        this.a = b;
+        this.b = kuaVar;
+        this.c = i;
     }
 
     @Override
-    public final Object c() {
-        return new tqa(this.a.a(null), null, null);
-    }
-
-    @Override
-    public final void e(Object obj, mrc mrcVar) {
-        byte[] bytes = j86.d.b(tqa.Companion.serializer(), (tqa) obj).getBytes(sm1.a);
-        bytes.getClass();
-        mrcVar.a.write(bytes);
-    }
-
-    @Override
-    public final Object f(FileInputStream fileInputStream) {
-        try {
-            j86 j86Var = j86.d;
-            String str = new String(wge.b(fileInputStream), sm1.a);
-            e4g e4gVar = j86Var.b;
-            return (tqa) j86Var.a(tqa.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new IOException("Cannot parse session data", e);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        kua kuaVar = this.b;
+        switch (b) {
+            case 0:
+                kuaVar.a1(i, kuaVar.Z0, kuaVar.h1);
+                return;
+            case 1:
+                kuaVar.t1(i, false);
+                return;
+            case 2:
+                kuaVar.u1(i);
+                return;
+            case 3:
+                kuaVar.b1(i, kuaVar.Z0, kuaVar.h1);
+                return;
+            default:
+                kuaVar.u1(i);
+                return;
         }
     }
 }

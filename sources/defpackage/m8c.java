@@ -1,19 +1,34 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class m8c extends AnimatorListenerAdapter {
-    public final f9c a;
-
-    public m8c(f9c f9cVar) {
-        this.a = f9cVar;
+public enum m8c extends t9c {
+    public m8c() {
+        super("AfterAttributeValue_quoted", 40);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        f9c f9cVar = this.a;
-        if (f9cVar.b1 == null) {
-            f9cVar.O0[0].setVisibility(4);
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        e8c e8cVar = t9c.X;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                o7c o7cVar = t9c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        d7cVar.m(this);
+                        rl1Var.q();
+                        d7cVar.c = e8cVar;
+                        return;
+                    }
+                    d7cVar.l(this);
+                    d7cVar.c = o7cVar;
+                    return;
+                }
+                d7cVar.k();
+                d7cVar.c = o7cVar;
+                return;
+            }
+            d7cVar.c = t9c.f0;
+            return;
         }
+        d7cVar.c = e8cVar;
     }
 }

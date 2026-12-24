@@ -1,12 +1,21 @@
 package defpackage;
 
-import android.media.metrics.LogSessionId;
-public interface do2 {
-    we3 a(ew4 ew4Var, LogSessionId logSessionId);
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public abstract class do2 {
+    public static List a(Object obj) {
+        List singletonList = Collections.singletonList(obj);
+        singletonList.getClass();
+        return singletonList;
+    }
 
-    boolean b();
-
-    boolean c();
-
-    we3 d(ew4 ew4Var, LogSessionId logSessionId);
+    public static List b(Object... objArr) {
+        if (objArr.length > 0) {
+            List asList = Arrays.asList(objArr);
+            asList.getClass();
+            return asList;
+        }
+        return w54.a;
+    }
 }

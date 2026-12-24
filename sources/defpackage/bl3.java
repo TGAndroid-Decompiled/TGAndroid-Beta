@@ -1,35 +1,39 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class bl3 implements DialogInterface.OnDismissListener {
+import android.view.View;
+public final class bl3 {
     public final byte a;
-    public final Object b;
+    public final cl3 b;
+    public final View c;
 
-    public bl3(Object obj, byte b) {
+    public bl3(cl3 cl3Var, View view, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = cl3Var;
+        this.c = view;
     }
 
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void a(boolean z) {
         byte b = this.a;
-        Object obj = this.b;
+        View view = this.c;
+        cl3 cl3Var = this.b;
         switch (b) {
             case 0:
-                dl3 dl3Var = (dl3) obj;
-                Dialog dialog = dl3Var.z0;
-                if (dialog != null) {
-                    dl3Var.onDismiss(dialog);
+                if (view instanceof jj3) {
+                    cl3Var.P0.F0.i((jj3) view, false);
+                    if (z) {
+                        bm.h3(new vc((byte) 28), 500L);
+                        return;
+                    }
                     return;
                 }
                 return;
             default:
-                ImageView imageView = ((PhotoViewer) obj).H3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new p88(this, (byte) 27)).setDuration(150L).start();
+                if (view instanceof jj3) {
+                    cl3Var.P0.F0.i((jj3) view, false);
+                    if (z) {
+                        bm.h3(new vc((byte) 28), 500L);
+                        return;
+                    }
                     return;
                 }
                 return;

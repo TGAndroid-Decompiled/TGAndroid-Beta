@@ -1,89 +1,24 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.UUID;
-public final class uw3 implements Parcelable {
-    public static final Parcelable.Creator<uw3> CREATOR = new g51((byte) 16);
-    public int a;
-    public final UUID b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+import android.text.Editable;
+public final class uw3 implements cqc {
+    public final zw3 a;
+    public final int b;
+    public final int c;
 
-    public uw3(Parcel parcel) {
-        this.b = new UUID(parcel.readLong(), parcel.readLong());
-        this.c = parcel.readString();
-        String readString = parcel.readString();
-        String str = ovc.a;
-        this.d = readString;
-        this.e = parcel.createByteArray();
-    }
-
-    public final boolean a(UUID uuid) {
-        UUID uuid2 = r71.b;
-        UUID uuid3 = this.b;
-        if (!uuid2.equals(uuid3) && !uuid.equals(uuid3)) {
-            return false;
-        }
-        return true;
+    public uw3(zw3 zw3Var, int i, int i2) {
+        this.a = zw3Var;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof uw3)) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        uw3 uw3Var = (uw3) obj;
-        if (!Objects.equals(this.c, uw3Var.c) || !Objects.equals(this.d, uw3Var.d) || !Objects.equals(this.b, uw3Var.b) || !Arrays.equals(this.e, uw3Var.e)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = this.a;
-        if (i == 0) {
-            int hashCode2 = this.b.hashCode() * 31;
-            String str = this.c;
-            if (str == null) {
-                hashCode = 0;
-            } else {
-                hashCode = str.hashCode();
-            }
-            int hashCode3 = Arrays.hashCode(this.e) + xv2.k((hashCode2 + hashCode) * 31, 31, this.d);
-            this.a = hashCode3;
-            return hashCode3;
-        }
-        return i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        UUID uuid = this.b;
-        parcel.writeLong(uuid.getMostSignificantBits());
-        parcel.writeLong(uuid.getLeastSignificantBits());
-        parcel.writeString(this.c);
-        parcel.writeString(this.d);
-        parcel.writeByteArray(this.e);
-    }
-
-    public uw3(UUID uuid, String str, String str2, byte[] bArr) {
-        uuid.getClass();
-        this.b = uuid;
-        this.c = str;
-        str2.getClass();
-        this.d = ns7.n(str2);
-        this.e = bArr;
+    public final void a(Object obj) {
+        CharSequence charSequence = (CharSequence) obj;
+        zw3 zw3Var = this.a;
+        Editable text = zw3Var.getText();
+        int i = this.b;
+        text.replace(i, this.c, charSequence);
+        zw3Var.setSelection(i, charSequence.length() + i);
     }
 }

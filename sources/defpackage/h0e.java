@@ -1,41 +1,27 @@
 package defpackage;
 
+import android.os.BadParcelableException;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
-public final class h0e extends c4 {
-    public static final Parcelable.Creator<h0e> CREATOR = new pzd((byte) 6);
-    public final szd a;
-    public final szd b;
+public abstract class h0e {
+    public static final int a = 0;
 
-    public h0e(szd szdVar, szd szdVar2) {
-        this.a = szdVar;
-        this.b = szdVar2;
+    static {
+        h0e.class.getClassLoader();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        if (!(obj instanceof h0e)) {
-            return false;
-        }
-        h0e h0eVar = (h0e) obj;
-        if (vf1.d(this.a, h0eVar.a) && vf1.d(this.b, h0eVar.b)) {
-            return true;
-        }
-        return false;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.k(parcel, 2, this.a, i);
-        hkf.k(parcel, 3, this.b, i);
-        hkf.s(parcel, r);
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(nu9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

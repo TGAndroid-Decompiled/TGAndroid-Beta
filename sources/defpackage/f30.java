@@ -1,30 +1,45 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
 import android.app.Activity;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class f30 extends ei9 {
-    public final z30 H;
-    public float r;
-    public float s;
-    public boolean w;
-    public final o1 x;
-    public final float y;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class f30 extends FrameLayout {
+    public final mf0[] a;
+    public boolean b;
+    public AnimatorSet c;
+    public long d;
+    public final p30 e;
 
-    public f30(z30 z30Var, Activity activity, float f) {
+    public f30(p30 p30Var, Activity activity) {
         super(activity);
-        this.H = z30Var;
-        this.y = f;
-        this.x = new o1(this, (byte) 4);
+        this.e = p30Var;
+        this.a = new mf0[2];
+        for (int i = 0; i < 2; i++) {
+            this.a[i] = new mf0(activity);
+            this.a[i].getImageReceiver().h1 = new qh(this, i, (byte) 1);
+            this.a[i].setRoundRadius(bm.M(4.0f));
+            if (i == 1) {
+                this.a[i].setVisibility(8);
+            }
+            addView(this.a[i], n6f.c(-1.0f, -1));
+        }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f30.onTouchEvent(android.view.MotionEvent):boolean");
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        p30 p30Var = this.e;
+        if (action == 0) {
+            if (this.a[this.b ? 1 : 0].getImageReceiver().A()) {
+                p30Var.M0(true, true);
+                this.d = SystemClock.elapsedRealtime();
+                return true;
+            }
+        } else if (action != 2 && SystemClock.elapsedRealtime() - this.d >= 400) {
+            p30Var.M0(false, true);
+        }
+        return true;
     }
 }

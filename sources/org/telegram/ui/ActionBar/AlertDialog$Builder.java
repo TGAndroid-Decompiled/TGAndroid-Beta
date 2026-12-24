@@ -7,23 +7,23 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.ui.LaunchActivity;
 public class AlertDialog$Builder {
-    public final ee a;
+    public final de a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, f6c f6cVar, Context context) {
+    public AlertDialog$Builder(int i, k0c k0cVar, Context context) {
         this.b = new boolean[3];
-        if (context == null && (context = cm.X(LaunchActivity.L1)) == null) {
+        if (context == null && (context = bm.X(LaunchActivity.L1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, f6cVar, context);
+        this.a = a(i, k0cVar, context);
     }
 
-    public ee a(int i, f6c f6cVar, Context context) {
-        return new ee(i, f6cVar, context);
+    public de a(int i, k0c k0cVar, Context context) {
+        return new de(i, k0cVar, context);
     }
 
     public final void b() {
-        int i = ee.n1;
+        int i = de.k1;
         this.a.getClass();
     }
 
@@ -38,96 +38,96 @@ public class AlertDialog$Builder {
     }
 
     public final void d() {
-        this.a.R0 = 0.5f;
+        this.a.O0 = 0.5f;
     }
 
     public final void e(CharSequence[] charSequenceArr, DialogInterface.OnClickListener onClickListener) {
-        ee eeVar = this.a;
-        eeVar.T = charSequenceArr;
-        eeVar.Q = onClickListener;
+        de deVar = this.a;
+        deVar.Q = charSequenceArr;
+        deVar.N = onClickListener;
     }
 
     public final void f(CharSequence charSequence) {
-        this.a.X = charSequence;
+        this.a.U = charSequence;
     }
 
-    public final void g(String str, wd wdVar) {
-        ee eeVar = this.a;
-        eeVar.r0 = str;
-        eeVar.s0 = wdVar;
+    public final void g(String str, vd vdVar) {
+        de deVar = this.a;
+        deVar.o0 = str;
+        deVar.p0 = vdVar;
     }
 
-    public final void h(String str, wd wdVar) {
-        ee eeVar = this.a;
-        eeVar.v0 = str;
-        eeVar.w0 = wdVar;
+    public final void h(String str, vd vdVar) {
+        de deVar = this.a;
+        deVar.s0 = str;
+        deVar.t0 = vdVar;
     }
 
     public final void i(DialogInterface.OnDismissListener onDismissListener) {
         this.a.setOnDismissListener(onDismissListener);
     }
 
-    public final void j(CharSequence charSequence, wd wdVar) {
-        ee eeVar = this.a;
-        eeVar.p0 = charSequence;
-        eeVar.q0 = wdVar;
+    public final void j(CharSequence charSequence, vd vdVar) {
+        de deVar = this.a;
+        deVar.m0 = charSequence;
+        deVar.n0 = vdVar;
     }
 
     public final void k(CharSequence charSequence) {
-        this.a.V = charSequence;
+        this.a.S = charSequence;
     }
 
     public final void l(int i, int i2, int i3, HashMap hashMap) {
-        ee eeVar = this.a;
-        eeVar.b0 = i;
-        eeVar.c0 = i2;
-        eeVar.T0 = false;
-        eeVar.g0 = i3;
-        eeVar.h0 = -1;
-        eeVar.d0 = hashMap;
+        de deVar = this.a;
+        deVar.Y = i;
+        deVar.Z = i2;
+        deVar.Q0 = false;
+        deVar.d0 = i3;
+        deVar.e0 = -1;
+        deVar.a0 = hashMap;
     }
 
-    public final void m(int i, f6c f6cVar) {
-        ee eeVar = this.a;
-        eeVar.h0 = i;
-        eeVar.i0 = f6cVar;
-        eeVar.g0 = j6c.u0(i, f6cVar);
+    public final void m(int i, k0c k0cVar) {
+        de deVar = this.a;
+        deVar.e0 = i;
+        deVar.f0 = k0cVar;
+        deVar.d0 = p0c.u0(i, k0cVar);
     }
 
     public final void n(View view) {
-        ee eeVar = this.a;
-        eeVar.b = view;
-        eeVar.e = -2;
+        de deVar = this.a;
+        deVar.b = view;
+        deVar.e = -2;
     }
 
-    public final ee o() {
+    public final de o() {
         TextView textView;
-        ee eeVar = this.a;
-        eeVar.show();
+        de deVar = this.a;
+        deVar.show();
         int i = 0;
         while (true) {
             boolean[] zArr = this.b;
             if (i < zArr.length) {
-                if (zArr[i] && (textView = (TextView) eeVar.d(-(i + 1))) != null) {
-                    m7c.X(textView, j6c.k7, eeVar.m1);
+                if (zArr[i] && (textView = (TextView) deVar.d(-(i + 1))) != null) {
+                    r1c.X(textView, p0c.k7, deVar.j1);
                 }
                 i++;
             } else {
-                return eeVar;
+                return deVar;
             }
         }
     }
 
     public AlertDialog$Builder setTopImage(int i, int i2) {
-        ee eeVar = this.a;
-        eeVar.Y = i;
-        eeVar.g0 = i2;
-        eeVar.h0 = -1;
+        de deVar = this.a;
+        deVar.V = i;
+        deVar.d0 = i2;
+        deVar.e0 = -1;
         return this;
     }
 
-    public AlertDialog$Builder(Context context, f6c f6cVar) {
-        this(0, f6cVar, context);
+    public AlertDialog$Builder(Context context, k0c k0cVar) {
+        this(0, k0cVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

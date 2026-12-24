@@ -1,17 +1,15 @@
 package defpackage;
-public final class ybe implements j58 {
-    public static final ybe a = new Object();
+public abstract class ybe {
+    public static final rbe a;
+    public static final rbe b;
 
     static {
-        cyb.w(cyb.l(nxd.class, new mwd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+        rbe rbeVar = null;
+        try {
+            rbeVar = (rbe) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = rbeVar;
+        b = new Object();
     }
 }

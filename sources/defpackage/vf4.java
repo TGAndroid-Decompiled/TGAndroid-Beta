@@ -1,20 +1,15 @@
 package defpackage;
-public final class vf4 {
+public final class vf4 implements Runnable {
     public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final byte e;
+    public final wf4 b;
 
-    public vf4(int i, int i2, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = str;
-        this.d = str2;
-        this.e = i2;
+    public vf4(wf4 wf4Var, byte b) {
+        this.a = b;
+        this.b = wf4Var;
     }
 
-    public vf4(int i) {
-        this.a = i;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vf4.run():void");
     }
 }

@@ -9,11 +9,11 @@ import android.webkit.CookieManager;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-public final class j extends FrameLayout implements j4c {
+public final class j extends FrameLayout implements pyb {
     public final i a;
-    public final vjd b;
-    public ax c;
-    public ax d;
+    public final tcd b;
+    public yw c;
+    public yw d;
     public int e;
     public int f;
     public int h;
@@ -21,19 +21,19 @@ public final class j extends FrameLayout implements j4c {
     public int r;
     public boolean s;
     public TL_iv.pageBlockEmbed w;
-    public final dy x;
+    public final ay x;
     public final o y;
 
-    public j(o oVar, Activity activity, dy dyVar) {
+    public j(o oVar, Activity activity, ay ayVar) {
         super(activity);
         this.y = oVar;
-        this.x = dyVar;
+        this.x = ayVar;
         setWillNotDraw(false);
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            vjd vjdVar = new vjd(activity, false, new pv(this));
-            this.b = vjdVar;
-            addView(vjdVar);
-            oVar.R.add(this);
+            tcd tcdVar = new tcd(activity, false, new nv(this));
+            this.b = tcdVar;
+            addView(tcdVar);
+            oVar.O.add(this);
             i iVar = new i(this, activity);
             this.a = iVar;
             iVar.getSettings().setJavaScriptEnabled(true);
@@ -43,8 +43,8 @@ public final class j extends FrameLayout implements j4c {
             iVar.addJavascriptInterface(new ArticleViewer$BlockEmbedCell$TelegramWebviewProxy(this), "TelegramWebviewProxy");
             iVar.getSettings().setMixedContentMode(0);
             CookieManager.getInstance().setAcceptThirdPartyCookies(iVar, true);
-            iVar.setWebChromeClient(new qv(this, (byte) 0));
-            iVar.setWebViewClient(new rv(this, (byte) 0));
+            iVar.setWebChromeClient(new ov(this, (byte) 0));
+            iVar.setWebViewClient(new pv(this, (byte) 0));
             addView(iVar);
             return;
         }
@@ -62,64 +62,64 @@ public final class j extends FrameLayout implements j4c {
                     iVar.destroy();
                 }
             } catch (Exception e) {
-                pj4.g(e, true);
+                zf4.g(e, true);
             }
         }
         this.w = null;
-        vjd vjdVar = this.b;
-        if (vjdVar != null) {
-            vjdVar.b();
+        tcd tcdVar = this.b;
+        if (tcdVar != null) {
+            tcdVar.b();
         }
     }
 
     @Override
     public final void j(ArrayList arrayList) {
-        ax axVar = this.c;
-        if (axVar != null) {
-            arrayList.add(axVar);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            arrayList.add(ywVar);
         }
-        ax axVar2 = this.d;
-        if (axVar2 != null) {
-            arrayList.add(axVar2);
+        yw ywVar2 = this.d;
+        if (ywVar2 != null) {
+            arrayList.add(ywVar2);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ax axVar = this.c;
-        if (axVar != null) {
-            axVar.k(this);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.k(this);
         }
-        ax axVar2 = this.d;
-        if (axVar2 != null) {
-            axVar2.k(this);
+        yw ywVar2 = this.d;
+        if (ywVar2 != null) {
+            ywVar2.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        if (!this.y.Z) {
+        if (!this.y.W) {
             this.w = null;
         }
-        ax axVar = this.c;
-        if (axVar != null) {
-            axVar.h(this);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.h(this);
         }
-        ax axVar2 = this.d;
-        if (axVar2 != null) {
-            axVar2.h(this);
+        yw ywVar2 = this.d;
+        if (ywVar2 != null) {
+            ywVar2.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         if (this.w != null) {
-            ax axVar = this.c;
+            yw ywVar = this.c;
             o oVar = this.y;
             int i = 0;
-            if (axVar != null) {
+            if (ywVar != null) {
                 canvas.save();
                 canvas.translate(this.e, this.f);
                 o.s(oVar, canvas, this, 0);
@@ -141,7 +141,7 @@ public final class j extends FrameLayout implements j4c {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(on6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(wi6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -160,10 +160,10 @@ public final class j extends FrameLayout implements j4c {
             int i5 = this.n;
             iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
         }
-        vjd vjdVar = this.b;
-        if (vjdVar != null && vjdVar.getParent() == this) {
+        tcd tcdVar = this.b;
+        if (tcdVar != null && tcdVar.getParent() == this) {
             int i6 = this.n;
-            vjdVar.layout(i6, 0, vjdVar.getMeasuredWidth() + i6, vjdVar.getMeasuredHeight());
+            tcdVar.layout(i6, 0, tcdVar.getMeasuredWidth() + i6, tcdVar.getMeasuredHeight());
         }
     }
 
@@ -174,11 +174,11 @@ public final class j extends FrameLayout implements j4c {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ax axVar = this.c;
+        yw ywVar = this.c;
         int i = this.e;
         int i2 = this.f;
         o oVar = this.y;
-        if (!o.i(oVar, this.x, motionEvent, this, axVar, i, i2)) {
+        if (!o.i(oVar, this.x, motionEvent, this, ywVar, i, i2)) {
             if (!o.i(oVar, this.x, motionEvent, this, this.d, this.e, this.f + this.h) && !super.onTouchEvent(motionEvent)) {
                 return false;
             }

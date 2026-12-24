@@ -19,92 +19,92 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c6c {
-    public static final int t0 = 0;
+public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements h0c {
+    public static final int q0 = 0;
+    public int E;
+    public int F;
+    public int G;
     public int H;
-    public int I;
-    public int J;
+    public boolean I;
+    public float J;
     public int K;
-    public boolean L;
-    public float M;
+    public final GradientDrawable L;
+    public int M;
     public int N;
-    public final GradientDrawable O;
-    public int P;
-    public int Q;
-    public final i83 R;
+    public final a73 O;
+    public final SparseIntArray P;
+    public final SparseIntArray Q;
+    public final SparseIntArray R;
     public final SparseIntArray S;
-    public final SparseIntArray T;
-    public final SparseIntArray U;
-    public final SparseIntArray V;
-    public float W;
-    public final y6c a;
-    public int a0;
-    public rba b;
-    public int b0;
-    public final f6c c;
-    public int c0;
+    public float T;
+    public int U;
+    public int V;
+    public int W;
+    public final d1c a;
+    public float a0;
+    public v5a b;
+    public float b0;
+    public final k0c c;
+    public short c0;
     public boolean d;
-    public float d0;
+    public View d0;
     public boolean e;
-    public float e0;
+    public final ke7 e0;
     public boolean f;
-    public short f0;
-    public View g0;
+    public qm0 f0;
+    public final Path g0;
     public int h;
-    public final zi7 h0;
-    public hn0 i0;
-    public final Path j0;
-    public final RectF k0;
-    public final RectF l0;
-    public final hn m0;
+    public final RectF h0;
+    public final RectF i0;
+    public final gn j0;
+    public final gn k0;
+    public final gn l0;
+    public boolean m0;
     public int n;
-    public final hn n0;
-    public final hn o0;
+    public boolean n0;
+    public boolean o0;
     public boolean p0;
-    public boolean q0;
     public int r;
-    public boolean r0;
     public int s;
-    public boolean s0;
     public int w;
     public int x;
     public int y;
 
-    public ScrollSlidingTextTabStrip(Context context, f6c f6cVar) {
+    public ScrollSlidingTextTabStrip(Context context, k0c k0cVar) {
         super(context);
         this.r = -1;
-        this.N = -1;
-        this.P = j6c.C8;
-        this.Q = j6c.D8;
-        i83 i83Var = i83.h;
-        this.R = i83Var;
+        this.K = -1;
+        this.M = p0c.C8;
+        this.N = p0c.D8;
+        a73 a73Var = a73.h;
+        this.O = a73Var;
+        this.P = new SparseIntArray(5);
+        this.Q = new SparseIntArray(5);
+        this.R = new SparseIntArray(5);
         this.S = new SparseIntArray(5);
-        this.T = new SparseIntArray(5);
-        this.U = new SparseIntArray(5);
-        this.V = new SparseIntArray(5);
-        this.f0 = (short) 200;
-        this.h0 = new zi7(this, (byte) 25);
-        this.j0 = new Path();
-        this.k0 = new RectF();
-        this.l0 = new RectF();
-        this.m0 = new hn(420L, this, i83Var);
-        this.n0 = new hn(420L, this, i83Var);
-        this.o0 = new hn(420L, this, i83Var);
-        this.r0 = true;
-        this.c = f6cVar;
+        this.c0 = (short) 200;
+        this.e0 = new ke7(this, (byte) 25);
+        this.g0 = new Path();
+        this.h0 = new RectF();
+        this.i0 = new RectF();
+        this.j0 = new gn(420L, this, a73Var);
+        this.k0 = new gn(420L, this, a73Var);
+        this.l0 = new gn(420L, this, a73Var);
+        this.o0 = true;
+        this.c = k0cVar;
         GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, null);
-        this.O = gradientDrawable;
-        float O = cm.O(14.0f);
+        this.L = gradientDrawable;
+        float O = bm.O(14.0f);
         gradientDrawable.setCornerRadii(new float[]{O, O, O, O, O, O, O, O});
         setFillViewport(true);
         setWillNotDraw(false);
         setHorizontalScrollBarEnabled(false);
-        y6c y6cVar = new y6c((byte) 16, context, this);
-        this.a = y6cVar;
-        y6cVar.setOrientation(0);
-        y6cVar.setPadding(cm.M(7.0f), 0, cm.M(7.0f), 0);
-        y6cVar.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(y6cVar);
+        d1c d1cVar = new d1c((byte) 15, context, this);
+        this.a = d1cVar;
+        d1cVar.setOrientation(0);
+        d1cVar.setPadding(bm.M(7.0f), 0, bm.M(7.0f), 0);
+        d1cVar.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        addView(d1cVar);
         updateColors();
     }
 
@@ -116,8 +116,8 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
         if (i2 == 0 && this.r == -1) {
             this.r = i;
         }
-        this.S.put(i2, i);
-        this.T.put(i, i2);
+        this.P.put(i2, i);
+        this.Q.put(i, i2);
         int i3 = this.r;
         if (i3 != -1 && i3 == i) {
             this.n = i2;
@@ -130,62 +130,62 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
             textView = null;
         }
         if (textView == null) {
-            textView = new qba(this, getContext(), i);
+            textView = new u5a(this, getContext(), i);
             textView.setGravity(17);
             textView.setTextAlignment(4);
             textView.setTextSize(1, 15.0f);
             textView.setSingleLine();
             textView.setMaxLines(1);
-            textView.setTypeface(cm.o());
-            textView.setPadding(cm.M(16.0f), 0, cm.M(16.0f), 0);
-            textView.setOnClickListener(new v0(this, i, (byte) 25));
+            textView.setTypeface(bm.o());
+            textView.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+            textView.setOnClickListener(new w0(this, i, (byte) 25));
             textView.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override
                 public final boolean onLongClick(View view) {
-                    rba rbaVar;
-                    int i4 = ScrollSlidingTextTabStrip.t0;
+                    v5a v5aVar;
+                    int i4 = ScrollSlidingTextTabStrip.q0;
                     ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = ScrollSlidingTextTabStrip.this;
-                    if (!scrollSlidingTextTabStrip.s0 && (rbaVar = scrollSlidingTextTabStrip.b) != null && rbaVar.V0(i, view)) {
+                    if (!scrollSlidingTextTabStrip.p0 && (v5aVar = scrollSlidingTextTabStrip.b) != null && v5aVar.H0(i, view)) {
                         return true;
                     }
                     return false;
                 }
             });
-            v18.i(textView);
+            xw7.i(textView);
         }
-        textView.setText(m14.m(charSequence, textView.getPaint().getFontMetricsInt(), false, null, 0));
-        int M = cm.M(32.0f) + ((int) Math.ceil(pr5.h(m, textView.getPaint())));
-        this.a.addView(textView, zdf.o(0, -1));
+        textView.setText(sy3.m(charSequence, textView.getPaint().getFontMetricsInt(), false, null, 0));
+        int M = bm.M(32.0f) + ((int) Math.ceil(in5.h(m, textView.getPaint())));
+        this.a.addView(textView, n6f.o(0, -1));
         this.s += M;
-        this.V.put(i2, M);
+        this.S.put(i2, M);
         updateColors();
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(this.P));
+        hashSet.add(Integer.valueOf(this.M));
     }
 
     public final void b() {
-        float e = this.m0.e(false, 1.0f);
-        RectF rectF = this.l0;
+        float f = this.j0.f(false, 1.0f);
+        RectF rectF = this.i0;
         rectF.set(getPaddingLeft(), 0.0f, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
-        rectF.inset(cm.M(7.0f), cm.M(7.0f));
-        int i = (e > 1.0f ? 1 : (e == 1.0f ? 0 : -1));
-        RectF rectF2 = this.k0;
+        rectF.inset(bm.M(7.0f), bm.M(7.0f));
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        RectF rectF2 = this.h0;
         if (i >= 0) {
             rectF2.set(rectF);
         } else {
-            cm.Y1(e, rectF2, rectF, rectF);
+            bm.Z1(f, rectF2, rectF, rectF);
         }
         float height = rectF.height() / 2.0f;
-        this.j0.rewind();
-        this.j0.addRoundRect(rectF, height, height, Path.Direction.CW);
-        hn0 hn0Var = this.i0;
-        if (hn0Var != null) {
-            hn0Var.setAlpha(255);
-            this.i0.setBounds(((int) rectF.left) - cm.M(7.0f), 0, cm.M(7.0f) + ((int) rectF.right), getMeasuredHeight());
-            this.i0.s(height);
+        this.g0.rewind();
+        this.g0.addRoundRect(rectF, height, height, Path.Direction.CW);
+        qm0 qm0Var = this.f0;
+        if (qm0Var != null) {
+            qm0Var.setAlpha(255);
+            this.f0.setBounds(((int) rectF.left) - bm.M(7.0f), 0, bm.M(7.0f) + ((int) rectF.right), getMeasuredHeight());
+            this.f0.s(height);
         }
     }
 
@@ -195,28 +195,28 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
         int i;
         int i2;
         int i3;
-        y6c y6cVar = this.a;
-        int childCount = y6cVar.getChildCount();
+        d1c d1cVar = this.a;
+        int childCount = d1cVar.getChildCount();
         int i4 = 0;
         while (true) {
-            sparseIntArray = this.U;
-            sparseIntArray2 = this.V;
+            sparseIntArray = this.R;
+            sparseIntArray2 = this.S;
             if (i4 >= childCount) {
                 break;
             }
-            TextView textView = (TextView) y6cVar.getChildAt(i4);
+            TextView textView = (TextView) d1cVar.getChildAt(i4);
             if (this.n == i4) {
-                i = this.P;
+                i = this.M;
             } else {
-                i = this.Q;
+                i = this.N;
             }
             textView.setTag(Integer.valueOf(i));
             if (this.n == i4) {
-                i2 = this.P;
+                i2 = this.M;
             } else {
-                i2 = this.Q;
+                i2 = this.N;
             }
-            textView.setTextColor(f(j6c.u0(i2, this.c)));
+            textView.setTextColor(f(p0c.u0(i2, this.c)));
             if (this.e) {
                 if (sparseIntArray.size() != sparseIntArray2.size() || sparseIntArray.get(i4) != sparseIntArray2.get(i4)) {
                     textView.requestLayout();
@@ -243,25 +243,25 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
     }
 
     public final int d(int i) {
-        if (this.p0 && this.i0 == null) {
-            return Math.max(cm.M(4.0f), (i - cm.M(28.0f)) / 2);
+        if (this.m0 && this.f0 == null) {
+            return Math.max(bm.M(4.0f), (i - bm.M(28.0f)) / 2);
         }
-        return cm.M(4.0f);
+        return bm.M(4.0f);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         canvas.save();
-        if (this.i0 != null) {
-            if (this.m0.e(false, 1.0f) < 1.0f) {
+        if (this.f0 != null) {
+            if (this.j0.f(false, 1.0f) < 1.0f) {
                 b();
             }
             canvas.translate(getScrollX(), 0.0f);
-            this.i0.c0 = this.o0.d(this.r0);
-            this.i0.draw(canvas);
-            canvas.clipPath(this.j0);
+            this.f0.X = this.l0.e(this.o0);
+            this.f0.draw(canvas);
+            canvas.clipPath(this.g0);
             canvas.translate(-getScrollX(), 0.0f);
-            canvas.translate(this.n0.e(false, 0.0f), 0.0f);
+            canvas.translate(this.k0.f(false, 0.0f), 0.0f);
         }
         super.dispatchDraw(canvas);
         canvas.restore();
@@ -269,22 +269,22 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        y6c y6cVar = this.a;
-        if (view == y6cVar) {
+        d1c d1cVar = this.a;
+        if (view == d1cVar) {
             boolean drawChild = super.drawChild(canvas, view, j);
             int measuredHeight = getMeasuredHeight();
-            float f = this.w + this.d0;
-            float f2 = this.x + f + this.e0;
-            View childAt = y6cVar.getChildAt(this.n);
-            if (this.s0 && childAt != null) {
+            float f = this.w + this.a0;
+            float f2 = this.x + f + this.b0;
+            View childAt = d1cVar.getChildAt(this.n);
+            if (this.p0 && childAt != null) {
                 f += childAt.getTranslationX();
                 f2 += childAt.getTranslationX();
             }
-            GradientDrawable gradientDrawable = this.O;
+            GradientDrawable gradientDrawable = this.L;
             int alpha = gradientDrawable.getAlpha();
-            gradientDrawable.setAlpha((int) (y6cVar.getAlpha() * alpha));
+            gradientDrawable.setAlpha((int) (d1cVar.getAlpha() * alpha));
             int d = d((measuredHeight - getPaddingTop()) - getPaddingBottom());
-            gradientDrawable.setBounds(cm.M(4.0f) + getPaddingLeft() + ((int) f), getPaddingTop() + d, (getPaddingLeft() + ((int) f2)) - cm.M(4.0f), (measuredHeight - getPaddingBottom()) - d);
+            gradientDrawable.setBounds(bm.M(4.0f) + getPaddingLeft() + ((int) f), getPaddingTop() + d, (getPaddingLeft() + ((int) f2)) - bm.M(4.0f), (measuredHeight - getPaddingBottom()) - d);
             gradientDrawable.draw(canvas);
             gradientDrawable.setAlpha(alpha);
             return drawChild;
@@ -293,7 +293,7 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
     }
 
     public final boolean e(int i) {
-        if (this.T.get(i, -1) != -1) {
+        if (this.Q.get(i, -1) != -1) {
             return true;
         }
         return false;
@@ -303,18 +303,18 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
         SparseArray sparseArray = new SparseArray();
         int i = 0;
         while (true) {
-            y6c y6cVar = this.a;
-            int childCount = y6cVar.getChildCount();
-            SparseIntArray sparseIntArray = this.S;
+            d1c d1cVar = this.a;
+            int childCount = d1cVar.getChildCount();
+            SparseIntArray sparseIntArray = this.P;
             if (i < childCount) {
-                sparseArray.put(sparseIntArray.get(i), y6cVar.getChildAt(i));
+                sparseArray.put(sparseIntArray.get(i), d1cVar.getChildAt(i));
                 i++;
             } else {
                 sparseIntArray.clear();
-                this.T.clear();
-                this.U.clear();
-                this.V.clear();
-                y6cVar.removeAllViews();
+                this.Q.clear();
+                this.R.clear();
+                this.S.clear();
+                d1cVar.removeAllViews();
                 this.s = 0;
                 this.h = 0;
                 return sparseArray;
@@ -323,7 +323,7 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
     }
 
     public float getAnimationIdicatorProgress() {
-        return this.M;
+        return this.J;
     }
 
     public int getCurrentPosition() {
@@ -335,17 +335,17 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
     }
 
     public int getFirstTabId() {
-        return this.S.get(0, 0);
+        return this.P.get(0, 0);
     }
 
     public Drawable getSelectorDrawable() {
-        return this.O;
+        return this.L;
     }
 
     public ArrayList<Integer> getTabIds() {
         ArrayList<Integer> arrayList = new ArrayList<>();
         for (int i = 0; i < this.a.getChildCount(); i++) {
-            arrayList.add(Integer.valueOf(this.S.get(i)));
+            arrayList.add(Integer.valueOf(this.P.get(i)));
         }
         return arrayList;
     }
@@ -360,12 +360,12 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
 
     public final void h(View view, int i, int i2) {
         boolean z;
-        rba rbaVar;
+        v5a v5aVar;
         if (i2 >= 0) {
-            if (view != null || !this.L) {
+            if (view != null || !this.I) {
                 int i3 = this.n;
-                if (i2 == i3 && (rbaVar = this.b) != null) {
-                    rbaVar.e();
+                if (i2 == i3 && (v5aVar = this.b) != null) {
+                    v5aVar.e();
                     return;
                 }
                 if (i3 < i2) {
@@ -373,31 +373,31 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
                 } else {
                     z = false;
                 }
-                this.N = -1;
-                this.a0 = i3;
+                this.K = -1;
+                this.U = i3;
                 this.n = i2;
                 this.r = i;
-                boolean z2 = this.L;
-                zi7 zi7Var = this.h0;
+                boolean z2 = this.I;
+                ke7 ke7Var = this.e0;
                 if (z2) {
-                    cm.r(zi7Var);
-                    this.L = false;
+                    bm.r(ke7Var);
+                    this.I = false;
                 }
-                this.W = 0.0f;
-                this.L = true;
-                this.H = this.w;
-                this.I = this.x;
+                this.T = 0.0f;
+                this.I = true;
+                this.E = this.w;
+                this.F = this.x;
                 if (view != null) {
                     TextView textView = (TextView) view;
                     textView.getLayout();
-                    this.K = textView.getMeasuredWidth();
-                    this.J = wz8.g(textView.getMeasuredWidth(), this.K, 2, textView.getLeft());
+                    this.H = textView.getMeasuredWidth();
+                    this.G = vu8.h(textView.getMeasuredWidth(), this.H, 2, textView.getLeft());
                 }
                 setEnabled(false);
-                cm.g3(zi7Var, 16L);
-                rba rbaVar2 = this.b;
-                if (rbaVar2 != null) {
-                    rbaVar2.d(i, z);
+                bm.h3(ke7Var, 16L);
+                v5a v5aVar2 = this.b;
+                if (v5aVar2 != null) {
+                    v5aVar2.c(i, z);
                 }
                 i(i2, true);
             }
@@ -408,30 +408,30 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
         int left;
         int right;
         int i2;
-        if (this.h != 0 && this.N != i) {
-            this.N = i;
-            y6c y6cVar = this.a;
-            TextView textView = (TextView) y6cVar.getChildAt(i);
+        if (this.h != 0 && this.K != i) {
+            this.K = i;
+            d1c d1cVar = this.a;
+            TextView textView = (TextView) d1cVar.getChildAt(i);
             if (textView != null) {
                 int scrollX = getScrollX();
-                View childAt = y6cVar.getChildAt(i - 1);
-                View childAt2 = y6cVar.getChildAt(i + 1);
-                int left2 = y6cVar.getLeft();
+                View childAt = d1cVar.getChildAt(i - 1);
+                View childAt2 = d1cVar.getChildAt(i + 1);
+                int left2 = d1cVar.getLeft();
                 if (childAt != null) {
                     left = childAt.getLeft();
                 } else {
                     left = textView.getLeft();
                 }
                 int i3 = left2 + left;
-                int left3 = y6cVar.getLeft();
+                int left3 = d1cVar.getLeft();
                 if (childAt2 != null) {
                     right = childAt2.getRight();
                 } else {
                     right = textView.getRight();
                 }
                 int i4 = left3 + right;
-                int M = cm.M(7.0f) + getPaddingLeft() + scrollX;
-                int width = ((getWidth() + scrollX) - getPaddingRight()) - cm.M(7.0f);
+                int M = bm.M(7.0f) + getPaddingLeft() + scrollX;
+                int width = ((getWidth() + scrollX) - getPaddingRight()) - bm.M(7.0f);
                 if (i3 < M) {
                     i2 = (scrollX + i3) - M;
                 } else if (i4 > width) {
@@ -450,29 +450,29 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
 
     public final void j(float f, int i) {
         int i2;
-        int i3 = this.T.get(i, -1);
+        int i3 = this.Q.get(i, -1);
         if (i3 >= 0 && (i2 = this.n) != i3) {
             if (f < 0.0f) {
                 f = 0.0f;
             } else if (f > 1.0f) {
                 f = 1.0f;
             }
-            y6c y6cVar = this.a;
-            TextView textView = (TextView) y6cVar.getChildAt(i2);
-            TextView textView2 = (TextView) y6cVar.getChildAt(i3);
+            d1c d1cVar = this.a;
+            TextView textView = (TextView) d1cVar.getChildAt(i2);
+            TextView textView2 = (TextView) d1cVar.getChildAt(i3);
             if (textView != null && textView2 != null) {
                 textView.getLayout();
-                this.I = textView.getMeasuredWidth();
-                this.H = wz8.g(textView.getMeasuredWidth(), this.I, 2, textView.getLeft());
+                this.F = textView.getMeasuredWidth();
+                this.E = vu8.h(textView.getMeasuredWidth(), this.F, 2, textView.getLeft());
                 textView2.getLayout();
-                this.K = textView2.getMeasuredWidth();
-                this.J = wz8.g(textView2.getMeasuredWidth(), this.K, 2, textView2.getLeft());
+                this.H = textView2.getMeasuredWidth();
+                this.G = vu8.h(textView2.getMeasuredWidth(), this.H, 2, textView2.getLeft());
                 k(textView2, textView, f);
                 if (f >= 1.0f) {
-                    textView.setTag(Integer.valueOf(this.Q));
-                    textView2.setTag(Integer.valueOf(this.P));
+                    textView.setTag(Integer.valueOf(this.N));
+                    textView2.setTag(Integer.valueOf(this.M));
                 }
-                i(y6cVar.indexOfChild(textView2), true);
+                i(d1cVar.indexOfChild(textView2), true);
             }
             if (f >= 1.0f) {
                 this.n = i3;
@@ -482,10 +482,10 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
     }
 
     public final void k(TextView textView, TextView textView2, float f) {
-        int i = this.P;
-        f6c f6cVar = this.c;
-        int f2 = f(j6c.u0(i, f6cVar));
-        int f3 = f(j6c.u0(this.Q, f6cVar));
+        int i = this.M;
+        k0c k0cVar = this.c;
+        int f2 = f(p0c.u0(i, k0cVar));
+        int f3 = f(p0c.u0(this.N, k0cVar));
         int red = Color.red(f2);
         int green = Color.green(f2);
         int blue = Color.blue(f2);
@@ -496,10 +496,10 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
         int alpha2 = Color.alpha(f3);
         textView2.setTextColor(Color.argb((int) (((alpha2 - alpha) * f) + alpha), (int) (((red2 - red) * f) + red), (int) (((green2 - green) * f) + green), (int) (((blue2 - blue) * f) + blue)));
         textView.setTextColor(Color.argb((int) (((alpha - alpha2) * f) + alpha2), (int) (((red - red2) * f) + red2), (int) (((green - green2) * f) + green2), (int) (((blue - blue2) * f) + blue2)));
-        int i2 = this.H;
-        this.w = (int) (((this.J - i2) * f) + i2);
-        int i3 = this.I;
-        this.x = (int) (((this.K - i3) * f) + i3);
+        int i2 = this.E;
+        this.w = (int) (((this.G - i2) * f) + i2);
+        int i3 = this.F;
+        this.x = (int) (((this.H - i3) * f) + i3);
         invalidate();
     }
 
@@ -510,14 +510,14 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
         int i6 = i3 - i;
         if (this.y != i6) {
             this.y = i6;
-            this.N = -1;
-            if (this.L) {
-                cm.r(this.h0);
-                this.L = false;
+            this.K = -1;
+            if (this.I) {
+                bm.r(this.e0);
+                this.I = false;
                 setEnabled(true);
-                rba rbaVar = this.b;
-                if (rbaVar != null) {
-                    rbaVar.a(1.0f);
+                v5a v5aVar = this.b;
+                if (v5aVar != null) {
+                    v5aVar.a(1.0f);
                 }
             }
             TextView textView = (TextView) this.a.getChildAt(this.n);
@@ -527,19 +527,19 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
                 int left = textView.getLeft();
                 int measuredWidth = textView.getMeasuredWidth();
                 int i7 = this.x;
-                int g = wz8.g(measuredWidth, i7, 2, left);
-                this.w = g;
-                int i8 = this.b0;
-                if (i8 > 0 && (i5 = this.c0) > 0) {
-                    if (i8 != g || i5 != i7) {
+                int h = vu8.h(measuredWidth, i7, 2, left);
+                this.w = h;
+                int i8 = this.V;
+                if (i8 > 0 && (i5 = this.W) > 0) {
+                    if (i8 != h || i5 != i7) {
                         ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-                        ofFloat.addUpdateListener(new eo(this, i8 - g, i5 - i7, (byte) 4));
+                        ofFloat.addUpdateListener(new co(this, i8 - h, i5 - i7, (byte) 4));
                         ofFloat.setDuration(200L);
-                        ofFloat.setInterpolator(i83.f);
+                        ofFloat.setInterpolator(a73.f);
                         ofFloat.start();
                     }
-                    this.b0 = 0;
-                    this.c0 = 0;
+                    this.V = 0;
+                    this.W = 0;
                 }
             }
         }
@@ -548,17 +548,17 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i) - cm.M(22.0f);
-        y6c y6cVar = this.a;
-        int childCount = y6cVar.getChildCount();
+        int size = View.MeasureSpec.getSize(i) - bm.M(22.0f);
+        d1c d1cVar = this.a;
+        int childCount = d1cVar.getChildCount();
         boolean z = false;
         for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = y6cVar.getChildAt(i3);
+            View childAt = d1cVar.getChildAt(i3);
             LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
             float f = layoutParams.weight;
             int i4 = layoutParams.width;
             boolean z2 = this.e;
-            SparseIntArray sparseIntArray = this.V;
+            SparseIntArray sparseIntArray = this.S;
             if (z2) {
                 layoutParams.weight = 0.0f;
                 layoutParams.width = sparseIntArray.get(i3);
@@ -574,7 +574,7 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
                     layoutParams.weight = 0.0f;
                     layoutParams.width = -2;
                 } else {
-                    layoutParams.weight = cm.U1(1.0f / childCount, (1.0f / i5) * sparseIntArray.get(i3), 0.5f);
+                    layoutParams.weight = bm.V1(1.0f / childCount, (1.0f / i5) * sparseIntArray.get(i3), 0.5f);
                     layoutParams.width = -2;
                 }
             }
@@ -583,14 +583,14 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
                 childAt.requestLayout();
             }
         }
-        float weightSum = y6cVar.getWeightSum();
+        float weightSum = d1cVar.getWeightSum();
         if (childCount != 1 && this.s <= size) {
-            y6cVar.setWeightSum(1.0f);
+            d1cVar.setWeightSum(1.0f);
         } else {
-            y6cVar.setWeightSum(0.0f);
+            d1cVar.setWeightSum(0.0f);
         }
-        if (Math.abs(weightSum - y6cVar.getWeightSum()) > 0.1f) {
-            y6cVar.requestLayout();
+        if (Math.abs(weightSum - d1cVar.getWeightSum()) > 0.1f) {
+            d1cVar.requestLayout();
         }
         super.onMeasure(i, i2);
         if (getMeasuredWidth() < View.MeasureSpec.getSize(i)) {
@@ -601,56 +601,56 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
     }
 
     public void setAnimationIdicatorProgress(float f) {
-        this.M = f;
+        this.J = f;
         int i = this.n;
-        y6c y6cVar = this.a;
-        TextView textView = (TextView) y6cVar.getChildAt(i);
-        TextView textView2 = (TextView) y6cVar.getChildAt(this.a0);
+        d1c d1cVar = this.a;
+        TextView textView = (TextView) d1cVar.getChildAt(i);
+        TextView textView2 = (TextView) d1cVar.getChildAt(this.U);
         if (textView2 != null && textView != null) {
             k(textView, textView2, f);
             if (f >= 1.0f) {
-                textView2.setTag(Integer.valueOf(this.Q));
-                textView.setTag(Integer.valueOf(this.P));
+                textView2.setTag(Integer.valueOf(this.N));
+                textView.setTag(Integer.valueOf(this.M));
             }
-            rba rbaVar = this.b;
-            if (rbaVar != null) {
-                rbaVar.a(f);
+            v5a v5aVar = this.b;
+            if (v5aVar != null) {
+                v5aVar.a(f);
             }
         }
     }
 
-    public void setBlurredBackground(hn0 hn0Var) {
-        this.i0 = hn0Var;
-        hn0Var.setCallback(this);
+    public void setBlurredBackground(qm0 qm0Var) {
+        this.f0 = qm0Var;
+        qm0Var.setCallback(this);
     }
 
     public void setCompactPills(boolean z) {
-        if (this.p0 == z) {
+        if (this.m0 == z) {
             return;
         }
-        this.p0 = z;
+        this.m0 = z;
         updateColors();
         requestLayout();
     }
 
-    public void setDelegate(rba rbaVar) {
-        this.b = rbaVar;
+    public void setDelegate(v5a v5aVar) {
+        this.b = v5aVar;
     }
 
     @Override
     public void setEnabled(boolean z) {
         super.setEnabled(z);
-        y6c y6cVar = this.a;
-        int childCount = y6cVar.getChildCount();
+        d1c d1cVar = this.a;
+        int childCount = d1cVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            y6cVar.getChildAt(i).setEnabled(z);
+            d1cVar.getChildAt(i).setEnabled(z);
         }
     }
 
     public void setInitialTabId(int i) {
-        this.q0 = true;
+        this.n0 = true;
         this.r = i;
-        int i2 = this.T.get(i);
+        int i2 = this.Q.get(i);
         if (((TextView) this.a.getChildAt(i2)) != null) {
             this.n = i2;
             this.y = 0;
@@ -662,42 +662,42 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
     public void setOpen(boolean z) {
         float f;
         float f2;
-        if (z == this.r0) {
+        if (z == this.o0) {
             return;
         }
-        this.r0 = z;
+        this.o0 = z;
         float f3 = 6.0f;
         if (z) {
             f = 0.0f;
         } else {
             f = 6.0f;
         }
-        int M = cm.M(f);
+        int M = bm.M(f);
         int paddingTop = getPaddingTop();
-        if (this.r0) {
+        if (this.o0) {
             f2 = 0.0f;
         } else {
             f2 = 6.0f;
         }
-        setPadding(M, paddingTop, cm.M(f2), getPaddingBottom());
+        setPadding(M, paddingTop, bm.M(f2), getPaddingBottom());
         invalidate();
         if (!this.f) {
-            this.k0.set(this.l0);
-            this.m0.e(true, 0.0f);
-            if (!this.r0) {
+            this.h0.set(this.i0);
+            this.j0.f(true, 0.0f);
+            if (!this.o0) {
                 f3 = -6.0f;
             }
-            this.n0.e(true, cm.M(f3));
+            this.k0.f(true, bm.M(f3));
         }
         b();
     }
 
     public void setReordering(boolean z) {
-        if (this.s0 == z) {
+        if (this.p0 == z) {
             return;
         }
-        this.s0 = z;
-        cm.d0(this.a, new ao0((byte) 12));
+        this.p0 = z;
+        bm.d0(this.a, new hn0((byte) 12));
     }
 
     public void setUseMinimalWidth(boolean z) {
@@ -717,40 +717,40 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements c
 
     @Override
     public final void updateColors() {
-        f6c f6cVar;
+        k0c k0cVar;
         int i;
-        y6c y6cVar = this.a;
-        int childCount = y6cVar.getChildCount();
+        d1c d1cVar = this.a;
+        int childCount = d1cVar.getChildCount();
         int i2 = 0;
         while (true) {
-            f6cVar = this.c;
+            k0cVar = this.c;
             if (i2 >= childCount) {
                 break;
             }
-            TextView textView = (TextView) y6cVar.getChildAt(i2);
+            TextView textView = (TextView) d1cVar.getChildAt(i2);
             if (this.n == i2) {
-                i = this.P;
+                i = this.M;
             } else {
-                i = this.Q;
+                i = this.N;
             }
-            textView.setTextColor(f(j6c.u0(i, f6cVar)));
-            textView.setBackground(new iz0(this, j6c.c0(j6c.p1(0.15f, f(j6c.u0(this.P, f6cVar))), 7, cm.M(14.0f))));
-            if (this.p0) {
-                textView.setPadding(cm.M(16.0f), 0, cm.M(16.0f), 0);
+            textView.setTextColor(f(p0c.u0(i, k0cVar)));
+            textView.setBackground(new qy0(this, p0c.d0(p0c.p1(0.15f, f(p0c.u0(this.M, k0cVar))), 7, bm.M(14.0f))));
+            if (this.m0) {
+                textView.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
             }
             i2++;
         }
-        this.O.setColor(j6c.p1(0.15f, f(j6c.u0(this.P, f6cVar))));
-        hn0 hn0Var = this.i0;
-        if (hn0Var != null) {
-            hn0Var.updateColors();
+        this.L.setColor(p0c.p1(0.15f, f(p0c.u0(this.M, k0cVar))));
+        qm0 qm0Var = this.f0;
+        if (qm0Var != null) {
+            qm0Var.updateColors();
         }
         invalidate();
     }
 
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.i0 && !super.verifyDrawable(drawable)) {
+        if (drawable != this.f0 && !super.verifyDrawable(drawable)) {
             return false;
         }
         return true;

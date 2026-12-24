@@ -1,5 +1,13 @@
 package defpackage;
 
-import android.os.Binder;
-public final class z63 extends Binder {
+import android.hardware.biometrics.BiometricPrompt;
+import android.security.identity.IdentityCredential;
+public abstract class z63 {
+    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
+        return new BiometricPrompt.CryptoObject(identityCredential);
+    }
+
+    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getIdentityCredential();
+    }
 }

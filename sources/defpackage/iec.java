@@ -1,38 +1,51 @@
 package defpackage;
-public enum iec extends lfc {
-    public iec() {
-        super("CommentStart", 44);
+
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class iec extends xkc {
+    public static final int b = 0;
+
+    static {
+        xkc.h(new xkc());
     }
 
     @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        lcc lccVar = vccVar.n;
-        char d = qm1Var.d();
-        kec kecVar = lfc.n0;
-        if (d != 0) {
-            if (d != '-') {
-                gdc gdcVar = lfc.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        lccVar.e.append(d);
-                        vccVar.c = kecVar;
-                        return;
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        boolean z2;
+        jec jecVar = (jec) view;
+        boolean z3 = false;
+        if (ykcVar.s) {
+            jecVar.e();
+        } else {
+            Object obj = ykcVar.H;
+            if (obj == null) {
+                if (ykcVar.C == -2) {
+                    jecVar.b(ykcVar.r, ykcVar.e);
+                } else {
+                    if ((ykcVar.z & 1) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
                     }
-                    vccVar.l(this);
-                    vccVar.i();
-                    vccVar.c = gdcVar;
-                    return;
+                    jecVar.c(z2, ykcVar.r, ykcVar.e);
                 }
-                vccVar.m(this);
-                vccVar.i();
-                vccVar.c = gdcVar;
-                return;
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (!ykcVar.J) {
+                    jecVar.f((TLRPC.TL_forumTopic) obj, ykcVar.e);
+                } else {
+                    jecVar.a(ykcVar.y, (TLRPC.TL_forumTopic) obj, ykcVar.e);
+                }
             }
-            vccVar.c = lfc.m0;
-            return;
         }
-        vccVar.m(this);
-        lccVar.e.append((char) 65533);
-        vccVar.c = kecVar;
+        if (pmcVar != null && pmcVar.k3 && jecVar.F) {
+            z3 = true;
+        }
+        jecVar.setReorder(z3);
+    }
+
+    @Override
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new jec(i, k0cVar, context);
     }
 }

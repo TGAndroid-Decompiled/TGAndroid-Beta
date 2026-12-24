@@ -1,71 +1,62 @@
 package defpackage;
-public final class la0 extends f33 {
-    public final int a;
+public final class la0 extends c23 {
+    public final long a;
     public final String b;
-    public final int c;
+    public final String c;
     public final long d;
-    public final long e;
-    public final boolean f;
-    public final int g;
-    public final String h;
-    public final String i;
+    public final int e;
 
-    public la0(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
-        this.a = i;
+    public la0(String str, int i, String str2, long j, long j2) {
+        this.a = j;
         this.b = str;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.g = i3;
-        this.h = str2;
-        this.i = str3;
+        this.c = str2;
+        this.d = j2;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof f33) {
-            la0 la0Var = (la0) ((f33) obj);
-            if (this.a == la0Var.a && this.b.equals(la0Var.b) && this.c == la0Var.c && this.d == la0Var.d && this.e == la0Var.e && this.f == la0Var.f && this.g == la0Var.g && this.h.equals(la0Var.h) && this.i.equals(la0Var.i)) {
-                return true;
+        if (obj instanceof c23) {
+            la0 la0Var = (la0) ((c23) obj);
+            if (this.a == la0Var.a && this.b.equals(la0Var.b)) {
+                String str = la0Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.d == la0Var.d && this.e == la0Var.e) {
+                        return true;
+                    }
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int i;
-        long j = this.d;
-        long j2 = this.e;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.f) {
-            i = 1231;
+        int hashCode;
+        long j = this.a;
+        int hashCode2 = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            i = 1237;
+            hashCode = str.hashCode();
         }
-        return ((((((hashCode ^ i) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
+        long j2 = this.d;
+        return ((((hashCode2 ^ hashCode) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{arch=");
+        StringBuilder sb = new StringBuilder("Frame{pc=");
         sb.append(this.a);
-        sb.append(", model=");
+        sb.append(", symbol=");
         sb.append(this.b);
-        sb.append(", cores=");
+        sb.append(", file=");
         sb.append(this.c);
-        sb.append(", ram=");
+        sb.append(", offset=");
         sb.append(this.d);
-        sb.append(", diskSpace=");
-        sb.append(this.e);
-        sb.append(", simulator=");
-        sb.append(this.f);
-        sb.append(", state=");
-        sb.append(this.g);
-        sb.append(", manufacturer=");
-        sb.append(this.h);
-        sb.append(", modelClass=");
-        return y40.k(sb, this.i, "}");
+        sb.append(", importance=");
+        return nu9.l(sb, this.e, "}");
     }
 }

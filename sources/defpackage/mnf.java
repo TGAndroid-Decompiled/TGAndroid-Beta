@@ -1,34 +1,12 @@
 package defpackage;
 public abstract class mnf {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
         }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case ':':
-                    case ';':
-                    case '<':
-                    case '=':
-                    case '>':
-                    case '?':
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case '[':
-                            case '\\':
-                            case ']':
-                                break;
-                            default:
-                        }
-                }
-            }
-            return false;
+        if (obj != null && obj.equals(obj2)) {
+            return true;
         }
-        return true;
+        return false;
     }
 }

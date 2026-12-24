@@ -1,51 +1,44 @@
 package defpackage;
-public abstract class h7f {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        throw md8.a(str, null);
+public final class h7f extends gle {
+    private static final h7f zzb;
+    private int zzd;
+    private eme zze = rte.e;
+    private String zzf = "";
+    private boolean zzg;
+
+    static {
+        h7f h7fVar = new h7f();
+        zzb = h7fVar;
+        gle.k(h7f.class, h7fVar);
     }
 
-    public static int b(int i) {
-        if (i != 20) {
-            if (i != 30) {
-                switch (i) {
-                    case 5:
-                        return 80000;
-                    case 6:
-                        return 768000;
-                    case 7:
-                        return 192000;
-                    case 8:
-                        return 2250000;
-                    case 9:
-                        return 40000;
-                    case 10:
-                        return 100000;
-                    case 11:
-                        return 16000;
-                    case 12:
-                        return 7000;
-                    default:
-                        switch (i) {
-                            case 14:
-                                return 3062500;
-                            case 15:
-                                return 8000;
-                            case 16:
-                                return 256000;
-                            case 17:
-                                return 336000;
-                            case 18:
-                                return 768000;
-                            default:
-                                return -2147483647;
+    public static void n(h7f h7fVar, boolean z) {
+        h7fVar.zzd |= 2;
+        h7fVar.zzg = z;
+    }
+
+    public static h7f o() {
+        return zzb;
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
                         }
+                        throw null;
+                    }
+                    return new ije(zzb);
                 }
+                return new h7f();
             }
-            return 2250000;
+            return new xte(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", x6f.class, "zzf", "zzg"});
         }
-        return 63750;
+        return (byte) 1;
     }
 }

@@ -1,43 +1,56 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.HashMap;
-import java.util.Map;
-public final class zh4 {
-    public final HashMap a;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public abstract class zh4 extends FrameLayout {
+    public float[] E;
+    public FrameLayout a;
+    public xxa b;
+    public xxa c;
+    public ImageView d;
+    public yh4 e;
+    public ac f;
+    public ac h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public o8 y;
 
-    public zh4(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new HashMap();
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        FrameLayout frameLayout3 = frameLayout;
+        while (frameLayout3 != frameLayout2) {
+            float y = frameLayout3.getY() + f;
+            f2 += frameLayout3.getX();
+            if (frameLayout3 instanceof ScrollView) {
+                y -= frameLayout3.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout3.getParent() instanceof View)) {
+                break;
+            }
+            ?? r3 = (View) frameLayout3.getParent();
+            boolean z = r3 instanceof ViewGroup;
+            frameLayout3 = r3;
+            if (!z) {
                 return;
-            default:
-                this.a = new HashMap();
-                return;
+            }
         }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
     }
 
-    public final void a(IBinder iBinder) {
-        synchronized (this.a) {
-            if (iBinder != null) {
-                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-            }
-            new hvd();
-            for (Map.Entry entry : this.a.entrySet()) {
-                if (entry.getValue() == null) {
-                    try {
-                        throw null;
-                        break;
-                    } catch (RemoteException unused) {
-                        String valueOf = String.valueOf(entry.getKey());
-                        Log.w("WearableClient", "onPostInitHandler: Didn't add: " + valueOf + "/null");
-                    }
-                } else {
-                    throw new ClassCastException();
-                }
-            }
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(127.0f), 1073741824));
     }
 }

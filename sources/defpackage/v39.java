@@ -1,12 +1,6 @@
 package defpackage;
-
-import org.webrtc.RendererCommon;
-public final class v39 implements RendererCommon.RendererEvents {
-    @Override
-    public final void onFirstFrameRendered() {
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-    }
+public final class v39 {
+    public boolean a;
+    public w39 b;
+    public t39 c;
 }

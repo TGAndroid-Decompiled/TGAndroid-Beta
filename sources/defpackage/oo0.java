@@ -1,31 +1,27 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class oo0 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class oo0 implements RequestDelegate {
     public final byte a;
-    public final SpannableStringBuilder b;
+    public final cqc b;
+    public final cqc c;
 
-    public oo0(SpannableStringBuilder spannableStringBuilder, byte b) {
+    public oo0(cqc cqcVar, cqc cqcVar2, byte b) {
         this.a = b;
-        this.b = spannableStringBuilder;
+        this.b = cqcVar;
+        this.c = cqcVar2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                d51 Y = d51.Y();
-                if (Y != null) {
-                    Y.Q(2131624029, 30, spannableStringBuilder).j();
-                    return;
-                }
+                bm.g3(new lz6(tL_error, this.b, this.c));
                 return;
             default:
-                w41 I = r78.h().I(2131623990, on6.M0(2131749470, null), spannableStringBuilder);
-                I.u = true;
-                I.j();
+                bm.g3(new og7(tL_error, this.b, tLObject, this.c, (byte) 9));
                 return;
         }
     }

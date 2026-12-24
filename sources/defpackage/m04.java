@@ -1,34 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.metrics.EditingSession;
-import android.media.metrics.LogSessionId;
-import android.media.metrics.MediaMetricsManager;
-public final class m04 implements AutoCloseable {
-    public EditingSession a;
-    public boolean b;
-
-    public m04(Context context) {
-        MediaMetricsManager g = nn6.g(context.getSystemService("media_metrics"));
-        if (g != null) {
-            this.a = g.createEditingSession();
-        }
-    }
-
-    public final LogSessionId a() {
-        EditingSession editingSession = this.a;
-        if (editingSession != null) {
-            return editingSession.getSessionId();
-        }
-        return null;
-    }
+import android.text.Editable;
+public final class m04 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile m04 b;
+    public static Class c;
 
     @Override
-    public final void close() {
-        EditingSession editingSession = this.a;
-        if (editingSession != null) {
-            editingSession.close();
-            this.a = null;
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        if (cls != null) {
+            return new a0b(cls, charSequence);
         }
+        return super.newEditable(charSequence);
     }
 }

@@ -1,88 +1,76 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class rs1 implements View.OnTouchListener {
-    public View a;
-    public o8 b;
-    public final Rect c = new Rect();
-    public boolean d;
-    public boolean e;
-    public final l35 f;
-    public final int[] h;
-    public View n;
-    public float r;
-    public float s;
-    public final ImageView w;
-    public final zw1 x;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class rs1 extends lw1 {
+    public tx9 e;
+    public int f;
+    public final boolean h;
+    public final zv1 n;
 
-    public rs1(zw1 zw1Var, ImageView imageView) {
-        this.x = zw1Var;
-        this.w = imageView;
-        l35 l35Var = new l35((Context) null, new br4(this, (byte) 13));
-        this.f = l35Var;
-        this.h = new int[2];
-        l35Var.v = true;
+    public rs1(zv1 zv1Var, Context context, boolean z) {
+        super(context);
+        this.n = zv1Var;
+        this.h = z;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        View view2;
-        this.a = view;
-        if (motionEvent.getAction() == 0) {
-            this.r = motionEvent.getX();
-            this.s = motionEvent.getY();
-            this.e = false;
-        }
-        this.f.a(motionEvent);
-        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
-            View view3 = this.a;
-            int[] iArr = this.h;
-            view3.getLocationOnScreen(iArr);
-            float x = motionEvent.getX() + iArr[0];
-            float y = motionEvent.getY() + iArr[1];
-            this.b.getContentView().getLocationOnScreen(iArr);
-            float f = x - iArr[0];
-            float f2 = y - iArr[1];
-            this.n = null;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
-            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i);
-                Rect rect = this.c;
-                childAt.getHitRect(rect);
-                childAt.getTag();
-                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
-                    if (!rect.contains((int) f, (int) f2)) {
-                        childAt.setPressed(false);
-                        childAt.setSelected(false);
-                    } else {
-                        childAt.setPressed(true);
-                        childAt.setSelected(true);
-                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
-                        this.n = childAt;
+    public final void d() {
+        int i;
+        try {
+            int themedColor = this.n.getThemedColor(p0c.gf);
+            if (this.e != null) {
+                Drawable background = getBackground();
+                Drawable drawable = this.e;
+                if (background == drawable) {
+                    if (themedColor != this.f) {
+                        p0c.F1(drawable, 436207615 & themedColor, true);
+                    }
+                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
+                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+                    }
+                    this.f = themedColor;
+                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
+                        getTextView().setTextColor(themedColor);
+                        return;
                     }
                 }
             }
-        }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > cm.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > cm.e * 2.0f) {
-            this.e = true;
-            this.a.setPressed(false);
-            this.a.setSelected(false);
-        }
-        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
-            View view4 = this.n;
-            if (view4 != null) {
-                view4.callOnClick();
-                this.d = true;
-                return true;
-            } else if (this.b == null && (view2 = this.a) != null) {
-                view2.callOnClick();
+            if (this.h) {
+                i = bm.M(4.0f);
+            } else {
+                i = 0;
             }
+            int i2 = i;
+            tx9 U = p0c.U(bm.M(19.0f), themedColor & 436207615, i2, bm.M(3.0f), 0, bm.M(3.0f));
+            this.e = U;
+            setBackground(U);
+            if (getImageView() != null) {
+                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            }
+            this.f = themedColor;
+            if (getTextView() == null) {
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-        return true;
+    }
+
+    @Override
+    public final void setEditButton(boolean z) {
+        int i;
+        super.setEditButton(z);
+        if (this.h) {
+            TextView textView = getTextView();
+            if (z) {
+                i = bm.M(116.0f);
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            textView.setMaxWidth(i);
+        }
     }
 }

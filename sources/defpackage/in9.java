@@ -1,18 +1,13 @@
 package defpackage;
-public abstract class in9 {
-    public abstract void a();
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
-    }
-
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
-    }
-
-    public void e(int i, int i2) {
+import android.view.View;
+public final class in9 extends c8 {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = bm.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

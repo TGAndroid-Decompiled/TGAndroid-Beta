@@ -1,30 +1,45 @@
 package defpackage;
+public final class hxa implements ce6, o7 {
+    public final jxa a;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class hxa implements wd, qr7 {
-    public final m0b a;
-    public final TL_stories.StoryItem b;
-
-    public hxa(m0b m0bVar, TL_stories.StoryItem storyItem) {
-        this.a = m0bVar;
-        this.b = storyItem;
+    public hxa(jxa jxaVar) {
+        this.a = jxaVar;
     }
 
     @Override
-    public final void a(String str) {
-        this.a.D0(this.b, str);
+    public final void D() {
+        jxa jxaVar = this.a;
+        jxaVar.d();
+        jxaVar.a.invalidate();
     }
 
     @Override
-    public final void p(ee eeVar, int i) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        m0b m0bVar = this.a;
-        e eVar = m0bVar.i1;
-        eVar.getMessagesController().O1().r(arrayList, m0bVar.a1);
-        d51.b0(eVar).Q(2131624067, 36, on6.G(1, "StoriesDeleted", new Object[0])).j();
-        m0bVar.E(false);
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final boolean j(float f) {
+        return false;
+    }
+
+    @Override
+    public final void k(int i) {
+        d6 d6Var = this.a.a.k0;
+        if (d6Var != null) {
+            d6Var.b(i);
+        }
+    }
+
+    @Override
+    public final void a() {
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void h(boolean z) {
     }
 }

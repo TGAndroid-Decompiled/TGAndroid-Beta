@@ -1,22 +1,29 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class upa {
-    public float[] a;
-    public Bitmap g;
-    public w95 h;
-    public Bitmap i;
-    public boolean j;
-    public int m;
-    public Bitmap n;
-    public Canvas o;
-    public final x95 b = new x95();
-    public final y95 c = new y95();
-    public final y95 d = new y95();
-    public final Paint e = new Paint(2);
-    public final Paint f = new Paint(5);
-    public float k = 1.0f;
-    public int l = -1;
+import android.widget.FrameLayout;
+public final class upa extends ad0 {
+    public final byte M;
+    public final FrameLayout N;
+
+    public upa(FrameLayout frameLayout, k0c k0cVar, byte b) {
+        super(k0cVar);
+        this.M = b;
+        this.N = frameLayout;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        byte b = this.M;
+        FrameLayout frameLayout = this.N;
+        switch (b) {
+            case 0:
+                super.invalidateSelf();
+                ((wpa) frameLayout).a.invalidate();
+                return;
+            default:
+                super.invalidateSelf();
+                ((dqa) frameLayout).a.invalidate();
+                return;
+        }
+    }
 }

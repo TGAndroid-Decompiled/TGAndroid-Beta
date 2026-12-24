@@ -1,21 +1,30 @@
 package defpackage;
+
+import android.content.Context;
+import android.util.Log;
 public abstract class iof {
-    public static final Object a(zaa zaaVar, zaa zaaVar2, l05 l05Var) {
-        Object ot2Var;
-        Object C;
-        try {
-            oqc.a(2, l05Var);
-            ot2Var = l05Var.invoke(zaaVar2, zaaVar);
-        } catch (Throwable th) {
-            ot2Var = new ot2(th, false);
-        }
-        r13 r13Var = r13.a;
-        if (ot2Var != r13Var && (C = zaaVar.C(ot2Var)) != q0e.b) {
-            if (!(C instanceof ot2)) {
-                return q0e.a(C);
+    public static final q6e a;
+    public static final q6e b;
+    public static Context c;
+
+    static {
+        new q6e(y5f.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
+        new q6e(y5f.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
+        new q6e(y5f.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
+        new q6e(y5f.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
+        a = new q6e(y5f.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
+        b = new q6e(y5f.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
+    }
+
+    public static synchronized void a(Context context) {
+        synchronized (iof.class) {
+            if (c == null) {
+                if (context != null) {
+                    c = context.getApplicationContext();
+                }
+                return;
             }
-            throw ((ot2) C).a;
+            Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
         }
-        return r13Var;
     }
 }

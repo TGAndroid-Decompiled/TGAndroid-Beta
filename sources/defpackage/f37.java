@@ -1,29 +1,42 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-public final class f37 implements Runnable {
-    public final l47 a;
-    public final long b;
-    public final byte c;
+import android.widget.SeekBar;
+public final class f37 implements SeekBar.OnSeekBarChangeListener {
+    public final g37 a;
 
-    public f37(l47 l47Var, long j, int i) {
-        this.a = l47Var;
-        this.b = j;
-        this.c = i;
+    public f37(g37 g37Var) {
+        this.a = g37Var;
     }
 
     @Override
-    public final void run() {
-        l47 l47Var = this.a;
-        long j = this.b;
-        byte b = this.c;
-        try {
-            SQLiteDatabase sQLiteDatabase = l47Var.getMessagesStorage().b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
-        } catch (Exception e) {
-            pj4.g(e, true);
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        boolean z2;
+        if (z) {
+            s37 s37Var = (s37) seekBar.getTag();
+            y27 y27Var = (y27) this.a.M.get(s37Var.c);
+            if (y27Var != null) {
+                if (i == 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                y27Var.u(z2);
+            }
+            s37Var.j(i);
         }
+    }
+
+    @Override
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        g37 g37Var = this.a;
+        if (g37Var.N != null) {
+            g37Var.I.removeMessages(2);
+        }
+        g37Var.N = (s37) seekBar.getTag();
+    }
+
+    @Override
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.a.I.sendEmptyMessageDelayed(2, 500L);
     }
 }

@@ -1,20 +1,32 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class t69 extends z2b {
-    public final ProfileActivity T0;
+import android.view.View;
+public final class t69 extends View {
+    public final u69 a;
 
-    public t69(ProfileActivity profileActivity, Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        this.T0 = profileActivity;
+    public t69(u69 u69Var, Context context) {
+        super(context);
+        this.a = u69Var;
     }
 
     @Override
-    public final void L(int i, float f, float f2, ef4 ef4Var) {
-        super.L(i, f, f2, ef4Var);
-        RectF rectF = ProfileActivity.v7;
-        this.T0.k4();
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        u69 u69Var = this.a;
+        RectF rectF = u69Var.E;
+        Bitmap bitmap = u69Var.H;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawBitmap(u69Var.H, (Rect) null, rectF, u69Var.y);
+        }
     }
 }

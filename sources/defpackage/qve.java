@@ -1,29 +1,17 @@
 package defpackage;
+public final class qve implements m08 {
+    public static final qve a = new Object();
 
-import java.util.AbstractMap;
-public final class qve extends vte {
-    public final wve r;
-
-    public qve(wve wveVar) {
-        super((byte) 5);
-        this.r = wveVar;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
     }
 
     @Override
-    public final Object get(int i) {
-        wve wveVar = this.r;
-        ksf.a(i, wveVar.x);
-        Object[] objArr = wveVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.x;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,50 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class lo6 extends wo6 {
-    public boolean h0;
-    public final vo6 i0;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public final class lo6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final po6 b;
 
-    public lo6(vo6 vo6Var, Context context, int i, long j, f6c f6cVar, boolean z, boolean z2) {
-        super(context, i, j, false, f6cVar, false, z, z2);
-        this.i0 = vo6Var;
-        this.h0 = true;
+    public lo6(po6 po6Var, byte b) {
+        this.a = b;
+        this.b = po6Var;
     }
 
     @Override
-    public final void J() {
-        this.i0.J0(null);
-    }
-
-    @Override
-    public final void N(ArrayList arrayList) {
-        int i;
-        vo6 vo6Var = this.i0;
-        ug7 ug7Var = vo6Var.M0;
-        if (ug7Var != null && ug7Var.H3()) {
-            int i2 = 0;
-            if (arrayList != null) {
-                i = 0;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    qo6 qo6Var = (qo6) arrayList.get(i3);
-                    if (qo6Var != null && !muc.D(qo6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.h0 && i == 1) {
-                vo6Var.t0 = ((qo6) arrayList.get(0)).a;
-            }
-            this.h0 = false;
-            g3b g3bVar = vo6Var.Z;
-            if (i != 1) {
-                i2 = 8;
-            }
-            g3bVar.setVisibility(i2);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        po6 po6Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                po6Var.d.setAlpha(floatValue);
+                po6Var.e.setAlpha(floatValue);
+                po6Var.f.setProgress(floatValue);
+                FrameLayout frameLayout = po6Var.x;
+                frameLayout.setAlpha(floatValue);
+                float f = (floatValue * 0.5f) + 0.5f;
+                frameLayout.setScaleX(f);
+                frameLayout.setScaleY(f);
+                return;
+            default:
+                po6Var.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                po6Var.f.setProgress(floatValue2);
+                po6Var.d.setAlpha(floatValue2);
+                po6Var.e.setAlpha(floatValue2);
+                FrameLayout frameLayout2 = po6Var.x;
+                frameLayout2.setAlpha(floatValue2);
+                float f2 = (floatValue2 * 0.5f) + 0.5f;
+                frameLayout2.setScaleX(f2);
+                frameLayout2.setScaleY(f2);
+                return;
         }
-        super.N(arrayList);
     }
 }

@@ -1,28 +1,38 @@
 package defpackage;
-public final class q8c implements x8c {
-    public boolean a;
-    public final zw1 b;
-
-    public q8c(zw1 zw1Var, boolean z) {
-        this.b = zw1Var;
-        this.a = z;
+public enum q8c extends t9c {
+    public q8c() {
+        super("CommentStart", 44);
     }
 
     @Override
-    public final boolean a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final void m(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        xw1 xw1Var = this.b.Ka;
-        xw1Var.r(xw1Var.f, xw1Var.g, z, Boolean.valueOf(z2), false);
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        t6c t6cVar = d7cVar.n;
+        char d = rl1Var.d();
+        s8c s8cVar = t9c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                o7c o7cVar = t9c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        t6cVar.e.append(d);
+                        d7cVar.c = s8cVar;
+                        return;
+                    }
+                    d7cVar.l(this);
+                    d7cVar.i();
+                    d7cVar.c = o7cVar;
+                    return;
+                }
+                d7cVar.m(this);
+                d7cVar.i();
+                d7cVar.c = o7cVar;
+                return;
+            }
+            d7cVar.c = t9c.j0;
+            return;
+        }
+        d7cVar.m(this);
+        t6cVar.e.append((char) 65533);
+        d7cVar.c = s8cVar;
     }
 }

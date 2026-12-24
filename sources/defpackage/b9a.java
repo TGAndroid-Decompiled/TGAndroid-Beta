@@ -1,63 +1,45 @@
 package defpackage;
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
-public final class b9a implements Runnable {
+import android.view.View;
+public final class b9a implements l18, vd {
     public final byte a;
-    public final Runnable b;
+    public final e9a b;
 
-    public b9a(Runnable runnable, byte b) {
+    public b9a(e9a e9aVar, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = e9aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    runnable.run();
-                    return;
-                } catch (Exception e) {
-                    qef.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                return;
-            case 3:
-                Deque deque = (Deque) vs7.b.get();
-                mif.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                    return;
-                }
-                return;
-            default:
-                vs7.b.set(new ArrayDeque());
-                runnable.run();
-                return;
-        }
+    public final bhd N1(View view, bhd bhdVar) {
+        hx5 J0 = bm.J0(bhdVar, false);
+        e9a e9aVar = this.b;
+        e9aVar.e = J0;
+        e9aVar.c.setPadding(J0.a, J0.b, J0.c, J0.d);
+        e9aVar.b.requestLayout();
+        return bhd.b;
     }
 
-    public final String toString() {
-        switch (this.a) {
+    @Override
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        e9a e9aVar = this.b;
+        switch (b) {
             case 1:
-                return this.b.toString();
+                de deVar2 = e9aVar.d0;
+                if (deVar2 != null) {
+                    deVar2.dismiss();
+                    return;
+                }
+                return;
             default:
-                return super.toString();
+                de deVar3 = e9aVar.d0;
+                if (deVar3 != null) {
+                    deVar3.dismiss();
+                    e9aVar.d0 = null;
+                }
+                e9aVar.dismiss();
+                return;
         }
     }
 }

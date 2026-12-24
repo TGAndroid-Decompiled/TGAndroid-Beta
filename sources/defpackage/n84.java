@@ -1,29 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class n84 extends FrameLayout {
-    public int a;
+import android.os.Process;
+import android.util.Log;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+public final class n84 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public n84(Context context) {
-        this(context, 8);
+    public n84(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
-    }
-
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
+    public final void run() {
+        Process.setThreadPriority(10);
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((Runnable) obj).run();
+                return;
+            default:
+                ExecutorService executorService = (ExecutorService) obj;
+                try {
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", "Executing shutdown hook for awaitEvenIfOnMainThread task continuation executor", null);
+                    }
+                    executorService.shutdown();
+                    if (!executorService.awaitTermination(2L, TimeUnit.SECONDS)) {
+                        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                            Log.d("FirebaseCrashlytics", "awaitEvenIfOnMainThread task continuation executor did not shut down in the allocated time. Requesting immediate shutdown.", null);
+                        }
+                        executorService.shutdownNow();
+                        return;
+                    }
+                    return;
+                } catch (InterruptedException unused) {
+                    Locale locale = Locale.US;
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", "Interrupted while waiting for awaitEvenIfOnMainThread task continuation executor to shut down. Requesting immediate shutdown.", null);
+                    }
+                    executorService.shutdownNow();
+                    return;
+                }
         }
-    }
-
-    public n84(Context context, int i) {
-        super(context);
-        this.a = i;
     }
 }

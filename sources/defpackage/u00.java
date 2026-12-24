@@ -1,34 +1,77 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
-public final class u00 extends d6 {
-    public final TL_stars.StarGift a;
-    public final Context b;
-    public final f6c c;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class u00 extends u35 {
+    Path A0;
+    public final x00 B0;
+    public final RectF y0;
+    public final RectF z0;
 
-    public u00(f6c f6cVar, Context context, TL_stars.StarGift starGift) {
-        this.a = starGift;
-        this.b = context;
-        this.c = f6cVar;
+    public u00(x00 x00Var, Context context, int i, k0c k0cVar) {
+        super(i, k0cVar, context);
+        this.B0 = x00Var;
+        this.y0 = new RectF();
+        this.z0 = new RectF();
+        this.A0 = new Path();
     }
 
     @Override
-    public final void b(int i) {
-        Context context = this.b;
-        TL_stars.StarGift starGift = this.a;
-        if (i != 3 && i != 2) {
-            if (i == 4) {
-                v00.W0(this.c, context, starGift);
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x00 x00Var = this.B0;
+        s00 s00Var = x00Var.R1;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        FrameLayout frameLayout = this.d;
+        if (view == frameLayout) {
+            FrameLayout frameLayout2 = s00Var.b;
+            r00 r00Var = x00Var.P1;
+            RectF rectF = this.y0;
+            if (rwc.c(frameLayout2, r00Var, rectF)) {
+                RectF rectF2 = this.z0;
+                if (!rwc.c(frameLayout, this, rectF2)) {
+                    return true;
+                }
+                float centerX = rectF2.centerX() - bm.M(40.0f);
+                float centerY = rectF2.centerY() - bm.M(40.0f);
+                if (!rectF.isEmpty()) {
+                    canvas.save();
+                    canvas.clipPath(this.A0);
+                    canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
+                    float centerX2 = rectF2.centerX() - (s00Var.getWidth() / 2.0f);
+                    nu9.n(s00Var.getHeight(), 2.0f, rectF2.centerY(), centerX2, canvas);
+                    s00Var.b(s00Var.getWidth() / 2.0f, bm.M(104.0f), s00Var.getWidth(), s00Var.getHeight(), canvas);
+                    s00Var.c(s00Var.getWidth() / 2.0f, bm.M(104.0f), s00Var.getWidth(), s00Var.getHeight(), canvas);
+                    canvas.restore();
+                    canvas.save();
+                    canvas.translate(centerX, centerY);
+                    canvas.scale(bm.M(80.0f) / rectF.width(), bm.M(80.0f) / rectF.height());
+                    s00Var.b.draw(canvas);
+                    canvas.restore();
+                }
+            } else {
+                return true;
             }
-            return;
         }
-        String str = ep7.s1(ztc.w0).S2 + "/auction/" + starGift.auction_slug;
-        if (i == 3) {
-            cm.g(str);
-        } else {
-            tva.B0(context, null, str, false, str).show();
-        }
+        return drawChild;
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.A0.rewind();
+        RectF rectF = this.y0;
+        rectF.set(0.0f, 0.0f, i, i2);
+        rectF.inset(bm.M(3.33f), bm.M(4.0f));
+        this.A0.addRoundRect(rectF, bm.M(11.0f), bm.M(11.0f), Path.Direction.CW);
     }
 }

@@ -1,30 +1,46 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class s38 {
-    public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
+import android.view.View;
+import android.view.ViewTreeObserver;
+public final class s38 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public final View a;
+    public ViewTreeObserver b;
+    public final Runnable c;
 
-    public s38(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
-        this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
+    public s38(View view, Runnable runnable) {
+        this.a = view;
+        this.b = view.getViewTreeObserver();
+        this.c = runnable;
     }
 
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
-            }
+    @Override
+    public final boolean onPreDraw() {
+        boolean isAlive = this.b.isAlive();
+        View view = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
         }
-        return j;
+        view.removeOnAttachStateChangeListener(this);
+        this.c.run();
+        return true;
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        this.b = view.getViewTreeObserver();
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        boolean isAlive = this.b.isAlive();
+        View view2 = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view2.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
+        view2.removeOnAttachStateChangeListener(this);
     }
 }

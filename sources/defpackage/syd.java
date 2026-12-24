@@ -1,54 +1,61 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class syd extends yxd {
-    public final transient mxd r;
-    public final transient Object[] s;
-    public final transient int w;
+import android.os.Parcel;
+public final class syd {
+    public byte a;
+    public Object b;
 
-    public syd(mxd mxdVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = mxdVar;
-        this.s = objArr;
-        this.w = i;
+    public syd(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
+    public final String a(jqf jqfVar) {
+        String str;
+        r1e r1eVar = (r1e) this.b;
+        byte b = this.a;
+        try {
+            if (r1eVar.E != null) {
+                ftd ftdVar = r1eVar.E;
+                String packageName = r1eVar.C.getPackageName();
+                if (b != 2) {
+                    if (b != 3) {
+                        if (b != 4) {
+                            if (b != 5) {
+                                if (b != 6) {
+                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
+                                } else {
+                                    str = "START_CONNECTION";
+                                }
+                            } else {
+                                str = "IS_FEATURE_SUPPORTED";
+                            }
+                        } else {
+                            str = "CONSUME_ASYNC";
+                        }
+                    } else {
+                        str = "ACKNOWLEDGE_PURCHASE";
+                    }
+                } else {
+                    str = "LAUNCH_BILLING_FLOW";
+                }
+                b1e b1eVar = new b1e(jqfVar);
+                jsd jsdVar = (jsd) ftdVar;
+                Parcel X = jsdVar.X();
+                X.writeString(packageName);
+                X.writeString(str);
+                int i = hsd.a;
+                X.writeStrongBinder(b1eVar);
+                jsdVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
             }
+            throw null;
+        } catch (Exception e) {
+            r1eVar.E(95, 28, w2e.p);
+            d0e.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            jqfVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        ywd ywdVar = this.n;
-        if (ywdVar == null) {
-            ywdVar = new oyd(this);
-            this.n = ywdVar;
-        }
-        return ywdVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        ywd ywdVar = this.n;
-        if (ywdVar == null) {
-            ywdVar = new oyd(this);
-            this.n = ywdVar;
-        }
-        return ywdVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
     }
 }

@@ -1,109 +1,32 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorManager;
-import android.os.PowerManager;
-import android.telephony.TelephonyManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-public final class sz6 implements Runnable {
-    public final byte a;
-    public final MediaController b;
+import j$.util.Objects;
+public final class sz6 {
+    public final boolean a;
+    public final String b;
+    public final String c;
 
-    public sz6(MediaController mediaController, byte b) {
-        this.a = b;
-        this.b = mediaController;
+    public sz6(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                try {
-                    mediaController.t0 = ep7.e1().getFloat("playbackSpeed", 1.0f);
-                    mediaController.u0 = ep7.e1().getFloat("musicPlaybackSpeed", 1.0f);
-                    mediaController.v0 = ep7.e1().getFloat("fastPlaybackSpeed", 1.8f);
-                    mediaController.w0 = ep7.e1().getFloat("fastMusicPlaybackSpeed", 1.8f);
-                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-                    mediaController.c = sensorManager;
-                    mediaController.h = sensorManager.getDefaultSensor(10);
-                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
-                    mediaController.n = defaultSensor;
-                    if (mediaController.h == null || defaultSensor == null) {
-                        if (g31.a) {
-                            pj4.b("gravity or linear sensor not found");
-                        }
-                        mediaController.f = mediaController.c.getDefaultSensor(1);
-                        mediaController.h = null;
-                        mediaController.n = null;
-                    }
-                    mediaController.e = mediaController.c.getDefaultSensor(8);
-                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
-                } catch (Exception e) {
-                    pj4.g(e, true);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && sz6.class == obj.getClass()) {
+                sz6 sz6Var = (sz6) obj;
+                if (this.a == sz6Var.a && Objects.equals(this.b, sz6Var.b) && Objects.equals(this.c, sz6Var.c)) {
+                    return true;
                 }
-                try {
-                    c07 c07Var = new c07(mediaController);
-                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                    if (telephonyManager != null) {
-                        telephonyManager.listen(c07Var, 32);
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    pj4.g(e2, true);
-                    return;
-                }
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
-                for (int i = 0; i < 4; i++) {
-                    v18.f(i).a(mediaController, 145);
-                    v18.f(i).a(mediaController, 138);
-                    v18.f(i).a(mediaController, 1);
-                    v18.f(i).a(mediaController, 7);
-                    v18.f(i).a(mediaController, 44);
-                    v18.f(i).a(mediaController, 76);
-                    v18.f(i).a(mediaController, 35);
-                    v18.f(i).a(mediaController, 249);
-                    v18.e().a(mediaController, 290);
-                }
-                return;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.N1;
-                Sensor sensor = mediaController.h;
-                if (sensor != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor);
-                }
-                Sensor sensor2 = mediaController.n;
-                if (sensor2 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor2);
-                }
-                Sensor sensor3 = mediaController.f;
-                if (sensor3 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor3);
-                }
-                mediaController.c.unregisterListener(mediaController, mediaController.e);
-                return;
-            default:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.N1;
-                Sensor sensor4 = mediaController.n;
-                if (sensor4 != null) {
-                    mediaController.c.registerListener(mediaController, sensor4, 30000);
-                }
-                Sensor sensor5 = mediaController.h;
-                if (sensor5 != null) {
-                    mediaController.c.registerListener(mediaController, sensor5, 30000);
-                }
-                Sensor sensor6 = mediaController.f;
-                if (sensor6 != null) {
-                    mediaController.c.registerListener(mediaController, sensor6, 30000);
-                }
-                mediaController.c.registerListener(mediaController, mediaController.e, 3);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

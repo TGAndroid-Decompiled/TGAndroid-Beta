@@ -1,138 +1,130 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import android.view.animation.LinearInterpolator;
-public final class t4d implements Runnable {
-    public final byte a;
-    public final i5d b;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import org.telegram.messenger.a;
+public final class t4d extends ReplacementSpan {
+    public static Typeface x;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final k0c e;
+    public final TextPaint f;
+    public final Paint h;
+    public final RectF n;
+    public LinearGradient r;
+    public float s;
+    public int w;
 
-    public t4d(i5d i5dVar, byte b) {
-        this.a = b;
-        this.b = i5dVar;
+    public t4d(String str, String str2, String str3, String str4, k0c k0cVar) {
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = k0cVar;
+        Typeface typeface = x;
+        if (typeface == null) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                al.e();
+                typeface = new Typeface.Builder(a.b.getAssets(), "fonts/rmono_var.ttf").setFontVariationSettings("'wght' 500").setWeight(500).build();
+                x = typeface;
+            } else {
+                typeface = bm.r1("fonts/rmono.ttf");
+                x = typeface;
+            }
+        }
+        textPaint.setTypeface(typeface);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = true;
-        i5d i5dVar = this.b;
-        switch (b) {
-            case 0:
-                i5dVar.x0.b();
-                return;
-            case 1:
-                i5dVar.x0.b();
-                return;
-            case 2:
-                i5dVar.x0.b();
-                return;
-            case 3:
-                q4d q4dVar = i5dVar.d0;
-                q4dVar.g0 = false;
-                q4dVar.invalidate();
-                return;
-            case 4:
-                i5dVar.x0.b();
-                return;
-            case 5:
-                i5dVar.t0 = i5dVar.s0;
-                i5dVar.y();
-                return;
-            case 6:
-                i5dVar.s();
-                return;
-            case 7:
-                int[] iArr = new int[2];
-                i5dVar.i0.getLocationOnScreen(iArr);
-                int i = iArr[0];
-                int i2 = iArr[1];
-                i5dVar.e.getLocationOnScreen(iArr);
-                i5dVar.e.setTranslationX(cm.M(42.0f) + (i - iArr[0]));
-                i5dVar.e.setTranslationY(cm.M(44.0f) + (i2 - iArr[1]));
-                i5dVar.h.getLocationOnScreen(iArr);
-                i5dVar.h.setTranslationX(cm.M(42.0f) + (i - iArr[0]));
-                i5dVar.h.setTranslationY(cm.M(44.0f) + (i2 - iArr[1]));
-                i5dVar.f.getLocationOnScreen(iArr);
-                i5dVar.f.setTranslationX(cm.M(42.0f) + (i - iArr[0]));
-                i5dVar.f.setTranslationY(cm.M(44.0f) + (i2 - iArr[1]));
-                i5dVar.n.getLocationOnScreen(iArr);
-                i5dVar.n.setTranslationX((((i5dVar.i0.getWidth() + i) - iArr[0]) - cm.M(49.0f)) - cm.M(60.0f));
-                i5dVar.n.setTranslationY(cm.M(44.0f) + (i2 - iArr[1]));
-                i5dVar.n.setAlpha(1.0f);
-                i5dVar.e.setAlpha(1.0f);
-                i5dVar.h.setAlpha(1.0f);
-                i5dVar.f.setAlpha(1.0f);
-                i5dVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                i5dVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                i5dVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                i5dVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                return;
-            case 8:
-                i5dVar.x0.b();
-                return;
-            case 9:
-                int i3 = hwa.b1;
-                if (i3 < 2) {
-                    hwa.b1 = i3 + 1;
-                    SharedPreferences.Editor edit = ep7.e1().edit();
-                    edit.putInt("callEncryptionHintDisplayedCount", hwa.b1);
-                    edit.apply();
-                    i5dVar.R0.setTranslationY(i5dVar.R.getY() + cm.M(36.0f));
-                    i5dVar.R0.x();
-                    return;
-                }
-                return;
-            case 10:
-                i5dVar.x0.b();
-                return;
-            case 11:
-                i5dVar.x0.setAlpha(1.0f);
-                i5dVar.x0.invalidate();
-                ValueAnimator a = i5dVar.a(true);
-                i5dVar.L.setAlpha(0.0f);
-                i5dVar.M.setAlpha(0.0f);
-                i5dVar.R.setAlpha(0.0f);
-                i5dVar.b0.setAlpha(0.0f);
-                i5dVar.m0.setAlpha(0.0f);
-                i5dVar.k0.setAlpha(0.0f);
-                i5dVar.l0.setAlpha(0.0f);
-                i5dVar.O.setAlpha(0.0f);
-                i5dVar.P0.setAlpha(0.0f);
-                i5dVar.c0.f0 = true;
-                cm.g3(new gyc(i5dVar, a, (byte) 18), 32L);
-                return;
-            case 12:
-                i5dVar.U0 = false;
-                v7d v7dVar = i5dVar.Q0;
-                if (v7dVar == null || !v7dVar.c0) {
-                    z = false;
-                }
-                if (i5dVar.C0 && i5dVar.A0 && !i5dVar.F0 && !z) {
-                    i5dVar.N0 = System.currentTimeMillis();
-                    i5dVar.r(false);
-                    i5dVar.t0 = i5dVar.s0;
-                    i5dVar.y();
-                    return;
-                }
-                return;
-            case 13:
-                if (i5dVar.s0 == 3) {
-                    i5dVar.H.b(true, false);
-                    u7d u7dVar = i5dVar.w;
-                    if (!u7dVar.V) {
-                        u7dVar.V = true;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (!i5dVar.J0 && !i5dVar.H0) {
-                    i5dVar.g();
-                    return;
-                }
-                return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        float f3;
+        Paint paint2 = this.f;
+        paint2.setTextSize(paint.getTextSize() * 0.95f);
+        int color = paint.getColor();
+        paint2.setColor(color);
+        int u0 = p0c.u0(p0c.U6, this.e);
+        Paint paint3 = this.h;
+        paint3.setColor(u0);
+        Paint.FontMetricsInt fontMetricsInt = paint2.getFontMetricsInt();
+        float f4 = i4;
+        float f5 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + f4;
+        float M = bm.M(6.0f);
+        float M2 = bm.M(5.0f);
+        String str = this.a;
+        float M3 = bm.M(21.0f) / 2.0f;
+        float f6 = f5 - M3;
+        float f7 = 2.0f * M2;
+        float f8 = f5 + M3;
+        RectF rectF = this.n;
+        rectF.set(f, f6, paint2.measureText(str) + f + f7, f8);
+        canvas.drawRoundRect(rectF, M, M, paint3);
+        canvas.drawText(str, f + M2, f4, paint2);
+        float M4 = bm.M(3.0f) + rectF.right;
+        String str2 = this.b;
+        float measureText = (paint2.measureText(" ") * 0.3f) + paint2.measureText(str2);
+        String str3 = this.c;
+        float measureText2 = paint2.measureText(str3) + measureText;
+        rectF.set(M4, f6, M4 + measureText2 + f7, f8);
+        canvas.drawRoundRect(rectF, M, M, paint3);
+        float f9 = M4 + M2;
+        LinearGradient linearGradient = this.r;
+        if (linearGradient != null && this.s == f9 && this.w == color) {
+            f2 = f7;
+            f3 = f9;
+        } else {
+            float max = Math.max(0.0f, Math.min(0.4f, paint2.measureText("0") / measureText2));
+            f2 = f7;
+            float min = Math.min(0.49f, ((0.5f - max) * 0.75f) + max);
+            int p1 = p0c.p1(0.0f, color);
+            linearGradient = new LinearGradient(f9, 0.0f, f9 + measureText2, 0.0f, new int[]{color, color, p1, p1, color, color}, new float[]{0.0f, max, min, 1.0f - min, 1.0f - max, 1.0f}, Shader.TileMode.CLAMP);
+            f3 = f9;
+            this.r = linearGradient;
+            this.s = f3;
+            this.w = color;
         }
+        paint2.setShader(linearGradient);
+        canvas.drawText(str2, f3, f4, paint2);
+        canvas.drawText(str3, (f3 + measureText2) - paint2.measureText(str3), f4, paint2);
+        paint2.setShader(null);
+        float M5 = bm.M(3.0f) + rectF.right;
+        String str4 = this.d;
+        rectF.set(M5, f6, paint2.measureText(str4) + M5 + f2, f8);
+        canvas.drawRoundRect(rectF, M, M, paint3);
+        canvas.drawText(str4, M5 + M2, f4, paint2);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        TextPaint textPaint = this.f;
+        textPaint.setTextSize(paint.getTextSize() * 0.95f);
+        if (fontMetricsInt != null) {
+            Paint.FontMetricsInt fontMetricsInt2 = textPaint.getFontMetricsInt();
+            float f = (fontMetricsInt2.ascent + fontMetricsInt2.descent) / 2.0f;
+            int floor = (int) Math.floor(f - (bm.M(21.0f) / 2.0f));
+            fontMetricsInt.top = floor;
+            fontMetricsInt.ascent = floor;
+            int ceil = (int) Math.ceil((bm.M(21.0f) / 2.0f) + f);
+            fontMetricsInt.bottom = ceil;
+            fontMetricsInt.descent = ceil;
+            fontMetricsInt.leading = 0;
+        }
+        float M = bm.M(5.0f) * 2.0f;
+        float measureText = textPaint.measureText(this.c) + (textPaint.measureText(" ") * 0.3f) + textPaint.measureText(this.b);
+        float measureText2 = textPaint.measureText(this.d);
+        return (int) Math.ceil((bm.M(3.0f) * 2.0f) + measureText2 + measureText + textPaint.measureText(this.a) + M + M + M);
     }
 }

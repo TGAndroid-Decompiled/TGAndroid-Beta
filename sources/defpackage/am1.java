@@ -1,69 +1,84 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class am1 extends bx5 implements zl1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final bx5[] g;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+public final class am1 {
+    public final long[] a;
+    public final CharSequence[] b;
+    public final CharSequence[] c;
+    public final StaticLayout[] d;
+    public final StaticLayout[] e;
+    public int f;
+    public int g;
+    public DecimalFormat h;
 
-    public am1(String str, int i, int i2, long j, long j2, bx5[] bx5VarArr) {
-        super("CHAP");
-        boolean z;
-        String str2;
-        if (i <= i2) {
-            z = true;
+    public am1(long r24, long r26, boolean r28, float r29, int r30, android.text.TextPaint r31, android.text.TextPaint r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.am1.<init>(long, long, boolean, float, int, android.text.TextPaint, android.text.TextPaint):void");
+    }
+
+    public final void a(Canvas canvas, int i, int i2, float f, float f2, TextPaint textPaint) {
+        StaticLayout[] staticLayoutArr;
+        CharSequence[] charSequenceArr;
+        StaticLayout[] staticLayoutArr2 = this.e;
+        StaticLayout[] staticLayoutArr3 = this.d;
+        if (i == 0) {
+            staticLayoutArr = staticLayoutArr3;
         } else {
-            z = false;
+            staticLayoutArr = staticLayoutArr2;
         }
-        nif.f(z);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = bx5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 < length) {
-                bx5 bx5Var = bx5VarArr[i3];
-                if (bx5Var instanceof s3c) {
-                    s3c s3cVar = (s3c) bx5Var;
-                    uz5 uz5Var = s3cVar.c;
-                    if (s3cVar.a.equals("TIT2") && !uz5Var.isEmpty()) {
-                        str2 = (String) uz5Var.get(0);
-                        break;
-                    }
-                }
-                i3++;
+        StaticLayout staticLayout = staticLayoutArr[i2];
+        if (staticLayout == null) {
+            if (i == 0) {
+                charSequenceArr = this.b;
             } else {
-                str2 = null;
-                break;
+                charSequenceArr = this.c;
             }
+            CharSequence charSequence = charSequenceArr[i2];
+            if (i == 0) {
+                staticLayoutArr2 = staticLayoutArr3;
+            }
+            staticLayout = new StaticLayout(charSequence, textPaint, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            staticLayoutArr2[i2] = staticLayout;
         }
-        if (str2 != null) {
-            new sa6(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = bx5VarArr;
+        canvas.save();
+        canvas.translate(f, textPaint.ascent() + f2);
+        staticLayout.draw(canvas);
+        canvas.restore();
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && am1.class == obj.getClass()) {
-                am1 am1Var = (am1) obj;
-                if (this.c == am1Var.c && this.d == am1Var.d && this.e == am1Var.e && this.f == am1Var.f && this.b.equals(am1Var.b) && Arrays.equals(this.g, am1Var.g)) {
-                    return true;
-                }
-                return false;
+    public final CharSequence b(int i, TextPaint textPaint, long j, int i2) {
+        int i3 = 2;
+        if (i2 == 1) {
+            if (i == 1) {
+                return "≈" + mj0.h().e(j, "USD");
             }
-            return false;
+            if (this.h == null) {
+                DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+                decimalFormatSymbols.setDecimalSeparator('.');
+                DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+                this.h = decimalFormat;
+                decimalFormat.setMinimumFractionDigits(2);
+                this.h.setMaximumFractionDigits(6);
+                this.h.setGroupingUsed(false);
+            }
+            DecimalFormat decimalFormat2 = this.h;
+            if (j <= 1000000000) {
+                i3 = 6;
+            }
+            decimalFormat2.setMaximumFractionDigits(i3);
+            return sk1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -bm.M(0.66f), false);
+        } else if (i2 == 2) {
+            if (i == 1) {
+                return "≈" + mj0.h().e(j, "USD");
+            }
+            return fbb.c1(false, "XTR ".concat(wi6.E(j, ' ')), 0.65f, null);
+        } else {
+            return bm.p0((int) j, 0);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
     }
 }

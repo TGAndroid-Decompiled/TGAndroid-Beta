@@ -1,94 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class zf7 extends an9 {
-    public final Context c;
-    public final tn0 d;
-    public final f20 e;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+public final class zf7 implements Runnable {
+    public final byte a;
+    public final pk7 b;
+    public final long c;
+    public final int d;
+    public final int e;
     public final boolean f;
-    public final zb8 h;
 
-    public zf7(zb8 zb8Var, Context context, tn0 tn0Var, f20 f20Var, boolean z) {
-        this.h = zb8Var;
-        this.c = context;
-        this.d = tn0Var;
-        this.e = f20Var;
+    public zf7(pk7 pk7Var, long j, int i, int i2, boolean z, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
         this.f = z;
     }
 
     @Override
-    public final boolean D(co9 co9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.h.x0.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        ArrayList arrayList = this.h.x0;
-        return ed2.c((ug7) arrayList.get((arrayList.size() - 1) - i)).ordinal();
-    }
-
-    @Override
-    public final void t(co9 co9Var, int i) {
-        boolean z;
-        boolean z2;
-        mg7 d;
-        boolean z3;
-        zb8 zb8Var = this.h;
-        ArrayList arrayList = zb8Var.x0;
-        ug7 ug7Var = (ug7) arrayList.get((arrayList.size() - 1) - i);
-        View view = co9Var.a;
-        if (view instanceof bf2) {
-            bf2 bf2Var = (bf2) view;
-            pg7 pg7Var = zb8Var.y0;
-            if (pg7Var != null && (d = pg7Var.d(ug7Var)) != null) {
-                if (d.c != 0) {
-                    z3 = true;
+    public final void run() {
+        long j;
+        int i;
+        switch (this.a) {
+            case 0:
+                bm.g3(new zf7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
+                return;
+            default:
+                pk7 pk7Var = this.b;
+                kp6 kp6Var = pk7Var.T;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) kp6Var.f(j2);
+                int i2 = this.e;
+                if (dialog != null) {
+                    int i3 = dialog.unread_count;
+                    int i4 = this.d;
+                    if (i4 != 0 && i2 < dialog.top_message) {
+                        int max = Math.max(i3 - i4, 0);
+                        dialog.unread_count = max;
+                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
+                            dialog.unread_count = i;
+                        }
+                    } else {
+                        dialog.unread_count = 0;
+                    }
+                    boolean z = dialog.unread_mark;
+                    if (z) {
+                        dialog.unread_mark = false;
+                        pk7Var.getMessagesStorage().K1(dialog.id, false);
+                    }
+                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
+                        j = j2;
+                        pk7Var.r2(j, 0L, null);
+                        if (pk7Var.l0()) {
+                            pk7Var.k5(null);
+                            pk7Var.getNotificationCenter().k(3, new Object[0]);
+                        }
+                    } else {
+                        j = j2;
+                    }
+                    pk7Var.getNotificationCenter().k(2, 256);
                 } else {
-                    z3 = false;
+                    j = j2;
                 }
-                z = z3;
-            } else {
-                z = false;
-            }
-            pg7 pg7Var2 = zb8Var.y0;
-            if (pg7Var2 != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            bf2Var.D3(ug7Var, pg7Var2, z2, z, false, false);
-        } else if (view instanceof hn1) {
-            ((hn1) view).setMessageObject(ug7Var);
+                long j3 = j;
+                if (!this.f) {
+                    pk7Var.getNotificationsController().L(null, j3, 0, i2, false);
+                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                    longSparseIntArray.put(j3, 0);
+                    pk7Var.getNotificationsController().J(longSparseIntArray);
+                    return;
+                }
+                pk7Var.getNotificationsController().L(null, j3, 0, i2, true);
+                LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
+                longSparseIntArray2.put(j3, -1);
+                pk7Var.getNotificationsController().J(longSparseIntArray2);
+                return;
         }
-    }
-
-    @Override
-    public final co9 x(ViewGroup viewGroup, int i) {
-        bg7 bg7Var = this.h.I0;
-        ed2 ed2Var = ed2.P[i];
-        boolean b = ed2Var.b();
-        Context context = this.c;
-        if (b) {
-            hn1 A = hn1.A(context, ed2Var, false, bg7Var);
-            xn0 xn0Var = new xn0(this.d, A, 10, false);
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setTypeface(cm.o());
-            textPaint.setTextSize(cm.M(Math.max(16, hwa.S0) - 2));
-            textPaint.setColor(-1);
-            A.setPaintsOverride(new re3(this, textPaint, xn0Var));
-            return new co9(A);
-        }
-        yf7 yf7Var = new yf7(this, context, ztc.w0, bg7Var);
-        yf7Var.l6 = true;
-        return new co9(yf7Var);
     }
 }

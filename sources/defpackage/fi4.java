@@ -1,51 +1,115 @@
 package defpackage;
 
-import java.lang.annotation.Annotation;
-import java.util.Collections;
-import java.util.Map;
-public final class fi4 {
-    public final String a;
-    public final Map b;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public final class fi4 extends zh4 {
+    public final gi4 F;
 
-    public fi4(String str, Map map) {
-        this.a = str;
-        this.b = map;
-    }
-
-    public static o97 a(String str) {
+    public fi4(gi4 gi4Var, Activity activity, e eVar) {
+        super(activity);
+        this.F = gi4Var;
+        this.E = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int M = bm.M(8.0f);
+        int i = p0c.Y6;
+        int v0 = p0c.v0(null, i, false);
+        int v02 = p0c.v0(null, i, false);
+        int i2 = p0c.c6;
+        int s = p0c.s(v02, p0c.v0(null, i2, false));
+        Drawable h0 = p0c.h0(M, M, M, M, v0, s, s);
+        n1c M2 = r1c.M(i);
+        n1c p = r1c.p(i, i2);
+        frameLayout.setBackground(h0);
+        r1c.j(frameLayout, h0, M2, p, null);
+        frameLayout.setOnClickListener(new wh4(this, (byte) 0));
+        addView(frameLayout, n6f.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        xxa xxaVar = new xxa(activity);
+        this.b = xxaVar;
+        xxaVar.setTextSize(16);
+        int i3 = p0c.A6;
+        r1c.W(xxaVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
         ?? obj = new Object();
-        obj.b = null;
-        obj.a = str;
-        return obj;
-    }
-
-    public static fi4 c(String str) {
-        return new fi4(str, Collections.EMPTY_MAP);
-    }
-
-    public final Annotation b(Class cls) {
-        return (Annotation) this.b.get(cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof fi4) {
-                fi4 fi4Var = (fi4) obj;
-                if (this.a.equals(fi4Var.a) && this.b.equals(fi4Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
+        obj.a |= 256;
+        spannableString.setSpan(new hzb(obj, 0), 0, spannableString.length(), 33);
+        xxaVar.l(spannableString, false);
+        xxaVar.setAlpha(1.0f);
+        frameLayout.addView(xxaVar, n6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        xxa xxaVar2 = new xxa(activity);
+        this.c = xxaVar2;
+        xxaVar2.setTextSize(16);
+        r1c.W(xxaVar2, i3, null);
+        xxaVar2.l(spannableString, false);
+        xxaVar2.setAlpha(0.0f);
+        frameLayout.addView(xxaVar2, n6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231252));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        r1c.s(imageView, p0c.l5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(wi6.M0(2131754834, null));
+        imageView.setOnClickListener(new wh4(this, (byte) 1));
+        frameLayout.addView(imageView, n6f.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        yh4 yh4Var = new yh4(activity);
+        this.e = yh4Var;
+        addView(yh4Var, n6f.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        ac acVar = new ac(activity, (byte) 19);
+        this.f = acVar;
+        acVar.setGravity(17);
+        int i4 = p0c.Bi;
+        r1c.X(acVar, i4, null);
+        acVar.setBackground(p0c.W(822083583, 8, 8));
+        acVar.setTypeface(bm.o());
+        acVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new gp2(0, activity.getDrawable(2131232118)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new gi3(bm.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) wi6.M0(2131748595, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new gi3(bm.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        acVar.setText(spannableStringBuilder);
+        acVar.setOnClickListener(new wh4(this, (byte) 2));
+        acVar.setAlpha(0.0f);
+        acVar.setVisibility(8);
+        yh4Var.addView(acVar, n6f.e(-1, -1, 3));
+        ac acVar2 = new ac(activity, (byte) 20);
+        this.h = acVar2;
+        acVar2.setGravity(17);
+        r1c.X(acVar2, i4, null);
+        acVar2.setBackground(p0c.W(822083583, 8, 8));
+        acVar2.setTypeface(bm.o());
+        acVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new gp2(0, activity.getDrawable(2131232378)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new gi3(bm.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) wi6.M0(2131748594, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new gi3(bm.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        acVar2.setText(spannableStringBuilder2);
+        acVar2.setOnClickListener(new wh4(this, (byte) 3));
+        acVar2.setAlpha(0.0f);
+        acVar2.setVisibility(8);
+        yh4Var.addView(acVar2, n6f.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        r1c.X(textView, i4, null);
+        textView.setBackground(p0c.W(822083583, 8, 8));
+        textView.setTypeface(bm.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new f20(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        yh4Var.addView(textView, n6f.c(-1.0f, -1));
     }
 }

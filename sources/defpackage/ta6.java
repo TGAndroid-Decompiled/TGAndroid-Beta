@@ -1,17 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ta6 extends c4 {
-    public static final Parcelable.Creator<ta6> CREATOR = new k6e((byte) 22);
-    public String a;
-    public String b;
+import android.animation.ValueAnimator;
+public final class ta6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final wa6 b;
+    public final va6 c;
+
+    public ta6(wa6 wa6Var, va6 va6Var, byte b) {
+        this.a = b;
+        this.b = wa6Var;
+        this.c = va6Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.s(parcel, r);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        va6 va6Var = this.c;
+        wa6 wa6Var = this.b;
+        switch (b) {
+            case 0:
+                va6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wa6Var.invalidate();
+                return;
+            default:
+                wa6Var.getClass();
+                va6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wa6Var.invalidate();
+                return;
+        }
     }
 }

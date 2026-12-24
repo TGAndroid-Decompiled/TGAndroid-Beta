@@ -1,82 +1,66 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class fx5 extends Drawable {
-    public byte[] a;
-    public final Paint b = new Paint();
-    public final int[] c = {-1, -2758925, -13805707, -13657655};
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+public final class fx5 {
+    public volatile Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        byte[] bArr = this.a;
-        if (bArr != null) {
-            int length = bArr.length;
-            int[] iArr = this.c;
-            Paint paint = this.b;
-            if (length == 16) {
-                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
-                float f = 8.0f * floor;
-                float C = xv2.C(getBounds().width(), f, 2.0f, 0.0f);
-                float C2 = xv2.C(getBounds().height(), f, 2.0f, 0.0f);
-                int i = 0;
-                for (int i2 = 0; i2 < 8; i2++) {
-                    int i3 = 0;
-                    while (i3 < 8) {
-                        int i4 = i + 2;
-                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
-                        float f2 = (i3 * floor) + C;
-                        float f3 = i2 * floor;
-                        canvas.drawRect(f2, f3 + C2, f2 + floor, f3 + floor + C2, paint);
-                        i3++;
-                        i = i4;
-                    }
-                }
-                return;
-            }
-            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
-            float f4 = 12.0f * floor2;
-            float C3 = xv2.C(getBounds().width(), f4, 2.0f, 0.0f);
-            float C4 = xv2.C(getBounds().height(), f4, 2.0f, 0.0f);
-            int i5 = 0;
-            int i6 = 0;
-            while (i6 < 12) {
-                int i7 = i5;
-                for (int i8 = 0; i8 < 12; i8++) {
-                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
-                    float f5 = (i8 * floor2) + C3;
-                    float f6 = i6 * floor2;
-                    canvas.drawRect(f5, f6 + C4, f5 + floor2, f6 + floor2 + C4, paint);
-                    i7 += 2;
-                }
-                i6++;
-                i5 = i7;
-            }
+    public fx5(int i, Bitmap bitmap) {
+        raf.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
         }
+        raf.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return cm.M(32.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cm.M(32.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public static fx5 a(int i, Bitmap bitmap) {
+        hkf a;
+        String a2;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        fx5 fx5Var = new fx5(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (clf.class) {
+            a = clf.a(new Object());
+        }
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        w4f w4fVar = w4f.INPUT_IMAGE_CONSTRUCTION;
+        Task task = a.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = a.i;
+        if (hashMap.get(w4fVar) != null && elapsedRealtime3 - ((Long) hashMap.get(w4fVar)).longValue() <= 30000) {
+            return fx5Var;
+        }
+        hashMap.put(w4fVar, Long.valueOf(elapsedRealtime3));
+        ?? obj = new Object();
+        obj.c = p2f.BITMAP;
+        obj.b = q3f.BITMAP;
+        obj.d = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
+        obj.f = Integer.valueOf(height & Integer.MAX_VALUE);
+        obj.e = Integer.valueOf(width & Integer.MAX_VALUE);
+        obj.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        obj.h = Integer.valueOf(i & Integer.MAX_VALUE);
+        z3f z3fVar = new z3f(obj);
+        b0e b0eVar = new b0e((byte) 11);
+        b0eVar.d = z3fVar;
+        zob zobVar = new zob(b0eVar);
+        if (task.isSuccessful()) {
+            a2 = (String) task.getResult();
+        } else {
+            a2 = z96.c.a(a.g);
+        }
+        m0c.c(1, new uz1(a, zobVar, a2));
+        return fx5Var;
     }
 }

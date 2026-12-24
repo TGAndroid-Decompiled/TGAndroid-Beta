@@ -1,58 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class t32 extends u32 {
-    public byte b;
-    public final d42 c;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class t32 extends i22 {
+    public cv J;
+    public int K;
+    public r32 L;
+    public qz0 M;
+    public byte N;
+    public dw2 O;
 
-    public t32(d42 d42Var, Context context) {
-        super(context);
-        this.c = d42Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        f6c f6cVar = d42Var.a;
-        fa5 fa5Var = new fa5(context);
-        fa5Var.d = f6cVar;
-        fa5Var.U = true;
-        fa5Var.a0 = true;
-        TextView textView = fa5Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(cm.M(8.0f), 0, cm.M(8.0f), 0);
-        fa5Var.b(false);
-        fa5Var.b.setLayoutParams(zdf.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        fa5Var.x = j6c.u0(j6c.Ll, f6cVar);
-        fa5Var.s = j6c.u0(j6c.Jl, f6cVar);
-        fa5Var.w = j6c.u0(j6c.Kl, f6cVar);
-        fa5Var.a();
-        this.a = fa5Var;
-        addView(fa5Var, zdf.c(-1.0f, -1));
-    }
-
-    public final void a(int i, String str, ea5 ea5Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(ea5Var);
-        this.b = i;
-    }
-
-    public final void b(boolean z) {
-        boolean z2;
-        if (this.b == this.c.i2) {
-            z2 = true;
+    @Override
+    public final void N(int i, int i2) {
+        int i3;
+        cv cvVar = this.J;
+        qz0 qz0Var = this.M;
+        u22 u22Var = this.d;
+        if (u22Var.m()) {
+            this.N = (byte) 4;
+        } else if (u22Var.o()) {
+            this.N = (byte) 4;
         } else {
-            z2 = false;
+            this.N = (byte) 3;
         }
-        this.a.f(z2, z);
+        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = u22Var.N0();
+        int M = ((i - bm.M(12.0f)) - bm.M(10.0f)) / this.N;
+        if (this.K != M) {
+            this.K = M;
+            qz0Var.f();
+        }
+        this.L.x1(Math.max(1, ((this.N - 1) * bm.M(5.0f)) + (M * this.N)));
+        ((ArrayList) qz0Var.e).size();
+        u22Var.N0();
+        if (u22Var.l()) {
+            i3 = (int) (i2 / 3.5f);
+        } else {
+            i3 = (i2 / 5) << 1;
+        }
+        int M2 = i3 - bm.M(52.0f);
+        if (M2 < 0) {
+            M2 = 0;
+        }
+        if (cvVar.getPaddingTop() != M2) {
+            cvVar.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
+        }
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public final void T(i22 i22Var) {
+        try {
+            this.d.h2.getTitleTextView().setBuildFullLayout(true);
+        } catch (Exception unused) {
+        }
+        setHeaderTitle(wi6.M0(2131745247, null));
+        this.L.g1(0, 0);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
+    public final void V() {
+        this.J.E0(0);
+    }
+
+    @Override
+    public int getCurrentItemTop() {
+        cv cvVar = this.J;
+        if (cvVar.getChildCount() <= 0) {
+            cvVar.setTopGlowOffset(cvVar.getPaddingTop());
+            return Integer.MAX_VALUE;
+        }
+        View childAt = cvVar.getChildAt(0);
+        lh9 lh9Var = (lh9) cvVar.J(childAt);
+        int top = childAt.getTop();
+        int M = bm.M(7.0f);
+        if (top < bm.M(7.0f) || lh9Var == null || lh9Var.b() != 0) {
+            top = M;
+        }
+        cvVar.setTopGlowOffset(top);
+        return top;
+    }
+
+    @Override
+    public int getFirstOffset() {
+        return bm.M(56.0f) + getListTopPadding();
+    }
+
+    @Override
+    public int getListTopPadding() {
+        return this.J.getPaddingTop();
+    }
+
+    @Override
+    public final void j(ArrayList arrayList) {
+        arrayList.add(this.J);
+    }
+
+    @Override
+    public final int r() {
+        return 1;
+    }
+
+    public void setDelegate(dw2 dw2Var) {
+        this.O = dw2Var;
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.d.invalidate();
+        invalidate();
     }
 }

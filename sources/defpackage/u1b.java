@@ -1,10 +1,5 @@
 package defpackage;
-public interface u1b {
-    boolean a();
-
-    jx3 d();
-
-    void dismiss();
-
-    void g();
+public final class u1b extends xl1 {
+    public long[] l;
+    public fn4 m;
 }

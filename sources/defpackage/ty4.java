@@ -1,28 +1,22 @@
 package defpackage;
-public final class ty4 {
-    public int a;
-    public ax4 b;
-    public boolean c = false;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public ve6 h;
-    public ve6 i;
 
-    public ty4(int i, ax4 ax4Var) {
-        this.a = i;
-        this.b = ax4Var;
-        ve6 ve6Var = ve6.e;
-        this.h = ve6Var;
-        this.i = ve6Var;
+import java.lang.ref.WeakReference;
+public final class ty4 implements vy4 {
+    public final WeakReference a;
+    public final uy4 b;
+
+    public ty4(WeakReference weakReference, uy4 uy4Var) {
+        this.a = weakReference;
+        this.b = uy4Var;
     }
 
-    public ty4(int i, ax4 ax4Var, int i2) {
-        this.a = i;
-        this.b = ax4Var;
-        ve6 ve6Var = ve6.e;
-        this.h = ve6Var;
-        this.i = ve6Var;
+    @Override
+    public final void a(sy4 sy4Var, int[] iArr) {
+        Object obj = this.a.get();
+        if (obj == null) {
+            wy4.a().c(this);
+        } else {
+            this.b.c(obj, sy4Var, iArr);
+        }
     }
 }

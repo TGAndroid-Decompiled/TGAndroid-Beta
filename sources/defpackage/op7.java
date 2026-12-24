@@ -1,28 +1,32 @@
 package defpackage;
+public final class op7 implements v9a {
+    public final long a;
+    public final pp7[] b;
+    public final int c;
 
-import java.util.ArrayList;
-public final class op7 implements Runnable {
-    public final byte a;
-    public final sr7 b;
-    public final ArrayList c;
-    public final boolean d;
-
-    public op7(sr7 sr7Var, boolean z, ArrayList arrayList) {
-        this.a = (byte) 2;
-        this.b = sr7Var;
-        this.d = z;
-        this.c = arrayList;
+    public op7(long j, pp7[] pp7VarArr, int i) {
+        this.a = j;
+        this.b = pp7VarArr;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.op7.run():void");
+    public final boolean d() {
+        return true;
     }
 
-    public op7(sr7 sr7Var, ArrayList arrayList, boolean z, byte b) {
-        this.a = b;
-        this.b = sr7Var;
-        this.c = arrayList;
-        this.d = z;
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final defpackage.u9a f(long r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.op7.f(long):u9a");
+    }
+
+    @Override
+    public final long h() {
+        return this.a;
     }
 }

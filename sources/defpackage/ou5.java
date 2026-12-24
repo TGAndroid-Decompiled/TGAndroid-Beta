@@ -1,28 +1,11 @@
 package defpackage;
+public final class ou5 {
+    public static final ou5 c = new ou5(-9223372036854775807L, -9223372036854775807L);
+    public final long a;
+    public final long b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class ou5 implements qu5, IInterface {
-    public final IBinder a;
-
-    public ou5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public ou5(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

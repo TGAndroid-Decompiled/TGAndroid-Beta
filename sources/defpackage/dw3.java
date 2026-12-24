@@ -1,36 +1,46 @@
 package defpackage;
-public final class dw3 implements zv3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final ew3 d;
 
-    public dw3(ew3 ew3Var, String str) {
-        this.d = ew3Var;
-        this.c = str;
+import java.nio.ByteBuffer;
+public final class dw3 extends f2 {
+    public static final gm3 n;
+    public static final gm3 r;
+
+    static {
+        pb4 pb4Var = new pb4(dw3.class, "ESDescriptorBox.java");
+        pb4Var.e(pb4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        pb4Var.e(pb4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = pb4Var.e(pb4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = pb4Var.e(pb4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
     }
 
-    @Override
-    public final int getObserverTag() {
+    public final boolean equals(Object obj) {
+        xr1.s(pb4.c(n, this, this, obj));
+        if (this != obj) {
+            if (obj != null && dw3.class == obj.getClass()) {
+                ByteBuffer byteBuffer = this.e;
+                ByteBuffer byteBuffer2 = ((dw3) obj).e;
+                if (byteBuffer != null) {
+                    if (byteBuffer.equals(byteBuffer2)) {
+                        return true;
+                    }
+                    return false;
+                } else if (byteBuffer2 == null) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        xr1.s(pb4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
+        }
         return 0;
-    }
-
-    @Override
-    public final void i(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
-    }
-
-    @Override
-    public final void F(boolean z) {
-    }
-
-    @Override
-    public final void S(String str) {
-    }
-
-    @Override
-    public final void n(long j, long j2) {
     }
 }

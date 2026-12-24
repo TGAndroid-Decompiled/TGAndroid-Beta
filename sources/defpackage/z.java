@@ -1,108 +1,80 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class z implements TextWatcher {
-    public final ImageView a;
-    public final int b;
-    public final int c;
-    public final LinearLayout d;
-    public final ArrayList e;
-    public final TextView f;
-    public final ScrollView h;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class z implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public z(ImageView imageView, int i, int i2, LinearLayout linearLayout, ArrayList arrayList, TextView textView, ScrollView scrollView) {
-        this.a = imageView;
-        this.b = i;
-        this.c = i2;
-        this.d = linearLayout;
-        this.e = arrayList;
-        this.f = textView;
-        this.h = scrollView;
+    public z(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        LinearLayout linearLayout;
-        int i2;
-        int i3;
-        boolean z;
-        int i4;
-        String str;
-        int i5;
-        String lowerCase = editable.toString().trim().toLowerCase();
-        boolean isEmpty = lowerCase.isEmpty();
-        int i6 = 8;
-        if (editable.length() > 0) {
-            i = 0;
-        } else {
-            i = 8;
+    public final boolean onPreDraw() {
+        float f;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                b1 b1Var = (b1) obj;
+                bi9 bi9Var = b1Var.j1;
+                in5 in5Var = (in5) obj2;
+                if (b1Var.u2 == in5Var && in5Var.getParent() != null) {
+                    b1Var.f1(false);
+                } else if (bi9Var.getViewTreeObserver().isAlive()) {
+                    bi9Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                return true;
+            case 1:
+                in5 in5Var2 = (in5) obj2;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (in5Var2.getParent() == null) {
+                    if (chatActivityEnterView.getViewTreeObserver().isAlive()) {
+                        chatActivityEnterView.getViewTreeObserver().removeOnPreDrawListener(this);
+                    }
+                } else {
+                    int i = ChatActivityEnterView.V7;
+                    chatActivityEnterView.w1(in5Var2);
+                }
+                return true;
+            case 2:
+                ((wk3) obj).a.f0[0].a.getViewTreeObserver().removeOnPreDrawListener(this);
+                bm.h3((fr9) obj2, 100L);
+                return false;
+            case 3:
+                jg5 jg5Var = (jg5) obj;
+                jg5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                jg5Var.e4 = null;
+                jg5Var.P3.h((af2) obj2);
+                bm.Z3(jg5Var.a4);
+                jg5Var.b.requestLayout();
+                return false;
+            default:
+                ((ViewTreeObserver) obj2).removeOnPreDrawListener(this);
+                ic9 ic9Var = (ic9) obj;
+                i31 i31Var = ic9Var.X;
+                if (i31Var != null) {
+                    int[] iArr = ic9.e0;
+                    i31Var.getLocationInWindow(iArr);
+                    float f2 = iArr[0];
+                    float translationY = iArr[1] - ic9Var.X.getTranslationY();
+                    i31 i31Var2 = ic9Var.X;
+                    if (i31Var2.top) {
+                        f = i31Var2.getTopOffset();
+                    } else {
+                        f = -i31Var2.getBottomOffset();
+                    }
+                    ic9Var.a.getLocationInWindow(iArr);
+                    ic9Var.Y = (ic9Var.X.a.getMeasuredWidth() / 2.0f) + (f2 - iArr[0]) + ic9Var.X.a.getLeft();
+                    ic9Var.Z = (ic9Var.X.a.getMeasuredHeight() / 2.0f) + ((translationY + f) - iArr[1]) + ic9Var.X.a.getTop();
+                }
+                ic9Var.d();
+                return true;
         }
-        this.a.setVisibility(i);
-        int i7 = this.b;
-        while (true) {
-            linearLayout = this.d;
-            i2 = this.c;
-            if (i7 >= i2) {
-                break;
-            }
-            View childAt = linearLayout.getChildAt(i7);
-            if (!isEmpty) {
-                i5 = 8;
-            } else {
-                i5 = 0;
-            }
-            childAt.setVisibility(i5);
-            i7++;
-        }
-        int i8 = 0;
-        int i9 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i8 >= arrayList.size() || (i3 = i2 + i8) >= linearLayout.getChildCount()) {
-                break;
-            }
-            tnc tncVar = (tnc) arrayList.get(i8);
-            String str2 = tncVar.d;
-            if (str2 == null) {
-                str2 = (tncVar.b + " " + tncVar.c).toLowerCase();
-            }
-            if (!isEmpty && !str2.contains(lowerCase) && ((str = tncVar.a) == null || !str.toLowerCase().startsWith(lowerCase))) {
-                z = false;
-            } else {
-                z = true;
-            }
-            View childAt2 = linearLayout.getChildAt(i3);
-            if (z) {
-                i4 = 0;
-            } else {
-                i4 = 8;
-            }
-            childAt2.setVisibility(i4);
-            if (z) {
-                i9++;
-            }
-            i8++;
-        }
-        if (!isEmpty && i9 == 0) {
-            i6 = 0;
-        }
-        this.f.setVisibility(i6);
-        this.h.scrollTo(0, 0);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

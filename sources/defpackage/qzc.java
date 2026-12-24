@@ -1,49 +1,38 @@
 package defpackage;
-public final class qzc {
-    public float a;
-    public float b;
-    public long c;
-    public long d;
-    public short e;
-    public i83 f;
 
-    public final boolean a(long j) {
-        long j2 = this.e;
-        if (j2 > 0 && j - this.c < this.d + j2) {
-            return true;
-        }
-        return false;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qzc implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public qzc(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void b(float f) {
-        this.b = f;
-        this.a = f;
-        this.e = (short) 0;
-    }
-
-    public final void c(long j, float f, long j2, long j3, i83 i83Var) {
-        this.a = d(j);
-        this.b = f;
-        this.c = j;
-        this.d = j2;
-        this.e = (int) j3;
-        this.f = i83Var;
-    }
-
-    public final float d(long j) {
-        long j2 = this.e;
-        if (j2 <= 0) {
-            return this.b;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                return;
+            case 1:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
+                return;
+            case 2:
+                bm.g3(new wzc((u9d) obj2, tLObject, (t9d) obj, tL_error));
+                return;
+            default:
+                bm.g3(new c5d((iad) obj2, (int[]) obj, (byte) 10));
+                return;
         }
-        long j3 = (j - this.c) - this.d;
-        if (j3 <= 0) {
-            return this.a;
-        }
-        if (j3 >= j2) {
-            this.e = (short) 0;
-            return this.b;
-        }
-        float f = this.a;
-        return (this.f.getInterpolation(((float) j3) / ((float) j2)) * (this.b - f)) + f;
     }
 }

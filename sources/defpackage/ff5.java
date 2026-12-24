@@ -1,251 +1,196 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.ArrayList;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.Intro;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.GroupCallMessage;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.web.HttpGetFileTask;
-import org.webrtc.VideoFrame;
-public final class ff5 implements Runnable {
-    public final byte a;
-    public final Object b;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ff5 extends fi5 {
+    public final kf5 n1;
 
-    public ff5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ff5(kf5 kf5Var, Context context, TLRPC.Chat chat, boolean z) {
+        super(context, false);
+        int i;
+        int i2;
+        int i3;
+        this.n1 = kf5Var;
+        int i4 = p0c.Og;
+        int v0 = p0c.v0(null, i4, false);
+        r1c.x(this.b, this.q0, i4, null, PorterDuff.Mode.MULTIPLY);
+        bi5 bi5Var = new bi5(this, context);
+        this.b = bi5Var;
+        bi5Var.setWillNotDraw(false);
+        this.b.setClipChildren(false);
+        this.b.setBackgroundDrawable(this.q0);
+        ViewGroup viewGroup = this.b;
+        int i5 = this.s0;
+        viewGroup.setPadding(i5, 0, i5, 0);
+        TextView textView = new TextView(getContext());
+        if (bf2.W(chat)) {
+            textView.setText(wi6.M0(2131742939, null));
+        } else {
+            textView.setText(wi6.M0(2131742721, null));
+        }
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(bm.o());
+        if (wi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 48);
+        ViewGroup viewGroup2 = this.b;
+        if (wi6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        viewGroup2.addView(textView, n6f.d(-2, -2.0f, i2 | 48, 24.0f, 29.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(getContext());
+        textView2.setText(wi6.M0(2131742720, null));
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 14.0f);
+        if (wi6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView2.setGravity(i3 | 48);
+        this.b.addView(textView2, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 24.0f, 62.0f, 24.0f, 0.0f));
+        this.k1 = new TextView[3];
+        yvc yvcVar = new yvc(context);
+        this.h1 = yvcVar;
+        yvcVar.setClipChildren(false);
+        yvcVar.setOffscreenPageLimit(4);
+        yvcVar.setClipToPadding(false);
+        bm.A3(yvcVar, 2130706432);
+        yvcVar.setAdapter(new ei5(this, (byte) 0));
+        yvcVar.setPageMargin(0);
+        this.b.addView(yvcVar, n6f.d(-1, -1.0f, 1, 0.0f, 100.0f, 0.0f, 130.0f));
+        yvcVar.b(new ci5(this));
+        View view = new View(getContext());
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.LEFT_RIGHT;
+        view.setBackground(new GradientDrawable(orientation, new int[]{v0, 0}));
+        this.b.addView(view, n6f.d(120, -1.0f, 51, 0.0f, 100.0f, 0.0f, 130.0f));
+        View view2 = new View(getContext());
+        view2.setBackground(new GradientDrawable(orientation, new int[]{0, v0}));
+        this.b.addView(view2, n6f.d(120, -1.0f, 53, 0.0f, 100.0f, 0.0f, 130.0f));
+        di5 di5Var = new di5(this, getContext());
+        this.i1 = di5Var;
+        di5Var.setMinWidth(bm.M(64.0f));
+        di5Var.setTag(-1);
+        di5Var.setTextSize(1, 14.0f);
+        int i6 = p0c.Wg;
+        r1c.X(di5Var, i6, null);
+        di5Var.setGravity(17);
+        di5Var.setTypeface(bm.o());
+        di5Var.setText(wi6.M0(2131742722, null));
+        int M = bm.M(6.0f);
+        int p = fp2.p(p0c.v0(null, i6, false), 76);
+        di5Var.setForeground(p0c.h0(M, M, M, M, 0, p, p));
+        di5Var.setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
+        di5Var.setOnClickListener(new uf5(this, (byte) 4));
+        this.b.addView(di5Var, n6f.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.j1 = linearLayout;
+        this.b.addView(linearLayout, n6f.e(-2, 64, 80));
+        int i7 = 0;
+        while (true) {
+            TextView[] textViewArr = this.k1;
+            if (i7 >= textViewArr.length) {
+                break;
+            }
+            textViewArr[i7] = new TextView(context);
+            this.k1[i7].setTextSize(1, 12.0f);
+            this.k1[i7].setTextColor(-1);
+            this.k1[i7].setTypeface(bm.o());
+            this.k1[i7].setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
+            this.k1[i7].setGravity(16);
+            this.k1[i7].setSingleLine(true);
+            this.j1.addView(this.k1[i7], n6f.o(-2, -1));
+            TextView[] textViewArr2 = this.k1;
+            if (i7 == 0) {
+                textViewArr2[i7].setText(wi6.M0(2131742725, null));
+            } else if (i7 == 1) {
+                textViewArr2[i7].setText(wi6.M0(2131742723, null));
+            } else {
+                textViewArr2[i7].setText(wi6.M0(2131742724, null));
+            }
+            this.k1[i7].setOnClickListener(new w0(this, i7, (byte) 9));
+            i7++;
+        }
+        if (z) {
+            this.h1.setCurrentItem(1);
+        }
     }
 
-    @Override
-    public final void run() {
-        n36 n36Var;
-        EGLDisplay eGLDisplay;
-        EGLSurface eGLSurface;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((mx7) obj).dismiss();
-                return;
-            case 1:
-                qg5 qg5Var = (qg5) obj;
-                qg5Var.b.k3.O(true);
-                qg5Var.g0(true);
-                return;
-            case 2:
-                zg5 zg5Var = (zg5) obj;
-                zg5Var.p = false;
-                if (zg5Var.e != 0) {
-                    zg5Var.n();
-                    if (zg5Var.q) {
-                        zg5Var.q = false;
-                        zg5Var.c();
-                        return;
-                    }
-                    if (zg5Var.e == 3) {
-                        zg5Var.e();
-                    } else {
-                        zg5Var.d();
-                    }
-                    zg5Var.a.invalidate();
-                    zg5Var.b.t();
-                    return;
+    public final void A0(int i) {
+        int i2;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        int i3 = p0c.Yg;
+        de deVar = alertDialog$Builder.a;
+        deVar.J = i3;
+        jg5 jg5Var = this.n1.b;
+        jg5Var.m2 = false;
+        deVar.S = wi6.M0(2131742799, null);
+        if (i == 0) {
+            if (jg5Var.P2.b.rtmp_stream) {
+                i2 = 2131742802;
+            } else {
+                i2 = 2131742800;
+            }
+            deVar.U = wi6.M0(i2, null);
+        } else {
+            int i4 = 2131742801;
+            if (bf2.W(jg5Var.O2)) {
+                if (!jg5Var.P2.b.rtmp_stream) {
+                    i4 = 2131742930;
                 }
-                return;
-            case 3:
-                bk5 bk5Var = (bk5) obj;
-                rk5 rk5Var = bk5Var.f;
-                oi5 oi5Var = rk5Var.k1;
-                qy5 qy5Var = bk5Var.d;
-                if (qy5Var != null) {
-                    oi5Var.O0 = qy5Var;
-                    oi5Var.u1 = null;
-                    oi5Var.v1 = null;
-                    bk5Var.d = null;
+                deVar.U = wi6.M0(i4, null);
+            } else {
+                if (!jg5Var.P2.b.rtmp_stream) {
+                    i4 = 2131742798;
                 }
-                TLRPC.Chat M0 = ep7.s1(rk5Var.m1.a).M0(Long.valueOf(-bk5Var.e));
-                qy5 a = qy5.a(0, M0);
-                qy5 a2 = qy5.a(1, M0);
-                if (qy5.e(bk5Var.b) == null) {
-                    a2 = qy5.e(bk5Var.c);
-                }
-                oi5Var.setCreateThumbFromParent(false);
-                oi5Var.H(null, a, a2, true);
-                bk5Var.c = null;
-                bk5Var.b = null;
-                cm.Y3(rk5Var.I1);
-                bk5Var.a(1.0f);
-                return;
-            case 4:
-                wb wbVar = ((fk5) obj).g;
-                if (wbVar != null) {
-                    wbVar.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                ((tk5) obj).invalidate();
-                return;
-            case 6:
-                dl5 dl5Var = (dl5) obj;
-                GroupCallMessage groupCallMessage = dl5Var.L;
-                if (groupCallMessage != null) {
-                    dl5Var.a.a(groupCallMessage.isSendDelayed(), true);
-                    dl5Var.b.a(dl5Var.L.isSendError(), true);
-                    return;
-                }
-                return;
-            case 7:
-                ((rl5) obj).requestLayout();
-                return;
-            case 8:
-                ((yl5) obj).h(true);
-                return;
-            case 9:
-                hm5 hm5Var = (hm5) obj;
-                int i = hm5.c0;
-                im5 im5Var = hm5Var.b0;
-                fm5 fm5Var = im5Var.b;
-                if (fm5Var != null) {
-                    if (fm5Var.a.contains(hm5Var) || im5Var.b.c.contains(hm5Var)) {
-                        im5Var.b.i(false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 10:
-                sm5 sm5Var = (sm5) obj;
-                sm5Var.T0 = null;
-                sm5Var.setVisibleParticipant(true);
-                return;
-            case 11:
-                co5 co5Var = (co5) obj;
-                co5Var.x = null;
-                co5Var.y = null;
-                co5Var.H = null;
-                co5Var.I = null;
-                co5Var.K = null;
-                co5Var.J = null;
-                co5Var.L = 0.0d;
-                co5Var.l0(false, true);
-                co5Var.d.m(null, null, co5Var.r, null);
-                co5Var.f.setAnimation(co5Var.T);
-                co5Var.T.I(0);
-                return;
-            case 12:
-                xv2.v(null, 2131749063, d51.b0(((mo5) obj).c), 2131624000, 36);
-                return;
-            case 13:
-                io3 io3Var = ((uda) ((iq5) obj)).i0;
-                if (!io3Var.A0.canScrollVertically(-1)) {
-                    io3Var.z0.g1(0, 0);
-                    return;
-                }
-                return;
-            case 14:
-                ((mr5) obj).b.a();
-                return;
-            case 15:
-                co0 co0Var = (co0) obj;
-                Utilities.g.b(new dn4(co0Var, new ArrayList(((sr5) co0Var.c).f), ((sr5) co0Var.c).r, (byte) 22));
-                return;
-            case 16:
-                ((hn4) obj).R0();
-                return;
-            case 17:
-                HttpGetFileTask.b((HttpGetFileTask) obj);
-                return;
-            case 18:
-                ((g93) obj).requestLayout();
-                return;
-            case 19:
-                ((py5) ((vk) obj).b).e(null);
-                return;
-            case 20:
-                j06 j06Var = (j06) obj;
-                ei9 ei9Var = j06Var.o1;
-                if (j06Var.q1) {
-                    ei9Var.getAnimatedDrawable().G(0);
-                    ei9Var.setAnimation(j06Var.r1);
-                    ei9Var.d();
-                    return;
-                }
-                return;
-            case 21:
-                o36 o36Var = (o36) obj;
-                n36 n36Var2 = o36Var.M;
-                int i2 = j6c.X5;
-                int v0 = j6c.v0(null, i2, false);
-                int i3 = n36.H;
-                n36Var2.a(2131231544, 17, v0, true);
-                o36Var.M.c();
-                n36 n36Var3 = o36Var.M;
-                n36Var3.b(n36Var3.w, 23, true);
-                o36Var.M.d();
-                Intro.a(j6c.v0(null, i2, false));
-                return;
-            case 22:
-                long currentTimeMillis = System.currentTimeMillis();
-                o36 o36Var2 = (o36) ((m36) obj).b;
-                Intro.setPage(o36Var2.L);
-                Intro.setDate(((float) (currentTimeMillis - o36Var2.N)) / 1000.0f);
-                Intro.onDrawFrame(0);
-                n36 n36Var4 = o36Var2.M;
-                if (n36Var4 != null && n36Var4.isAlive() && (eGLDisplay = (n36Var = o36Var2.M).c) != null && (eGLSurface = n36Var.f) != null) {
-                    try {
-                        n36Var.b.eglSwapBuffers(eGLDisplay, eGLSurface);
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                return;
-            case 23:
-                o36 o36Var3 = (o36) ((lw0) obj).c;
-                o36Var3.presentFragment(new ut6(), true);
-                o36Var3.Q = true;
-                return;
-            case 24:
-                ((n36) obj).finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            case 25:
-                x36 x36Var = (x36) obj;
-                x36Var.f.e.smoothScrollTo(0, x36Var.getHeight());
-                return;
-            case 26:
-                ((VideoFrame.I420Buffer) obj).release();
-                return;
-            case 27:
-                hr4 hr4Var = (hr4) obj;
-                l96 l96Var = (l96) hr4Var.c;
-                if (l96Var == l96.b) {
-                    hr4Var.a(l96.a, true);
-                    return;
-                } else if (l96Var == l96.c) {
-                    hr4Var.a(l96.d, true);
-                    return;
-                } else {
-                    return;
-                }
-            case 28:
-                ea6 ea6Var = ((sr8) obj).E1;
-                if (ea6Var != null) {
-                    ea6Var.D0();
-                    return;
-                }
-                return;
-            default:
-                ((k21) obj).b();
-                return;
+                deVar.U = wi6.M0(i4, null);
+            }
         }
+        deVar.y0 = false;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
+        editTextBoldCursor.setBackgroundDrawable(p0c.S(getContext(), p0c.v0(null, p0c.Wh, false), p0c.v0(null, p0c.Xh, false)));
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        alertDialog$Builder.n(linearLayout);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        int i5 = p0c.Wg;
+        r1c.X(editTextBoldCursor, i5, null);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setInputType(16385);
+        editTextBoldCursor.setGravity(51);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setHint(wi6.M0(2131742816, null));
+        editTextBoldCursor.setImeOptions(6);
+        r1c.D(editTextBoldCursor, p0c.Xg, null);
+        r1c.l(editTextBoldCursor, 30, i5, null);
+        editTextBoldCursor.setCursorSize(bm.M(20.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
+        linearLayout.addView(editTextBoldCursor, n6f.t(-1, 36, 51, 24, 0, 24, 12));
+        editTextBoldCursor.setOnEditorActionListener(new bi4(alertDialog$Builder, (byte) 2));
+        deVar.k(p0c.v0(null, p0c.Og, false));
+        deVar.setOnShowListener(new df5(this, deVar, editTextBoldCursor, (byte) 1));
+        deVar.setOnDismissListener(new di4(editTextBoldCursor, (byte) 2));
+        alertDialog$Builder.j(wi6.M0(2131744396, null), new wf(this, editTextBoldCursor, i, (byte) 6));
+        alertDialog$Builder.g(wi6.M0(2131752564, null), new ai4(editTextBoldCursor, (byte) 2));
+        deVar.k(p0c.v0(null, p0c.dh, false));
+        deVar.show();
+        deVar.p(p0c.v0(null, i5, false));
+        editTextBoldCursor.requestFocus();
     }
 }

@@ -1,21 +1,16 @@
 package defpackage;
-public final class dc3 extends w03 {
-    public Object a;
-    public pc3 b;
-    public lt2 c;
-    public Object d;
-    public final pc3 e;
-    public int f;
+public interface dc3 {
+    void a(long j);
 
-    public dc3(pc3 pc3Var, w03 w03Var) {
-        super(w03Var);
-        this.e = pc3Var;
-    }
+    Object c();
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.d(null, this);
-    }
+    Object d();
+
+    void e(Object obj);
+
+    void flush();
+
+    String getName();
+
+    void release();
 }

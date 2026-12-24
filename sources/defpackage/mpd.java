@@ -1,42 +1,83 @@
 package defpackage;
-public final class mpd extends yqd {
-    public final byte h;
-    public final Object n;
 
-    public mpd(Object obj, byte b) {
-        this.h = b;
-        this.n = obj;
+import java.util.ListIterator;
+public final class mpd extends xmc implements ListIterator {
+    public final int b;
+    public int c;
+    public final fqd d;
+
+    public mpd(fqd fqdVar, int i) {
+        super((byte) 5);
+        int size = fqdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = fqdVar;
+            return;
+        }
+        xu3.e(onf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void b() {
-        switch (this.h) {
-            case 0:
-                npd npdVar = (npd) ((wpa) this.n).b;
-                npdVar.b.b("unlinkToDeath", new Object[0]);
-                npdVar.n.asBinder().unlinkToDeath(npdVar.k, 0);
-                npdVar.n = null;
-                npdVar.g = false;
-                return;
-            default:
-                synchronized (((npd) this.n).f) {
-                    if (((npd) this.n).l.get() > 0 && ((npd) this.n).l.decrementAndGet() > 0) {
-                        ((npd) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
-                        return;
-                    }
-                    npd npdVar2 = (npd) this.n;
-                    if (npdVar2.n != null) {
-                        npdVar2.b.b("Unbind from service.", new Object[0]);
-                        npd npdVar3 = (npd) this.n;
-                        npdVar3.a.unbindService(npdVar3.m);
-                        npdVar2 = (npd) this.n;
-                        npdVar2.g = false;
-                        npdVar2.n = null;
-                        npdVar2.m = null;
-                    }
-                    npdVar2.e();
-                    return;
-                }
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ad5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ad5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

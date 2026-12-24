@@ -1,90 +1,34 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ea4 extends y2 implements da4, Serializable {
-    public final Enum[] a;
+import android.content.Context;
+public final class ea4 extends jmc {
+    public final byte Q;
 
-    public ea4(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
+    public ea4(bi9 bi9Var, Context context, int i, int i2, boolean z, vpc vpcVar, k0c k0cVar, byte b) {
+        super(bi9Var, context, i, i2, z, vpcVar, k0cVar);
+        this.Q = b;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        Enum r2;
-        if (obj instanceof Enum) {
-            Enum r3 = (Enum) obj;
-            int ordinal = r3.ordinal();
-            Enum[] enumArr = this.a;
-            enumArr.getClass();
-            if (ordinal >= 0 && ordinal < enumArr.length) {
-                r2 = enumArr[ordinal];
-            } else {
-                r2 = null;
-            }
-            if (r2 == r3) {
-                return true;
-            }
-            return false;
+    public final boolean D(cj9 cj9Var) {
+        switch (this.Q) {
+            case 0:
+                return false;
+            default:
+                return super.D(cj9Var);
         }
-        return false;
     }
 
     @Override
-    public final int f() {
-        return this.a.length;
-    }
-
-    @Override
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
+    public final int I(int i) {
+        switch (this.Q) {
+            case 1:
+                if (i == p0c.c5) {
+                    return -15921907;
+                }
+                return p0c.u0(i, this.x);
+            default:
+                return super.I(i);
         }
-        au3.e(y40.h(i, length, "index: ", ", size: "));
-        return null;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
     }
 }

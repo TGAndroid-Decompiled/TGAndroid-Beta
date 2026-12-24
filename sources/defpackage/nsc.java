@@ -1,104 +1,65 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class nsc extends zd4 {
-    public final byte X;
-    public final Object Y;
+import android.util.Range;
+public final class nsc {
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
 
     public nsc() {
-        super(100, false);
-        this.X = (byte) 2;
-        this.Y = new Object();
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    @Override
-    public final g4b B1(int i) {
-        switch (this.X) {
-            case 2:
-                g4b g4bVar = (g4b) this.Y;
-                g4bVar.b = 100.0f;
-                g4bVar.a = 100.0f;
-                return g4bVar;
-            default:
-                return super.B1(i);
+    public final void a(long j, long j2) {
+        boolean z;
+        double doubleValue;
+        long j3;
+        boolean z2 = false;
+        if (j != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void S(bl2 bl2Var, zn9 zn9Var, View view, v4 v4Var) {
-        ha5 ha5Var;
-        switch (this.X) {
-            case 2:
-                super.S(bl2Var, zn9Var, view, v4Var);
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-                if (collectionItemInfo != null) {
-                    ha5Var = new ha5(collectionItemInfo);
-                } else {
-                    ha5Var = null;
-                }
-                if (ha5Var != null) {
-                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) ha5Var.a;
-                    if (collectionItemInfo2.isHeading()) {
-                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.S(bl2Var, zn9Var, view, v4Var);
-                return;
+        uaf.f(z);
+        if (j2 != -9223372036854775807L) {
+            z2 = true;
         }
-    }
-
-    @Override
-    public final int V0(zn9 zn9Var) {
-        byte b = this.X;
-        Object obj = this.Y;
-        switch (b) {
-            case 0:
-                if (((qsc) obj).m3) {
-                    return cm.q.y;
-                }
-                return super.V0(zn9Var);
-            case 1:
-                if (((qsc) obj).m3) {
-                    return cm.q.y;
-                }
-                return super.V0(zn9Var);
-            default:
-                return super.V0(zn9Var);
+        uaf.f(z2);
+        long j4 = this.a;
+        if (j4 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j4) {
+                doubleValue = (j2 - j3) / (j - j4);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
+            }
         }
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void y0(zn9 zn9Var, int[] iArr) {
-        switch (this.X) {
-            case 2:
-                super.y0(zn9Var, iArr);
-                iArr[1] = Math.max(iArr[1], q0b.a(1) << 1);
-                return;
-            default:
-                super.y0(zn9Var, iArr);
-                return;
+    public final void b() {
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void c(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final int z() {
-        switch (this.X) {
-            case 2:
-                return 0;
-            default:
-                return super.z();
-        }
-    }
-
-    public nsc(qsc qscVar, int i, byte b) {
-        super(i, false);
-        this.X = b;
-        this.Y = qscVar;
+        uaf.f(z);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

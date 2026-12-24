@@ -1,65 +1,57 @@
 package defpackage;
-public final class j86 {
-    public static final j86 d = new j86();
-    public final re3 a = new re3((byte) 18);
-    public final e4g b = b3e.a;
-    public final sud c = new sud((byte) 27);
 
-    public final Object a(a96 a96Var, String str) {
-        byte b;
-        a96Var.getClass();
-        sw6 sw6Var = new sw6(str);
-        Object l = new i6g(this, zod.c, sw6Var, a96Var.d()).l(a96Var);
-        String str2 = (String) sw6Var.f;
-        int i = sw6Var.b;
-        while (i != -1 && i < str2.length()) {
-            int i2 = i + 1;
-            char charAt = str2.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                sw6Var.b = i2;
-                b = kbe.a(charAt);
-                break;
-            }
-            i = i2;
-        }
-        sw6Var.b = str2.length();
-        b = 10;
-        if (b == 10) {
-            return l;
-        }
-        sw6.m(sw6Var, "Expected EOF after parsing, but had " + str.charAt(sw6Var.b - 1) + " instead", 0, 6);
-        throw null;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class j86 implements cqc {
+    public final byte a;
+    public final LaunchActivity b;
+
+    public j86(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public final String b(a96 a96Var, Object obj) {
-        char[] cArr;
-        Object removeLast;
-        a96Var.getClass();
-        em1 em1Var = new em1((byte) 1);
-        dm1 dm1Var = dm1.c;
-        synchronized (dm1Var) {
-            lt ltVar = dm1Var.a;
-            cArr = null;
-            if (ltVar.isEmpty()) {
-                removeLast = null;
-            } else {
-                removeLast = ltVar.removeLast();
-            }
-            char[] cArr2 = (char[]) removeLast;
-            if (cArr2 != null) {
-                dm1Var.b -= cArr2.length;
-                cArr = cArr2;
-            }
-        }
-        if (cArr == null) {
-            cArr = new char[128];
-        }
-        em1Var.b = cArr;
-        try {
-            new u40(new n51(em1Var, (byte) 3), this, zod.c, new u40[zod.n.f()]).j(a96Var, obj);
-            return em1Var.toString();
-        } finally {
-            em1Var.b();
+    @Override
+    public final void a(Object obj) {
+        e lastFragment;
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.User user = (TLRPC.User) obj;
+                String str = LaunchActivity.G1;
+                pk7.u1(launchActivity.P).J3(null, user, null, 0, null, false, false);
+                return;
+            default:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                String str2 = LaunchActivity.G1;
+                if (launchActivity.p0 != null && booleanValue && nf6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof vf6)) {
+                    int b2 = nf6.b();
+                    j41 b0 = j41.b0(lastFragment);
+                    mi0 mi0Var = new mi0(b2 / 100.0f, lastFragment.getThemedColor(p0c.S5));
+                    String M0 = wi6.M0(2131748384, null);
+                    String a0 = wi6.a0("LowPowerEnabledSubtitle", null, 2131748385, String.format("%d%%", Integer.valueOf(b2)));
+                    String M02 = wi6.M0(2131751391, null);
+                    x66 x66Var = new x66(launchActivity, (byte) 11);
+                    b0.getClass();
+                    Context X = b0.X();
+                    k0c k0cVar = b0.c;
+                    y31 y31Var = new y31(X, k0cVar);
+                    y31Var.a.setImageDrawable(mi0Var);
+                    y31Var.b.setText(M0);
+                    y31Var.c.setText(a0);
+                    z31 z31Var = new z31(k0cVar, b0.X(), true);
+                    z31Var.e(M02);
+                    z31Var.b = x66Var;
+                    y31Var.setButton(z31Var);
+                    b41 b3 = b0.b(y31Var, 2750);
+                    b3.j = 5000;
+                    b3.j();
+                    return;
+                }
+                return;
         }
     }
 }

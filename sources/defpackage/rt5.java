@@ -1,13 +1,24 @@
 package defpackage;
+public final class rt5 implements Runnable {
+    public final byte a;
+    public final st5 b;
 
-import java.util.Map;
-public final class rt5 extends pt5 {
-    public final int c;
-    public final Map d;
+    public rt5(st5 st5Var, byte b) {
+        this.a = b;
+        this.b = st5Var;
+    }
 
-    public rt5(int i, lb3 lb3Var, Map map) {
-        super(le9.l(i, "Response code: "), lb3Var, 2004);
-        this.c = i;
-        this.d = map;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        st5 st5Var = this.b;
+        switch (b) {
+            case 0:
+                st5Var.e.Q(true);
+                return;
+            default:
+                st5Var.e.Q(true);
+                return;
+        }
     }
 }

@@ -1,33 +1,54 @@
 package defpackage;
 
 import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-public final class br implements AdapterView.OnItemClickListener {
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+public final class br implements PopupWindow.OnDismissListener {
     public final byte a;
     public final Object b;
+    public final Object c;
 
-    public br(Object obj, byte b) {
+    public br(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = obj;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+    public final void onDismiss() {
+        View view;
         byte b = this.a;
         Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                dr drVar = (dr) obj;
-                gr grVar = drVar.a0;
-                grVar.setSelection(i);
-                if (grVar.getOnItemClickListener() != null) {
-                    grVar.performItemClick(view, i, drVar.X.getItemId(i));
+                ViewTreeObserver viewTreeObserver = ((cr) obj2).X.getViewTreeObserver();
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.removeGlobalOnLayoutListener((uq) obj);
+                    return;
                 }
-                drVar.dismiss();
                 return;
             default:
-                ((SearchView) obj).m(i);
+                g16 g16Var = (g16) obj2;
+                g16Var.m = null;
+                g16Var.w((ViewGroup) obj);
+                View view2 = g16Var.I0;
+                if (view2 != null) {
+                    view2.setPressed(false);
+                    g16Var.I0 = null;
+                }
+                if (g16Var.H0 != null && (view = g16Var.f) != null) {
+                    view.setOnTouchListener(null);
+                }
+                g16Var.H0 = null;
+                g16Var.Q();
+                Runnable runnable = g16Var.p;
+                if (runnable != null) {
+                    runnable.run();
+                    g16Var.p = null;
+                    return;
+                }
                 return;
         }
     }

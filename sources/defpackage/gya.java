@@ -1,40 +1,23 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-public final class gya extends fwa {
-    public final m0b p0;
-
-    public gya(m0b m0bVar, Context context, f6c f6cVar) {
-        super(0, f6cVar, context);
-        this.p0 = m0bVar;
+public final class gya implements v9a {
+    @Override
+    public final boolean d() {
+        return true;
     }
 
     @Override
-    public final boolean d(ug7 ug7Var) {
-        ArrayList arrayList;
-        long playlistTopicId;
-        m0b m0bVar = this.p0;
-        b0b[] b0bVarArr = m0bVar.g1;
-        if (!ug7.W4(ug7Var.k) && !ug7Var.l4()) {
-            if (!ug7Var.N3()) {
-                return false;
-            }
-            MediaController x = MediaController.x();
-            ArrayList arrayList2 = b0bVarArr[4].a;
-            long j = m0bVar.T0;
-            playlistTopicId = m0bVar.getPlaylistTopicId();
-            return x.m0(arrayList2, ug7Var, j, true, null, playlistTopicId);
-        }
-        boolean Q = MediaController.x().Q(ug7Var);
-        MediaController x2 = MediaController.x();
-        if (Q) {
-            arrayList = b0bVarArr[4].a;
-        } else {
-            arrayList = null;
-        }
-        x2.q0(arrayList, false);
-        return Q;
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final u9a f(long j) {
+        x9a x9aVar = new x9a(j, 0L);
+        return new u9a(x9aVar, x9aVar);
+    }
+
+    @Override
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

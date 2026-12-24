@@ -1,37 +1,43 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class uf0 extends d16 {
-    public static final Pattern e = vx6.m;
-
+import android.graphics.Canvas;
+import java.util.ArrayList;
+public final class uf0 extends xg0 {
     @Override
-    public final bv6 b() {
-        int i = this.d + 1;
-        this.d = i;
-        vx6 vx6Var = this.a;
-        vx6Var.g = i;
-        if (vx6Var.d() == '\n') {
-            j84 j84Var = new j84((byte) 1);
-            this.d++;
-            return j84Var;
-        }
-        if (this.d < this.c.length()) {
-            String str = this.c;
-            int i2 = this.d;
-            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
-                String str2 = this.c;
-                int i3 = this.d;
-                this.a.getClass();
-                z2c z2cVar = new z2c(str2.substring(i3, i3 + 1));
-                this.d++;
-                return z2cVar;
-            }
-        }
-        return e("\\");
+    public float getMinDistance() {
+        return 0.1f;
     }
 
     @Override
-    public final char c() {
-        return '\\';
+    public final void k(android.graphics.Canvas r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uf0.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.n0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.o0 = i;
+            int i2 = this.o0;
+            if (i2 < this.n0) {
+                l(canvas, (am1) arrayList.get(i2));
+                p(canvas, (am1) arrayList.get(this.o0));
+                i = this.o0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                super.onDraw(canvas);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void o(Canvas canvas) {
     }
 }

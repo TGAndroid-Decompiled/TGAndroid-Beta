@@ -1,13 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public abstract class djf {
-    public static SharedPreferences a(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        if (applicationContext != null) {
-            context = applicationContext;
-        }
-        return context.getSharedPreferences("com.google.firebase.messaging", 0);
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+public final class djf implements ServiceConnection {
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
     }
 }

@@ -1,18 +1,15 @@
 package defpackage;
-
-import android.os.SystemClock;
-public abstract class g1e {
-    public static final s0e a;
+public final class g1e {
+    public static final g1e a;
+    public static final g1e[] b;
 
     static {
-        s0e s0eVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            s0eVar = new s0e((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            s0eVar = new s0e((byte) 1);
-        }
-        a = s0eVar;
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new g1e[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    }
+
+    public static g1e[] values() {
+        return (g1e[]) b.clone();
     }
 }

@@ -1,45 +1,199 @@
 package defpackage;
 
-import android.opengl.GLES20;
-import java.io.Serializable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
-public final class hg6 {
-    public int a;
-    public int b;
-    public int c;
-    public Serializable d;
-    public Comparable e = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
-    public Comparable f;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.v;
+public final class hg6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public hg6() {
-        ?? r1 = new int[1];
-        this.d = r1;
-        int m = p4a.m(p4a.n(35633, "attribute vec4 aPosition;\nvarying vec2 vLocal;\nvoid main() {\n    gl_Position = aPosition;\n    vLocal = vec2(aPosition.x, -aPosition.y);\n}\n"), p4a.n(35632, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vLocal;\nuniform sampler2D uRadii;\nuniform float uEdge;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    float r = shapeRadius(uRadii, vLocal);\n    float outside = smoothstep(r - uEdge, r + uEdge, length(vLocal));\n    if (outside <= 0.0) discard;\n    gl_FragColor = vec4(0.0, 0.0, 0.0, outside);\n}\n"));
-        this.a = m;
-        this.b = GLES20.glGetUniformLocation(m, "uRadii");
-        this.c = GLES20.glGetUniformLocation(m, "uEdge");
-        FloatBuffer m2 = y40.m(ByteBuffer.allocateDirect(32));
-        this.f = m2;
-        m2.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
-        GLES20.glGenTextures(1, r1, 0);
-        GLES20.glBindTexture(3553, r1[0]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 10497);
-        GLES20.glTexParameteri(3553, 10243, 33071);
+    public hg6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(float[] fArr) {
-        ByteBuffer byteBuffer = (ByteBuffer) this.e;
-        byteBuffer.position(0);
-        for (int i = 0; i < 512; i++) {
-            int max = Math.max(0, Math.min(65535, Math.round(fArr[i] * 65535.0f)));
-            byteBuffer.put((byte) (max >> 8)).put((byte) (max & 255)).put((byte) 0).put((byte) -1);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((wg6) obj).invalidate();
+                return;
+            case 1:
+                pg6 pg6Var = (pg6) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                Drawable drawable = pg6Var.e;
+                if (drawable != null) {
+                    drawable.setAlpha((int) (bm.V1(pg6Var.f, 1.0f, floatValue) * 255.0f));
+                    pg6Var.h.invalidate();
+                    return;
+                }
+                return;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pg6 pg6Var2 = (pg6) ((xx4) obj).b;
+                Drawable drawable2 = pg6Var2.e;
+                if (drawable2 != null) {
+                    drawable2.setAlpha((int) (bm.V1(1.0f, pg6Var2.f, floatValue2) * 255.0f));
+                    pg6Var2.h.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                ((ck6) obj).w0();
+                return;
+            case 4:
+                ((rm8) obj).L.f0.invalidate();
+                return;
+            case 5:
+                re7 re7Var = (re7) obj;
+                re7Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                re7Var.invalidate();
+                return;
+            case 6:
+                ((dr7) obj).invalidate();
+                return;
+            case 7:
+                fy7 fy7Var = (fy7) obj;
+                fy7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                fy7Var.invalidate();
+                return;
+            case 8:
+                f58 f58Var = (f58) obj;
+                f58Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f58Var.invalidate();
+                return;
+            case 9:
+                v58 v58Var = (v58) obj;
+                v58Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v58Var.invalidate();
+                return;
+            case 10:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                passcodeActivity.w.setAlpha(floatValue3);
+                passcodeActivity.w.setTranslationY((1.0f - floatValue3) * bm.M(230.0f) * 0.75f);
+                passcodeActivity.fragmentView.requestLayout();
+                return;
+            case 11:
+                n98 n98Var = ((g98) obj).d;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n98Var.b0 = floatValue4;
+                n98Var.h(floatValue4);
+                return;
+            case 12:
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                TextView[] textViewArr = ((sg8) obj).c;
+                textViewArr[0].setAlpha(floatValue5);
+                float f = 1.0f - floatValue5;
+                textViewArr[0].setTranslationY((-bm.M(4.0f)) * f);
+                textViewArr[1].setAlpha(f);
+                textViewArr[1].setTranslationY(floatValue5 * bm.M(4.0f));
+                return;
+            case 13:
+                ((li8) obj).c();
+                return;
+            case 14:
+                PhotoViewer photoViewer = ((um8) obj).d;
+                photoViewer.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.U1.invalidate();
+                return;
+            case 15:
+                PhotoViewer photoViewer2 = ((um8) obj).d;
+                photoViewer2.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer2.U1.invalidate();
+                return;
+            case 16:
+                ((PhotoViewer) ((wm8) obj).b).U1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
+            case 17:
+                PhotoViewer photoViewer3 = ((v) obj).r;
+                photoViewer3.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer3.I0();
+                return;
+            case 18:
+                ((ln8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 19:
+                qo8 qo8Var = (qo8) obj;
+                qo8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qo8Var.f();
+                return;
+            case 20:
+                bp8 bp8Var = (bp8) obj;
+                bp8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bp8Var.invalidate();
+                return;
+            case 21:
+                so2 so2Var = (so2) obj;
+                so2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                so2Var.invalidate();
+                return;
+            case 22:
+                cv8 cv8Var = (cv8) obj;
+                cv8Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cv8Var.n.invalidate();
+                av8 av8Var = cv8Var.r;
+                if (av8Var != null) {
+                    av8Var.invalidate();
+                    return;
+                }
+                return;
+            case 23:
+                yw8 yw8Var = (yw8) obj;
+                yw8Var.getClass();
+                yw8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yw8Var.e();
+                return;
+            case 24:
+                xw8 xw8Var = (xw8) obj;
+                xw8Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xw8Var.invalidate();
+                return;
+            case 25:
+                byc bycVar = (byc) obj;
+                bycVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M = (bm.q.x - bm.M(36.0f)) - bm.M(52.0f);
+                qy8 qy8Var = bycVar.c;
+                qy8Var.getLayoutParams().width = bm.M(52.0f) + ((int) (M * bycVar.F));
+                qy8Var.requestLayout();
+                return;
+            case 26:
+                ProfileActivity profileActivity = ((o09) obj).l2;
+                RectF rectF = ProfileActivity.g7;
+                profileActivity.W3();
+                return;
+            case 27:
+                ((r09) obj).G.a.invalidate();
+                return;
+            case 28:
+                p29 p29Var = (p29) obj;
+                float[] fArr = p29Var.n;
+                float animatedFraction = valueAnimator.getAnimatedFraction();
+                p29Var.G = animatedFraction;
+                p29Var.e(true, bm.W1(animatedFraction, fArr));
+                return;
+            default:
+                q29 q29Var = (q29) obj;
+                float W1 = bm.W1(valueAnimator.getAnimatedFraction(), q29Var.e);
+                ProfileActivity profileActivity2 = q29Var.n;
+                kxa kxaVar = profileActivity2.U0;
+                if (kxaVar != null && !profileActivity2.q2) {
+                    float f2 = 1.0f - W1;
+                    kxaVar.setScaleX(f2);
+                    profileActivity2.U0.setScaleY(f2);
+                    profileActivity2.U0.setAlpha(f2);
+                }
+                q29Var.setScaleX(W1);
+                q29Var.setScaleY(W1);
+                q29Var.setAlpha(W1);
+                return;
         }
-        byteBuffer.position(0);
-        GLES20.glBindTexture(3553, ((int[]) this.d)[0]);
-        GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.e);
     }
 }

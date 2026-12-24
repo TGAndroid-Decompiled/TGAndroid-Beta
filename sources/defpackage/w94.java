@@ -1,20 +1,24 @@
 package defpackage;
+public final class w94 {
+    public final f77 a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final byte i;
 
-import java.util.regex.Pattern;
-public final class w94 extends d16 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-
-    @Override
-    public final bv6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(ht5.a(a));
-        }
-        return null;
-    }
-
-    @Override
-    public final char c() {
-        return '&';
+    public w94(f77 f77Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = f77Var;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.g = z4;
+        this.h = z5;
+        this.i = i;
     }
 }

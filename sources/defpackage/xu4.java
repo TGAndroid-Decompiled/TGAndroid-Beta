@@ -1,27 +1,28 @@
 package defpackage;
-public final class xu4 extends u2 {
-    public final byte d = 1;
-    public final Iterable e;
+public final class xu4 {
+    public int a;
+    public et4 b;
+    public boolean c = false;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public da6 h;
+    public da6 i;
 
-    public xu4(uz5 uz5Var, int i) {
-        super(uz5Var.size(), i);
-        this.e = uz5Var;
+    public xu4(int i, et4 et4Var) {
+        this.a = i;
+        this.b = et4Var;
+        da6 da6Var = da6.e;
+        this.h = da6Var;
+        this.i = da6Var;
     }
 
-    @Override
-    public final Object a(int i) {
-        byte b = this.d;
-        Iterable iterable = this.e;
-        switch (b) {
-            case 0:
-                return ((yu4) iterable).a[i].iterator();
-            default:
-                return ((uz5) iterable).get(i);
-        }
-    }
-
-    public xu4(yu4 yu4Var, int i) {
-        super(i, 0);
-        this.e = yu4Var;
+    public xu4(int i, et4 et4Var, int i2) {
+        this.a = i;
+        this.b = et4Var;
+        da6 da6Var = da6.e;
+        this.h = da6Var;
+        this.i = da6Var;
     }
 }

@@ -1,8 +1,15 @@
 package defpackage;
+public final class kb4 {
+    public final int a;
+    public final long b;
 
-import java.io.Closeable;
-public abstract class kb4 extends l13 implements Closeable, AutoCloseable {
-    static {
-        l13.b.getClass();
+    public kb4(long j, int i, long j2) {
+        this.a = i;
+        this.b = j2;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return (int) (j ^ (j >>> 32));
     }
 }

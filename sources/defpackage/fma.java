@@ -1,37 +1,51 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_update;
-public final class fma implements Runnable {
-    public final byte a;
-    public final noa b;
-    public final TL_update.TL_updateNewChannelMessage c;
-    public final long d;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public final class fma implements Application.ActivityLifecycleCallbacks {
+    public final cva a;
 
-    public fma(noa noaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
-        this.a = b;
-        this.b = noaVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
+    public fma(cva cvaVar) {
+        cvaVar.getClass();
+        this.a = cvaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        noa noaVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                noaVar.getMessagesStorage().i2(-j, arrayList, true, -1, 0, false, null);
-                return;
-            default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                noaVar.getMessagesStorage().i2(-j, arrayList2, true, -1, 0, false, null);
-                return;
-        }
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

@@ -1,187 +1,43 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import j$.util.Objects;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-public final class dy5 {
-    public final py5 A;
-    public Runnable b;
-    public boolean c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public dfa h;
-    public qy5 i;
-    public Object j;
-    public long k;
-    public byte l;
-    public int m;
-    public int n;
-    public int o;
-    public File p;
-    public File q;
-    public File r;
-    public cy5 s;
-    public ky5 t;
-    public ey5 u;
-    public boolean a = true;
-    public final ArrayList v = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public final ArrayList x = new ArrayList();
-    public final ArrayList y = new ArrayList();
-    public final ArrayList z = new ArrayList();
+import java.math.RoundingMode;
+public abstract class dy5 {
+    public static final int[] a;
 
-    public dy5(py5 py5Var) {
-        this.A = py5Var;
-    }
-
-    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
-        ArrayList arrayList = this.v;
-        int indexOf = arrayList.indexOf(imageReceiver);
-        ArrayList arrayList2 = this.w;
-        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).U, str)) {
-            arrayList2.set(indexOf, Integer.valueOf(i2));
-            return;
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        arrayList.add(imageReceiver);
-        arrayList2.add(Integer.valueOf(i2));
-        this.x.add(str);
-        this.y.add(str2);
-        this.z.add(Integer.valueOf(i));
-        this.A.k.put(imageReceiver.z(i), this);
-    }
-
-    public final void b(ImageReceiver imageReceiver) {
-        ArrayList arrayList;
-        int i = this.m;
-        int i2 = 0;
-        while (true) {
-            int size = this.v.size();
-            arrayList = this.v;
-            if (i2 >= size) {
-                break;
-            }
-            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
-            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
-                this.v.remove(i2);
-                this.w.remove(i2);
-                this.x.remove(i2);
-                this.y.remove(i2);
-                i = ((Integer) this.z.remove(i2)).intValue();
-                if (imageReceiver2 != null) {
-                    this.A.k.remove(imageReceiver2.z(i));
-                }
-                i2--;
-            }
-            i2++;
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        if (arrayList.isEmpty()) {
-            if (this.i != null && !this.A.w.containsKey(this.d)) {
-                qy5 qy5Var = this.i;
-                if (qy5Var.f != null) {
-                    kj4.H(this.o).e(null, null, null, this.i.f, this.g, null);
-                } else if (qy5Var.i != null) {
-                    kj4.H(this.o).g(this.i.i);
-                } else if (qy5Var.h != null) {
-                    kj4.H(this.o).e(null, this.i.h, null, null, null, null);
-                } else if (qy5Var.v != null) {
-                    kj4.H(this.o).e(null, null, this.i.v, null, null, null);
-                }
-            }
-            ey5 ey5Var = this.u;
-            if (ey5Var != null) {
-                py5 py5Var = this.A;
-                if (i == 1) {
-                    py5Var.q.a(ey5Var);
-                } else {
-                    ((lu3) py5Var.p.b).remove(ey5Var);
-                    o03 o03Var = this.A.p;
-                    Runnable runnable = this.b;
-                    if (runnable == null) {
-                        o03Var.getClass();
-                    } else {
-                        ((lu3) o03Var.b).remove(runnable);
-                    }
-                }
-                ey5 ey5Var2 = this.u;
-                synchronized (ey5Var2.b) {
-                    try {
-                        ey5Var2.d = true;
-                        Thread thread = ey5Var2.a;
-                        if (thread != null) {
-                            thread.interrupt();
-                        }
-                    } catch (Exception unused) {
-                    }
-                }
-                this.u = null;
-            }
-            ky5 ky5Var = this.t;
-            if (ky5Var != null) {
-                this.A.n.remove(ky5Var);
-                this.t.cancel(true);
-                this.t = null;
-            }
-            cy5 cy5Var = this.s;
-            if (cy5Var != null) {
-                this.A.o.remove(cy5Var);
-                this.s.cancel(true);
-                this.s = null;
-            }
-            String str = this.e;
-            if (str != null) {
-                this.A.g.remove(str);
-            }
-            String str2 = this.e;
-            if (str2 != null) {
-                this.A.h.remove(str2);
-            }
-            String str3 = this.d;
-            if (str3 != null) {
-                this.A.i.remove(str3);
-                this.A.j.remove(py5.j(this.d));
-            }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-    }
-
-    public final void c(Drawable drawable, String str) {
-        dy5 dy5Var;
-        py5 py5Var;
-        ArrayList arrayList = this.w;
-        ArrayList arrayList2 = this.v;
-        if (drawable != null) {
-            dy5Var = this;
-            cm.f3(new q65(dy5Var, drawable, new ArrayList(arrayList2), new ArrayList(arrayList), str, (byte) 8));
-        } else {
-            dy5Var = this;
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
         }
-        int i = 0;
-        while (true) {
-            int size = arrayList2.size();
-            py5Var = dy5Var.A;
-            if (i >= size) {
-                break;
-            }
-            py5Var.k.remove(((ImageReceiver) arrayList2.get(i)).z(dy5Var.m));
-            i++;
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
         }
-        arrayList2.clear();
-        arrayList.clear();
-        String str2 = dy5Var.e;
-        if (str2 != null) {
-            py5Var.g.remove(str2);
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
         }
-        String str3 = dy5Var.e;
-        if (str3 != null) {
-            py5Var.h.remove(str3);
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
         }
-        String str4 = dy5Var.d;
-        if (str4 != null) {
-            py5Var.i.remove(str4);
-            py5Var.j.remove(py5.j(dy5Var.d));
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
         }
     }
 }

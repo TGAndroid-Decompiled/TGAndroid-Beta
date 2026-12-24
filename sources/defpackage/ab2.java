@@ -1,50 +1,45 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class ab2 implements t80 {
-    public final o8[] a;
-    public final db2 b;
+import org.telegram.tlgen.TLMethod_photos_updateProfilePhoto;
+public final class ab2 extends kn8 {
+    public final eb2 a;
 
-    public ab2(db2 db2Var, o8[] o8VarArr) {
-        this.b = db2Var;
-        this.a = o8VarArr;
+    public ab2(eb2 eb2Var) {
+        this.a = eb2Var;
     }
 
     @Override
-    public final void dismiss() {
-        o8 o8Var = this.a[0];
-        if (o8Var != null) {
-            o8Var.dismiss();
+    public final void F() {
+        this.a.e.getImageReceiver().t0(true, true);
+    }
+
+    @Override
+    public final defpackage.rn8 M(defpackage.fc7 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ab2.M(fc7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):rn8");
+    }
+
+    @Override
+    public final boolean N() {
+        eb2 eb2Var = this.a;
+        long j = eb2Var.D0;
+        if (j == 0) {
+            return true;
         }
+        TLMethod_photos_updateProfilePhoto tLMethod_photos_updateProfilePhoto = new TLMethod_photos_updateProfilePhoto();
+        tLMethod_photos_updateProfilePhoto.bot = eb2Var.getMessagesController().q1(j);
+        tLMethod_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
+        eb2Var.getConnectionsManager().sendRequest(tLMethod_photos_updateProfilePhoto, new tf(this, (byte) 12));
+        return false;
     }
 
     @Override
-    public final void e(int i, int i2) {
-        int i3;
-        zw1 zw1Var = this.b.K;
-        if (zw1Var != null) {
-            zw1Var.getMessagesController().W4(i, zw1Var.a());
-            TLRPC.ChatFull chatFull = zw1Var.v8;
-            TLRPC.UserFull userFull = zw1Var.w8;
-            if (userFull != null || chatFull != null) {
-                zw1Var.o6();
-                UndoView undoView = zw1Var.Q3;
-                if (undoView != null) {
-                    long a = zw1Var.a();
-                    TLRPC.User j = zw1Var.j();
-                    if (userFull != null) {
-                        i3 = userFull.ttl_period;
-                    } else {
-                        i3 = chatFull.ttl_period;
-                    }
-                    undoView.k(a, i2, j, Integer.valueOf(i3), null, null);
-                }
-            }
-        }
+    public final void g(String str, String str2, boolean z) {
+        this.a.s.p(str, str2, z);
     }
 
     @Override
-    public final void j() {
+    public final int x() {
+        return 1;
     }
 }

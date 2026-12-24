@@ -1,30 +1,42 @@
 package defpackage;
-public final class p11 {
-    public final byte a = 1;
-    public int b;
-    public long c;
-    public int d;
 
-    public p11(long j, int i, int i2) {
-        this.c = j;
+import android.content.DialogInterface;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+public final class p11 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+
+    public p11(int i, byte b) {
+        this.a = b;
         this.b = i;
-        this.d = i2;
     }
 
-    public final String toString() {
-        switch (this.a) {
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
             case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return cyb.h(sb, this.d, "}");
+                ConnectionsManager.getInstance(znc.t0).cancelRequest(i, true);
+                return;
             default:
-                return super.toString();
+                wi6 D0 = wi6.D0();
+                if (i != 0) {
+                    Iterator it = D0.T.entrySet().iterator();
+                    while (it.hasNext()) {
+                        si6 si6Var = (si6) ((Map.Entry) it.next()).getValue();
+                        if (si6Var.c == i) {
+                            ConnectionsManager.getInstance(si6Var.d).cancelRequest(i, true);
+                            it.remove();
+                            si6Var.a();
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
         }
-    }
-
-    public p11() {
     }
 }

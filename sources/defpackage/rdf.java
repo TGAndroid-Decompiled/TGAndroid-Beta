@@ -1,50 +1,15 @@
 package defpackage;
-public final class rdf implements fkf {
-    public static final rdf b = new rdf((byte) 0);
-    public final byte a;
 
-    public rdf(byte b2) {
-        this.a = b2;
-    }
-
-    @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return odf.class.isAssignableFrom(cls);
-            default:
-                return false;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+public abstract class rdf {
+    public static ArrayList a(s1c s1cVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, s1cVar, i));
         }
-    }
-
-    @Override
-    public final smf zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!odf.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (smf) odf.f(cls.asSubclass(odf.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+        return arrayList;
     }
 }

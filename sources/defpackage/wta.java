@@ -1,176 +1,302 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.a;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public abstract class wta {
-    public static void a(int i, long j, vv0 vv0Var) {
-        TLRPC.User X1 = ep7.s1(i).X1(Long.valueOf(j));
-        TLRPC.UserFull Y1 = ep7.s1(i).Y1(j);
-        if (Y1 == null) {
-            ep7.s1(i).f3(X1, 0, true, new l81(vv0Var, i, X1, (byte) 4));
-        } else {
-            b(i, X1, Y1, vv0Var);
-        }
+import org.telegram.tlgen.TLMethod_messages_search;
+public final class wta extends ai9 {
+    public int F;
+    public final kua H;
+    public final Context c;
+    public final int d;
+    public boolean r;
+    public String x;
+    public vf9 y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public boolean s = false;
+    public int w = 0;
+    public int E = -1;
+    public final jha G = new jha(this, (byte) 11);
+
+    public wta(kua kuaVar, Context context) {
+        this.H = kuaVar;
+        this.c = context;
+        this.d = kuaVar.h1.getCurrentAccount();
+        C(true);
     }
 
-    public static void b(final int i, final TLRPC.User user, final TLRPC.UserFull userFull, final vv0 vv0Var) {
-        if (userFull.bot_can_manage_emoji_status) {
-            vv0Var.a(Boolean.FALSE, "allowed");
-            return;
-        }
-        Context X = cm.X(LaunchActivity.L1);
-        if (X == null) {
-            X = a.b;
-        }
-        final Context context = X;
-        TLRPC.User f = ztc.h(i).f();
-        final boolean[] zArr = new boolean[1];
-        final boolean[] zArr2 = new boolean[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
-        vta vtaVar = new vta(f);
-        int i2 = j6c.F5;
-        int v0 = j6c.v0(null, i2, false);
-        ee eeVar = alertDialog$Builder.a;
-        eeVar.f0 = vtaVar;
-        eeVar.g0 = v0;
-        eeVar.h0 = -1;
-        alertDialog$Builder.m(i2, null);
-        alertDialog$Builder.a.X = cm.V2(on6.a0(null, null, 2131753075, muc.r(user), muc.r(user)));
-        alertDialog$Builder.j(on6.M0(2131753077, null), new wd() {
-            @Override
-            public final void p(ee eeVar2, int i3) {
-                int i4 = i;
-                boolean p = ztc.h(i4).p();
-                boolean[] zArr3 = zArr2;
-                boolean[] zArr4 = zArr;
-                vv0 vv0Var2 = vv0Var;
-                if (!p) {
-                    new m09(new e(null), 12, false).show();
-                    if (!zArr3[0] && !zArr4[0]) {
-                        zArr4[0] = true;
-                        vv0Var2.a(Boolean.TRUE, "cancelled");
-                        return;
-                    }
+    @Override
+    public final boolean D(cj9 cj9Var) {
+        return true;
+    }
+
+    public final void E(vf9 vf9Var, String str) {
+        long j;
+        String str2;
+        if (TextUtils.equals(str, this.x)) {
+            vf9 vf9Var2 = this.y;
+            if (vf9Var2 == null) {
+                if (vf9Var == null) {
                     return;
                 }
-                zArr3[0] = true;
-                TLRPC.User user2 = user;
-                wta.e(context, i4, user2.id);
-                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
-                toggleuseremojistatuspermission.bot = ep7.s1(i4).q1(user2);
-                toggleuseremojistatuspermission.enabled = true;
-                ConnectionsManager.getInstance(i4).sendRequest(toggleuseremojistatuspermission, new nh8(zArr4, vv0Var2, userFull, (byte) 18));
-            }
-        });
-        alertDialog$Builder.g(on6.M0(2131753076, null), null);
-        ee eeVar2 = alertDialog$Builder.a;
-        eeVar2.show();
-        eeVar2.setOnDismissListener(new j43(zArr2, zArr, context, i, user, vv0Var));
-    }
-
-    public static void c() {
-        Context context = a.b;
-        if (context != null) {
-            for (int i = 0; i < 4; i++) {
-                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
+            } else if (vf9Var2.equals(vf9Var)) {
+                return;
             }
         }
-    }
-
-    public static boolean d(Activity activity, int i, long j) {
-        if (activity == null) {
-            return false;
+        this.x = str;
+        this.y = vf9Var;
+        int i = this.E;
+        int i2 = this.d;
+        if (i >= 0) {
+            ConnectionsManager.getInstance(i2).cancelRequest(this.E, true);
+            this.E = -1;
         }
-        return ny6.w("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
+        this.n.clear();
+        this.h.clear();
+        this.f.clear();
+        int i3 = 0;
+        this.w = 0;
+        this.s = false;
+        this.r = true;
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        if (this.y == null) {
+            h4a H1 = pk7.u1(i2).H1();
+            int i4 = H1.a;
+            ArrayList arrayList2 = H1.j;
+            ArrayList arrayList3 = new ArrayList();
+            if (!TextUtils.isEmpty(str)) {
+                String M3 = bm.M3(str.toLowerCase());
+                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                    g4a g4aVar = (g4a) arrayList2.get(i5);
+                    long j2 = g4aVar.a;
+                    String str3 = null;
+                    if (j2 == 2666000) {
+                        str2 = wi6.M0(2131754237, null);
+                    } else if (j2 == znc.h(i4).e()) {
+                        str2 = wi6.M0(2131747965, null);
+                        str3 = wi6.M0(2131745491, null);
+                    } else if (g4aVar.a >= 0) {
+                        str2 = moc.r(pk7.u1(i4).Z1(Long.valueOf(g4aVar.a)));
+                    } else {
+                        TLRPC.Chat M0 = pk7.u1(i4).M0(Long.valueOf(-g4aVar.a));
+                        if (M0 != null) {
+                            str2 = M0.title;
+                        } else {
+                            str2 = "";
+                        }
+                    }
+                    if (str2 != null) {
+                        String M32 = bm.M3(str2.toLowerCase());
+                        if (!M32.startsWith(M3) && !M32.contains(" ".concat(M3))) {
+                            if (str3 != null) {
+                                String M33 = bm.M3(str3.toLowerCase());
+                                if (M33.startsWith(M3) || M33.contains(" ".concat(M3))) {
+                                    arrayList3.add(g4aVar);
+                                }
+                            }
+                        } else {
+                            arrayList3.add(g4aVar);
+                        }
+                    }
+                }
+            }
+            arrayList.addAll(arrayList3);
+        }
+        while (true) {
+            gta[] gtaVarArr = this.H.V;
+            if (i3 >= gtaVarArr.length) {
+                break;
+            }
+            gta gtaVar = gtaVarArr[i3];
+            if (gtaVar.y == 11) {
+                gtaVar.r.e(true, true);
+            }
+            i3++;
+        }
+        if (this.y == null) {
+            f();
+        }
+        jha jhaVar = this.G;
+        bm.r(jhaVar);
+        if (this.y != null) {
+            j = 60;
+        } else {
+            j = 600;
+        }
+        bm.h3(jhaVar, j);
     }
 
-    public static void e(Context context, int i, long j) {
-        if (context == null) {
+    public final void F() {
+        if (TextUtils.isEmpty(this.x) && this.y == null) {
+            this.r = false;
             return;
         }
-        SharedPreferences.Editor edit = context.getSharedPreferences("botemojistatus_" + i, 0).edit();
-        edit.putBoolean("requested_" + j, true).apply();
-    }
-
-    public static void f(final int i, final TLRPC.User user, long j, final int i2, final vv0 vv0Var) {
-        TLRPC.Document e = rm.e(i, j);
-        if (e != null) {
-            g(i, user, e, i2, new ota(vv0Var, e, (byte) 1));
-        } else {
-            rm.g(i).b(j, new om() {
-                @Override
-                public final void a(TLRPC.Document document) {
-                    cm.f3(new g11(i, user, document, i2, vv0Var));
-                }
-            });
+        TLMethod_messages_search tLMethod_messages_search = new TLMethod_messages_search();
+        int i = this.d;
+        tLMethod_messages_search.peer = pk7.u1(i).l1(znc.h(i).e());
+        tLMethod_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        tLMethod_messages_search.q = this.x;
+        vf9 vf9Var = this.y;
+        if (vf9Var != null) {
+            tLMethod_messages_search.flags |= 8;
+            tLMethod_messages_search.saved_reaction.add(vf9Var.g());
         }
-    }
-
-    public static void g(int i, TLRPC.User user, TLRPC.Document document, int i2, yvc yvcVar) {
-        SpannableStringBuilder V2;
-        if (document instanceof TLRPC.TL_documentEmpty) {
-            yvcVar.a("SUGGESTED_EMOJI_INVALID");
+        ArrayList arrayList = this.h;
+        if (arrayList.size() > 0) {
+            tLMethod_messages_search.offset_id = ((fc7) o40.h(1, arrayList)).i1();
+        }
+        tLMethod_messages_search.limit = 10;
+        this.s = false;
+        int i2 = this.F + 1;
+        this.F = i2;
+        b29 b29Var = new b29(this, i2, tLMethod_messages_search, (byte) 12);
+        if (this.y != null) {
+            en7 a0 = en7.a0(i);
+            a0.a.b(new qm7(a0, this.x, 0L, this.y.g(), 100, this.n.size(), false, new s85(this, b29Var, (byte) 2)));
             return;
         }
-        Context X = cm.X(LaunchActivity.L1);
-        if (X == null) {
-            X = a.b;
+        b29Var.run();
+    }
+
+    public final void G(boolean z) {
+        ArrayList arrayList;
+        CharSequence a0;
+        CharSequence charSequence;
+        gta[] gtaVarArr = this.H.V;
+        ArrayList arrayList2 = this.f;
+        arrayList2.clear();
+        HashSet hashSet = new HashSet();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList3 = this.h;
+            if (i >= arrayList3.size()) {
+                break;
+            }
+            fc7 fc7Var = (fc7) arrayList3.get(i);
+            if (fc7Var != null && !hashSet.contains(Integer.valueOf(fc7Var.i1()))) {
+                hashSet.add(Integer.valueOf(fc7Var.i1()));
+                arrayList2.add(fc7Var);
+            }
+            i++;
         }
-        ConnectionsManager.getInstance(i).getCurrentTime();
-        TLRPC.User f = ztc.h(i).f();
-        boolean[] zArr = new boolean[1];
-        boolean[] zArr2 = new boolean[1];
-        if (i2 > 0) {
-            int i3 = i2 / 86400;
-            int i4 = i2 - (86400 * i3);
-            int i5 = i4 / 3600;
-            int round = Math.round((i4 - (i5 * 3600)) / 60.0f);
-            StringBuilder sb = new StringBuilder();
-            if (i3 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(on6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
+        int i2 = 0;
+        while (true) {
+            arrayList = this.n;
+            if (i2 >= arrayList.size()) {
+                break;
             }
-            if (i5 > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(on6.G(i5, "BotEmojiStatusSetRequestForHour", new Object[0]));
+            fc7 fc7Var2 = (fc7) arrayList.get(i2);
+            if (fc7Var2 != null && !hashSet.contains(Integer.valueOf(fc7Var2.i1()))) {
+                hashSet.add(Integer.valueOf(fc7Var2.i1()));
+                arrayList2.add(fc7Var2);
             }
-            if (round > 0) {
-                if (sb.length() > 0) {
-                    sb.append(" ");
-                }
-                sb.append(on6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
-            }
-            V2 = cm.V2(on6.a0(null, null, 2131753072, muc.r(user), sb));
-        } else {
-            V2 = cm.V2(on6.a0(null, null, 2131753073, muc.r(user)));
+            i2++;
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
-        vta vtaVar = new vta(f, document);
-        int i6 = j6c.F5;
-        int v0 = j6c.v0(null, i6, false);
-        ee eeVar = alertDialog$Builder.a;
-        eeVar.f0 = vtaVar;
-        eeVar.g0 = v0;
-        eeVar.h0 = -1;
-        alertDialog$Builder.m(i6, null);
-        alertDialog$Builder.a.X = V2;
-        alertDialog$Builder.j(on6.M0(2131753078, null), new qo0(i, zArr2, document, i2, zArr, yvcVar));
-        alertDialog$Builder.g(on6.M0(2131752564, null), null);
-        ee eeVar2 = alertDialog$Builder.a;
-        eeVar2.show();
-        eeVar2.setOnDismissListener(new yf(zArr2, zArr, yvcVar, (byte) 7));
+        if (!z || !arrayList.isEmpty()) {
+            for (int i3 = 0; i3 < gtaVarArr.length; i3++) {
+                if (gtaVarArr[i3].y == 11 && arrayList2.isEmpty() && this.e.isEmpty()) {
+                    j1b j1bVar = gtaVarArr[i3].r.d;
+                    if (this.y != null && TextUtils.isEmpty(this.x)) {
+                        String M0 = wi6.M0(2131747761, null);
+                        vf9 vf9Var = this.y;
+                        Paint.FontMetricsInt fontMetricsInt = gtaVarArr[i3].r.d.getPaint().getFontMetricsInt();
+                        if (!TextUtils.isEmpty(vf9Var.f)) {
+                            charSequence = vf9Var.f;
+                        } else {
+                            SpannableString spannableString = new SpannableString("😀");
+                            spannableString.setSpan(new bn(vf9Var.g, fontMetricsInt), 0, spannableString.length(), 17);
+                            charSequence = spannableString;
+                        }
+                        a0 = bm.K2(M0, charSequence, "%s");
+                    } else {
+                        a0 = wi6.a0(null, null, 2131747763, this.x);
+                    }
+                    j1bVar.setText(a0);
+                    gtaVarArr[i3].r.f.setVisibility(8);
+                    gtaVarArr[i3].r.e(false, true);
+                }
+            }
+        }
+        f();
+    }
+
+    @Override
+    public final int b() {
+        return this.f.size() + this.e.size();
+    }
+
+    @Override
+    public final long c(int i) {
+        int hash;
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                hash = Objects.hash(1, Long.valueOf(((g4a) arrayList.get(i)).a));
+            } else {
+                i -= arrayList.size();
+                ArrayList arrayList2 = this.f;
+                if (i < arrayList2.size()) {
+                    hash = Objects.hash(2, Long.valueOf(((fc7) arrayList2.get(i)).T1()), Integer.valueOf(((fc7) arrayList2.get(i)).i1()));
+                }
+            }
+            return hash;
+        }
+        return i;
+    }
+
+    @Override
+    public final int d(int i) {
+        return 23;
+    }
+
+    @Override
+    public final void t(cj9 cj9Var, int i) {
+        boolean z;
+        if (i >= 0) {
+            View view = cj9Var.a;
+            if (view instanceof ii3) {
+                ii3 ii3Var = (ii3) view;
+                if (i + 1 < b()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                ii3Var.s2 = z;
+                ArrayList arrayList = this.e;
+                if (i < arrayList.size()) {
+                    g4a g4aVar = (g4a) arrayList.get(i);
+                    ii3Var.c0(g4aVar.a, g4aVar.d, g4aVar.c(), false, false);
+                    return;
+                }
+                int size = i - arrayList.size();
+                ArrayList arrayList2 = this.f;
+                if (size < arrayList2.size()) {
+                    fc7 fc7Var = (fc7) arrayList2.get(size);
+                    ii3Var.c0(fc7Var.T1(), fc7Var, fc7Var.k.date, false, false);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        kua kuaVar = this.H;
+        go3 go3Var = new go3(null, this.c, true, kuaVar.h1.getCurrentAccount(), kuaVar.r1);
+        go3Var.setDialogCellDelegate(kuaVar);
+        go3Var.r0 = true;
+        r1c.h(p0c.X5, kuaVar.r1, go3Var);
+        return new cj9(go3Var);
     }
 }

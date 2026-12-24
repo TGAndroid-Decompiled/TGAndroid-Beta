@@ -1,6 +1,23 @@
 package defpackage;
 
-import android.location.Location;
-public interface tu5 {
-    void onLocationChanged(Location location);
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tu5 {
+    public final TLObject a;
+    public TLRPC.User b;
+    public final byte c;
+    public final boolean d;
+    public boolean e;
+
+    public tu5(int i, TLObject tLObject) {
+        boolean z;
+        this.a = tLObject;
+        this.c = i;
+        if ((tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
+    }
 }

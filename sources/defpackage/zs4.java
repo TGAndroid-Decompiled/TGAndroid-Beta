@@ -1,74 +1,69 @@
 package defpackage;
 
-import android.util.DisplayMetrics;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class zs4 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public float b;
-    public final bt4 c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class zs4 extends FrameLayout implements h0c {
+    public final k0c a;
+    public final ImageView b;
+    public final TextView c;
+    public int d;
+    public boolean e;
 
-    public zs4(bt4 bt4Var) {
-        this.c = bt4Var;
+    public zs4(Context context, k0c k0cVar) {
+        super(context);
+        this.a = k0cVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131232071);
+        addView(imageView, n6f.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setText(wi6.M0(2131751122, null));
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(bm.o());
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, n6f.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
+        updateColors();
+    }
+
+    public final int a(float f) {
+        return fp2.p(p0c.u0(p0c.Fl, this.a), (int) (f * 255.0f));
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.Fl));
+    }
+
+    public void setOnBackClickListener(View.OnClickListener onClickListener) {
+        this.b.setOnClickListener(onClickListener);
     }
 
     @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        DisplayMetrics displayMetrics;
-        float f3;
-        bt4 bt4Var = this.c;
-        if (bt4Var.f && !bt4Var.n) {
-            k7b k7bVar = bt4Var.c.m;
-            if ((f / 7.0f) + ((float) k7bVar.i) >= bt4Var.getWidth() / 2.0f) {
-                displayMetrics = bt4Var.getResources().getDisplayMetrics();
-                f3 = 2.1474836E9f;
-            } else {
-                displayMetrics = bt4Var.getResources().getDisplayMetrics();
-                f3 = -2.1474836E9f;
-            }
-            k7bVar.i = bt4.a(displayMetrics, f3);
-            bt4Var.d.m.i = bt4.b(bt4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) bt4Var.d.m.i));
-            bt4Var.c.h();
-            bt4Var.d.h();
-            bt4Var.h = true;
-            return true;
+    public final void updateColors() {
+        this.c.setTextColor(a(0.6f));
+        int a = a(1.0f);
+        if (this.e && a == this.d) {
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        bt4 bt4Var = this.c;
-        int i = bt4Var.J;
-        if (!bt4Var.n) {
-            cm.r(bt4Var.r);
+        this.e = true;
+        this.d = a;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
+        ImageView imageView = this.b;
+        imageView.setColorFilter(porterDuffColorFilter);
+        if (imageView.getBackground() != null) {
+            p0c.F1(imageView.getBackground(), a(0.1f), true);
+        } else {
+            imageView.setBackground(p0c.d0(a(0.1f), 1, -1));
         }
-        if (!bt4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
-            this.a = (float) bt4Var.c.m.i;
-            this.b = (float) bt4Var.d.m.i;
-            bt4Var.f = true;
-        }
-        if (bt4Var.f && !bt4Var.n) {
-            bt4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            bt4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            bt4Var.c.h();
-            bt4Var.d.h();
-        }
-        return bt4Var.f;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        bt4 bt4Var = this.c;
-        if (!bt4Var.n && !bt4Var.s) {
-            bt4Var.c(true);
-            return true;
-        }
-        return false;
     }
 }

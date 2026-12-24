@@ -1,103 +1,99 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class gr6 implements Runnable {
-    public final byte a = 1;
-    public final kr6 b;
-    public final TLRPC.TL_error c;
-    public final String d;
-    public final String e;
-    public final TLObject f;
+public final class gr6 extends hxe {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public final SparseIntArray h = new SparseIntArray();
+    public final SparseIntArray i = new SparseIntArray();
+    public final ArrayList j = new ArrayList();
+    public final ArrayList k = new ArrayList();
+    public final or6 l;
 
-    public gr6(kr6 kr6Var, TLRPC.TL_error tL_error, String str, String str2, TLObject tLObject) {
-        this.b = kr6Var;
-        this.c = tL_error;
-        this.d = str;
-        this.e = str2;
-        this.f = tLObject;
+    public gr6(or6 or6Var) {
+        this.l = or6Var;
     }
 
-    @Override
-    public final void run() {
-        String G;
-        int i;
-        byte b = this.a;
-        TLObject tLObject = this.f;
-        String str = this.e;
-        String str2 = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        kr6 kr6Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    kr6Var.s = password;
-                    TwoStepVerificationActivity.m0(password);
-                    kr6Var.n(str2, str);
-                    return;
-                }
-                return;
-            default:
-                ut6 ut6Var = kr6Var.K;
-                if (tL_error != null && ("SRP_ID_INVALID".equals(tL_error.text) || "NEW_SALT_INVALID".equals(tL_error.text))) {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    i = ((e) ut6Var).currentAccount;
-                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new jr6(kr6Var, str2, str, (byte) 1), 8);
-                    return;
-                }
-                ut6Var.G1(false, true);
-                if (tLObject instanceof TLRPC.auth_Authorization) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ut6Var.getParentActivity());
-                    alertDialog$Builder.j(on6.M0(2131751730, null), new p34(kr6Var, tLObject, (byte) 26));
-                    boolean isEmpty = TextUtils.isEmpty(str2);
-                    ee eeVar = alertDialog$Builder.a;
-                    if (isEmpty) {
-                        eeVar.X = on6.M0(2131742218, null);
-                    } else {
-                        eeVar.X = on6.M0(2131742223, null);
-                    }
-                    eeVar.V = on6.M0(2131743453, null);
-                    Dialog showDialog = ut6Var.showDialog(eeVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        return;
-                    }
-                    return;
-                } else if (tL_error != null) {
-                    kr6Var.x = false;
-                    if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                        int intValue = Utilities.z(tL_error.text).intValue();
-                        if (intValue < 60) {
-                            G = on6.G(intValue, "Seconds", new Object[0]);
-                        } else {
-                            G = on6.G(intValue / 60, "Minutes", new Object[0]);
-                        }
-                        ut6Var.H1(on6.M0(2131745674, null), on6.a0("FloodWaitTime", null, 2131750640, G));
-                        return;
-                    }
-                    ut6Var.H1(on6.M0(2131745674, null), tL_error.text);
-                    return;
-                } else {
-                    return;
-                }
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
     }
 
-    public gr6(kr6 kr6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str, String str2) {
-        this.b = kr6Var;
-        this.c = tL_error;
-        this.f = tLObject;
-        this.d = str;
-        this.e = str2;
+    @Override
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported2;
+        int i5 = this.b;
+        or6 or6Var = this.l;
+        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = or6Var.E) && i2 < or6Var.F) || (i2 >= or6Var.I && i2 < or6Var.J))) {
+            if (i2 >= i4 && i2 < or6Var.F) {
+                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) or6Var.j0.get(i2 - i4);
+            } else {
+                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) or6Var.k0.get(i2 - or6Var.I);
+            }
+            int i6 = this.b;
+            if (i >= i6 && i < this.c) {
+                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.j.get(i - i6);
+            } else {
+                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.k.get(i - this.d);
+            }
+            return tL_chatInviteExported2.link.equals(tL_chatInviteExported.link);
+        }
+        int i7 = this.f;
+        if (i >= i7 && i < this.g && i2 >= (i3 = or6Var.V) && i2 < or6Var.W) {
+            if (i - i7 == i2 - i3) {
+                return true;
+            }
+            return false;
+        }
+        int i8 = this.h.get(i, -1);
+        int i9 = this.i.get(i2, -1);
+        if (i8 >= 0 && i8 == i9) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.l.Y;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        sparseIntArray.clear();
+        or6 or6Var = this.l;
+        f(1, or6Var.r, sparseIntArray);
+        f(2, or6Var.s, sparseIntArray);
+        f(3, or6Var.w, sparseIntArray);
+        f(4, or6Var.x, sparseIntArray);
+        f(5, or6Var.y, sparseIntArray);
+        f(6, or6Var.M, sparseIntArray);
+        f(7, or6Var.O, sparseIntArray);
+        f(8, or6Var.P, sparseIntArray);
+        f(9, or6Var.R, sparseIntArray);
+        f(10, or6Var.S, sparseIntArray);
+        f(11, or6Var.T, sparseIntArray);
+        f(12, or6Var.Q, sparseIntArray);
+        f(13, or6Var.G, sparseIntArray);
     }
 }

@@ -1,69 +1,74 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadialProgressView;
-public final class d86 extends jz0 {
-    public static final int s1 = 0;
-    public int k1;
-    public final String l1;
-    public final e m1;
-    public final TLRPC.ChatInvite n1;
-    public final TLRPC.Chat o1;
-    public final TextView p1;
-    public final RadialProgressView q1;
-    public d51 r1;
+import android.net.Uri;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
+public final class d86 implements ym7 {
+    public final LaunchActivity a;
+    public final int b;
+    public final om3 c;
+    public final boolean d;
+    public final ArrayList e;
+    public final Uri f;
+    public final de h;
 
-    public d86(android.content.Context r33, org.telegram.tgnet.TLObject r34, java.lang.String r35, org.telegram.ui.ActionBar.e r36, defpackage.f6c r37) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d86.<init>(android.content.Context, org.telegram.tgnet.TLObject, java.lang.String, org.telegram.ui.ActionBar.e, f6c):void");
-    }
-
-    public static CharSequence x0(TextView textView, TLRPC.ChatInvite chatInvite, int i) {
-        String str = chatInvite.participants.get(i).first_name;
-        if (str == null) {
-            str = "";
-        }
-        return TextUtils.ellipsize(str.trim(), textView.getPaint(), cm.M(120.0f), TextUtils.TruncateAt.END);
-    }
-
-    public static void y0(Context context, e eVar, d51 d51Var, boolean z) {
-        String M0;
-        if (context == null) {
-            if (eVar != null) {
-                eVar.getContext();
-                return;
-            }
-            return;
-        }
-        if (d51Var == null) {
-            d51Var = d51.b0(eVar);
-        }
-        t41 t41Var = new t41(context, eVar.getResourceProvider());
-        t41Var.a.f(2131624303, 28, 28, null);
-        t41Var.b.setText(on6.M0(2131745765, null));
-        if (z) {
-            M0 = on6.M0(2131745775, null);
-        } else {
-            M0 = on6.M0(2131745771, null);
-        }
-        t41Var.c.setText(M0);
-        d51Var.b(t41Var, 2750).j();
+    public d86(LaunchActivity launchActivity, int i, om3 om3Var, boolean z, ArrayList arrayList, Uri uri, de deVar) {
+        this.a = launchActivity;
+        this.b = i;
+        this.c = om3Var;
+        this.d = z;
+        this.e = arrayList;
+        this.f = uri;
+        this.h = deVar;
     }
 
     @Override
-    public final void k0() {
-        int u0;
-        super.k0();
-        try {
-            if (this.I0 == this.k1 && (u0 = j6c.u0(j6c.X5, this.K0)) != this.I0) {
-                E(u0);
-                this.k1 = this.I0;
+    public final void run(long j) {
+        boolean z;
+        de deVar = this.h;
+        String str = LaunchActivity.G1;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        LaunchActivity launchActivity = this.a;
+        boolean z2 = false;
+        if (i != 0) {
+            Bundle j2 = xu2.j("scrollToTopOnResume", true);
+            if (!bm.S1()) {
+                xw7.f(this.b).k(xw7.s, new Object[0]);
             }
+            if (qi3.D(j)) {
+                j2.putLong("user_id", j);
+            } else {
+                j2.putLong("chat_id", -j);
+            }
+            zv1 zv1Var = new zv1(j2);
+            zv1Var.S9 = true;
+            tr5 O = launchActivity.O();
+            om3 om3Var = this.c;
+            if (om3Var == null && !this.d) {
+                z = false;
+            } else {
+                z = true;
+            }
+            if (om3Var == null) {
+                z2 = true;
+            }
+            ((ActionBarLayout) O).T(zv1Var, z, z2);
+        } else {
+            ArrayList arrayList = this.e;
+            launchActivity.X = arrayList;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                launchActivity.X = arrayList;
+            }
+            arrayList.add(0, this.f);
+            launchActivity.k0(true);
+        }
+        try {
+            deVar.dismiss();
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
         }
     }
 }

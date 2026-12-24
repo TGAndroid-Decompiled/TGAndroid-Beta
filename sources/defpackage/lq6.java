@@ -1,36 +1,74 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class lq6 implements ValueAnimator.AnimatorUpdateListener {
+import android.os.Build;
+public final class lq6 implements Runnable {
     public final byte a;
-    public final ut6 b;
+    public final qq6 b;
 
-    public lq6(ut6 ut6Var, byte b) {
+    public lq6(qq6 qq6Var, byte b) {
         this.a = b;
-        this.b = ut6Var;
+        this.b = qq6Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
+        y55 y55Var;
+        b65[] b65VarArr;
         byte b = this.a;
-        ut6 ut6Var = this.b;
+        qq6 qq6Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ut6Var.c.setAlpha(floatValue);
-                ut6Var.c.setTranslationY((1.0f - floatValue) * cm.M(230.0f));
+                if (Build.VERSION.SDK_INT >= 31 && (y55Var = qq6Var.X) != null) {
+                    y55Var.c.d = 0L;
+                    qq6Var.Y.c.d = 0L;
+                    qq6Var.d0();
+                    return;
+                }
                 return;
             case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ut6Var.c.setAlpha(floatValue2);
-                ut6Var.c.setTranslationY((1.0f - floatValue2) * cm.M(230.0f));
+                bm.F2(qq6Var.U);
+                return;
+            case 2:
+                qq6Var.q0();
+                return;
+            case 3:
+                ta1.k0(qq6Var);
+                return;
+            case 4:
+                qq6Var.r0();
+                return;
+            case 5:
+                new jt7(qq6Var, qq6Var.getParentActivity()).show();
+                return;
+            case 6:
+                qq6Var.presentFragment(new ta1(xu2.j("needFinishFragment", false)));
+                return;
+            case 7:
+                qq6Var.h0();
+                return;
+            case 8:
+                qq6Var.i0(false);
                 return;
             default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                ut6Var.Z.setScaleX(f);
-                ut6Var.Z.setScaleY(f);
-                ut6Var.Z.setAlpha(floatValue3);
+                if (qq6Var.getParentActivity() != null && (b65VarArr = qq6Var.O) != null) {
+                    b65 b65Var = b65VarArr[5];
+                    float width = ((b65Var.getWidth() / 2.0f) + (qq6Var.b.getWidth() - ((b65Var.getX() + qq6Var.J.getX()) + b65Var.getWidth()))) / bm.p;
+                    in5 in5Var = new in5(qq6Var.getParentActivity(), 3);
+                    qq6Var.U = in5Var;
+                    in5Var.setTranslationY(bm.M(4.0f) + (-qq6Var.P));
+                    qq6Var.U.setPadding(bm.M(7.33f), 0, bm.M(7.33f), 0);
+                    qq6Var.U.q(false);
+                    qq6Var.U.j(true);
+                    qq6Var.U.u(wi6.M0(2131743778, null));
+                    qq6Var.U.o(1.0f, (-width) + 7.33f);
+                    qq6Var.b.addView(qq6Var.U, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+                    in5 in5Var2 = qq6Var.U;
+                    in5Var2.r0 = new lq6(qq6Var, (byte) 1);
+                    in5Var2.d = 8000L;
+                    in5Var2.x();
+                    kn5.r.b();
+                    return;
+                }
                 return;
         }
     }

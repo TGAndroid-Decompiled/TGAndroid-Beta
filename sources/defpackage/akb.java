@@ -1,37 +1,73 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class akb {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final uz5 d;
-    public final uz5 e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class akb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
 
-    public akb(int i, long j, Uri uri, hp9 hp9Var, hp9 hp9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = uz5.q(hp9Var);
-        this.e = uz5.q(hp9Var2);
+    public akb(TL_stories.StoryItem storyItem) {
+        int i;
+        int i2;
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        if (storyItem.detectedLng != null) {
+            i = 2;
+        } else {
+            i = 0;
+        }
+        int i3 = (z ? 1 : 0) + i;
+        this.b = i3;
+        if (storyItem.translatedText != null) {
+            i2 = 4;
+        } else {
+            i2 = 0;
+        }
+        int i4 = i3 + i2;
+        this.b = i4;
+        this.b = i4 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2 = true;
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        if ((readInt32 & 1) == 0) {
+            z2 = false;
         }
-        if (!(obj instanceof akb)) {
-            return false;
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
         }
-        akb akbVar = (akb) obj;
-        if (this.a == akbVar.a && this.b == akbVar.b && Objects.equals(this.c, akbVar.c) && Objects.equals(this.d, akbVar.d) && Objects.equals(this.e, akbVar.e)) {
-            return true;
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return false;
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
+        }
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
+        }
     }
 }

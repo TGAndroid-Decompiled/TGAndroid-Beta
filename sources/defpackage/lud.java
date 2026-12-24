@@ -1,83 +1,67 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class lud extends xsc implements ListIterator {
-    public final int b;
-    public int c;
-    public final oud d;
+import java.util.Arrays;
+public enum lud {
+    RESPONSE_CODE_UNSPECIFIED(-999),
+    SERVICE_TIMEOUT(-3),
+    FEATURE_NOT_SUPPORTED(-2),
+    SERVICE_DISCONNECTED(-1),
+    OK(0),
+    USER_CANCELED(1),
+    SERVICE_UNAVAILABLE(2),
+    BILLING_UNAVAILABLE(3),
+    ITEM_UNAVAILABLE(4),
+    DEVELOPER_ERROR(5),
+    ERROR(6),
+    ITEM_ALREADY_OWNED(7),
+    ITEM_NOT_OWNED(8),
+    EXPIRED_OFFER_TOKEN(11),
+    NETWORK_ERROR(12);
+    
+    public static final w1e c;
+    public final int a;
 
-    public lud(oud oudVar, int i) {
-        super((byte) 2);
-        int size = oudVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = oudVar;
-            return;
+    static {
+        lud[] values;
+        kq kqVar = new kq((byte) 21, false);
+        kqVar.c = new Object[8];
+        kqVar.b = 0;
+        for (lud ludVar : values()) {
+            Integer valueOf = Integer.valueOf(ludVar.a);
+            Object[] objArr = (Object[]) kqVar.c;
+            int length = objArr.length;
+            int i = (kqVar.b + 1) << 1;
+            if (i > length) {
+                if (i > length) {
+                    length = length + (length >> 1) + 1;
+                    length = length < i ? Integer.highestOneBit(i - 1) << 1 : length;
+                    if (length < 0) {
+                        length = Integer.MAX_VALUE;
+                    }
+                }
+                objArr = Arrays.copyOf(objArr, length);
+                kqVar.c = objArr;
+            }
+            int i2 = kqVar.b;
+            int i3 = i2 << 1;
+            objArr[i3] = valueOf;
+            objArr[i3 + 1] = ludVar;
+            kqVar.b = i2 + 1;
         }
-        au3.e(lqf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+        nyd nydVar = (nyd) kqVar.d;
+        if (nydVar == null) {
+            w1e c2 = w1e.c(kqVar.b, (Object[]) kqVar.c, kqVar);
+            nyd nydVar2 = (nyd) kqVar.d;
+            if (nydVar2 == null) {
+                c = c2;
+                return;
+            }
+            throw nydVar2.a();
         }
-        return false;
+        throw nydVar.a();
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        wd5.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        wd5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    lud(int i) {
+        this.a = i;
     }
 }

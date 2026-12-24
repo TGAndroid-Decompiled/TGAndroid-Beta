@@ -1,29 +1,25 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class qkb extends AnimatorListenerAdapter {
+import android.view.View;
+public final class qkb implements View.OnClickListener {
     public final byte a;
-    public final rkb b;
+    public final vkb b;
 
-    public qkb(rkb rkbVar, byte b) {
+    public qkb(vkb vkbVar, byte b) {
         this.a = b;
-        this.b = rkbVar;
+        this.b = vkbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onClick(View view) {
         byte b = this.a;
-        rkb rkbVar = this.b;
+        vkb vkbVar = this.b;
         switch (b) {
             case 0:
-                rkbVar.s.setVisibility(8);
-                return;
-            case 1:
-                rkbVar.s.setVisibility(8);
+                vkbVar.V0();
                 return;
             default:
-                rkbVar.s.setVisibility(8);
+                vkbVar.Y0();
                 return;
         }
     }

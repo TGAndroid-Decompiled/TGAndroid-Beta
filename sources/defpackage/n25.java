@@ -1,54 +1,80 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class n25 {
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_phone_exportGroupCallInvite;
+public final class n25 implements Runnable {
     public final byte a;
-    public final int b;
-    public final String c;
-    public final q15 d;
-    public q15[] e;
-    public int f;
-    public int g = -1;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public n25(int i, int i2, String str, q15 q15Var, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = q15Var;
-        this.e = new q15[Math.max(1, i3)];
+    public n25(jg5 jg5Var, de deVar, TLObject tLObject, TLMethod_phone_exportGroupCallInvite tLMethod_phone_exportGroupCallInvite, TLRPC.TL_error tL_error) {
+        this.a = (byte) 6;
+        this.c = jg5Var;
+        this.e = deVar;
+        this.d = tLObject;
+        this.f = tLMethod_phone_exportGroupCallInvite;
+        this.b = tL_error;
     }
 
-    public final void a(q15 q15Var) {
-        if (q15Var.c && this.g < 0) {
-            this.g = this.f;
-        }
-        int i = this.f;
-        q15[] q15VarArr = this.e;
-        if (i == q15VarArr.length) {
-            q15VarArr = (q15[]) Arrays.copyOf(q15VarArr, i << 1);
-            this.e = q15VarArr;
-        }
-        int i2 = this.f;
-        this.f = i2 + 1;
-        q15VarArr[i2] = q15Var;
-    }
-
-    public final n15 b(boolean z) {
-        q15[] q15VarArr;
-        int i;
-        int i2;
-        if (z && (i = this.g) > 0 && i < (i2 = this.f)) {
-            q15[] q15VarArr2 = this.e;
-            q15VarArr = p25.e(q15VarArr2, i, q15VarArr2, i, i2);
-        } else {
-            int i3 = this.f;
-            q15[] q15VarArr3 = this.e;
-            if (i3 == q15VarArr3.length) {
-                q15VarArr = q15VarArr3;
+    private final void a() {
+        long j;
+        en7 en7Var = (en7) this.c;
+        kp6 kp6Var = (kp6) this.b;
+        en7Var.getMessagesController().m4((ArrayList) this.d, true);
+        en7Var.getMessagesController().f4((ArrayList) this.e, true);
+        en7Var.getMessagesController().j4((ArrayList) this.f);
+        for (int i = 0; i < kp6Var.m(); i++) {
+            long j2 = kp6Var.j(i);
+            an7 an7Var = (an7) kp6Var.n(i);
+            if (!en7Var.getMessagesController().w2(j2) && !en7Var.u0(8, j2) && !en7Var.getMessagesController().D2(j2)) {
+                j = j2;
             } else {
-                q15VarArr = (q15[]) Arrays.copyOf(q15VarArr3, i3);
+                pk7 messagesController = en7Var.getMessagesController();
+                j = j2;
+                en7 messagesStorage = messagesController.getMessagesStorage();
+                messagesStorage.a.b(new bh2(messagesStorage, j, new sh7(messagesController, j), (byte) 5));
             }
+            int i2 = an7Var.a;
+            en7Var.getMessagesController().t3(j, i2, i2, an7Var.b, false, 0L, an7Var.c, true, 0);
         }
-        return new n15(this.a, this.b, this.c, this.d, q15VarArr);
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n25.run():void");
+    }
+
+    public n25(byte b, Object obj, Object obj2, Object obj3, Object obj4, TLRPC.TL_error tL_error) {
+        this.a = b;
+        this.c = obj;
+        this.b = tL_error;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+    }
+
+    public n25(uya uyaVar, TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TLMethod tLMethod, byte b) {
+        this.a = b;
+        this.c = uyaVar;
+        this.d = tLObject;
+        this.e = bundle;
+        this.b = tL_error;
+        this.f = tLMethod;
+    }
+
+    public n25(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.b = obj5;
     }
 }

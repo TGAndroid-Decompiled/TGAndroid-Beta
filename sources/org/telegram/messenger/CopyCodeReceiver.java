@@ -6,6 +6,6 @@ import android.content.Intent;
 public class CopyCodeReceiver extends BroadcastReceiver {
     @Override
     public final void onReceive(Context context, Intent intent) {
-        cm.g(intent.getStringExtra("text"));
+        bm.g(intent.getStringExtra("text"));
     }
 }

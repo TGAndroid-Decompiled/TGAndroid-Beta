@@ -1,43 +1,65 @@
 package defpackage;
+public final class s41 implements wec {
+    public final int a;
+    public final is4 b;
+    public final sr3 c = new sr3();
+    public is4 d;
+    public wec e;
+    public long f;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.method.LinkMovementMethod;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public class s41 extends r31 {
-    public final xf0 a;
-    public final TextView b;
-    public final TextView c;
-
-    public s41(Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        int i = j6c.qj;
-        getThemedColor(i);
-        xf0 xf0Var = new xf0(context);
-        this.a = xf0Var;
-        addView(xf0Var, zdf.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, zdf.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setSingleLine();
-        nk4.w(textView, i, f6cVar, 1, 14.0f);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setMaxLines(2);
-        m7c.X(textView2, i, f6cVar);
-        m7c.G(textView2, j6c.pj, f6cVar);
-        textView2.setMovementMethod(new LinkMovementMethod());
-        textView2.setTypeface(Typeface.SANS_SERIF);
-        textView2.setTextSize(1, 13.0f);
-        linearLayout.addView(textView2);
+    public s41(int i, int i2, is4 is4Var) {
+        this.a = i2;
+        this.b = is4Var;
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    public final void a(long j, int i, int i2, int i3, vec vecVar) {
+        long j2 = this.f;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            this.e = this.c;
+        }
+        wec wecVar = this.e;
+        String str = spc.a;
+        wecVar.a(j, i, i2, i3, vecVar);
+    }
+
+    @Override
+    public final void b(m88 m88Var, int i, int i2) {
+        wec wecVar = this.e;
+        String str = spc.a;
+        wecVar.e(i, m88Var);
+    }
+
+    @Override
+    public final int c(p93 p93Var, int i, boolean z) {
+        wec wecVar = this.e;
+        String str = spc.a;
+        return wecVar.f(p93Var, i, z);
+    }
+
+    @Override
+    public final void e(int i, m88 m88Var) {
+        m0c.b(this, m88Var, i);
+    }
+
+    @Override
+    public final int f(p93 p93Var, int i, boolean z) {
+        return c(p93Var, i, z);
+    }
+
+    @Override
+    public final void g(is4 is4Var) {
+        is4 is4Var2 = this.b;
+        if (is4Var2 != null) {
+            is4Var = is4Var.d(is4Var2);
+        }
+        this.d = is4Var;
+        wec wecVar = this.e;
+        String str = spc.a;
+        wecVar.g(is4Var);
+    }
+
+    @Override
+    public final void d(long j) {
     }
 }

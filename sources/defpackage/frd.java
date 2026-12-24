@@ -1,95 +1,40 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public abstract class frd extends jpd implements IInterface {
-    public final byte b;
+import android.util.Base64;
+import android.util.Log;
+import java.io.IOException;
+public final class frd extends lpd {
+    public final Object i;
+    public String j;
+    public iue k;
 
-    public frd(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                return;
-            default:
-                return;
-        }
-    }
-
-    public void T(Status status, et7 et7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract void U(jtd jtdVar);
-
-    public void V(Status status, gt7 gt7Var) {
-        throw new UnsupportedOperationException();
+    public frd(on9 on9Var, String str, iue iueVar) {
+        super(on9Var, str, iueVar);
+        this.i = new Object();
     }
 
     @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i == 4) {
-                                Status status = (Status) lsd.a(parcel, Status.CREATOR);
-                                lsd.d(parcel);
-                                hpd.a();
-                            }
-                        } else {
-                            Status status2 = (Status) lsd.a(parcel, Status.CREATOR);
-                            ft7 ft7Var = (ft7) lsd.a(parcel, ft7.CREATOR);
-                            lsd.d(parcel);
-                            hpd.a();
-                        }
-                        return false;
-                    }
-                    lsd.d(parcel);
-                    V((Status) lsd.a(parcel, Status.CREATOR), (gt7) lsd.a(parcel, gt7.CREATOR));
-                    return true;
+    public final Object d(String str) {
+        iue iueVar;
+        try {
+            synchronized (this.i) {
+                if (!str.equals(this.j)) {
+                    iue g = iue.g(Base64.decode(str, 3));
+                    this.j = str;
+                    this.k = g;
                 }
-                lsd.d(parcel);
-                T((Status) lsd.a(parcel, Status.CREATOR), (et7) lsd.a(parcel, et7.CREATOR));
-                return true;
-            default:
-                switch (i) {
-                    case 3:
-                        sw2 sw2Var = (sw2) lsd.a(parcel, sw2.CREATOR);
-                        hrd hrdVar = (hrd) lsd.a(parcel, hrd.CREATOR);
-                        lsd.d(parcel);
-                        break;
-                    case 4:
-                        Status status3 = (Status) lsd.a(parcel, Status.CREATOR);
-                        lsd.d(parcel);
-                        break;
-                    case 5:
-                    default:
-                        return false;
-                    case 6:
-                        Status status4 = (Status) lsd.a(parcel, Status.CREATOR);
-                        lsd.d(parcel);
-                        break;
-                    case 7:
-                        Status status5 = (Status) lsd.a(parcel, Status.CREATOR);
-                        GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) lsd.a(parcel, GoogleSignInAccount.CREATOR);
-                        lsd.d(parcel);
-                        break;
-                    case 8:
-                        lsd.d(parcel);
-                        U((jtd) lsd.a(parcel, jtd.CREATOR));
-                        break;
-                    case 9:
-                        btd btdVar = (btd) lsd.a(parcel, btd.CREATOR);
-                        lsd.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                return true;
+                iueVar = this.k;
+            }
+            return iueVar;
+        } catch (IOException | IllegalArgumentException unused) {
+            String str2 = this.b;
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
+            sb.append("Invalid byte[] value for ");
+            sb.append(str2);
+            sb.append(": ");
+            sb.append(str);
+            Log.e("PhenotypeFlag", sb.toString());
+            return null;
         }
     }
 }

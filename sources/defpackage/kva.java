@@ -1,19 +1,113 @@
 package defpackage;
 
 import android.content.Context;
-public final class kva extends xva {
-    public final mva R;
+import android.content.Intent;
+import android.content.LocusId;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import java.util.Arrays;
+public final class kva {
+    public final lva a;
 
-    public kva(mva mvaVar, Context context, f6c f6cVar) {
-        super(0, f6cVar, context);
-        this.R = mvaVar;
+    public kva(Context context, ShortcutInfo shortcutInfo) {
+        ih8[] ih8VarArr;
+        String string;
+        ?? obj = new Object();
+        this.a = obj;
+        obj.a = context;
+        obj.b = shortcutInfo.getId();
+        shortcutInfo.getPackage();
+        Intent[] intents = shortcutInfo.getIntents();
+        obj.c = (Intent[]) Arrays.copyOf(intents, intents.length);
+        obj.d = shortcutInfo.getActivity();
+        obj.e = shortcutInfo.getShortLabel();
+        obj.f = shortcutInfo.getLongLabel();
+        obj.g = shortcutInfo.getDisabledMessage();
+        if (Build.VERSION.SDK_INT >= 28) {
+            shortcutInfo.getDisabledReason();
+        } else {
+            shortcutInfo.isEnabled();
+        }
+        obj.j = shortcutInfo.getCategories();
+        PersistableBundle extras = shortcutInfo.getExtras();
+        hl6 hl6Var = null;
+        if (extras != null && extras.containsKey("extraPersonCount")) {
+            int i = extras.getInt("extraPersonCount");
+            ih8VarArr = new ih8[i];
+            int i2 = 0;
+            while (i2 < i) {
+                StringBuilder sb = new StringBuilder("extraPerson_");
+                int i3 = i2 + 1;
+                sb.append(i3);
+                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
+                String string2 = persistableBundle.getString("name");
+                String string3 = persistableBundle.getString("uri");
+                String string4 = persistableBundle.getString("key");
+                boolean z = persistableBundle.getBoolean("isBot");
+                boolean z2 = persistableBundle.getBoolean("isImportant");
+                ?? obj2 = new Object();
+                obj2.a = string2;
+                obj2.b = null;
+                obj2.c = string3;
+                obj2.d = string4;
+                obj2.e = z;
+                obj2.f = z2;
+                ih8VarArr[i2] = obj2;
+                i2 = i3;
+            }
+        } else {
+            ih8VarArr = 0;
+        }
+        obj.i = ih8VarArr;
+        shortcutInfo.getUserHandle();
+        shortcutInfo.getLastChangedTimestamp();
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 30) {
+            shortcutInfo.isCached();
+        }
+        shortcutInfo.isDynamic();
+        shortcutInfo.isPinned();
+        shortcutInfo.isDeclaredInManifest();
+        shortcutInfo.isImmutable();
+        shortcutInfo.isEnabled();
+        shortcutInfo.hasKeyFieldsOnly();
+        lva lvaVar = this.a;
+        if (i4 >= 29) {
+            if (shortcutInfo.getLocusId() != null) {
+                LocusId locusId = shortcutInfo.getLocusId();
+                waf.a(locusId, "locusId cannot be null");
+                String id = locusId.getId();
+                if (!TextUtils.isEmpty(id)) {
+                    hl6Var = new hl6(id);
+                } else {
+                    vi6.i("id cannot be empty");
+                    throw null;
+                }
+            }
+        } else {
+            PersistableBundle extras2 = shortcutInfo.getExtras();
+            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
+                hl6Var = new hl6(string);
+            }
+        }
+        lvaVar.k = hl6Var;
+        this.a.m = shortcutInfo.getRank();
+        this.a.n = shortcutInfo.getExtras();
     }
 
-    @Override
-    public final String a() {
-        if (this.R.f.U1) {
-            return on6.M0(2131745788, null);
+    public final lva a() {
+        lva lvaVar = this.a;
+        if (!TextUtils.isEmpty(lvaVar.e)) {
+            Intent[] intentArr = lvaVar.c;
+            if (intentArr != null && intentArr.length != 0) {
+                return lvaVar;
+            }
+            vi6.i("Shortcut must have an intent");
+            return null;
         }
-        return on6.M0(2131750415, null);
+        vi6.i("Shortcut must have a non-empty label");
+        return null;
     }
 }

@@ -1,3 +1,8 @@
 package defpackage;
-public interface vyb {
+public final class vyb {
+    public final String a;
+
+    public vyb(String str) {
+        this.a = str;
+    }
 }

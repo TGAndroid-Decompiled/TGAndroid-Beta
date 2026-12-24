@@ -1,17 +1,20 @@
 package defpackage;
-public final class lwe implements j58 {
-    public static final lwe a = new Object();
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.KeyEvent;
+public abstract class lwe {
+    public static KeyEvent a(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            try {
+                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
+                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
+                }
+            } catch (RuntimeException e) {
+                rtd.g("DefaultActionFactory", "Failed to get parcelable key event", e);
+            }
         }
-        throw new ClassCastException();
+        return null;
     }
 }

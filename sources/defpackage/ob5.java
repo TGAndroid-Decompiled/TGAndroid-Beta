@@ -1,71 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class ob5 {
-    public static boolean b = false;
-    public static boolean c = false;
-    public static final int e = 0;
-    public static final AtomicBoolean a = new AtomicBoolean();
-    public static final AtomicBoolean d = new AtomicBoolean();
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class ob5 {
+    public final long a;
+    public final List b;
+    public final long c;
 
-    public static int a(Context context) {
-        try {
-            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
-        } catch (PackageManager.NameNotFoundException unused) {
-            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
-            return 0;
-        }
-    }
-
-    public static boolean b(Context context) {
-        int i;
-        try {
-            if (!c) {
-                zk0 a2 = wod.a(context);
-                if (Build.VERSION.SDK_INT >= 28) {
-                    i = 134217792;
+    public ob5(JSONObject jSONObject) {
+        boolean z;
+        long optLong = jSONObject.optLong("valid_until", 0L);
+        this.a = optLong;
+        JSONArray jSONArray = jSONObject.getJSONArray("messages");
+        if (jSONArray.length() != 0 && jSONArray.length() <= 255 && optLong >= 0) {
+            ArrayList arrayList = new ArrayList();
+            long j = 0;
+            int i = 0;
+            while (i < jSONArray.length()) {
+                nb5 nb5Var = new nb5(jSONArray.getJSONObject(i));
+                long j2 = nb5Var.e;
+                long j3 = j + j2;
+                if ((j2 ^ j) < 0) {
+                    z = true;
                 } else {
-                    i = 64;
+                    z = false;
                 }
-                PackageInfo c2 = a2.c(i, "com.google.android.gms");
-                sb5.a(context);
-                if (c2 != null && !sb5.b(c2, false) && sb5.b(c2, true)) {
-                    b = true;
+                if (z | ((j ^ j3) >= 0)) {
+                    arrayList.add(nb5Var);
+                    i++;
+                    j = j3;
                 } else {
-                    b = false;
+                    throw new ArithmeticException();
                 }
             }
-        } catch (PackageManager.NameNotFoundException e2) {
-            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e2);
-        } finally {
-            c = true;
+            this.c = j;
+            this.b = DesugarCollections.unmodifiableList(arrayList);
+            return;
         }
-        if (!b && "user".equals(Build.TYPE)) {
-            return false;
-        }
-        return true;
+        throw new JSONException("Invalid transaction");
     }
 
-    public static int c(android.content.Context r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob5.c(android.content.Context, int):int");
-    }
-
-    public static boolean d(Context context) {
-        try {
-            for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
-                if ("com.google.android.gms".equals(sessionInfo.getAppPackageName())) {
-                    return true;
-                }
+    public final String[] a() {
+        String str;
+        List list = this.b;
+        String[] strArr = new String[list.size() * 5];
+        for (int i = 0; i < list.size(); i++) {
+            nb5 nb5Var = (nb5) list.get(i);
+            int i2 = i * 5;
+            strArr[i2] = nb5Var.a;
+            strArr[i2 + 1] = Long.toString(nb5Var.e);
+            strArr[i2 + 2] = nb5Var.b;
+            strArr[i2 + 3] = nb5Var.c;
+            int i3 = i2 + 4;
+            if (nb5Var.f) {
+                str = "1";
+            } else {
+                str = "0";
             }
-            return context.getPackageManager().getApplicationInfo("com.google.android.gms", 8192).enabled;
-        } catch (PackageManager.NameNotFoundException | Exception unused) {
-            return false;
+            strArr[i3] = str;
         }
+        return strArr;
     }
 }

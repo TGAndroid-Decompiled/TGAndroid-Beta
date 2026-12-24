@@ -1,12 +1,17 @@
 package defpackage;
+public final class xce implements m08 {
+    public static final xce a = new Object();
 
-import java.io.IOException;
-public abstract class xce {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            nhc.n(e);
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,29 +1,19 @@
 package defpackage;
 
-import org.telegram.ui.LanguageSelectActivity;
-public final class eb6 implements Runnable {
-    public final byte a;
-    public final LanguageSelectActivity b;
+import android.content.Context;
+public final class eb6 extends cv8 {
+    public final qb6 U;
 
-    public eb6(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
+    public eb6(qb6 qb6Var, Context context, k0c k0cVar) {
+        super(k0cVar, context, true);
+        this.U = qb6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.s0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
-                return;
-            default:
-                languageSelectActivity.o0();
-                return;
+    public final void invalidate() {
+        if (this.U.W1) {
+            return;
         }
+        super.invalidate();
     }
 }

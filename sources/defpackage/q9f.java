@@ -1,17 +1,37 @@
 package defpackage;
-public final class q9f implements j58 {
-    public static final q9f a = new Object();
+public final class q9f extends gle {
+    private static final q9f zzb;
+    private int zzd;
+    private int zze;
 
     static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
+        ?? gleVar = new gle();
+        zzb = gleVar;
+        gle.k(q9f.class, gleVar);
+    }
+
+    public static q9f n() {
+        return zzb;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new ije(zzb);
+                }
+                return new gle();
+            }
+            return new xte(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", bae.i});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

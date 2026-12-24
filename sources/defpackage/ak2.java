@@ -1,98 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
+import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class ak2 implements RemoteViewsService.RemoteViewsFactory {
+public final class ak2 {
     public ArrayList a;
-    public Context b;
-    public int c;
-    public k5 d;
-    public Paint e;
-    public RectF f;
-    public cu6 g;
-    public cu6 h;
-    public boolean i;
 
-    @Override
-    public final int getCount() {
-        if (this.i) {
-            return 1;
-        }
-        return this.a.size() + 1;
+    public ak2(zj2 zj2Var) {
+        ArrayList arrayList = new ArrayList(1);
+        this.a = arrayList;
+        arrayList.add(zj2Var);
     }
 
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final RemoteViews getLoadingView() {
-        return null;
-    }
-
-    @Override
-    public final android.widget.RemoteViews getViewAt(int r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ak2.getViewAt(int):android.widget.RemoteViews");
-    }
-
-    @Override
-    public final int getViewTypeCount() {
-        return 2;
-    }
-
-    @Override
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        cu6 cu6Var = this.h;
-        cu6Var.b();
-        k5 k5Var = this.d;
-        if (k5Var != null) {
-            int i = k5Var.a;
-            if (ztc.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                cu6 cu6Var2 = new cu6();
-                sr7 a0 = sr7.a0(i);
-                int i2 = this.c;
-                cu6 cu6Var3 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.b(new cr7(a0, i2, arrayList, 0, cu6Var3, cu6Var2, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    a0.p(e, true);
-                }
-                ep7.s1(i).k4(arrayList2, true);
-                ep7.s1(i).d4(arrayList3, true);
-                cu6Var.b();
-                int m = cu6Var2.m();
-                for (int i3 = 0; i3 < m; i3++) {
-                    cu6Var.k(cu6Var2.j(i3), new ug7(k5Var.a, (TLRPC.Message) cu6Var2.n(i3), (cu6) null, (cu6) null, false, true));
+    public final void a(ArrayList arrayList) {
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                if (str != null) {
+                    ArrayList arrayList2 = this.a;
+                    if (arrayList2 == null) {
+                        arrayList2 = new ArrayList();
+                        this.a = arrayList2;
+                    }
+                    if (!arrayList2.contains(str)) {
+                        this.a.add(str);
+                    }
+                } else {
+                    vi6.i("category must not be null");
+                    return;
                 }
             }
         }
     }
 
-    @Override
-    public final void onDestroy() {
+    public final m37 b() {
+        if (this.a == null) {
+            return m37.c;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new m37(bundle, this.a);
+    }
+
+    public final zj2 c(int i) {
+        return (zj2) this.a.get(i);
+    }
+
+    public final ArrayList d(int i, int i2, int i3, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.a;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        int size = arrayList3.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList3.get(i4);
+            i4++;
+            int[] iArr = (int[]) obj;
+            if (!z || iArr[2] != 0) {
+                if (i3 != 0) {
+                    if (iArr[2] <= i3) {
+                        arrayList.add(iArr);
+                        arrayList2.remove(iArr);
+                    }
+                } else if (iArr[0] == i) {
+                    if (i2 != 0 && iArr[1] != i2) {
+                    }
+                    arrayList.add(iArr);
+                    arrayList2.remove(iArr);
+                }
+            }
+        }
+        return arrayList;
     }
 }

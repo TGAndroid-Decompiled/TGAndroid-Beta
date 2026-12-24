@@ -1,32 +1,53 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.s;
-public final class g26 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final s b;
+import java.util.concurrent.CancellationException;
+public final class g26 extends CancellationException {
+    public final transient f26 a;
 
-    public g26(s sVar, byte b) {
-        this.a = b;
-        this.b = sVar;
+    public g26(String str, Throwable th, f26 f26Var) {
+        super(str);
+        this.a = f26Var;
+        if (th != null) {
+            initCause(th);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof g26) {
+                g26 g26Var = (g26) obj;
+                if (!ry5.a(g26Var.getMessage(), getMessage()) || !ry5.a(g26Var.a, this.a) || !ry5.a(g26Var.getCause(), getCause())) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        s sVar = this.b;
-        switch (b) {
-            case 0:
-                sVar.postDelayed(new b26(sVar, (byte) 2), 1500L);
-                return;
-            default:
-                if (animator == sVar.h0) {
-                    sVar.v();
-                    sVar.setVisibility(4);
-                    return;
-                }
-                return;
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        int i;
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        if (cause != null) {
+            i = cause.hashCode();
+        } else {
+            i = 0;
         }
+        return hashCode + i;
+    }
+
+    @Override
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

@@ -1,95 +1,34 @@
 package defpackage;
 
-import android.opengl.Matrix;
-import java.util.Arrays;
-import java.util.List;
-public abstract class a1e {
-    public static final float[][] a = {new float[]{1.0f, 0.0f, 0.0f, 1.0f}, new float[]{-1.0f, 0.0f, 0.0f, 1.0f}, new float[]{0.0f, 1.0f, 0.0f, 1.0f}, new float[]{0.0f, -1.0f, 0.0f, 1.0f}, new float[]{0.0f, 0.0f, 1.0f, 1.0f}, new float[]{0.0f, 0.0f, -1.0f, 1.0f}};
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class a1e extends jyd {
+    public final h1e c;
 
-    public static float[] a(float[] fArr, float[] fArr2, float[] fArr3, float[] fArr4) {
-        boolean z;
-        if (fArr2.length == 4) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.e("Expecting 4 plane parameters", z);
-        float f = fArr[0];
-        float f2 = fArr3[0];
-        float f3 = fArr2[0];
-        float f4 = fArr[1];
-        float f5 = fArr3[1];
-        float f6 = fArr2[1];
-        float f7 = fArr[2];
-        float f8 = fArr3[2];
-        float f9 = fArr2[2];
-        float f10 = ((f7 - f8) * f9) + ((f4 - f5) * f6) + ((f - f2) * f3);
-        float f11 = fArr4[0] - f2;
-        float f12 = fArr4[1] - f5;
-        float f13 = fArr4[2] - f8;
-        float f14 = f10 / ((f9 * f13) + ((f6 * f12) + (f3 * f11)));
-        return new float[]{(f11 * f14) + f2, (f12 * f14) + f5, (f13 * f14) + f8, 1.0f};
+    public a1e(h1e h1eVar) {
+        this.c = h1eVar;
     }
 
-    public static h4b b(List list, int i, int i2) {
-        boolean z;
-        boolean z2 = true;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.e("inputWidth must be positive", z);
-        if (i2 <= 0) {
-            z2 = false;
-        }
-        nif.e("inputHeight must be positive", z2);
-        h4b h4bVar = new h4b(i, i2);
-        for (int i3 = 0; i3 < list.size(); i3++) {
-            h4bVar = ((gy6) list.get(i3)).e(h4bVar.a, h4bVar.b);
-        }
-        return h4bVar;
+    @Override
+    public final Object get(int i) {
+        h1e h1eVar = this.c;
+        ojf.a(i, h1eVar.e);
+        Object[] objArr = h1eVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public static boolean c(float[] fArr, float[] fArr2) {
-        boolean z;
-        if (fArr2.length == 4) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.e("Expecting 4 plane parameters", z);
-        if ((fArr2[2] * fArr[2]) + (fArr2[1] * fArr[1]) + (fArr2[0] * fArr[0]) > fArr2[3]) {
-            return false;
-        }
+    @Override
+    public final boolean l() {
         return true;
     }
 
-    public static hp9 d(float[] fArr, hp9 hp9Var) {
-        sje.b(4, "initialCapacity");
-        Object[] objArr = new Object[4];
-        int i = 0;
-        int i2 = 0;
-        while (i < hp9Var.d) {
-            float[] fArr2 = new float[4];
-            float[] fArr3 = fArr;
-            Matrix.multiplyMV(fArr2, 0, fArr3, 0, (float[]) hp9Var.get(i), 0);
-            float f = fArr2[0];
-            float f2 = fArr2[3];
-            fArr2[0] = f / f2;
-            fArr2[1] = fArr2[1] / f2;
-            fArr2[2] = fArr2[2] / f2;
-            fArr2[3] = 1.0f;
-            int i3 = i2 + 1;
-            int b = oz5.b(objArr.length, i3);
-            if (b > objArr.length) {
-                objArr = Arrays.copyOf(objArr, b);
-            }
-            objArr[i2] = fArr2;
-            i++;
-            i2 = i3;
-            fArr = fArr3;
-        }
-        return uz5.o(i2, objArr);
+    @Override
+    public final int size() {
+        return this.c.e;
     }
 }

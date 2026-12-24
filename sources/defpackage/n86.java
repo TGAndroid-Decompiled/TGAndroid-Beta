@@ -1,20 +1,17 @@
 package defpackage;
+public final class n86 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import j$.util.DesugarTimeZone;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
-public final class n86 implements hwc {
-    public static final SimpleDateFormat a;
-
-    static {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
-        a = simpleDateFormat;
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+    public n86(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ((iwc) obj2).b(a.format((Date) obj));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n86.run():void");
     }
 }

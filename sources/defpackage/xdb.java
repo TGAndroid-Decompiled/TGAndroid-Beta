@@ -1,38 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class xdb implements Runnable {
-    public final byte a;
-    public final afb b;
-    public final TLRPC.TL_payments_paymentResult c;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class xdb extends BasePendingResult {
+    public final byte o;
 
-    public xdb(afb afbVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
-        this.a = b;
-        this.b = afbVar;
-        this.c = tL_payments_paymentResult;
+    public xdb(bld bldVar, byte b) {
+        super(bldVar);
+        this.o = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        afb afbVar = this.b;
-        switch (b) {
+    public final cp9 d(Status status) {
+        switch (this.o) {
             case 0:
-                ep7.s1(afbVar.a).Z3(tL_payments_paymentResult.updates, false);
-                return;
-            case 1:
-                ep7.s1(afbVar.a).Z3(tL_payments_paymentResult.updates, false);
-                return;
-            case 2:
-                ep7.s1(afbVar.a).Z3(tL_payments_paymentResult.updates, false);
-                return;
-            case 3:
-                ep7.s1(afbVar.a).Z3(tL_payments_paymentResult.updates, false);
-                return;
+                return status;
             default:
-                ep7.s1(afbVar.a).Z3(tL_payments_paymentResult.updates, false);
-                return;
+                return new cwd(status, (byte) 0);
         }
     }
 }

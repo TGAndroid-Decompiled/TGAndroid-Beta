@@ -1,11 +1,14 @@
 package defpackage;
-
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class cya extends ViewOutlineProvider {
+public final class cya extends lsb implements ow4 {
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), cm.M(16.0f));
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        return new lsb(2, nz2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        emc emcVar = emc.a;
+        ((cya) create((kq4) obj, (nz2) obj2)).invokeSuspend(emcVar);
+        return emcVar;
     }
 }

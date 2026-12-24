@@ -1,71 +1,57 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
+import android.net.Uri;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 public final class uod {
-    public static final AtomicIntegerFieldUpdater b;
-    public static final AtomicIntegerFieldUpdater c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
-    public static final long g;
-    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
-    private volatile int blockingTasksInBuffer$volatile;
-    private volatile int consumerIndex$volatile;
-    private volatile Object lastScheduledTask$volatile;
-    private volatile int producerIndex$volatile;
+    public static final ConcurrentHashMap h = new ConcurrentHashMap();
+    public static final String[] i = {"key", "value"};
+    public final ContentResolver a;
+    public final Uri b;
+    public volatile HashMap e;
+    public final Object d = new Object();
+    public final Object f = new Object();
+    public final ArrayList g = new ArrayList();
+    public final j73 c = new j73(this, (byte) 2);
 
-    static {
-        Unsafe unsafe = ey.a;
-        f = unsafe.objectFieldOffset(uod.class.getDeclaredField("lastScheduledTask$volatile"));
-        b = AtomicIntegerFieldUpdater.newUpdater(uod.class, "producerIndex$volatile");
-        g = unsafe.objectFieldOffset(uod.class.getDeclaredField("producerIndex$volatile"));
-        e = unsafe.objectFieldOffset(uod.class.getDeclaredField("consumerIndex$volatile"));
-        c = AtomicIntegerFieldUpdater.newUpdater(uod.class, "blockingTasksInBuffer$volatile");
-        d = unsafe.objectFieldOffset(uod.class.getDeclaredField("blockingTasksInBuffer$volatile"));
+    public uod(ContentResolver contentResolver, Uri uri) {
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    public final int a() {
-        return ey.a.getIntVolatile(this, g) - ey.a.getIntVolatile(this, e);
-    }
-
-    public final d2c b() {
-        d2c d2cVar;
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
-                return null;
-            }
-            int i = intVolatile & 127;
-            uod uodVar = this;
-            if (unsafe.compareAndSwapInt(uodVar, j, intVolatile, intVolatile + 1) && (d2cVar = (d2c) uodVar.a.getAndSet(i, null)) != null) {
-                if (d2cVar.b) {
-                    c.decrementAndGet(uodVar);
+    public final HashMap a() {
+        try {
+            HashMap hashMap = new HashMap();
+            Cursor query = this.a.query(this.b, i, null, null, null);
+            if (query != null) {
+                while (query.moveToNext()) {
+                    hashMap.put(query.getString(0), query.getString(1));
                 }
-                return d2cVar;
+                query.close();
+                return hashMap;
             }
-            this = uodVar;
-        }
-    }
-
-    public final d2c c(int i, boolean z) {
-        int i2 = i & 127;
-        AtomicReferenceArray atomicReferenceArray = this.a;
-        d2c d2cVar = (d2c) atomicReferenceArray.get(i2);
-        if (d2cVar == null || d2cVar.b != z) {
+            return hashMap;
+        } catch (SQLiteException | SecurityException unused) {
+            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
             return null;
         }
-        while (!atomicReferenceArray.compareAndSet(i2, d2cVar, null)) {
-            if (atomicReferenceArray.get(i2) != d2cVar) {
-                return null;
+    }
+
+    public final void b() {
+        synchronized (this.f) {
+            Iterator it = this.g.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
             }
         }
-        if (z) {
-            c.decrementAndGet(this);
-        }
-        return d2cVar;
     }
 }

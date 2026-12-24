@@ -1,36 +1,44 @@
 package defpackage;
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class b2d {
-    public static final ArrayList d = new ArrayList();
-    public WeakHashMap a;
-    public SparseArray b;
-    public WeakReference c;
+import android.animation.ValueAnimator;
+public final class b2d implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final d2d b;
 
-    public final View a(View view) {
-        int size;
-        WeakHashMap weakHashMap = this.a;
-        if (weakHashMap != null && weakHashMap.containsKey(view)) {
-            if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
-                    View a = a(viewGroup.getChildAt(childCount));
-                    if (a != null) {
-                        return a;
-                    }
+    public b2d(d2d d2dVar, byte b) {
+        this.a = b;
+        this.b = d2dVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d2d d2dVar = this.b;
+        switch (b) {
+            case 0:
+                d2dVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d2dVar.k.invalidate();
+                if (d2dVar.n > 1.0f && d2dVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(bm.M(12.0f), 0);
+                    d2dVar.r = ofInt;
+                    ofInt.addUpdateListener(new b2d(d2dVar, (byte) 2));
+                    d2dVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    d2dVar.r.start();
+                    return;
                 }
-            }
-            ArrayList arrayList = (ArrayList) view.getTag(2131296697);
-            if (arrayList != null && arrayList.size() - 1 >= 0) {
-                arrayList.get(size).getClass();
-                nhc.g();
-            }
+                return;
+            case 1:
+                d2dVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                d2dVar.k.invalidate();
+                return;
+            default:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (d2dVar.i <= d2dVar.o / 2) {
+                    intValue = -intValue;
+                }
+                d2dVar.p = intValue;
+                d2dVar.k.invalidate();
+                return;
         }
-        return null;
     }
 }

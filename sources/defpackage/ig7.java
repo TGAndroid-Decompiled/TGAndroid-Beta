@@ -1,22 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ig7 extends TLRPC.TL_messageMediaStory {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+import org.telegram.tgnet.RequestDelegate;
+public final class ig7 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final long c;
+    public final Object d;
+
+    public ig7(y8b y8bVar, pk7 pk7Var, long j) {
+        this.a = (byte) 18;
+        this.d = y8bVar;
+        this.b = pk7Var;
+        this.c = j;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946147809);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.id);
-        this.storyItem.serializeToStream(outputSerializedData);
+    public final void run(org.telegram.tgnet.TLObject r24, org.telegram.tgnet.TLRPC.TL_error r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
+
+    public ig7(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = j;
+        this.d = obj2;
+    }
+
+    public ig7(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = j;
     }
 }

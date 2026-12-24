@@ -1,76 +1,68 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class mhc implements e6, qo7, x12, i68, sm9 {
-    public final lic a;
+public final class mhc implements vpc {
+    public final byte a;
+    public final aic b;
+    public final zpc c;
+    public final boolean d;
+    public final int e;
+    public final String f;
+    public final long g;
 
-    public mhc(lic licVar) {
-        this.a = licVar;
+    public mhc(aic aicVar, zpc zpcVar, boolean z, int i, String str, long j, byte b) {
+        this.a = b;
+        this.b = aicVar;
+        this.c = zpcVar;
+        this.d = z;
+        this.e = i;
+        this.f = str;
+        this.g = j;
     }
 
     @Override
-    public final cod J0(View view, cod codVar) {
-        int i = codVar.a.f(519).d;
-        lic licVar = this.a;
-        licVar.k1 = i;
-        hic hicVar = licVar.v0;
-        if (hicVar != null) {
-            hicVar.setPadding(0, 0, 0, i);
-        }
-        ogc ogcVar = licVar.n;
-        if (ogcVar != null) {
-            ((TextView) ogcVar.d).setTranslationY((-licVar.k1) - licVar.j1);
-        }
-        licVar.h.setTranslationY(((-licVar.b1) - licVar.k1) - licVar.j1);
-        licVar.K0();
-        return cod.b;
-    }
-
-    @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.S0(tL_error);
-    }
-
-    @Override
-    public final boolean mo9f(float f, float f2, int i, View view) {
-        return this.a.R0(view, f);
-    }
-
-    @Override
-    public final void g(boolean z, boolean z2) {
-        lic licVar = this.a;
-        licVar.Y0.j(licVar.V0.b(), z, z2);
-    }
-
-    @Override
-    public final void i(Canvas canvas, float f, Rect rect, Paint paint) {
-        if (hwa.f()) {
-            lic licVar = this.a;
-            if (licVar.m1 != null) {
-                canvas.save();
-                canvas.translate(0.0f, -f);
-                licVar.m1.t(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
-                canvas.restore();
-                int alpha = paint.getAlpha();
-                paint.setAlpha(178);
-                canvas.drawRect(rect, paint);
-                paint.setAlpha(alpha);
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 2131743423;
+        long j = this.g;
+        String str = this.f;
+        int i2 = this.e;
+        boolean z = this.d;
+        zpc zpcVar = this.c;
+        aic aicVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                if (str2 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities.text = str2;
+                    zpcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities, str);
+                    return;
+                }
+                aicVar.L(j, false);
+                xw7 e = xw7.e();
+                if (bool.booleanValue()) {
+                    i = 2131743424;
+                }
+                e.k(301, 1, wi6.M0(i, null));
                 return;
-            }
+            default:
+                String str3 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (str3 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities2.text = str3;
+                    zpcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities2, str);
+                    return;
+                }
+                aicVar.L(j, false);
+                xw7 e2 = xw7.e();
+                if (bool2.booleanValue()) {
+                    i = 2131743424;
+                }
+                e2.k(301, 1, wi6.M0(i, null));
+                return;
         }
-        canvas.drawRect(rect, paint);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void j(float f) {
     }
 }

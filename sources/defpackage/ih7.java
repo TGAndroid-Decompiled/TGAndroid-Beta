@@ -1,40 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class ih7 extends c8 {
-    public final byte e0;
+import android.content.DialogInterface;
+public final class ih7 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final pk7 b;
+    public final int c;
 
-    public ih7(Context context, int i, boolean z, boolean z2, f6c f6cVar, byte b) {
-        super(i, f6cVar, context, z, z2);
-        this.e0 = b;
+    public ih7(pk7 pk7Var, int i, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = i;
     }
 
     @Override
-    public final void m() {
-        switch (this.e0) {
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.c;
+        pk7 pk7Var = this.b;
+        switch (b) {
             case 0:
-                setBackground(null);
+                pk7Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             default:
-                setBackground(null);
+                pk7Var.getConnectionsManager().cancelRequest(i, true);
                 return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.e0) {
-            case 0:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                return false;
-            default:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                return false;
         }
     }
 }

@@ -1,63 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
-public final class hed extends yqc {
-    public static final int b = 0;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import java.io.IOException;
+public final class hed implements Continuation {
+    public static void b() {
+        throw new UnsupportedOperationException();
+    }
 
-    static {
-        yqc.h(new yqc());
+    public static void c(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static void d(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static void e(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void f(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static void g(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void h(String str) {
+        throw new IOException(str);
     }
 
     @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        float f;
-        float f2;
-        ied iedVar = (ied) view;
-        String charSequence = zqcVar.m.toString();
-        long j = zqcVar.C;
-        int i = zqcVar.A;
-        boolean z2 = zqcVar.r;
-        TextView textView = iedVar.c;
-        TextView textView2 = iedVar.b;
-        textView2.setText(ced.h0(charSequence));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (j < 0) {
-            spannableStringBuilder.append((CharSequence) on6.M0(2131748461, null));
-            spannableStringBuilder.setSpan(new xm6(cm.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
+    public final Object then(Task task) {
+        int i;
+        Task forException;
+        String message;
+        task.getClass();
+        xg4 xg4Var = xg4.e;
+        boolean isSuccessful = task.isSuccessful();
+        vi0 vi0Var = ljd.b;
+        if (isSuccessful) {
+            vi0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(xg4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
+        }
+        Log.e(vi0Var.b, vi0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception != null && (message = exception.getMessage()) != null && jpb.f(0, 2, message, "test_number_token is invalid") >= 0) {
+            vi0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new zl4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
         } else {
-            spannableStringBuilder.append((CharSequence) c.w(j, false));
+            if (exception instanceof bp) {
+                i = ((bp) exception).getStatus().a;
+            } else {
+                i = 55501;
+            }
+            forException = Tasks.forException(new zl4(i, "Failed to fetch the Verification Support Info"));
         }
-        if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(on6.V(null, null, 2131742546, spannableStringBuilder, on6.Q(i)));
-        }
-        textView.setText(spannableStringBuilder);
-        float f3 = 1.0f;
-        if (z2) {
-            f = 0.5f;
-        } else {
-            f = 1.0f;
-        }
-        textView2.setAlpha(f);
-        if (z2) {
-            f2 = 0.5f;
-        } else {
-            f2 = 1.0f;
-        }
-        textView.setAlpha(f2);
-        ImageView imageView = iedVar.d;
-        if (z2) {
-            f3 = 0.5f;
-        }
-        imageView.setAlpha(f3);
-    }
-
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new ied(context, f6cVar);
+        forException.getClass();
+        return forException;
     }
 }

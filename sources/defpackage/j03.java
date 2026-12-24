@@ -1,13 +1,19 @@
 package defpackage;
-public final class j03 implements Runnable {
-    public final n03 a;
+public final class j03 {
+    public static final j03 a;
+    public static final j03[] b;
 
-    public j03(n03 n03Var) {
-        this.a = n03Var;
+    static {
+        ?? r0 = new Enum("COROUTINE_SUSPENDED", 0);
+        a = r0;
+        b = new j03[]{r0, new Enum("UNDECIDED", 1), new Enum("RESUMED", 2)};
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j03.run():void");
+    public static j03 valueOf(String str) {
+        return (j03) Enum.valueOf(j03.class, str);
+    }
+
+    public static j03[] values() {
+        return (j03[]) b.clone();
     }
 }

@@ -1,18 +1,22 @@
 package defpackage;
 public final class vz9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+    public static final vz9 a;
+    public static final vz9 b;
+    public static final vz9[] c;
 
-    public vz9(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    static {
+        ?? r0 = new Enum("FRONT", 0);
+        a = r0;
+        ?? r1 = new Enum("BACK", 1);
+        b = r1;
+        c = new vz9[]{r0, r1};
+    }
+
+    public static vz9 valueOf(String str) {
+        return (vz9) Enum.valueOf(vz9.class, str);
+    }
+
+    public static vz9[] values() {
+        return (vz9[]) c.clone();
     }
 }

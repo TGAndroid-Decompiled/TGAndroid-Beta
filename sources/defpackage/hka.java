@@ -1,37 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-public final class hka extends tca {
-    public gka f;
-    public final uka h;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class hka implements View.OnClickListener {
+    public final c02 a;
+    public final TLRPC.TL_authorization b;
+    public final jka c;
 
-    public hka(uka ukaVar, Context context, y93 y93Var) {
-        super(context, 13.0f, y93Var);
-        this.h = ukaVar;
+    public hka(jka jkaVar, c02 c02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = jkaVar;
+        this.a = c02Var;
+        this.b = tL_authorization;
     }
 
     @Override
-    public final void a(String str) {
-        gka gkaVar = this.f;
-        if (gkaVar != null) {
-            cm.r(gkaVar);
-        }
-        this.f = new gka(this, str, (byte) 0);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        gka gkaVar2 = this.f;
-        if (!isEmpty) {
-            cm.g3(gkaVar2, 300L);
-        } else {
-            gkaVar2.run();
-        }
-        if (this.f != null) {
-            uka ukaVar = this.h;
-            if (!ukaVar.U) {
-                ukaVar.U = true;
-                ukaVar.x.E();
-                ukaVar.y.g1(0, -ukaVar.r.getPaddingTop());
-            }
-        }
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.A0();
     }
 }

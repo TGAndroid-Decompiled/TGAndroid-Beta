@@ -1,98 +1,187 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-import java.util.concurrent.atomic.AtomicLong;
-public final class cyc implements ng5 {
-    public final dzc a;
-    public final int b;
-    public final long c;
-    public final AtomicLong d = new AtomicLong();
+import android.app.Activity;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public final class cyc extends FrameLayout {
+    public float a;
+    public float b;
+    public boolean c;
+    public long d;
+    public final hyc e;
 
-    public cyc(dzc dzcVar, int i, long j) {
-        this.a = dzcVar;
-        this.b = i;
-        this.c = j;
+    public cyc(hyc hycVar, Activity activity) {
+        super(activity);
+        this.e = hycVar;
     }
 
     @Override
-    public final Surface a() {
-        return this.a.j(this.b);
+    public final boolean drawChild(android.graphics.Canvas r5, android.view.View r6, long r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cyc.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
     }
 
     @Override
-    public final xd3 b() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void c(j04 j04Var, long j, ew4 ew4Var, boolean z) {
-        boolean z2;
-        int i;
-        String scheme;
-        b57 b57Var = j04Var.a.b;
-        if (b57Var == null || (scheme = b57Var.a.getScheme()) == null) {
-            z2 = false;
-        } else {
-            z2 = scheme.equals("transformer_surface_asset");
-        }
-        long b = j04Var.b(j);
-        AtomicLong atomicLong = this.d;
-        if (ew4Var != null) {
-            if (ew4Var.G % 180 != 0) {
-                dw4 a = ew4Var.a();
-                a.z = ew4Var.B;
-                a.A = ew4Var.A;
-                a.F = 0;
-                ew4Var = new ew4(a);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        hyc hycVar = this.e;
+        rxc rxcVar = hycVar.T0;
+        if (motionEvent.getActionMasked() == 1) {
+            hycVar.E.b(false, false);
+            hycVar.w.a();
+            bm.r(rxcVar);
+            if (hycVar.p0 == 3) {
+                bm.h3(rxcVar, 10000L);
             }
-            ew4 ew4Var2 = ew4Var;
-            if (z2) {
-                i = 4;
-            } else {
-                String str = ew4Var2.t;
-                str.getClass();
-                if (ns7.k(str)) {
-                    i = 2;
-                } else if (str.equals("video/raw")) {
-                    i = 3;
-                } else if (ns7.m(str)) {
-                    i = 1;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        c0d c0dVar;
+        t0d t0dVar;
+        hyc hycVar = this.e;
+        rxc rxcVar = hycVar.T0;
+        if (motionEvent.getActionMasked() == 1) {
+            hycVar.E.b(false, false);
+            hycVar.w.a();
+            bm.r(rxcVar);
+            if (hycVar.p0 == 3) {
+                bm.h3(rxcVar, 10000L);
+            }
+        }
+        if (!hycVar.h1 && !hycVar.a1 && !hycVar.g1 && motionEvent.getActionMasked() != 0) {
+            hycVar.e();
+            return false;
+        }
+        if (motionEvent.getActionMasked() == 0) {
+            hycVar.h1 = false;
+            hycVar.a1 = false;
+            hycVar.g1 = false;
+        }
+        if (hycVar.m0) {
+            c0dVar = hycVar.d0;
+        } else {
+            c0dVar = hycVar.e0;
+        }
+        if (motionEvent.getActionMasked() != 0 && motionEvent.getActionMasked() != 5) {
+            if (motionEvent.getActionMasked() == 2 && hycVar.a1) {
+                int i = -1;
+                int i2 = -1;
+                for (int i3 = 0; i3 < motionEvent.getPointerCount(); i3++) {
+                    if (hycVar.d1 == motionEvent.getPointerId(i3)) {
+                        i = i3;
+                    }
+                    if (hycVar.e1 == motionEvent.getPointerId(i3)) {
+                        i2 = i3;
+                    }
+                }
+                if (i != -1 && i2 != -1) {
+                    float hypot = ((float) Math.hypot(motionEvent.getX(i2) - motionEvent.getX(i), motionEvent.getY(i2) - motionEvent.getY(i))) / hycVar.X0;
+                    hycVar.f1 = hypot;
+                    if (hypot > 1.005f && !hycVar.g1) {
+                        hycVar.X0 = (float) Math.hypot(motionEvent.getX(i2) - motionEvent.getX(i), motionEvent.getY(i2) - motionEvent.getY(i));
+                        float x = (motionEvent.getX(i2) + motionEvent.getX(i)) / 2.0f;
+                        hycVar.b1 = x;
+                        hycVar.V0 = x;
+                        float y = (motionEvent.getY(i2) + motionEvent.getY(i)) / 2.0f;
+                        hycVar.c1 = y;
+                        hycVar.W0 = y;
+                        hycVar.f1 = 1.0f;
+                        hycVar.Y0 = 0.0f;
+                        hycVar.Z0 = 0.0f;
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                        hycVar.g1 = true;
+                        hycVar.a1 = true;
+                    }
+                    float x2 = motionEvent.getX(i);
+                    float y2 = motionEvent.getY(i);
+                    float x3 = hycVar.V0 - ((motionEvent.getX(i2) + x2) / 2.0f);
+                    float y3 = hycVar.W0 - ((motionEvent.getY(i2) + y2) / 2.0f);
+                    float f = hycVar.f1;
+                    hycVar.Y0 = (-x3) / f;
+                    hycVar.Z0 = (-y3) / f;
+                    invalidate();
                 } else {
-                    nn6.k("MIME type not supported ".concat(str));
-                    return;
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                    hycVar.e();
+                }
+            } else if (motionEvent.getActionMasked() == 1 || ((motionEvent.getActionMasked() == 6 && motionEvent.getPointerCount() >= 2 && ((hycVar.d1 == motionEvent.getPointerId(0) && hycVar.e1 == motionEvent.getPointerId(1)) || (hycVar.d1 == motionEvent.getPointerId(1) && hycVar.e1 == motionEvent.getPointerId(0)))) || motionEvent.getActionMasked() == 3)) {
+                getParent().requestDisallowInterceptTouchEvent(false);
+                hycVar.e();
+            }
+        } else {
+            if (motionEvent.getActionMasked() == 0) {
+                RectF rectF = bm.P;
+                rectF.set(c0dVar.getX(), c0dVar.getY(), c0dVar.getX() + c0dVar.getMeasuredWidth(), c0dVar.getY() + c0dVar.getMeasuredHeight());
+                rectF.inset(((c0dVar.getMeasuredHeight() * c0dVar.U) - c0dVar.getMeasuredHeight()) / 2.0f, ((c0dVar.getMeasuredWidth() * c0dVar.U) - c0dVar.getMeasuredWidth()) / 2.0f);
+                boolean z = jg5.q5;
+                float f2 = rectF.top;
+                if (!z) {
+                    rectF.top = Math.max(f2, a.getCurrentActionBarHeight());
+                    rectF.bottom = Math.min(rectF.bottom, c0dVar.getMeasuredHeight() - bm.M(90.0f));
+                } else {
+                    rectF.top = Math.max(f2, a.getCurrentActionBarHeight());
+                    rectF.right = Math.min(rectF.right, c0dVar.getMeasuredWidth() - bm.M(90.0f));
+                }
+                boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+                hycVar.h1 = contains;
+                if (!contains) {
+                    hycVar.e();
                 }
             }
-            this.a.l(this.b, i, ew4Var2, j04Var.f.b, atomicLong.get() + this.c);
+            if (hycVar.h1 && !hycVar.a1 && motionEvent.getPointerCount() == 2) {
+                hycVar.X0 = (float) Math.hypot(motionEvent.getX(1) - motionEvent.getX(0), motionEvent.getY(1) - motionEvent.getY(0));
+                float x4 = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
+                hycVar.b1 = x4;
+                hycVar.V0 = x4;
+                float y4 = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
+                hycVar.c1 = y4;
+                hycVar.W0 = y4;
+                hycVar.f1 = 1.0f;
+                hycVar.d1 = motionEvent.getPointerId(0);
+                hycVar.e1 = motionEvent.getPointerId(1);
+                hycVar.a1 = true;
+            }
         }
-        atomicLong.addAndGet(b);
-    }
-
-    @Override
-    public final int d() {
-        return this.a.g(this.b);
-    }
-
-    @Override
-    public final int e(Bitmap bitmap, gx2 gx2Var) {
-        if (this.a.n(this.b, bitmap, gx2Var)) {
-            return 1;
+        hycVar.s.invalidate();
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action != 1) {
+                if (action == 3) {
+                    this.c = false;
+                }
+            } else if (this.c) {
+                float x5 = motionEvent.getX() - this.a;
+                float y5 = motionEvent.getY() - this.b;
+                long currentTimeMillis = System.currentTimeMillis();
+                float f3 = (y5 * y5) + (x5 * x5);
+                float f4 = hycVar.t0;
+                if (f3 < f4 * f4 && currentTimeMillis - this.d < 300 && currentTimeMillis - hycVar.K0 > 300) {
+                    hycVar.K0 = System.currentTimeMillis();
+                    if (hycVar.C0) {
+                        hycVar.c(false);
+                    } else if (hycVar.z0) {
+                        hycVar.r(!hycVar.x0);
+                        hycVar.q0 = hycVar.p0;
+                        if (!hycVar.x0 && (t0dVar = hycVar.N0) != null && t0dVar.W) {
+                            t0dVar.f(true);
+                        }
+                        hycVar.y();
+                    }
+                }
+                this.c = false;
+            }
+        } else {
+            this.a = motionEvent.getX();
+            this.b = motionEvent.getY();
+            this.c = true;
+            this.d = System.currentTimeMillis();
         }
-        return 2;
-    }
-
-    @Override
-    public final void f() {
-        this.a.q(this.b);
-    }
-
-    @Override
-    public final boolean g() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean h(long j) {
-        return this.a.f(this.b);
+        if (!hycVar.h1 && !this.c) {
+            return false;
+        }
+        return true;
     }
 }

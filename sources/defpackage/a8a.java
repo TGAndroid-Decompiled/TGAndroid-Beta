@@ -1,22 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
-public final class a8a extends gh3 {
-    @Override
-    public final void c(Context context, int i, r50 r50Var, Handler handler, pc4 pc4Var, ArrayList arrayList) {
-        arrayList.add(new az6(context, this.b, handler, pc4Var, r50Var));
+import androidx.recyclerview.widget.RecyclerView;
+public final class a8a extends si9 {
+    public final byte a;
+    public final ul3 b;
+
+    public a8a(ul3 ul3Var, byte b) {
+        this.a = b;
+        this.b = ul3Var;
     }
 
     @Override
-    public final void e(Context context, int i, Handler handler, pc4 pc4Var, ArrayList arrayList) {
-        pz6 pz6Var = new pz6(context);
-        pz6Var.c = this.b;
-        pz6Var.d = (short) 5000;
-        pz6Var.e = handler;
-        pz6Var.f = pc4Var;
-        pz6Var.g = (byte) 50;
-        arrayList.add(new rz6(pz6Var));
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        ul3 ul3Var = this.b;
+        switch (b) {
+            case 0:
+                ul3Var.T();
+                return;
+            default:
+                ul3Var.T();
+                return;
+        }
     }
 }

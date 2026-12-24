@@ -1,23 +1,35 @@
 package defpackage;
-public final class d4b implements sfa {
-    @Override
-    public final boolean c() {
-        return true;
+
+import org.telegram.tgnet.tl.TL_stars;
+public final class d4b implements Runnable {
+    public final byte a;
+    public final p b;
+    public final h61[] c;
+    public final TL_stars.UniqueStarGiftValueInfo d;
+    public final String e;
+
+    public d4b(p pVar, h61[] h61VarArr, TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo, String str, byte b) {
+        this.a = b;
+        this.b = pVar;
+        this.c = h61VarArr;
+        this.d = uniqueStarGiftValueInfo;
+        this.e = str;
     }
 
     @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final rfa f(long j) {
-        ufa ufaVar = new ufa(j, 0L);
-        return new rfa(ufaVar, ufaVar);
-    }
-
-    @Override
-    public final long h() {
-        return -9223372036854775807L;
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo = this.d;
+        h61[] h61VarArr = this.c;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.a(h61VarArr[0], wi6.a0(null, null, 2131749269, mj0.h().e(uniqueStarGiftValueInfo.floor_price, uniqueStarGiftValueInfo.currency), str));
+                return;
+            default:
+                pVar.a(h61VarArr[0], wi6.a0(null, null, 2131749277, mj0.h().e(uniqueStarGiftValueInfo.average_price, uniqueStarGiftValueInfo.currency), str));
+                return;
+        }
     }
 }

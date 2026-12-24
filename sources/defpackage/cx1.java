@@ -1,222 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-public final class cx1 extends FrameLayout implements df4, c6c {
-    public final fo0 a;
-    public final fo0 b;
-    public ImageView c;
-    public ImageView d;
-    public ql2 e;
-    public f6c f;
-    public float h;
-    public int n;
-    public hn0 r;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Wallet.c;
+public final class cx1 implements xpc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public cx1(Context context) {
-        super(context);
-        i83 i83Var = i83.h;
-        this.a = new fo0(0, this, i83Var, 320L, false);
-        this.b = new fo0(1, this, i83Var, 320L, true);
-        this.h = 1.0f;
-    }
-
-    public static cx1 c(jn0 jn0Var, ms1 ms1Var, f6c f6cVar, Context context) {
-        int i = j6c.Fl;
-        int u0 = j6c.u0(i, f6cVar);
-        cx1 cx1Var = new cx1(context);
-        cx1Var.f = f6cVar;
-        cx1Var.setBlurredBackgroundDrawable(jn0Var.c(cx1Var, ms1Var, false));
-        cx1Var.setIconColor(u0);
-        int M = cm.M(22.0f);
-        int p1 = j6c.p1(0.15f, u0);
-        int M2 = cm.M(6.0f);
-        w2a T = j6c.T(M, p1, M2, M2, M2, M2);
-        i7c K = m7c.K(0.15f, i);
-        cx1Var.setBackground(T);
-        m7c.j(cx1Var, T, null, K, f6cVar);
-        return cx1Var;
-    }
-
-    public static cx1 d(Context context, jn0 jn0Var, zm0 zm0Var, f6c f6cVar, int i, int i2) {
-        int i3 = j6c.Fl;
-        int u0 = j6c.u0(i3, f6cVar);
-        cx1 cx1Var = new cx1(context);
-        cx1Var.f = f6cVar;
-        cx1Var.setBlurredBackgroundDrawable(jn0Var.c(cx1Var, zm0Var, false));
-        cx1Var.f(i, i2);
-        cx1Var.setIconColor(u0);
-        int M = cm.M(22.0f);
-        int p1 = j6c.p1(0.15f, u0);
-        int M2 = cm.M(6.0f);
-        w2a T = j6c.T(M, p1, M2, M2, M2, M2);
-        i7c K = m7c.K(0.15f, i3);
-        cx1Var.setBackground(T);
-        m7c.j(cx1Var, T, null, K, f6cVar);
-        return cx1Var;
+    public cx1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final void L(int i, float f, float f2, ef4 ef4Var) {
-        if (i == 0) {
-            a();
-            b();
-        }
-        if (i == 1) {
-            a();
-            b();
-        }
-    }
-
-    public final void a() {
-        int i;
-        float f = 1.0f - this.a.e;
-        float U1 = cm.U1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setAlpha(U1);
-            this.c.setScaleX(cm.U1(0.4f, 1.0f, f));
-            this.c.setScaleY(cm.U1(0.4f, 1.0f, f) * this.h);
-            ImageView imageView2 = this.c;
-            if (f > 0.0f) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            imageView2.setVisibility(i);
-        }
-    }
-
-    public final void b() {
-        int i;
-        float f = this.a.e;
-        float U1 = cm.U1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setAlpha(U1);
-            this.d.setScaleX(cm.U1(0.4f, 1.0f, f));
-            this.d.setScaleY(cm.U1(0.4f, 1.0f, f));
-            if (f > 0.0f) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            if (this.d.getVisibility() != i) {
-                this.d.setVisibility(i);
-                this.e.c = -1L;
-            }
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        this.r.draw(canvas);
-        super.draw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.a(z, z2);
-    }
-
-    public final void f(int i, int i2) {
-        if (this.c == null) {
-            if (i == 0) {
+    public final void a(Object obj, Object obj2, Object obj3) {
+        byte b = this.a;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        Object obj7 = this.b;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
+                boolean[] zArr = (boolean[]) obj6;
+                i1d i1dVar = (i1d) obj5;
+                String str = (String) obj4;
+                Boolean bool = (Boolean) obj;
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                int i = ChatActivityEnterView.V7;
+                ow1 ow1Var = chatActivityEnterView.o6;
+                boolean z = false;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    chatActivityEnterView.N0 = System.currentTimeMillis();
+                    i1dVar.run();
+                    long L2 = chatActivityEnterView.L2(str, new hp1(chatActivityEnterView, bool, num, num2, (byte) 4));
+                    if (num.intValue() == 0) {
+                        z = true;
+                    }
+                    chatActivityEnterView.n6 = z;
+                    bm.r(ow1Var);
+                    bm.h3(ow1Var, L2 + 500);
+                    return;
+                }
                 return;
-            }
-            ImageView imageView = new ImageView(getContext());
-            this.c = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, zdf.e(i2, i2, 17));
-            a();
+            case 1:
+                c cVar = (c) obj7;
+                cqc cqcVar = (cqc) obj6;
+                byte[] bArr = (byte[]) obj5;
+                j95 j95Var = (j95) obj4;
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
+                int i2 = cVar.a;
+                if (tL_error != null) {
+                    if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        String str2 = tL_error.text;
+                        if (str2 == null) {
+                            str2 = "NULL_ERROR";
+                        }
+                        cqcVar.a(str2);
+                        return;
+                    }
+                    return;
+                }
+                cVar.G0(walletState);
+                new y95(i2, c.E(), cVar.A()).q(znc.h(i2).e(), bArr, j95Var, cqcVar);
+                cVar.f0();
+                return;
+            default:
+                m8d m8dVar = (m8d) obj7;
+                c cVar2 = (c) obj6;
+                TLRPC.User user = (TLRPC.User) obj5;
+                String str3 = (String) obj4;
+                String str4 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                cqc cqcVar2 = (cqc) obj3;
+                if (!c.b(m8dVar.f, cVar2.A())) {
+                    cqcVar2.a("WALLET_CHANGED");
+                    return;
+                } else {
+                    cVar2.u0(user, str3, 0L, str4, null, m8dVar.e, null, new a7d(m8dVar, cqcVar2, (byte) 2), null);
+                    return;
+                }
         }
-        this.c.setImageResource(i);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.r.setBounds(0, 0, i, i2);
-    }
-
-    public void setBlurredBackgroundDrawable(hn0 hn0Var) {
-        this.r = hn0Var;
-        hn0Var.r(cm.M(6.0f));
-        this.r.s(cm.M(22.0f));
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        e(z, false);
-    }
-
-    public void setIcon(int i) {
-        f(i, 48);
-    }
-
-    public void setIconColor(int i) {
-        BlendMode blendMode;
-        ImageView imageView = this.c;
-        if (imageView == null) {
-            return;
-        }
-        this.n = i;
-        if (Build.VERSION.SDK_INT >= 29) {
-            bx1.j();
-            blendMode = BlendMode.SRC_IN;
-            imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
-            return;
-        }
-        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-    }
-
-    public void setIconPadding(int i) {
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setPadding(0, i, 0, 0);
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        hn0 hn0Var = this.r;
-        if (hn0Var != null) {
-            hn0Var.updateColors();
-            invalidate();
-        }
-        int u0 = j6c.u0(j6c.Fl, this.f);
-        if (this.c != null && u0 != this.n) {
-            setIconColor(u0);
-        }
-        int M = cm.M(22.0f);
-        int p1 = j6c.p1(0.15f, u0);
-        if (getBackground() instanceof RippleDrawable) {
-            j6c.F1(getBackground(), p1, true);
-            return;
-        }
-        int M2 = cm.M(6.0f);
-        setBackground(j6c.T(M, p1, M2, M2, M2, M2));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void z0(float f, int i) {
     }
 }

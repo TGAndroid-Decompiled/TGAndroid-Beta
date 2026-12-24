@@ -1,10 +1,12 @@
 package defpackage;
-public final class z11 {
-    public final byte[] a;
-    public final int b;
+public final class z11 extends b21 {
+    @Override
+    public final int b() {
+        return -47814;
+    }
 
-    public z11(int i, byte[] bArr) {
-        this.a = bArr;
-        this.b = i;
+    @Override
+    public final int d() {
+        return 2131624135;
     }
 }

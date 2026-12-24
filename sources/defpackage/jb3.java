@@ -1,140 +1,66 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.util.Log;
-import java.util.ArrayDeque;
-import java.util.Arrays;
-import java.util.concurrent.Callable;
-import org.webrtc.EglBase;
-import org.webrtc.EglThread;
-public final class jb3 implements Callable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class jb3 implements mh9, vd {
+    public final nb3 a;
 
-    public jb3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public jb3(nb3 nb3Var) {
+        this.a = nb3Var;
     }
 
     @Override
-    public final Object call() {
-        EglBase.EglConnection lambda$create$0;
-        String str;
-        ServiceInfo serviceInfo;
-        String str2;
-        String str3;
-        int i;
-        ComponentName startService;
-        int i2 = -1;
-        int i3 = 0;
-        switch (this.a) {
-            case 0:
-                kb3 kb3Var = (kb3) this.b;
-                byte[] bArr = (byte[]) this.c;
-                return kz.h(bArr, bArr.length, kb3Var.c, kb3Var.d);
-            case 1:
-                kb3 kb3Var2 = (kb3) this.b;
-                Uri uri = (Uri) this.c;
-                ib3 createDataSource = kb3Var2.b.createDataSource();
-                BitmapFactory.Options options = kb3Var2.c;
-                int i4 = kb3Var2.d;
-                try {
-                    ob3 ob3Var = new ob3(0L, uri);
-                    bf3 bf3Var = (bf3) createDataSource;
-                    bf3Var.open(ob3Var);
-                    byte[] bArr2 = new byte[1024];
-                    int i5 = 0;
-                    while (i3 != -1) {
-                        if (i5 == bArr2.length) {
-                            bArr2 = Arrays.copyOf(bArr2, bArr2.length << 1);
-                        }
-                        i3 = bf3Var.read(bArr2, i5, bArr2.length - i5);
-                        if (i3 != -1) {
-                            i5 += i3;
-                        }
-                    }
-                    byte[] copyOf = Arrays.copyOf(bArr2, i5);
-                    Bitmap h = kz.h(copyOf, copyOf.length, options, i4);
-                    bf3Var.close();
-                    return h;
-                } catch (Throwable th) {
-                    ((bf3) createDataSource).close();
-                    throw th;
+    public final int run() {
+        nb3 nb3Var = this.a;
+        ArrayList arrayList = nb3Var.k3;
+        int i = 0;
+        while (true) {
+            if (i < arrayList.size()) {
+                if (((ib3) arrayList.get(i)).a == 5) {
+                    break;
                 }
-            case 2:
-                lambda$create$0 = EglThread.lambda$create$0((EglBase.Context) this.b, (int[]) this.c);
-                return lambda$create$0;
-            default:
-                Context context = (Context) this.b;
-                Intent intent = (Intent) this.c;
-                zpa B = zpa.B();
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "Starting service");
-                }
-                ((ArrayDeque) B.e).offer(intent);
-                Intent intent2 = new Intent("com.google.firebase.MESSAGING_EVENT");
-                intent2.setPackage(context.getPackageName());
-                synchronized (B) {
-                    str = (String) B.b;
-                    if (str == null) {
-                        ResolveInfo resolveService = context.getPackageManager().resolveService(intent2, 0);
-                        str = null;
-                        if (resolveService != null && (serviceInfo = resolveService.serviceInfo) != null) {
-                            if (context.getPackageName().equals(serviceInfo.packageName) && (str2 = serviceInfo.name) != null) {
-                                if (str2.startsWith(".")) {
-                                    str3 = context.getPackageName() + serviceInfo.name;
-                                    B.b = str3;
-                                } else {
-                                    str3 = serviceInfo.name;
-                                    B.b = str3;
-                                }
-                                str = str3;
-                            } else {
-                                Log.e("FirebaseMessaging", "Error resolving target intent service, skipping classname enforcement. Resolved service was: " + serviceInfo.packageName + "/" + serviceInfo.name);
-                            }
-                        } else {
-                            Log.e("FirebaseMessaging", "Failed to resolve target intent service, skipping classname enforcement");
-                        }
-                    }
-                }
-                if (str != null) {
-                    if (Log.isLoggable("FirebaseMessaging", 3)) {
-                        Log.d("FirebaseMessaging", "Restricting intent to a specific service: ".concat(str));
-                    }
-                    intent2.setClassName(context.getPackageName(), str);
-                }
-                try {
-                    if (B.I(context)) {
-                        startService = s3e.d(context, intent2);
-                    } else {
-                        startService = context.startService(intent2);
-                        Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");
-                    }
-                    if (startService == null) {
-                        Log.e("FirebaseMessaging", "Error while delivering the message: ServiceIntent not found.");
-                        i2 = 404;
-                    }
-                } catch (IllegalStateException e) {
-                    Log.e("FirebaseMessaging", "Failed to start service while in background: " + e);
-                    i = 402;
-                    i2 = i;
-                    return Integer.valueOf(i2);
-                } catch (SecurityException e2) {
-                    Log.e("FirebaseMessaging", "Error while delivering the message to the serviceIntent", e2);
-                    i = 401;
-                    i2 = i;
-                    return Integer.valueOf(i2);
-                }
-                return Integer.valueOf(i2);
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
+        }
+        if (i < 0) {
+            return -1;
+        }
+        nb3Var.h3.g1(i, bm.M(60.0f));
+        return i;
+    }
+
+    @Override
+    public final void u(de deVar, int i) {
+        int i2;
+        int i3;
+        int i4;
+        nb3 nb3Var = this.a;
+        qb3 qb3Var = nb3Var.w3;
+        ArrayList arrayList = nb3Var.n3;
+        arrayList.clear();
+        int i5 = 0;
+        while (true) {
+            mb3[] mb3VarArr = nb3Var.o3;
+            if (i5 >= mb3VarArr.length) {
+                i2 = ((e) qb3Var).currentAccount;
+                tdb.c(i2).l(0);
+                i3 = ((e) qb3Var).currentAccount;
+                tdb.c(i3).l(1);
+                i4 = ((e) qb3Var).currentAccount;
+                tdb.c(i4).l(2);
+                nb3Var.f3 = true;
+                nb3Var.K1();
+                nb3Var.L1(true);
+                return;
+            }
+            mb3 mb3Var = mb3VarArr[i5];
+            if (mb3Var.c > 0) {
+                arrayList.add(Integer.valueOf(mb3Var.d));
+            }
+            i5++;
         }
     }
 }

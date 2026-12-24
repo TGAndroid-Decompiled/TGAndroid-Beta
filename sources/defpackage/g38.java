@@ -1,351 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public class g38 extends FrameLayout {
-    public final TextView a;
-    public final ko b;
-    public final TextView c;
-    public final ImageView d;
-    public final f38 e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public final byte r;
-    public boolean s;
+import org.telegram.messenger.voip.OpusDred;
+public final class g38 implements Runnable {
+    public final byte a = 1;
+    public final xw7 b;
+    public final tw7[] c;
 
-    public g38(Context context, int i, int i2, boolean z, f6c f6cVar) {
-        super(context);
-        int i3;
-        int i4;
-        int i5;
-        float f;
-        float f2;
-        int i6;
-        int i7;
-        int i8;
-        float f3;
-        int i9;
-        float f4;
-        int i10;
-        int i11;
-        int i12;
-        float f5;
-        float f6;
-        int i13;
-        int i14;
-        int i15;
-        this.h = true;
-        setWillNotDraw(false);
-        this.r = i2;
-        if (z) {
-            ImageView imageView = new ImageView(context);
-            this.d = imageView;
-            imageView.setFocusable(false);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            if (on6.a0) {
-                i15 = 5;
-            } else {
-                i15 = 3;
-            }
-            addView(imageView, zdf.d(48, 48.0f, i15 | 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        m7c.X(textView, j6c.A6, f6cVar);
-        wz8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (on6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView.setGravity(i3 | 16);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z2 = on6.a0;
-        if (z2) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i16 = i4 | 48;
-        if (z2) {
-            f = 80.0f;
-        } else {
-            if (z) {
-                i5 = 64;
-            } else {
-                i5 = i;
-            }
-            f = i5;
-        }
-        int i17 = (i2 - 70) / 2;
-        float f7 = i17 + 13;
-        if (z2) {
-            if (z) {
-                i14 = 64;
-            } else {
-                i14 = i;
-            }
-            f2 = i14;
-        } else {
-            f2 = 80.0f;
-        }
-        addView(textView, zdf.d(-1, -2.0f, i16, f, f7, f2, 0.0f));
-        ko koVar = new ko(context, false, false, false);
-        this.b = koVar;
-        koVar.b(0.55f, 320L, i83.h);
-        int i18 = j6c.t6;
-        m7c.U(koVar, i18, f6cVar);
-        koVar.setTextSize(cm.M(13.0f));
-        if (on6.a0) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        koVar.setGravity(i6);
-        koVar.setPadding(0, 0, 0, 0);
-        koVar.setEllipsizeByGradient(true);
-        boolean z3 = on6.a0;
-        if (z3) {
-            i7 = 5;
-        } else {
-            i7 = 3;
-        }
-        int i19 = i7 | 48;
-        if (z3) {
-            f3 = 80.0f;
-        } else {
-            if (z) {
-                i8 = 64;
-            } else {
-                i8 = i;
-            }
-            f3 = i8;
-        }
-        if (z) {
-            i9 = 2;
-        } else {
-            i9 = 0;
-        }
-        float f8 = (29 - i9) + i17;
-        if (z3) {
-            if (z) {
-                i13 = 64;
-            } else {
-                i13 = i;
-            }
-            f4 = i13;
-        } else {
-            f4 = 80.0f;
-        }
-        addView(koVar, zdf.d(-1, -2.0f, i19, f3, f8, f4, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        m7c.X(textView2, i18, f6cVar);
-        textView2.setTextSize(1, 13.0f);
-        if (on6.a0) {
-            i10 = 5;
-        } else {
-            i10 = 3;
-        }
-        textView2.setGravity(i10);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setEllipsize(null);
-        textView2.setPadding(0, 0, 0, 0);
-        textView2.setVisibility(8);
-        boolean z4 = on6.a0;
-        if (z4) {
-            i11 = 5;
-        } else {
-            i11 = 3;
-        }
-        int i20 = i11 | 48;
-        if (z4) {
-            f5 = 80.0f;
-        } else {
-            if (z) {
-                i12 = 64;
-            } else {
-                i12 = i;
-            }
-            f5 = i12;
-        }
-        float f9 = (38 - (z ? 2 : 0)) + i17;
-        if (z4) {
-            f6 = z ? 64 : i;
-        } else {
-            f6 = 80.0f;
-        }
-        addView(textView2, zdf.d(-2, -2.0f, i20, f5, f9, f6, 0.0f));
-        f38 f38Var = new f38(this, context, f6cVar);
-        this.e = f38Var;
-        int i21 = j6c.G6;
-        int i22 = j6c.H6;
-        int i23 = j6c.X5;
-        f38Var.d(i21, i22, i23, i23);
-        addView(f38Var, zdf.d(37, 40.0f, (on6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        f38Var.setFocusable(false);
-    }
-
-    public final void b(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, boolean z2, boolean z3, boolean z4) {
-        this.a.setText(charSequence);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setImageResource(i);
-            m7c.s(imageView, j6c.D5, null, PorterDuff.Mode.MULTIPLY);
-        }
-        boolean z5 = this.s;
-        f38 f38Var = this.e;
-        f38Var.b(i2, z, z5);
-        setMultiline(z2);
-        boolean z6 = this.n;
-        ko koVar = this.b;
-        TextView textView = this.c;
-        if (z6) {
-            textView.setText(charSequence2);
-        } else {
-            koVar.c(charSequence2, z4, true);
-        }
-        if (this.n) {
-            koVar = textView;
-        }
-        koVar.setVisibility(0);
-        f38Var.setContentDescription(charSequence);
-        this.f = z3;
-    }
-
-    public Switch getCheckBox() {
-        return this.e;
+    public g38(xw7 xw7Var, tw7[] tw7VarArr) {
+        this.b = xw7Var;
+        this.c = tw7VarArr;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int y;
-        int E;
-        float f;
-        float M;
-        int i;
-        if (this.f) {
-            boolean z = on6.a0;
-            float f2 = 20.0f;
-            ImageView imageView = this.d;
-            if (z) {
-                M = 0.0f;
-            } else {
-                if (imageView != null) {
-                    f = 64.0f;
-                } else {
-                    f = 20.0f;
+    public final void run() {
+        byte b = this.a;
+        tw7[] tw7VarArr = this.c;
+        xw7 xw7Var = this.b;
+        switch (b) {
+            case 0:
+                tw7 tw7Var = tw7VarArr[0];
+                if (tw7Var != null) {
+                    xw7Var.n(tw7Var, 1);
+                    tw7VarArr[0] = null;
+                    return;
                 }
-                M = cm.M(f);
-            }
-            float f3 = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (on6.a0) {
-                if (imageView != null) {
-                    f2 = 64.0f;
-                }
-                i = cm.M(f2);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, j6c.h0);
-        }
-        if (this.h) {
-            if (on6.a0) {
-                y = cm.M(76.0f);
-            } else {
-                y = ny6.y(76.0f, getMeasuredWidth(), 1);
-            }
-            canvas.drawRect(y, wz8.E(22.0f, getMeasuredHeight(), 2), y + 2, cm.M(22.0f) + E, j6c.h0);
+                return;
+            default:
+                OpusDred.lambda$loadDocument$12(xw7Var, tw7VarArr);
+                return;
         }
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        if (this.n) {
-            TextView textView = this.c;
-            if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-                sb.append("\n");
-                sb.append(textView.getText());
-            }
-        } else {
-            ko koVar = this.b;
-            if (koVar != null && !TextUtils.isEmpty(koVar.getText())) {
-                sb.append("\n");
-                sb.append(koVar.getText());
-            }
-        }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.e.h);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.n) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(this.r), 1073741824));
-        }
-    }
-
-    public void setAnimationsEnabled(boolean z) {
-        this.s = z;
-    }
-
-    public void setChecked(boolean z) {
-        this.e.c(z, true);
-    }
-
-    public void setDrawLine(boolean z) {
-        this.h = z;
-    }
-
-    public void setMultiline(boolean z) {
-        this.n = z;
-        ko koVar = this.b;
-        TextView textView = this.c;
-        if (z) {
-            textView.setVisibility(0);
-            koVar.setVisibility(8);
-            textView.setPadding(0, 0, 0, cm.M(14.0f));
-            return;
-        }
-        textView.setVisibility(8);
-        koVar.setVisibility(0);
-        koVar.setPadding(0, 0, 0, 0);
-    }
-
-    public void setValue(CharSequence charSequence) {
-        if (this.n) {
-            this.c.setText(charSequence);
-        } else {
-            this.b.c(charSequence, true, true);
-        }
-    }
-
-    public int a(int i) {
-        return i;
-    }
-
-    public g38(Context context) {
-        this(context, 21, 70, false, null);
+    public g38(tw7[] tw7VarArr, xw7 xw7Var) {
+        this.c = tw7VarArr;
+        this.b = xw7Var;
     }
 }

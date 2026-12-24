@@ -1,150 +1,119 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
-public final class k19 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public n49 f;
-    public m49 g;
-    public int h;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
+public final class k19 implements uf2 {
+    public final int a;
+    public final TLRPC.ChatParticipant b;
+    public final boolean c;
+    public final boolean[] d;
+    public final ProfileActivity e;
 
-    public k19(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public k19(ProfileActivity profileActivity, int i, TLRPC.ChatParticipant chatParticipant, boolean z, boolean[] zArr) {
+        this.e = profileActivity;
+        this.a = i;
+        this.b = chatParticipant;
+        this.c = z;
+        this.d = zArr;
     }
 
-    public final void a() {
-        n49 n49Var = this.f;
-        if (n49Var != null && this.g == null) {
-            ArrayList arrayList = n49Var.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                m49 m49Var = (m49) obj;
-                String str = ((k49) m49Var.b.a.get(0)).d;
-                int i2 = this.a.months;
-                if (i2 == 12) {
-                    if (str.equals("P1Y")) {
-                        this.g = m49Var;
-                        return;
-                    }
+    @Override
+    public final void a(TLRPC.User user) {
+        int i;
+        ProfileActivity profileActivity = this.e;
+        UndoView undoView = profileActivity.M;
+        long j = -profileActivity.f1;
+        if (profileActivity.F2.megagroup) {
+            i = 10;
+        } else {
+            i = 9;
+        }
+        undoView.m(j, user, i);
+    }
+
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.ChatFull chatFull;
+        boolean z;
+        TLRPC.ChatParticipant tL_chatParticipant;
+        TLRPC.ChannelParticipant tL_channelParticipant;
+        int i2 = 0;
+        TLRPC.ChatParticipant chatParticipant = this.b;
+        ProfileActivity profileActivity = this.e;
+        int i3 = this.a;
+        if (i3 == 0) {
+            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
+                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
+                if (i == 1) {
+                    tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
+                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
+                    tL_channelParticipant.flags |= 4;
                 } else {
-                    Locale locale = Locale.ROOT;
-                    if (str.equals("P" + i2 + "M")) {
-                        this.g = m49Var;
-                        return;
+                    tL_channelParticipant = new TLRPC.TL_channelParticipant();
+                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
+                }
+                tL_channelParticipant.inviter_id = profileActivity.getUserConfig().e();
+                tL_chatChannelParticipant.channelParticipant.peer = new TLRPC.TL_peerUser();
+                TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+                channelParticipant.peer.user_id = chatParticipant.user_id;
+                channelParticipant.date = chatParticipant.date;
+                channelParticipant.banned_rights = tL_chatBannedRights;
+                channelParticipant.admin_rights = tL_chatAdminRights;
+                channelParticipant.rank = str;
+            } else if (chatParticipant != null) {
+                if (i == 1) {
+                    tL_chatParticipant = new TLRPC.TL_chatParticipantAdmin();
+                } else {
+                    tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                }
+                tL_chatParticipant.user_id = chatParticipant.user_id;
+                tL_chatParticipant.date = chatParticipant.date;
+                tL_chatParticipant.inviter_id = chatParticipant.inviter_id;
+                int indexOf = profileActivity.v2.participants.participants.indexOf(chatParticipant);
+                if (indexOf >= 0) {
+                    profileActivity.v2.participants.participants.set(indexOf, tL_chatParticipant);
+                }
+            }
+            if (i == 1 && !this.c) {
+                this.d[0] = true;
+            }
+        } else if (i3 == 1 && i == 0 && profileActivity.F2.megagroup && (chatFull = profileActivity.v2) != null && chatFull.participants != null) {
+            int i4 = 0;
+            while (true) {
+                if (i4 < profileActivity.v2.participants.participants.size()) {
+                    if (fc7.F1(((TLRPC.TL_chatChannelParticipant) profileActivity.v2.participants.participants.get(i4)).channelParticipant.peer) == chatParticipant.user_id) {
+                        TLRPC.ChatFull chatFull2 = profileActivity.v2;
+                        chatFull2.participants_count--;
+                        chatFull2.participants.participants.remove(i4);
+                        z = true;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    z = false;
+                    break;
+                }
+            }
+            TLRPC.ChatFull chatFull3 = profileActivity.v2;
+            if (chatFull3 != null && chatFull3.participants != null) {
+                while (true) {
+                    if (i2 >= profileActivity.v2.participants.participants.size()) {
+                        break;
+                    } else if (profileActivity.v2.participants.participants.get(i2).user_id == chatParticipant.user_id) {
+                        profileActivity.v2.participants.participants.remove(i2);
+                        z = true;
+                        break;
+                    } else {
+                        i2++;
                     }
                 }
             }
-        }
-    }
-
-    public final String b() {
-        boolean b = g31.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                m49 m49Var = this.g;
-                if (m49Var == null) {
-                    return "";
-                }
-                return ((k49) m49Var.b.a.get(0)).c;
-            }
-            return "";
-        }
-        return tL_premiumSubscriptionOption.currency;
-    }
-
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
+            if (z) {
+                profileActivity.p4(true);
+                profileActivity.s4();
+                profileActivity.d.f();
             }
         }
-        return this.b;
-    }
-
-    public final String d() {
-        if (!g31.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            yj0.h();
-            return yj0.f(b(), 6, g(), false);
-        }
-        return yj0.h().e(g(), b());
-    }
-
-    public final String e() {
-        if (!g31.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            yj0.h();
-            return yj0.f(b(), 6, h(), false);
-        }
-        return yj0.h().e(h(), b());
-    }
-
-    public final String f() {
-        if (!g31.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            yj0.h();
-            return yj0.f(b(), 6, i(), false);
-        }
-        return yj0.h().e(i(), b());
-    }
-
-    public final long g() {
-        boolean b = g31.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                m49 m49Var = this.g;
-                if (m49Var == null) {
-                    return 0L;
-                }
-                return ((k49) m49Var.b.a.get(0)).b;
-            }
-            return 0L;
-        }
-        return tL_premiumSubscriptionOption.amount;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
     }
 }

@@ -1,58 +1,55 @@
 package defpackage;
+public abstract class iu8 implements cu8 {
+    public static final eu8 a;
+    public static final iu8[] b;
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class iu8 {
-    public static ju3 a;
-    public static final z15 b = new z15(25165824, (byte) 3);
-    public static final uz4 c = new uz4(16, 0.75f, true, (byte) 3);
-    public static final HashMap d = new HashMap();
-    public static final HashSet e = new HashSet();
+    static {
+        eu8 eu8Var = new eu8();
+        a = eu8Var;
+        b = new iu8[]{eu8Var, new iu8() {
+            @Override
+            public final boolean apply(Object obj) {
+                return false;
+            }
 
-    public static int a(Bitmap bitmap) {
-        if (bitmap == null) {
-            return 0;
-        }
-        return bitmap.getAllocationByteCount();
+            @Override
+            public final String toString() {
+                return "Predicates.alwaysFalse()";
+            }
+        }, new iu8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj == null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.isNull()";
+            }
+        }, new iu8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj != null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.notNull()";
+            }
+        }};
     }
 
-    public static void b(final int i, final ug7 ug7Var, Runnable runnable) {
-        TLRPC.Document F0 = ug7Var.F0();
-        if (F0 != null) {
-            final long j = F0.id;
-            if (!ep7.s1(i).q4.F0.f && b.get(Long.valueOf(j)) == null && !c.containsKey(Long.valueOf(j))) {
-                HashMap hashMap = d;
-                ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
-                if (arrayList != null) {
-                    if (runnable != null) {
-                        arrayList.add(runnable);
-                    }
-                    e.add(Long.valueOf(j));
-                    return;
-                }
-                ArrayList arrayList2 = new ArrayList();
-                if (runnable != null) {
-                    arrayList2.add(runnable);
-                }
-                hashMap.put(Long.valueOf(j), arrayList2);
-                final TLRPC.Message message = ug7Var.k;
-                final String language = on6.D0().y.getLanguage();
-                final float f = cm.p;
-                ju3 ju3Var = a;
-                if (ju3Var == null) {
-                    ju3Var = new ju3("pkpass", true);
-                    a = ju3Var;
-                }
-                ju3Var.postRunnable(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.hu8.run():void");
-                    }
-                });
-            }
-        }
+    public static iu8 valueOf(String str) {
+        return (iu8) Enum.valueOf(iu8.class, str);
+    }
+
+    public static iu8[] values() {
+        return (iu8[]) b.clone();
     }
 }

@@ -1,147 +1,80 @@
 package defpackage;
+public final class vp7 implements dy3 {
+    public String e;
+    public wec f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final m88 a = new m88(2, new byte[15]);
+    public final jf1 b = new jf1();
+    public final m88 c = new m88();
+    public final w01 p = new w01();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-public final class vp7 implements Runnable {
-    public final byte a;
-    public final sr7 b;
-    public final int c;
-    public final long d;
-
-    public vp7(sr7 sr7Var, int i, long j, byte b) {
-        this.a = b;
-        this.b = sr7Var;
-        this.c = i;
-        this.d = j;
+    @Override
+    public final void b(defpackage.m88 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp7.b(m88):void");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        long j = this.d;
-        int i = this.c;
-        sr7 sr7Var = this.b;
-        try {
-            try {
-                try {
-                    switch (b) {
-                        case 0:
-                            sr7Var.C0(i, j);
-                            return;
-                        case 1:
-                            try {
-                                SQLiteDatabase sQLiteDatabase = sr7Var.b;
-                                Locale locale = Locale.US;
-                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
-                                return;
-                            } catch (SQLiteException e) {
-                                sr7Var.p(e, true);
-                                return;
-                            }
-                        case 2:
-                            try {
-                                sQLitePreparedStatement = sr7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindInteger(1, i);
-                                sQLitePreparedStatement.bindLong(2, j);
-                                sQLitePreparedStatement.step();
-                                sQLitePreparedStatement.dispose();
-                                return;
-                            } catch (Exception e2) {
-                                sr7Var.p(e2, true);
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        case 3:
-                            try {
-                                sQLitePreparedStatement = sr7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
-                                sQLitePreparedStatement.bindInteger(1, i);
-                                sQLitePreparedStatement.bindLong(2, j);
-                                sQLitePreparedStatement.step();
-                                sQLitePreparedStatement.dispose();
-                                return;
-                            } catch (Exception e3) {
-                                sr7Var.p(e3, true);
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                        case 4:
-                            sr7Var.getClass();
-                            try {
-                                SQLiteDatabase sQLiteDatabase2 = sr7Var.b;
-                                Locale locale2 = Locale.US;
-                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
-                                return;
-                            } catch (Exception e4) {
-                                sr7Var.p(e4, true);
-                                return;
-                            }
-                        case 5:
-                            try {
-                                SQLitePreparedStatement executeFast = sr7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
-                                executeFast.bindInteger(1, i);
-                                executeFast.bindLong(2, -j);
-                                executeFast.step();
-                                executeFast.dispose();
-                                return;
-                            } catch (Exception e5) {
-                                sr7Var.p(e5, true);
-                                return;
-                            }
-                        case 6:
-                            try {
-                                SQLiteDatabase sQLiteDatabase3 = sr7Var.b;
-                                Locale locale3 = Locale.US;
-                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
-                                return;
-                            } catch (Exception e6) {
-                                sr7Var.p(e6, true);
-                                return;
-                            }
-                        default:
-                            try {
-                                sQLitePreparedStatement = sr7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindInteger(1, i);
-                                sQLitePreparedStatement.bindLong(2, j);
-                                sQLitePreparedStatement.step();
-                                sQLitePreparedStatement.dispose();
-                                return;
-                            } catch (Exception e7) {
-                                sr7Var.p(e7, true);
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                    return;
-                                }
-                                return;
-                            }
-                    }
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                if (sQLitePreparedStatement != null) {
-                    sQLitePreparedStatement.dispose();
-                }
-                throw th2;
-            }
-        } catch (Throwable th3) {
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-            throw th3;
+    public final void d() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
         }
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
+            } else {
+                this.g = j;
+            }
+        }
+    }
+
+    @Override
+    public final void h(bb4 bb4Var, ljc ljcVar) {
+        ljcVar.a();
+        ljcVar.b();
+        this.e = ljcVar.e;
+        ljcVar.b();
+        this.f = bb4Var.r0(ljcVar.d, 1);
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

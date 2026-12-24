@@ -1,38 +1,98 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
-public final class lpd extends yqd {
-    public final IBinder h;
-    public final wpa n;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+public abstract class lpd {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final on9 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile uod e = null;
 
-    public lpd(wpa wpaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = wpaVar;
+    public lpd(on9 on9Var, String str, Object obj) {
+        String str2;
+        String str3;
+        if (((Uri) on9Var.b) != null) {
+            this.a = on9Var;
+            String valueOf = String.valueOf((String) on9Var.c);
+            if (str.length() != 0) {
+                str2 = valueOf.concat(str);
+            } else {
+                str2 = new String(valueOf);
+            }
+            this.c = str2;
+            String valueOf2 = String.valueOf((String) on9Var.d);
+            if (str.length() != 0) {
+                str3 = valueOf2.concat(str);
+            } else {
+                str3 = new String(valueOf2);
+            }
+            this.b = str3;
+            this.d = obj;
+            return;
+        }
+        vi6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
+        throw null;
     }
 
-    @Override
-    public final void b() {
-        npd npdVar = (npd) this.n.b;
-        npdVar.n = (IInterface) npdVar.i.a(this.h);
-        wqd wqdVar = npdVar.b;
-        int i = 0;
-        wqdVar.b("linkToDeath", new Object[0]);
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
+                }
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
+            }
+        }
+    }
+
+    public static Object c(lrd lrdVar) {
         try {
-            npdVar.n.asBinder().linkToDeath(npdVar.k, 0);
-        } catch (RemoteException e) {
-            wqdVar.a(e, "linkToDeath failed", new Object[0]);
+            return lrdVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return lrdVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
         }
-        npdVar.g = false;
-        ArrayList arrayList = npdVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-        npdVar.d.clear();
     }
+
+    public static boolean e() {
+        String str;
+        if (h == null) {
+            Context context = g;
+            boolean z = false;
+            if (context == null) {
+                return false;
+            }
+            if (Binder.getCallingPid() == Process.myPid()) {
+                str = context.getPackageName();
+            } else {
+                str = null;
+            }
+            if (daf.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
+                z = true;
+            }
+            h = Boolean.valueOf(z);
+        }
+        return h.booleanValue();
+    }
+
+    public final java.lang.Object a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lpd.a():java.lang.Object");
+    }
+
+    public abstract Object d(String str);
 }

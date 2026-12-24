@@ -1,18 +1,17 @@
 package defpackage;
+public final class sge implements m08 {
+    public static final sge a = new Object();
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
-public abstract class sge {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.h(bundle);
+    static {
+        m0c.y(m0c.o(nrd.class, new gqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
+        throw new ClassCastException();
     }
 }

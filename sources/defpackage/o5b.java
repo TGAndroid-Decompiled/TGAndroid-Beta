@@ -1,62 +1,65 @@
 package defpackage;
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import javax.net.SocketFactory;
-public final class o5b {
-    public final SocketFactory a;
-    public final ua b;
-    public final short c;
-    public final int d;
-    public final short e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class o5b extends View {
+    public final c6b a;
+    public final ImageReceiver b;
+    public final Drawable c;
 
-    public o5b(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = uaVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public o5b(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
+        super(context);
+        c6b c6bVar = new c6b(this, starGift, 60, 0.27f);
+        this.a = c6bVar;
+        c6bVar.L = (byte) 3;
+        ad0 ad0Var = new ad0((k0c) null);
+        ad0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.o0(bm.M(30.0f));
+        imageReceiver.S(tLObject, ad0Var, null);
+        Drawable mutate = context.getDrawable(2131231006).mutate();
+        this.c = mutate;
+        r1c.x(this, mutate, p0c.t6, null, PorterDuff.Mode.MULTIPLY);
+        mutate.setBounds(bm.M(-12.0f), bm.M(-12.0f), bm.M(12.0f), bm.M(12.0f));
     }
 
-    public final Socket a(InetAddress[] inetAddressArr) {
-        int i = 0;
-        zpa zpaVar = new zpa((byte) 16, false);
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        rd rdVar = null;
-        short s = 0;
-        for (InetAddress inetAddress : inetAddressArr) {
-            int i2 = this.d;
-            if ((i2 != 2 || (inetAddress instanceof Inet4Address)) && (i2 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i3 = s + this.e;
-                rd rdVar2 = new rd(i3, (byte) 15);
-                arrayList.add(new n5b(zpaVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, rdVar, rdVar2));
-                rdVar = rdVar2;
-                s = i3;
-            }
-        }
-        zpaVar.c = arrayList;
-        zpaVar.b = new CountDownLatch(((ArrayList) zpaVar.c).size());
-        ArrayList arrayList2 = (ArrayList) zpaVar.c;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            ((n5b) obj).start();
-        }
-        ((CountDownLatch) zpaVar.b).await();
-        Socket socket = (Socket) zpaVar.d;
-        if (socket != null) {
-            return socket;
-        }
-        Exception exc = (Exception) zpaVar.e;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new fkd(44, "No viable interface to connect");
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (bm.M(156.0f) / 2);
+        int height = (getHeight() / 2) - bm.M(30.0f);
+        c6b c6bVar = this.a;
+        c6bVar.setBounds(width, height, bm.M(60.0f) + width, bm.M(60.0f) + height);
+        c6bVar.draw(canvas);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
+        this.c.draw(canvas);
+        canvas.restore();
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.g0(bm.M(96.0f) + width, height, bm.M(60.0f), bm.M(60.0f));
+        imageReceiver.g(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), 1073741824));
     }
 }

@@ -1,65 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public abstract class ls2 extends FrameLayout {
-    public a a;
-    public final s12 b;
-    public final FrameLayout c;
-    public qsc d;
-    public boolean e;
-    public final ns2 f;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ls2 extends c4 {
+    public static final Parcelable.Creator<ls2> CREATOR = new nzd((byte) 6);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public ls2(ns2 ns2Var, Context context) {
-        super(context);
-        this.f = ns2Var;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setPadding(0, 0, 0, 0);
-        frameLayout.setClipToPadding(true);
-        addView(frameLayout, zdf.e(-1, -1, 119));
-        s12 s12Var = new s12(getContext());
-        this.b = s12Var;
-        s12Var.setupColorKey(j6c.U6);
-        s12Var.setFadeZoneBottom(cm.M(72.0f) + cm.n);
-        s12Var.setFadeHeightBottom(cm.M(24.0f));
-        s12Var.setFadeZoneTop(cm.M(64.0f) + cm.m);
-        s12Var.a.b(-cm.M(20.0f), false);
-        frameLayout.addView(s12Var, zdf.g());
+    public ls2(int i, int i2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
     }
 
-    public final void a() {
-        this.d.l(new gs2(this, (byte) 1));
-        ks2 ks2Var = new ks2(this);
-        ks2Var.n(350L);
-        ks2Var.o(i83.h);
-        ks2Var.C = false;
-        ks2Var.m = false;
-        this.d.setItemAnimator(ks2Var);
-    }
-
-    public float b() {
-        float f = cm.q.y;
-        for (int i = 0; i < this.d.getChildCount(); i++) {
-            View childAt = this.d.getChildAt(i);
-            co9 W = this.d.W(childAt);
-            if (W != null) {
-                zqc G = this.d.k3.G(W.b());
-                if (G != null && G.d != 99) {
-                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ls2)) {
+            return false;
         }
-        return f;
+        ls2 ls2Var = (ls2) obj;
+        if (this.a != ls2Var.a || this.b != ls2Var.b || this.c != ls2Var.c || this.d != ls2Var.d) {
+            return false;
+        }
+        return true;
     }
 
-    public void c() {
-        float b = b();
-        a aVar = this.a;
-        if (aVar != null) {
-            aVar.setTranslationY(Math.max(cm.m, b));
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        int i2 = this.b;
+        int length2 = String.valueOf(i2).length();
+        int i3 = this.c;
+        int length3 = String.valueOf(i3).length();
+        boolean z = this.d;
+        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
+        sb.append("ComplianceOptions{callerProductId=");
+        sb.append(i);
+        sb.append(", dataOwnerProductId=");
+        sb.append(i2);
+        sb.append(", processingReason=");
+        sb.append(i3);
+        sb.append(", isUserData=");
+        sb.append(z);
+        sb.append("}");
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

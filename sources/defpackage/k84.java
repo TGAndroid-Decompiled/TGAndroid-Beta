@@ -1,31 +1,8 @@
 package defpackage;
-public final class k84 implements o06 {
-    public final boolean a;
 
-    public k84(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final a18 b() {
-        return null;
-    }
-
-    @Override
-    public final boolean isActive() {
-        return this.a;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Empty{");
-        if (this.a) {
-            str = "Active";
-        } else {
-            str = "New";
-        }
-        sb.append(str);
-        sb.append('}');
-        return sb.toString();
+import java.io.Closeable;
+public abstract class k84 extends d03 implements Closeable, AutoCloseable {
+    static {
+        d03.b.getClass();
     }
 }

@@ -1,50 +1,30 @@
 package defpackage;
+public interface c74 {
+    void A(e74 e74Var);
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class c74 extends x98 {
-    public final i84 c;
+    void B(boolean z);
 
-    public c74(i84 i84Var) {
-        this.c = i84Var;
-    }
+    void C();
 
-    @Override
-    public final void a(z2d z2dVar, Object obj) {
-        z2dVar.removeView((View) obj);
-    }
+    void d(boolean z);
 
-    @Override
-    public final int b() {
-        return this.c.e.size();
-    }
+    void e(boolean z);
 
-    @Override
-    public final CharSequence d(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return on6.M0(2131754751, null);
-            }
-            return on6.M0(2131754875, null);
-        }
-        return on6.M0(2131751155, null);
-    }
+    void f();
 
-    @Override
-    public final Object e(z2d z2dVar, int i) {
-        FrameLayout frameLayout = ((e84) this.c.e.get(i)).b;
-        z2dVar.addView(frameLayout);
-        return frameLayout;
-    }
+    void g();
 
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
-        }
-        return false;
-    }
+    boolean i(e74 e74Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(e74 e74Var);
+
+    void x();
 }

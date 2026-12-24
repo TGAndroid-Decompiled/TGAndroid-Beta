@@ -1,68 +1,89 @@
 package defpackage;
 
-import j$.time.YearMonth;
-public final class te implements Runnable {
-    public final s48 a;
+import j$.time.LocalDate;
+import j$.time.ZoneOffset;
+public final class te implements qz7, um0, mh9, gf6, cw2 {
+    public final byte a;
     public final int b;
-    public final s48 c;
-    public final s48 d;
-    public final int e;
-    public final int f;
-    public final int h;
 
-    public te(s48 s48Var, int i, s48 s48Var2, s48 s48Var3, int i2, int i3, int i4) {
-        this.a = s48Var;
+    public te(int i, byte b) {
+        this.a = b;
         this.b = i;
-        this.c = s48Var2;
-        this.d = s48Var3;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
     }
 
     @Override
-    public final void run() {
-        s48 s48Var = this.a;
-        int value = s48Var.getValue();
+    public final void accept(Object obj) {
+        byte b = this.a;
         int i = this.b;
-        s48 s48Var2 = this.c;
-        s48 s48Var3 = this.d;
-        if (value == i) {
-            s48Var2.setMinValue(1);
-            try {
-                s48Var2.setMaxValue(YearMonth.of(2024, s48Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e) {
-                pj4.g(e, true);
-                s48Var2.setMaxValue(31);
-            }
-            s48Var3.setMinValue(0);
-            s48Var3.setMaxValue(11);
-        } else if (s48Var.getValue() == this.e) {
-            s48Var3.setMinValue(0);
-            int i2 = this.f;
-            s48Var3.setMaxValue(i2);
-            if (s48Var3.getValue() == i2) {
-                s48Var2.setMinValue(1);
-                s48Var2.setMaxValue(this.h);
+        br8 br8Var = (br8) obj;
+        switch (b) {
+            case 7:
+                br8Var.e0(i);
                 return;
-            }
-            s48Var2.setMinValue(1);
-            try {
-                s48Var2.setMaxValue(YearMonth.of(s48Var.getValue(), s48Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e2) {
-                pj4.g(e2, true);
-                s48Var2.setMaxValue(31);
-            }
-        } else {
-            s48Var2.setMinValue(1);
-            try {
-                s48Var2.setMaxValue(YearMonth.of(s48Var.getValue(), s48Var3.getValue() + 1).lengthOfMonth());
-            } catch (Exception e3) {
-                pj4.g(e3, true);
-                s48Var2.setMaxValue(31);
-            }
-            s48Var3.setMinValue(0);
-            s48Var3.setMaxValue(11);
+            case 8:
+                br8Var.K(i);
+                return;
+            case 9:
+                br8Var.n0(i);
+                return;
+            default:
+                br8Var.I0(i);
+                return;
         }
+    }
+
+    @Override
+    public final String c(int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                if (i == i2) {
+                    return "—";
+                }
+                return String.format("%02d", Integer.valueOf(i));
+            default:
+                if (i == 0) {
+                    return wi6.M0(2131748200, null);
+                }
+                LocalDate plusDays = LocalDate.now().plusDays(i);
+                int year = plusDays.getYear();
+                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
+                if (year == i2) {
+                    return wi6.D0().z0().format(epochMilli) + ", " + wi6.D0().v0().format(epochMilli);
+                }
+                return wi6.D0().x0().format(epochMilli);
+        }
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        int i = this.b;
+        oq8 oq8Var = (oq8) obj;
+        switch (b) {
+            case 4:
+                oq8Var.g(i);
+                return;
+            default:
+                oq8Var.f(i);
+                return;
+        }
+    }
+
+    @Override
+    public final int m(k0c k0cVar, boolean z) {
+        float f;
+        if (nf6.e(262144)) {
+            f = 0.85f;
+        } else {
+            f = 0.8f;
+        }
+        return v7e.n(f, p0c.u0(this.b, k0cVar), p0c.u0(p0c.X5, k0cVar));
+    }
+
+    @Override
+    public final int run() {
+        return this.b;
     }
 }

@@ -1,15 +1,17 @@
 package defpackage;
-public final class gae {
-    public static final gae a;
-    public static final gae[] b;
-
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new gae[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static gae[] values() {
-        return (gae[]) b.clone();
+public abstract class gae {
+    public static final boolean a(char c, char c2, boolean z) {
+        if (c == c2) {
+            return true;
+        }
+        if (!z) {
+            return false;
+        }
+        char upperCase = Character.toUpperCase(c);
+        char upperCase2 = Character.toUpperCase(c2);
+        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
+            return true;
+        }
+        return false;
     }
 }

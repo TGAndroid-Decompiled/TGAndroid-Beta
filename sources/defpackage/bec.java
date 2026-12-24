@@ -1,46 +1,33 @@
 package defpackage;
-public enum bec extends lfc {
-    public bec() {
-        super("AttributeValue_singleQuoted", 38);
+
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class bec extends Drawable {
+    public Paint a;
+    public RectF b;
+
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(bm.M(1.0f), (rectF.height() - bm.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.a);
     }
 
     @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        String g = qm1Var.g(lfc.I0);
-        int length = g.length();
-        qcc qccVar = vccVar.i;
-        if (length > 0) {
-            qccVar.w(g);
-        } else {
-            qccVar.j = true;
-        }
-        char d = qm1Var.d();
-        if (d != 0) {
-            if (d != 65535) {
-                if (d != '&') {
-                    if (d != '\'') {
-                        vccVar.i.v(d);
-                        return;
-                    } else {
-                        vccVar.c = lfc.h0;
-                        return;
-                    }
-                }
-                int[] c = vccVar.c('\'', true);
-                qcc qccVar2 = vccVar.i;
-                if (c != null) {
-                    qccVar2.x(c);
-                    return;
-                } else {
-                    qccVar2.v('&');
-                    return;
-                }
-            }
-            vccVar.l(this);
-            vccVar.c = lfc.a;
-            return;
-        }
-        vccVar.m(this);
-        vccVar.i.v((char) 65533);
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
+public final class yje implements m08 {
+    public static final yje a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public abstract class yje {
-    public static List a(List list) {
-        if (list == null) {
-            return Collections.EMPTY_LIST;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return DesugarCollections.unmodifiableList(new ArrayList(list));
+        throw new ClassCastException();
     }
 }

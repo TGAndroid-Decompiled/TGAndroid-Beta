@@ -1,31 +1,18 @@
 package defpackage;
+public final class fab implements tw7 {
+    public final boolean[] a;
+    public final ry0[] b;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class fab implements RequestDelegate {
-    public final byte a;
-    public final pcb b;
-    public final TwoStepVerificationActivity c;
-    public final boolean d;
-
-    public fab(pcb pcbVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = pcbVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+    public fab(boolean[] zArr, ry0[] ry0VarArr) {
+        this.a = zArr;
+        this.b = ry0VarArr;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                cm.f3(new iab(this.b, tLObject, this.c, this.d, tL_error));
-                return;
-            default:
-                cm.f3(new iab(this.b, tL_error, this.c, tLObject, this.d));
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ry0 ry0Var;
+        if (i == xw7.G3 && this.a[0] && (ry0Var = this.b[0]) != null) {
+            ry0Var.dismiss();
         }
     }
 }

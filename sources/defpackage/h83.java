@@ -1,13 +1,12 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.security.identity.IdentityCredential;
-public abstract class h83 {
-    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
-        return new BiometricPrompt.CryptoObject(identityCredential);
-    }
+import java.util.HashSet;
+public final class h83 {
+    public final os2 a;
+    public final HashSet b = new HashSet();
+    public final HashSet c = new HashSet();
 
-    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getIdentityCredential();
+    public h83(os2 os2Var) {
+        this.a = os2Var;
     }
 }

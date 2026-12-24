@@ -1,10 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-public final class i97 extends g97 {
-    @Override
-    public final MediaSession a(Context context, String str) {
-        return bx1.e(context, str);
-    }
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+public interface i97 {
+    void E(int i, int i2, CharSequence charSequence, boolean z);
+
+    void I(String str);
+
+    void k(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
+
+    Paint.FontMetricsInt r();
+
+    void z(TLRPC.TL_document tL_document, String str, Object obj);
 }

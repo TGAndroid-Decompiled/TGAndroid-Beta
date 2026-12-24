@@ -1,52 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
-public final class hfa extends View {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicLongFieldUpdater;
+import sun.misc.Unsafe;
+public class hfa {
+    public static final AtomicLongFieldUpdater b;
+    public static final AtomicLongFieldUpdater c;
+    public static final AtomicIntegerFieldUpdater d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    private volatile int _availablePermits$volatile;
+    public final fc1 a;
+    private volatile long deqIdx$volatile;
+    private volatile long enqIdx$volatile;
+    private volatile Object head$volatile;
+    private volatile Object tail$volatile;
 
-    public hfa(Context context) {
-        super(context);
-        Path path = new Path();
-        this.a = path;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new RectF();
-        path.moveTo(41.0f, 2.15f);
-        path.quadTo(50.0f, -1.3f, 59.0f, 2.15f);
-        path.lineTo(93.7f, 15.5f);
-        path.quadTo(100.0f, 17.9f, 100.0f, 25.0f);
-        path.lineTo(100.0f, 60.0f);
-        path.cubicTo(100.0f, 82.0f, 66.0f, 112.3f, 50.0f, 112.3f);
-        path.cubicTo(34.0f, 112.3f, 0.0f, 82.0f, 0.0f, 60.0f);
-        path.lineTo(0.0f, 25.0f);
-        path.quadTo(0.0f, 17.9f, 6.3f, 15.5f);
-        path.close();
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, 112.6f, -157382, -103875, Shader.TileMode.CLAMP));
-        paint2.setColor(-1);
+    static {
+        Unsafe unsafe = cy.a;
+        f = unsafe.objectFieldOffset(hfa.class.getDeclaredField("head$volatile"));
+        b = AtomicLongFieldUpdater.newUpdater(hfa.class, "deqIdx$volatile");
+        g = unsafe.objectFieldOffset(hfa.class.getDeclaredField("tail$volatile"));
+        c = AtomicLongFieldUpdater.newUpdater(hfa.class, "enqIdx$volatile");
+        d = AtomicIntegerFieldUpdater.newUpdater(hfa.class, "_availablePermits$volatile");
+        e = unsafe.objectFieldOffset(hfa.class.getDeclaredField("_availablePermits$volatile"));
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.scale(getWidth() / 100.0f, getHeight() / 112.6f);
-        canvas.drawPath(this.a, this.b);
-        RectF rectF = this.d;
-        rectF.set(43.9f, 22.8f, 56.1f, 65.3f);
-        Paint paint = this.c;
-        canvas.drawRoundRect(rectF, 6.1f, 6.1f, paint);
-        canvas.drawCircle(50.0f, 79.1f, 5.8f, paint);
-        canvas.restore();
+    public hfa() {
+        jfa jfaVar = new jfa(0L, null, 2);
+        this.head$volatile = jfaVar;
+        this.tail$volatile = jfaVar;
+        this._availablePermits$volatile = 1;
+        this.a = new fc1(this, (byte) 2);
+    }
+
+    public final void a(defpackage.nr7 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hfa.a(nr7):void");
+    }
+
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hfa.b():void");
     }
 }

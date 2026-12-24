@@ -1,118 +1,139 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class pa6 extends LinearLayout {
-    public final TextView a;
-    public final oa6 b;
-    public ImageView c;
-    public ImageView d;
-    public float e;
-    public boolean f;
-    public ValueAnimator h;
-    public final ImageView n;
-    public final ra6 r;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+public abstract class pa6 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
 
-    public pa6(ra6 ra6Var, Context context) {
-        super(context);
-        this.r = ra6Var;
-        setOrientation(0);
-        int i = j6c.c6;
-        r96 r96Var = ra6Var.u1;
-        setBackground(j6c.c0(j6c.u0(i, r96Var), 2, -1));
-        oa6 oa6Var = new oa6(this, context);
-        this.b = oa6Var;
-        addView(oa6Var, zdf.t(-2, -2, 19, 16, 0, 16, 0));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ImageView imageView2 = this.c;
-        int i2 = j6c.y8;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        m7c.s(imageView2, i2, r96Var, mode);
-        oa6Var.addView(this.c, zdf.e(-2, -2, 17));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setScaleType(scaleType);
-        m7c.s(this.d, i2, r96Var, mode);
-        this.d.setVisibility(8);
-        oa6Var.addView(this.d, zdf.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        m7c.X(textView, i2, r96Var);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, zdf.t(-2, -2, 19, 0, 0, 16, 0));
-        ImageView imageView4 = new ImageView(context);
-        this.n = imageView4;
-        imageView4.setImageResource(2131232412);
-        imageView4.setScaleType(scaleType);
-        m7c.s(imageView4, j6c.b7, r96Var, PorterDuff.Mode.MULTIPLY);
-        imageView4.setVisibility(8);
-        addView(imageView4, zdf.o(50, -1));
+    public static void a(Constructor constructor, Object obj) {
+        try {
+            constructor.newInstance(obj).getClass();
+            throw new ClassCastException();
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        } catch (InstantiationException e2) {
+            throw new RuntimeException(e2);
+        } catch (InvocationTargetException e3) {
+            throw new RuntimeException(e3);
+        }
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        if (z2) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
-                a(i, false, false);
-                return;
+    public static int b(Class cls) {
+        Constructor constructor;
+        boolean z;
+        String str;
+        HashMap hashMap = a;
+        Integer num = (Integer) hashMap.get(cls);
+        if (num != null) {
+            return num.intValue();
+        }
+        int i = 1;
+        if (cls.getCanonicalName() != null) {
+            int i2 = 0;
+            ArrayList arrayList = null;
+            try {
+                Package r4 = cls.getPackage();
+                String canonicalName = cls.getCanonicalName();
+                if (r4 != null) {
+                    str = r4.getName();
+                } else {
+                    str = "";
+                }
+                str.getClass();
+                if (str.length() != 0) {
+                    canonicalName.getClass();
+                    canonicalName = canonicalName.substring(str.length() + 1);
+                }
+                canonicalName.getClass();
+                String concat = rpb.c(canonicalName, ".", "_").concat("_LifecycleAdapter");
+                if (str.length() != 0) {
+                    concat = str + '.' + concat;
+                }
+                constructor = Class.forName(concat).getDeclaredConstructor(cls);
+                if (!constructor.isAccessible()) {
+                    constructor.setAccessible(true);
+                }
+            } catch (ClassNotFoundException unused) {
+                constructor = null;
+            } catch (NoSuchMethodException e) {
+                cub.c(e);
+                return 0;
             }
-            this.f = z;
-            this.d.setImageResource(i);
-            this.d.setVisibility(0);
-            this.d.setAlpha(1.0f);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new u30((byte) 4, this, z));
-            this.h.addListener(new g15(this, (byte) 17));
-            this.h.setInterpolator(i83.h);
-            this.h.setDuration(420L);
-            this.h.start();
-            return;
+            HashMap hashMap2 = b;
+            if (constructor != null) {
+                hashMap2.put(cls, do2.a(constructor));
+            } else {
+                xk2 xk2Var = xk2.c;
+                HashMap hashMap3 = xk2Var.b;
+                Boolean bool = (Boolean) hashMap3.get(cls);
+                if (bool != null) {
+                    z = bool.booleanValue();
+                } else {
+                    try {
+                        Method[] declaredMethods = cls.getDeclaredMethods();
+                        int length = declaredMethods.length;
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 < length) {
+                                if (((c28) declaredMethods[i3].getAnnotation(c28.class)) != null) {
+                                    xk2Var.a(cls, declaredMethods);
+                                    z = true;
+                                    break;
+                                }
+                                i3++;
+                            } else {
+                                hashMap3.put(cls, Boolean.FALSE);
+                                z = false;
+                                break;
+                            }
+                        }
+                    } catch (NoClassDefFoundError e2) {
+                        throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e2);
+                    }
+                }
+                if (!z) {
+                    Class superclass = cls.getSuperclass();
+                    if (superclass != null && la6.class.isAssignableFrom(superclass)) {
+                        superclass.getClass();
+                        if (b(superclass) != 1) {
+                            Object obj = hashMap2.get(superclass);
+                            obj.getClass();
+                            arrayList = new ArrayList((Collection) obj);
+                        }
+                    }
+                    Class<?>[] interfaces = cls.getInterfaces();
+                    interfaces.getClass();
+                    int length2 = interfaces.length;
+                    while (true) {
+                        if (i2 < length2) {
+                            Class<?> cls2 = interfaces[i2];
+                            if (cls2 != null && la6.class.isAssignableFrom(cls2)) {
+                                cls2.getClass();
+                                if (b(cls2) == 1) {
+                                    break;
+                                }
+                                if (arrayList == null) {
+                                    arrayList = new ArrayList();
+                                }
+                                Object obj2 = hashMap2.get(cls2);
+                                obj2.getClass();
+                                arrayList.addAll((Collection) obj2);
+                            }
+                            i2++;
+                        } else if (arrayList != null) {
+                            hashMap2.put(cls, arrayList);
+                        }
+                    }
+                }
+            }
+            i = 2;
         }
-        this.c.setImageResource(i);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override
-    public final boolean performClick() {
-        ra6 ra6Var = this.r;
-        o8 o8Var = ra6Var.v1;
-        if (o8Var != null && o8Var.isShowing()) {
-            ra6Var.v1.d(true);
-        }
-        return super.performClick();
-    }
-
-    public void setIcon(int i) {
-        a(i, true, false);
-    }
-
-    @Override
-    public void setSelected(boolean z) {
-        int i;
-        if (z) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        this.n.setVisibility(i);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
+        hashMap.put(cls, Integer.valueOf(i));
+        return i;
     }
 }

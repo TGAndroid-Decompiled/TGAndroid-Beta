@@ -1,34 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class qr4 extends View {
-    public final byte a;
-    public final byte b;
+import j$.util.Objects;
+import java.util.List;
+public final class qr4 {
+    public String a;
+    public String b;
+    public List c;
 
-    public qr4(Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = i;
-                super(context);
-                return;
-            default:
-                this.b = i;
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof qr4)) {
+            return false;
+        }
+        qr4 qr4Var = (qr4) obj;
+        if (Objects.equals(this.a, qr4Var.a) && Objects.equals(this.b, qr4Var.b) && Objects.equals(this.c, qr4Var.c)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(this.b), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(this.b), 1073741824));
-                return;
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

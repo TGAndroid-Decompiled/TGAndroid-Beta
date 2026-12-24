@@ -2,111 +2,50 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
-import java.util.HashSet;
-public final class s03 extends View implements c6c {
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public int d;
-    public long e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+public final class s03 extends View {
+    public final r03 a;
 
-    public s03(Context context, int i) {
+    public s03(Context context, k0c k0cVar) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.d = 0;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(cm.M(2.0f));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(cm.M(2.0f));
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        if (i == 0) {
-            this.f = j6c.v7;
-            this.h = j6c.w7;
-        } else if (i == 1) {
-            this.f = j6c.x7;
-            this.h = j6c.y7;
-        } else if (i == 2) {
-            this.f = j6c.z7;
-            this.h = j6c.A7;
-        } else if (i == 3) {
-            this.f = j6c.B7;
-            this.h = j6c.C7;
+        setVisibility(8);
+        r03 r03Var = new r03(k0cVar, this, true);
+        this.a = r03Var;
+        r03Var.E = true;
+    }
+
+    public float getEnterProgress() {
+        int i;
+        r03 r03Var = this.a;
+        float f = r03Var.k;
+        if (f != 1.0f && ((i = r03Var.c) == 0 || i == 1)) {
+            if (i == 0) {
+                return f;
+            }
+            return 1.0f - f;
+        } else if (r03Var.g != 0) {
+            return 1.0f;
+        } else {
+            return 0.0f;
         }
-        updateColors();
-    }
-
-    public final void a(int i, int i2) {
-        this.f = -1;
-        this.h = -1;
-        this.n = i;
-        this.r = i2;
-        updateColors();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = System.currentTimeMillis();
-        invalidate();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (getVisibility() != 0) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        this.d = (int) ((((float) (j * 360)) / 1000.0f) + this.d);
-        int measuredWidth = (getMeasuredWidth() / 2) - cm.M(9.0f);
-        int measuredHeight = (getMeasuredHeight() / 2) - cm.M(9.0f);
-        RectF rectF = this.c;
-        rectF.set(measuredWidth, measuredHeight, cm.M(18.0f) + measuredWidth, cm.M(18.0f) + measuredHeight);
-        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, cm.M(9.0f), this.a);
-        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
-        invalidate();
+        this.a.a(canvas);
     }
 
     @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.e = System.currentTimeMillis();
-        invalidate();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.d(getMeasuredHeight(), getMeasuredWidth());
     }
 
-    @Override
-    public final void updateColors() {
-        int i = this.f;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor(j6c.v0(null, i, false));
-        } else {
-            paint.setColor(this.n);
-        }
-        int i2 = this.h;
-        Paint paint2 = this.b;
-        if (i2 >= 0) {
-            paint2.setColor(j6c.v0(null, i2, false));
-        } else {
-            paint2.setColor(this.r);
-        }
-        invalidate();
+    public void setGravity(int i) {
+        this.a.y = i;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public void setReverse(boolean z) {
+        this.a.B = z;
     }
 }

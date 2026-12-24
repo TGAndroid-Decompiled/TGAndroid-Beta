@@ -1,17 +1,15 @@
 package defpackage;
-public final class die implements j58 {
+public final class die implements m08 {
     public static final die a = new Object();
-
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
-    }
+    public static final pe4 b = new pe4("confidence", o40.o(m0c.o(nrd.class, new gqd(1))));
+    public static final pe4 c = new pe4("languageCode", o40.o(m0c.o(nrd.class, new gqd(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        g5f g5fVar = (g5f) obj;
+        n08 n08Var = (n08) obj2;
+        g5fVar.getClass();
+        n08Var.a(b, null);
+        n08Var.a(c, g5fVar.a);
     }
 }

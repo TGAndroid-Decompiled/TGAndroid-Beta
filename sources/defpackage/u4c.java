@@ -1,19 +1,27 @@
 package defpackage;
+public final class u4c extends y4c {
+    @Override
+    public final int b(Object obj) {
+        return -1;
+    }
 
-import android.graphics.Rect;
-import android.text.Layout;
-public interface u4c {
-    Layout a();
+    @Override
+    public final v4c f(int i, v4c v4cVar, boolean z) {
+        throw new IndexOutOfBoundsException();
+    }
 
-    Rect c();
+    @Override
+    public final int h() {
+        return 0;
+    }
 
-    CharSequence getPrefix();
+    @Override
+    public final Object l(int i) {
+        throw new IndexOutOfBoundsException();
+    }
 
-    int getRow();
-
-    CharSequence getText();
-
-    int getX();
-
-    int getY();
+    @Override
+    public final int o() {
+        return 0;
+    }
 }

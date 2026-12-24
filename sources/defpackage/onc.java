@@ -1,24 +1,47 @@
 package defpackage;
+public final class onc implements yz2 {
+    public final onc a;
+    public final eb3 b;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class onc implements za6, ya6 {
-    public final boc a;
-    public final TL_stories.StoryItem b;
-    public final znc c;
+    public onc(onc oncVar, eb3 eb3Var) {
+        this.a = oncVar;
+        this.b = eb3Var;
+    }
 
-    public onc(boc bocVar, TL_stories.StoryItem storyItem, znc zncVar) {
-        this.a = bocVar;
-        this.b = storyItem;
-        this.c = zncVar;
+    public final void a(eb3 eb3Var) {
+        if (this.b != eb3Var) {
+            onc oncVar = this.a;
+            if (oncVar != null) {
+                oncVar.a(eb3Var);
+                return;
+            }
+            return;
+        }
+        cub.b("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
     }
 
     @Override
-    public final void a(String str) {
-        cm.f3(new r9b(this.a, this.b, str, this.c, (byte) 19));
+    public final Object fold(Object obj, ow4 ow4Var) {
+        return ow4Var.invoke(obj, this);
     }
 
     @Override
-    public final void j(Exception exc) {
-        cm.f3(new hsb(this.a, this.b, this.c, (byte) 14));
+    public final yz2 get(zz2 zz2Var) {
+        return yre.a(this, zz2Var);
+    }
+
+    @Override
+    public final zz2 getKey() {
+        return mo7.d;
+    }
+
+    @Override
+    public final a03 minusKey(zz2 zz2Var) {
+        return yre.b(this, zz2Var);
+    }
+
+    @Override
+    public final a03 plus(a03 a03Var) {
+        return yre.c(this, a03Var);
     }
 }

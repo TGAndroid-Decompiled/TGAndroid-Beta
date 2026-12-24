@@ -1,67 +1,70 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.LinearGradient;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.view.View;
-public final class vk5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final View f;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+public final class vk5 {
+    public static final byte[] e = {0, 0, 1};
+    public byte[] a;
+    public int b;
+    public int c;
+    public boolean d;
 
-    public vk5(View view, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.f = view;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.d) {
+            return;
+        }
+        int i3 = i2 - i;
+        byte[] bArr2 = this.a;
+        int length = bArr2.length;
+        int i4 = this.b + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.a = bArr2;
+        }
+        System.arraycopy(bArr, i, bArr2, this.b, i3);
+        this.b += i3;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        View view = this.f;
-        switch (b) {
-            case 0:
-                wk5 wk5Var = (wk5) view;
-                wk5Var.P = lq2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
-                wk5Var.Q = lq2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                wk5Var.J.setColorFilter(new PorterDuffColorFilter(wk5Var.P, PorterDuff.Mode.MULTIPLY));
-                wk5Var.I.setColor(wk5Var.P);
-                wk5Var.r.setColor(wk5Var.Q);
-                wk5Var.N.d(lq2.o(wk5Var.Q, 38));
-                wk5Var.invalidate();
-                return;
-            case 1:
-                rl5 rl5Var = (rl5) view;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rl5Var.E0 = lq2.f(floatValue, i4, i3);
-                int f = lq2.f(floatValue, i2, i);
-                rl5Var.G0 = f;
-                rl5Var.W.setColor(f);
-                if (rl5Var.V > 0.0f) {
-                    rl5Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                thb thbVar = (thb) view;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                thbVar.r = lq2.f(floatValue2, i4, i3);
-                thbVar.s = lq2.f(floatValue2, i2, i);
-                thbVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{thbVar.r, thbVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                thbVar.invalidate();
-                return;
+    public final int b() {
+        int i;
+        int i2;
+        if (!this.d && (i2 = (i = this.c) + 4) <= this.b) {
+            byte[] bArr = this.a;
+            int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+            this.c = i2;
+            return i3;
         }
+        this.d = true;
+        return 0;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        if (!this.d && (i = this.c) < (i2 = this.b)) {
+            byte[] bArr = this.a;
+            int i4 = bArr[i] & 255;
+            if (i4 == 254) {
+                if (i + 4 > i2) {
+                    this.d = true;
+                    return null;
+                }
+                i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
+                i3 = 4;
+            } else {
+                i3 = 1;
+            }
+            int i5 = (i3 + i4 + 3) & (-4);
+            if (i + i5 > i2) {
+                this.d = true;
+                return null;
+            }
+            String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
+            this.c += i5;
+            return str;
+        }
+        this.d = true;
+        return null;
     }
 }

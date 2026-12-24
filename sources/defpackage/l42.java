@@ -1,35 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class l42 extends yqc {
-    static {
-        yqc.h(new yqc());
-    }
+import java.io.File;
+import java.util.Comparator;
+public final class l42 implements Comparator {
+    public final byte a;
+    public final b52 b;
 
-    public static zqc i(CharSequence charSequence, String str) {
-        zqc M = zqc.M(l42.class);
-        M.m = str;
-        M.n = charSequence;
-        return M;
+    public l42(b52 b52Var, byte b) {
+        this.a = b;
+        this.b = b52Var;
     }
 
     @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        m42 m42Var = (m42) view;
-        CharSequence charSequence = zqcVar.m;
-        CharSequence charSequence2 = zqcVar.n;
-        m42Var.b.setText(charSequence);
-        m42Var.c.setText(charSequence2);
-    }
-
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new m42(context, f6cVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        b52 b52Var = this.b;
+        u42 u42Var = (u42) obj;
+        u42 u42Var2 = (u42) obj2;
+        switch (b) {
+            case 0:
+                File file = u42Var.f;
+                if (file != null) {
+                    if (u42Var2.f == null) {
+                        return 1;
+                    }
+                    boolean isDirectory = file.isDirectory();
+                    if (isDirectory != u42Var2.f.isDirectory()) {
+                        if (!isDirectory) {
+                            return 1;
+                        }
+                    } else if (!isDirectory && !b52Var.q0) {
+                        int i = (u42Var.f.lastModified() > u42Var2.f.lastModified() ? 1 : (u42Var.f.lastModified() == u42Var2.f.lastModified() ? 0 : -1));
+                        if (i == 0) {
+                            return 0;
+                        }
+                        if (i <= 0) {
+                            return 1;
+                        }
+                    } else {
+                        return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
+                    }
+                }
+                return -1;
+            default:
+                if (b52Var.q0) {
+                    return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
+                }
+                int i2 = (u42Var.f.lastModified() > u42Var2.f.lastModified() ? 1 : (u42Var.f.lastModified() == u42Var2.f.lastModified() ? 0 : -1));
+                if (i2 == 0) {
+                    return 0;
+                }
+                if (i2 <= 0) {
+                    return 1;
+                }
+                return -1;
+        }
     }
 }

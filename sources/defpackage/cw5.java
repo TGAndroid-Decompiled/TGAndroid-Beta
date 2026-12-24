@@ -1,6 +1,18 @@
 package defpackage;
+public final class cw5 implements dw5 {
+    public final dw7 a;
 
-import android.os.Binder;
-public abstract class cw5 extends Binder implements dw5 {
-    public static final int a = 0;
+    public cw5(dw7 dw7Var) {
+        this.a = dw7Var;
+    }
+
+    @Override
+    public final dw7 b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isActive() {
+        return false;
+    }
 }

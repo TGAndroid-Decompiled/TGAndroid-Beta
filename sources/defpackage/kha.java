@@ -1,86 +1,139 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
+import android.text.style.CharacterStyle;
+import android.view.KeyEvent;
+import java.io.Serializable;
 import java.util.ArrayList;
-public abstract class kha extends bn9 {
-    public final SparseArray j3;
-    public final ArrayList k3;
-    public final jha l3;
-    public boolean m3;
-    public final LongSparseArray n3;
-    public final iia o3;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_toggleUsername;
+public final class kha implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public kha(iia iiaVar, Context context) {
-        super(context, null);
-        this.o3 = iiaVar;
-        this.j3 = new SparseArray();
-        this.k3 = new ArrayList();
-        this.l3 = new jha(this);
-        this.n3 = new LongSparseArray();
-        setDrawSelectorBehind(true);
-        setClipToPadding(false);
-        setSelectorRadius(cm.M(4.0f));
-        m7c.l(this, 20, j6c.c6, this.r2);
+    public kha(n54 n54Var, xs4 xs4Var, TLObject tLObject, TLRPC.StickerSet stickerSet, TLRPC.Document document, boolean z) {
+        this.a = (byte) 8;
+        this.c = n54Var;
+        this.e = xs4Var;
+        this.d = tLObject;
+        this.f = stickerSet;
+        this.h = document;
+        this.b = z;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kha.a():void");
     }
 
     @Override
-    public final boolean N0(android.view.View r1, float r2, float r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kha.N0(android.view.View, float, float):boolean");
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kha.run():void");
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kha.dispatchDraw(android.graphics.Canvas):void");
+    public kha(zv1 zv1Var, yd2 yd2Var, boolean z, String str, TLRPC.User[] userArr, CharacterStyle characterStyle) {
+        this.a = (byte) 3;
+        this.f = zv1Var;
+        this.c = yd2Var;
+        this.b = z;
+        this.h = str;
+        this.d = userArr;
+        this.e = characterStyle;
     }
 
-    @Override
-    public final void invalidate() {
-        if (vt5.b(this) || this.m3) {
-            return;
-        }
-        this.m3 = true;
-        super.invalidate();
+    public kha(qb2 qb2Var, TLMethod_channels_toggleUsername tLMethod_channels_toggleUsername, TLObject tLObject, TLRPC.TL_username tL_username, boolean z, TLRPC.TL_error tL_error) {
+        this.a = (byte) 5;
+        this.c = qb2Var;
+        this.e = tLMethod_channels_toggleUsername;
+        this.d = tLObject;
+        this.f = tL_username;
+        this.b = z;
+        this.h = tL_error;
     }
 
-    @Override
-    public final void m1() {
-        if (vt5.b(this)) {
-            return;
-        }
-        super.m1();
+    public kha(yx2 yx2Var, boolean z, ArrayList arrayList, HashMap hashMap, HashMap hashMap2, ArrayList arrayList2) {
+        this.a = (byte) 6;
+        this.c = yx2Var;
+        this.b = z;
+        this.d = arrayList;
+        this.e = hashMap;
+        this.f = hashMap2;
+        this.h = arrayList2;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        iia iiaVar = this.o3;
-        if (this == iiaVar.l0) {
-            iiaVar.Z0.H();
-        }
+    public kha(y33 y33Var, TLObject tLObject, l61 l61Var, boolean z, HashSet hashSet, TLRPC.TL_error tL_error) {
+        this.a = (byte) 7;
+        this.c = y33Var;
+        this.d = tLObject;
+        this.e = l61Var;
+        this.b = z;
+        this.f = hashSet;
+        this.h = tL_error;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        iia iiaVar = this.o3;
-        if (this == iiaVar.l0) {
-            iiaVar.Z0.J();
-        }
+    public kha(zv1 zv1Var, de deVar, boolean[] zArr, boolean z, fc7 fc7Var, TLRPC.TL_webPage tL_webPage) {
+        this.a = (byte) 4;
+        this.f = zv1Var;
+        this.c = deVar;
+        this.d = zArr;
+        this.b = z;
+        this.e = fc7Var;
+        this.h = tL_webPage;
     }
 
-    @Override
-    public void setAlpha(float f) {
-        super.setAlpha(f);
-        invalidate();
+    public kha(hv7 hv7Var, ud6 ud6Var, boolean z, String str, TLRPC.User[] userArr, CharacterStyle characterStyle) {
+        this.a = (byte) 13;
+        this.c = hv7Var;
+        this.d = ud6Var;
+        this.b = z;
+        this.h = str;
+        this.e = userArr;
+        this.f = characterStyle;
     }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (vt5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
+    public kha(KeyEvent.Callback callback, TLRPC.TL_error tL_error, Object obj, Object obj2, boolean z, TLObject tLObject, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.e = tL_error;
+        this.f = obj;
+        this.h = obj2;
+        this.b = z;
+        this.d = tLObject;
+    }
+
+    public kha(Object obj, Object obj2, Object obj3, Object obj4, Serializable serializable, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = serializable;
+        this.b = z;
+    }
+
+    public kha(Object obj, Object obj2, Object obj3, Object obj4, boolean z, Object obj5, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+        this.b = z;
+        this.h = obj5;
+    }
+
+    public kha(String str, String str2, boolean z, HashSet hashSet, c8 c8Var, k0c k0cVar) {
+        this.a = (byte) 12;
+        this.h = str;
+        this.c = str2;
+        this.b = z;
+        this.d = hashSet;
+        this.e = c8Var;
+        this.f = k0cVar;
     }
 }

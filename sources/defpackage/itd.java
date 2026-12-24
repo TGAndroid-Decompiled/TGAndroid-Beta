@@ -1,16 +1,4 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class itd {
-    public static final int a;
-
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
-        }
-        a = i;
-    }
+public abstract class itd extends hid implements mtd {
+    public static final int b = 0;
 }

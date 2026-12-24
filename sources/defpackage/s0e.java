@@ -1,15 +1,17 @@
 package defpackage;
+public final class s0e implements m08 {
+    public static final s0e a = new Object();
 
-import android.os.SystemClock;
-public final class s0e {
-    public final byte a;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+    }
 
-    public final long a() {
-        switch (this.a) {
-            case 0:
-                return SystemClock.elapsedRealtimeNanos();
-            default:
-                return SystemClock.elapsedRealtime() * 1000000;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

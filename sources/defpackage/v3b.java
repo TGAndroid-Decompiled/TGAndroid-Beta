@@ -1,180 +1,144 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.util.SparseArray;
-import android.view.Surface;
-import java.util.List;
-import java.util.concurrent.Executor;
-public final class v3b implements dzc {
-    public final Context a;
-    public final ryc b;
-    public final rp2 c;
-    public final czc d;
-    public final Executor e;
-    public final boolean f;
-    public tyc g;
-    public dyb h;
-    public uz5 i;
-    public boolean j;
-    public volatile boolean k;
-    public int l;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class v3b implements Runnable {
+    public final byte a = 0;
+    public final o6b b;
+    public final TLObject c;
+    public final long d;
+    public final long e;
+    public final TLRPC.TL_error f;
+    public final long h;
+    public final Object n;
 
-    public v3b(Context context, ryc rycVar, rp2 rp2Var, czc czcVar, Executor executor, boolean z) {
-        this.a = context;
-        this.b = rycVar;
-        this.c = rp2Var;
-        this.d = czcVar;
-        this.e = executor;
-        xu4 xu4Var = uz5.b;
-        this.i = hp9.e;
-        this.f = z;
-        this.l = -1;
+    public v3b(o6b o6bVar, de deVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
+        this.b = o6bVar;
+        this.n = deVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.h = j3;
+        this.f = tL_error;
     }
 
     @Override
-    public final void d() {
-        tyc tycVar = this.g;
-        tycVar.getClass();
-        wi3 wi3Var = (wi3) tycVar;
-        yq9 yq9Var = wi3Var.v;
-        if (yq9Var != null) {
-            if (yq9Var.j == 0) {
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                o6b o6bVar = this.b;
+                TLObject tLObject = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                long j3 = this.h;
+                TLRPC.TL_error tL_error = this.f;
+                o6bVar.getClass();
+                ((de) this.n).b(400L);
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (tLObject instanceof TLRPC.TL_boolTrue) {
+                        o6bVar.dismiss();
+                        a9b.v(o6bVar.a, false).M(j);
+                        if (j >= 0) {
+                            TLRPC.UserFull a2 = pk7.u1(o6bVar.a).a2(j2);
+                            if (a2 != null) {
+                                int max = Math.max(0, a2.stargifts_count - 1);
+                                a2.stargifts_count = max;
+                                if (max <= 0) {
+                                    a2.flags2 &= -257;
+                                }
+                            }
+                            a9b.v(o6bVar.a, false).L();
+                            a9b.v(o6bVar.a, false).Q(true);
+                            if (!(T instanceof fbb)) {
+                                fbb fbbVar = new fbb();
+                                fbbVar.whenFullyVisible(new fr9(fbbVar, j3, (byte) 3));
+                                T.presentFragment(fbbVar);
+                                return;
+                            }
+                            j41.b0(T).I(2131624225, wi6.M0(2131750133, null), wi6.H(',', "Gift2Converted", (int) j3)).k(true);
+                            return;
+                        }
+                        Bundle bundle = new Bundle();
+                        bundle.putLong("chat_id", -j);
+                        bundle.putBoolean("start_from_monetization", true);
+                        pdb pdbVar = new pdb(bundle);
+                        pu0.g(o6bVar.a).h(j, true);
+                        pu0.g(o6bVar.a).l(j);
+                        pdbVar.whenFullyVisible(new fr9(pdbVar, j3, (byte) 4));
+                        T.presentFragment(pdbVar);
+                        return;
+                    } else if (tL_error != null) {
+                        o6bVar.j().t(j41.W(tL_error.text), null).k(false);
+                        return;
+                    } else {
+                        o6bVar.j().t(wi6.M0(2131743356, null), null).k(false);
+                        return;
+                    }
+                }
                 return;
-            }
-            wi3Var.g.f(new oi3(wi3Var, (byte) 0), true);
-            return;
-        }
-        nhc.i("Replaying when enableReplayableCache is set to false");
-    }
-
-    @Override
-    public final boolean f(int i) {
-        this.g.getClass();
-        return ((wi3) this.g).g();
-    }
-
-    @Override
-    public final void flush() {
-        this.g.getClass();
-        ((wi3) this.g).e();
-    }
-
-    @Override
-    public final int g(int i) {
-        this.g.getClass();
-        pu2 pu2Var = (pu2) ((wi3) this.g).f.j;
-        if (pu2Var != null) {
-            return pu2Var.g();
-        }
-        return 0;
-    }
-
-    @Override
-    public final void h(List list) {
-        this.i = uz5.q(list);
-    }
-
-    @Override
-    public final void i(int i) {
-        boolean z;
-        boolean z2 = false;
-        if (this.g == null && !this.j) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.q(z);
-        if (this.l == -1) {
-            z2 = true;
-        }
-        nif.p("This VideoGraph supports only one input.", z2);
-        this.l = i;
-        tyc a = this.b.a(this.a, this.c, this.f, new mk2(this));
-        this.g = a;
-        dyb dybVar = this.h;
-        if (dybVar != null) {
-            ((wi3) a).j(dybVar);
+            default:
+                o6b o6bVar2 = this.b;
+                TLObject tLObject2 = this.c;
+                long j4 = this.d;
+                long j5 = this.e;
+                cqc cqcVar = (cqc) this.n;
+                TLRPC.TL_error tL_error2 = this.f;
+                long j6 = this.h;
+                if (tLObject2 instanceof TLRPC.TL_payments_paymentResult) {
+                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
+                    pk7.u1(o6bVar2.a).m4(tL_payments_paymentResult.updates.users, false);
+                    pk7.u1(o6bVar2.a).f4(tL_payments_paymentResult.updates.chats, false);
+                    a9b.v(o6bVar2.a, false).Q(false);
+                    a9b.v(o6bVar2.a, false).M(j4);
+                    a9b.v(o6bVar2.a, false).M(j5);
+                    a9b.v(o6bVar2.a, false).L();
+                    cqcVar.a(null);
+                    e T2 = LaunchActivity.T();
+                    if (T2 != null) {
+                        if (j4 >= 0 && j5 >= 0) {
+                            zv1 fa = zv1.fa(j4);
+                            fa.whenFullyVisible(new e4b(o6bVar2, fa, j4, (byte) 1));
+                            T2.presentFragment(fa);
+                        } else {
+                            b41 I = j41.b0(T2).I(2131624029, wi6.M0(2131749797, null), bm.W2(wi6.a0(null, null, 2131749798, o6bVar2.r1(), qi3.s(j4))));
+                            I.u = true;
+                            I.j();
+                        }
+                    }
+                    Utilities.d.b(new f4b(o6bVar2, tL_payments_paymentResult, (byte) 1));
+                    return;
+                } else if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
+                    if (!pk7.u1(o6bVar2.a).l5()) {
+                        o6bVar2.b2.setLoading(false);
+                        a9b.d0(o6bVar2.getContext(), o6bVar2.H0);
+                        return;
+                    }
+                    a9b v = a9b.v(o6bVar2.a, false);
+                    w40 w40Var = new w40(o6bVar2, j6, j4, cqcVar, (byte) 15);
+                    v.e = false;
+                    v.n(w40Var, false, true);
+                    v.e = true;
+                    return;
+                } else {
+                    cqcVar.a(tL_error2);
+                    o6bVar2.j().g0(tL_error2, false);
+                    return;
+                }
         }
     }
 
-    @Override
-    public final Surface j(int i) {
-        boolean z;
-        this.g.getClass();
-        SparseArray sparseArray = (SparseArray) ((wi3) this.g).f.h;
-        String str = ovc.a;
-        if (sparseArray.indexOfKey(1) >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.q(z);
-        return ((s16) sparseArray.get(1)).a.f();
-    }
-
-    @Override
-    public final void k(long j) {
-        this.g.getClass();
-        wi3 wi3Var = (wi3) this.g;
-        nif.p("Calling this method is not allowed when renderFramesAutomatically is enabled", !wi3Var.j);
-        wi3Var.g.g(new hi3(wi3Var, j, (byte) 1));
-    }
-
-    @Override
-    public final void l(int i, int i2, ew4 ew4Var, List list, long j) {
-        this.g.getClass();
-        tyc tycVar = this.g;
-        ?? nz5Var = new nz5(4);
-        nz5Var.d(list);
-        nz5Var.d(this.i);
-        ((wi3) tycVar).h(i2, j, ew4Var, nz5Var.g());
-    }
-
-    @Override
-    public final void m(jsf jsfVar) {
-        nif.e("SingleInputVideoGraph does not use VideoCompositor, and therefore cannot apply VideoCompositorSettings", jsfVar.equals(jsf.e));
-    }
-
-    @Override
-    public final boolean n(int i, Bitmap bitmap, gx2 gx2Var) {
-        this.g.getClass();
-        return ((wi3) this.g).f(bitmap, gx2Var);
-    }
-
-    @Override
-    public final boolean o() {
-        return this.k;
-    }
-
-    @Override
-    public final void p(dyb dybVar) {
-        this.h = dybVar;
-        tyc tycVar = this.g;
-        if (tycVar != null) {
-            ((wi3) tycVar).j(dybVar);
-        }
-    }
-
-    @Override
-    public final void q(int i) {
-        this.g.getClass();
-        ((wi3) this.g).k();
-    }
-
-    @Override
-    public final void release() {
-        if (this.j) {
-            return;
-        }
-        tyc tycVar = this.g;
-        if (tycVar != null) {
-            ((wi3) tycVar).i();
-        }
-        this.j = true;
-    }
-
-    @Override
-    public final void e() {
+    public v3b(o6b o6bVar, TLObject tLObject, long j, long j2, cqc cqcVar, TLRPC.TL_error tL_error, long j3) {
+        this.b = o6bVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.n = cqcVar;
+        this.f = tL_error;
+        this.h = j3;
     }
 }

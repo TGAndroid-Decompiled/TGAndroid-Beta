@@ -1,17 +1,9 @@
 package defpackage;
-public final class vaf implements j58 {
-    public static final vaf a = new Object();
-
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+public abstract class vaf {
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        throw new ClassCastException();
+        hed.f(str);
     }
 }

@@ -1,26 +1,20 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
-public final class dd9 implements rm9, wd {
-    public final ProxyListActivity a;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class dd9 extends ImageReceiver {
+    public final fd9 J1;
 
-    public dd9(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+    public dd9(fd9 fd9Var) {
+        super(null);
+        this.J1 = fd9Var;
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i >= proxyListActivity.n && i < proxyListActivity.r) {
-            proxyListActivity.a.N(i);
-            return true;
+    public final boolean f0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.J1.c();
         }
-        return false;
-    }
-
-    @Override
-    public final void p(ee eeVar, int i) {
-        this.a.m0();
+        return super.f0(drawable, str, i, z, i2);
     }
 }

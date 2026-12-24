@@ -1,19 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class boa implements RequestDelegate {
-    public final TLRPC.TL_messages_initHistoryImport a;
-    public final eoa b;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class boa {
+    public final gd a;
+    public final long b;
+    public final float c;
+    public final float d;
+    public final float e;
 
-    public boa(eoa eoaVar, TLRPC.TL_messages_initHistoryImport tL_messages_initHistoryImport) {
-        this.b = eoaVar;
-        this.a = tL_messages_initHistoryImport;
+    public boa(View view) {
+        gd gdVar = new gd(view, (byte) 5);
+        this.b = System.currentTimeMillis();
+        this.a = gdVar;
+        cid cidVar = Utilities.c;
+        this.c = bm.V1(5.0f, 9.0f, Utilities.l(cidVar.nextFloat()));
+        this.d = bm.V1(2.5f, 5.0f, Utilities.l(cidVar.nextFloat()));
+        this.e = bm.V1(2.5f, 5.2f, Utilities.l(cidVar.nextFloat()));
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        cm.f3(new y49((Object) this, tLObject, (Object) this.a, tL_error, (byte) 20));
+    public final void a(Canvas canvas, float f) {
+        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
+        canvas.translate(0.0f, 0.0f);
+        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
+        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * bm.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * bm.M(0.5f) * f);
+        canvas.translate(-0.0f, -0.0f);
+        if (f > 0.0f) {
+            this.a.run();
+        }
     }
 }

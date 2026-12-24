@@ -1,9 +1,6 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class ph9 extends CharacterStyle {
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-    }
+import android.view.View;
+public interface ph9 {
+    void e(int i, View view);
 }

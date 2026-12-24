@@ -1,14 +1,6 @@
 package defpackage;
 public abstract class wjf {
-    public static final cu9 a(Throwable th) {
-        th.getClass();
-        return new cu9(th);
-    }
-
-    public static final void b(Object obj) {
-        if (!(obj instanceof cu9)) {
-            return;
-        }
-        throw ((cu9) obj).a;
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 }

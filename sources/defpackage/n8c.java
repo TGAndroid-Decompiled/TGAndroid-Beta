@@ -1,51 +1,26 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-public final class n8c extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
-    public final f9c e;
-
-    public n8c(f9c f9cVar, boolean z, int i, int i2, boolean z2) {
-        this.e = f9cVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+public enum n8c extends t9c {
+    public n8c() {
+        super("SelfClosingStartTag", 41);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        f9c f9cVar = this.e;
-        f9cVar.w1 = null;
-        FrameLayout[] frameLayoutArr = f9cVar.Q0;
-        int i = this.c;
-        boolean z = this.b;
-        if (this.a) {
-            if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-                frameLayoutArr[z ? 1 : 0].setVisibility(4);
-            }
-        } else {
-            frameLayoutArr[i].setVisibility(4);
-        }
-        byte b = f9cVar.b;
-        char c = 2;
-        if (b != 1 && b != 2) {
-            if (i == 1) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        o7c o7cVar = t9c.a;
+        if (d != '>') {
+            if (d != 65535) {
+                d7cVar.m(this);
+                rl1Var.q();
+                d7cVar.c = t9c.X;
                 return;
             }
+            d7cVar.l(this);
+            d7cVar.c = o7cVar;
             return;
         }
-        ogd[] ogdVarArr = f9cVar.O0;
-        if (this.d) {
-            c = 0;
-        }
-        ogdVarArr[c].setVisibility(4);
+        d7cVar.i.l = true;
+        d7cVar.k();
+        d7cVar.c = o7cVar;
     }
 }

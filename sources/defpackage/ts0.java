@@ -1,168 +1,157 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class ts0 extends p3d {
-    public final byte c0;
-    public Object d0;
-    public final FrameLayout e0;
+import android.animation.AnimatorSet;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.utils.twidget.z;
+public final class ts0 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public ts0(FrameLayout frameLayout, Context context, f6c f6cVar, Object obj, byte b) {
-        super(context, f6cVar);
-        this.c0 = b;
-        this.e0 = frameLayout;
-        this.d0 = obj;
+    public ts0(FirebaseMessaging firebaseMessaging, long j) {
+        this.a = (byte) 1;
+        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new xz7("firebase-iid-executor"));
+        this.d = firebaseMessaging;
+        this.b = j;
+        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
+        this.c = newWakeLock;
+        newWakeLock.setReferenceCounted(false);
     }
 
-    @Override
-    public final void A(int i) {
-        byte b = this.c0;
-        FrameLayout frameLayout = this.e0;
-        switch (b) {
-            case 0:
-                lxa lxaVar = (lxa) frameLayout;
-                String currentLang = lxaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.d0, currentLang)) {
-                    this.d0 = currentLang;
-                    lxaVar.L.X0();
-                    return;
+    public final boolean a() {
+        NetworkInfo networkInfo;
+        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
+        if (connectivityManager != null) {
+            networkInfo = connectivityManager.getActiveNetworkInfo();
+        } else {
+            networkInfo = null;
+        }
+        if (networkInfo != null && networkInfo.isConnected()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b() {
+        try {
+            if (((FirebaseMessaging) this.d).a() == null) {
+                Log.e("FirebaseMessaging", "Token retrieval failed: null");
+                return false;
+            } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Token successfully retrieved");
+                return true;
+            } else {
+                return true;
+            }
+        } catch (IOException e) {
+            String message = e.getMessage();
+            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
+                if (e.getMessage() == null) {
+                    Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
+                    return false;
                 }
-                return;
-            case 1:
-                ((mxa) frameLayout).o();
-                e eVar = (e) this.d0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).c0();
-                    return;
-                }
-                return;
-            default:
-                ((pxa) frameLayout).b.f0.get(i, -1);
-                ((oxa) this.d0).d.U0(1.0f);
-                return;
+                throw e;
+            }
+            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
+            return false;
+        } catch (SecurityException unused) {
+            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
+            return false;
         }
     }
 
     @Override
-    public final void d() {
-        switch (this.c0) {
-            case 1:
-                mxa mxaVar = (mxa) this.e0;
-                o3d o3dVar = mxaVar.n;
-                if (mxaVar.b() && o3dVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = mxaVar.O;
-                    if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(on6.M0(2131750023, null)));
-                        mq2 mq2Var = new mq2(2131232590, 0);
-                        mq2Var.K = 0.8f;
-                        spannableStringBuilder.setSpan(mq2Var, 0, 1, 33);
-                        mxaVar.O = spannableStringBuilder;
+    public final void run() {
+        String str;
+        switch (this.a) {
+            case 0:
+                vs0 vs0Var = (vs0) this.e;
+                if (vs0Var.y == ((AnimatorSet) this.c)) {
+                    ws0 ws0Var = vs0Var.d;
+                    ffd ffdVar = ws0Var.w;
+                    if (ffdVar != null && !ffdVar.e()) {
+                        z zVar = ws0Var.w.e;
+                        if (zVar == null) {
+                            str = null;
+                        } else {
+                            str = zVar.U;
+                        }
+                        if (str == null && System.currentTimeMillis() - this.b < 250) {
+                            bm.h3(this, 16L);
+                            return;
+                        }
                     }
-                    o3dVar.a(-1, spannableStringBuilder);
+                    ((lz6) this.d).run();
                     return;
                 }
                 return;
             default:
-                return;
-        }
-    }
-
-    @Override
-    public final boolean f(MotionEvent motionEvent) {
-        boolean z;
-        byte b = this.c0;
-        FrameLayout frameLayout = this.e0;
-        switch (b) {
-            case 0:
-                z = ((lxa) frameLayout).L.p1;
-                break;
-            case 1:
-                z = ((mxa) frameLayout).h();
-                break;
-            default:
-                return super.f(motionEvent);
-        }
-        return !z;
-    }
-
-    @Override
-    public final void w(boolean z) {
-        byte b = this.c0;
-        FrameLayout frameLayout = this.e0;
-        switch (b) {
-            case 0:
-                lxa lxaVar = (lxa) frameLayout;
-                String currentLang = lxaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.d0, currentLang)) {
-                    this.d0 = currentLang;
-                    lxaVar.L.X0();
-                    return;
+                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+                yja E = yja.E();
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
+                if (E.K(firebaseMessaging.b)) {
+                    wakeLock.acquire();
                 }
-                return;
-            case 1:
-                mxa mxaVar = (mxa) frameLayout;
-                mxaVar.o();
-                e eVar = (e) this.d0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).c0();
-                    View fragmentView = eVar.getFragmentView();
-                    if (fragmentView != null) {
-                        fragmentView.invalidate();
+                try {
+                    try {
+                        synchronized (firebaseMessaging) {
+                            firebaseMessaging.k = true;
+                        }
+                        if (!firebaseMessaging.i.e()) {
+                            firebaseMessaging.f(false);
+                            if (!yja.E().K(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else if (yja.E().H(firebaseMessaging.b) && !a()) {
+                            dtb dtbVar = new dtb();
+                            dtbVar.c = this;
+                            dtbVar.a();
+                            if (!yja.E().K(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else {
+                            if (b()) {
+                                firebaseMessaging.f(false);
+                            } else {
+                                firebaseMessaging.i(this.b);
+                            }
+                            if (!yja.E().K(firebaseMessaging.b)) {
+                                return;
+                            }
+                        }
+                    } catch (IOException e) {
+                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
+                        firebaseMessaging.f(false);
+                        if (!yja.E().K(firebaseMessaging.b)) {
+                            return;
+                        }
                     }
+                    wakeLock.release();
+                    return;
+                } catch (Throwable th) {
+                    if (yja.E().K(firebaseMessaging.b)) {
+                        wakeLock.release();
+                    }
+                    throw th;
                 }
-                mxaVar.s();
-                return;
-            default:
-                ((oxa) this.d0).d.U0(((pxa) frameLayout).b.getAnimatingIndicatorProgress());
-                return;
         }
     }
 
-    @Override
-    public final void y(int i) {
-        switch (this.c0) {
-            case 0:
-                lxa lxaVar = (lxa) this.e0;
-                String currentLang = lxaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.d0, currentLang)) {
-                    this.d0 = currentLang;
-                    lxaVar.L.X0();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void z(int i, boolean z) {
-        switch (this.c0) {
-            case 2:
-                int i2 = ((pxa) this.e0).b.f0.get(i, -1);
-                m0b m0bVar = ((oxa) this.d0).d;
-                if (i2 <= 0) {
-                    m0bVar.c1(8, z);
-                    return;
-                } else {
-                    m0bVar.c1(m0bVar.y1(i2).a, z);
-                    return;
-                }
-            default:
-                super.z(i, z);
-                return;
-        }
-    }
-
-    public ts0(lxa lxaVar, Context context) {
-        super(context, null);
-        this.c0 = (byte) 0;
-        this.e0 = lxaVar;
+    public ts0(vs0 vs0Var, AnimatorSet animatorSet, long j, lz6 lz6Var) {
+        this.a = (byte) 0;
+        this.e = vs0Var;
+        this.c = animatorSet;
+        this.b = j;
+        this.d = lz6Var;
     }
 }

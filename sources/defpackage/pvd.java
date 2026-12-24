@@ -1,33 +1,10 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class pvd implements IInterface {
-    public final IBinder a;
-
-    public pvd(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(ode odeVar, a45 a45Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(odeVar);
-            obtain.writeInt(1);
-            cqf.a(a45Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+public abstract class pvd {
+    public static final byte[] a = {48, 49, 53, 0};
+    public static final byte[] b = {48, 49, 48, 0};
+    public static final byte[] c = {48, 48, 57, 0};
+    public static final byte[] d = {48, 48, 53, 0};
+    public static final byte[] e = {48, 48, 49, 0};
+    public static final byte[] f = {48, 48, 49, 0};
+    public static final byte[] g = {48, 48, 50, 0};
 }

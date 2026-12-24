@@ -1,101 +1,183 @@
 package defpackage;
 
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ze8 implements View.OnClickListener {
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class ze8 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerRunnable, vd, uy4, wpc, qya, OnCompleteListener, jg3, bqc, kz4, Vector.TLDeserializer, e0a {
     public final byte a;
-    public final lg8 b;
 
-    public ze8(lg8 lg8Var, byte b) {
+    public ze8(byte b) {
         this.a = b;
-        this.b = lg8Var;
+    }
+
+    public static void h() {
+        throw new IllegalArgumentException();
+    }
+
+    public static void j(Object obj, Object obj2, String str) {
+        throw new RuntimeException(str + obj + obj2);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        lg8 lg8Var = this.b;
-        switch (b) {
-            case 0:
-                lg8Var.W0 = (byte) 2;
-                lg8Var.O1();
-                return;
-            case 1:
-                lg8Var.e1();
-                return;
+    public final void a(int i) {
+        a0a a0aVar;
+        if (i == 0) {
+            a0aVar = a0a.P480;
+        } else {
+            a0aVar = a0a.P360;
+        }
+        ewd.b.b(a0aVar);
+    }
+
+    @Override
+    public final void c(Object obj, sy4 sy4Var, int[] iArr) {
+        ArrayList arrayList;
+        ei8 ei8Var = (ei8) obj;
+        eq eqVar = ei8Var.e;
+        if (!eqVar.q(sy4Var, new ai8(ei8Var, (byte) 1)) && ei8Var.d != null) {
+            return;
+        }
+        byte b = ei8Var.E;
+        if (b != 1 && b != 2 && b != 10 && ei8Var.F) {
+            arrayList = (ArrayList) eqVar.d;
+        } else {
+            arrayList = (ArrayList) eqVar.e;
+        }
+        ei8Var.d = arrayList;
+        FrameLayout frameLayout = ei8Var.w;
+        if (frameLayout != null) {
+            frameLayout.setVisibility(8);
+        }
+        bi9 bi9Var = ei8Var.r;
+        if (bi9Var != null && bi9Var.getEmptyView() == null) {
+            ei8Var.r.setEmptyView(ei8Var.x);
+        }
+        o82 o82Var = ei8Var.s;
+        if (o82Var != null) {
+            o82Var.f();
+        }
+        ei8Var.h = false;
+    }
+
+    @Override
+    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void dispose(long j) {
+        PeerConnectionFactory.lambda$dispose$12(j);
+    }
+
+    @Override
+    public final void g(x79 x79Var) {
+        x79Var.get().getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final Object i(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        if (num.intValue() == 0) {
+            return fbb.c1(false, wi6.H(',', "Stars", num2.intValue()), 0.66f, null);
+        }
+        return wi6.E(num2.intValue(), ',');
+    }
+
+    @Override
+    public final Object k(Object obj) {
+        Integer num = (Integer) obj;
+        int i = go9.f2;
+        return 0;
+    }
+
+    @Override
+    public final void l(int i) {
+        hqa.Y0 = i;
+        hqa.z();
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        hqa.i = SystemClock.elapsedRealtime();
+        if (!task.isSuccessful()) {
+            if (l21.a) {
+                zf4.b("Failed to get regid");
+            }
+            hqa.g = "__FIREBASE_FAILED__";
+            PushListenerController.sendRegistrationToServer(2, null);
+            return;
+        }
+        String str = (String) task.getResult();
+        if (!TextUtils.isEmpty(str)) {
+            PushListenerController.sendRegistrationToServer(2, str);
+        }
+    }
+
+    @Override
+    public final void run(long j) {
+        PeerConnectionFactory.lambda$stopAecDump$11(j);
+    }
+
+    @Override
+    public final void u(de deVar, int i) {
+        switch (this.a) {
             case 2:
-                lg8Var.W0 = (byte) 3;
-                lg8Var.O1();
+                deVar.dismiss();
                 return;
             case 3:
-                lg8Var.W0 = (byte) 1;
-                lg8Var.O1();
+                deVar.dismiss();
                 return;
             case 4:
-                lg8Var.W0 = (byte) 4;
-                lg8Var.O1();
+            case 8:
+            case 9:
+            default:
+                deVar.dismiss();
                 return;
             case 5:
-                if (lg8Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
-                    lg8Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
-                    return;
-                }
-                qc1 qc1Var = new qc1(0);
-                qc1Var.R = new kf8(lg8Var, (byte) 0);
-                lg8Var.presentFragment(qc1Var);
+                Drawable[] drawableArr = PhotoViewer.f9;
                 return;
             case 6:
-                lg8Var.f = true;
-                lg8Var.P.callOnClick();
-                lg8Var.f = false;
+                deVar.dismiss();
                 return;
             case 7:
-                lg8Var.W0 = (byte) 0;
-                lg8Var.O1();
-                return;
-            case 8:
-                lg8Var.W0 = (byte) 4;
-                lg8Var.O1();
-                return;
-            case 9:
-                lg8Var.e1();
+                deVar.dismiss();
                 return;
             case 10:
-                lg8Var.B1();
+                RectF rectF = ProfileActivity.g7;
+                deVar.dismiss();
                 return;
             case 11:
-                lg8Var.A1();
-                return;
-            case 12:
-                lg8Var.N1();
-                return;
-            case 13:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lg8Var.getParentActivity());
-                String M0 = on6.M0(2131743752, null);
-                ee eeVar = alertDialog$Builder.a;
-                eeVar.V = M0;
-                eeVar.X = on6.M0(2131743753, null);
-                alertDialog$Builder.j(on6.M0(2131751557, null), new bf8(lg8Var, (byte) 5));
-                alertDialog$Builder.g(on6.M0(2131752564, null), null);
-                lg8Var.showDialog(eeVar);
-                TextView textView = (TextView) eeVar.d(-1);
-                if (textView != null) {
-                    m7c.X(textView, j6c.k7, null);
-                    return;
-                }
-                return;
-            case 14:
-                lg8Var.N1();
-                return;
-            case 15:
-                lg8Var.D1();
-                return;
-            default:
-                lg8Var.f = true;
-                lg8Var.P.callOnClick();
-                lg8Var.f = false;
+                deVar.dismiss();
                 return;
         }
+    }
+
+    public ze8(Object obj, byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void p() {
     }
 }

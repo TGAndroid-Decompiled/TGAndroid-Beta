@@ -1,32 +1,64 @@
 package defpackage;
 
-import java.util.List;
-public final class w87 {
-    public final uz5 a;
-    public final int b;
-    public final long c;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class w87 implements Comparator {
+    public final kp6 a;
+    public final ArrayList b;
 
-    public w87(List list, int i, long j) {
-        this.a = uz5.q(list);
-        this.b = i;
-        this.c = j;
+    public w87(kp6 kp6Var, ArrayList arrayList) {
+        this.a = kp6Var;
+        this.b = arrayList;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        long j;
+        long j2;
+        TLObject tLObject = (TLObject) obj;
+        TLObject tLObject2 = (TLObject) obj2;
+        if (tLObject instanceof TLRPC.User) {
+            j = ((TLRPC.User) tLObject).id;
+        } else {
+            j = -((TLRPC.Chat) tLObject).id;
         }
-        if (!(obj instanceof w87)) {
-            return false;
+        if (tLObject2 instanceof TLRPC.User) {
+            j2 = ((TLRPC.User) tLObject2).id;
+        } else {
+            j2 = -((TLRPC.Chat) tLObject2).id;
         }
-        w87 w87Var = (w87) obj;
-        if (this.a.equals(w87Var.a) && this.b == w87Var.b && this.c == w87Var.c) {
-            return true;
+        kp6 kp6Var = this.a;
+        if (kp6Var.h(j) < 0 || kp6Var.h(j2) < 0) {
+            if (kp6Var.h(j) < 0) {
+                if (kp6Var.h(j2) < 0) {
+                    Long valueOf = Long.valueOf(j);
+                    ArrayList arrayList = this.b;
+                    int indexOf = arrayList.indexOf(valueOf);
+                    int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
+                    if (indexOf != -1) {
+                        if (indexOf2 != -1) {
+                            if (indexOf >= indexOf2) {
+                                if (indexOf != indexOf2) {
+                                    return 1;
+                                }
+                                return 0;
+                            }
+                        } else if (indexOf2 != -1) {
+                            return 0;
+                        }
+                    } else if (indexOf2 != -1) {
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 1;
+                }
+            }
+            return -1;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return tef.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+        return 0;
     }
 }

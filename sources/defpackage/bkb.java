@@ -1,24 +1,32 @@
 package defpackage;
-public final class bkb implements Runnable {
-    public final byte a;
-    public final t16 b;
 
-    public bkb(t16 t16Var, byte b) {
-        this.a = b;
-        this.b = t16Var;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class bkb {
+    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
+        if (nativeByteBuffer == null) {
+            return;
+        }
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 1) {
+            new akb(storyItem).readParams(nativeByteBuffer, true);
+        } else {
+            nm4.j(nu9.k(readInt32, "(story) can't read params version = "));
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        t16 t16Var = this.b;
-        switch (b) {
-            case 0:
-                t16Var.b();
-                return;
-            default:
-                t16Var.b();
-                return;
+    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
+        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
+            return null;
+        }
+        akb akbVar = new akb(storyItem);
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(akbVar.getObjectSize());
+            akbVar.serializeToStream(nativeByteBuffer);
+            return nativeByteBuffer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

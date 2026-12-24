@@ -1,141 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class f7d extends View {
-    public StaticLayout a;
-    public final RectF b;
-    public final Paint c;
-    public final Paint d;
-    public String e;
-    public final TextPaint f;
-    public int h;
-    public boolean n;
-    public final Drawable r;
-    public final m6d s;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
+public final class f7d extends xkc {
+    public static final int b = 0;
 
-    public f7d(Activity activity) {
-        super(activity);
-        this.b = new RectF();
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.h = 4;
-        this.n = false;
-        this.s = new m6d(this, (byte) 4);
-        textPaint.setTextSize(cm.M(15.0f));
-        textPaint.setColor(-1);
-        paint.setColor(lq2.o(-1, 229));
-        paint2.setColor(lq2.o(-1, 102));
-        Drawable drawable = activity.getDrawable(2131230921);
-        this.r = drawable;
-        drawable.setBounds(0, 0, cm.M(24.0f), cm.M(24.0f));
-    }
-
-    public final void a() {
-        m6d m6dVar = this.s;
-        removeCallbacks(m6dVar);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
-        }
-        String h0 = cm.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
-        String str = this.e;
-        if (str == null || !str.equals(h0)) {
-            this.e = h0;
-            if (this.a == null) {
-                requestLayout();
-            }
-            String str2 = this.e;
-            TextPaint textPaint = this.f;
-            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        postDelayed(m6dVar, 300L);
-        invalidate();
+    static {
+        xkc.h(new xkc());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        Paint paint;
-        StaticLayout staticLayout = this.a;
-        int i = 0;
-        if (staticLayout == null) {
-            M = 0;
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        float f;
+        float f2;
+        g7d g7dVar = (g7d) view;
+        String charSequence = ykcVar.m.toString();
+        long j = ykcVar.C;
+        int i = ykcVar.A;
+        boolean z2 = ykcVar.r;
+        TextView textView = g7dVar.c;
+        TextView textView2 = g7dVar.b;
+        textView2.setText(b7d.a0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) wi6.M0(2131748448, null));
+            spannableStringBuilder.setSpan(new fi6(bm.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
         } else {
-            M = cm.M(21.0f) + staticLayout.getWidth();
+            spannableStringBuilder.append((CharSequence) c.y(j, false));
         }
-        canvas.save();
-        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
-        canvas.save();
-        if (this.n) {
-            canvas.translate(-cm.M(7.0f), -cm.M(3.0f));
-            this.r.draw(canvas);
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(wi6.V(null, null, 2131742501, spannableStringBuilder, wi6.Q(i)));
+        }
+        textView.setText(spannableStringBuilder);
+        float f3 = 1.0f;
+        if (z2) {
+            f = 0.5f;
         } else {
-            canvas.translate(0.0f, (getMeasuredHeight() - cm.M(11.0f)) / 2.0f);
-            while (i < 4) {
-                int i2 = i + 1;
-                if (i2 > this.h) {
-                    paint = this.d;
-                } else {
-                    paint = this.c;
-                }
-                float f = i;
-                float O = cm.O(2.75f);
-                RectF rectF = this.b;
-                rectF.set(cm.O(4.16f) * f, cm.O(2.75f) * (3 - i), O + (cm.O(4.16f) * f), cm.M(11.0f));
-                canvas.drawRoundRect(rectF, cm.O(0.7f), cm.O(0.7f), paint);
-                i = i2;
-            }
+            f = 1.0f;
         }
-        canvas.restore();
-        if (staticLayout != null) {
-            canvas.translate(cm.M(21.0f), 0.0f);
-            staticLayout.draw(canvas);
+        textView2.setAlpha(f);
+        if (z2) {
+            f2 = 0.5f;
+        } else {
+            f2 = 1.0f;
         }
-        canvas.restore();
+        textView.setAlpha(f2);
+        ImageView imageView = g7dVar.d;
+        if (z2) {
+            f3 = 0.5f;
+        }
+        imageView.setAlpha(f3);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
-        } else {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), cm.M(15.0f));
-        }
-    }
-
-    public void setSignalBarCount(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        if (getVisibility() != i) {
-            if (i == 0) {
-                this.e = "00:00";
-                String str = this.e;
-                TextPaint textPaint = this.f;
-                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                a();
-            } else {
-                this.e = null;
-                this.a = null;
-            }
-        }
-        super.setVisibility(i);
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new g7d(context, k0cVar);
     }
 }

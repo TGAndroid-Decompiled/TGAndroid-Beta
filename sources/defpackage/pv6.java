@@ -1,33 +1,90 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class pv6 implements Runnable {
-    public final byte a;
-    public final fw6 b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+public abstract class pv6 {
+    public ov6 A;
+    public CharSequence a;
+    public boolean b;
+    public String c;
+    public long d;
+    public TLRPC.Photo e;
+    public fc7 f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public long m;
+    public ArrayList n;
+    public zv6 o;
+    public ArrayList p;
+    public ArrayList q;
+    public ArrayList r;
+    public fsc s;
+    public long t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public int x;
+    public long y;
+    public Boolean z;
 
-    public pv6(fw6 fw6Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = fw6Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    public abstract String a();
+
+    public final boolean b() {
+        ArrayList arrayList;
+        if (!this.b) {
+            return false;
+        }
+        fsc fscVar = this.s;
+        if (fscVar != null && (fscVar.t || fscVar.a > 0 || fscVar.b > 0)) {
+            return true;
+        }
+        ov6 ov6Var = this.A;
+        if ((ov6Var == null || ov6Var.b()) && this.o == null && this.j == null && (((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null)) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        fw6 fw6Var = this.b;
-        switch (b) {
-            case 0:
-                fw6Var.n0(tLObject, tL_error);
-                return;
-            default:
-                fw6Var.getNotificationCenter().d(new pv6(fw6Var, tL_error, tLObject, (byte) 0));
-                return;
+    public final boolean c() {
+        Boolean bool = this.z;
+        if (bool == null) {
+            return hqa.e1;
         }
+        return bool.booleanValue();
+    }
+
+    public boolean d() {
+        if ((this instanceof xv6) && ((xv6) this).d()) {
+            return true;
+        }
+        return false;
+    }
+
+    public void e() {
+        this.a = null;
+        this.g = null;
+        this.e = null;
+        this.f = null;
+        this.c = null;
+        this.i = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.k = null;
+        this.u = false;
+        this.v = false;
+        this.w = false;
+        this.x = 0;
+        this.p = null;
+        this.s = null;
+        this.n = null;
+        this.o = null;
+        this.r = null;
+        this.A = null;
+        this.z = null;
     }
 }

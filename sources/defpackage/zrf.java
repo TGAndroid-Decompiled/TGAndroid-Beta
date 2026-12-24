@@ -1,23 +1,34 @@
 package defpackage;
+public final class zrf extends xxf {
+    private static final zrf zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
-public abstract class zrf {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = ebe.b;
+    static {
+        zrf zrfVar = new zrf();
+        zzb = zrfVar;
+        xxf.e(zrf.class, zrfVar);
+    }
+
+    @Override
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new zrf();
             }
-        } else if (collection instanceof x9e) {
-            obj = ((x9e) collection).s;
-        } else {
-            return false;
+            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return comparator.equals(obj);
+        return (byte) 1;
     }
 }

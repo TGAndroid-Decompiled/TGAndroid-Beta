@@ -1,24 +1,15 @@
 package defpackage;
+public abstract class ta4 {
+    public static final sa4 a = new Object();
+    public static final sa4 b;
 
-import android.content.Context;
-public final class ta4 implements tc9 {
-    public final byte a;
-    public final x16 b;
-
-    public ta4(x16 x16Var, byte b) {
-        this.a = b;
-        this.b = x16Var;
-    }
-
-    @Override
-    public final Object mo4get() {
-        byte b = this.a;
-        x16 x16Var = this.b;
-        switch (b) {
-            case 0:
-                return new sa4((vc9) x16Var.a);
-            default:
-                return new zm6((Context) x16Var.a);
+    static {
+        q79 q79Var = q79.c;
+        sa4 sa4Var = null;
+        try {
+            sa4Var = (sa4) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
+        b = sa4Var;
     }
 }

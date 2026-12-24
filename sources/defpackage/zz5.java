@@ -1,36 +1,30 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Map;
-public final class zz5 extends xsc {
-    public final xsc b;
-    public Object c;
-    public xsc d;
+import android.content.Context;
+public final class zz5 extends wxb {
+    public final a06 E;
+    public final gx3 x;
+    public boolean y;
 
-    public zz5(vz5 vz5Var) {
-        super((byte) 0);
-        this.b = vz5Var.e.entrySet().n();
-        this.c = null;
-        this.d = i66.e;
+    public zz5(a06 a06Var, Context context) {
+        super(context);
+        this.E = a06Var;
+        this.x = new gx3(this, (byte) 18);
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.d.hasNext() && !this.b.hasNext()) {
-            return false;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        gx3 gx3Var = this.x;
+        bm.r(gx3Var);
+        if (this.y) {
+            bm.h3(gx3Var, 500L);
         }
-        return true;
     }
 
     @Override
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((pz5) entry.getValue()).n();
-        }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new qz5(obj, this.d.next());
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bm.r(this.x);
     }
 }

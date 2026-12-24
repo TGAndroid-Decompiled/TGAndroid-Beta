@@ -1,17 +1,6 @@
 package defpackage;
-public final class fdf implements j58 {
-    public static final fdf a = new Object();
+public interface fdf {
+    boolean zza(Class cls);
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    uff zzb(Class cls);
 }

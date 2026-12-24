@@ -1,61 +1,57 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class xkc {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
+public abstract class xkc {
     public final int a;
-    public final nkc b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
 
-    static {
-        String str = ovc.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    public xkc() {
+        int i = ykc.K;
+        ykc.K = i + 1;
+        this.a = i;
     }
 
-    public xkc(nkc nkcVar, boolean z, int[] iArr, boolean[] zArr) {
-        boolean z2;
-        int i2 = nkcVar.a;
-        this.a = i2;
-        boolean z3 = false;
-        if (i2 == iArr.length && i2 == zArr.length) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public static void h(xkc xkcVar) {
+        if (ykc.M == null) {
+            ykc.M = new HashMap();
         }
-        nif.f(z2);
-        this.b = nkcVar;
-        if (z && i2 > 1) {
-            z3 = true;
+        if (ykc.L == null) {
+            ykc.L = new LongSparseArray();
         }
-        this.c = z3;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
+        Class<?> cls = xkcVar.getClass();
+        if (!ykc.M.containsKey(cls)) {
+            ykc.M.put(cls, xkcVar);
+            ykc.L.put(xkcVar.a, xkcVar);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && xkc.class == obj.getClass()) {
-                xkc xkcVar = (xkc) obj;
-                if (this.c == xkcVar.c && this.b.equals(xkcVar.b) && Arrays.equals(this.d, xkcVar.d) && Arrays.equals(this.e, xkcVar.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    public boolean c(ykc ykcVar, ykc ykcVar2) {
+        return ykcVar.K(ykcVar2);
     }
 
-    public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.d);
-        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+    public View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        o5 o5Var = new o5(i, k0cVar, context);
+        o5Var.setLayoutParams(n6f.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(ykc ykcVar, ykc ykcVar2) {
+        return ykcVar.L(ykcVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof ru9);
+    }
+
+    public boolean g() {
+        return this instanceof c32;
+    }
+
+    public void a(bi9 bi9Var, View view, ykc ykcVar) {
+    }
+
+    public void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
     }
 }

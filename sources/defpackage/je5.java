@@ -1,26 +1,20 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-public final class je5 extends BiometricPrompt$AuthenticationCallback {
-    public final le5 a;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class je5 extends View {
+    public final jg5 a;
 
-    public je5(le5 le5Var) {
-        this.a = le5Var;
+    public je5(jg5 jg5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = jg5Var;
     }
 
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        le5 le5Var = this.a;
-        if (le5Var.f() && !le5Var.f) {
-            if (i != 10 && i != 5) {
-                le5Var.a();
-            } else {
-                le5Var.c("AUTH_CANCELED");
-            }
+    @Override
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.a.E0();
         }
-    }
-
-    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        this.a.c(null);
     }
 }

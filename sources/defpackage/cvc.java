@@ -1,196 +1,369 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.content.res.TypedArray;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.SparseArray;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public class cvc extends FrameLayout {
-    public ValueAnimator a;
-    public float b;
-    public boolean c;
-    public Boolean d;
-    public final fvc e;
+import android.view.ViewParent;
+import android.view.WindowInsets;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.WeakHashMap;
+public abstract class cvc {
+    public static WeakHashMap a = null;
+    public static Field b = null;
+    public static boolean c = false;
+    public static final int[] d = {2131296272, 2131296273, 2131296284, 2131296295, 2131296298, 2131296299, 2131296300, 2131296301, 2131296302, 2131296303, 2131296274, 2131296275, 2131296276, 2131296277, 2131296278, 2131296279, 2131296280, 2131296281, 2131296282, 2131296283, 2131296285, 2131296286, 2131296287, 2131296288, 2131296289, 2131296290, 2131296291, 2131296292, 2131296293, 2131296294, 2131296296, 2131296297};
+    public static final puc e = new Object();
+    public static final ruc f = new ruc();
 
-    public cvc(fvc fvcVar, Context context) {
-        super(context);
-        this.e = fvcVar;
-        this.c = false;
+    public static swc a(View view) {
+        WeakHashMap weakHashMap = a;
+        if (weakHashMap == null) {
+            weakHashMap = new WeakHashMap();
+            a = weakHashMap;
+        }
+        swc swcVar = (swc) weakHashMap.get(view);
+        if (swcVar == null) {
+            swc swcVar2 = new swc(view);
+            a.put(view, swcVar2);
+            return swcVar2;
+        }
+        return swcVar;
     }
 
-    @Override
-    public void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        int i2;
-        int i3;
-        boolean z;
-        boolean z2;
-        canvas.save();
-        fvc fvcVar = this.e;
-        Drawable drawable = fvcVar.p1;
-        RectF rectF = fvcVar.v1;
-        int M = cm.M(6.0f) + (fvcVar.w1 - fvcVar.u0);
-        int M2 = (fvcVar.w1 - fvcVar.u0) - cm.M(13.0f);
-        int M3 = cm.M(50.0f) + getMeasuredHeight();
-        int i4 = fvcVar.u0;
-        int i5 = cm.m;
-        int i6 = M2 + i5;
-        int i7 = M + i5;
-        int i8 = (M3 + i4) - i5;
-        float translationY = getTranslationY() + i4 + i6;
-        int i9 = cm.m;
-        boolean z3 = true;
-        if (translationY < (i9 << 1)) {
-            int min = (int) Math.min(i9, ((i - i6) - fvcVar.u0) - getTranslationY());
-            i6 -= min;
-            i8 += min;
-            f = 1.0f - Math.min(1.0f, (min << 1) / cm.m);
-        } else {
-            f = 1.0f;
-        }
-        float translationY2 = getTranslationY() + fvcVar.u0 + i6;
-        float f2 = cm.m;
-        if (translationY2 < f2) {
-            i3 = (int) Math.min(f2, ((i2 - i6) - fvcVar.u0) - getTranslationY());
-        } else {
-            i3 = 0;
-        }
-        drawable.setBounds(0, i6, getMeasuredWidth(), i8);
-        drawable.draw(canvas);
-        if (!fvcVar.L1) {
-            if (f != 1.0f) {
-                j6c.q0.setColor(fvcVar.y1);
-                rectF.set(fvcVar.v0, fvcVar.u0 + i6, getMeasuredWidth() - fvcVar.v0, cm.M(24.0f) + fvcVar.u0 + i6);
-                canvas.drawRoundRect(rectF, cm.M(12.0f) * f, cm.M(12.0f) * f, j6c.q0);
-            }
-            int M4 = cm.M(36.0f);
-            rectF.set((getMeasuredWidth() - M4) / 2, i7, (getMeasuredWidth() + M4) / 2, cm.M(4.0f) + i7);
-            j6c.q0.setColor(j6c.v0(null, fvcVar.B1, false));
-            canvas.drawRoundRect(rectF, cm.M(2.0f), cm.M(2.0f), j6c.q0);
-        }
-        if (i3 > 0) {
-            j6c.q0.setColor(fvcVar.y1);
-        }
-        if (i3 > cm.m / 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            if (cm.B(j6c.u0(j6c.b5, fvcVar.K0)) > 0.721f) {
-                z2 = true;
+    public static bhd b(View view, bhd bhdVar) {
+        WindowInsets a2;
+        WindowInsets g = bhdVar.g();
+        if (g != null) {
+            if (Build.VERSION.SDK_INT >= 30) {
+                a2 = zuc.a(view, g);
             } else {
-                z2 = false;
+                a2 = suc.a(view, g);
             }
-            if (cm.B(j6c.s(j6c.u0(j6c.m8, fvcVar.K0), 855638016)) <= 0.721f) {
-                z3 = false;
+            if (!a2.equals(g)) {
+                return bhd.h(view, a2);
             }
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            cm.q3(fvcVar.getWindow(), z2);
         }
-        canvas.restore();
+        return bhdVar;
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            fvc fvcVar = this.e;
-            if (y < fvcVar.w1) {
-                fvcVar.dismiss();
+    public static boolean c(View view, KeyEvent keyEvent) {
+        if (Build.VERSION.SDK_INT < 28) {
+            ArrayList arrayList = bvc.d;
+            bvc bvcVar = (bvc) view.getTag(2131296696);
+            bvc bvcVar2 = bvcVar;
+            if (bvcVar == null) {
+                ?? obj = new Object();
+                obj.a = null;
+                obj.b = null;
+                obj.c = null;
+                view.setTag(2131296696, obj);
+                bvcVar2 = obj;
+            }
+            if (keyEvent.getAction() == 0) {
+                WeakHashMap weakHashMap = bvcVar2.a;
+                if (weakHashMap != null) {
+                    weakHashMap.clear();
+                }
+                ArrayList arrayList2 = bvc.d;
+                if (!arrayList2.isEmpty()) {
+                    synchronized (arrayList2) {
+                        if (bvcVar2.a == null) {
+                            bvcVar2.a = new WeakHashMap();
+                        }
+                        for (int size = arrayList2.size() - 1; size >= 0; size--) {
+                            ArrayList arrayList3 = bvc.d;
+                            View view2 = (View) ((WeakReference) arrayList3.get(size)).get();
+                            if (view2 == null) {
+                                arrayList3.remove(size);
+                            } else {
+                                bvcVar2.a.put(view2, Boolean.TRUE);
+                                for (ViewParent parent = view2.getParent(); parent instanceof View; parent = parent.getParent()) {
+                                    bvcVar2.a.put((View) parent, Boolean.TRUE);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            View a2 = bvcVar2.a(view);
+            if (keyEvent.getAction() == 0) {
+                int keyCode = keyEvent.getKeyCode();
+                if (a2 != null && !KeyEvent.isModifierKey(keyCode)) {
+                    SparseArray sparseArray = bvcVar2.b;
+                    if (sparseArray == null) {
+                        sparseArray = new SparseArray();
+                        bvcVar2.b = sparseArray;
+                    }
+                    sparseArray.put(keyCode, new WeakReference(a2));
+                }
+            }
+            if (a2 != null) {
                 return true;
             }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.G0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i2);
-        this.c = true;
-        fvc fvcVar = this.e;
-        mca mcaVar = fvcVar.m1;
-        int i3 = fvcVar.v0;
-        setPadding(i3, cm.m, i3, 0);
-        this.c = false;
-        int paddingTop = size - getPaddingTop();
-        if (fvcVar.d) {
-            M = cm.M(8.0f);
-            fvcVar.m0(false);
-            int i4 = fvcVar.w1;
-            if (i4 != 0) {
-                float f = i4;
-                this.b = f;
-                setTranslationY(f);
-                ValueAnimator valueAnimator = this.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    this.a.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
-                this.a = ofFloat;
-                ofFloat.addUpdateListener(new grb(this, (byte) 19));
-                this.a.setDuration(250L);
-                this.a.setInterpolator(kb.w);
-                this.a.addListener(new ckb(this, (byte) 22));
-                this.a.start();
-            } else if (this.a != null) {
-                setTranslationY(this.b);
-            }
-        } else {
-            M = (paddingTop - ((paddingTop / 5) * 3)) + cm.M(8.0f);
-            fvcVar.s0 = true;
-        }
-        if (mcaVar.getPaddingTop() != M) {
-            this.c = true;
-            mcaVar.setPadding(0, M, 0, 0);
-            this.c = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.e.L && super.onTouchEvent(motionEvent)) {
-            return true;
+            return false;
         }
         return false;
     }
 
-    @Override
-    public final void requestLayout() {
-        if (this.c) {
-            return;
+    public static boolean d(View view, KeyEvent keyEvent) {
+        ArrayList arrayList;
+        int size;
+        int indexOfKey;
+        if (Build.VERSION.SDK_INT < 28) {
+            ArrayList arrayList2 = bvc.d;
+            bvc bvcVar = (bvc) view.getTag(2131296696);
+            WeakReference weakReference = null;
+            bvc bvcVar2 = bvcVar;
+            if (bvcVar == null) {
+                ?? obj = new Object();
+                obj.a = null;
+                obj.b = null;
+                obj.c = null;
+                view.setTag(2131296696, obj);
+                bvcVar2 = obj;
+            }
+            WeakReference weakReference2 = bvcVar2.c;
+            if (weakReference2 == null || weakReference2.get() != keyEvent) {
+                bvcVar2.c = new WeakReference(keyEvent);
+                SparseArray sparseArray = bvcVar2.b;
+                if (sparseArray == null) {
+                    sparseArray = new SparseArray();
+                    bvcVar2.b = sparseArray;
+                }
+                if (keyEvent.getAction() == 1 && (indexOfKey = sparseArray.indexOfKey(keyEvent.getKeyCode())) >= 0) {
+                    weakReference = (WeakReference) sparseArray.valueAt(indexOfKey);
+                    sparseArray.removeAt(indexOfKey);
+                }
+                if (weakReference == null) {
+                    weakReference = (WeakReference) sparseArray.get(keyEvent.getKeyCode());
+                }
+                if (weakReference != null) {
+                    View view2 = (View) weakReference.get();
+                    if (view2 == null || !view2.isAttachedToWindow() || (arrayList = (ArrayList) view2.getTag(2131296697)) == null || (size = arrayList.size() - 1) < 0) {
+                        return true;
+                    }
+                    arrayList.get(size).getClass();
+                    gic.e();
+                    return false;
+                }
+            }
         }
-        super.requestLayout();
+        return false;
     }
 
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        invalidate();
+    public static View.AccessibilityDelegate e(View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return yuc.a(view);
+        }
+        if (!c) {
+            if (b == null) {
+                try {
+                    Field declaredField = View.class.getDeclaredField("mAccessibilityDelegate");
+                    b = declaredField;
+                    declaredField.setAccessible(true);
+                } catch (Throwable unused) {
+                    c = true;
+                    return null;
+                }
+            }
+            try {
+                Object obj = b.get(view);
+                if (obj instanceof View.AccessibilityDelegate) {
+                    return (View.AccessibilityDelegate) obj;
+                }
+                return null;
+            } catch (Throwable unused2) {
+                c = true;
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public static ArrayList f(nu7 nu7Var) {
+        ArrayList arrayList = (ArrayList) nu7Var.getTag(2131296684);
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList();
+            nu7Var.setTag(2131296684, arrayList2);
+            return arrayList2;
+        }
+        return arrayList;
+    }
+
+    public static String[] g(hq hqVar) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return avc.a(hqVar);
+        }
+        return (String[]) hqVar.getTag(2131296691);
+    }
+
+    public static void h(int i, View view) {
+        Object tag;
+        boolean z;
+        AccessibilityManager accessibilityManager = (AccessibilityManager) view.getContext().getSystemService("accessibility");
+        if (accessibilityManager.isEnabled()) {
+            int i2 = Build.VERSION.SDK_INT;
+            CharSequence charSequence = null;
+            if (i2 >= 28) {
+                tag = xuc.a(view);
+            } else {
+                tag = view.getTag(2131296687);
+                if (!CharSequence.class.isInstance(tag)) {
+                    tag = null;
+                }
+            }
+            if (((CharSequence) tag) != null && view.isShown() && view.getWindowVisibility() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int i3 = 32;
+            if (view.getAccessibilityLiveRegion() == 0 && !z) {
+                if (i == 32) {
+                    AccessibilityEvent obtain = AccessibilityEvent.obtain();
+                    view.onInitializeAccessibilityEvent(obtain);
+                    obtain.setEventType(32);
+                    obtain.setContentChangeTypes(i);
+                    obtain.setSource(view);
+                    view.onPopulateAccessibilityEvent(obtain);
+                    List<CharSequence> text = obtain.getText();
+                    if (i2 >= 28) {
+                        charSequence = xuc.a(view);
+                    } else {
+                        Object tag2 = view.getTag(2131296687);
+                        if (CharSequence.class.isInstance(tag2)) {
+                            charSequence = tag2;
+                        }
+                    }
+                    text.add(charSequence);
+                    accessibilityManager.sendAccessibilityEvent(obtain);
+                    return;
+                } else if (view.getParent() != null) {
+                    try {
+                        view.getParent().notifySubtreeAccessibilityStateChanged(view, view, i);
+                        return;
+                    } catch (AbstractMethodError e2) {
+                        Log.e("ViewCompat", view.getParent().getClass().getSimpleName().concat(" does not fully implement ViewParent"), e2);
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+            AccessibilityEvent obtain2 = AccessibilityEvent.obtain();
+            if (!z) {
+                i3 = 2048;
+            }
+            obtain2.setEventType(i3);
+            obtain2.setContentChangeTypes(i);
+            if (z) {
+                List<CharSequence> text2 = obtain2.getText();
+                if (i2 >= 28) {
+                    charSequence = xuc.a(view);
+                } else {
+                    Object tag3 = view.getTag(2131296687);
+                    if (CharSequence.class.isInstance(tag3)) {
+                        charSequence = tag3;
+                    }
+                }
+                text2.add(charSequence);
+                if (view.getImportantForAccessibility() == 0) {
+                    view.setImportantForAccessibility(1);
+                }
+            }
+            view.sendAccessibilityEventUnchecked(obtain2);
+        }
+    }
+
+    public static bhd i(View view, bhd bhdVar) {
+        WindowInsets g = bhdVar.g();
+        if (g != null) {
+            WindowInsets b2 = suc.b(view, g);
+            if (!b2.equals(g)) {
+                return bhd.h(view, b2);
+            }
+        }
+        return bhdVar;
+    }
+
+    public static oy2 j(View view, oy2 oy2Var) {
+        if (Log.isLoggable("ViewCompat", 3)) {
+            Log.d("ViewCompat", "performReceiveContent: " + oy2Var + ", view=" + view.getClass().getSimpleName() + "[" + view.getId() + "]");
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            return avc.b(view, oy2Var);
+        }
+        kzb kzbVar = (kzb) view.getTag(2131296690);
+        d28 d28Var = e;
+        if (kzbVar != null) {
+            oy2 a2 = kzb.a(view, oy2Var);
+            if (a2 == null) {
+                return null;
+            }
+            if (view instanceof d28) {
+                d28Var = (d28) view;
+            }
+            return d28Var.a(a2);
+        }
+        if (view instanceof d28) {
+            d28Var = (d28) view;
+        }
+        return d28Var.a(oy2Var);
+    }
+
+    public static void k(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            yuc.b(view, context, iArr, attributeSet, typedArray, i, 0);
+        }
+    }
+
+    public static void l(View view, r4 r4Var) {
+        q4 q4Var;
+        if (r4Var == null && (e(view) instanceof q4)) {
+            r4Var = new r4();
+        }
+        if (view.getImportantForAccessibility() == 0) {
+            view.setImportantForAccessibility(1);
+        }
+        if (r4Var == null) {
+            q4Var = null;
+        } else {
+            q4Var = r4Var.b;
+        }
+        view.setAccessibilityDelegate(q4Var);
+    }
+
+    public static void m(View view, CharSequence charSequence) {
+        boolean z;
+        new quc(2131296687, CharSequence.class, 8, 28, (byte) 1).a(view, charSequence);
+        ruc rucVar = f;
+        if (charSequence != null) {
+            WeakHashMap weakHashMap = rucVar.a;
+            if (view.isShown() && view.getWindowVisibility() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            weakHashMap.put(view, Boolean.valueOf(z));
+            view.addOnAttachStateChangeListener(rucVar);
+            if (view.isAttachedToWindow()) {
+                view.getViewTreeObserver().addOnGlobalLayoutListener(rucVar);
+                return;
+            }
+            return;
+        }
+        rucVar.a.remove(view);
+        view.removeOnAttachStateChangeListener(rucVar);
+        view.getViewTreeObserver().removeOnGlobalLayoutListener(rucVar);
     }
 }

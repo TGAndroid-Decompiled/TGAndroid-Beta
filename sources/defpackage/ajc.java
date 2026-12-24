@@ -1,48 +1,38 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class ajc extends an9 {
-    public final ArrayList c = new ArrayList();
-    public String d;
-    public final fjc e;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
+public abstract class ajc {
+    public String[] a = new String[0];
 
-    public ajc(fjc fjcVar) {
-        this.e = fjcVar;
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final boolean D(co9 co9Var) {
-        return true;
+    public String[] b() {
+        return this.a;
     }
 
-    public final void E(ArrayList arrayList, boolean z) {
-        bn9 bn9Var = this.e.r;
-        if (!z) {
-            f();
-            return;
-        }
-        boolean canScrollVertically = bn9Var.canScrollVertically(-1);
-        h18.a(new c82(this, arrayList, (byte) 7), true).c(this);
-        if (!canScrollVertically) {
-            bn9Var.B0(0);
-        }
+    public boolean c() {
+        return false;
     }
 
-    @Override
-    public final int b() {
-        return this.c.size();
+    public boolean d(tic ticVar, MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override
-    public final void t(defpackage.co9 r34, int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ajc.t(co9, int):void");
+    public boolean e(tic ticVar, fe9 fe9Var, MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override
-    public final co9 x(ViewGroup viewGroup, int i) {
-        ejc ejcVar = new ejc(this.e, viewGroup.getContext());
-        ejcVar.setLayoutParams(new on9(-1, -2));
-        return new co9(ejcVar);
+    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
+
+    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
+
+    public void i(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
     }
 }

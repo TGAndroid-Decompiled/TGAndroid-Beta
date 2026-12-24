@@ -1,17 +1,23 @@
 package defpackage;
-public final class dne implements j58 {
-    public static final dne a = new Object();
+public enum dne {
+    VOID(Void.class),
+    INT(Integer.class),
+    LONG(Long.class),
+    FLOAT(Float.class),
+    DOUBLE(Double.class),
+    BOOLEAN(Boolean.class),
+    STRING(String.class),
+    BYTE_STRING(cee.class),
+    ENUM(Integer.class),
+    MESSAGE(Object.class);
+    
+    public final Class a;
 
     static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
+        cee ceeVar = cee.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    dne(Class cls) {
+        this.a = cls;
     }
 }

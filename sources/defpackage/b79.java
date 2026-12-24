@@ -1,349 +1,148 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.AnimationUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class b79 extends l4b implements vx7 {
-    public final mg9 a0;
-    public final ProfileActivity b0;
-    public boolean c0;
-    public final Paint d0;
-    public boolean e0;
-    public final ArrayList f0;
-    public final ku7 g0;
-    public final ProfileActivity h0;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+public final class b79 implements vh6 {
+    public final e79 E;
+    public final Uri b;
+    public final udb c;
+    public final b57 d;
+    public final e79 e;
+    public final cu2 f;
+    public volatile boolean n;
+    public long s;
+    public wec x;
+    public boolean y;
+    public final b31 h = new Object();
+    public boolean r = true;
+    public final long a = qh6.h.getAndIncrement();
+    public da3 w = b(0, null);
 
-    public b79(ProfileActivity profileActivity, Context context) {
-        super(context, null);
-        this.h0 = profileActivity;
-        this.b0 = profileActivity;
-        this.a0 = new mg9((byte) 3);
-        this.d0 = new Paint();
-        this.f0 = new ArrayList();
-        this.g0 = new ku7((byte) 11);
+    public b79(e79 e79Var, Uri uri, x93 x93Var, b57 b57Var, e79 e79Var2, cu2 cu2Var) {
+        this.E = e79Var;
+        this.b = uri;
+        this.c = new udb(x93Var);
+        this.d = b57Var;
+        this.e = e79Var2;
+        this.f = cu2Var;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b79.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float f;
-        ProfileActivity profileActivity = this.h0;
-        float[] fArr = profileActivity.C6;
-        j69 j69Var = profileActivity.c5;
-        if (j69Var.n) {
-            return j69Var.h(motionEvent);
-        }
-        s59 s59Var = profileActivity.R;
-        if (s59Var != null && s59Var.s0()) {
-            s59 s59Var2 = profileActivity.R;
-            if (s59Var2.a) {
-                return s59Var2.J(motionEvent);
-            }
-        }
-        ga9 ga9Var = profileActivity.z0;
-        if (ga9Var != null) {
-            boolean z = ga9Var.j0;
-            profileActivity.s2(fArr);
-            ga9 ga9Var2 = profileActivity.z0;
-            boolean z2 = false;
-            float x = motionEvent.getX() - fArr[0];
-            float y = motionEvent.getY() - fArr[1];
-            ga9Var2.getClass();
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked != 0) {
-                float f2 = 2.4166098E-4f;
-                if (actionMasked != 1) {
-                    if (actionMasked != 2) {
-                        if (actionMasked != 3) {
-                            z2 = ga9Var2.j0;
-                        }
-                    } else if (ga9Var2.i0) {
-                        VelocityTracker velocityTracker = ga9Var2.q0;
-                        if (velocityTracker != null) {
-                            velocityTracker.addMovement(motionEvent);
-                        }
-                        if (!ga9Var2.j0) {
-                            float f3 = x - ga9Var2.k0;
-                            float f4 = y - ga9Var2.l0;
-                            float scaledTouchSlop = ViewConfiguration.get(ga9Var2.getContext()).getScaledTouchSlop();
-                            if (Math.abs(f3) > scaledTouchSlop && Math.abs(f3) > Math.abs(f4) * 1.2f) {
-                                ga9Var2.j0 = true;
-                                if (!fk6.e(131072)) {
-                                    f2 = 0.0f;
-                                }
-                                ga9Var2.o0 = f2 + ga9Var2.c0;
-                                ga9Var2.c0 = 0.0f;
-                                ga9Var2.m0 = x;
-                                ga9Var2.n0 = motionEvent.getEventTime();
-                                ga9Var2.invalidate();
-                            } else if (Math.abs(f4) > scaledTouchSlop) {
-                                ga9Var2.i0 = false;
+    public final void a() {
+        p93 p93Var;
+        za4 za4Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                da3 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
+                    return;
+                }
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                if (list != null && !list.isEmpty()) {
+                    str = (String) list.get(0);
+                } else {
+                    str = null;
+                }
+                if (open != -1) {
+                    open += j;
+                    e79 e79Var = this.E;
+                    e79Var.I.post(new y69(e79Var, (byte) 0));
+                }
+                long j2 = open;
+                this.E.K = ps5.d(this.c.a.getResponseHeaders());
+                udb udbVar = this.c;
+                ps5 ps5Var = this.E.K;
+                if (ps5Var != null && (i = ps5Var.f) != -1) {
+                    p93Var = new ns5(udbVar, i, this);
+                    wec A = this.E.A(new d79(0, true));
+                    this.x = A;
+                    A.g(e79.m0);
+                } else {
+                    p93Var = udbVar;
+                }
+                this.d.Y(p93Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.E.K != null && (za4Var = (za4) this.d.c) != null) {
+                    za4 a = za4Var.a();
+                    if (a instanceof ip7) {
+                        ((ip7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    b57 b57Var = this.d;
+                    long j3 = this.s;
+                    za4 za4Var2 = (za4) b57Var.c;
+                    za4Var2.getClass();
+                    za4Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        cu2 cu2Var = this.f;
+                        synchronized (cu2Var) {
+                            while (!cu2Var.b) {
+                                cu2Var.a.getClass();
+                                cu2Var.wait();
                             }
-                        } else {
-                            float f5 = (-(x - ga9Var2.m0)) / ga9Var2.d0;
-                            ga9Var2.a0 += f5;
-                            long eventTime = motionEvent.getEventTime() - ga9Var2.n0;
-                            if (eventTime > 0) {
-                                float f6 = (float) eventTime;
-                                ga9Var2.o0 = cm.U1(ga9Var2.o0, f5 / f6, Math.min(1.0f, f6 / 60.0f));
-                            }
-                            ga9Var2.m0 = x;
-                            ga9Var2.n0 = motionEvent.getEventTime();
-                            ga9Var2.invalidate();
                         }
-                        z2 = true;
-                    }
-                }
-                boolean z3 = ga9Var2.j0;
-                if (z3) {
-                    if (ga9Var2.q0 != null && motionEvent.getActionMasked() == 1) {
-                        ga9Var2.q0.addMovement(motionEvent);
-                        ga9Var2.q0.computeCurrentVelocity(1);
-                        f = (-ga9Var2.q0.getXVelocity()) / ga9Var2.d0;
-                    } else {
-                        f = 0.0f;
-                    }
-                    if (!fk6.e(131072)) {
-                        f2 = 0.0f;
-                    }
-                    ga9Var2.c0 = Utilities.i(f, 0.015707964f, -0.015707964f) - f2;
-                    ga9Var2.b0 = AnimationUtils.currentAnimationTimeMillis();
-                    ga9Var2.invalidate();
-                }
-                ga9Var2.j0 = false;
-                ga9Var2.i0 = false;
-                VelocityTracker velocityTracker2 = ga9Var2.q0;
-                if (velocityTracker2 != null) {
-                    velocityTracker2.recycle();
-                    ga9Var2.q0 = null;
-                }
-                z2 = z3;
-            } else {
-                ga9Var2.j0 = false;
-                boolean b = ga9Var2.b(x, y);
-                ga9Var2.i0 = b;
-                if (b) {
-                    ga9Var2.k0 = x;
-                    ga9Var2.l0 = y;
-                    VelocityTracker velocityTracker3 = ga9Var2.q0;
-                    if (velocityTracker3 == null) {
-                        ga9Var2.q0 = VelocityTracker.obtain();
-                    } else {
-                        velocityTracker3.clear();
-                    }
-                    ga9Var2.q0.addMovement(motionEvent);
-                    if (ga9Var2.getParent() != null) {
-                        ga9Var2.getParent().requestDisallowInterceptTouchEvent(true);
-                    }
-                }
-            }
-            if (z2) {
-                if (!z) {
-                    MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                    obtain.setAction(3);
-                    super.dispatchTouchEvent(obtain);
-                    obtain.recycle();
-                }
-                return true;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        a aVar;
-        ProfileActivity profileActivity = this.h0;
-        if (profileActivity.c5.n) {
-            if (view != profileActivity.c0) {
-                aVar = ((e) profileActivity).actionBar;
-                if (view == aVar || view == profileActivity.s) {
-                    return true;
-                }
-            } else {
-                return true;
-            }
-        }
-        if (view == profileActivity.X) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void k(int i, View view) {
-        this.a0.b = 0;
-    }
-
-    @Override
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        ProfileActivity profileActivity = this.b0;
-        try {
-            if (view == profileActivity.a && profileActivity.T) {
-                bn9 currentListView = profileActivity.R.getCurrentListView();
-                if (profileActivity.R.getTop() == 0) {
-                    iArr[1] = i4;
-                    currentListView.scrollBy(0, i4);
-                }
-            }
-        } catch (Throwable th) {
-            pj4.g(th, true);
-            cm.f3(new a79(this, (byte) 1));
-        }
-    }
-
-    @Override
-    public final boolean n(View view, View view2, int i, int i2) {
-        if (this.b0.Q4 != -1 && i == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ProfileActivity profileActivity = this.h0;
-        profileActivity.K0 = true;
-        pm pmVar = profileActivity.J;
-        if (pmVar != null) {
-            pmVar.a();
-        }
-        pm pmVar2 = profileActivity.K;
-        if (pmVar2 != null) {
-            pmVar2.a();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ProfileActivity profileActivity = this.h0;
-        profileActivity.K0 = false;
-        pm pmVar = profileActivity.J;
-        if (pmVar != null) {
-            pmVar.b();
-        }
-        pm pmVar2 = profileActivity.K;
-        if (pmVar2 != null) {
-            pmVar2.b();
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        ProfileActivity profileActivity = this.h0;
-        profileActivity.M6 = -1;
-        profileActivity.a5 = false;
-        profileActivity.b5 = false;
-        profileActivity.T1();
-    }
-
-    @Override
-    public final void onMeasure(int r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b79.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        ProfileActivity profileActivity = this.h0;
-        um0.d(profileActivity.m7, profileActivity.fragmentView);
-        profileActivity.n7.d();
-    }
-
-    @Override
-    public final void q(View view, View view2, int i, int i2) {
-        this.a0.b = i;
-    }
-
-    @Override
-    public final void r(View view, int i, int i2, int[] iArr, int i3) {
-        a aVar;
-        int i4;
-        bn9 currentListView;
-        int K0;
-        int max;
-        ProfileActivity profileActivity = this.b0;
-        if (view == profileActivity.a) {
-            int i5 = -1;
-            if (profileActivity.Q4 != -1 && profileActivity.T) {
-                aVar = ((e) profileActivity).actionBar;
-                boolean z = aVar.r0;
-                int top = profileActivity.R.getTop();
-                boolean z2 = false;
-                if (i2 < 0) {
-                    if (top <= 0 && (currentListView = profileActivity.R.getCurrentListView()) != null && (K0 = ((ug6) currentListView.getLayoutManager()).K0()) != -1) {
-                        co9 N = currentListView.N(K0);
-                        if (N != null) {
-                            i5 = N.a.getTop();
+                        b57 b57Var2 = this.d;
+                        b31 b31Var = this.h;
+                        za4 za4Var3 = (za4) b57Var2.c;
+                        za4Var3.getClass();
+                        sd3 sd3Var = (sd3) b57Var2.d;
+                        sd3Var.getClass();
+                        i2 = za4Var3.b(sd3Var, b31Var);
+                        long O = this.d.O();
+                        if (O > this.E.s + j) {
+                            this.f.d();
+                            e79 e79Var2 = this.E;
+                            e79Var2.I.post(e79Var2.H);
+                            j = O;
                         }
-                        int paddingTop = currentListView.getPaddingTop();
-                        if (i5 != paddingTop || K0 != 0) {
-                            if (K0 != 0) {
-                                max = i2;
-                            } else {
-                                max = Math.max(i2, i5 - paddingTop);
-                            }
-                            iArr[1] = max;
-                            currentListView.scrollBy(0, i2);
-                            z2 = true;
-                        }
-                    }
-                    if (z) {
-                        if (!z2 && top < 0) {
-                            iArr[1] = i2 - Math.max(top, i2);
-                        } else {
-                            iArr[1] = i2;
-                        }
-                    }
-                } else if (z) {
-                    bn9 currentListView2 = profileActivity.R.getCurrentListView();
-                    iArr[1] = i2;
-                    if (top > 0) {
-                        iArr[1] = 0;
-                    }
-                    if (currentListView2 != null && (i4 = iArr[1]) > 0) {
-                        currentListView2.scrollBy(0, i4);
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
                     }
                 }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.O() != -1) {
+                    this.h.a = this.d.O();
+                }
+                pve.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.O() != -1) {
+                    this.h.a = this.d.O();
+                }
+                pve.a(this.c);
             }
         }
     }
 
-    @Override
-    public final void requestLayout() {
-        if (this.c0) {
-            return;
+    public final da3 b(long j, String str) {
+        Map map = e79.l0;
+        if (str != null && !str.startsWith("W/")) {
+            kq kqVar = new kq(4);
+            kqVar.y(map.entrySet());
+            kqVar.x("If-Range", str);
+            map = kqVar.e();
         }
-        super.requestLayout();
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.E.r;
+        Uri uri = this.b;
+        uaf.l(uri, "The uri must be set.");
+        return new da3(uri, 1, null, map, j, -1L, str2, 6);
     }
 
     @Override
-    public final void onStopNestedScroll(View view) {
-    }
-
-    @Override
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
+    public final void c() {
+        this.n = true;
     }
 }

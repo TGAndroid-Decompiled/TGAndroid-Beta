@@ -1,7 +1,11 @@
 package defpackage;
-public final class p1d implements b78 {
-    @Override
-    public final xz2 a(xz2 xz2Var) {
-        return xz2Var;
+public final class p1d {
+    public String a;
+    public long b;
+    public long c = -1;
+
+    public p1d(String str, long j) {
+        this.a = str;
+        this.b = j;
     }
 }

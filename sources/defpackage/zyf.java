@@ -1,3 +1,559 @@
 package defpackage;
-public abstract class zyf {
+
+import android.app.PendingIntent;
+import android.location.Location;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.WorkSource;
+import com.google.android.gms.location.LocationAvailability;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.location.LocationResult;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+import java.util.ArrayList;
+import java.util.List;
+public final class zyf implements Parcelable.Creator {
+    public final byte a;
+
+    public zyf(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final Object createFromParcel(Parcel parcel) {
+        long j = 0;
+        int i = 0;
+        boolean z = false;
+        int i2 = 0;
+        boolean z2 = false;
+        int i3 = 0;
+        String str = null;
+        PendingIntent pendingIntent = null;
+        ArrayList arrayList = null;
+        String str2 = null;
+        String str3 = null;
+        switch (this.a) {
+            case 0:
+                int z3 = tcf.z(parcel);
+                boolean z4 = false;
+                boolean z5 = false;
+                boolean z6 = false;
+                boolean z7 = false;
+                boolean z8 = false;
+                while (parcel.dataPosition() < z3) {
+                    int readInt = parcel.readInt();
+                    char c = (char) readInt;
+                    if (c != 1) {
+                        if (c != 2) {
+                            if (c != 3) {
+                                if (c != 4) {
+                                    if (c != 5) {
+                                        tcf.y(parcel, readInt);
+                                    } else {
+                                        z8 = tcf.n(parcel, readInt);
+                                    }
+                                } else {
+                                    z7 = tcf.n(parcel, readInt);
+                                }
+                            } else {
+                                z6 = tcf.n(parcel, readInt);
+                            }
+                        } else {
+                            z5 = tcf.n(parcel, readInt);
+                        }
+                    } else {
+                        z4 = tcf.n(parcel, readInt);
+                    }
+                }
+                tcf.m(parcel, z3);
+                return new xyf(z4, z5, z6, z7, z8);
+            case 1:
+                int z9 = tcf.z(parcel);
+                int i4 = 0;
+                int i5 = 0;
+                int i6 = 0;
+                while (parcel.dataPosition() < z9) {
+                    int readInt2 = parcel.readInt();
+                    char c2 = (char) readInt2;
+                    if (c2 != 2) {
+                        if (c2 != 3) {
+                            if (c2 != 4) {
+                                if (c2 != 5) {
+                                    if (c2 != 6) {
+                                        tcf.y(parcel, readInt2);
+                                    } else {
+                                        i6 = tcf.u(parcel, readInt2);
+                                    }
+                                } else {
+                                    j = tcf.w(parcel, readInt2);
+                                }
+                            } else {
+                                i5 = tcf.u(parcel, readInt2);
+                            }
+                        } else {
+                            i4 = tcf.u(parcel, readInt2);
+                        }
+                    } else {
+                        i = tcf.u(parcel, readInt2);
+                    }
+                }
+                tcf.m(parcel, z9);
+                ?? obj = new Object();
+                obj.a = i;
+                obj.b = i4;
+                obj.c = i5;
+                obj.d = j;
+                obj.e = i6;
+                return obj;
+            case 2:
+                int z10 = tcf.z(parcel);
+                long j2 = Long.MAX_VALUE;
+                int i7 = 0;
+                boolean z11 = false;
+                String str4 = null;
+                g6e g6eVar = null;
+                while (parcel.dataPosition() < z10) {
+                    int readInt3 = parcel.readInt();
+                    char c3 = (char) readInt3;
+                    if (c3 != 1) {
+                        if (c3 != 2) {
+                            if (c3 != 3) {
+                                if (c3 != 4) {
+                                    if (c3 != 5) {
+                                        tcf.y(parcel, readInt3);
+                                    } else {
+                                        g6eVar = (g6e) tcf.g(parcel, readInt3, g6e.CREATOR);
+                                    }
+                                } else {
+                                    str4 = tcf.h(parcel, readInt3);
+                                }
+                            } else {
+                                z11 = tcf.n(parcel, readInt3);
+                            }
+                        } else {
+                            i7 = tcf.u(parcel, readInt3);
+                        }
+                    } else {
+                        j2 = tcf.w(parcel, readInt3);
+                    }
+                }
+                tcf.m(parcel, z10);
+                return new q66(j2, i7, z11, str4, g6eVar);
+            case 3:
+                int z12 = tcf.z(parcel);
+                String str5 = null;
+                CommonWalletObject commonWalletObject = null;
+                while (parcel.dataPosition() < z12) {
+                    int readInt4 = parcel.readInt();
+                    char c4 = (char) readInt4;
+                    if (c4 != 1) {
+                        if (c4 != 2) {
+                            if (c4 != 3) {
+                                if (c4 != 4) {
+                                    tcf.y(parcel, readInt4);
+                                } else {
+                                    commonWalletObject = (CommonWalletObject) tcf.g(parcel, readInt4, CommonWalletObject.CREATOR);
+                                }
+                            } else {
+                                str5 = tcf.h(parcel, readInt4);
+                            }
+                        } else {
+                            str = tcf.h(parcel, readInt4);
+                        }
+                    } else {
+                        i3 = tcf.u(parcel, readInt4);
+                    }
+                }
+                tcf.m(parcel, z12);
+                return new v08(i3, str, str5, commonWalletObject);
+            case 4:
+                int z13 = tcf.z(parcel);
+                while (parcel.dataPosition() < z13) {
+                    int readInt5 = parcel.readInt();
+                    if (((char) readInt5) != 1) {
+                        tcf.y(parcel, readInt5);
+                    } else {
+                        tcf.n(parcel, readInt5);
+                    }
+                }
+                tcf.m(parcel, z13);
+                return new Object();
+            case 5:
+                int z14 = tcf.z(parcel);
+                while (parcel.dataPosition() < z14) {
+                    int readInt6 = parcel.readInt();
+                    if (((char) readInt6) != 1) {
+                        tcf.y(parcel, readInt6);
+                    } else {
+                        z2 = tcf.n(parcel, readInt6);
+                    }
+                }
+                tcf.m(parcel, z14);
+                return new kyf(z2);
+            case 6:
+                int z15 = tcf.z(parcel);
+                int i8 = 1000;
+                long j3 = 0;
+                int i9 = 1;
+                int i10 = 1;
+                apd[] apdVarArr = null;
+                while (parcel.dataPosition() < z15) {
+                    int readInt7 = parcel.readInt();
+                    switch ((char) readInt7) {
+                        case 1:
+                            i9 = tcf.u(parcel, readInt7);
+                            break;
+                        case 2:
+                            i10 = tcf.u(parcel, readInt7);
+                            break;
+                        case 3:
+                            j3 = tcf.w(parcel, readInt7);
+                            break;
+                        case 4:
+                            i8 = tcf.u(parcel, readInt7);
+                            break;
+                        case 5:
+                            apdVarArr = (apd[]) tcf.k(parcel, readInt7, apd.CREATOR);
+                            break;
+                        case 6:
+                            tcf.n(parcel, readInt7);
+                            break;
+                        default:
+                            tcf.y(parcel, readInt7);
+                            break;
+                    }
+                }
+                tcf.m(parcel, z15);
+                return new LocationAvailability(i8, i9, i10, j3, apdVarArr);
+            case 7:
+                try {
+                    return n74.a(parcel.readInt());
+                } catch (m74 e) {
+                    throw new IllegalArgumentException(e);
+                }
+            case 8:
+                int z16 = tcf.z(parcel);
+                long j4 = Long.MAX_VALUE;
+                long j5 = Long.MAX_VALUE;
+                WorkSource workSource = new WorkSource();
+                long j6 = 0;
+                int i11 = 102;
+                long j7 = 3600000;
+                int i12 = Integer.MAX_VALUE;
+                boolean z17 = false;
+                int i13 = 0;
+                int i14 = 0;
+                boolean z18 = false;
+                String str6 = null;
+                g6e g6eVar2 = null;
+                long j8 = 600000;
+                float f = 0.0f;
+                long j9 = -1;
+                while (parcel.dataPosition() < z16) {
+                    int readInt8 = parcel.readInt();
+                    switch ((char) readInt8) {
+                        case 1:
+                            i11 = tcf.u(parcel, readInt8);
+                            break;
+                        case 2:
+                            j7 = tcf.w(parcel, readInt8);
+                            break;
+                        case 3:
+                            j8 = tcf.w(parcel, readInt8);
+                            break;
+                        case 4:
+                        default:
+                            tcf.y(parcel, readInt8);
+                            break;
+                        case 5:
+                            j4 = tcf.w(parcel, readInt8);
+                            break;
+                        case 6:
+                            i12 = tcf.u(parcel, readInt8);
+                            break;
+                        case 7:
+                            f = tcf.r(parcel, readInt8);
+                            break;
+                        case '\b':
+                            j6 = tcf.w(parcel, readInt8);
+                            break;
+                        case '\t':
+                            z17 = tcf.n(parcel, readInt8);
+                            break;
+                        case '\n':
+                            j5 = tcf.w(parcel, readInt8);
+                            break;
+                        case 11:
+                            j9 = tcf.w(parcel, readInt8);
+                            break;
+                        case '\f':
+                            i13 = tcf.u(parcel, readInt8);
+                            break;
+                        case '\r':
+                            i14 = tcf.u(parcel, readInt8);
+                            break;
+                        case 14:
+                            str6 = tcf.h(parcel, readInt8);
+                            break;
+                        case 15:
+                            z18 = tcf.n(parcel, readInt8);
+                            break;
+                        case 16:
+                            workSource = (WorkSource) tcf.g(parcel, readInt8, WorkSource.CREATOR);
+                            break;
+                        case 17:
+                            g6eVar2 = (g6e) tcf.g(parcel, readInt8, g6e.CREATOR);
+                            break;
+                    }
+                }
+                tcf.m(parcel, z16);
+                return new LocationRequest(i11, j7, j8, j6, j4, j5, i12, f, z17, j9, i13, i14, str6, z18, workSource, g6eVar2);
+            case 9:
+                int z19 = tcf.z(parcel);
+                String str7 = null;
+                while (parcel.dataPosition() < z19) {
+                    int readInt9 = parcel.readInt();
+                    char c5 = (char) readInt9;
+                    if (c5 != 2) {
+                        if (c5 != 3) {
+                            if (c5 != 4) {
+                                tcf.y(parcel, readInt9);
+                            } else {
+                                str7 = tcf.h(parcel, readInt9);
+                            }
+                        } else {
+                            i2 = tcf.u(parcel, readInt9);
+                        }
+                    } else {
+                        str3 = tcf.h(parcel, readInt9);
+                    }
+                }
+                tcf.m(parcel, z19);
+                return new jw7(str3, i2, str7);
+            case 10:
+                int z20 = tcf.z(parcel);
+                int i15 = 0;
+                String str8 = null;
+                String str9 = null;
+                String str10 = null;
+                String str11 = null;
+                String str12 = null;
+                String str13 = null;
+                while (parcel.dataPosition() < z20) {
+                    int readInt10 = parcel.readInt();
+                    switch ((char) readInt10) {
+                        case 1:
+                            str8 = tcf.h(parcel, readInt10);
+                            break;
+                        case 2:
+                            str9 = tcf.h(parcel, readInt10);
+                            break;
+                        case 3:
+                            str10 = tcf.h(parcel, readInt10);
+                            break;
+                        case 4:
+                            str11 = tcf.h(parcel, readInt10);
+                            break;
+                        case 5:
+                            str12 = tcf.h(parcel, readInt10);
+                            break;
+                        case 6:
+                            i15 = tcf.u(parcel, readInt10);
+                            break;
+                        case 7:
+                            str13 = tcf.h(parcel, readInt10);
+                            break;
+                        default:
+                            tcf.y(parcel, readInt10);
+                            break;
+                    }
+                }
+                tcf.m(parcel, z20);
+                return new uj9(str8, str9, str10, str11, str12, i15, str13);
+            case 11:
+                int z21 = tcf.z(parcel);
+                while (parcel.dataPosition() < z21) {
+                    int readInt11 = parcel.readInt();
+                    if (((char) readInt11) != 2) {
+                        tcf.y(parcel, readInt11);
+                    } else {
+                        str2 = tcf.h(parcel, readInt11);
+                    }
+                }
+                tcf.m(parcel, z21);
+                return new oe4(str2);
+            case 12:
+                int z22 = tcf.z(parcel);
+                List list = LocationResult.b;
+                while (parcel.dataPosition() < z22) {
+                    int readInt12 = parcel.readInt();
+                    if (((char) readInt12) != 1) {
+                        tcf.y(parcel, readInt12);
+                    } else {
+                        list = tcf.l(parcel, readInt12, Location.CREATOR);
+                    }
+                }
+                tcf.m(parcel, z22);
+                return new LocationResult(list);
+            case 13:
+                int z23 = tcf.z(parcel);
+                int i16 = 0;
+                boolean z24 = false;
+                boolean z25 = false;
+                String str14 = null;
+                String str15 = null;
+                byte[] bArr = null;
+                while (parcel.dataPosition() < z23) {
+                    int readInt13 = parcel.readInt();
+                    switch ((char) readInt13) {
+                        case 1:
+                            i16 = tcf.u(parcel, readInt13);
+                            break;
+                        case 2:
+                            z24 = tcf.n(parcel, readInt13);
+                            break;
+                        case 3:
+                            str14 = tcf.h(parcel, readInt13);
+                            break;
+                        case 4:
+                            str15 = tcf.h(parcel, readInt13);
+                            break;
+                        case 5:
+                            bArr = tcf.b(parcel, readInt13);
+                            break;
+                        case 6:
+                            z25 = tcf.n(parcel, readInt13);
+                            break;
+                        default:
+                            tcf.y(parcel, readInt13);
+                            break;
+                    }
+                }
+                tcf.m(parcel, z23);
+                return new qud(i16, z24, str14, str15, bArr, z25);
+            case 14:
+                int z26 = tcf.z(parcel);
+                int i17 = -1;
+                long j10 = 0;
+                int i18 = 0;
+                boolean z27 = false;
+                int i19 = 0;
+                x0f x0fVar = null;
+                String str16 = null;
+                zoe zoeVar = null;
+                String str17 = null;
+                while (parcel.dataPosition() < z26) {
+                    int readInt14 = parcel.readInt();
+                    switch ((char) readInt14) {
+                        case 1:
+                            x0fVar = (x0f) tcf.g(parcel, readInt14, x0f.CREATOR);
+                            break;
+                        case 2:
+                            j10 = tcf.w(parcel, readInt14);
+                            break;
+                        case 3:
+                            i18 = tcf.u(parcel, readInt14);
+                            break;
+                        case 4:
+                            str16 = tcf.h(parcel, readInt14);
+                            break;
+                        case 5:
+                            zoeVar = (zoe) tcf.g(parcel, readInt14, zoe.CREATOR);
+                            break;
+                        case 6:
+                            z27 = tcf.n(parcel, readInt14);
+                            break;
+                        case 7:
+                            i17 = tcf.u(parcel, readInt14);
+                            break;
+                        case '\b':
+                            i19 = tcf.u(parcel, readInt14);
+                            break;
+                        case '\t':
+                            str17 = tcf.h(parcel, readInt14);
+                            break;
+                        default:
+                            tcf.y(parcel, readInt14);
+                            break;
+                    }
+                }
+                tcf.m(parcel, z26);
+                return new p0g(x0fVar, j10, i18, str16, zoeVar, z27, i17, i19, str17);
+            case 15:
+                int z28 = tcf.z(parcel);
+                boolean z29 = false;
+                while (parcel.dataPosition() < z28) {
+                    int readInt15 = parcel.readInt();
+                    char c6 = (char) readInt15;
+                    if (c6 != 1) {
+                        if (c6 != 2) {
+                            if (c6 != 3) {
+                                tcf.y(parcel, readInt15);
+                            } else {
+                                z29 = tcf.n(parcel, readInt15);
+                            }
+                        } else {
+                            z = tcf.n(parcel, readInt15);
+                        }
+                    } else {
+                        arrayList = tcf.l(parcel, readInt15, LocationRequest.CREATOR);
+                    }
+                }
+                tcf.m(parcel, z28);
+                return new vk6(arrayList, z, z29);
+            default:
+                int z30 = tcf.z(parcel);
+                while (parcel.dataPosition() < z30) {
+                    int readInt16 = parcel.readInt();
+                    if (((char) readInt16) != 1) {
+                        tcf.y(parcel, readInt16);
+                    } else {
+                        pendingIntent = (PendingIntent) tcf.g(parcel, readInt16, PendingIntent.CREATOR);
+                    }
+                }
+                tcf.m(parcel, z30);
+                ?? obj2 = new Object();
+                obj2.a = pendingIntent;
+                return obj2;
+        }
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new xyf[i];
+            case 1:
+                return new xvf[i];
+            case 2:
+                return new q66[i];
+            case 3:
+                return new v08[i];
+            case 4:
+                return new jyf[i];
+            case 5:
+                return new kyf[i];
+            case 6:
+                return new LocationAvailability[i];
+            case 7:
+                return new n74[i];
+            case 8:
+                return new LocationRequest[i];
+            case 9:
+                return new jw7[i];
+            case 10:
+                return new uj9[i];
+            case 11:
+                return new oe4[i];
+            case 12:
+                return new LocationResult[i];
+            case 13:
+                return new qud[i];
+            case 14:
+                return new p0g[i];
+            case 15:
+                return new vk6[i];
+            default:
+                return new bc8[i];
+        }
+    }
 }

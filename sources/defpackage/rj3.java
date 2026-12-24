@@ -1,246 +1,198 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.ArrayList;
+import java.util.Arrays;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class rj3 implements bwc, qm9, mr7 {
+import org.telegram.ui.Components.CheckBox;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class rj3 implements View.OnClickListener {
     public final byte a;
-    public final wj3 b;
+    public final om3 b;
 
-    public rj3(wj3 wj3Var, byte b) {
+    public rj3(om3 om3Var, byte b) {
         this.a = b;
-        this.b = wj3Var;
+        this.b = om3Var;
     }
 
     @Override
-    public final boolean J(View view) {
-        return false;
-    }
-
-    @Override
-    public final void b(int r18, org.telegram.tgnet.TLObject r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rj3.b(int, org.telegram.tgnet.TLObject):void");
-    }
-
-    @Override
-    public final void f(float f, float f2, int i, View view) {
-        boolean z;
-        boolean[] zArr;
-        wj3 wj3Var = this.b;
-        zqc G = wj3Var.R1.G(i - 1);
-        if (G != null) {
-            vj3 vj3Var = wj3Var.e2;
-            vj3 vj3Var2 = wj3Var.d2;
-            vj3 vj3Var3 = wj3Var.c2;
-            vj3 vj3Var4 = wj3Var.f2;
-            TLRPC.TL_chatBannedRights tL_chatBannedRights = wj3Var.q2;
-            int i2 = G.d;
-            if (i2 == 103) {
-                boolean z2 = !wj3Var.j2;
-                wj3Var.j2 = z2;
-                ((e3c) view).setChecked(z2);
+    public final void onClick(View view) {
+        cl3 cl3Var;
+        cl3 cl3Var2;
+        ArrayList arrayList;
+        CharSequence charSequence;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                om3 om3Var = this.b;
+                om3Var.l5(true, false, true, false);
+                om3Var.Z.b(true);
+                bm.h3(new mj3(om3Var, (byte) 24), 100L);
                 return;
-            }
-            int i3 = G.a;
-            if (i3 == 37) {
-                int i4 = i2 >>> 24;
-                int i5 = 16777215 & i2;
-                if (i4 == 0) {
-                    vj3Var3.g(i5);
-                } else if (i4 == 1) {
-                    vj3Var2.g(i5);
-                    wj3Var.W0();
-                } else if (i2 == 3) {
-                    vj3Var.g(i5);
-                    wj3Var.W0();
-                } else if (i4 == 2) {
-                    vj3Var4.g(i5);
-                }
-            } else if (i3 != 36 && i3 != 35) {
-                if (i3 == 39) {
-                    if (G.u) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wj3Var.getContext());
-                        String M0 = on6.M0(2131743241, null);
-                        ee eeVar = alertDialog$Builder.a;
-                        eeVar.V = M0;
-                        eeVar.X = on6.M0(2131743240, null);
-                        alertDialog$Builder.j(on6.M0(2131747437, null), null);
-                        eeVar.show();
-                        return;
-                    }
-                    if (i2 == 2) {
-                        tL_chatBannedRights.invite_users = !tL_chatBannedRights.invite_users;
-                        wj3Var.X0();
-                    } else if (i2 == 3) {
-                        tL_chatBannedRights.pin_messages = !tL_chatBannedRights.pin_messages;
-                        wj3Var.X0();
-                    } else if (i2 == 4) {
-                        tL_chatBannedRights.change_info = !tL_chatBannedRights.change_info;
-                        wj3Var.X0();
-                    } else if (i2 == 5) {
-                        tL_chatBannedRights.manage_topics = !tL_chatBannedRights.manage_topics;
-                        wj3Var.X0();
-                    } else if (i2 == 0) {
-                        tL_chatBannedRights.send_plain = !tL_chatBannedRights.send_plain;
-                        wj3Var.X0();
-                    }
-                    wj3Var.R1.O(true);
-                } else if (i3 == 40) {
-                    wj3Var.s2 = !wj3Var.s2;
-                    wj3Var.N0();
-                    wj3Var.R1.O(true);
-                    wj3Var.x0();
-                } else if (i2 == 100) {
-                    wj3Var.v2 = false;
-                    boolean z3 = !wj3Var.w2;
-                    wj3Var.w2 = z3;
-                    wj3Var.x2 = z3;
-                    wj3Var.N0();
-                    wj3Var.R1.O(true);
-                    wj3Var.x0();
-                    wj3Var.W0();
-                } else if (i3 == 38) {
-                    boolean z4 = wj3Var.a2;
-                    wj3Var.a2 = !z4;
-                    if (!z4) {
-                        zArr = wj3Var.h2;
-                    } else {
-                        zArr = wj3Var.g2;
-                    }
-                    if (vj3Var4.g != 0) {
-                        vj3Var4.e = zArr;
-                        vj3Var4.h();
-                        vj3Var4.i();
-                    }
-                    wj3Var.R1.O(true);
-                    wj3Var.X0();
-                }
-            } else if (i2 == 0) {
-                vj3Var3.f();
-            } else if (i2 == 1) {
-                vj3Var2.f();
-                wj3Var.W0();
-            } else if (i2 == 3) {
-                vj3Var.f();
-                wj3Var.W0();
-            } else if (i2 == 2) {
-                vj3Var4.f();
-            } else if (i3 == 35) {
-                if (G.u) {
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(wj3Var.getContext());
-                    String M02 = on6.M0(2131743241, null);
-                    ee eeVar2 = alertDialog$Builder2.a;
-                    eeVar2.V = M02;
-                    eeVar2.X = on6.M0(2131743240, null);
-                    alertDialog$Builder2.j(on6.M0(2131747437, null), null);
-                    eeVar2.show();
+            case 1:
+                om3 om3Var2 = this.b;
+                if (om3Var2.H0 && (cl3Var = om3Var2.F0) != null && !cl3Var.g()) {
+                    om3Var2.S4(true, true);
+                    return;
+                } else {
+                    om3Var2.m5();
                     return;
                 }
-                if (i2 == 6) {
-                    z = true;
-                    tL_chatBannedRights.send_photos = !tL_chatBannedRights.send_photos;
-                    wj3Var.X0();
+            case 2:
+                om3 om3Var3 = this.b;
+                if (om3Var3.H0 && (cl3Var2 = om3Var3.F0) != null && !cl3Var2.g()) {
+                    om3Var3.S4(true, true);
+                    return;
                 } else {
-                    z = true;
-                    if (i2 == 7) {
-                        tL_chatBannedRights.send_videos = !tL_chatBannedRights.send_videos;
-                        wj3Var.X0();
-                    } else if (i2 == 9) {
-                        tL_chatBannedRights.send_audios = !tL_chatBannedRights.send_audios;
-                        wj3Var.X0();
-                    } else if (i2 == 8) {
-                        tL_chatBannedRights.send_docs = !tL_chatBannedRights.send_docs;
-                        wj3Var.X0();
-                    } else if (i2 == 11) {
-                        tL_chatBannedRights.send_roundvideos = !tL_chatBannedRights.send_roundvideos;
-                        wj3Var.X0();
-                    } else if (i2 == 10) {
-                        tL_chatBannedRights.send_voices = !tL_chatBannedRights.send_voices;
-                        wj3Var.X0();
-                    } else if (i2 == 15) {
-                        tL_chatBannedRights.send_reactions = !tL_chatBannedRights.send_reactions;
-                        wj3Var.X0();
-                    } else {
-                        if (i2 == 12) {
-                            boolean z5 = !tL_chatBannedRights.send_stickers;
-                            tL_chatBannedRights.send_inline = z5;
-                            tL_chatBannedRights.send_gifs = z5;
-                            tL_chatBannedRights.send_games = z5;
-                            tL_chatBannedRights.send_stickers = z5;
-                            wj3Var.X0();
-                        } else if (i2 == 14) {
-                            if (!tL_chatBannedRights.send_plain && !wj3Var.p2.send_plain) {
-                                tL_chatBannedRights.embed_links = !tL_chatBannedRights.embed_links;
-                                wj3Var.X0();
-                            } else {
-                                int i6 = 0;
-                                while (true) {
-                                    if (i6 >= wj3Var.R1.H.size()) {
-                                        break;
-                                    }
-                                    zqc G2 = wj3Var.R1.G(i6);
-                                    if (G2.a == 39 && G2.d == 0) {
-                                        co9 N = wj3Var.m1.N(i6 + 1);
-                                        if (N != null) {
-                                            View view2 = N.a;
-                                            float f3 = -wj3Var.z2;
-                                            wj3Var.z2 = f3;
-                                            cm.D3(f3, view2, null);
-                                        }
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                                uy0.APP_ERROR.a();
-                                return;
-                            }
-                        } else if (i2 == 13) {
-                            z = true;
-                            tL_chatBannedRights.send_polls = !tL_chatBannedRights.send_polls;
-                            wj3Var.X0();
-                        } else {
-                            z = true;
-                            if (i2 == 101) {
-                                wj3Var.w2 = !wj3Var.w2;
-                                wj3Var.W0();
-                            } else if (i2 == 102) {
-                                wj3Var.x2 = !wj3Var.x2;
-                                wj3Var.S0();
-                            }
-                        }
-                        z = true;
+                    om3Var3.m5();
+                    return;
+                }
+            case 3:
+                om3 om3Var4 = this.b;
+                Bundle bundle = new Bundle();
+                bundle.putLong("community_id", om3Var4.a3);
+                om3Var4.presentFragment(new rq2(bundle));
+                return;
+            case 4:
+                om3 om3Var5 = this.b;
+                ArrayList arrayList2 = om3Var5.K2;
+                if (om3Var5.E2 != null && !arrayList2.isEmpty()) {
+                    om3Var5.O2 = false;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (i < arrayList2.size()) {
+                        arrayList3.add(dn7.a(((Long) arrayList2.get(i)).longValue(), 0L));
+                        i++;
                     }
+                    om3Var5.E2.r(om3Var5, arrayList3, om3Var5.D1.getFieldText(), false, om3Var5.L2, om3Var5.M2, om3Var5.N2, null);
+                    return;
                 }
-                wj3Var.R1.O(z);
-            }
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        wj3 wj3Var = this.b;
-        switch (b) {
+                return;
             case 5:
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Q.presentFragment(zw1.ka(j));
+                this.b.A3(true);
+                return;
+            case 6:
+                this.b.finishPreviewFragment();
+                return;
+            case 7:
+                om3 om3Var6 = this.b;
+                om3Var6.A0.setIsEditing(false);
+                om3Var6.e5(false);
+                return;
+            case 8:
+                om3 om3Var7 = this.b;
+                om3Var7.showDialog(new lv8((e) om3Var7, 2, true));
+                return;
+            case 9:
+                om3 om3Var8 = this.b;
+                om3Var8.getContactsController().B();
+                om3Var8.g5();
+                return;
+            case 10:
+                this.b.F4(view);
+                return;
+            case 11:
+                om3 om3Var9 = this.b;
+                if (om3Var9.z3() && (arrayList = om3Var9.F2) != null && !arrayList.isEmpty() && om3Var9.getParentActivity() != null) {
+                    xv6 xv6Var = (xv6) om3Var9.F2.get(0);
+                    vk3 vk3Var = om3Var9.D1;
+                    if (vk3Var != null) {
+                        charSequence = vk3Var.getFieldText();
+                    } else {
+                        charSequence = xv6Var.a;
+                    }
+                    ArrayList arrayList4 = om3Var9.F2;
+                    int size = arrayList4.size();
+                    while (i < size) {
+                        Object obj = arrayList4.get(i);
+                        i++;
+                        ((xv6) obj).a = charSequence;
+                    }
+                    PhotoViewer.s0().U1(null, om3Var9, om3Var9.getResourceProvider());
+                    PhotoViewer.s0().w7 = true;
+                    PhotoViewer.s0().x7 = charSequence;
+                    ArrayList arrayList5 = new ArrayList(om3Var9.F2);
+                    boolean[] zArr = new boolean[om3Var9.F2.size()];
+                    Arrays.fill(zArr, true);
+                    PhotoViewer.s0().p1(arrayList5, 0, 0, false, new ql3(om3Var9, zArr), null);
+                    PhotoViewer s0 = PhotoViewer.s0();
+                    s0.f4 = true;
+                    CheckBox checkBox = s0.O0;
+                    if (checkBox != null) {
+                        checkBox.setVisibility(8);
+                    }
+                    PhotoViewer.CounterView counterView = s0.P0;
+                    if (counterView != null) {
+                        counterView.setVisibility(8);
+                        return;
+                    }
+                    return;
                 }
-                wj3Var.dismiss();
+                return;
+            case 12:
+                this.b.i4();
+                return;
+            case 13:
+                this.b.n4();
+                return;
+            case 14:
+                this.b.p4();
+                return;
+            case 15:
+                om3 om3Var10 = this.b;
+                om3Var10.showDialog((ry0) dk.l(om3Var10.getParentActivity(), wi6.M0(2131751194, null), wi6.M0(2131751199, null), null, new nj3(om3Var10, (byte) 1), new mj3(om3Var10, (byte) 6), false, false, om3Var10.getResourceProvider()).b);
+                return;
+            case 16:
+                this.b.s4();
+                return;
+            case 17:
+                this.b.t4();
+                return;
+            case 18:
+                om3 om3Var11 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment.k0 = true;
+                om3Var11.presentFragment(premiumPreviewFragment);
+                bm.h3(new mj3(om3Var11, (byte) 20), 250L);
+                return;
+            case 19:
+                this.b.H4();
+                return;
+            case 20:
+                this.b.j4();
+                return;
+            case 21:
+                om3 om3Var12 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment2.k0 = true;
+                om3Var12.presentFragment(premiumPreviewFragment2);
+                bm.h3(new mj3(om3Var12, (byte) 3), 250L);
+                return;
+            case 22:
+                om3 om3Var13 = this.b;
+                om3Var13.presentFragment(new i81());
+                bm.h3(new mj3(om3Var13, (byte) 1), 250L);
+                return;
+            case 23:
+                this.b.G4();
+                return;
+            case 24:
+                this.b.w4();
+                return;
+            case 25:
+                this.b.k4();
+                return;
+            case 26:
+                om3 om3Var14 = this.b;
+                s11.u(om3Var14.getParentActivity(), om3Var14.getMessagesController().n4.D2.f);
+                return;
+            case 27:
+                this.b.l4();
                 return;
             default:
-                e Q2 = LaunchActivity.Q();
-                if (Q2 != null) {
-                    Q2.presentFragment(zw1.ka(j));
-                }
-                wj3Var.dismiss();
+                this.b.Q3();
                 return;
         }
-    }
-
-    @Override
-    public final void y(View view, float f, float f2) {
     }
 }

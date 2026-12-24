@@ -1,70 +1,64 @@
 package defpackage;
-public final class za0 extends o33 {
-    public final Double a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final long e;
-    public final long f;
 
-    public za0(Double d, int i, boolean z, int i2, long j, long j2) {
-        this.a = d;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
+import java.util.HashMap;
+public final class za0 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e = new v4c();
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
+
+    public za0(o94 o94Var, j94 j94Var, itb itbVar, int i, int i2, int i3, int i4) {
+        this.a = o94Var;
+        this.c = j94Var;
+        this.d = itbVar;
+        this.f = itbVar.a(o94Var.t, new tr3(this, (byte) 2));
+        this.g = new aqb(this, i);
+        this.h = new bqb(this, i2);
+        this.i = new cqb(this, i3);
+        this.j = new dqb(this, i4);
+        j40 j40Var = new j40(this, (byte) 3);
+        this.b = j40Var;
+        o94Var.m.a(j40Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof o33) {
-            o33 o33Var = (o33) obj;
-            Double d = this.a;
-            if (d != null ? d.equals(((za0) o33Var).a) : ((za0) o33Var).a == null) {
-                za0 za0Var = (za0) o33Var;
-                if (this.b == za0Var.b && this.c == za0Var.c && this.d == za0Var.d && this.e == za0Var.e && this.f == za0Var.f) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i;
-        Double d = this.a;
-        if (d == null) {
-            hashCode = 0;
+    public final void a(String str, String str2) {
+        HashMap hashMap = (HashMap) this.h;
+        if (hashMap != null) {
+            hashMap.put(str, str2);
         } else {
-            hashCode = d.hashCode();
+            cub.b("Property \"autoMetadata\" has not been set");
         }
-        int i2 = (((hashCode ^ 1000003) * 1000003) ^ this.b) * 1000003;
-        if (this.c) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        long j = this.e;
-        long j2 = this.f;
-        return ((((((i2 ^ i) * 1000003) ^ this.d) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
-        sb.append(this.a);
-        sb.append(", batteryVelocity=");
-        sb.append(this.b);
-        sb.append(", proximityOn=");
-        sb.append(this.c);
-        sb.append(", orientation=");
-        sb.append(this.d);
-        sb.append(", ramUsed=");
-        sb.append(this.e);
-        sb.append(", diskUsed=");
-        return ny6.p(sb, this.f, "}");
+    public final ab0 b() {
+        String str;
+        if (((String) this.a) == null) {
+            str = " transportName";
+        } else {
+            str = "";
+        }
+        if (((i64) this.e) == null) {
+            str = str.concat(" encodedPayload");
+        }
+        if (((Long) this.f) == null) {
+            str = str.concat(" eventMillis");
+        }
+        if (((Long) this.g) == null) {
+            str = str.concat(" uptimeMillis");
+        }
+        if (((HashMap) this.h) == null) {
+            str = str.concat(" autoMetadata");
+        }
+        if (str.isEmpty()) {
+            return new ab0((String) this.a, (Integer) this.c, (i64) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        }
+        cub.b("Missing required properties:".concat(str));
+        return null;
     }
 }

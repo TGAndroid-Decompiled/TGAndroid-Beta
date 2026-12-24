@@ -1,18 +1,21 @@
 package defpackage;
-public final class x80 implements j58 {
+public final class x80 implements m08 {
     public static final x80 a = new Object();
-    public static final fi4 b = new fi4("window", y40.o(y40.n(nc9.class, new yy(1))));
-    public static final fi4 c = new fi4("logSourceMetrics", y40.o(y40.n(nc9.class, new yy(2))));
-    public static final fi4 d = new fi4("globalMetrics", y40.o(y40.n(nc9.class, new yy(3))));
-    public static final fi4 e = new fi4("appNamespace", y40.o(y40.n(nc9.class, new yy(4))));
+    public static final pe4 b = pe4.c("rolloutId");
+    public static final pe4 c = pe4.c("parameterKey");
+    public static final pe4 d = pe4.c("parameterValue");
+    public static final pe4 e = pe4.c("variantId");
+    public static final pe4 f = pe4.c("templateVersion");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        vm2 vm2Var = (vm2) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, vm2Var.a);
-        k58Var.a(c, vm2Var.b);
-        k58Var.a(d, vm2Var.c);
-        k58Var.a(e, vm2Var.d);
+        ux9 ux9Var = (ux9) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, ((tb0) ux9Var).b);
+        tb0 tb0Var = (tb0) ux9Var;
+        n08Var.a(c, tb0Var.c);
+        n08Var.a(d, tb0Var.d);
+        n08Var.a(e, tb0Var.e);
+        n08Var.g(f, tb0Var.f);
     }
 }

@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class lif {
+
+import java.io.Closeable;
+public abstract class lif implements Closeable {
+    public static final int a = 0;
+    public static final int b = 0;
 }

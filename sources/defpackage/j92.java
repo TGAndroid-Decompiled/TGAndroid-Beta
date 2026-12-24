@@ -1,49 +1,56 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class j92 implements yvc {
-    public final byte a;
-    public final yvc b;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class j92 implements r42 {
+    public final u22 a;
+    public final l92 b;
 
-    public j92(yvc yvcVar, byte b) {
-        this.a = b;
-        this.b = yvcVar;
+    public j92(l92 l92Var, u22 u22Var) {
+        this.b = l92Var;
+        this.a = u22Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        yvc yvcVar = this.b;
-        switch (b) {
-            case 0:
-                yvcVar.a(new sw8((String) obj));
-                return;
-            case 1:
-                jgd jgdVar = (jgd) obj;
-                if (jgdVar != null) {
-                    yvcVar.a(jgdVar);
-                    return;
-                }
-                return;
-            case 2:
-                String str = (String) obj;
-                wf5.m("disconnect session", str);
-                yvcVar.a(str);
-                return;
-            case 3:
-                int[] iArr = (int[]) obj;
-                boolean z = false;
-                if (iArr.length >= 1 && iArr[0] == 0) {
-                    z = true;
-                }
-                yvcVar.a(Boolean.valueOf(z));
-                return;
-            case 4:
-                yvcVar.a((TL_stars.StarGift) obj);
-                return;
-            default:
-                yvcVar.a((Boolean) obj);
-                return;
+    public final void A() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.b.d.k1.startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
+    }
+
+    @Override
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        String str2;
+        ht9 ht9Var = this.b.K;
+        if (!arrayList.isEmpty()) {
+            ht9Var.f2((String) arrayList.get(0));
+        } else if (!arrayList3.isEmpty()) {
+            fc7 fc7Var = (fc7) arrayList3.get(0);
+            ht9Var.getClass();
+            if (fc7Var != null && fc7Var.I0() != null) {
+                TLRPC.Document I0 = fc7Var.I0();
+                TLRPC.Message message = fc7Var.k;
+                if (message != null) {
+                    str2 = message.attachPath;
+                } else {
+                    str2 = null;
+                }
+                ht9Var.g2(I0, str2);
+            }
+        }
+        this.a.V(true);
+    }
+
+    @Override
+    public final void S() {
+    }
+
+    @Override
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

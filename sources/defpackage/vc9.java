@@ -1,4 +1,4 @@
 package defpackage;
-public interface vc9 {
-    Object get();
+public abstract class vc9 {
+    public static final int[] a = {16843071, 16843072, 2130968781, 2130968782, 2130968865};
 }

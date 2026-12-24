@@ -1,167 +1,194 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.Date;
-public final class wt7 extends g2 {
-    public static final br4 M;
-    public static final br4 N;
-    public static final br4 O;
-    public static final br4 P;
-    public static final br4 Q;
-    public static final br4 R;
-    public static final br4 S;
-    public static final br4 T;
-    public static final br4 U;
-    public static final br4 V;
-    public static final br4 W;
-    public static final br4 X;
-    public static final br4 Y;
-    public static final br4 Z;
-    public int H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public double r;
-    public float s;
-    public dy6 w;
-    public long x;
-    public int y;
+import android.graphics.drawable.Drawable;
+import android.util.Pair;
+import android.view.View;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class wt7 implements Comparator {
+    public final byte a;
 
-    static {
-        ff4 ff4Var = new ff4(wt7.class, "MovieHeaderBox.java");
-        M = ff4Var.e(ff4Var.d("getCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
-        N = ff4Var.e(ff4Var.d("getModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
-        V = ff4Var.e(ff4Var.d("setModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "modificationTime", "void"));
-        W = ff4Var.e(ff4Var.d("setTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "timescale", "void"));
-        X = ff4Var.e(ff4Var.d("setDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "duration", "void"));
-        ff4Var.e(ff4Var.d("setRate", "com.coremedia.iso.boxes.MovieHeaderBox", "double", "rate", "void"));
-        ff4Var.e(ff4Var.d("setVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "float", "volume", "void"));
-        Y = ff4Var.e(ff4Var.d("setMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
-        Z = ff4Var.e(ff4Var.d("setNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "nextTrackId", "void"));
-        ff4Var.e(ff4Var.d("getPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        ff4Var.e(ff4Var.d("setPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewTime", "void"));
-        ff4Var.e(ff4Var.d("getPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        O = ff4Var.e(ff4Var.d("getTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
-        ff4Var.e(ff4Var.d("setPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewDuration", "void"));
-        ff4Var.e(ff4Var.d("getPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        ff4Var.e(ff4Var.d("setPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "posterTime", "void"));
-        ff4Var.e(ff4Var.d("getSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        ff4Var.e(ff4Var.d("setSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionTime", "void"));
-        ff4Var.e(ff4Var.d("getSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        ff4Var.e(ff4Var.d("setSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionDuration", "void"));
-        ff4Var.e(ff4Var.d("getCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        ff4Var.e(ff4Var.d("setCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "currentTime", "void"));
-        P = ff4Var.e(ff4Var.d("getDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
-        Q = ff4Var.e(ff4Var.d("getRate", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "double"));
-        R = ff4Var.e(ff4Var.d("getVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "float"));
-        ff4Var.e(ff4Var.d("getMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
-        S = ff4Var.e(ff4Var.d("getNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
-        T = ff4Var.e(ff4Var.d("toString", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.lang.String"));
-        U = ff4Var.e(ff4Var.d("setCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "creationTime", "void"));
+    public wt7(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = t3f.b(dcf.h(byteBuffer));
-            this.f = t3f.b(dcf.h(byteBuffer));
-            this.h = dcf.g(byteBuffer);
-            this.n = dcf.h(byteBuffer);
-        } else {
-            this.e = t3f.b(dcf.g(byteBuffer));
-            this.f = t3f.b(dcf.g(byteBuffer));
-            this.h = dcf.g(byteBuffer);
-            this.n = dcf.g(byteBuffer);
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        switch (this.a) {
+            case 0:
+                return Integer.compare(((fc7) obj).i1(), ((fc7) obj2).i1());
+            case 1:
+                return Integer.compare(((View) obj).getTop(), ((View) obj2).getTop());
+            case 2:
+                int i3 = (znc.h(((Integer) obj).intValue()).Z > znc.h(((Integer) obj2).intValue()).Z ? 1 : (znc.h(((Integer) obj).intValue()).Z == znc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
+                if (i3 > 0) {
+                    return 1;
+                }
+                if (i3 >= 0) {
+                    return 0;
+                }
+                return -1;
+            case 3:
+                return ((TL_account.TL_businessWeeklyOpen) obj).start_minute - ((TL_account.TL_businessWeeklyOpen) obj2).start_minute;
+            case 4:
+                return ((Integer) obj2).intValue() - ((Integer) obj).intValue();
+            case 5:
+                int i1 = jb8.i1((String) obj);
+                int i12 = jb8.i1((String) obj2);
+                if (i1 < i12) {
+                    return -1;
+                }
+                if (i1 <= i12) {
+                    return 0;
+                }
+                return 1;
+            case 6:
+                int i13 = jb8.i1((String) obj);
+                int i14 = jb8.i1((String) obj2);
+                if (i13 < i14) {
+                    return -1;
+                }
+                if (i13 <= i14) {
+                    return 0;
+                }
+                return 1;
+            case 7:
+                Drawable[] drawableArr = PhotoViewer.f9;
+                return ((fc7) obj).i1() - ((fc7) obj2).i1();
+            case 8:
+                float f = ((ft8) obj).a;
+                float f2 = ((ft8) obj2).a;
+                if (f > f2) {
+                    return -1;
+                }
+                if (f >= f2) {
+                    return 0;
+                }
+                return 1;
+            case 9:
+                return (int) ((((sw8) obj).a * 100.0f) - (((sw8) obj2).a * 100.0f));
+            case 10:
+                return (int) (((View) obj).getY() - ((View) obj2).getY());
+            case 11:
+                if (obj instanceof x29) {
+                    i = ((x29) obj).g;
+                } else if (obj instanceof ck7) {
+                    i = ((ck7) obj).d;
+                } else {
+                    i = 0;
+                }
+                if (obj2 instanceof x29) {
+                    i2 = ((x29) obj2).g;
+                } else if (obj2 instanceof ck7) {
+                    i2 = ((ck7) obj2).d;
+                } else {
+                    i2 = 0;
+                }
+                if (i < i2) {
+                    return -1;
+                }
+                if (i <= i2) {
+                    return 0;
+                }
+                return 1;
+            case 12:
+                z39 z39Var = (z39) obj;
+                z39 z39Var2 = (z39) obj2;
+                boolean z = z39Var.N;
+                if (z != z39Var2.N) {
+                    if (!z) {
+                        return -1;
+                    }
+                    return 1;
+                }
+                return Integer.compare(z39Var.b, z39Var2.b);
+            case 13:
+                return Double.compare(a49.j(((z39) obj).e), a49.j(((z39) obj2).e));
+            case 14:
+                return Float.compare(((c59) obj).t, ((c59) obj2).t);
+            case 15:
+                int i4 = ProfileStoriesView.t0;
+                return (int) (((k69) obj2).i - ((k69) obj).i);
+            case 16:
+                return Long.compare(((gqa) obj).b, ((gqa) obj2).b);
+            case 17:
+                return ((ac9) obj).c - ((ac9) obj2).c;
+            case 18:
+                return (int) (wf9.j((TLObject) obj) - wf9.j((TLObject) obj2));
+            case 19:
+                return Float.compare(((xh9) obj).a, ((xh9) obj2).a);
+            case 20:
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                TL_stars.StarGift starGift2 = (TL_stars.StarGift) obj2;
+                boolean z2 = starGift.is_new;
+                if (z2 != starGift2.is_new) {
+                    if (z2) {
+                        return -1;
+                    }
+                    return 1;
+                }
+                return Long.compare(starGift2.id, starGift.id);
+            case 21:
+                return ((tu9) obj).d - ((tu9) obj2).d;
+            case 22:
+                return ((g4a) obj2).c() - ((g4a) obj).c();
+            case 23:
+                return ((g4a) obj).k - ((g4a) obj2).k;
+            case 24:
+                return ((g4a) obj2).c() - ((g4a) obj).c();
+            case 25:
+                int i5 = ((k6a) obj).b;
+                int i6 = ((k6a) obj2).b;
+                if (i5 < i6) {
+                    return 1;
+                }
+                if (i5 <= i6) {
+                    return 0;
+                }
+                return -1;
+            case 26:
+                return bm.A(((TLRPC.Message) obj).seq_out, ((TLRPC.Message) obj2).seq_out);
+            case 27:
+                int i7 = ((p8a) obj).b.out_seq_no;
+                int i8 = ((p8a) obj2).b.out_seq_no;
+                if (i7 > i8) {
+                    return 1;
+                }
+                if (i7 >= i8) {
+                    return 0;
+                }
+                return -1;
+            case 28:
+                Pair pair = (Pair) obj;
+                Pair pair2 = (Pair) obj2;
+                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
+                    return 1;
+                }
+                if (((Float) pair2.first).floatValue() <= ((Float) pair.first).floatValue()) {
+                    return 0;
+                }
+                return -1;
+            default:
+                Pair pair3 = (Pair) obj;
+                Pair pair4 = (Pair) obj2;
+                if (((Float) pair3.first).floatValue() > ((Float) pair4.first).floatValue()) {
+                    return 1;
+                }
+                if (((Float) pair4.first).floatValue() <= ((Float) pair3.first).floatValue()) {
+                    return 0;
+                }
+                return -1;
         }
-        this.r = dcf.d(byteBuffer);
-        this.s = dcf.e(byteBuffer);
-        dcf.f(byteBuffer);
-        dcf.g(byteBuffer);
-        dcf.g(byteBuffer);
-        this.w = dy6.a(byteBuffer);
-        this.y = byteBuffer.getInt();
-        this.H = byteBuffer.getInt();
-        this.I = byteBuffer.getInt();
-        this.J = byteBuffer.getInt();
-        this.K = byteBuffer.getInt();
-        this.L = byteBuffer.getInt();
-        this.x = dcf.g(byteBuffer);
     }
 
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(t3f.a(date));
-            byteBuffer.putLong(t3f.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) t3f.a(date));
-            byteBuffer.putInt((int) t3f.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt((int) this.n);
-        }
-        hcf.b(byteBuffer, this.r);
-        hcf.c(byteBuffer, this.s);
-        hcf.d(0, byteBuffer);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(0);
-        this.w.b(byteBuffer);
-        byteBuffer.putInt(this.y);
-        byteBuffer.putInt(this.H);
-        byteBuffer.putInt(this.I);
-        byteBuffer.putInt(this.J);
-        byteBuffer.putInt(this.K);
-        byteBuffer.putInt(this.L);
-        byteBuffer.putInt((int) this.x);
-    }
-
-    @Override
-    public final long getContentSize() {
-        long j;
-        if (e() == 1) {
-            j = 32;
-        } else {
-            j = 20;
-        }
-        return j + 80;
-    }
-
-    public final String toString() {
-        zpa b = ff4.b(T, this, this);
-        as9.a().getClass();
-        as9.b(b);
-        StringBuilder sb = new StringBuilder("MovieHeaderBox[creationTime=");
-        fr1.q(ff4.b(M, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        fr1.q(ff4.b(N, this, this));
-        sb.append(this.f);
-        sb.append(";timescale=");
-        fr1.q(ff4.b(O, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        fr1.q(ff4.b(P, this, this));
-        sb.append(this.n);
-        sb.append(";rate=");
-        fr1.q(ff4.b(Q, this, this));
-        sb.append(this.r);
-        sb.append(";volume=");
-        fr1.q(ff4.b(R, this, this));
-        sb.append(this.s);
-        sb.append(";matrix=");
-        sb.append(this.w);
-        sb.append(";nextTrackId=");
-        fr1.q(ff4.b(S, this, this));
-        return ny6.p(sb, this.x, "]");
+    public wt7(Object obj, byte b) {
+        this.a = b;
     }
 }

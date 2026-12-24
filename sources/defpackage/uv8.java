@@ -1,44 +1,29 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
-public final class uv8 implements Handler.Callback {
-    public final re3 a;
-    public final ha5 b;
-    public aa3 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = ovc.r(this);
-    public final rs c = new rs((byte) 1);
+import android.animation.ValueAnimator;
+public final class uv8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final yv8 b;
 
-    public uv8(aa3 aa3Var, ha5 ha5Var, re3 re3Var) {
-        this.f = aa3Var;
-        this.b = ha5Var;
-        this.a = re3Var;
+    public uv8(yv8 yv8Var, byte b) {
+        this.a = b;
+        this.b = yv8Var;
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
-            }
-            sv8 sv8Var = (sv8) message.obj;
-            long j = sv8Var.a;
-            long j2 = sv8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            } else if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-            }
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yv8 yv8Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv8Var.E2.getLayoutParams().height = bm.Y1(floatValue, yv8Var.F2[0].getHeight(), yv8Var.F2[1].getHeight());
+                yv8Var.E2.requestLayout();
+                return;
+            default:
+                yv8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv8Var.c.invalidate();
+                return;
         }
-        return true;
     }
 }

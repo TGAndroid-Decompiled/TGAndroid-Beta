@@ -1,47 +1,92 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class sh2 implements x8c {
-    public final yh2 a;
+public final class sh2 implements uf2 {
+    public final int a;
+    public final long b;
+    public final int c;
+    public final boolean d;
+    public final boolean[] e;
+    public final ji2 f;
 
-    public sh2(yh2 yh2Var) {
-        this.a = yh2Var;
+    public sh2(ji2 ji2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
+        this.f = ji2Var;
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = z;
+        this.e = zArr;
     }
 
     @Override
-    public final boolean a() {
-        return this.a.F1;
+    public final void a(TLRPC.User user) {
+        this.f.x0(user);
     }
 
     @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final void m(boolean z) {
-        TLRPC.WallPaper wallPaper;
-        yh2 yh2Var = this.a;
-        zw1 zw1Var = yh2Var.t1;
-        yh2Var.F1 = !yh2Var.F1;
-        if (yh2Var.E1 != null) {
-            yh2Var.H1 = true;
-            zw1Var.z7 = true;
-            if (yh2Var.E0()) {
-                wallPaper = null;
-            } else {
-                wallPaper = yh2Var.q1.g;
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.ChatParticipant tL_chatParticipant;
+        TLRPC.ChannelParticipant tL_channelParticipant;
+        ji2 ji2Var = this.f;
+        ArrayList arrayList = ji2Var.F;
+        long j = this.b;
+        int i2 = this.a;
+        if (i2 == 0) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= arrayList.size()) {
+                    break;
+                }
+                TLObject tLObject = (TLObject) arrayList.get(i3);
+                if (tLObject instanceof TLRPC.ChannelParticipant) {
+                    if (fc7.F1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                        if (i == 1) {
+                            tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
+                        } else {
+                            tL_channelParticipant = new TLRPC.TL_channelParticipant();
+                        }
+                        tL_channelParticipant.admin_rights = tL_chatAdminRights;
+                        tL_channelParticipant.banned_rights = tL_chatBannedRights;
+                        tL_channelParticipant.inviter_id = ji2Var.getUserConfig().e();
+                        if (j > 0) {
+                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                            tL_channelParticipant.peer = tL_peerUser;
+                            tL_peerUser.user_id = j;
+                        } else {
+                            TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                            tL_channelParticipant.peer = tL_peerChannel;
+                            tL_peerChannel.channel_id = -j;
+                        }
+                        tL_channelParticipant.date = this.c;
+                        tL_channelParticipant.flags |= 4;
+                        tL_channelParticipant.rank = str;
+                        arrayList.set(i3, tL_channelParticipant);
+                    }
+                } else if (tLObject instanceof TLRPC.ChatParticipant) {
+                    TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
+                    if (i == 1) {
+                        tL_chatParticipant = new TLRPC.TL_chatParticipantAdmin();
+                    } else {
+                        tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                    }
+                    tL_chatParticipant.user_id = chatParticipant.user_id;
+                    tL_chatParticipant.date = chatParticipant.date;
+                    tL_chatParticipant.inviter_id = chatParticipant.inviter_id;
+                    int indexOf = ji2Var.r.participants.participants.indexOf(chatParticipant);
+                    if (indexOf >= 0) {
+                        ji2Var.r.participants.participants.set(indexOf, tL_chatParticipant);
+                    }
+                    ji2Var.v0();
+                }
+                i3++;
             }
-            TLRPC.WallPaper wallPaper2 = wallPaper;
-            a54 a54Var = yh2Var.E1.a;
-            boolean z2 = a54Var.a;
-            xw1 xw1Var = yh2Var.q1;
-            if (z2) {
-                xw1Var.r(null, wallPaper2, z, Boolean.valueOf(yh2Var.F1), false);
-            } else {
-                xw1Var.r(a54Var, wallPaper2, z, Boolean.valueOf(yh2Var.F1), false);
+            if (i == 1 && !this.d) {
+                this.e[0] = true;
             }
-            zw1Var.z7 = false;
+        } else if (i2 == 1 && i == 0) {
+            ji2Var.A0(j);
         }
     }
 }

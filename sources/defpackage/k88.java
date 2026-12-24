@@ -1,139 +1,89 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class k88 {
-    public final byte a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public long i;
-    public final int j;
-    public boolean k;
-    public final String l;
-    public final int m;
+import android.os.Bundle;
+import android.os.Parcelable;
+import androidx.versionedparcelable.ParcelImpl;
+public abstract class k88 {
+    public static final kf3 a = new kf3("UNDEFINED", (byte) 2);
+    public static final kf3 b = new kf3("REUSABLE_CLAIMED", (byte) 2);
 
-    public k88(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = j4;
-        this.j = i4;
-        this.l = TextUtils.isEmpty(str) ? null : str;
-        this.m = i5;
-    }
-
-    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
-            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
-            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
-            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
-        }
-        return null;
-    }
-
-    public static defpackage.k88 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k88.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):k88");
-    }
-
-    public static k88 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
-        long j4;
-        long j5 = wallettransaction.amount;
-        if (j5 != 0) {
-            j4 = Math.abs(j5);
-        } else {
-            j4 = j;
-        }
-        return new k88(i, 2131232881, true, 0, j4, j2, 0L, j3, 0, str, 2131742535);
-    }
-
-    public static SpannableStringBuilder f(int i, long j) {
-        return fhb.j1(true, on6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
-    }
-
-    public final CharSequence b() {
-        byte b = this.a;
-        long j = this.e;
-        long j2 = this.f;
-        switch (b) {
-            case 0:
-                if (j2 == 0) {
-                    j2 = Math.abs(j);
+    public static qrc a(Bundle bundle) {
+        try {
+            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
+            if (bundle2 != null) {
+                bundle2.setClassLoader(k88.class.getClassLoader());
+                Parcelable parcelable = bundle2.getParcelable("a");
+                if (parcelable instanceof ParcelImpl) {
+                    return ((ParcelImpl) parcelable).a;
                 }
-                return f(2131742576, j2);
-            case 1:
-                if (j != 0) {
-                    j2 = Math.abs(j);
-                }
-                return f(2131742565, j2);
-            case 2:
-                return f(2131742575, Math.abs(j));
-            case 3:
-                if (j2 != 0) {
-                    return f(2131742569, j2);
-                }
-                return on6.M0(2131742570, null);
-            case 4:
-                return on6.M0(2131742568, null);
-            case 5:
-                return on6.M0(2131742571, null);
-            case 6:
-                return on6.M0(2131742574, null);
-            case 7:
-                return on6.M0(2131742573, null);
-            case 8:
-                return on6.M0(2131742572, null);
-            case 9:
-                return f(2131742567, j2);
-            default:
-                return "";
+                throw new IllegalArgumentException("Invalid parcel");
+            }
+            return null;
+        } catch (RuntimeException unused) {
+            return null;
         }
     }
 
-    public final String e() {
-        switch (this.a) {
-            case 0:
-                return on6.M0(2131742562, null);
-            case 1:
-                return on6.M0(2131742559, null);
-            case 2:
-                return on6.M0(2131742564, null);
-            case 3:
-                return on6.M0(2131742561, null);
-            case 4:
-                return on6.M0(2131742560, null);
-            case 5:
-                return on6.M0(2131742571, null);
-            case 6:
-                return on6.M0(2131742574, null);
-            case 7:
-                return on6.M0(2131742573, null);
-            case 8:
-                return on6.M0(2131742572, null);
-            case 9:
-                return on6.M0(2131742563, null);
-            default:
-                return "";
+    public static final void b(nz2 nz2Var, Object obj) {
+        Object hs2Var;
+        vlc vlcVar;
+        if (nz2Var instanceof bs3) {
+            bs3 bs3Var = (bs3) nz2Var;
+            d03 d03Var = bs3Var.d;
+            oz2 oz2Var = bs3Var.e;
+            Throwable a2 = bp9.a(obj);
+            if (a2 == null) {
+                hs2Var = obj;
+            } else {
+                hs2Var = new hs2(a2, false);
+            }
+            if (d03Var.e(oz2Var.getContext())) {
+                bs3Var.f = hs2Var;
+                bs3Var.c = 1;
+                d03Var.d(oz2Var.getContext(), bs3Var);
+                return;
+            }
+            v74 a3 = y3c.a();
+            if (a3.c >= 4294967296L) {
+                bs3Var.f = hs2Var;
+                bs3Var.c = 1;
+                kt ktVar = a3.e;
+                if (ktVar == null) {
+                    ktVar = new kt();
+                    a3.e = ktVar;
+                }
+                ktVar.addLast(bs3Var);
+                return;
+            }
+            a3.h(true);
+            try {
+                f26 f26Var = (f26) oz2Var.getContext().get(nm5.c);
+                if (f26Var != null && !f26Var.isActive()) {
+                    bs3Var.resumeWith(icf.a(f26Var.getCancellationException()));
+                } else {
+                    Object obj2 = bs3Var.h;
+                    a03 context = oz2Var.getContext();
+                    Object c = qwd.c(context, obj2);
+                    if (c != qwd.a) {
+                        vlcVar = ese.c(oz2Var, context, c);
+                    } else {
+                        vlcVar = null;
+                    }
+                    oz2Var.resumeWith(obj);
+                    if (vlcVar == null || vlcVar.S()) {
+                        qwd.a(context, c);
+                    }
+                }
+                do {
+                } while (a3.j());
+            } finally {
+                try {
+                    return;
+                } finally {
+                }
+            }
+            return;
         }
+        nz2Var.resumeWith(obj);
     }
 }

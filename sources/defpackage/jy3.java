@@ -1,169 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.util.Log;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-public final class jy3 {
-    public static Boolean d = null;
-    public static String e = null;
-    public static boolean f = false;
-    public static int g = -1;
-    public static Boolean h;
-    public static mxf l;
-    public static lzf m;
-    public final Context a;
-    public static final ThreadLocal i = new ThreadLocal();
-    public static final gf4 j = new gf4((byte) 4);
-    public static final avd k = new Object();
-    public static final ymd b = new Object();
-    public static final ntd c = new ntd((byte) 4);
+import android.net.Uri;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.RadialProgressView;
+public final class jy3 extends z7e {
+    public final boolean a;
+    public final ly3 b;
 
-    public jy3(Context context) {
-        this.a = context;
+    public jy3(ly3 ly3Var, boolean z) {
+        this.b = ly3Var;
+        this.a = z;
     }
 
-    public static int a(Context context, String str) {
+    @Override
+    public final void a() {
+        String str;
+        int intValue;
+        ly3 ly3Var = this.b;
+        RadialProgressView radialProgressView = ly3Var.n1;
+        hy3 hy3Var = ly3Var.h1;
+        tcd tcdVar = ly3Var.i1;
+        if (this.a && ly3Var.i1.g(ly3Var.A1, null, null, ly3Var.y1, true)) {
+            radialProgressView.setVisibility(4);
+            hy3Var.setVisibility(4);
+            tcdVar.setVisibility(0);
+            return;
+        }
+        radialProgressView.setVisibility(0);
+        hy3Var.setVisibility(0);
+        ly3Var.p1.setVisibility(0);
+        ly3Var.q1.setVisibility(4);
+        hy3Var.setKeepScreenOn(true);
+        tcdVar.setVisibility(4);
+        tcdVar.getControlsView().setVisibility(4);
+        tcdVar.getTextureView().setVisibility(4);
+        if (tcdVar.getTextureImageView() != null) {
+            tcdVar.getTextureImageView().setVisibility(4);
+        }
+        ly3Var.i1.g(null, null, null, null, false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Referer", "messenger.telegram.org");
         try {
-            ClassLoader classLoader = context.getApplicationContext().getClassLoader();
-            StringBuilder sb = new StringBuilder(str.length() + 61);
-            sb.append("com.google.android.gms.dynamite.descriptors.");
-            sb.append(str);
-            sb.append(".ModuleDescriptor");
-            Class<?> loadClass = classLoader.loadClass(sb.toString());
-            Field declaredField = loadClass.getDeclaredField("MODULE_ID");
-            Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
-            if (!ghf.a(declaredField.get(null), str)) {
-                String valueOf = String.valueOf(declaredField.get(null));
-                StringBuilder sb2 = new StringBuilder(valueOf.length() + 50 + str.length() + 1);
-                sb2.append("Module descriptor id '");
-                sb2.append(valueOf);
-                sb2.append("' didn't match expected id '");
-                sb2.append(str);
-                sb2.append("'");
-                Log.e("DynamiteModule", sb2.toString());
-                return 0;
-            }
-            return declaredField2.getInt(null);
-        } catch (ClassNotFoundException unused) {
-            StringBuilder sb3 = new StringBuilder(str.length() + 45);
-            sb3.append("Local module descriptor class for ");
-            sb3.append(str);
-            sb3.append(" not found.");
-            Log.w("DynamiteModule", sb3.toString());
-            return 0;
-        } catch (Exception e2) {
-            Log.e("DynamiteModule", "Failed to load module descriptor class: ".concat(String.valueOf(e2.getMessage())));
-            return 0;
-        }
-    }
-
-    public static defpackage.jy3 c(android.content.Context r29, defpackage.iy3 r30, java.lang.String r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jy3.c(android.content.Context, iy3, java.lang.String):jy3");
-    }
-
-    public static int d(android.content.Context r13, java.lang.String r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jy3.d(android.content.Context, java.lang.String, boolean):int");
-    }
-
-    public static boolean e(Context context) {
-        int i2;
-        ApplicationInfo applicationInfo;
-        Boolean bool = Boolean.TRUE;
-        if (bool.equals(null) || bool.equals(h)) {
-            return true;
-        }
-        boolean z = false;
-        if (h == null) {
-            PackageManager packageManager = context.getPackageManager();
-            if (Build.VERSION.SDK_INT >= 29) {
-                i2 = 268435456;
-            } else {
-                i2 = 0;
-            }
-            ProviderInfo resolveContentProvider = packageManager.resolveContentProvider("com.google.android.gms.chimera", i2);
-            if (va5.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
-            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & 129) == 0) {
-                Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
-                f = true;
-            }
-        }
-        if (!z) {
-            Log.e("DynamiteModule", "Invalid GmsCore APK, remote loading disabled.");
-        }
-        return z;
-    }
-
-    public static int f(android.content.Context r14, java.lang.String r15, boolean r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jy3.f(android.content.Context, java.lang.String, boolean, boolean):int");
-    }
-
-    public static void g(ClassLoader classLoader) {
-        try {
-            lzf lzfVar = null;
-            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
-            if (iBinder != null) {
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
-                if (queryLocalInterface instanceof lzf) {
-                    lzfVar = (lzf) queryLocalInterface;
-                } else {
-                    lzfVar = new kpd(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
-                }
-            }
-            m = lzfVar;
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
-            throw new Exception("Failed to instantiate dynamite loader", e2);
-        }
-    }
-
-    public static mxf h(Context context) {
-        mxf mxfVar;
-        synchronized (jy3.class) {
-            mxf mxfVar2 = l;
-            if (mxfVar2 != null) {
-                return mxfVar2;
-            }
-            try {
-                IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
-                if (iBinder == null) {
-                    mxfVar = 0;
-                } else {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
-                    if (queryLocalInterface instanceof mxf) {
-                        mxfVar = (mxf) queryLocalInterface;
-                    } else {
-                        mxfVar = new kpd(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
+            String youtubeId = tcdVar.getYoutubeId();
+            if (youtubeId != null) {
+                ly3Var.m1.setVisibility(0);
+                ly3Var.t1 = true;
+                hy3Var.addJavascriptInterface(new ky3(ly3Var), "YoutubeProxy");
+                String str2 = ly3Var.y1;
+                if (str2 != null) {
+                    try {
+                        Uri parse = Uri.parse(str2);
+                        int i = ly3Var.G1;
+                        if (i > 0) {
+                            str = String.valueOf(i);
+                        } else {
+                            str = null;
+                        }
+                        if (str == null && (str = parse.getQueryParameter("t")) == null) {
+                            str = parse.getQueryParameter("time_continue");
+                        }
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                    }
+                    if (str != null) {
+                        if (str.contains("m")) {
+                            String[] split = str.split("m");
+                            intValue = (Utilities.z(split[0]).intValue() * 60) + Utilities.z(split[1]).intValue();
+                        } else {
+                            intValue = Utilities.z(str).intValue();
+                        }
+                        ly3Var.h1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
+                        return;
                     }
                 }
-                if (mxfVar != 0) {
-                    l = mxfVar;
-                    return mxfVar;
-                }
-            } catch (Exception e2) {
-                String message = e2.getMessage();
-                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 45);
-                sb.append("Failed to load IDynamiteLoader from GmsCore: ");
-                sb.append(message);
-                Log.e("DynamiteModule", sb.toString());
+                intValue = 0;
+                ly3Var.h1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
+                return;
             }
-            return null;
+            hy3Var.loadUrl(ly3Var.A1, hashMap);
+        } catch (Exception e2) {
+            zf4.g(e2, true);
         }
     }
 
-    public final IBinder b(String str) {
+    @Override
+    public final boolean b() {
+        ly3 ly3Var = this.b;
+        tcd tcdVar = ly3Var.i1;
+        boolean z = tcdVar.U;
+        if (z) {
+            if (z) {
+                tcdVar.U = false;
+                tcdVar.m();
+                tcdVar.l(false);
+            }
+            return false;
+        }
         try {
-            return (IBinder) this.a.getClassLoader().loadClass(str).newInstance();
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e2) {
-            throw new Exception("Failed to instantiate module class: ".concat(str), e2);
+            ly3Var.o1.getWindow().clearFlags(128);
+            return true;
+        } catch (Exception e) {
+            zf4.g(e, true);
+            return true;
         }
     }
 }

@@ -1,8 +1,11 @@
 package defpackage;
-
-import android.view.View;
 public abstract class i9f {
-    public abstract View b(int i);
-
-    public abstract boolean c();
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                hed.f(nu9.k(i2, "at index "));
+                return;
+            }
+        }
+    }
 }

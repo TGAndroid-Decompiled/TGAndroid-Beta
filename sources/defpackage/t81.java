@@ -1,49 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-public final class t81 extends jz0 {
-    public static final int l1 = 0;
-    public final byte k1;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class t81 extends kn8 {
+    public bi9 a;
+    public final g91 b;
 
-    public t81(int i, f6c f6cVar, Context context, boolean z) {
-        super(i, f6cVar, context, z);
-        this.k1 = (byte) 2;
+    public t81(g91 g91Var) {
+        this.b = g91Var;
     }
 
     @Override
-    public final boolean A() {
-        switch (this.k1) {
-            case 0:
-                return false;
-            default:
-                return super.A();
-        }
-    }
-
-    @Override
-    public final void k0() {
-        switch (this.k1) {
-            case 2:
-                super.k0();
-                try {
-                    int u0 = j6c.u0(j6c.b5, this.K0);
-                    if (this.I0 != u0) {
-                        E(u0);
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    return;
+    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        nua nuaVar;
+        bi9 listView = this.b.getListView();
+        int i2 = 0;
+        while (true) {
+            if (i2 < listView.getChildCount()) {
+                View childAt = listView.getChildAt(i2);
+                if (RecyclerView.U(childAt) == i && (childAt instanceof nua)) {
+                    nuaVar = (nua) childAt;
+                    break;
                 }
-            default:
-                super.k0();
-                return;
+                i2++;
+            } else {
+                nuaVar = null;
+                break;
+            }
         }
-    }
-
-    public t81(byte b, Context context, boolean z) {
-        super(context, z);
-        this.k1 = b;
+        if (nuaVar == null) {
+            return null;
+        }
+        int[] iArr = new int[2];
+        nuaVar.getLocationInWindow(iArr);
+        rn8 rn8Var = new rn8();
+        rn8Var.b = iArr[0];
+        rn8Var.c = iArr[1];
+        rn8Var.d = this.a;
+        ImageReceiver imageReceiver = nuaVar.c;
+        rn8Var.a = imageReceiver;
+        rn8Var.e = imageReceiver.o();
+        rn8Var.k = nuaVar.getScaleX();
+        return rn8Var;
     }
 }

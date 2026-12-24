@@ -1,43 +1,47 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Message;
-import android.util.Log;
-public final class ssd extends yo9 {
-    public final Context a;
-    public final ua5 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ssd extends c4 {
+    public static final Parcelable.Creator<ssd> CREATOR = new psd((byte) 3);
+    public final float a;
+    public final float b;
+    public final float c;
 
-    public ssd(defpackage.ua5 r2, android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ssd.<init>(ua5, android.content.Context):void");
+    public ssd(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ssd)) {
+            return false;
+        }
+        ssd ssdVar = (ssd) obj;
+        if (this.a == ssdVar.a && this.b == ssdVar.b && this.c == ssdVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        PendingIntent activity;
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
-        }
-        int i2 = va5.a;
-        ua5 ua5Var = this.b;
-        Context context = this.a;
-        int c = ua5Var.c(context, i2);
-        int i3 = ob5.e;
-        if (c != 1 && c != 2 && c != 3 && c != 9) {
-            return;
-        }
-        Intent a = ua5Var.a(c, context, "n");
-        if (a == null) {
-            activity = null;
-        } else {
-            activity = PendingIntent.getActivity(context, 0, a, 201326592);
-        }
-        ua5Var.g(context, c, activity);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeFloat(this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeFloat(this.b);
+        ucf.q(parcel, 4, 4);
+        parcel.writeFloat(this.c);
+        ucf.s(parcel, r);
     }
 }

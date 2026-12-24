@@ -1,102 +1,89 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.util.SparseIntArray;
-public final class eha extends t44 {
-    public final int j0;
-    public final iia k0;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class eha implements Runnable {
+    public final zfa E;
+    public final long F;
+    public final long G;
+    public final long H;
+    public final te7 I;
+    public final boolean J;
+    public final Object K;
+    public final Object L;
+    public final Object M;
+    public final Object N;
+    public final Object O;
+    public final byte a = 1;
+    public final String b;
+    public final long c;
+    public final int d;
+    public final k5 e;
+    public final fc7 f;
+    public final boolean h;
+    public final fc7 n;
+    public final fc7 r;
+    public final boolean s;
+    public final int w;
+    public final TL_stories.StoryItem x;
+    public final ov1 y;
 
-    public eha(iia iiaVar, Context context, f6c f6cVar, boolean z, boolean z2, int i, ay9 ay9Var, int i2, int i3) {
-        super(context, f6cVar, z, z2, false, true, i, ay9Var, i2, false);
-        this.k0 = iiaVar;
-        this.j0 = i3;
+    public eha(int i, int i2, long j, long j2, long j3, long j4, k5 k5Var, ov1 ov1Var, fc7 fc7Var, fc7 fc7Var2, fc7 fc7Var3, te7 te7Var, zfa zfaVar, fsc fscVar, CharSequence charSequence, String str, String str2, ArrayList arrayList, TLRPC.Photo photo, TL_stories.StoryItem storyItem, boolean z, boolean z2, boolean z3) {
+        this.K = fscVar;
+        this.b = str;
+        this.c = j;
+        this.d = i;
+        this.e = k5Var;
+        this.L = str2;
+        this.M = photo;
+        this.N = charSequence;
+        this.f = fc7Var;
+        this.h = z;
+        this.n = fc7Var2;
+        this.r = fc7Var3;
+        this.O = arrayList;
+        this.s = z2;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = ov1Var;
+        this.E = zfaVar;
+        this.F = j2;
+        this.G = j3;
+        this.H = j4;
+        this.I = te7Var;
+        this.J = z3;
     }
 
     @Override
-    public final ColorFilter getEmojiColorFilter() {
-        return this.k0.o1;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eha.run():void");
     }
 
-    @Override
-    public final boolean h(int i) {
-        int i2;
-        int i3;
-        xha xhaVar;
-        int i4;
-        int i5;
-        iia iiaVar = this.k0;
-        SparseIntArray sparseIntArray = iiaVar.B0;
-        int i6 = 0;
-        if (iiaVar.B1) {
-            return false;
-        }
-        int i7 = this.j0;
-        if (i7 == 4 && i == 0) {
-            iiaVar.U = !iiaVar.U;
-            iiaVar.h0.setVisibility(8);
-            t44 t44Var = iiaVar.g0[iiaVar.U ? 1 : 0];
-            iiaVar.h0 = t44Var;
-            t44Var.setVisibility(0);
-            q44 q44Var = iiaVar.h0.x;
-            Context context = getContext();
-            if (iiaVar.U) {
-                i4 = 2131232141;
-            } else {
-                i4 = 2131232140;
-            }
-            q44Var.setDrawable(context.getDrawable(i4));
-            q44 q44Var2 = iiaVar.h0.x;
-            if (iiaVar.U) {
-                i5 = 2131754751;
-            } else {
-                i5 = 2131751155;
-            }
-            q44Var2.setContentDescription(on6.M0(i5, null));
-            iiaVar.A(true, false, false);
-            iiaVar.v0.g1(0, 0);
-            return true;
-        }
-        q44 q44Var3 = this.H;
-        if (q44Var3 != null && this.e0) {
-            i2 = 1;
-        } else {
-            i2 = 0;
-        }
-        int i8 = i2 + 1;
-        if (q44Var3 != null && this.e0 && i == 1) {
-            i3 = iiaVar.n;
-        } else {
-            if ((i7 != 4 || i != 0) && i > 0) {
-                int i9 = i - i8;
-                if (sparseIntArray.indexOfKey(i9) >= 0) {
-                    i3 = sparseIntArray.get(i9);
-                }
-            }
-            i3 = 0;
-        }
-        if (i7 == 6) {
-            i6 = 7;
-        }
-        iiaVar.t(i3, cm.M(i6 - 2));
-        iiaVar.h0.j(i, true);
-        iiaVar.l0.N1 = true;
-        iiaVar.u(null, true, true);
-        zga zgaVar = iiaVar.j0;
-        if (zgaVar != null && (xhaVar = zgaVar.n) != null) {
-            xhaVar.P1(null);
-        }
-        return true;
-    }
-
-    @Override
-    public final void i(q44 q44Var) {
-        ValueAnimator valueAnimator = this.k0.Z1;
-        if (valueAnimator != null && !valueAnimator.isRunning()) {
-            return;
-        }
-        q44Var.setScaleX(0.0f);
-        q44Var.setScaleY(0.0f);
+    public eha(fc7 fc7Var, TLRPC.TL_inputPollAnswer tL_inputPollAnswer, k5 k5Var, TLRPC.TL_document tL_document, String str, HashMap hashMap, oia oiaVar, long j, fc7 fc7Var2, fc7 fc7Var3, boolean z, int i, int i2, TL_stories.StoryItem storyItem, ov1 ov1Var, zfa zfaVar, boolean z2, long j2, boolean z3, long j3, long j4, te7 te7Var, xs8 xs8Var) {
+        this.f = fc7Var;
+        this.K = tL_inputPollAnswer;
+        this.e = k5Var;
+        this.L = tL_document;
+        this.b = str;
+        this.M = hashMap;
+        this.N = oiaVar;
+        this.c = j;
+        this.n = fc7Var2;
+        this.r = fc7Var3;
+        this.h = z;
+        this.d = i;
+        this.w = i2;
+        this.x = storyItem;
+        this.y = ov1Var;
+        this.E = zfaVar;
+        this.s = z2;
+        this.F = j2;
+        this.J = z3;
+        this.G = j3;
+        this.H = j4;
+        this.I = te7Var;
+        this.O = xs8Var;
     }
 }

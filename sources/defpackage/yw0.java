@@ -1,85 +1,48 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.webkit.PermissionRequest;
-import java.util.Arrays;
-public final class yw0 implements lx2 {
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+public final class yw0 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final by0 b;
+    public final int c;
+    public final int d;
 
-    public yw0(Object obj, Object obj2, Object obj3, byte b) {
+    public yw0(by0 by0Var, int i, int i2, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = by0Var;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void accept(Object obj) {
-        int b;
-        byte b2 = this.a;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        switch (b2) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        by0 by0Var = this.b;
+        switch (b) {
             case 0:
-                fx0 fx0Var = (fx0) obj4;
-                PermissionRequest permissionRequest = (PermissionRequest) obj3;
-                String[] strArr = (String[]) obj2;
-                Boolean bool = (Boolean) obj;
-                if (fx0Var.a != null) {
-                    fx0Var.a = null;
-                    if (bool.booleanValue()) {
-                        yw0 yw0Var = new yw0(fx0Var, permissionRequest, strArr, (byte) 1);
-                        boolean z = nx0.U0;
-                        fx0Var.e.U.R(new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, yw0Var);
-                        return;
+                Paint paint = by0Var.R;
+                paint.setColor(fp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                by0Var.F();
+                by0Var.f.invalidate();
+                zw zwVar = by0Var.Z0;
+                if (zwVar != null) {
+                    if (bm.B(paint.getColor()) <= 0.721f) {
+                        z = true;
+                    } else {
+                        z = false;
                     }
-                    permissionRequest.deny();
-                    return;
+                    zwVar.b(z, false);
+                    by0Var.Z0.setBackgroundColor(paint.getColor());
                 }
-                return;
-            case 1:
-                fx0 fx0Var2 = (fx0) obj4;
-                PermissionRequest permissionRequest2 = (PermissionRequest) obj3;
-                String[] strArr2 = (String[]) obj2;
-                if (((Boolean) obj).booleanValue()) {
-                    permissionRequest2.grant(new String[]{strArr2[0], strArr2[1]});
-                    fx0Var2.e.U.a0 = true;
-                    return;
-                }
-                permissionRequest2.deny();
+                by0Var.K();
                 return;
             default:
-                Path path = (Path) obj3;
-                float[] fArr = (float[]) obj2;
-                Canvas canvas = (Canvas) obj;
-                f19 f19Var = ((i19) obj4).e;
-                View pressedChildView = f19Var.getPressedChildView();
-                if (pressedChildView == null) {
-                    b = -1;
-                } else {
-                    b = f19Var.W(pressedChildView).b();
-                }
-                path.rewind();
-                Rect selectorRect = f19Var.getSelectorRect();
-                RectF rectF = cm.P;
-                rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
-                Arrays.fill(fArr, 0.0f);
-                if (b == 0) {
-                    Arrays.fill(fArr, 0, 4, cm.M(12.0f));
-                }
-                if (b == f19Var.getAdapter().b() - 1) {
-                    Arrays.fill(fArr, 4, 8, cm.M(12.0f));
-                }
-                path.addRoundRect(rectF, fArr, Path.Direction.CW);
-                canvas.clipPath(path);
+                by0Var.T = fp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                by0Var.i();
                 return;
         }
     }

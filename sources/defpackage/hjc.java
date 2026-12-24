@@ -1,61 +1,227 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.lang.ref.WeakReference;
 import java.util.concurrent.Callable;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class hjc implements Callable {
-    public final byte a;
-    public final Object b;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
+public final class hjc extends AtomicReference implements Runnable {
+    public static final pw d = new pw((byte) 8);
+    public static final pw e = new pw((byte) 8);
+    public static final pw f = new pw((byte) 16);
+    public static final pw h = new pw((byte) 16);
+    public final byte a = 1;
+    public final Callable b;
     public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
 
-    public hjc(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.g = obj6;
+    public hjc(gwf gwfVar, Callable callable) {
+        this.c = gwfVar;
+        callable.getClass();
+        this.b = callable;
+    }
+
+    public final void a(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        qy5 qy5Var = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof qy5;
+            pw pwVar = e;
+            if (!z2) {
+                if (runnable != pwVar) {
+                    break;
+                }
+            } else {
+                qy5Var = (qy5) runnable;
+            }
+            i++;
+            if (i > 1000) {
+                if (runnable == pwVar || compareAndSet(runnable, pwVar)) {
+                    if (!Thread.interrupted() && !z) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    LockSupport.park(qy5Var);
+                }
+            } else {
+                Thread.yield();
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
+        }
+    }
+
+    public final void b(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        lvf lvfVar = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof lvf;
+            pw pwVar = h;
+            if (!z2) {
+                if (runnable != pwVar) {
+                    break;
+                }
+            } else {
+                lvfVar = (lvf) runnable;
+            }
+            i++;
+            if (i > 1000) {
+                if (runnable == pwVar || compareAndSet(runnable, pwVar)) {
+                    if (!Thread.interrupted() && !z) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    LockSupport.park(lvfVar);
+                }
+            } else {
+                Thread.yield();
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
+        }
     }
 
     @Override
-    public final Object call() {
-        gjc gjcVar;
-        Void lambda$emulateSendNFT$23;
-        switch (this.a) {
+    public final void run() {
+        Object call;
+        byte b = this.a;
+        Callable callable = this.b;
+        Object obj = null;
+        Object obj2 = this.c;
+        switch (b) {
             case 0:
-                Context context = (Context) this.b;
-                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
-                ds7 ds7Var = (ds7) this.d;
-                aq4 aq4Var = (aq4) this.e;
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
-                jq4 jq4Var = (jq4) this.g;
-                synchronized (gjc.class) {
-                    WeakReference weakReference = gjc.d;
-                    if (weakReference != null) {
-                        gjcVar = (gjc) weakReference.get();
-                    } else {
-                        gjcVar = null;
+                ijc ijcVar = (ijc) obj2;
+                Thread currentThread = Thread.currentThread();
+                if (compareAndSet(null, currentThread)) {
+                    boolean isDone = ijcVar.isDone();
+                    pw pwVar = d;
+                    if (!isDone) {
+                        try {
+                            obj = callable.call();
+                        } catch (Throwable th) {
+                            try {
+                                if (th instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread, pwVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    ijcVar.m(th);
+                                    return;
+                                }
+                                return;
+                            } finally {
+                                if (!compareAndSet(currentThread, pwVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    ijcVar.l(null);
+                                }
+                            }
+                        }
                     }
-                    if (gjcVar == null) {
-                        gjc gjcVar2 = new gjc(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
-                        gjcVar2.b();
-                        gjc.d = new WeakReference(gjcVar2);
-                        gjcVar = gjcVar2;
+                    if (!isDone) {
+                        return;
                     }
+                    return;
                 }
-                return new ijc(ds7Var, gjcVar, new e29(aq4Var, firebaseMessaging, jq4Var), context, scheduledThreadPoolExecutor);
+                return;
             default:
-                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (rvc) this.g);
-                return lambda$emulateSendNFT$23;
+                gwf gwfVar = (gwf) obj2;
+                Thread currentThread2 = Thread.currentThread();
+                if (compareAndSet(null, currentThread2)) {
+                    boolean isDone2 = gwfVar.isDone();
+                    pw pwVar2 = f;
+                    if (!isDone2) {
+                        try {
+                            call = callable.call();
+                        } catch (Throwable th2) {
+                            try {
+                                if (th2 instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread2, pwVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (xuf.f.f(gwfVar, null, new quf(th2))) {
+                                    xuf.g(gwfVar);
+                                    return;
+                                }
+                                return;
+                            } catch (Throwable th3) {
+                                if (!compareAndSet(currentThread2, pwVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (xuf.f.f(gwfVar, null, xuf.h)) {
+                                    xuf.g(gwfVar);
+                                }
+                                throw th3;
+                            }
+                        }
+                    } else {
+                        call = null;
+                    }
+                    if (!compareAndSet(currentThread2, pwVar2)) {
+                        b(currentThread2);
+                    }
+                    if (!isDone2) {
+                        if (call == null) {
+                            call = xuf.h;
+                        }
+                        if (xuf.f.f(gwfVar, null, call)) {
+                            xuf.g(gwfVar);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
+    }
+
+    @Override
+    public final String toString() {
+        byte b = this.a;
+        Callable callable = this.b;
+        String str = "running=[NOT STARTED YET]";
+        switch (b) {
+            case 0:
+                Runnable runnable = (Runnable) get();
+                if (runnable == d) {
+                    str = "running=[DONE]";
+                } else if (runnable instanceof qy5) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable instanceof Thread) {
+                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
+                }
+                StringBuilder m = o40.m(str, ", ");
+                m.append(callable.toString());
+                return m.toString();
+            default:
+                Runnable runnable2 = (Runnable) get();
+                if (runnable2 == f) {
+                    str = "running=[DONE]";
+                } else if (runnable2 instanceof lvf) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable2 instanceof Thread) {
+                    str = ho4.x("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
+                }
+                return ho4.x(str, ", ", callable.toString());
+        }
+    }
+
+    public hjc(ijc ijcVar, Callable callable) {
+        this.c = ijcVar;
+        callable.getClass();
+        this.b = callable;
     }
 }

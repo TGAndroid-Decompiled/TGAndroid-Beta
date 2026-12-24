@@ -1,5 +1,9 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ki9 extends li9 implements Serializable {
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public class ki9 {
+    public EdgeEffect a(RecyclerView recyclerView, int i) {
+        return new EdgeEffect(recyclerView.getContext());
+    }
 }

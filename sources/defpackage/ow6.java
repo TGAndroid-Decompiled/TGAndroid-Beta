@@ -1,18 +1,19 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class ow6 {
-    public int a;
-    public int b;
-    public long c;
-    public volatile String g;
-    public boolean e = true;
-    public final CountDownLatch f = new CountDownLatch(1);
-    public int d = 32768;
-
-    public ow6(int i) {
-        this.b = i;
-        this.a = i;
-        this.c = i << 15;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class ow6 extends Binder implements dr5 {
+    public static dr5 a(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
+        if (queryLocalInterface != null && (queryLocalInterface instanceof dr5)) {
+            return (dr5) queryLocalInterface;
+        }
+        ?? obj = new Object();
+        obj.a = iBinder;
+        return obj;
     }
 }

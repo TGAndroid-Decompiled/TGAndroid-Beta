@@ -1,6 +1,8 @@
 package defpackage;
 public abstract class y8f {
-    public static final java.io.Serializable a(defpackage.du4 r4, defpackage.eu4 r5, defpackage.v03 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y8f.a(du4, eu4, v03):java.io.Serializable");
+    public static long a(long j) {
+        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
+        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
+        return j3 ^ (j3 >>> 33);
     }
 }

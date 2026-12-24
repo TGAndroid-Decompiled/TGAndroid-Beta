@@ -1,13 +1,10 @@
 package defpackage;
+public final class br0 {
+    public final long a;
+    public final int b;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class br0 extends LinearLayout {
-    public TextView a;
-    public ac b;
-    public String c;
-
-    public String getCommand() {
-        return this.c;
+    public br0(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 }

@@ -1,82 +1,91 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class cu0 implements en1 {
-    @Override
-    public final e B() {
-        return null;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class cu0 extends EditTextBoldCursor {
+    public final byte N1;
+
+    public cu0(y6a y6aVar, Context context) {
+        super(context);
+        this.N1 = (byte) 5;
     }
 
     @Override
-    public final long a() {
-        return 0L;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 4:
+                return false;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 
     @Override
-    public final long c() {
-        return 0L;
+    public final void onDetachedFromWindow() {
+        switch (this.N1) {
+            case 0:
+                super.onDetachedFromWindow();
+                bm.x1(this);
+                return;
+            case 1:
+                super.onDetachedFromWindow();
+                bm.x1(this);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
     }
 
     @Override
-    public final boolean e1(hn1 hn1Var, float f, float f2) {
-        return false;
+    public final void onMeasure(int i, int i2) {
+        switch (this.N1) {
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(64.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 
     @Override
-    public final boolean i() {
-        return true;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 2:
+                if (!isEnabled()) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            case 3:
+            case 4:
+            default:
+                return super.onTouchEvent(motionEvent);
+            case 5:
+                if (!isEnabled()) {
+                    return false;
+                }
+                motionEvent.getAction();
+                return super.onTouchEvent(motionEvent);
+            case 6:
+                if (motionEvent.getAction() == 0 && !bm.I3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                return super.onTouchEvent(motionEvent);
+            case 7:
+                if (motionEvent.getAction() == 0 && !bm.I3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                return super.onTouchEvent(motionEvent);
+        }
     }
 
-    @Override
-    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void F0(hn1 hn1Var) {
-    }
-
-    @Override
-    public final void N0(hn1 hn1Var) {
-    }
-
-    @Override
-    public final void l(hn1 hn1Var) {
-    }
-
-    @Override
-    public final void q(hn1 hn1Var) {
-    }
-
-    @Override
-    public final void r0(long j) {
-    }
-
-    @Override
-    public final void w0(hn1 hn1Var) {
-    }
-
-    @Override
-    public final void L(hn1 hn1Var, int i) {
-    }
-
-    @Override
-    public final void n(hn1 hn1Var, String str) {
-    }
-
-    @Override
-    public final void V0(yc2 yc2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void c1(hn1 hn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void o(hn1 hn1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void F(hn1 hn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public cu0(Context context, byte b) {
+        super(context);
+        this.N1 = b;
     }
 }

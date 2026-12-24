@@ -1,30 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class d2f extends c4 {
-    public static final Parcelable.Creator<d2f> CREATOR = new roe((byte) 29);
-    public final String a;
-    public final String b;
-    public final float c;
-    public final int d;
-
-    public d2f(float f, int i, String str, String str2) {
-        this.b = str2;
-        this.c = f;
-        this.a = str;
-        this.d = i;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.Locale;
+public abstract class d2f {
+    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
+        float f = i;
+        if (motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= linearLayout.getWidth() - i && motionEvent.getY() <= linearLayout.getHeight() - i) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.b);
-        hkf.q(parcel, 3, 4);
-        parcel.writeFloat(this.c);
-        hkf.l(parcel, 4, this.a);
-        hkf.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        hkf.s(parcel, r);
+    public static boolean b(String str, String str2) {
+        String lowerCase;
+        if (!TextUtils.isEmpty(str2)) {
+            if (str != null) {
+                Locale locale = Locale.ROOT;
+                String lowerCase2 = str.toLowerCase(locale);
+                if (str2 == null) {
+                    lowerCase = "";
+                } else {
+                    lowerCase = str2.toLowerCase(locale);
+                }
+                String trim = lowerCase.trim();
+                if (!trim.isEmpty()) {
+                    for (int i = 0; i < lowerCase2.length(); i++) {
+                        if ((i == 0 || Character.isWhitespace(lowerCase2.charAt(i - 1))) && lowerCase2.startsWith(trim, i)) {
+                            return true;
+                        }
+                    }
+                } else {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

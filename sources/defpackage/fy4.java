@@ -1,33 +1,44 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class fy4 implements Parcelable {
-    public static final Parcelable.Creator<fy4> CREATOR = new g51((byte) 19);
-    public ArrayList a;
-    public ArrayList b;
-    public ff0[] c;
-    public int d;
-    public String e;
-    public ArrayList f;
-    public ArrayList h;
-    public ArrayList n;
+import android.content.Context;
+import android.view.View;
+public final class fy4 extends mf0 {
+    public final byte H;
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public fy4(Context context, byte b) {
+        super(context);
+        this.H = b;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStringList(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeTypedArray(this.c, i);
-        parcel.writeInt(this.d);
-        parcel.writeString(this.e);
-        parcel.writeStringList(this.f);
-        parcel.writeTypedList(this.h);
-        parcel.writeTypedList(this.n);
+    public final void onMeasure(int i, int i2) {
+        switch (this.H) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                setMeasuredDimension(size, size);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        int i;
+        switch (this.H) {
+            case 1:
+                super.setAlpha(f);
+                if (f > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 4;
+                }
+                setVisibility(i);
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
     }
 }

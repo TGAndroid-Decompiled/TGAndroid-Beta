@@ -1,44 +1,55 @@
 package defpackage;
-public final class qod {
-    public static final qod a;
-    public static final qod b;
-    public static final qod c;
-    public static final qod d;
-    public static final qod e;
-    public static final qod f;
-    public static final qod h;
-    public static final qod n;
-    public static final qod r;
-    public static final qod[] s;
 
-    static {
-        ?? r0 = new Enum("INT", 0);
-        a = r0;
-        ?? r1 = new Enum("LONG", 1);
-        b = r1;
-        ?? r3 = new Enum("FLOAT", 2);
-        c = r3;
-        ?? r5 = new Enum("DOUBLE", 3);
-        d = r5;
-        ?? r7 = new Enum("BOOLEAN", 4);
-        e = r7;
-        ?? r9 = new Enum("STRING", 5);
-        f = r9;
-        q71 q71Var = q71.c;
-        ?? r11 = new Enum("BYTE_STRING", 6);
-        h = r11;
-        ?? r13 = new Enum("ENUM", 7);
-        n = r13;
-        ?? r15 = new Enum("MESSAGE", 8);
-        r = r15;
-        s = new qod[]{r0, r1, r3, r5, r7, r9, r11, r13, r15};
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class qod extends hid {
+    public final byte b;
+    public final TaskCompletionSource c;
+
+    public qod(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public static qod valueOf(String str) {
-        return (qod) Enum.valueOf(qod.class, str);
+    @Override
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                nef.a(status, Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
+        }
     }
 
-    public static qod[] values() {
-        return (qod[]) s.clone();
+    @Override
+    public final void R(Status status, cc8 cc8Var) {
+        switch (this.b) {
+            case 0:
+                int i = w80.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (b) {
+                    taskCompletionSource.setResult(cc8Var);
+                    return;
+                } else {
+                    taskCompletionSource.setException(l5e.a(status));
+                    return;
+                }
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                nef.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
+        }
     }
 }

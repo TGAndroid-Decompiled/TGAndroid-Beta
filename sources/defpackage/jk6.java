@@ -1,162 +1,40 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class jk6 extends kfa {
-    public final byte d;
-    public final View e;
+import android.location.Location;
+import org.telegram.messenger.Utilities;
+public final class jk6 implements dw2 {
+    public final byte a;
+    public final qk6 b;
 
-    public jk6(View view, byte b) {
-        this.d = b;
-        this.e = view;
+    public jk6(qk6 qk6Var, byte b) {
+        this.a = b;
+        this.b = qk6Var;
     }
 
     @Override
-    public final boolean a() {
-        if (i() > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean b() {
-        if (i() < h()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void c(boolean z) {
-        int i;
-        int max;
-        switch (this.d) {
+    public final void accept(Object obj) {
+        byte b = this.a;
+        qk6 qk6Var = this.b;
+        switch (b) {
             case 0:
-                i = 5;
-                break;
-            default:
-                i = 1;
-                break;
-        }
-        if (z) {
-            i *= -1;
-        }
-        int min = Math.min(h(), Math.max(0, i() + i));
-        switch (this.d) {
-            case 0:
-                nfa nfaVar = ((lk6) this.e).h;
-                float f = min / 100.0f;
-                nfaVar.y.n(true, f);
-                nfaVar.setProgress(f);
+                qk6Var.m((Location) obj);
                 return;
-            case 1:
-                if (((rs8) this.e).s.j8 > 0 && (max = Math.max(0, Math.min(((rs8) this.e).s.j8 - 1, min))) != ((rs8) this.e).s.i8) {
-                    rs8 rs8Var = (rs8) this.e;
-                    rs8Var.r = rs8Var.s.i8;
-                    ((rs8) this.e).s.i8 = max;
-                    ((rs8) this.e).s.N();
-                    ((rs8) this.e).invalidate();
-                    int i2 = ((rs8) this.e).s.i8;
-                    rs8 rs8Var2 = (rs8) this.e;
-                    if (i2 != rs8Var2.r) {
-                        rs8Var2.s.x1(1);
+            default:
+                Integer num = (Integer) obj;
+                qk6Var.getClass();
+                int intValue = num.intValue();
+                if (intValue != 0) {
+                    if (intValue != 1) {
+                        if (intValue == 2) {
+                            Utilities.d.b(new hk6(qk6Var, (byte) 3));
+                            return;
+                        }
                         return;
                     }
+                    Utilities.d.b(new kk6(qk6Var, num, (byte) 0));
                     return;
                 }
-                return;
-            default:
-                ((o4b) this.e).setOption(min);
-                return;
-        }
-    }
-
-    @Override
-    public final CharSequence d() {
-        switch (this.d) {
-            case 1:
-                StringBuilder sb = new StringBuilder(on6.M0(2131754730, "AccDescrVideoQuality"));
-                if (((rs8) this.e).s.j8 > 0) {
-                    sb.append(", ");
-                    sb.append(((rs8) this.e).s.i8 + 1);
-                    sb.append(" / ");
-                    sb.append(((rs8) this.e).s.j8);
-                }
-                sb.append(", ");
-                sb.append(((rs8) this.e).h);
-                sb.append(" – ");
-                sb.append(((rs8) this.e).n);
-                return sb.toString();
-            case 2:
-                o4b o4bVar = (o4b) this.e;
-                int i = o4bVar.M;
-                String[] strArr = o4bVar.J;
-                if (i < strArr.length) {
-                    return strArr[i];
-                }
-                return null;
-            default:
-                return super.d();
-        }
-    }
-
-    @Override
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.d) {
-            case 0:
-                super.e(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setEnabled(true);
-                return;
-            default:
-                super.e(view, accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    public final int h() {
-        switch (this.d) {
-            case 0:
-                return 100;
-            case 1:
-                return Math.max(0, ((rs8) this.e).s.j8 - 1);
-            default:
-                return ((o4b) this.e).J.length - 1;
-        }
-    }
-
-    public final int i() {
-        switch (this.d) {
-            case 0:
-                return fk6.c();
-            case 1:
-                return ((rs8) this.e).s.i8;
-            default:
-                return ((o4b) this.e).M;
-        }
-    }
-
-    @Override
-    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
-        switch (this.d) {
-            case 0:
-                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                StringBuilder sb = new StringBuilder(on6.M0(2131748550, null));
-                sb.append(", ");
-                int c = fk6.c();
-                if (c <= 0) {
-                    sb.append(on6.M0(2131748558, null));
-                } else if (c >= 100) {
-                    sb.append(on6.M0(2131748557, null));
-                } else {
-                    sb.append(on6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
-                }
-                accessibilityEvent.setContentDescription(sb);
-                ((lk6) this.e).setContentDescription(sb);
-                return;
-            default:
-                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                Utilities.d.b(new ync((byte) 25, qk6Var, true));
                 return;
         }
     }

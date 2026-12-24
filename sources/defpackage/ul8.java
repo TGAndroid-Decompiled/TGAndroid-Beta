@@ -1,199 +1,304 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-public final class ul8 extends FrameLayout {
-    public final gd0 a;
-    public final zg0 b;
-    public final TextView[] c;
-    public gi9 d;
-    public final wl8 e;
-    public Paint f;
-    public float h;
-    public boolean n;
-    public boolean r;
-    public ValueAnimator s;
+import android.view.animation.DecelerateInterpolator;
+import org.telegram.ui.PhotoViewer;
+public final class ul8 {
+    public final View i;
+    public boolean p;
+    public final jp2 q;
+    public final zp8 r;
+    public final PhotoViewer s;
+    public final PhotoViewer t;
+    public long a = 0;
+    public float b = 0.0f;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public long e = 0;
+    public float f = 0.0f;
+    public final RectF g = new RectF();
+    public int h = -1;
+    public final int j = bm.M(64.0f);
+    public int k = -2;
+    public float l = 1.0f;
+    public final float[] m = new float[3];
+    public final float[] n = new float[3];
+    public float o = 1.0f;
 
-    public ul8(Context context, wl8 wl8Var) {
-        super(context);
-        this.c = new TextView[2];
-        this.e = wl8Var;
-        gd0 gd0Var = new gd0((byte) 8, context, this);
-        this.a = gd0Var;
-        gd0Var.setRoundRadius(cm.M(16.0f));
-        addView(gd0Var, zdf.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
-        setClipChildren(false);
-        zg0 zg0Var = new zg0(context, (byte) 3);
-        this.b = zg0Var;
-        zg0Var.setTextSize(14);
-        zg0Var.setTypeface(cm.o());
-        zg0Var.setMaxLines(1);
-        zg0Var.setEllipsizeByGradient(cm.M(4.0f));
-        zg0Var.setPivotX(0.0f);
-        v18.i(zg0Var);
-        addView(zg0Var, zdf.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
-        for (int i = 0; i < 2; i++) {
-            this.c[i] = new TextView(context);
-            this.c[i].setTextSize(1, 12.0f);
-            this.c[i].setMaxLines(1);
-            this.c[i].setSingleLine(true);
-            this.c[i].setEllipsize(TextUtils.TruncateAt.MIDDLE);
-            this.c[i].setTextColor(-1);
-            this.c[i].setPadding(cm.M(3.0f), 0, cm.M(3.0f), cm.M(1.0f));
-            addView(this.c[i], zdf.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
+    public ul8(PhotoViewer photoViewer, View view) {
+        this.t = photoViewer;
+        this.s = photoViewer;
+        if (PhotoViewer.i9 == null) {
+            PhotoViewer.i9 = new DecelerateInterpolator(1.5f);
+            Paint paint = new Paint(1);
+            PhotoViewer.j9 = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            PhotoViewer.j9.setStrokeCap(Paint.Cap.ROUND);
+            PhotoViewer.j9.setStrokeWidth(bm.M(3.0f));
+            PhotoViewer.j9.setColor(-1);
         }
-        this.b.setTextColor(-1);
+        this.i = view;
+        int i = 0;
+        while (true) {
+            float[] fArr = this.n;
+            if (i < fArr.length) {
+                this.m[i] = 1.0f;
+                fArr[i] = 1.0f;
+                i++;
+            } else {
+                a();
+                zp8 zp8Var = new zp8(28);
+                this.r = zp8Var;
+                zp8Var.h = 200.0f;
+                this.q = new jp2(photoViewer.E.getDrawable(2131231011).mutate(), zp8Var);
+                return;
+            }
+        }
     }
 
-    public final void a(float f, Canvas canvas, RectF rectF, boolean z) {
-        boolean z2;
-        float f2;
-        boolean z3;
-        float i;
-        unb unbVar;
-        wl8 wl8Var = this.e;
-        if ((wl8Var != null && wl8Var.b != null) || this.h != 0.0f) {
-            if (wl8Var != null && (unbVar = wl8Var.b) != null && !unbVar.M) {
-                this.h = 1.0f;
-                f2 = unbVar.h;
-                if (!this.n) {
-                    this.n = true;
+    public final void a() {
+        boolean z;
+        int i = 0;
+        while (true) {
+            float[] fArr = this.n;
+            if (i < fArr.length) {
+                if (fArr[i] != 1.0f) {
+                    z = false;
+                    break;
                 }
-                z2 = false;
+                i++;
             } else {
-                if (this.n) {
-                    this.n = false;
-                    if (this.d.f < 0.2f) {
-                        z3 = true;
+                z = true;
+                break;
+            }
+        }
+        if (z != this.p) {
+            this.p = z;
+            PhotoViewer photoViewer = this.t;
+            if (this == photoViewer.X0[0]) {
+                photoViewer.D2();
+            }
+        }
+    }
+
+    public final int b() {
+        int i;
+        int i2 = bm.q.y;
+        Drawable[] drawableArr = PhotoViewer.f9;
+        PhotoViewer photoViewer = this.s;
+        if (!photoViewer.s) {
+            i = bm.m;
+        } else {
+            i = 0;
+        }
+        int i3 = (int) ((((i2 + i) - ((int) (this.j * this.o))) / 2) + 0.0f);
+        if (photoViewer.d2 == 1) {
+            return i3 - bm.M(38.0f);
+        }
+        return i3;
+    }
+
+    public final void c(Canvas canvas) {
+        int i;
+        Drawable drawable;
+        float f = this.j;
+        int i2 = (int) (this.o * f);
+        int width = (this.s.f0.getWidth() - ((int) (f * this.o))) / 2;
+        int b = b();
+        float f2 = 1.0f;
+        int i3 = 0;
+        while (true) {
+            float[] fArr = this.m;
+            if (i3 >= fArr.length) {
+                break;
+            }
+            if (i3 == 2) {
+                f2 = bm.G.getInterpolation(fArr[i3]) * f2;
+            } else {
+                f2 *= fArr[i3];
+            }
+            i3++;
+        }
+        int i4 = this.k;
+        Drawable drawable2 = this.q;
+        if (i4 >= 0) {
+            Drawable[] drawableArr = PhotoViewer.f9;
+            if (i4 < drawableArr.length + 2) {
+                if (i4 < drawableArr.length) {
+                    drawable = drawableArr[i4];
+                } else {
+                    drawable = drawable2;
+                }
+                if (drawable != null) {
+                    drawable.setAlpha((int) (this.l * 255.0f * f2));
+                    drawable.setBounds(width, b, width + i2, b + i2);
+                    drawable.draw(canvas);
+                }
+            }
+        }
+        int i5 = this.h;
+        if (i5 >= 0) {
+            Drawable[] drawableArr2 = PhotoViewer.f9;
+            if (i5 < drawableArr2.length + 2) {
+                if (i5 < drawableArr2.length) {
+                    drawable2 = drawableArr2[i5];
+                }
+                if (drawable2 != null) {
+                    if (this.k != -2) {
+                        drawable2.setAlpha((int) ho4.f(1.0f, this.l, 255.0f, f2));
                     } else {
-                        z3 = false;
+                        drawable2.setAlpha((int) (f2 * 255.0f));
                     }
-                    this.r = z3;
+                    drawable2.setBounds(width, b, width + i2, b + i2);
+                    drawable2.draw(canvas);
                 }
-                if (!this.r) {
-                    this.h = Utilities.i(this.h - ((1000.0f / cm.r) / 300.0f), 1.0f, 0.0f);
-                }
-                z2 = true;
-                f2 = 1.0f;
-            }
-            gi9 gi9Var = this.d;
-            gd0 gd0Var = this.a;
-            if (gi9Var == null) {
-                gi9 gi9Var2 = new gi9(gd0Var);
-                this.d = gi9Var2;
-                gi9Var2.d(null, true, false);
-            }
-            this.d.q = 0;
-            ImageReceiver imageReceiver = gd0Var.getImageReceiver();
-            float e = le9.e(1.0f, this.h, cm.M(6.0f), cm.M(3.0f));
-            this.d.f((int) (rectF.left - e), (int) (rectF.top - e), (int) (rectF.right + e), (int) (rectF.bottom + e));
-            gi9 gi9Var3 = this.d;
-            if (z2) {
-                i = 1.0f;
-            } else {
-                i = Utilities.i(f2, 1.0f, 0.0f);
-            }
-            gi9Var3.e(true, i);
-            if (this.r && z2 && this.d.f >= 0.9f) {
-                this.h = Utilities.i(this.h - ((1000.0f / cm.r) / 300.0f), 1.0f, 0.0f);
-            }
-            if (z) {
-                if (f != 1.0f) {
-                    Paint t = mob.t(imageReceiver, false);
-                    t.setAlpha((int) (this.h * 255.0f));
-                    gi9 gi9Var4 = this.d;
-                    gi9Var4.r = t;
-                    gi9Var4.a(canvas);
-                }
-                if (this.f == null) {
-                    Paint paint = new Paint(1);
-                    this.f = paint;
-                    paint.setColor(-1);
-                    this.f.setStrokeWidth(cm.M(2.0f));
-                    this.f.setStyle(Paint.Style.STROKE);
-                    this.f.setStrokeCap(Paint.Cap.ROUND);
-                }
-                this.f.setAlpha((int) (255.0f * f * this.h));
-                gi9 gi9Var5 = this.d;
-                gi9Var5.r = this.f;
-                gi9Var5.a(canvas);
             }
         }
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.s = null;
-        }
-        TextView[] textViewArr = this.c;
-        if (z) {
-            textViewArr[1].setOnClickListener(null);
-            textViewArr[1].setText(textViewArr[0].getText());
-            textViewArr[1].setVisibility(0);
-            textViewArr[1].setAlpha(1.0f);
-            textViewArr[1].setTranslationY(0.0f);
-            textViewArr[0].setText(charSequence);
-            textViewArr[0].setVisibility(0);
-            textViewArr[0].setAlpha(0.0f);
-            textViewArr[0].setTranslationY(-cm.M(4.0f));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new yk6(this, (byte) 13));
-            this.s.addListener(new ra8(this, (byte) 7));
-            this.s.setInterpolator(i83.h);
-            this.s.setDuration(340L);
-            this.s.start();
+        int i6 = this.h;
+        if (i6 != 0 && i6 != 1 && (i = this.k) != 0 && i != 1) {
+            g(false);
             return;
         }
-        textViewArr[0].setVisibility(0);
-        textViewArr[0].setAlpha(1.0f);
-        textViewArr[0].setText(charSequence);
-        textViewArr[1].setVisibility(8);
-        textViewArr[1].setAlpha(0.0f);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!isEnabled()) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public void setOnSubtitleClick(View.OnClickListener onClickListener) {
-        boolean z;
-        w2a c0;
-        TextView[] textViewArr = this.c;
-        textViewArr[0].setOnClickListener(onClickListener);
-        TextView textView = textViewArr[0];
-        if (onClickListener != null) {
-            z = true;
+        int M = bm.M(4.0f);
+        if (this.k != -2) {
+            PhotoViewer.j9.setAlpha((int) (this.l * 255.0f * f2));
         } else {
-            z = false;
+            PhotoViewer.j9.setAlpha((int) (f2 * 255.0f));
         }
-        textView.setClickable(z);
-        TextView textView2 = textViewArr[0];
-        if (onClickListener == null) {
-            c0 = null;
-        } else {
-            c0 = j6c.c0(822083583, 7, -1);
-        }
-        textView2.setBackground(c0);
+        RectF rectF = this.g;
+        rectF.set(width + M, b + M, (width + i2) - M, (b + i2) - M);
+        canvas.drawArc(rectF, this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), false, PhotoViewer.j9);
+        g(true);
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        b(charSequence, false);
+    public final void d(int i, boolean z, boolean z2) {
+        int i2;
+        boolean z3;
+        int i3 = this.h;
+        if (i3 == i) {
+            return;
+        }
+        View view = this.i;
+        zp8 zp8Var = this.r;
+        if (zp8Var != null) {
+            if (z2 && (i3 == 3 || i3 == 4)) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            if (i == 3) {
+                zp8Var.a(false, z3);
+            } else if (i == 4) {
+                zp8Var.a(true, z3);
+            }
+            zp8Var.f = view;
+            zp8Var.invalidateSelf();
+        }
+        this.a = System.currentTimeMillis();
+        if (z && (i2 = this.h) != i) {
+            this.k = i2;
+            this.l = 1.0f;
+        } else {
+            this.k = -2;
+        }
+        this.h = i;
+        PhotoViewer photoViewer = this.t;
+        if (this == photoViewer.X0[0]) {
+            photoViewer.D2();
+        }
+        view.invalidate();
+    }
+
+    public final void e(int i, float f, boolean z) {
+        float[] fArr = this.n;
+        if (fArr[i] != f) {
+            fArr[i] = f;
+            if (!z) {
+                this.m[i] = f;
+            }
+            a();
+            this.i.invalidate();
+        }
+    }
+
+    public final void f(boolean z, float f) {
+        if (!z) {
+            this.f = f;
+            this.d = f;
+        } else {
+            this.d = this.f;
+        }
+        this.c = f;
+        this.e = 0L;
+        this.i.invalidate();
+    }
+
+    public final void g(boolean z) {
+        boolean z2;
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        if (j > 18) {
+            j = 18;
+        }
+        this.a = currentTimeMillis;
+        int i = 0;
+        if (z) {
+            if (this.f == 1.0f && this.c == 1.0f) {
+                z2 = false;
+            } else {
+                this.b = (((float) (360 * j)) / 3000.0f) + this.b;
+                float f = this.c - this.d;
+                if (Math.abs(f) > 0.0f) {
+                    long j2 = this.e + j;
+                    this.e = j2;
+                    if (j2 >= 300) {
+                        float f2 = this.c;
+                        this.f = f2;
+                        this.d = f2;
+                        this.e = 0L;
+                    } else {
+                        this.f = (PhotoViewer.i9.getInterpolation(((float) j2) / 300.0f) * f) + this.d;
+                    }
+                }
+                z2 = true;
+            }
+            float f3 = this.l;
+            if (f3 > 0.0f && this.k != -2) {
+                float f4 = f3 - (((float) j) / 200.0f);
+                this.l = f4;
+                if (f4 <= 0.0f) {
+                    this.l = 0.0f;
+                    this.k = -2;
+                }
+                z2 = true;
+            }
+        } else {
+            z2 = false;
+        }
+        while (true) {
+            float[] fArr = this.n;
+            if (i >= fArr.length) {
+                break;
+            }
+            float f5 = fArr[i];
+            float[] fArr2 = this.m;
+            float f6 = fArr2[i];
+            if (f5 > f6) {
+                fArr2[i] = j47.w((float) j, 200.0f, f6, 1.0f);
+            } else if (f5 < f6) {
+                fArr2[i] = xr1.w((float) j, 200.0f, f6, 0.0f);
+            } else {
+                i++;
+            }
+            z2 = true;
+            i++;
+        }
+        if (z2) {
+            this.i.postInvalidateOnAnimation();
+        }
     }
 }

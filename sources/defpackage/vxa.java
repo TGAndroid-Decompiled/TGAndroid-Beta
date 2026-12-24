@@ -1,34 +1,63 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class vxa implements bo5 {
-    public final m0b a;
+import java.util.ArrayList;
+public abstract class vxa extends li9 {
+    public boolean m;
+    public boolean n;
 
-    public vxa(m0b m0bVar) {
-        this.a = m0bVar;
+    public vxa() {
+        this.a = null;
+        this.b = new ArrayList();
+        this.c = (short) 120;
+        this.d = (short) 120;
+        this.e = (short) 250;
+        this.f = (short) 250;
+        this.g = (short) 250;
+        this.l = (short) 0;
+        this.m = true;
     }
 
     @Override
-    public final void a(co5 co5Var, long j) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", j);
-        bundle.putBoolean("just_created_chat", true);
-        co5Var.presentFragment(new zw1(bundle), true);
-        zya zyaVar = this.a.I;
-        e eVar = zyaVar.r.i1;
-        if (zyaVar.n != 0) {
-            eVar.getConnectionsManager().cancelRequest(zyaVar.n, true);
-            zyaVar.n = 0;
+    public boolean a(cj9 cj9Var, mb9 mb9Var, mb9 mb9Var2) {
+        int i;
+        int i2;
+        if (mb9Var != null && ((i = mb9Var.b) != (i2 = mb9Var2.b) || mb9Var.c != mb9Var2.c || this.n)) {
+            return r(cj9Var, mb9Var, i, mb9Var.c, i2, mb9Var2.c);
         }
-        zyaVar.d.clear();
-        zyaVar.e = false;
-        zyaVar.h = false;
-        zyaVar.E(0L);
-        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(zyaVar.F()));
-        if (X1 != null) {
-            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
+        p(cj9Var);
+        return true;
+    }
+
+    public abstract void p(cj9 cj9Var);
+
+    public abstract boolean q(cj9 cj9Var, cj9 cj9Var2, mb9 mb9Var, int i, int i2, int i3, int i4);
+
+    public abstract boolean r(cj9 cj9Var, mb9 mb9Var, int i, int i2, int i3, int i4);
+
+    public abstract void s(cj9 cj9Var, mb9 mb9Var);
+
+    public boolean t(cj9 cj9Var) {
+        if (this.m && !cj9Var.h()) {
+            return false;
         }
+        return true;
+    }
+
+    public final void u(cj9 cj9Var) {
+        w(cj9Var);
+        d(cj9Var);
+    }
+
+    public final void v(cj9 cj9Var) {
+        x(cj9Var);
+        d(cj9Var);
+    }
+
+    public abstract void y();
+
+    public void w(cj9 cj9Var) {
+    }
+
+    public void x(cj9 cj9Var) {
     }
 }

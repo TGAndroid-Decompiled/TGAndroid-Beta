@@ -1,39 +1,11 @@
 package defpackage;
-public final class gv3 implements uc9 {
-    public static final Object c = new Object();
-    public volatile uc9 a;
-    public volatile Object b;
 
-    public static uc9 a(uc9 uc9Var) {
-        if (uc9Var instanceof gv3) {
-            return uc9Var;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = uc9Var;
-        return obj;
-    }
-
-    @Override
-    public final Object mo4get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo4get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
-        }
-        return obj2;
+import androidx.car.app.model.DurationSpan;
+import j$.time.Duration;
+import j$.util.Objects;
+public abstract class gv3 {
+    public static DurationSpan a(Duration duration) {
+        Objects.requireNonNull(duration);
+        return new DurationSpan(duration.getSeconds());
     }
 }

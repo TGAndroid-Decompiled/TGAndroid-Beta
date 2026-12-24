@@ -1,8 +1,15 @@
 package defpackage;
 
-import java.io.Closeable;
-public interface hb3 extends Closeable {
-    long position();
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class hb3 extends MetricAffectingSpan {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    }
 
-    void m10position();
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    }
 }

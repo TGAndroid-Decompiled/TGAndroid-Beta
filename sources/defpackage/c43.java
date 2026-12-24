@@ -1,75 +1,41 @@
 package defpackage;
+public final class c43 implements Runnable {
+    public final byte a;
+    public final g43 b;
+    public final l33 c;
 
-import android.util.Log;
-import java.lang.Thread;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class c43 implements Thread.UncaughtExceptionHandler {
-    public final y2a a;
-    public final le1 b;
-    public final Thread.UncaughtExceptionHandler c;
-    public final v23 d;
-    public final AtomicBoolean e = new AtomicBoolean(false);
-
-    public c43(y2a y2aVar, le1 le1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, v23 v23Var) {
-        this.a = y2aVar;
-        this.b = le1Var;
-        this.c = uncaughtExceptionHandler;
-        this.d = v23Var;
-    }
-
-    public final boolean a(Thread thread, Throwable th) {
-        if (thread == null) {
-            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null thread", null);
-            return false;
-        } else if (th == null) {
-            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null throwable", null);
-            return false;
-        } else if (this.d.b()) {
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; native crash exists for session.", null);
-            }
-            return false;
-        } else {
-            return true;
-        }
+    public c43(g43 g43Var, l33 l33Var, byte b) {
+        this.a = b;
+        this.b = g43Var;
+        this.c = l33Var;
     }
 
     @Override
-    public final void uncaughtException(Thread thread, Throwable th) {
-        Thread.UncaughtExceptionHandler uncaughtExceptionHandler = this.c;
-        AtomicBoolean atomicBoolean = this.e;
-        atomicBoolean.set(true);
-        try {
-            try {
-                if (a(thread, th)) {
-                    this.a.Z(this.b, thread, th);
-                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Uncaught exception will not be recorded by Crashlytics.", null);
-                }
-            } catch (Exception e) {
-                ipf ipfVar = ipf.d;
-                if (ipfVar.C1(6)) {
-                    Log.e("FirebaseCrashlytics", "An error occurred in the uncaught exception handler", e);
-                }
-                if (uncaughtExceptionHandler != null) {
-                    ipfVar.F1("Completed exception processing. Invoking default exception handler.");
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        g43 g43Var = this.b;
+        switch (b) {
+            case 0:
+                w43 w43Var = g43Var.f;
+                if (w43Var != null) {
+                    w43Var.b(obj);
+                    return;
                 } else {
-                    ipfVar.F1("Completed exception processing, but no default exception handler.");
+                    ry5.e("callback");
+                    throw null;
                 }
-            }
-        } finally {
-            if (uncaughtExceptionHandler != null) {
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Completed exception processing. Invoking default exception handler.", null);
+            default:
+                w43 w43Var2 = g43Var.f;
+                if (w43Var2 != null) {
+                    if (obj == null) {
+                        obj = new k33("No provider data returned", (byte) 2);
+                    }
+                    w43Var2.b(obj);
+                    return;
                 }
-                uncaughtExceptionHandler.uncaughtException(thread, th);
-            } else {
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Completed exception processing, but no default exception handler.", null);
-                }
-                System.exit(1);
-            }
-            atomicBoolean.set(false);
+                ry5.e("callback");
+                throw null;
         }
     }
 }

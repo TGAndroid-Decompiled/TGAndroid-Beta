@@ -1,15 +1,25 @@
 package defpackage;
-public final class nt6 implements tvc {
-    public final byte a;
-    public final r18 b;
+public final class nt6 {
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-    public nt6(r18 r18Var, byte b) {
-        this.a = b;
-        this.b = r18Var;
-    }
-
-    @Override
-    public final void a(java.lang.Object r18, java.lang.Object r19, java.lang.Object r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nt6.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j != -1 && j != 0) {
+            up7 up7Var = (up7) this.d;
+            long j2 = j * up7Var.g;
+            int i2 = this.b;
+            if (i2 != -1 && (i = this.c) != -1) {
+                j2 -= i2 + i;
+            }
+            if (j2 > 0) {
+                return spc.Z(up7Var.d, j2 - 1);
+            }
+            return -9223372036854775807L;
+        }
+        return -9223372036854775807L;
     }
 }

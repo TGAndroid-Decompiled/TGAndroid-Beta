@@ -1,70 +1,268 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ea2 implements Runnable {
-    public final byte a;
-    public final ta2 b;
-    public final mm0 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
+public abstract class ea2 extends im1 {
+    public float A0;
+    public float B0;
+    public float C0;
+    public final RectF D0;
+    public q8 y0;
+    public float z0;
 
-    public ea2(ta2 ta2Var, mm0 mm0Var, byte b) {
-        this.a = b;
-        this.b = ta2Var;
-        this.c = mm0Var;
+    public ea2(k0c k0cVar, Context context, boolean z) {
+        super(k0cVar, context, z);
+        this.D0 = new RectF();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mm0 mm0Var = this.c;
-        ta2 ta2Var = this.b;
-        switch (b) {
-            case 0:
-                ky9 ky9Var = ta2Var.N;
-                View J1 = ky9Var.J1(mm0Var);
-                if (J1 instanceof bz9) {
-                    ((bz9) J1).g(mm0Var, ky9Var.getMapDelegate());
-                    return;
+    public void H(Canvas canvas) {
+        if (this.y0 == null) {
+            return;
+        }
+        k0();
+        canvas.save();
+        canvas.translate(this.z0, this.A0);
+        this.y0.b(canvas);
+        if (getDelegate() == null || getDelegate().i()) {
+            this.y0.e(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void I(Canvas canvas, Paint paint, boolean z) {
+        Paint paint2;
+        if (this.y0 == null) {
+            return;
+        }
+        k0();
+        q8 q8Var = this.y0;
+        RectF rectF = this.D0;
+        q8Var.d(rectF);
+        rectF.offset(this.z0, this.A0);
+        Paint paint3 = this.o0;
+        int alpha = paint3.getAlpha();
+        if (this.n0 > 0.0f && z) {
+            paint3.setAlpha((int) (getAlpha() * alpha));
+        }
+        q8 q8Var2 = this.y0;
+        if (this.n0 > 0.0f) {
+            paint2 = paint3;
+        } else {
+            paint2 = null;
+        }
+        q8Var2.k(canvas, rectF, paint, paint2);
+        paint3.setAlpha(alpha);
+    }
+
+    @Override
+    public final void J(Canvas canvas) {
+        if (this.y0 == null) {
+            return;
+        }
+        k0();
+        canvas.save();
+        canvas.translate(this.z0, this.A0);
+        this.y0.e(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public int Y() {
+        q8 q8Var = this.y0;
+        if (q8Var == null) {
+            return -1;
+        }
+        float f = q8Var.f(getTextBottom());
+        return this.y0.j() + ((int) (this.y0.getHeight() + f));
+    }
+
+    @Override
+    public boolean Z(MotionEvent motionEvent, boolean z) {
+        q8 q8Var;
+        if (!z && (q8Var = this.y0) != null) {
+            if (q8Var.g((this.J / 2.0f) + this.z0, this.A0 + getPaddingTop(), motionEvent)) {
+                if (motionEvent.getAction() == 0) {
+                    this.B0 = motionEvent.getX();
+                    this.C0 = motionEvent.getY();
+                    t();
+                    return true;
+                } else if (motionEvent.getAction() == 2) {
+                    float scaledTouchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
+                    if (Math.abs(motionEvent.getX() - this.B0) > scaledTouchSlop || Math.abs(motionEvent.getY() - this.C0) > scaledTouchSlop) {
+                        n();
+                        return true;
+                    }
+                    return true;
                 } else {
-                    ky9Var.k3.O(false);
+                    n();
+                    return true;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public void didReceivedNotification(int i, int i2, Object... objArr) {
+        fc7 messageObject;
+        if (i == xw7.P3) {
+            invalidate();
+        } else if (i != xw7.Z2 && i != xw7.L3 && i != xw7.a3) {
+            if (i == xw7.A0) {
+                if (Objects.equals(objArr[0], znc.h(getCurrentAccount()).c0) && (messageObject = getMessageObject()) != null) {
+                    d0(messageObject, true);
                     return;
                 }
-            case 1:
-                ta2Var.N.g5(mm0Var, 0);
                 return;
-            case 2:
-                ta2Var.N.g5(mm0Var, 1);
-                return;
-            case 3:
-                ta2Var.N.g5(mm0Var, 2);
-                return;
-            case 4:
-                ta2Var.N.g5(mm0Var, 3);
-                return;
-            case 5:
-                ta2Var.N.f5(mm0Var, new TL_iv.pageBlockParagraph());
-                return;
-            case 6:
-                ky9 ky9Var2 = ta2Var.N;
-                ArrayList arrayList = ky9.E4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                ky9Var2.e5(this.c, pageblockblockquote, 0, 0, false, false);
-                return;
-            case 7:
-                ky9 ky9Var3 = ta2Var.N;
-                ArrayList arrayList2 = ky9.E4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                ky9Var3.e5(this.c, pageblockpullquote, 0, 0, false, false);
-                return;
-            case 8:
-                ta2Var.N.f5(mm0Var, new TL_iv.pageBlockPreformatted());
-                return;
-            default:
-                ta2Var.N.f5(mm0Var, new TL_iv.pageBlockFooter());
-                return;
+            }
+            super.didReceivedNotification(i, i2, objArr);
+        } else {
+            fc7 messageObject2 = getMessageObject();
+            if (messageObject2 != null) {
+                d0(messageObject2, true);
+            }
         }
+    }
+
+    @Override
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override
+    public int getBoundsLeft() {
+        fc7 fc7Var;
+        if (this.y0 == null) {
+            return super.getBoundsLeft();
+        }
+        k0();
+        q8 q8Var = this.y0;
+        RectF rectF = this.D0;
+        q8Var.d(rectF);
+        int i = (int) (this.z0 + rectF.left);
+        int i2 = this.J / 2;
+        if (this.x.b != null && ((fc7Var = this.d0) == null || !fc7Var.k2)) {
+            i = Math.min(getPillLeft(), i);
+        }
+        return i2 + i;
+    }
+
+    @Override
+    public int getBoundsRight() {
+        fc7 fc7Var;
+        if (this.y0 == null) {
+            return super.getBoundsRight();
+        }
+        k0();
+        q8 q8Var = this.y0;
+        RectF rectF = this.D0;
+        q8Var.d(rectF);
+        int ceil = (int) Math.ceil(this.z0 + rectF.right);
+        int i = this.J / 2;
+        if (this.x.b != null && ((fc7Var = this.d0) == null || !fc7Var.k2)) {
+            ceil = Math.max(getPillRight(), ceil);
+        }
+        return i + ceil;
+    }
+
+    @Override
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override
+    public xb7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    public abstract q8 j0(fc7 fc7Var, boolean z);
+
+    public void k0() {
+        if (this.y0 != null) {
+            this.z0 = (getWidth() - this.y0.getWidth()) / 2.0f;
+            this.A0 = this.y0.f(getTextBottom());
+        }
+    }
+
+    @Override
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int currentAccount = getCurrentAccount();
+        xw7.f(currentAccount).b(this, xw7.Z2);
+        xw7.f(currentAccount).b(this, xw7.a3);
+        xw7.f(currentAccount).b(this, xw7.L3);
+        xw7.f(currentAccount).b(this, xw7.A0);
+        xw7.e().b(this, xw7.P3);
+        q8 q8Var = this.y0;
+        if (q8Var != null) {
+            q8Var.h();
+        }
+    }
+
+    @Override
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int currentAccount = getCurrentAccount();
+        xw7.f(currentAccount).n(this, xw7.Z2);
+        xw7.f(currentAccount).n(this, xw7.a3);
+        xw7.f(currentAccount).n(this, xw7.L3);
+        xw7.f(currentAccount).n(this, xw7.A0);
+        xw7.e().n(this, xw7.P3);
+        q8 q8Var = this.y0;
+        if (q8Var != null) {
+            q8Var.c();
+        }
+    }
+
+    public final void setCard(q8 q8Var) {
+        q8 q8Var2 = this.y0;
+        if (q8Var2 != q8Var) {
+            if (q8Var2 != null && this.p0) {
+                q8Var2.c();
+            }
+            this.y0 = q8Var;
+            if (q8Var != null && this.p0) {
+                q8Var.h();
+            }
+        }
+    }
+
+    @Override
+    public void u(fc7 fc7Var, boolean z, boolean z2) {
+        q8 q8Var;
+        if (z) {
+            q8Var = j0(fc7Var, z2);
+        } else {
+            q8Var = null;
+        }
+        setCard(q8Var);
+    }
+
+    @Override
+    public final boolean z() {
+        q8 q8Var = this.y0;
+        if (q8Var != null && q8Var.i()) {
+            return true;
+        }
+        return false;
     }
 }

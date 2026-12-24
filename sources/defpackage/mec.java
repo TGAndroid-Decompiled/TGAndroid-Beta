@@ -1,48 +1,24 @@
 package defpackage;
-public enum mec extends lfc {
-    public mec() {
-        super("CommentEnd", 48);
-    }
 
-    @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        lcc lccVar = vccVar.n;
-        char d = qm1Var.d();
-        kec kecVar = lfc.n0;
-        if (d != 0) {
-            if (d != '!') {
-                if (d != '-') {
-                    gdc gdcVar = lfc.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            vccVar.m(this);
-                            StringBuilder sb = lccVar.e;
-                            sb.append("--");
-                            sb.append(d);
-                            vccVar.c = kecVar;
-                            return;
-                        }
-                        vccVar.l(this);
-                        vccVar.i();
-                        vccVar.c = gdcVar;
-                        return;
-                    }
-                    vccVar.i();
-                    vccVar.c = gdcVar;
-                    return;
-                }
-                vccVar.m(this);
-                lccVar.e.append('-');
-                return;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class mec {
+    public static final int a = 0;
+
+    static {
+        if (Build.VERSION.SDK_INT < 29) {
+            try {
+                Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                Class cls = Long.TYPE;
+                Trace.class.getMethod("isTagEnabled", cls);
+                Class cls2 = Integer.TYPE;
+                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
+                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
+                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
+            } catch (Exception e) {
+                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
             }
-            vccVar.m(this);
-            vccVar.c = lfc.q0;
-            return;
         }
-        vccVar.m(this);
-        StringBuilder sb2 = lccVar.e;
-        sb2.append("--");
-        sb2.append((char) 65533);
-        vccVar.c = kecVar;
     }
 }

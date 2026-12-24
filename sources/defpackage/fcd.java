@@ -1,56 +1,187 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-public final class fcd extends mq2 {
-    public final hcd P;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class fcd implements Runnable {
+    public final byte a;
+    public final eb4 b;
 
-    public fcd(hcd hcdVar) {
-        super(2131232857, 0);
-        this.P = hcdVar;
+    public fcd(eb4 eb4Var, byte b) {
+        this.a = b;
+        this.b = eb4Var;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        hcd hcdVar = this.P;
-        FrameLayout.LayoutParams layoutParams = hcdVar.U;
-        if (!hcdVar.n0) {
-            this.x = 1.0f;
-            if (hcdVar.a) {
-                float max = Math.max(0.0f, Math.min(1.0f, hcdVar.b0));
-                int i6 = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
-                if (i6 == 0) {
-                    float intrinsicWidth = this.c.getIntrinsicWidth() * hcdVar.b;
-                    float f2 = hcdVar.b;
-                    float intrinsicHeight = this.c.getIntrinsicHeight() * f2;
-                    float f3 = (f2 * f) + layoutParams.leftMargin;
-                    float height = ((hcdVar.R.getHeight() / 2.0f) - (intrinsicHeight / 2.0f)) + layoutParams.topMargin;
-                    hcdVar.f.set(f3, height, intrinsicWidth + f3, intrinsicHeight + height);
-                }
-                if (max < 1.0f) {
-                    if (hcdVar.m0 == null) {
-                        hcdVar.m0 = new qcd(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                        hcdVar.m();
+    public final void run() {
+        byte b = this.a;
+        final eb4 eb4Var = this.b;
+        switch (b) {
+            case 0:
+                if (!eb4Var.c) {
+                    eb4Var.c = true;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    final ArrayList arrayList = new ArrayList();
+                    for (icd icdVar : ((HashMap) eb4Var.d).values()) {
+                        if (!TextUtils.isEmpty(icdVar.b) && currentTimeMillis - icdVar.a <= 604800000) {
+                            arrayList.add(0, icdVar);
+                            if (arrayList.size() >= 100) {
+                                Utilities.e.b(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        ArrayList arrayList2 = arrayList;
+                                        eb4 eb4Var2 = eb4Var;
+                                        switch (b2) {
+                                            case 0:
+                                                for (int i = 0; i < arrayList2.size(); i++) {
+                                                    icd icdVar2 = (icd) arrayList2.get(i);
+                                                    ((HashMap) eb4Var2.d).put(icdVar2.b, icdVar2);
+                                                }
+                                                eb4Var2.a = true;
+                                                eb4Var2.b = false;
+                                                return;
+                                            default:
+                                                File file = new File(uf4.B(4), "webmetacache.dat");
+                                                if (!file.exists()) {
+                                                    try {
+                                                        file.createNewFile();
+                                                    } catch (Exception e) {
+                                                        zf4.g(e, true);
+                                                        eb4Var2.c = false;
+                                                        return;
+                                                    }
+                                                }
+                                                hcd hcdVar = new hcd();
+                                                hcdVar.a.addAll(arrayList2);
+                                                SerializedData serializedData = new SerializedData(hcdVar.getObjectSize());
+                                                hcdVar.serializeToStream(serializedData);
+                                                try {
+                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                                    fileOutputStream.write(serializedData.toByteArray());
+                                                    fileOutputStream.close();
+                                                } catch (Exception e2) {
+                                                    zf4.g(e2, true);
+                                                }
+                                                bm.g3(new fcd(eb4Var2, (byte) 2));
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                            }
+                        }
                     }
-                    Drawable drawable = this.c;
-                    hcdVar.m0.setBounds(drawable.getBounds());
-                    qcd qcdVar = hcdVar.m0;
-                    qcdVar.i = hcdVar.k0.c;
-                    this.c = qcdVar;
-                    this.d = false;
-                    this.x = 1.0f - max;
-                    super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                    this.c = drawable;
-                    this.d = true;
-                }
-                this.x = max;
-                if (i6 == 0) {
+                    Utilities.e.b(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            ArrayList arrayList2 = arrayList;
+                            eb4 eb4Var2 = eb4Var;
+                            switch (b2) {
+                                case 0:
+                                    for (int i = 0; i < arrayList2.size(); i++) {
+                                        icd icdVar2 = (icd) arrayList2.get(i);
+                                        ((HashMap) eb4Var2.d).put(icdVar2.b, icdVar2);
+                                    }
+                                    eb4Var2.a = true;
+                                    eb4Var2.b = false;
+                                    return;
+                                default:
+                                    File file = new File(uf4.B(4), "webmetacache.dat");
+                                    if (!file.exists()) {
+                                        try {
+                                            file.createNewFile();
+                                        } catch (Exception e) {
+                                            zf4.g(e, true);
+                                            eb4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    hcd hcdVar = new hcd();
+                                    hcdVar.a.addAll(arrayList2);
+                                    SerializedData serializedData = new SerializedData(hcdVar.getObjectSize());
+                                    hcdVar.serializeToStream(serializedData);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                        fileOutputStream.write(serializedData.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e2) {
+                                        zf4.g(e2, true);
+                                    }
+                                    bm.g3(new fcd(eb4Var2, (byte) 2));
+                                    return;
+                            }
+                        }
+                    });
                     return;
                 }
-            }
-            super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                return;
+            case 1:
+                File file = new File(uf4.B(4), "webmetacache.dat");
+                if (!file.exists()) {
+                    eb4Var.a = true;
+                    return;
+                }
+                final ArrayList arrayList2 = new ArrayList();
+                try {
+                    SerializedData serializedData = new SerializedData(file);
+                    hcd hcdVar = new hcd();
+                    hcdVar.readParams(serializedData, true);
+                    arrayList2.addAll(hcdVar.a);
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                }
+                bm.g3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ArrayList arrayList22 = arrayList2;
+                        eb4 eb4Var2 = eb4Var;
+                        switch (b2) {
+                            case 0:
+                                for (int i = 0; i < arrayList22.size(); i++) {
+                                    icd icdVar2 = (icd) arrayList22.get(i);
+                                    ((HashMap) eb4Var2.d).put(icdVar2.b, icdVar2);
+                                }
+                                eb4Var2.a = true;
+                                eb4Var2.b = false;
+                                return;
+                            default:
+                                File file2 = new File(uf4.B(4), "webmetacache.dat");
+                                if (!file2.exists()) {
+                                    try {
+                                        file2.createNewFile();
+                                    } catch (Exception e2) {
+                                        zf4.g(e2, true);
+                                        eb4Var2.c = false;
+                                        return;
+                                    }
+                                }
+                                hcd hcdVar2 = new hcd();
+                                hcdVar2.a.addAll(arrayList22);
+                                SerializedData serializedData2 = new SerializedData(hcdVar2.getObjectSize());
+                                hcdVar2.serializeToStream(serializedData2);
+                                try {
+                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                                    fileOutputStream.write(serializedData2.toByteArray());
+                                    fileOutputStream.close();
+                                } catch (Exception e22) {
+                                    zf4.g(e22, true);
+                                }
+                                bm.g3(new fcd(eb4Var2, (byte) 2));
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                eb4Var.c = false;
+                return;
         }
     }
 }

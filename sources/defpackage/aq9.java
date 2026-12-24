@@ -1,23 +1,22 @@
 package defpackage;
+public interface aq9 {
+    void L1();
 
-import android.net.Uri;
-import java.net.URL;
-public final class aq9 {
-    public final ss a;
-    public final i13 b;
+    qyb O0();
 
-    public aq9(ss ssVar, i13 i13Var) {
-        ssVar.getClass();
-        i13Var.getClass();
-        this.a = ssVar;
-        this.b = i13Var;
-    }
+    void W0(CharSequence charSequence);
 
-    public final URL a() {
-        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
-        ss ssVar = this.a;
-        Uri.Builder appendPath2 = appendPath.appendPath(ssVar.a).appendPath("settings");
-        tk tkVar = ssVar.b;
-        return new URL(appendPath2.appendQueryParameter("build_version", tkVar.c).appendQueryParameter("display_version", tkVar.b).build().toString());
-    }
+    void d(wq9 wq9Var);
+
+    pyb f1();
+
+    vl0 l1();
+
+    boolean n1();
+
+    void s();
+
+    void s2();
+
+    void w1(int i, int i2);
 }

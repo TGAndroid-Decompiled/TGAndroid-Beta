@@ -1,96 +1,111 @@
 package defpackage;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
 import android.os.Build;
-public final class kc0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+public final class kc0 extends ry0 {
+    public final byte h1 = 1;
+    public e i1;
 
-    public kc0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str != null) {
-            this.b = i2;
-            this.c = j;
-            this.d = j2;
-            this.e = z;
-            this.f = i3;
-            if (str2 != null) {
-                if (str3 != null) {
-                    return;
-                }
-                ild.c("Null modelClass");
-                throw null;
-            }
-            ild.c("Null manufacturer");
-            throw null;
-        }
-        ild.c("Null model");
-        throw null;
+    public kc0(xc0 xc0Var, Activity activity) {
+        super(activity, true);
+        this.i1 = xc0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof kc0) {
-                kc0 kc0Var = (kc0) obj;
-                if (this.a == kc0Var.a) {
-                    String str = Build.MODEL;
-                    if (str.equals(str) && this.b == kc0Var.b && this.c == kc0Var.c && this.d == kc0Var.d && this.e == kc0Var.e && this.f == kc0Var.f) {
-                        String str2 = Build.MANUFACTURER;
-                        if (str2.equals(str2)) {
-                            String str3 = Build.PRODUCT;
-                            if (str3.equals(str3)) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
+    @Override
+    public final boolean A() {
+        switch (this.h1) {
+            case 1:
                 return false;
-            }
-            return false;
+            default:
+                return super.A();
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int i;
-        long j = this.c;
-        long j2 = this.d;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.e) {
-            i = 1231;
+    @Override
+    public final boolean B() {
+        switch (this.h1) {
+            case 1:
+                return false;
+            default:
+                return super.B();
+        }
+    }
+
+    @Override
+    public final void E() {
+        switch (this.h1) {
+            case 0:
+                super.E();
+                xc0 xc0Var = (xc0) this.i1;
+                bm.Z2(xc0Var.getParentActivity(), xc0Var.getClassGuid());
+                xc0Var.R = null;
+                return;
+            default:
+                super.E();
+                return;
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        switch (this.h1) {
+            case 0:
+                super.dismiss();
+                xc0 xc0Var = (xc0) this.i1;
+                xc0Var.J.H1(xc0Var.e0);
+                xc0Var.f = true;
+                xc0Var.fragmentView.invalidate();
+                xc0Var.e.animate().setListener(new h0(this, (byte) 17)).alpha(0.0f).setDuration(200L).start();
+                return;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                return;
+        }
+    }
+
+    public final void z0() {
+        boolean z;
+        Activity parentActivity = ((om3) this.i1).getParentActivity();
+        boolean z2 = false;
+        if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+            z = true;
         } else {
-            i = 1237;
+            z = false;
         }
-        return ((((((hashCode ^ i) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z2 = true;
+        }
+        if (z2 && z) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z2) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
-        sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return y40.k(sb, Build.PRODUCT, "}");
+    public kc0(Context context, boolean z) {
+        super(context, z);
     }
 }

@@ -1,55 +1,21 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.BackupAgent;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rk7 implements Runnable {
-    public final byte a;
-    public final TLObject b;
+import android.content.Context;
+import android.view.View;
+public final class rk7 extends xkc {
+    public static final int b = 0;
 
-    public rk7(TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = tLObject;
+    static {
+        xkc.h(new xkc());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
-                    TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
-                    if (tL_auth_loggedOut.future_auth_token != null) {
-                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
-                        int i = sharedPreferences.getInt("count", 0);
-                        SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
-                        tL_auth_loggedOut.serializeToStream(serializedData);
-                        sharedPreferences.edit().putString(le9.l(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
-                        BackupAgent.a();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (tLObject instanceof TLRPC.TL_help_passportConfig) {
-                    TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
-                    String str = tL_help_passportConfig.countries_langs.data;
-                    int i2 = tL_help_passportConfig.hash;
-                    hwa.f0 = null;
-                    hwa.e0 = str;
-                    hwa.g0 = i2;
-                    hwa.x();
-                    hwa.n();
-                    return;
-                }
-                hwa.n();
-                return;
-        }
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        ((sk7) view).a((mhb) ykcVar.H);
+    }
+
+    @Override
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new sk7(context, k0cVar);
     }
 }

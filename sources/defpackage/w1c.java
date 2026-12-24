@@ -1,34 +1,83 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class w1c extends ReplacementSpan {
-    public float a;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class w1c {
+    public final String a;
     public final String b;
-    public final int c;
-    public final Paint d;
 
-    public w1c(int i, Paint paint, String str) {
-        this.b = str;
-        this.c = i;
-        this.d = paint;
+    public w1c(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2 = (i3 + i5) / 2.0f;
-        paint.setColor(this.c);
-        float M = cm.M(19.0f) / 2.0f;
-        canvas.drawRoundRect(f, f2 - M, f + this.a + cm.M(11.33f), f2 + M, M, M, this.d);
-        canvas.drawText(this.b, cm.O(5.66f) + f, i5 - cm.M(6.0f), paint);
+    public static boolean a(w1c w1cVar, w1c w1cVar2) {
+        if (w1cVar == w1cVar2) {
+            return true;
+        }
+        if (w1cVar != null && w1cVar2 != null) {
+            return w1cVar.equals(w1cVar2);
+        }
+        return false;
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        float O = cm.O(11.33f);
-        float measureText = paint.measureText(this.b);
-        this.a = measureText;
-        return (int) (O + measureText);
+    public static w1c c(TLRPC.ChatTheme chatTheme) {
+        if (chatTheme instanceof TLRPC.TL_chatTheme) {
+            return new w1c(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
+        }
+        if (!(chatTheme instanceof TLRPC.TL_chatThemeUniqueGift)) {
+            return null;
+        }
+        return new w1c(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
+    }
+
+    public static w1c d(String str) {
+        return new w1c(str, null);
+    }
+
+    public final boolean b() {
+        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        String replace;
+        if (obj instanceof w1c) {
+            w1c w1cVar = (w1c) obj;
+            String str = null;
+            String str2 = this.a;
+            if (str2 == null) {
+                replace = null;
+            } else {
+                replace = str2.replace("️", "");
+            }
+            String str3 = w1cVar.a;
+            if (str3 != null) {
+                str = str3.replace("️", "");
+            }
+            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, w1cVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.replace("️", "").hashCode();
+        } else {
+            i = 0;
+        }
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return i ^ i2;
     }
 }

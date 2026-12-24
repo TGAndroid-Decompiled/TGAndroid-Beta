@@ -1,26 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-public final class gka implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class gka implements View.OnClickListener {
+    public final c02 a;
+    public final TLRPC.TL_authorization b;
+    public final jka c;
 
-    public gka(tva tvaVar, TLObject tLObject, Context context) {
-        this.a = (byte) 10;
-        this.b = tvaVar;
-        this.c = tLObject;
+    public gka(jka jkaVar, c02 c02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = jkaVar;
+        this.a = c02Var;
+        this.b = tL_authorization;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gka.run():void");
-    }
-
-    public gka(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.encrypted_requests_disabled = !r3.h;
+        this.c.A0();
     }
 }

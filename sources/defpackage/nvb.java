@@ -1,10 +1,15 @@
 package defpackage;
-public final class nvb {
-    public final String a;
-    public final String b;
 
-    public nvb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
+public interface nvb {
+    gvb c(TL_iv.pageTableCell pagetablecell, int i);
+
+    Paint getHeaderPaint();
+
+    Paint getLinePaint();
+
+    Paint getStripPaint();
+
+    void k(gvb gvbVar, int i);
 }

@@ -1,32 +1,15 @@
 package defpackage;
-public final class qt7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
+public final class qt7 implements Runnable {
+    public final byte a;
+    public final su7 b;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        boolean z;
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        if (this.b <= f4 + 0.5f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f = z;
-        this.e = 0.0f;
+    public qt7(su7 su7Var, byte b) {
+        this.a = b;
+        this.b = su7Var;
     }
 
-    public final float b() {
-        if (this.f) {
-            return this.c;
-        }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qt7.run():void");
     }
 }

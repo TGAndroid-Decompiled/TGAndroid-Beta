@@ -1,99 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
-public final class xed implements tvc {
-    public final byte a;
-    public final ffd b;
-    public final c c;
-    public final long d;
+import java.util.ArrayList;
+public final class xed {
+    public final ArrayList a = new ArrayList();
 
-    public xed(ffd ffdVar, c cVar, long j, byte b) {
-        this.a = b;
-        this.b = ffdVar;
-        this.c = cVar;
-        this.d = j;
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        byte[] bArr = null;
-        final ffd ffdVar = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                final yvc yvcVar = (yvc) obj3;
-                TLRPC.User user = ffdVar.f;
-                String str2 = ffdVar.h;
-                if (((Boolean) obj2).booleanValue()) {
-                    bArr = ffdVar.u0();
-                }
-                this.c.r0(user, str2, this.d, str, bArr, null, ffdVar.n, new yvc() {
-                    @Override
-                    public final void a(Object obj4) {
-                        byte b2 = r3;
-                        yvc yvcVar2 = yvcVar;
-                        ffd ffdVar2 = ffdVar;
-                        String str3 = (String) obj4;
-                        ffdVar2.getClass();
-                        switch (b2) {
-                            case 0:
-                                yvcVar2.a(str3);
-                                if (!c.N(str3) && str3 == null) {
-                                    ffdVar2.fragmentView.postDelayed(new ted(ffdVar2, (byte) 4), 220L);
-                                    return;
-                                }
-                                return;
-                            default:
-                                yvcVar2.a(str3);
-                                if (!c.N(str3) && str3 == null) {
-                                    ffdVar2.fragmentView.postDelayed(new ted(ffdVar2, (byte) 4), 220L);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                }, new wed(ffdVar, (byte) 2));
-                return;
-            default:
-                String str3 = (String) obj;
-                final yvc yvcVar2 = (yvc) obj3;
-                TLRPC.User user2 = ffdVar.f;
-                String str4 = ffdVar.h;
-                if (((Boolean) obj2).booleanValue()) {
-                    bArr = ffdVar.u0();
-                }
-                String str5 = ffdVar.n;
-                yvc yvcVar3 = new yvc() {
-                    @Override
-                    public final void a(Object obj4) {
-                        byte b2 = r3;
-                        yvc yvcVar22 = yvcVar2;
-                        ffd ffdVar2 = ffdVar;
-                        String str32 = (String) obj4;
-                        ffdVar2.getClass();
-                        switch (b2) {
-                            case 0:
-                                yvcVar22.a(str32);
-                                if (!c.N(str32) && str32 == null) {
-                                    ffdVar2.fragmentView.postDelayed(new ted(ffdVar2, (byte) 4), 220L);
-                                    return;
-                                }
-                                return;
-                            default:
-                                yvcVar22.a(str32);
-                                if (!c.N(str32) && str32 == null) {
-                                    ffdVar2.fragmentView.postDelayed(new ted(ffdVar2, (byte) 4), 220L);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                };
-                wed wedVar = new wed(ffdVar, (byte) 3);
-                this.c.r0(user2, str4, this.d, str3, bArr, null, str5, yvcVar3, wedVar);
-                return;
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
+            }
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
+                i3++;
+            } else if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                return false;
+            } else {
+                this.a.remove(i3);
+            }
         }
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
+        }
+        return true;
     }
 }

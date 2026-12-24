@@ -1,52 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-public final class qx3 extends bh0 {
-    public final t3b s;
-    public TLObject w;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+public final class qx3 implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public qx3(Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        int i;
-        float f;
-        float f2;
-        this.c.setVisibility(8);
-        t3b t3bVar = this.e;
-        int i2 = j6c.v6;
-        m7c.W(t3bVar, i2, f6cVar);
-        t3b t3bVar2 = new t3b(context);
-        this.s = t3bVar2;
-        t3bVar2.setTextSize(16);
-        m7c.W(t3bVar2, i2, f6cVar);
-        if (on6.a0) {
-            i = 3;
-        } else {
-            i = 5;
-        }
-        t3bVar2.setGravity(i);
-        addView(t3bVar2);
-        boolean z = on6.a0;
-        int i3 = (z ? 3 : 5) | 16;
-        if (z) {
-            f = 20.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z) {
-            f2 = 0.0f;
-        } else {
-            f2 = 20.0f;
-        }
-        t3bVar2.setLayoutParams(zdf.d(-1, -2.0f, i3, f, 0.0f, f2, 0.0f));
+    public qx3(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final boolean b() {
-        return true;
-    }
-
-    public Object getGifCode() {
-        return this.w;
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                vx3 vx3Var = (vx3) ((a57) obj).c;
+                if (i == 0) {
+                    vx3Var.e.remove(i2 - vx3Var.n);
+                    vx3Var.e0();
+                    ux3 ux3Var = vx3Var.f;
+                    if (ux3Var != null) {
+                        ux3Var.a();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                ((NotificationsSettingsActivity) obj).D0(i2, i);
+                return;
+            default:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.getClass();
+                SharedPreferences.Editor edit = pk7.e1().edit();
+                edit.putInt("sortContactsBy", i);
+                edit.commit();
+                f0 f0Var = themeActivity.a;
+                if (f0Var != null) {
+                    f0Var.g(i2);
+                    return;
+                }
+                return;
+        }
     }
 }

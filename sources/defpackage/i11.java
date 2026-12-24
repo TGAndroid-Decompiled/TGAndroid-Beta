@@ -1,7 +1,10 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class i11 implements Comparator {
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
+public final class i11 implements VideoSink {
     public final byte a;
     public final Object b;
 
@@ -11,7 +14,27 @@ public final class i11 implements Comparator {
     }
 
     @Override
-    public final int compare(java.lang.Object r13, java.lang.Object r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i11.compare(java.lang.Object, java.lang.Object):int");
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                j11 j11Var = (j11) obj;
+                VideoSink incomingVideoSink = j11Var.v.a.getIncomingVideoSink(j11Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    return;
+                }
+                return;
+            case 1:
+                Iterator it = ((l2a) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                return;
+            default:
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                return;
+        }
     }
 }

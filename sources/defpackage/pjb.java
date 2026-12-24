@@ -1,7 +1,7 @@
 package defpackage;
-public final class pjb extends t3b {
-    @Override
-    public final boolean k(CharSequence charSequence) {
-        return l(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-    }
+public final class pjb {
+    public float[] a;
+    public long b;
+    public long c;
+    public long d;
 }

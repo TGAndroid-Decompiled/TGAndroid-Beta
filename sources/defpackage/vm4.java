@@ -1,329 +1,287 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.os.CancellationSignal;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
+import android.util.Base64;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.nio.ByteBuffer;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
-public abstract class vm4 extends FrameLayout implements c6c {
-    public TL_chatlists.TL_exportedChatlistInvite H;
-    public final e a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tlgen.TLMethod_wallet_sendTransfer;
+import org.telegram.ui.Wallet.c;
+public final class vm4 implements vpc {
+    public final byte a = 1;
     public final int b;
-    public final int c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ko f;
-    public final ko h;
-    public final Paint n;
-    public final Paint r;
-    public float s;
-    public boolean w;
-    public ValueAnimator x;
-    public String y;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public vm4(Context context, e eVar, int i, int i2) {
-        super(context);
-        int i3;
-        float f;
-        float f2;
-        int i4;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        this.a = eVar;
+    public vm4(int i, c cVar, String str, byte[] bArr, byte[] bArr2, TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer, cc5 cc5Var) {
         this.b = i;
-        this.c = i2;
-        setImportantForAccessibility(1);
-        ko koVar = new ko(context, true, true, false);
-        this.f = koVar;
-        koVar.setTextSize(cm.M(15.66f));
-        m7c.U(koVar, j6c.A6, null);
-        if (on6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        koVar.setGravity(i3);
-        koVar.setEllipsizeByGradient(true);
-        boolean z = on6.a0;
-        if (z) {
-            f = 56.0f;
-        } else {
-            f = 64.0f;
-        }
-        if (z) {
-            f2 = 64.0f;
-        } else {
-            f2 = 56.0f;
-        }
-        addView(koVar, zdf.d(-1, 20.0f, 55, f, 10.33f, f2, 0.0f));
-        ko koVar2 = new ko(context, false, false, false);
-        this.h = koVar2;
-        koVar2.setTextSize(cm.M(13.0f));
-        m7c.U(koVar2, j6c.t6, null);
-        if (on6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        koVar2.setGravity(i4);
-        boolean z2 = on6.a0;
-        if (z2) {
-            f3 = 56.0f;
-        } else {
-            f3 = 64.0f;
-        }
-        if (z2) {
-            f4 = 64.0f;
-        } else {
-            f4 = 56.0f;
-        }
-        addView(koVar2, zdf.d(-1, 16.0f, 55, f3, 33.33f, f4, 0.0f));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231252));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i5 = j6c.c6;
-        w2a c0 = j6c.c0(j6c.v0(null, i5, false), 1, -1);
-        i7c M = m7c.M(i5);
-        imageView.setBackground(c0);
-        m7c.j(imageView, c0, null, M, null);
-        int i6 = j6c.Di;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        m7c.s(imageView, i6, null, mode);
-        imageView.setOnClickListener(new kk3(this, (byte) 15));
-        imageView.setContentDescription(on6.M0(2131754834, null));
-        boolean z3 = on6.a0;
-        int i7 = (z3 ? 3 : 5) | 16;
-        if (z3) {
-            f5 = 8.0f;
-        } else {
-            f5 = 4.0f;
-        }
-        if (z3) {
-            f6 = 4.0f;
-        } else {
-            f6 = 8.0f;
-        }
-        addView(imageView, zdf.d(40, 40.0f, i7, f5, 4.0f, f6, 4.0f));
-        Paint paint = new Paint();
-        this.n = paint;
-        paint.setColor(j6c.v0(null, j6c.xi, false));
-        Paint paint2 = new Paint();
-        this.r = paint2;
-        paint2.setColor(j6c.v0(null, j6c.fk, false));
-        Drawable mutate = getContext().getResources().getDrawable(2131232219).mutate();
-        this.d = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        Drawable mutate2 = getContext().getResources().getDrawable(2131232220).mutate();
-        this.e = mutate2;
-        mutate2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        setWillNotDraw(false);
-    }
-
-    public final void a() {
-        String substring;
-        String str = this.y;
-        if (str == null) {
-            substring = null;
-        } else {
-            substring = str.substring(str.lastIndexOf(47) + 1);
-        }
-        if (substring == null) {
-            return;
-        }
-        TL_chatlists.TL_chatlists_deleteExportedInvite tL_chatlists_deleteExportedInvite = new TL_chatlists.TL_chatlists_deleteExportedInvite();
-        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
-        tL_chatlists_deleteExportedInvite.chatlist = tL_inputChatlistDialogFilter;
-        tL_inputChatlistDialogFilter.filter_id = this.c;
-        tL_chatlists_deleteExportedInvite.slug = substring;
-        um4 um4Var = new um4(this, (byte) 2);
-        ConnectionsManager.getInstance(this.b).sendRequest(tL_chatlists_deleteExportedInvite, new i24(this, um4Var, (byte) 3));
-        cm.g3(um4Var, 150L);
-    }
-
-    public abstract void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite);
-
-    public void c() {
-        e eVar = this.a;
-        if (!(eVar instanceof bn4)) {
-            return;
-        }
-        ev evVar = ((bn4) eVar).a;
-        y56 K = y56.K(eVar, this);
-        K.Z(evVar.b1(this, false));
-        K.b(2131232334, on6.M0(2131750399, null), new um4(this, (byte) 0), false);
-        K.b(2131232122, on6.M0(2131751493, null), new um4(this, (byte) 1), true);
-        if (on6.a0) {
-            K.i = (byte) 3;
-        }
-        K.c0();
-    }
-
-    public final void d() {
-        if (this.y == null) {
-            return;
-        }
-        ke9 ke9Var = new ke9(getContext(), on6.M0(2131748855, null), this.y, on6.M0(2131746112, null), false);
-        ke9Var.x0();
-        ke9Var.show();
-    }
-
-    public final void e(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite, boolean z) {
-        boolean z2;
-        if (this.H == tL_exportedChatlistInvite) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.H = tL_exportedChatlistInvite;
-        String str = tL_exportedChatlistInvite.url;
-        this.y = str;
-        if (str.startsWith("http://")) {
-            str = str.substring(7);
-        }
-        if (str.startsWith("https://")) {
-            str = str.substring(8);
-        }
-        boolean isEmpty = TextUtils.isEmpty(tL_exportedChatlistInvite.title);
-        ko koVar = this.f;
-        if (isEmpty) {
-            koVar.c(str, z2, true);
-        } else {
-            koVar.c(tL_exportedChatlistInvite.title, z2, true);
-        }
-        this.h.c(on6.G(tL_exportedChatlistInvite.peers.size(), "FilterInviteChats", new Object[0]), z2, true);
-        if (this.w != z) {
-            this.w = z;
-            invalidate();
-        }
-        boolean z3 = tL_exportedChatlistInvite.revoked;
-        if ((z3 ? 1.0f : 0.0f) != this.s) {
-            ValueAnimator valueAnimator = this.x;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.x = null;
-            }
-            float f = 0.0f;
-            if (z2) {
-                float f2 = this.s;
-                if (z3) {
-                    f = 1.0f;
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-                this.x = ofFloat;
-                ofFloat.addUpdateListener(new kg4(this, (byte) 4));
-                this.x.addListener(new a8((byte) 29, this, z3));
-                this.x.setInterpolator(i83.h);
-                this.x.setDuration(350L);
-                this.x.start();
-                return;
-            }
-            if (z3) {
-                f = 1.0f;
-            }
-            this.s = f;
-            invalidate();
-        }
+        this.c = cVar;
+        this.d = str;
+        this.e = bArr;
+        this.f = bArr2;
+        this.g = tLMethod_wallet_sendTransfer;
+        this.h = cc5Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        int i;
-        super.onDraw(canvas);
-        if (on6.a0) {
-            M = getMeasuredWidth() - cm.M(32.0f);
-        } else {
-            M = cm.M(32.0f);
-        }
-        float f = M;
-        canvas.drawCircle(f, getMeasuredHeight() / 2.0f, cm.M(16.0f), this.n);
-        float f2 = 0.0f;
-        if (this.s > 0.0f) {
-            canvas.drawCircle(f, getMeasuredHeight() / 2.0f, cm.M(16.0f) * this.s, this.r);
-        }
-        float f3 = this.s;
-        if (f3 < 1.0f) {
-            Drawable drawable = this.d;
-            drawable.setAlpha((int) ((1.0f - f3) * 255.0f));
-            drawable.setBounds(M - cm.M(14.0f), (getMeasuredHeight() / 2) - cm.M(14.0f), cm.M(14.0f) + M, cm.M(14.0f) + (getMeasuredHeight() / 2));
-            drawable.draw(canvas);
-        }
-        float f4 = this.s;
-        if (f4 > 0.0f) {
-            Drawable drawable2 = this.e;
-            drawable2.setAlpha((int) (f4 * 255.0f));
-            drawable2.setBounds(M - cm.M(14.0f), (getMeasuredHeight() / 2) - cm.M(14.0f), cm.M(14.0f) + M, cm.M(14.0f) + (getMeasuredHeight() / 2));
-            drawable2.draw(canvas);
-        }
-        if (this.w) {
-            if (!on6.a0) {
-                f2 = cm.M(64.0f);
-            }
-            float f5 = f2;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (on6.a0) {
-                i = cm.M(64.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f5, measuredHeight, measuredWidth - i, getMeasuredHeight(), j6c.h0);
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+    public final void a(Object obj, Object obj2) {
         String str;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = this.H;
-        String str2 = "";
-        if (tL_exportedChatlistInvite == null || TextUtils.isEmpty(tL_exportedChatlistInvite.title)) {
-            str = "";
-        } else {
-            str = y40.k(new StringBuilder(), this.H.title, "\n ");
+        TL_update.TL_updateSentWalletTransaction tL_updateSentWalletTransaction;
+        hn0 hn0Var;
+        String str2;
+        switch (this.a) {
+            case 0:
+                CancellationToken cancellationToken = (CancellationToken) this.c;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.d;
+                Runnable[] runnableArr = (Runnable[]) this.e;
+                x43 x43Var = (x43) this.f;
+                Context context = (Context) this.g;
+                xo6 xo6Var = (xo6) this.h;
+                int i = this.b;
+                TLRPC.TL_auth_firebasePnvIntent tL_auth_firebasePnvIntent = (TLRPC.TL_auth_firebasePnvIntent) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (!cancellationToken.isCancellationRequested()) {
+                    if (tL_auth_firebasePnvIntent != null && tL_error == null) {
+                        try {
+                            str = vw0.x(new JSONArray().put(vw0.y("protocol", "openid4vp-v1-unsigned", "data", vw0.z("response_type", "vp_token", "response_mode", "dc_api", "nonce", tL_auth_firebasePnvIntent.nonce, "dcql_query", vw0.x(new JSONArray().put(new JSONObject(tL_auth_firebasePnvIntent.digital_credential_payload)), "credentials")))), "requests").toString();
+                        } catch (Exception unused) {
+                            str = null;
+                        }
+                        if (str == null) {
+                            taskCompletionSource.trySetException(new Exception("Failed to create Firebase PNV payload"));
+                            return;
+                        }
+                        zz4 zz4Var = new zz4(str);
+                        ArrayList arrayList = new ArrayList();
+                        arrayList.add(zz4Var);
+                        xz4 xz4Var = new xz4(co2.k(arrayList), false);
+                        CancellationSignal cancellationSignal = new CancellationSignal();
+                        runnableArr[0] = new nz3(cancellationSignal, (byte) 29);
+                        if (cancellationToken.isCancellationRequested()) {
+                            cancellationSignal.cancel();
+                            return;
+                        } else {
+                            x43Var.e(context, xz4Var, cancellationSignal, new tc((byte) 0), new wm4(cancellationToken, taskCompletionSource, xo6Var, i, runnableArr));
+                            return;
+                        }
+                    }
+                    taskCompletionSource.trySetException(new ConnectionsManager.RequestException(tL_error));
+                    return;
+                }
+                return;
+            default:
+                int i2 = this.b;
+                c cVar = (c) this.c;
+                String str3 = (String) this.d;
+                byte[] bArr = (byte[]) this.e;
+                byte[] bArr2 = (byte[]) this.f;
+                TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer = (TLMethod_wallet_sendTransfer) this.g;
+                cc5 cc5Var = (cc5) this.h;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (updates != null) {
+                    TLRPC.Update update = updates.update;
+                    if (update instanceof TL_update.TL_updateSentWalletTransaction) {
+                        tL_updateSentWalletTransaction = (TL_update.TL_updateSentWalletTransaction) update;
+                    } else {
+                        tL_updateSentWalletTransaction = null;
+                    }
+                    ArrayList<TLRPC.Update> arrayList2 = updates.updates;
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        TLRPC.Update update2 = arrayList2.get(i3);
+                        i3++;
+                        TLRPC.Update update3 = update2;
+                        if (update3 instanceof TL_update.TL_updateSentWalletTransaction) {
+                            tL_updateSentWalletTransaction = (TL_update.TL_updateSentWalletTransaction) update3;
+                        }
+                    }
+                    Utilities.d.b(new hf(i2, updates, (byte) 2));
+                } else {
+                    tL_updateSentWalletTransaction = null;
+                }
+                if (tL_error2 != null && "WALLET_KEY_MISMATCH".equals(tL_error2.text)) {
+                    cVar.O();
+                }
+                byte b = 1;
+                if (tL_updateSentWalletTransaction != null && !TextUtils.isEmpty(tL_updateSentWalletTransaction.msg_hash)) {
+                    TLRPC.TL_widgetQueryTypeSentTransaction tL_widgetQueryTypeSentTransaction = new TLRPC.TL_widgetQueryTypeSentTransaction();
+                    TLRPC.TL_userWallet tL_userWallet = new TLRPC.TL_userWallet();
+                    tL_userWallet.address = str3;
+                    tL_userWallet.balance = cVar.C();
+                    if (bArr2 != null) {
+                        tL_userWallet.public_key = bArr;
+                        tL_userWallet.state_init = bArr2;
+                    }
+                    tL_widgetQueryTypeSentTransaction.wallet = tL_userWallet;
+                    String str4 = tL_updateSentWalletTransaction.msg_hash;
+                    byte[] bArr3 = tLMethod_wallet_sendTransfer.data_normal;
+                    try {
+                        ByteBuffer wrap = ByteBuffer.wrap(bArr3);
+                        if (wrap.getInt() == -1242653582) {
+                            byte b2 = wrap.get();
+                            int i4 = b2 & 7;
+                            int i5 = wrap.get() & 255;
+                            if (i4 >= 1) {
+                                int i6 = 4;
+                                if (i4 <= 4 && i5 >= 1) {
+                                    char c = '\b';
+                                    if (i5 <= 8) {
+                                        int d = (int) nhf.d(i4, wrap);
+                                        long d2 = nhf.d(i4, wrap);
+                                        nhf.d(i4, wrap);
+                                        nhf.d(i5, wrap);
+                                        if (d2 == 1 && d >= 1 && d <= bArr3.length) {
+                                            int d3 = (int) nhf.d(i4, wrap);
+                                            if ((b2 & 128) != 0) {
+                                                wrap.position((i5 * d) + wrap.position());
+                                            }
+                                            byte[][] bArr4 = new byte[d];
+                                            int[][] iArr = new int[d];
+                                            int[] iArr2 = new int[d];
+                                            int i7 = 0;
+                                            while (true) {
+                                                if (i7 < d) {
+                                                    int i8 = wrap.get() & 255;
+                                                    char c2 = c;
+                                                    int i9 = wrap.get() & 255;
+                                                    if (i8 <= i6) {
+                                                        iArr2[i7] = i9;
+                                                        byte[] bArr5 = new byte[(i9 + 1) / 2];
+                                                        bArr4[i7] = bArr5;
+                                                        wrap.get(bArr5);
+                                                        iArr[i7] = new int[i8];
+                                                        int i10 = 0;
+                                                        while (i10 < i8) {
+                                                            int i11 = i10;
+                                                            iArr[i7][i11] = (int) nhf.d(i4, wrap);
+                                                            int i12 = iArr[i7][i11];
+                                                            if (i12 > i7 && i12 < d) {
+                                                                i10 = i11 + 1;
+                                                            }
+                                                        }
+                                                        i7++;
+                                                        i6 = 4;
+                                                        c = c2;
+                                                    }
+                                                } else {
+                                                    int[] iArr3 = new int[d];
+                                                    byte[][] bArr6 = new byte[d];
+                                                    int i13 = d - 1;
+                                                    while (i13 >= 0) {
+                                                        MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                                                        messageDigest.update((byte) iArr[i13].length);
+                                                        messageDigest.update((byte) iArr2[i13]);
+                                                        messageDigest.update(bArr4[i13]);
+                                                        int[] iArr4 = iArr[i13];
+                                                        int length = iArr4.length;
+                                                        int i14 = 0;
+                                                        while (i14 < length) {
+                                                            int i15 = iArr4[i14];
+                                                            iArr3[i13] = Math.max(iArr3[i13], iArr3[i15] + 1);
+                                                            messageDigest.update((byte) (iArr3[i15] >> 8));
+                                                            messageDigest.update((byte) iArr3[i15]);
+                                                            i14++;
+                                                            b = b;
+                                                        }
+                                                        byte b3 = b;
+                                                        for (int i16 : iArr[i13]) {
+                                                            messageDigest.update(bArr6[i16]);
+                                                        }
+                                                        bArr6[i13] = messageDigest.digest();
+                                                        i13--;
+                                                        b = b3;
+                                                    }
+                                                    byte b4 = b;
+                                                    int b5 = nhf.b(bArr4[d3], iArr[d3]);
+                                                    if (b5 >= 0) {
+                                                        byte[] bArr7 = new byte[35];
+                                                        nhf.c(0, bArr7);
+                                                        for (int i17 = 0; i17 < 267; i17++) {
+                                                            int i18 = i17 + 4;
+                                                            if (nhf.a(i18, bArr4[d3])) {
+                                                                nhf.c(i18, bArr7);
+                                                            }
+                                                        }
+                                                        nhf.c(276, bArr7);
+                                                        nhf.c(277, bArr7);
+                                                        MessageDigest messageDigest2 = MessageDigest.getInstance("SHA-256");
+                                                        messageDigest2.update(b4);
+                                                        messageDigest2.update((byte) 69);
+                                                        messageDigest2.update(bArr7);
+                                                        messageDigest2.update((byte) (iArr3[b5] >> 8));
+                                                        messageDigest2.update((byte) iArr3[b5]);
+                                                        messageDigest2.update(bArr6[b5]);
+                                                        str2 = Utilities.f(messageDigest2.digest()).toLowerCase(Locale.ROOT);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } catch (RuntimeException | NoSuchAlgorithmException unused2) {
+                    }
+                    str2 = null;
+                    if (str2 != null) {
+                        str4 = Base64.encodeToString(Utilities.v(str2), 2);
+                    }
+                    tL_widgetQueryTypeSentTransaction.msg_hash = str4;
+                    cc5Var.d = false;
+                    if (!cc5Var.f) {
+                        cc5Var.f = true;
+                        cc5Var.b.d(tL_widgetQueryTypeSentTransaction);
+                    }
+                    if (!cc5Var.e) {
+                        cc5Var.a.dismiss();
+                        return;
+                    }
+                    return;
+                }
+                j41.c0(pb5.z(tL_error2, "widget sendTransfer"));
+                if (tL_error2 != null && tL_error2.code == 400) {
+                    hn0Var = new hn0((byte) 13);
+                } else {
+                    hn0Var = new hn0((byte) 14);
+                }
+                cc5Var.d = false;
+                if (!cc5Var.f) {
+                    cc5Var.f = true;
+                    hn0Var.a(cc5Var.b);
+                }
+                if (!cc5Var.e) {
+                    cc5Var.a.dismiss();
+                    return;
+                }
+                return;
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(on6.M0(2131748834, null));
-        sb.append(", ");
-        sb.append((Object) this.h.getText());
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2 = this.H;
-        if (tL_exportedChatlistInvite2 != null && TextUtils.isEmpty(tL_exportedChatlistInvite2.title)) {
-            str2 = "\n\n" + this.H.url;
-        }
-        sb.append(str2);
-        accessibilityNodeInfo.setContentDescription(sb.toString());
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(60.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.n.setColor(j6c.v0(null, j6c.xi, false));
-            this.r.setColor(j6c.v0(null, j6c.fk, false));
-            invalidate();
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public vm4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, Runnable[] runnableArr, x43 x43Var, Context context, xo6 xo6Var, int i) {
+        this.c = cancellationToken;
+        this.d = taskCompletionSource;
+        this.e = runnableArr;
+        this.f = x43Var;
+        this.g = context;
+        this.h = xo6Var;
+        this.b = i;
     }
 }

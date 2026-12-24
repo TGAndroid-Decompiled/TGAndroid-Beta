@@ -1,62 +1,66 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class nw1 extends TextView implements c6c {
-    public final w2a a;
-    public int b;
-    public boolean c;
-    public final zw1 d;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class nw1 implements cqc {
+    public final byte a = 0;
+    public final Object b;
+    public final boolean c;
+    public final int d;
+    public final int e;
+    public final boolean f;
+    public final String g;
+    public final Object h;
+    public final Object i;
+    public final Object j;
 
-    public nw1(zw1 zw1Var, Activity activity) {
-        super(activity);
-        this.d = zw1Var;
-        setSingleLine(true);
-        setLines(1);
-        setMaxLines(1);
-        setEllipsize(TextUtils.TruncateAt.END);
-        m7c.X(this, j6c.Bi, zw1Var.getResourceProvider());
-        int themedColor = zw1Var.getThemedColor(j6c.xi);
-        this.b = themedColor;
-        w2a e = b6c.e(themedColor, 16.0f);
-        this.a = e;
-        setBackground(e);
-        setTextSize(1, 14.0f);
-        setTypeface(cm.o());
-        setGravity(17);
-        setPadding(cm.M(14.0f), 0, cm.M(14.0f), 0);
+    public nw1(qz1 qz1Var, Object obj, xv6 xv6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
+        this.h = qz1Var;
+        this.b = obj;
+        this.i = xv6Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = z2;
+        this.g = str;
+        this.j = obj2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), (int) (cm.q.x * 0.45f)), Integer.MIN_VALUE), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int themedColor = this.d.getThemedColor(j6c.xi);
-            if (themedColor != this.b || this.c != j6c.I.o()) {
-                Drawable background = getBackground();
-                w2a w2aVar = this.a;
-                if (background == w2aVar) {
-                    this.c = j6c.I.o();
-                    j6c.F1(w2aVar, themedColor, false);
-                    j6c.F1(w2aVar, b6c.b(themedColor), true);
-                    this.b = themedColor;
-                    invalidate();
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.i;
+        Object obj3 = this.h;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                int i = ChatActivityEnterView.V7;
+                yw1 yw1Var = new yw1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (bc7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
+                if (!chatActivityEnterView.g2(yw1Var)) {
+                    yw1Var.run();
+                    return;
                 }
-            }
-        } catch (Exception e) {
-            pj4.g(e, true);
+                return;
+            default:
+                qz1 qz1Var = (qz1) obj3;
+                yw1 yw1Var2 = new yw1(qz1Var, this.b, (xv6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
+                if (!qz1Var.a.g2(yw1Var2)) {
+                    yw1Var2.run();
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public nw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, bc7 bc7Var, boolean z, int i, int i2, Object obj, boolean z2) {
+        this.h = chatActivityEnterView;
+        this.i = document;
+        this.g = str;
+        this.j = bc7Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.b = obj;
+        this.f = z2;
     }
 }

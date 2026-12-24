@@ -1,44 +1,62 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class cq7 implements Runnable {
-    public final byte a = 1;
-    public final sr7 b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final long f;
-    public final Object h;
+import android.content.Context;
+public final class cq7 extends xda {
+    public final byte L;
+    public boolean M;
+    public final sz0 N;
 
-    public cq7(sr7 sr7Var, long j, int i, TLRPC.InputChannel inputChannel, int i2, long j2) {
-        this.b = sr7Var;
-        this.c = j;
-        this.d = i;
-        this.h = inputChannel;
-        this.e = i2;
-        this.f = j2;
+    public cq7(sz0 sz0Var, Context context, k0c k0cVar, byte b) {
+        super(context, k0cVar);
+        this.L = b;
+        this.N = sz0Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cq7.run():void");
-    }
-
-    public cq7(sr7 sr7Var, long j, long j2, Integer num, int i, int i2) {
-        this.b = sr7Var;
-        this.c = j;
-        this.f = j2;
-        this.h = num;
-        this.d = i;
-        this.e = i2;
-    }
-
-    public cq7(t89 t89Var, int i, sr7 sr7Var, long j, long j2, int i2) {
-        this.h = t89Var;
-        this.d = i;
-        this.b = sr7Var;
-        this.c = j;
-        this.f = j2;
-        this.e = i2;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.L;
+        sz0 sz0Var = this.N;
+        switch (b) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                gq7 gq7Var = (gq7) sz0Var;
+                gq7Var.c2 = bm.M(64.0f) + getMeasuredHeight();
+                gq7Var.b2.G();
+                boolean z2 = this.M;
+                boolean z3 = gq7Var.d;
+                if (z2 != z3) {
+                    this.M = z3;
+                    if (z3) {
+                        bi9 bi9Var = gq7Var.j1;
+                        ec6 ec6Var = new ec6(gq7Var.getContext(), 2, 0.6f);
+                        ec6Var.a = 1;
+                        ec6Var.p = bm.M(36.0f);
+                        bi9Var.getLayoutManager().v0(ec6Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                toc tocVar = (toc) sz0Var;
+                tocVar.g2 = bm.M(64.0f) + getMeasuredHeight();
+                tocVar.f2.G();
+                boolean z4 = this.M;
+                boolean z5 = tocVar.d;
+                if (z4 != z5) {
+                    this.M = z5;
+                    if (z5) {
+                        bi9 bi9Var2 = tocVar.j1;
+                        ec6 ec6Var2 = new ec6(tocVar.getContext(), 2, 0.6f);
+                        ec6Var2.a = 1;
+                        ec6Var2.p = bm.M(36.0f);
+                        bi9Var2.getLayoutManager().v0(ec6Var2);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

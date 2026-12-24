@@ -1,21 +1,25 @@
 package defpackage;
-public final class ut1 extends f87 {
-    public final zw1 l;
 
-    public ut1(zw1 zw1Var, xs1 xs1Var, at1 at1Var) {
-        super(xs1Var, at1Var);
-        this.l = zw1Var;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+public final class ut1 extends kn8 {
+    public final Bitmap a;
+    public final ArrayList b;
+    public final zv1 c;
+
+    public ut1(zv1 zv1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = zv1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
     @Override
-    public final void e(int i) {
-        if (this.l.wb) {
-            if (i == 0) {
-                i = 1;
-            } else if (i == 1) {
-                i = 0;
-            }
-        }
-        this.b = i;
+    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.G((xv6) this.b.get(0), fscVar, z, i2, z2, 0L);
+    }
+
+    @Override
+    public final iu5 k(int i) {
+        return new iu5(this.a, null, 0);
     }
 }

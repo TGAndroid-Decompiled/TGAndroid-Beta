@@ -1,106 +1,195 @@
 package defpackage;
 
+import android.app.Notification;
+import android.app.PendingIntent;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class kx7 extends FrameLayout {
-    public final hn a;
-    public final Paint b;
-    private final Path c;
-    public float d;
-    public final mx7 e;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
+public final class kx7 {
+    public hl6 A;
+    public long B;
+    public boolean C;
+    public final boolean D;
+    public ix7 E;
+    public final Notification F;
+    public final ArrayList G;
+    public final Context a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public CharSequence e;
+    public CharSequence f;
+    public PendingIntent g;
+    public IconCompat h;
+    public int i;
+    public int j;
+    public boolean k;
+    public tx7 l;
+    public CharSequence m;
+    public byte n;
+    public int o;
+    public boolean p;
+    public String q;
+    public boolean r;
+    public String s;
+    public boolean t;
+    public String u;
+    public Bundle v;
+    public int w;
+    public int x;
+    public String y;
+    public String z;
 
-    public kx7(mx7 mx7Var, Context context) {
-        super(context);
-        this.e = mx7Var;
-        this.a = new hn(250L, this, i83.h);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(j6c.u0(j6c.b5, mx7Var.K0));
+    public kx7(Context context, String str) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.k = true;
+        this.t = false;
+        this.w = 0;
+        this.x = 0;
+        this.C = false;
+        Notification notification = new Notification();
+        this.F = notification;
+        this.a = context;
+        this.y = str;
+        notification.when = System.currentTimeMillis();
+        notification.audioStreamType = -1;
+        this.j = 0;
+        this.G = new ArrayList();
+        this.D = true;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int u0;
-        float f;
-        mx7 mx7Var = this.e;
-        Integer num = mx7Var.o1;
-        if (num != null) {
-            u0 = num.intValue();
-        } else {
-            u0 = j6c.u0(j6c.b5, mx7Var.K0);
+    public static CharSequence c(CharSequence charSequence) {
+        if (charSequence == null) {
+            return charSequence;
         }
-        Paint paint = this.b;
-        paint.setColor(u0);
-        View[] viewPages = mx7Var.k1.getViewPages();
-        float f2 = 0.0f;
-        this.d = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
-                float f3 = this.d;
-                if (view instanceof lx7) {
-                    lx7 lx7Var = (lx7) view;
-                    f = Math.max(0.0f, lx7Var.getHeight() - lx7Var.a.getMeasuredHeight());
-                } else {
-                    f = 0.0f;
+        if (charSequence.length() > 5120) {
+            return charSequence.subSequence(0, 5120);
+        }
+        return charSequence;
+    }
+
+    public final void a(int i, PendingIntent pendingIntent, String str) {
+        IconCompat iconCompat = null;
+        if (i != 0) {
+            iconCompat = IconCompat.e(null, "", i);
+        }
+        this.b.add(new zw7(iconCompat, str, pendingIntent, new Bundle(), null, true, 0, true));
+    }
+
+    public final Notification b() {
+        Notification build;
+        w41 w41Var = new w41(this);
+        kx7 kx7Var = (kx7) w41Var.d;
+        tx7 tx7Var = kx7Var.l;
+        if (tx7Var != null) {
+            tx7Var.b(w41Var);
+        }
+        Notification.Builder builder = (Notification.Builder) w41Var.c;
+        boolean z = w41Var.a;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 26) {
+            build = builder.build();
+        } else if (i >= 24) {
+            build = builder.build();
+            if (z) {
+                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
+                    w41.m(build);
                 }
-                this.d = (f * i) + f3;
-                view.getVisibility();
+                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
+                    w41.m(build);
+                }
+            }
+        } else {
+            builder.setExtras((Bundle) w41Var.e);
+            build = builder.build();
+            if (z) {
+                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
+                    w41.m(build);
+                }
+                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
+                    w41.m(build);
+                }
             }
         }
-        if (this.d <= cm.m) {
-            f2 = 1.0f;
+        if (tx7Var != null) {
+            kx7Var.l.getClass();
+            Bundle bundle = build.extras;
+            if (bundle != null) {
+                tx7Var.a(bundle);
+            }
         }
-        float e = this.a.e(false, f2);
-        float max = Math.max(cm.m, this.d) - (cm.m * e);
-        this.d = max;
-        RectF rectF = cm.P;
-        rectF.set(mx7Var.v0, max, getWidth() - mx7Var.v0, cm.M(8.0f) + getHeight());
-        float X1 = cm.X1(e, cm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, X1, X1, paint);
-        if (mx7Var.H != null) {
-            mx7Var.H.setTranslationY(Math.max((mx7Var.b.getY() + this.d) + mx7Var.u0, mx7Var.H.getHeight() + (cm.M(56.0f) + cm.m)) - mx7Var.H.getBottom());
-        }
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        return build;
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.d) {
-            this.e.dismiss();
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void d(String str) {
+        this.f = c(str);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        mx7 mx7Var = this.e;
-        FrameLayout frameLayout = mx7Var.n1;
-        if (frameLayout != null) {
-            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0);
-            i3 = mx7Var.n1.getMeasuredHeight();
+    public final void e(CharSequence charSequence) {
+        this.e = c(charSequence);
+    }
+
+    public final void f(int i, boolean z) {
+        Notification notification = this.F;
+        if (z) {
+            notification.flags |= i;
         } else {
-            i3 = 0;
+            notification.flags &= ~i;
         }
-        mx7Var.k1.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), 1073741824));
-        setMeasuredDimension(size, size2);
+    }
+
+    public final void g(Bitmap bitmap) {
+        IconCompat c;
+        if (bitmap == null) {
+            c = null;
+        } else {
+            if (Build.VERSION.SDK_INT < 27) {
+                Resources resources = this.a.getResources();
+                int dimensionPixelSize = resources.getDimensionPixelSize(2131165308);
+                int dimensionPixelSize2 = resources.getDimensionPixelSize(2131165307);
+                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
+                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
+                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
+                }
+            }
+            c = IconCompat.c(bitmap);
+        }
+        this.h = c;
+    }
+
+    public final void h(Uri uri) {
+        Notification notification = this.F;
+        notification.sound = uri;
+        notification.audioStreamType = 5;
+        notification.audioAttributes = jx7.a(jx7.d(jx7.c(jx7.b(), 4), 5));
+    }
+
+    public final void i(tx7 tx7Var) {
+        if (this.l != tx7Var) {
+            this.l = tx7Var;
+            if (tx7Var.a != this) {
+                tx7Var.a = this;
+                i(tx7Var);
+            }
+        }
+    }
+
+    public final void j(String str) {
+        this.m = c(str);
+    }
+
+    public final void k(String str) {
+        this.F.tickerText = c(str);
+    }
+
+    public kx7(Context context) {
+        this(context, null);
     }
 }

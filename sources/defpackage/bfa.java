@@ -1,109 +1,87 @@
 package defpackage;
-public final class bfa implements npc {
-    public final afa a;
-    public final jd8 b = new jd8(32);
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
 
-    public bfa(afa afaVar) {
-        this.a = afaVar;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class bfa extends FrameLayout implements us7 {
+    public final mb9 a;
+    public final dfa b;
+
+    public bfa(dfa dfaVar, Context context) {
+        super(context);
+        this.b = dfaVar;
+        this.a = new mb9((byte) 3);
     }
 
     @Override
-    public final void a(int i, jd8 jd8Var) {
-        boolean z;
-        int i2;
-        boolean z2;
-        if ((i & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            i2 = jd8Var.b + jd8Var.A();
-        } else {
-            i2 = -1;
-        }
-        if (this.f) {
-            if (z) {
-                this.f = false;
-                jd8Var.N(i2);
-                this.d = 0;
-            } else {
-                return;
+    public final void k(int i, View view) {
+        this.a.b = 0;
+    }
+
+    @Override
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        dfa dfaVar = this.b;
+        qob qobVar = dfaVar.r;
+        if (dfaVar.y <= 0 && i4 != 0 && i2 == 0) {
+            float f = qobVar.f0;
+            float f2 = i4 + f;
+            if (f2 <= f) {
+                f = f2;
+            }
+            dfaVar.setOffset(f);
+            qobVar.f0 = f;
+            vg8 currentPeerView = qobVar.o0.getCurrentPeerView();
+            if (currentPeerView != null) {
+                currentPeerView.invalidate();
+            }
+            fob fobVar = qobVar.w;
+            if (fobVar != null) {
+                fobVar.invalidate();
             }
         }
-        while (jd8Var.a() > 0) {
-            int i3 = this.d;
-            jd8 jd8Var2 = this.b;
-            if (i3 < 3) {
-                if (i3 == 0) {
-                    int A = jd8Var.A();
-                    jd8Var.N(jd8Var.b - 1);
-                    if (A == 255) {
-                        this.f = true;
-                        return;
-                    }
+    }
+
+    @Override
+    public final boolean n(View view, View view2, int i, int i2) {
+        if (this.b.y <= 0 && i == 2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void q(View view, View view2, int i, int i2) {
+        this.a.b = i;
+    }
+
+    @Override
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        dfa dfaVar = this.b;
+        qob qobVar = dfaVar.r;
+        if (dfaVar.y <= 0) {
+            float f = qobVar.f0;
+            float f2 = dfaVar.c;
+            if (f < f2 && i2 > 0) {
+                float f3 = f + i2;
+                iArr[1] = i2;
+                if (f3 <= f2) {
+                    f2 = f3;
                 }
-                int min = Math.min(jd8Var.a(), 3 - this.d);
-                jd8Var.k(this.d, min, jd8Var2.a);
-                int i4 = this.d + min;
-                this.d = i4;
-                if (i4 == 3) {
-                    jd8Var2.N(0);
-                    jd8Var2.M(3);
-                    jd8Var2.O(1);
-                    int A2 = jd8Var2.A();
-                    int A3 = jd8Var2.A();
-                    if ((A2 & 128) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    this.e = z2;
-                    int i5 = (((A2 & 15) << 8) | A3) + 3;
-                    this.c = i5;
-                    byte[] bArr = jd8Var2.a;
-                    if (bArr.length < i5) {
-                        jd8Var2.c(Math.min(4098, Math.max(i5, bArr.length << 1)));
-                    }
+                dfaVar.setOffset(f2);
+                qobVar.f0 = f2;
+                vg8 currentPeerView = qobVar.o0.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
                 }
-            } else {
-                int min2 = Math.min(jd8Var.a(), this.c - this.d);
-                jd8Var.k(this.d, min2, jd8Var2.a);
-                int i6 = this.d + min2;
-                this.d = i6;
-                int i7 = this.c;
-                if (i6 != i7) {
-                    continue;
-                } else {
-                    if (this.e) {
-                        if (ovc.q(0, i7, -1, jd8Var2.a) != 0) {
-                            this.f = true;
-                            return;
-                        }
-                        jd8Var2.M(this.c - 4);
-                    } else {
-                        jd8Var2.M(i7);
-                    }
-                    jd8Var2.N(0);
-                    this.a.b(jd8Var2);
-                    this.d = 0;
+                fob fobVar = qobVar.w;
+                if (fobVar != null) {
+                    fobVar.invalidate();
                 }
             }
         }
     }
 
     @Override
-    public final void c(pbc pbcVar, re4 re4Var, mpc mpcVar) {
-        this.a.c(pbcVar, re4Var, mpcVar);
-        this.f = true;
-    }
-
-    @Override
-    public final void d() {
-        this.f = true;
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

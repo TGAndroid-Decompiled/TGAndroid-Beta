@@ -1,33 +1,41 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class yb1 {
-    public Serializable a;
-    public ac1 b;
-    public nt9 c;
-    public boolean d;
+import org.telegram.messenger.camera.CameraView;
+public final class yb1 implements Runnable {
+    public final byte a;
+    public final CameraView b;
 
-    public final void a() {
-        this.d = true;
-        ac1 ac1Var = this.b;
-        if (ac1Var != null && ac1Var.b.k(null)) {
-            this.a = null;
-            this.b = null;
-            this.c = null;
-        }
+    public yb1(CameraView cameraView, byte b) {
+        this.a = b;
+        this.b = cameraView;
     }
 
-    public final void finalize() {
-        nt9 nt9Var;
-        ac1 ac1Var = this.b;
-        if (ac1Var != null) {
-            zb1 zb1Var = ac1Var.b;
-            if (!zb1Var.isDone()) {
-                zb1Var.l(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
-            }
-        }
-        if (!this.d && (nt9Var = this.c) != null) {
-            nt9Var.k(null);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        CameraView cameraView = this.b;
+        switch (b) {
+            case 0:
+                cameraView.lambda$resetCamera$4();
+                return;
+            case 1:
+                cameraView.lambda$new$7();
+                return;
+            case 2:
+                cameraView.lambda$toggleDual$2();
+                return;
+            case 3:
+                cameraView.lambda$switchCamera$3();
+                return;
+            case 4:
+                cameraView.lambda$onSurfaceTextureDestroyed$5();
+                return;
+            case 5:
+                cameraView.onSurfaceTextureUpdatedInternal();
+                return;
+            default:
+                cameraView.lambda$enableDualInternal$0();
+                return;
         }
     }
 }

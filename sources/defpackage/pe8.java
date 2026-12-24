@@ -1,51 +1,110 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.PasskeysActivity;
-public final class pe8 implements rvc {
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RtcCertificatePem;
+import org.webrtc.SessionDescription;
+public final class pe8 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
     public final byte a;
-    public final PasskeysActivity b;
+    public final PeerConnection b;
 
-    public pe8(PasskeysActivity passkeysActivity, byte b) {
+    public pe8(PeerConnection peerConnection, byte b) {
         this.a = b;
-        this.b = passkeysActivity;
+        this.b = peerConnection;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final Object call() {
+        PeerConnection.PeerConnectionState lambda$connectionState$43;
+        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
+        SessionDescription lambda$getRemoteDescription$1;
+        Long lambda$getNativePeerConnection$49;
+        List lambda$getSenders$21;
+        PeerConnection.SignalingState lambda$signalingState$41;
+        List lambda$getTransceivers$23;
+        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
+        List lambda$getReceivers$22;
+        SessionDescription lambda$getLocalDescription$0;
+        RtcCertificatePem lambda$getCertificate$2;
         byte b = this.a;
-        PasskeysActivity passkeysActivity = this.b;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                ksc kscVar = (ksc) obj2;
-                ArrayList arrayList2 = passkeysActivity.b;
-                passkeysActivity.addPasskeyRow = -1;
-                String M0 = on6.M0(2131747235, null);
-                zqc zqcVar = new zqc(2);
-                zqcVar.m = M0;
-                zqcVar.k = 2131624133;
-                arrayList.add(zqcVar);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    k67 k67Var = new k67(passkeysActivity, (byte) 11);
-                    int i2 = qe8.b;
-                    zqc M = zqc.M(qe8.class);
-                    M.H = (TL_account.Passkey) arrayList2.get(i);
-                    M.E = k67Var;
-                    arrayList.add(M);
-                }
-                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().q4.I.f()) {
-                    passkeysActivity.addPasskeyRow = arrayList.size();
-                    zqc c = zqc.c(-1, 2131231857, on6.M0(2131747256, null));
-                    c.r = true;
-                    arrayList.add(c);
-                }
-                arrayList.add(zqc.E(cm.G2(cm.Q2(on6.M0(2131747241, null), -1, 0, new p88(passkeysActivity, (byte) 7), null), true)));
+                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
+                return lambda$connectionState$43;
+            case 1:
+            case 2:
+            case 6:
+            case 7:
+            default:
+                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
+                return lambda$getCertificate$2;
+            case 3:
+                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
+                return lambda$iceConnectionState$42;
+            case 4:
+                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
+                return lambda$getRemoteDescription$1;
+            case 5:
+                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
+                return lambda$getNativePeerConnection$49;
+            case 8:
+                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
+                return lambda$getSenders$21;
+            case 9:
+                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
+                return lambda$signalingState$41;
+            case 10:
+                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
+                return lambda$getTransceivers$23;
+            case 11:
+                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
+                return lambda$iceGatheringState$44;
+            case 12:
+                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
+                return lambda$getReceivers$22;
+            case 13:
+                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
+                return lambda$getLocalDescription$0;
+        }
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 1:
+                peerConnection.lambda$stopRtcEventLog$40();
+                return;
+            case 6:
+                peerConnection.lambda$close$45();
                 return;
             default:
-                passkeysActivity.i0((TL_account.Passkey) obj, (String) obj2);
+                peerConnection.lambda$restartIce$9();
                 return;
         }
+    }
+
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 14:
+                peerConnection.lambda$dispose$46(j);
+                return;
+            default:
+                peerConnection.lambda$removeStream$18(j);
+                return;
+        }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$26;
+        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
+        return lambda$removeTrack$26;
     }
 }

@@ -1,12 +1,9 @@
 package defpackage;
-public final class dt2 extends ft2 {
-    public static ft2 g(int i) {
-        if (i < 0) {
-            return ft2.b;
-        }
-        if (i > 0) {
-            return ft2.c;
-        }
-        return ft2.a;
-    }
+
+import com.google.firebase.components.ComponentRegistrar;
+import java.util.List;
+public interface dt2 {
+    public static final i32 q = new i32((byte) 29);
+
+    List e(ComponentRegistrar componentRegistrar);
 }

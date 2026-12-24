@@ -1,15 +1,12 @@
 package defpackage;
-public final class lz9 implements Runnable {
-    public final byte a;
-    public final nz9 b;
+public final class lz9 {
+    public final short a;
+    public final int b;
+    public final int c;
 
-    public lz9(nz9 nz9Var, byte b) {
-        this.a = b;
-        this.b = nz9Var;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lz9.run():void");
+    public lz9(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

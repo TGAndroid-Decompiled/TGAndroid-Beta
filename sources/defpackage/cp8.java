@@ -1,64 +1,58 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class cp8 {
-    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
-        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
-        boolean z2 = false;
-        TLRPC.PhotoSize x = kj4.x(arrayList, 100, false, null, false);
-        TLRPC.PhotoSize x2 = kj4.x(arrayList, 1000, false, null, false);
-        user.flags |= 32;
-        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-        user.photo = tL_userProfilePhoto;
-        tL_userProfilePhoto.personal = z;
-        tL_userProfilePhoto.photo_id = photo.id;
-        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
-        if (arrayList2 != null && arrayList2.size() > 0) {
-            z2 = true;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
+public final class cp8 {
+    public byte a;
+    public Object b;
+    public Object c;
+
+    public cp8() {
+        this.b = DesugarCollections.synchronizedMap(new nxa(0));
+        this.a = (byte) 0;
+    }
+
+    public final void a(String str, ga6 ga6Var) {
+        Map map = (Map) this.b;
+        if (!map.containsKey(str)) {
+            map.put(str, ga6Var);
+            if (this.a > 0) {
+                new yj9(Looper.getMainLooper(), (byte) 4).post(new uz1(this, ga6Var, str, (byte) 4));
+                return;
+            }
+            return;
         }
-        tL_userProfilePhoto.has_video = z2;
-        if (x != null) {
-            user.photo.photo_small = x.location;
-        }
-        if (x2 != null) {
-            user.photo.photo_big = x2.location;
+        vi6.i(j47.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+    }
+
+    public final void b(Bundle bundle) {
+        Bundle bundle2;
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ga6 ga6Var = (ga6) entry.getValue();
+            if (bundle != null) {
+                bundle2 = bundle.getBundle((String) entry.getKey());
+            } else {
+                bundle2 = null;
+            }
+            ga6Var.onCreate(bundle2);
         }
     }
 
-    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
-        TLRPC.PhotoSize x = kj4.x(photo.sizes, 100, false, null, false);
-        TLRPC.PhotoSize x2 = kj4.x(photo.sizes, 1000, false, null, false);
-        TLRPC.PhotoSize x3 = kj4.x(photo2.sizes, 100, false, null, false);
-        TLRPC.PhotoSize x4 = kj4.x(photo2.sizes, 1000, false, null, false);
-        if (x3 != null && x != null) {
-            kj4.H(i);
-            File L = kj4.L(x3, null, true, true);
-            kj4.H(i);
-            kj4.L(x, null, true, true).renameTo(L);
-            StringBuilder sb = new StringBuilder();
-            sb.append(x.location.volume_id);
-            sb.append("_");
-            String h = cyb.h(sb, x.location.local_id, "@50_50");
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(x3.location.volume_id);
-            sb2.append("_");
-            py5.z().P(h, cyb.h(sb2, x3.location.local_id, "@50_50"), qy5.i(x, photo));
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((ga6) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
         }
-        if (x4 != null && x2 != null) {
-            kj4.H(i);
-            File L2 = kj4.L(x4, null, true, true);
-            kj4.H(i);
-            kj4.L(x2, null, true, true).renameTo(L2);
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append(x2.location.volume_id);
-            sb3.append("_");
-            String h2 = cyb.h(sb3, x2.location.local_id, "@150_150");
-            StringBuilder sb4 = new StringBuilder();
-            sb4.append(x4.location.volume_id);
-            sb4.append("_");
-            py5.z().P(h2, cyb.h(sb4, x4.location.local_id, "@150_150"), qy5.i(x2, photo));
-        }
+    }
+
+    public cp8(int i) {
+        this.a = i;
     }
 }

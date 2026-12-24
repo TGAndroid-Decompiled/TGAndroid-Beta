@@ -1,65 +1,50 @@
 package defpackage;
+public abstract class z1e implements Cloneable {
+    public final b2e a;
+    public b2e b;
+    public boolean c = false;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class z1e extends q3e {
-    public final byte r;
-    public final double s;
-    public final tp9 t;
-
-    public z1e(tp9 tp9Var, double d, byte b) {
-        super(tp9Var, false);
-        this.r = b;
-        this.t = tp9Var;
-        this.s = d;
+    public z1e(b2e b2eVar) {
+        this.a = b2eVar;
+        this.b = (b2e) b2eVar.a(4);
     }
 
-    @Override
-    public final void n() {
-        byte b = this.r;
-        double d = this.s;
-        tp9 tp9Var = this.t;
-        switch (b) {
-            case 0:
-                ezd ezdVar = tp9Var.c;
-                lzd o = o();
-                ezdVar.getClass();
-                if (!Double.isInfinite(d) && !Double.isNaN(d)) {
-                    JSONObject jSONObject = new JSONObject();
-                    long l = ezdVar.l();
-                    try {
-                        jSONObject.put("requestId", l);
-                        jSONObject.put("type", "SET_VOLUME");
-                        jSONObject.put("mediaSessionId", ezdVar.p());
-                        JSONObject jSONObject2 = new JSONObject();
-                        jSONObject2.put("level", d);
-                        jSONObject.put("volume", jSONObject2);
-                    } catch (JSONException unused) {
-                    }
-                    ezdVar.n(l, jSONObject.toString());
-                    ezdVar.n.a(l, o);
-                    return;
-                }
-                throw new IllegalArgumentException("Volume cannot be " + d);
-            default:
-                ezd ezdVar2 = tp9Var.c;
-                lzd o2 = o();
-                if (ezdVar2.f != null) {
-                    JSONObject jSONObject3 = new JSONObject();
-                    long l2 = ezdVar2.l();
-                    try {
-                        jSONObject3.put("requestId", l2);
-                        jSONObject3.put("type", "SET_PLAYBACK_RATE");
-                        jSONObject3.put("playbackRate", d);
-                        mif.i(ezdVar2.f, "mediaStatus should not be null");
-                        jSONObject3.put("mediaSessionId", ezdVar2.f.b);
-                    } catch (JSONException unused2) {
-                    }
-                    ezdVar2.n(l2, jSONObject3.toString());
-                    ezdVar2.u.a(l2, o2);
-                    return;
-                }
-                throw new Exception();
+    public final void a(b2e b2eVar) {
+        b();
+        b2e b2eVar2 = this.b;
+        wce wceVar = wce.c;
+        wceVar.getClass();
+        wceVar.a(b2eVar2.getClass()).d(b2eVar2, b2eVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            b2e b2eVar = (b2e) this.b.a(4);
+            b2e b2eVar2 = this.b;
+            wce wceVar = wce.c;
+            wceVar.getClass();
+            wceVar.a(b2eVar.getClass()).d(b2eVar, b2eVar2);
+            this.b = b2eVar;
+            this.c = false;
         }
+    }
+
+    public final b2e c() {
+        boolean z = this.c;
+        b2e b2eVar = this.b;
+        if (z) {
+            return b2eVar;
+        }
+        wce wceVar = wce.c;
+        wceVar.getClass();
+        wceVar.a(b2eVar.getClass()).b(b2eVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final Object clone() {
+        z1e z1eVar = (z1e) this.a.a(5);
+        z1eVar.a(c());
+        return z1eVar;
     }
 }

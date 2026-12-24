@@ -1,12 +1,4 @@
 package defpackage;
-
-import java.nio.charset.Charset;
-public abstract class lve {
-    public static final Object a;
-
-    static {
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        a = new Object();
-    }
+public abstract class lve extends hid implements z0f {
+    public static final int b = 0;
 }

@@ -1,72 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class bc1 {
-    public ArrayList a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public ArrayList e;
+import java.util.concurrent.ScheduledFuture;
+public final class bc1 implements cc1 {
+    public final byte a;
+    public final Object b;
 
-    public final String a(String str) {
-        String str2;
-        String str3;
-        String str4;
-        String str5 = null;
-        if (str.startsWith(this.b)) {
-            str4 = this.b;
-            str3 = str.substring(str4.length());
-        } else {
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    str2 = (String) obj;
-                    if (str.startsWith(str2)) {
-                        break;
-                    }
-                } else {
-                    str2 = null;
-                    break;
-                }
-            }
-            if (str2 != null) {
-                str3 = str.substring(str2.length());
-                str4 = null;
-                str5 = str2;
-            } else {
-                str3 = str;
-                str4 = null;
-            }
+    public bc1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void a(Throwable th) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ScheduledFuture) obj).cancel(false);
+                return;
+            case 1:
+                ((aw4) obj).invoke(th);
+                return;
+            default:
+                ((hs3) obj).dispose();
+                return;
         }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList2.get(i2);
-            i2++;
-            String a = ((j8a) obj2).a(str3, str4, str5, true);
-            if (a != null) {
-                return a;
-            }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
+            case 1:
+                return "CancelHandler.UserSupplied[" + ((aw4) obj).getClass().getSimpleName() + '@' + bc3.a(this) + ']';
+            default:
+                return "DisposeOnCancel[" + ((hs3) obj) + ']';
         }
-        ArrayList arrayList3 = this.e;
-        int size3 = arrayList3.size();
-        int i3 = 0;
-        while (i3 < size3) {
-            Object obj3 = arrayList3.get(i3);
-            i3++;
-            String a2 = ((j8a) obj3).a(str3, str4, str5, false);
-            if (a2 != null) {
-                return a2;
-            }
-        }
-        if (str4 != null && str3.length() != 0) {
-            return ny6.m(str4, " ", str3);
-        }
-        return str;
     }
 }

@@ -1,9 +1,16 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface cu5 {
-    void a(xwb xwbVar, RectF rectF);
+import org.telegram.tgnet.TLRPC;
+public final class cu5 extends TLRPC.PhotoSize {
+    public final TLRPC.Photo a;
+    public final TLRPC.TL_inputPhoto b;
 
-    void e(Canvas canvas, RectF rectF);
+    public cu5(TLRPC.Photo photo) {
+        this.a = photo;
+        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+        tL_inputPhoto.id = photo.id;
+        tL_inputPhoto.file_reference = photo.file_reference;
+        tL_inputPhoto.access_hash = photo.access_hash;
+        this.b = tL_inputPhoto;
+    }
 }

@@ -1,13 +1,10 @@
 package defpackage;
 public final class ie6 {
-    public static final ie6[] a = {new Enum("SYNCHRONIZED", 0), new Enum("PUBLICATION", 1), new Enum("NONE", 2)};
-    ie6 EF5;
+    public final he6 a;
+    public final int b;
 
-    public static ie6 valueOf(String str) {
-        return (ie6) Enum.valueOf(ie6.class, str);
-    }
-
-    public static ie6[] values() {
-        return (ie6[]) a.clone();
+    public ie6(he6 he6Var, int i) {
+        this.a = he6Var;
+        this.b = i;
     }
 }

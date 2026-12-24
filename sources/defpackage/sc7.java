@@ -1,46 +1,30 @@
 package defpackage;
+public final class sc7 implements Runnable {
+    public final byte a;
+    public final bd7 b;
 
-import android.util.LongSparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-public final class sc7 extends kh0 {
-    public static final sc7[] b = new sc7[4];
-    public final LongSparseArray a;
-
-    public sc7(int i) {
-        super(i);
-        this.a = new LongSparseArray();
+    public sc7(bd7 bd7Var, byte b) {
+        this.a = b;
+        this.b = bd7Var;
     }
 
-    public static sc7 a(int i) {
-        sc7 sc7Var;
-        sc7[] sc7VarArr = b;
-        sc7 sc7Var2 = sc7VarArr[i];
-        if (sc7Var2 == null) {
-            synchronized (sc7.class) {
-                sc7Var = sc7VarArr[i];
-                if (sc7Var == null) {
-                    sc7Var = new sc7(i);
-                    sc7VarArr[i] = sc7Var;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        bd7 bd7Var = this.b;
+        switch (b) {
+            case 0:
+                boolean z = bd7Var.d0.d.r;
+                cv cvVar = bd7Var.f;
+                if (z) {
+                    cvVar.D0(-cvVar.computeVerticalScrollOffset(), 250, bd2.V);
+                    return;
                 }
-            }
-            return sc7Var;
-        }
-        return sc7Var2;
-    }
-
-    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
-        long j = -ug7.C1(tL_updatePendingJoinRequests.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull N0 = getMessagesController().N0(j);
-        if (N0 != null) {
-            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
-            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
-            N0.flags |= 131072;
-            getMessagesStorage().S1(N0, false);
-            v18 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(v18.V, N0, 0, bool, bool);
+                cvVar.D0(cvVar.computeVerticalScrollRange() - (cvVar.computeVerticalScrollExtent() + cvVar.computeVerticalScrollOffset()), 250, bd2.V);
+                return;
+            default:
+                bd7Var.g(true, false);
+                return;
         }
     }
 }

@@ -1,32 +1,29 @@
 package defpackage;
+public final class gkd extends ukd {
+    public final byte b = 0;
+    public final Object c;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-public class gkd {
-    public final String a;
-    public final LinkedHashMap b;
-
-    public gkd(String str) {
-        if (mnf.a(str)) {
-            this.a = str;
-            this.b = new LinkedHashMap();
-            return;
-        }
-        nn6.k("'name' is not a valid token.");
-        throw null;
+    public gkd(hkd hkdVar, hkd hkdVar2) {
+        super(hkdVar2);
+        this.c = hkdVar;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
+    @Override
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((hkd) obj).i(1);
+                return;
+            default:
+                ((ph0) obj).a(new kv2(16, null, null));
+                return;
         }
-        return sb.toString();
+    }
+
+    public gkd(kkd kkdVar, tkd tkdVar, ph0 ph0Var) {
+        super(tkdVar);
+        this.c = ph0Var;
     }
 }

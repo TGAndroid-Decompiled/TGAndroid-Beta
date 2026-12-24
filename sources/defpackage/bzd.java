@@ -1,28 +1,37 @@
 package defpackage;
-public final class bzd extends mxd {
-    public static final bzd n = new bzd(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
 
-    public bzd(Object obj, Object[] objArr, int i) {
-        super((byte) 0);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
+import java.util.Iterator;
+public final class bzd extends hwd {
+    public final transient lzd h;
+    public final transient fzd n;
 
-    public static defpackage.bzd c(int r19, java.lang.Object[] r20, defpackage.lq r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bzd.c(int, java.lang.Object[], lq):bzd");
+    public bzd(lzd lzdVar, fzd fzdVar) {
+        super((byte) 1);
+        this.h = lzdVar;
+        this.n = fzdVar;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bzd.get(java.lang.Object):java.lang.Object");
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.h;
+        this.h.getClass();
+        return 1;
     }
 }

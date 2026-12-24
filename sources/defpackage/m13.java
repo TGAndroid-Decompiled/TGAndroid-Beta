@@ -1,19 +1,27 @@
 package defpackage;
+public final class m13 implements Runnable {
+    public final byte a;
+    public final je1 b;
+    public final rd1 c;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class m13 {
-    public static final Collection a;
+    public m13(je1 je1Var, rd1 rd1Var, byte b) {
+        this.a = b;
+        this.b = je1Var;
+        this.c = rd1Var;
+    }
 
-    static {
-        try {
-            Iterator it = Arrays.asList(new zk()).iterator();
-            it.getClass();
-            a = kpa.a(new hx2(new lpa(it, (byte) 1)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        rd1 rd1Var = this.c;
+        je1 je1Var = this.b;
+        switch (b) {
+            case 0:
+                je1Var.a(rd1Var);
+                return;
+            default:
+                je1Var.a(rd1Var);
+                return;
         }
     }
 }

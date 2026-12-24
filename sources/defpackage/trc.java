@@ -1,22 +1,25 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class trc implements yvc {
+import org.telegram.messenger.video.VideoAds;
+public final class trc implements Runnable {
     public final byte a;
+    public final VideoAds b;
+
+    public trc(VideoAds videoAds, byte b) {
+        this.a = b;
+        this.b = videoAds;
+    }
 
     @Override
-    public final void a(Object obj) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        VideoAds videoAds = this.b;
+        switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
+                VideoAds.k(videoAds);
                 return;
             default:
-                View view = (View) obj;
-                if (view instanceof djc) {
-                    ((djc) view).a(true);
-                    return;
-                }
+                VideoAds.n(videoAds);
                 return;
         }
     }

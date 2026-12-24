@@ -1,6 +1,10 @@
 package defpackage;
+public interface af6 {
+    void K(int i, int i2);
 
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class af6 {
-    public static final AtomicBoolean a = new AtomicBoolean(false);
+    void K0(int i, int i2);
+
+    void u(int i, int i2);
+
+    void y0(int i, int i2);
 }

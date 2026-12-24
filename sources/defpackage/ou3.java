@@ -1,35 +1,12 @@
 package defpackage;
+public interface ou3 {
+    void I(int i, f77 f77Var);
 
-import sun.misc.Unsafe;
-public final class ou3 extends zaa {
-    public static final long f = ey.a.objectFieldOffset(ou3.class.getDeclaredField("_decision$volatile"));
-    private volatile int _decision$volatile;
+    void N(int i, f77 f77Var, bm2 bm2Var);
 
-    @Override
-    public final void f(Object obj) {
-        g(obj);
-    }
+    void a(int i, f77 f77Var, Exception exc);
 
-    @Override
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    hd8.b(wbf.a(this.e), hze.a(obj));
-                    return;
-                } else {
-                    wzb.b("Already resumed");
-                    return;
-                }
-            }
-            ou3 ou3Var = this;
-            if (unsafe.compareAndSwapInt(ou3Var, j, 0, 2)) {
-                return;
-            }
-            this = ou3Var;
-        }
-    }
+    void n(int i, f77 f77Var, int i2);
+
+    void y(int i, f77 f77Var);
 }

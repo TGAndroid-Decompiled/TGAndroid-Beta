@@ -1,17 +1,24 @@
 package defpackage;
-public final class p2f implements j58 {
-    public static final p2f a = new Object();
+public enum p2f implements bqd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
+    p2f(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int zza() {
+        return this.a;
     }
 }

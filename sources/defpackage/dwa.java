@@ -1,75 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class dwa extends FrameLayout {
-    public final xf0 a;
-    public final vva b;
-    public final TextView c;
-    public long d;
-    public long e;
-    public final int f;
-    public final f6c h;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class dwa extends c4 {
+    public static final Parcelable.Creator<dwa> CREATOR = new fkd((byte) 24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final String n;
+    public final v89 r;
 
-    public dwa(Context context, f6c f6cVar) {
-        super(context);
-        this.f = ztc.w0;
-        this.h = f6cVar;
-        setWillNotDraw(false);
-        xf0 xf0Var = new xf0(context);
-        this.a = xf0Var;
-        xf0Var.setRoundRadius(cm.M(28.0f));
-        addView(xf0Var, zdf.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        m7c.X(textView, j6c.d5, f6cVar);
-        textView.setTextSize(1, 12.0f);
-        textView.setMaxLines(2);
-        textView.setGravity(49);
-        textView.setLines(2);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, zdf.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
-        this.b = new vva(this, f6cVar, (byte) 1);
-        int i = j6c.c6;
-        Drawable V = j6c.V(j6c.v0(null, i, false), cm.M(2.0f), cm.M(2.0f));
-        i7c M = m7c.M(i);
-        setBackground(V);
-        m7c.j(this, V, null, M, null);
+    public dwa(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, v89 v89Var) {
+        raf.h(str);
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = uri;
+        this.f = str5;
+        this.h = str6;
+        this.n = str7;
+        this.r = v89Var;
     }
 
-    public long getCurrentDialog() {
-        return this.d;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof dwa)) {
+            return false;
+        }
+        dwa dwaVar = (dwa) obj;
+        if (!o9f.a(this.a, dwaVar.a) || !o9f.a(this.b, dwaVar.b) || !o9f.a(this.c, dwaVar.c) || !o9f.a(this.d, dwaVar.d) || !o9f.a(this.e, dwaVar.e) || !o9f.a(this.f, dwaVar.f) || !o9f.a(this.h, dwaVar.h) || !o9f.a(this.n, dwaVar.n) || !o9f.a(this.r, dwaVar.r)) {
+            return false;
+        }
+        return true;
     }
 
-    public long getCurrentTopic() {
-        return this.e;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(103.0f), 1073741824));
-    }
-
-    public void setAsNewBotForumTopic(boolean z) {
-        int i;
-        if (z) {
-            i = 2131745033;
-        } else {
-            i = 2131745032;
-        }
-        this.c.setText(on6.M0(i, null));
-        xf0 xf0Var = this.a;
-        xf0Var.setAnimatedEmojiDrawable(null);
-        iw4 iw4Var = new iw4(iw4.k[0]);
-        oe6 oe6Var = new oe6(1, null);
-        oe6Var.a("");
-        oe6Var.i = 1.8f;
-        pq2 pq2Var = new pq2(iw4Var, oe6Var, 0, 0);
-        pq2Var.x = true;
-        xf0Var.setImageDrawable(pq2Var);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 1, this.a);
+        ucf.l(parcel, 2, this.b);
+        ucf.l(parcel, 3, this.c);
+        ucf.l(parcel, 4, this.d);
+        ucf.k(parcel, 5, this.e, i);
+        ucf.l(parcel, 6, this.f);
+        ucf.l(parcel, 7, this.h);
+        ucf.l(parcel, 8, this.n);
+        ucf.k(parcel, 9, this.r, i);
+        ucf.s(parcel, r);
     }
 }

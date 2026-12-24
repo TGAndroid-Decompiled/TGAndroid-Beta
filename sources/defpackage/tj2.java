@@ -1,156 +1,324 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ActionBar.e;
-public final class tj2 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.graphics.drawable.Drawable;
+import android.os.Looper;
+import android.util.SparseArray;
+import android.view.Choreographer;
+import android.view.View;
+import java.lang.reflect.Field;
+import java.util.Iterator;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class tj2 implements Choreographer.FrameCallback {
+    public static final long[] r;
+    public static tj2 s;
+    public final Choreographer a;
+    public final SparseArray b;
+    public final oj9 c;
+    public final oj9 d;
+    public final oj9 e;
+    public long f;
+    public long h;
+    public int n;
 
-    public tj2(zj2 zj2Var, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
-        this.a = (byte) 0;
-        this.d = zj2Var;
-        this.e = iArr;
-        this.b = arrayList;
-        this.c = z;
-        this.f = user;
+    static {
+        int i;
+        boolean z;
+        int i2;
+        int i3 = 60;
+        long[] jArr = new long[60];
+        int i4 = 0;
+        while (i4 < i3) {
+            int i5 = i4 + 1;
+            int i6 = 2;
+            int i7 = 1;
+            for (int i8 = 2; i8 <= i3; i8++) {
+                if (i3 % i8 == 0 && Math.abs(i8 - i5) < Math.abs(i7 - i5)) {
+                    i7 = i8;
+                }
+            }
+            int i9 = i3 / i7;
+            long j = 0;
+            for (int i10 = 0; i10 < i3; i10 += i9) {
+                j |= 1 << i10;
+            }
+            int i11 = i5 - i7;
+            int abs = Math.abs(i11);
+            int i12 = 0;
+            while (i12 < abs) {
+                int i13 = (((i12 << 1) + 1) * 60) / (abs << 1);
+                int i14 = 0;
+                while (true) {
+                    i = i3;
+                    if (i14 < i3) {
+                        int i15 = 0;
+                        while (i15 < i6) {
+                            if (i15 == 0) {
+                                i2 = i14;
+                            } else {
+                                i2 = -i14;
+                            }
+                            int i16 = ((i13 + i2) + 60) % 60;
+                            long j2 = 1 << i16;
+                            long j3 = j & j2;
+                            if (i11 > 0) {
+                                if (j3 == 0 && (i9 % 2 != 0 || i16 % 2 != 0)) {
+                                    j |= j2;
+                                    z = true;
+                                    break;
+                                }
+                                i15++;
+                                i6 = 2;
+                            } else if (j3 == 0) {
+                                i15++;
+                                i6 = 2;
+                            } else {
+                                j &= ~j2;
+                                z = true;
+                                break;
+                            }
+                        }
+                        z = false;
+                        if (!z) {
+                            i14++;
+                            i3 = i;
+                            i6 = 2;
+                        }
+                    }
+                }
+                i12++;
+                i3 = i;
+                i6 = 2;
+            }
+            jArr[i4] = j;
+            i4 = i5;
+        }
+        r = jArr;
+    }
+
+    public tj2() {
+        Choreographer choreographer = Choreographer.getInstance();
+        this.a = choreographer;
+        this.b = new SparseArray();
+        this.c = new oj9(0, false);
+        this.d = new oj9(0, false);
+        this.e = new oj9(0, false);
+        choreographer.postFrameCallback(this);
+    }
+
+    public static void d() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            return;
+        }
+        cub.b("Choreographer60FpsContent must be used on the main thread");
+    }
+
+    public static tj2 e() {
+        d();
+        tj2 tj2Var = s;
+        if (tj2Var == null) {
+            tj2 tj2Var2 = new tj2();
+            s = tj2Var2;
+            return tj2Var2;
+        }
+        return tj2Var;
+    }
+
+    public final void a(int i, Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int max = Math.max(1, Math.min(i, 60));
+        h(runnable);
+        f(max).c.add(runnable);
+    }
+
+    public final void b(en enVar, int i) {
+        d();
+        int max = Math.max(1, Math.min(i, 60));
+        g(enVar);
+        f(max).b.add(enVar);
+    }
+
+    public final void c(int i, Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int max = Math.max(1, Math.min(i, 60));
+        i(runnable);
+        sj2 f = f(max);
+        oj9 oj9Var = f.d;
+        if (oj9Var == null) {
+            oj9Var = new oj9(0, false);
+            f.d = oj9Var;
+        }
+        oj9Var.add(runnable);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int indexOf;
-        TL_iv.TL_inputRichMessage tL_inputRichMessage;
-        switch (this.a) {
-            case 0:
-                zj2 zj2Var = (zj2) this.d;
-                zj2Var.getClass();
-                cm.f3(new zma(zj2Var, tL_error, tLObject, (int[]) this.e, (ArrayList) this.b, this.c, (TLRPC.User) this.f));
-                return;
-            case 1:
-                gz2 gz2Var = (gz2) this.d;
-                ArrayList arrayList = (ArrayList) this.b;
-                ArrayList arrayList2 = (ArrayList) this.e;
-                boolean z = this.c;
-                String str = (String) this.f;
-                if (tL_error == null) {
-                    gz2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    sr7 messagesStorage = gz2Var.getMessagesStorage();
-                    messagesStorage.getClass();
-                    if (!arrayList.isEmpty()) {
-                        messagesStorage.a.b(new q61(messagesStorage, arrayList, (byte) 22));
-                    }
-                    Utilities.h.b(new vy2(gz2Var, arrayList2, (byte) 1));
-                    for (int i = 0; i < arrayList2.size(); i++) {
-                        TLRPC.User user = (TLRPC.User) arrayList2.get(i);
-                        if (!TextUtils.isEmpty(user.phone)) {
-                            gz2Var.getMessagesStorage().e(user.phone, "");
-                            dz2 dz2Var = (dz2) gz2Var.d0.get(user.phone);
-                            if (dz2Var != null && (indexOf = dz2Var.g.indexOf(user.phone)) != -1) {
-                                dz2Var.h.set(indexOf, 1);
+    public final void doFrame(long j) {
+        long j2 = this.h;
+        long j3 = 0;
+        if (j2 == 0) {
+            this.h = j;
+        } else {
+            long j4 = (j - j2) + this.f;
+            this.f = j4;
+            this.h = j;
+            if (j4 >= 16666666) {
+                this.f = j4 % 16666666;
+                oj9 oj9Var = this.d;
+                oj9 oj9Var2 = this.c;
+                oj9 oj9Var3 = this.e;
+                SparseArray sparseArray = this.b;
+                long j5 = 1 << this.n;
+                int i = 0;
+                while (i < sparseArray.size()) {
+                    sj2 sj2Var = (sj2) sparseArray.valueAt(i);
+                    if ((sj2Var.a & j5) != j3) {
+                        oj9 oj9Var4 = sj2Var.d;
+                        if (oj9Var4 != null) {
+                            sj2Var.d = null;
+                            Iterator it = oj9Var4.iterator();
+                            while (it.hasNext()) {
+                                ((Runnable) it.next()).run();
                             }
                         }
-                    }
-                    cm.f3(new gh(gz2Var, arrayList2, z, str, (byte) 14));
-                    return;
-                }
-                return;
-            case 2:
-                cd7 cd7Var = (cd7) this.d;
-                TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.e;
-                boolean z2 = this.c;
-                TLRPC.User user2 = (TLRPC.User) this.f;
-                TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest = (TLRPC.TL_messages_hideChatJoinRequest) this.b;
-                if (tL_error == null) {
-                    ep7.s1(cd7Var.k).Z3((TLRPC.TL_updates) tLObject, false);
-                }
-                cm.f3(new zma(cd7Var, tL_error, tLObject, tL_chatInviteImporter, z2, user2, tL_messages_hideChatJoinRequest));
-                return;
-            case 3:
-                cm.f3(new una((noa) this.d, tLObject, (TLRPC.TL_messages_requestUrlAuth) this.e, (zw1) this.b, (String) this.f, this.c, (byte) 0));
-                return;
-            case 4:
-                noa noaVar = (noa) this.d;
-                boolean z3 = this.c;
-                ug7 ug7Var = (ug7) this.e;
-                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.b;
-                e eVar = (e) this.f;
-                if (tL_error == null) {
-                    if (z3 && ug7Var != null) {
-                        ug7Var.A2 = true;
-                    }
-                    noaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    cm.f3(new av1(noaVar, ug7Var));
-                    return;
-                }
-                if (mk4.r(tL_error.text)) {
-                    String str2 = tL_error.text;
-                    bn7 bn7Var = new bn7(noaVar, tL_messages_editMessage, ug7Var, eVar, z3);
-                    if (ug7Var != null && (tL_inputRichMessage = tL_messages_editMessage.rich_message) != null) {
-                        ArrayList arrayList3 = new ArrayList(tL_inputRichMessage.documents.size() + tL_inputRichMessage.photos.size());
-                        arrayList3.addAll(tL_inputRichMessage.photos);
-                        arrayList3.addAll(tL_inputRichMessage.documents);
-                        if (!arrayList3.isEmpty()) {
-                            int c = mk4.c(str2);
-                            noaVar.getFileRefController().u(new Object[]{arrayList3.get((c < 0 || c >= arrayList3.size()) ? 0 : 0), bn7Var}, ug7Var);
-                            return;
+                        Iterator it2 = sj2Var.b.iterator();
+                        while (it2.hasNext()) {
+                            en enVar = (en) it2.next();
+                            switch (enVar.a) {
+                                case 0:
+                                    fn fnVar = (fn) enVar.b;
+                                    int i2 = fnVar.P0 + 1;
+                                    fnVar.P0 = i2;
+                                    if (i2 > 10) {
+                                        fnVar.Q0 = true;
+                                    }
+                                    fnVar.i();
+                                    if (!fnVar.T0) {
+                                        break;
+                                    } else {
+                                        fnVar.S0 = true;
+                                        fnVar.t();
+                                        break;
+                                    }
+                                case 1:
+                                    Field field = EditTextBoldCursor.F1;
+                                    ((EditTextBoldCursor) enVar.b).invalidate();
+                                    break;
+                                default:
+                                    cd9 cd9Var = (cd9) enVar.b;
+                                    int i3 = cd9Var.J0 + 1;
+                                    cd9Var.J0 = i3;
+                                    if (i3 > 10) {
+                                        cd9Var.K0 = true;
+                                    }
+                                    cd9Var.h();
+                                    if (!cd9Var.N0) {
+                                        break;
+                                    } else {
+                                        cd9Var.M0 = true;
+                                        cd9Var.t();
+                                        break;
+                                    }
+                            }
+                        }
+                        Iterator it3 = sj2Var.c.iterator();
+                        while (it3.hasNext()) {
+                            ((Runnable) it3.next()).run();
                         }
                     }
+                    i++;
+                    j3 = 0;
                 }
-                cm.f3(new gka(noaVar, ug7Var, (byte) 2));
-                if (eVar != null) {
-                    cm.f3(new vna(noaVar, tL_error, eVar, tL_messages_editMessage, (byte) 0));
+                Iterator it4 = oj9Var3.iterator();
+                while (it4.hasNext()) {
+                    ((View) it4.next()).invalidate();
+                }
+                Iterator it5 = oj9Var2.iterator();
+                while (it5.hasNext()) {
+                    ((Drawable) it5.next()).invalidateSelf();
+                }
+                oj9Var3.clear();
+                oj9Var2.clear();
+                if (this.n % 2 == 0) {
+                    Iterator it6 = oj9Var.iterator();
+                    while (it6.hasNext()) {
+                        ((Drawable) it6.next()).invalidateSelf();
+                    }
+                    oj9Var.clear();
+                }
+                int i4 = this.n + 1;
+                this.n = i4;
+                if (i4 == 60) {
+                    this.n = 0;
+                }
+            }
+        }
+        this.a.postFrameCallback(this);
+    }
+
+    public final sj2 f(int i) {
+        int max = Math.max(1, Math.min(i, 60));
+        SparseArray sparseArray = this.b;
+        sj2 sj2Var = (sj2) sparseArray.get(max);
+        if (sj2Var == null) {
+            sj2 sj2Var2 = new sj2(r[max - 1]);
+            sparseArray.put(max, sj2Var2);
+            return sj2Var2;
+        }
+        return sj2Var;
+    }
+
+    public final void g(en enVar) {
+        d();
+        if (enVar != null) {
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.b;
+                if (i < sparseArray.size() && !((sj2) sparseArray.valueAt(i)).b.remove(enVar)) {
+                    i++;
+                } else {
                     return;
                 }
-                return;
-            default:
-                cm.f3(new zma((mqc) this.d, tL_error, this.c, tLObject, (byte[]) this.e, (String) this.b, (TL_account.passwordInputSettings) this.f));
-                return;
+            }
         }
     }
 
-    public tj2(gz2 gz2Var, ArrayList arrayList, ArrayList arrayList2, boolean z, String str) {
-        this.a = (byte) 1;
-        this.d = gz2Var;
-        this.b = arrayList;
-        this.e = arrayList2;
-        this.c = z;
-        this.f = str;
+    public final void h(Runnable runnable) {
+        d();
+        if (runnable != null) {
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.b;
+                if (i < sparseArray.size() && !((sj2) sparseArray.valueAt(i)).c.remove(runnable)) {
+                    i++;
+                } else {
+                    return;
+                }
+            }
+        }
     }
 
-    public tj2(cd7 cd7Var, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
-        this.a = (byte) 2;
-        this.d = cd7Var;
-        this.e = tL_chatInviteImporter;
-        this.c = z;
-        this.f = user;
-        this.b = tL_messages_hideChatJoinRequest;
-    }
-
-    public tj2(noa noaVar, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, zw1 zw1Var, String str, boolean z) {
-        this.a = (byte) 3;
-        this.d = noaVar;
-        this.e = tL_messages_requestUrlAuth;
-        this.b = zw1Var;
-        this.f = str;
-        this.c = z;
-    }
-
-    public tj2(Object obj, boolean z, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = z;
-        this.e = obj2;
-        this.b = obj3;
-        this.f = obj4;
+    public final void i(Runnable runnable) {
+        d();
+        if (runnable != null) {
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.b;
+                if (i < sparseArray.size()) {
+                    oj9 oj9Var = ((sj2) sparseArray.valueAt(i)).d;
+                    if (oj9Var == null || !oj9Var.remove(runnable)) {
+                        i++;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+        }
     }
 }

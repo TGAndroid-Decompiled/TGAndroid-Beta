@@ -1,50 +1,22 @@
 package defpackage;
+public final class bh4 extends oz2 {
+    public ch4 a;
+    public Object b;
+    public Object c;
+    public nh4 d;
+    public Object e;
+    public final ch4 f;
+    public int h;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-public final class bh4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-
-    public bh4(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = obj2;
+    public bh4(ch4 ch4Var, oz2 oz2Var) {
+        super(oz2Var);
+        this.f = ch4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        int i = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                ih4 ih4Var = (ih4) obj2;
-                ih4Var.K = i;
-                ih4Var.L = 0.0f;
-                ((b24) obj).run();
-                for (int i2 = 0; i2 < ih4Var.getChildCount(); i2++) {
-                    ih4Var.getChildAt(i2).setAlpha(0.0f);
-                    ih4Var.getChildAt(i2).setTranslationY(cm.M(6.0f));
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ih4Var.N = ofFloat;
-                ofFloat.addUpdateListener(new kg4(this, (byte) 2));
-                ofFloat.addListener(new bk2(this, (byte) 25));
-                ofFloat.setDuration(360L);
-                ofFloat.setInterpolator(i83.h);
-                ofFloat.start();
-                return;
-            default:
-                lq lqVar = (lq) obj2;
-                ((bn9) lqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
-                lqVar.c = null;
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.b(null, this);
     }
 }

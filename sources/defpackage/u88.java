@@ -1,9 +1,41 @@
 package defpackage;
-public final class u88 extends fkd {
-    public final tt5 b;
 
-    public u88(int i, String str, tt5 tt5Var) {
-        super(i, str);
-        this.b = tt5Var;
+import org.telegram.ui.PasscodeActivity;
+public final class u88 implements Runnable {
+    public final byte a;
+    public final PasscodeActivity b;
+    public final boolean c;
+
+    public u88(PasscodeActivity passcodeActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
+        this.c = z;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.getMediaDataController().p();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    cd6 cd6Var = passcodeActivity.V;
+                    if (cd6Var != null) {
+                        bm.g3(cd6Var);
+                        passcodeActivity.V = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                }
+                xw7.e().k(53, new Object[0]);
+                return;
+            default:
+                passcodeActivity.x.e(true, z);
+                bm.r(passcodeActivity.U);
+                return;
+        }
     }
 }

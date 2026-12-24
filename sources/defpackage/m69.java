@@ -1,102 +1,73 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class m69 implements kn0 {
-    public final ProfileActivity a;
+import j$.util.Objects;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+public final class m69 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public m69(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public m69(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override
-    public final float C0() {
-        return a().C0();
-    }
-
-    @Override
-    public final int C1() {
-        int C1 = a().C1();
-        RectF rectF = ProfileActivity.v7;
-        return j6c.p1(1.0f - this.a.n2(), C1);
-    }
-
-    @Override
-    public final int G0() {
-        int G0 = a().G0();
-        RectF rectF = ProfileActivity.v7;
-        return lq2.f(this.a.n2(), G0, 352321535);
-    }
-
-    @Override
-    public final float J0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final float K0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final int O() {
-        int O = a().O();
-        RectF rectF = ProfileActivity.v7;
-        return lq2.f(this.a.n2(), O, 553648127);
-    }
-
-    public final kn0 a() {
-        ProfileActivity profileActivity = this.a;
-        nn0 nn0Var = profileActivity.g6;
-        if (nn0Var == null) {
-            nn0 l = pfe.l(profileActivity.D0);
-            profileActivity.g6 = l;
-            return l;
+    public static m69 a(File file) {
+        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
+        try {
+            m69 m69Var = new m69(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
+            dataInputStream.close();
+            return m69Var;
+        } catch (Throwable th) {
+            try {
+                dataInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
-        return nn0Var;
     }
 
-    @Override
-    public final float b0() {
-        return ((nn0) a()).h;
+    public final void b(File file) {
+        file.delete();
+        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
+        try {
+            dataOutputStream.writeInt(this.a);
+            dataOutputStream.writeInt(this.b);
+            dataOutputStream.writeLong(this.c);
+            dataOutputStream.writeLong(this.d);
+            dataOutputStream.close();
+        } catch (Throwable th) {
+            try {
+                dataOutputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
     }
 
-    @Override
-    public final float d1() {
-        return a().d1();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof m69)) {
+            m69 m69Var = (m69) obj;
+            if (this.b == m69Var.b && this.c == m69Var.c && this.a == m69Var.a && this.d == m69Var.d) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final int j() {
-        nn0 nn0Var = (nn0) a();
-        int a = nn0Var.a(nn0Var.e);
-        RectF rectF = ProfileActivity.v7;
-        return j6c.p1(1.0f - this.a.n2(), a);
-    }
-
-    @Override
-    public final float n0() {
-        ((nn0) a()).getClass();
-        return 0.0f;
-    }
-
-    @Override
-    public final float n1() {
-        return 0.0f;
-    }
-
-    @Override
-    public final int o1() {
-        return 0;
-    }
-
-    @Override
-    public final float s0() {
-        return ((nn0) a()).f;
-    }
-
-    @Override
-    public final int z0() {
-        return 0;
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

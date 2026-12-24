@@ -1,17 +1,18 @@
 package defpackage;
-public final class tke implements j58 {
-    public static final tke a = new Object();
+public enum tke implements d7f {
+    FORMAT_UNKNOWN(0),
+    FORMAT_LUMINANCE(1),
+    FORMAT_RGB8(2),
+    FORMAT_MONOCHROME(3);
+    
+    public final byte a;
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+    tke(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + tke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

@@ -1,35 +1,54 @@
 package defpackage;
-public final class p0g extends v4g {
-    private static final p0g zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private btf zzg;
 
-    static {
-        ?? v4gVar = new v4g();
-        zzb = v4gVar;
-        v4g.e(p0g.class, v4gVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
+public final class p0g extends c4 {
+    public static final Parcelable.Creator<p0g> CREATOR = new zyf((byte) 14);
+    public final x0f a;
+    public final long b;
+    public final int c;
+    public final String d;
+    public final zoe e;
+    public final boolean f;
+    public final int h;
+    public final int n;
+    public final String r;
+
+    public p0g(x0f x0fVar, long j, int i, String str, zoe zoeVar, boolean z, int i2, int i3, String str2) {
+        this.a = x0fVar;
+        this.b = j;
+        this.c = i;
+        this.d = str;
+        this.e = zoeVar;
+        this.f = z;
+        this.h = i2;
+        this.n = i3;
+        this.r = str2;
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
     }
 
     @Override
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new u4g(zzb);
-                }
-                return new v4g();
-            }
-            return new s6g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", en2.x, "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 1, this.a, i);
+        ucf.q(parcel, 2, 8);
+        parcel.writeLong(this.b);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        ucf.l(parcel, 4, this.d);
+        ucf.k(parcel, 5, this.e, i);
+        ucf.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        ucf.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        ucf.q(parcel, 8, 4);
+        parcel.writeInt(this.n);
+        ucf.l(parcel, 9, this.r);
+        ucf.s(parcel, r);
     }
 }

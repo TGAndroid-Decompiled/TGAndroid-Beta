@@ -1,10 +1,26 @@
 package defpackage;
+public final class bvb extends fvb {
+    public int d;
 
-import java.util.regex.Pattern;
-public abstract class bvb {
-    public static final int a = 0;
+    @Override
+    public final int a(ovb ovbVar, hvb hvbVar, avb avbVar, int i, boolean z) {
+        return Math.max(0, this.a - avbVar.a(hvbVar, i));
+    }
 
-    static {
-        Pattern.compile("\\$\\{(.*?)\\}");
+    @Override
+    public final void b(int i, int i2) {
+        super.b(i, i2);
+        this.d = Math.max(this.d, i + i2);
+    }
+
+    @Override
+    public final void c() {
+        super.c();
+        this.d = Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final int d(boolean z) {
+        return Math.max(super.d(z), this.d);
     }
 }

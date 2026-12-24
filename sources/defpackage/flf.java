@@ -1,14 +1,17 @@
 package defpackage;
-
-import android.text.Spannable;
 public abstract class flf {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        Object[] spans;
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
+    public static int a(int i, int i2) {
+        if (i2 >= 0) {
+            int i3 = i + (i >> 1) + 1;
+            if (i3 < i2) {
+                i3 = Integer.highestOneBit(i2 - 1) << 1;
             }
+            if (i3 < 0) {
+                return Integer.MAX_VALUE;
+            }
+            return i3;
         }
-        spannable.setSpan(obj, i, i2, 33);
+        o67.b("cannot store more than MAX_VALUE elements");
+        return 0;
     }
 }

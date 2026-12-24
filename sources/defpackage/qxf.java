@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class qxf {
+public final class qxf {
 }

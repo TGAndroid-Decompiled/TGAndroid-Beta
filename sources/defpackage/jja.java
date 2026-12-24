@@ -1,28 +1,24 @@
 package defpackage;
 
-import android.view.View;
-public final class jja implements View.OnClickListener {
-    public final byte a;
-    public final nja b;
-
-    public jja(nja njaVar, byte b) {
-        this.a = b;
-        this.b = njaVar;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        nja njaVar = this.b;
-        switch (b) {
-            case 0:
-                njaVar.Y1.clear();
-                njaVar.S1.d.b(true);
-                njaVar.d1(true, false);
-                return;
-            default:
-                njaVar.Y0(false);
-                return;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+public abstract class jja extends lja {
+    public static List a(eja ejaVar) {
+        ejaVar.getClass();
+        Iterator it = ejaVar.iterator();
+        if (!it.hasNext()) {
+            return w54.a;
         }
+        Object next = it.next();
+        if (!it.hasNext()) {
+            return do2.a(next);
+        }
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(next);
+        while (it.hasNext()) {
+            arrayList.add(it.next());
+        }
+        return arrayList;
     }
 }

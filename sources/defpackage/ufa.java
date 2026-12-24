@@ -1,35 +1,24 @@
 package defpackage;
-public final class ufa {
-    public static final ufa c = new ufa(0, 0);
-    public final long a;
-    public final long b;
 
-    public ufa(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ufa extends View {
+    public final TL_stars.StarGift a;
+    public final float b;
+
+    public ufa(Context context, TL_stars.StarGift starGift, float f) {
+        super(context);
+        this.a = starGift;
+        this.b = f;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (this.a == null) {
+            super.onMeasure(i, i2);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), 1073741824), i2);
         }
-        if (obj != null && ufa.class == obj.getClass()) {
-            ufa ufaVar = (ufa) obj;
-            if (this.a == ufaVar.a && this.b == ufaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return ny6.p(sb, this.b, "]");
     }
 }

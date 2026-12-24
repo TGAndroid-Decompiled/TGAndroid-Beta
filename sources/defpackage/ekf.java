@@ -1,17 +1,28 @@
 package defpackage;
-public final class ekf implements j58 {
-    public static final ekf a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public abstract class ekf {
+    public static boolean a(lma lmaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof dyd) {
+            collection = ((dyd) collection).zza();
         }
-        throw new ClassCastException();
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > lmaVar.size()) {
+            Iterator<E> it = lmaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
+                }
+            }
+            return z;
+        }
+        for (Object obj : collection) {
+            z |= lmaVar.remove(obj);
+        }
+        return z;
     }
 }

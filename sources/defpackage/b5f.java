@@ -1,41 +1,53 @@
 package defpackage;
-public abstract class b5f {
-    public static final void a(ad1 ad1Var, v03 v03Var, boolean z) {
-        Object g;
-        wrc wrcVar;
-        Object r = ad1Var.r();
-        Throwable f = ad1Var.f(r);
-        if (f != null) {
-            g = new cu9(f);
-        } else {
-            g = ad1Var.g(r);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+public final class b5f extends c4 {
+    public static final Parcelable.Creator<b5f> CREATOR = new uhe((byte) 4);
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public b5f(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        String str;
+        String str2;
+        if (this == obj) {
+            return true;
         }
-        if (z) {
-            v03Var.getClass();
-            nu3 nu3Var = (nu3) v03Var;
-            w03 w03Var = nu3Var.e;
-            Object obj = nu3Var.h;
-            i13 context = w03Var.getContext();
-            Object c = r3e.c(context, obj);
-            if (c != r3e.a) {
-                wrcVar = l0f.c(w03Var, context, c);
-            } else {
-                wrcVar = null;
-            }
-            try {
-                w03Var.resumeWith(g);
-                if (wrcVar != null && !wrcVar.S()) {
-                    return;
-                }
-                r3e.a(context, c);
-                return;
-            } catch (Throwable th) {
-                if (wrcVar == null || wrcVar.S()) {
-                    r3e.a(context, c);
-                }
-                throw th;
+        if (obj != null && b5f.class == obj.getClass()) {
+            b5f b5fVar = (b5f) obj;
+            if (this.b == b5fVar.b && this.c == b5fVar.c && ((str2 = this.a) == (str = b5fVar.a) || (str2 != null && str2.equals(str)))) {
+                return true;
             }
         }
-        v03Var.resumeWith(g);
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        return o40.l(xu2.n("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 1, this.a);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        ucf.s(parcel, r);
     }
 }

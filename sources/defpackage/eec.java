@@ -1,34 +1,60 @@
 package defpackage;
-public enum eec extends lfc {
-    public eec() {
-        super("AfterAttributeValue_quoted", 40);
+
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class eec extends xkc {
+    public static final int b = 0;
+
+    static {
+        xkc.h(new xkc());
     }
 
     @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        char d = qm1Var.d();
-        wdc wdcVar = lfc.a0;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                gdc gdcVar = lfc.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        vccVar.m(this);
-                        qm1Var.q();
-                        vccVar.c = wdcVar;
-                        return;
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        boolean z2;
+        int i;
+        fec fecVar = (fec) view;
+        boolean z3 = false;
+        if (ykcVar.s) {
+            fecVar.f();
+        } else {
+            Object obj = ykcVar.H;
+            if (obj == null) {
+                if (ykcVar.d == -2) {
+                    fecVar.c();
+                } else {
+                    if ((ykcVar.z & 1) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
                     }
-                    vccVar.l(this);
-                    vccVar.c = gdcVar;
-                    return;
+                    fecVar.d(z2, ykcVar.r, ykcVar.e);
                 }
-                vccVar.k();
-                vccVar.c = gdcVar;
-                return;
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z4 = ykcVar.J;
+                long j = ykcVar.y;
+                if (!z4) {
+                    fecVar.g(j, (TLRPC.TL_forumTopic) obj, ykcVar.e);
+                } else {
+                    fecVar.b(j, (TLRPC.TL_forumTopic) obj, ykcVar.e);
+                }
             }
-            vccVar.c = lfc.i0;
-            return;
         }
-        vccVar.c = wdcVar;
+        if (q7e.a(ykcVar.z, 8)) {
+            i = bm.M(10.0f);
+        } else {
+            i = 0;
+        }
+        fecVar.M = i;
+        if (pmcVar != null && pmcVar.k3 && fecVar.s) {
+            z3 = true;
+        }
+        fecVar.setReorder(z3);
+    }
+
+    @Override
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new fec(i, k0cVar, context);
     }
 }

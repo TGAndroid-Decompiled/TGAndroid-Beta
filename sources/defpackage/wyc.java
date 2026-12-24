@@ -1,27 +1,13 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
-public abstract class wyc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
-
-    public wyc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
-    }
-
-    public abstract void a();
-
-    public abstract void b();
-
+import org.webrtc.RendererCommon;
+public final class wyc implements RendererCommon.RendererEvents {
     @Override
-    public final void onDisplayAdded(int i) {
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        bm.g3(new g4b((byte) 13));
     }
 
     @Override
-    public final void onDisplayRemoved(int i) {
+    public final void onFirstFrameRendered() {
     }
 }

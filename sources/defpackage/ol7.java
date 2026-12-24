@@ -1,17 +1,28 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class ol7 implements Comparator {
+import java.util.ArrayList;
+public final class ol7 implements Runnable {
     public final byte a;
-    public final ep7 b;
+    public final en7 b;
+    public final int c;
+    public final ArrayList d;
 
-    public ol7(ep7 ep7Var, byte b) {
-        this.a = b;
-        this.b = ep7Var;
+    public ol7(en7 en7Var, ArrayList arrayList, int i) {
+        this.a = (byte) 2;
+        this.b = en7Var;
+        this.d = arrayList;
+        this.c = i;
     }
 
     @Override
-    public final int compare(java.lang.Object r12, java.lang.Object r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ol7.compare(java.lang.Object, java.lang.Object):int");
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ol7.run():void");
+    }
+
+    public ol7(en7 en7Var, int i, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = en7Var;
+        this.c = i;
+        this.d = arrayList;
     }
 }

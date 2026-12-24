@@ -1,101 +1,90 @@
 package defpackage;
 
-import android.opengl.EGLDisplay;
-import java.util.ArrayList;
-import java.util.concurrent.ConcurrentLinkedQueue;
-public final class oi3 implements oyc {
-    public final byte a;
-    public final wi3 b;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class oi3 extends rg0 {
+    public boolean E;
+    public int F;
+    public boolean G;
+    public int H;
+    public TLRPC.RecentMeUrl e;
+    public ImageReceiver f;
+    public ad0 h;
+    public int n;
+    public StaticLayout r;
+    public int s;
+    public int w;
+    public int x;
+    public StaticLayout y;
 
-    public oi3(wi3 wi3Var, byte b) {
-        this.a = b;
-        this.b = wi3Var;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.H();
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        long j;
-        byte b = this.a;
-        wi3 wi3Var = this.b;
-        switch (b) {
-            case 0:
-                mp4 mp4Var = wi3Var.k;
-                yq9 yq9Var = wi3Var.v;
-                String str = ovc.a;
-                if (yq9Var.j == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                pac[] pacVarArr = yq9Var.i;
-                if (z) {
-                    j = -9223372036854775807L;
-                } else {
-                    j = pacVarArr[0].b;
-                }
-                ConcurrentLinkedQueue concurrentLinkedQueue = mp4Var.k;
-                mp4Var.A = j;
-                for (int i = 0; i < concurrentLinkedQueue.size(); i++) {
-                    mp4Var.u.g0(((pac) concurrentLinkedQueue.remove()).a);
-                }
-                if (yq9Var.j != 0) {
-                    pac pacVar = pacVarArr[0];
-                    yq9Var.c.Z0(pacVar.a, pacVar.b);
-                    if (yq9Var.j > 1) {
-                        pac pacVar2 = pacVarArr[1];
-                        yq9Var.c.Z0(pacVar2.a, pacVar2.b);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                wi3Var.c();
-                return;
-            case 2:
-                EGLDisplay eGLDisplay = wi3Var.e;
-                e85 e85Var = wi3Var.c;
-                boolean z2 = wi3Var.d;
-                ArrayList arrayList = wi3Var.l;
-                try {
-                    try {
-                        wi3Var.f.c();
-                        yq9 yq9Var2 = wi3Var.v;
-                        if (yq9Var2 != null) {
-                            yq9Var2.release();
-                        }
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            ((k85) arrayList.get(i2)).release();
-                        }
-                        wi3Var.k.release();
-                    } catch (Exception e) {
-                        v0e.e("DefaultFrameProcessor", "Error releasing shader program", e);
-                    }
-                    if (z2) {
-                        try {
-                            e85Var.A(eGLDisplay);
-                            return;
-                        } catch (n85 e2) {
-                            v0e.e("DefaultFrameProcessor", "Error releasing GL objects", e2);
-                            return;
-                        }
-                    }
-                    return;
-                } catch (Throwable th) {
-                    if (z2) {
-                        try {
-                            e85Var.A(eGLDisplay);
-                        } catch (n85 e3) {
-                            v0e.e("DefaultFrameProcessor", "Error releasing GL objects", e3);
-                        }
-                    }
-                    throw th;
-                }
-            default:
-                int i3 = wi3.z;
-                wi3Var.c();
-                return;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.G) {
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), p0c.r0);
+        } else {
+            canvas2 = canvas;
         }
+        if (this.r != null) {
+            canvas2.save();
+            canvas2.translate(this.n, bm.M(13.0f));
+            this.r.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.y != null) {
+            canvas2.save();
+            canvas2.translate(this.x, this.w);
+            try {
+                this.y.draw(canvas2);
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+            canvas2.restore();
+        }
+        if (this.E) {
+            rg0.r(this.s, bm.M(16.5f), p0c.c1);
+            rg0.r(this.s, bm.M(16.5f), p0c.g1);
+            p0c.c1.draw(canvas2);
+            p0c.g1.draw(canvas2);
+        }
+        this.f.g(canvas2);
+    }
+
+    @Override
+    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oi3.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(72.0f));
+    }
+
+    public void setDialogSelected(boolean z) {
+        if (this.G != z) {
+            invalidate();
+        }
+        this.G = z;
+    }
+
+    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
+        this.e = recentMeUrl;
+        requestLayout();
     }
 }

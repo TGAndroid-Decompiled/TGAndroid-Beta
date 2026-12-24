@@ -1,96 +1,142 @@
 package defpackage;
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
-public final class sda extends sn9 {
-    public final byte a;
-    public final bp3 b;
-    public final io3 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public class sda extends FrameLayout implements h0c {
+    public int a;
+    public final k0c b;
+    public final ImageView c;
+    public final TextView d;
+    public Runnable e;
+    public final pe0 f;
+    public final Paint h;
 
-    public sda(io3 io3Var, bp3 bp3Var, byte b) {
-        this.a = b;
-        this.c = io3Var;
-        this.b = bp3Var;
-    }
-
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        bp3 bp3Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    cm.w1(bp3Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            case 1:
-                if (i == 1) {
-                    cm.w1(bp3Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            case 2:
-                if (i == 1) {
-                    cm.w1(bp3Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 1) {
-                    cm.w1(bp3Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
+    public sda(Context context, k0c k0cVar) {
+        super(context);
+        int i;
+        float f;
+        float f2;
+        this.h = new Paint(1);
+        this.b = k0cVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        vu8.w(textView, 1, 20.0f);
+        if (wi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        textView.setGravity(i);
+        int i2 = p0c.d5;
+        r1c.X(textView, i2, k0cVar);
+        boolean z = wi6.a0;
+        if (z) {
+            f = 16.0f;
+        } else {
+            f = 53.0f;
+        }
+        if (z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        addView(textView, n6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        pe0 pe0Var = new pe0(false);
+        this.f = pe0Var;
+        imageView.setImageDrawable(pe0Var);
+        int u0 = p0c.u0(i2, k0cVar);
+        this.a = u0;
+        pe0Var.a(u0);
+        pe0Var.b(p0c.u0(i2, k0cVar));
+        pe0Var.k = 220.0f;
+        addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new aw8(this, (byte) 26));
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ko3 ko3Var;
-        int i3;
-        bn9 bn9Var;
-        byte b = this.a;
-        io3 io3Var = this.c;
-        switch (b) {
-            case 0:
-                io3Var.u0.W();
-                io3Var.T();
-                return;
-            case 1:
-                io3Var.B0.X();
-                io3Var.T();
-                return;
-            case 2:
-                wda wdaVar = io3Var.h0;
-                ug6 ug6Var = io3Var.i0;
-                int K0 = ug6Var.K0();
-                int M0 = ug6Var.M0();
-                int abs = Math.abs(ug6Var.M0() - K0) + 1;
-                int b2 = recyclerView.getAdapter().b();
-                if (abs > 0 && (((wdaVar.Y.a() != 0 && !wdaVar.b0) || !wdaVar.a0) && (M0 == b2 - 1 || ((ko3Var = wdaVar.Y) != null && ko3Var.a() != 0 && (i3 = wdaVar.c0) >= 0 && K0 <= i3 && M0 >= i3)))) {
-                    wdaVar.P();
-                }
-                io3Var.T();
-                return;
-            default:
-                yda ydaVar = io3Var.p0;
-                if (ydaVar.e0 && !ydaVar.c0 && !TextUtils.isEmpty(ydaVar.h0) && (bn9Var = ydaVar.d) != null) {
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < bn9Var.getChildCount()) {
-                            if (bn9Var.getChildAt(i4) instanceof js4) {
-                                if (ydaVar.e0 && !ydaVar.c0 && !TextUtils.isEmpty(ydaVar.h0)) {
-                                    ydaVar.W(true);
-                                }
-                            } else {
-                                i4++;
-                            }
-                        }
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int u0 = p0c.u0(p0c.X6, this.b);
+        Paint paint = this.h;
+        paint.setColor(u0);
+        canvas.drawRect(0.0f, getHeight() - bm.i1(), getWidth(), getHeight(), paint);
+    }
+
+    public int getHeaderHeight() {
+        return bm.M(56.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), 1073741824));
+    }
+
+    public void setBackImage(int i) {
+        this.c.setImageResource(i);
+    }
+
+    public void setCloseImageVisible(boolean z) {
+        int i;
+        float f;
+        float f2;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.c.setVisibility(i);
+        boolean z2 = wi6.a0;
+        if (!z2 && z) {
+            f = 53.0f;
+        } else {
+            f = 22.0f;
+        }
+        if (z2 && z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 22.0f;
+        }
+        this.d.setLayoutParams(n6f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+    }
+
+    public void setOnCloseClickListener(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        pe0 pe0Var = this.f;
+        if (pe0Var != null) {
+            try {
+                int u0 = p0c.u0(p0c.d5, this.b);
+                if (u0 != this.a) {
+                    this.a = u0;
+                    pe0Var.a(u0);
+                    pe0Var.b(u0);
+                    ImageView imageView = this.c;
+                    if (imageView != null) {
+                        imageView.invalidate();
                     }
                 }
-                io3Var.T();
-                return;
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
+public final class o79 {
+    public static final o79 a;
+    public static final o79[] b;
 
-import android.content.Context;
-import android.view.View;
-public final class o79 extends View {
-    public final int a;
-
-    public o79(Context context, int i) {
-        super(context);
-        this.a = i;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new o79[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public static o79 valueOf(String str) {
+        return (o79) Enum.valueOf(o79.class, str);
+    }
+
+    public static o79[] values() {
+        return (o79[]) b.clone();
     }
 }

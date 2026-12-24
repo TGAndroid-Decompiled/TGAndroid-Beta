@@ -1,26 +1,12 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-public final class qdd implements Runnable {
-    public final byte a;
-    public final mdd b;
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+public interface qdd {
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
 
-    public qdd(mdd mddVar, byte b) {
-        this.a = b;
-        this.b = mddVar;
-    }
+    StaticsBoundaryInterface getStatics();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        mdd mddVar = this.b;
-        switch (b) {
-            case 0:
-                mddVar.animate().rotation(0.0f).setDuration(120L).start();
-                return;
-            default:
-                mddVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-                return;
-        }
-    }
+    String[] y0();
 }

@@ -1,16 +1,83 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class qsd extends f2c {
-    public final e2c d;
+import java.util.ListIterator;
+public final class qsd extends xmc implements ListIterator {
+    public final int b;
+    public int c;
+    public final gtd d;
 
-    public qsd(e2c e2cVar, lf4[] lf4VarArr, boolean z, int i) {
-        super(lf4VarArr, z, i);
-        this.d = e2cVar;
+    public qsd(gtd gtdVar, int i) {
+        super((byte) 7);
+        int size = gtdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = gtdVar;
+            return;
+        }
+        xu3.e(cmf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void c(oa5 oa5Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(oa5Var, taskCompletionSource);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ad5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ad5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

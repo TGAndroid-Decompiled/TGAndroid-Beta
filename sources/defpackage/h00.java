@@ -1,446 +1,293 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.EditText;
-import android.widget.TextView;
-import j$.util.Objects;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.ui.PasscodeActivity;
-public final class h00 implements TextWatcher {
+import android.content.Context;
+import android.support.v4.media.MediaMetadataCompat;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class h00 implements Runnable {
     public final byte a;
-    public Object b;
-    public final Object c;
+    public final long b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public h00(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public h00(pia piaVar, fc7 fc7Var, TLRPC.Message message, long j, int i) {
+        this.a = (byte) 10;
+        this.d = piaVar;
+        this.e = fc7Var;
+        this.f = message;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
+    private final void a() {
+        SQLitePreparedStatement executeFast;
         boolean z;
-        float f;
-        int argb;
-        byte b = this.a;
-        co9 co9Var = null;
-        String str = null;
-        co9 co9Var2 = null;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                View[] viewArr = (View[]) this.b;
-                try {
-                    if (Integer.parseInt(editable.toString()) >= ((k00) obj).f2.e()) {
-                        z = true;
-                    } else {
-                        z = false;
+        boolean z2;
+        en7 en7Var = (en7) this.d;
+        ArrayList arrayList = (ArrayList) this.e;
+        ArrayList arrayList2 = (ArrayList) this.f;
+        int i = this.c;
+        long j = this.b;
+        kp6 kp6Var = en7Var.K;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                en7Var.b.beginTransaction();
+                executeFast = en7Var.b.executeFast("UPDATE dialogs SET folder_id = ?, pinned = ? WHERE did = ?");
+            } catch (Exception e) {
+                e = e;
+            }
+        } catch (Throwable th) {
+            th = th;
+        }
+        try {
+            if (arrayList != null) {
+                int size = arrayList.size();
+                z2 = false;
+                for (int i2 = 0; i2 < size; i2++) {
+                    TLRPC.TL_folderPeer tL_folderPeer = (TLRPC.TL_folderPeer) arrayList.get(i2);
+                    long n = qi3.n(tL_folderPeer.peer);
+                    executeFast.requery();
+                    executeFast.bindInteger(1, tL_folderPeer.folder_id);
+                    if (tL_folderPeer.folder_id == 1) {
+                        z2 = true;
                     }
-                    ViewPropertyAnimator animate = viewArr[0].animate();
-                    if (z) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.6f;
-                    }
-                    animate.alpha(f).setDuration(180L).start();
-                    viewArr[0].setEnabled(z);
-                    viewArr[0].setClickable(z);
-                    return;
-                } catch (Throwable th) {
-                    pj4.g(th, true);
-                    return;
+                    executeFast.bindInteger(2, 0);
+                    executeFast.bindLong(3, n);
+                    executeFast.step();
+                    kp6Var.l(n);
                 }
-            case 1:
-                y92 y92Var = (y92) ((w92) obj).e;
-                u92 u92Var = (u92) this.b;
-                if (u92Var.getTag() == null) {
-                    co9 N = y92Var.O.N(y92Var.E0);
-                    if (N != null && y92Var.R != null) {
-                        for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                            editable.removeSpan(imageSpan);
-                        }
-                        m14.l(editable, u92Var.getEditField().getPaint().getFontMetricsInt(), false);
-                        y92Var.R.setDirection(1);
-                        y92Var.R.setDelegate(u92Var);
-                        y92Var.R.setTranslationY(N.a.getY());
-                        y92Var.R.e();
+            } else if (arrayList2 != null) {
+                int size2 = arrayList2.size();
+                z2 = false;
+                for (int i3 = 0; i3 < size2; i3++) {
+                    TLRPC.TL_inputFolderPeer tL_inputFolderPeer = (TLRPC.TL_inputFolderPeer) arrayList2.get(i3);
+                    long m = qi3.m(tL_inputFolderPeer.peer);
+                    executeFast.requery();
+                    executeFast.bindInteger(1, tL_inputFolderPeer.folder_id);
+                    if (tL_inputFolderPeer.folder_id == 1) {
+                        z2 = true;
                     }
-                    y92Var.h0 = editable;
-                    if (N != null) {
-                        y92Var.w0(y92Var.E0, N.a);
-                    }
-                    y92Var.h0();
-                    return;
+                    executeFast.bindInteger(2, 0);
+                    executeFast.bindLong(3, m);
+                    executeFast.step();
+                    kp6Var.l(m);
                 }
-                return;
-            case 2:
-                y92 y92Var2 = (y92) ((w92) obj).e;
-                a7c a7cVar = y92Var2.O;
-                v92 v92Var = (v92) this.b;
-                View I = a7cVar.I(v92Var);
-                if (I != null) {
-                    co9Var = a7cVar.W(I);
+            } else {
+                executeFast.requery();
+                executeFast.bindInteger(1, i);
+                if (i == 1) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                if (co9Var != null) {
-                    View view = co9Var.a;
-                    int b2 = co9Var.b();
-                    int i = b2 - y92Var2.I0;
-                    if (i >= 0 && i < y92Var2.c0.length) {
-                        if (y92Var2.R != null) {
-                            for (ImageSpan imageSpan2 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                                editable.removeSpan(imageSpan2);
-                            }
-                            m14.l(editable, v92Var.getEditField().getPaint().getFontMetricsInt(), false);
-                            float y = (view.getY() - cm.M(166.0f)) + view.getMeasuredHeight();
-                            if (y > 0.0f) {
-                                y92Var2.R.setDirection(0);
-                                y92Var2.R.setTranslationY(y);
+                executeFast.bindInteger(2, 0);
+                executeFast.bindLong(3, j);
+                executeFast.step();
+                z2 = z;
+            }
+            executeFast.dispose();
+            en7Var.b.commitTransaction();
+            if (!z2) {
+                en7Var.m(1);
+            }
+            en7Var.x1(false);
+            SQLiteDatabase sQLiteDatabase = en7Var.b;
+            if (sQLiteDatabase != null) {
+                sQLiteDatabase.commitTransaction();
+            }
+        } catch (Exception e2) {
+            e = e2;
+            sQLitePreparedStatement = executeFast;
+            en7Var.p(e, true);
+            SQLiteDatabase sQLiteDatabase2 = en7Var.b;
+            if (sQLiteDatabase2 != null) {
+                sQLiteDatabase2.commitTransaction();
+            }
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            sQLitePreparedStatement = executeFast;
+            SQLiteDatabase sQLiteDatabase3 = en7Var.b;
+            if (sQLiteDatabase3 != null) {
+                sQLiteDatabase3.commitTransaction();
+            }
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+    private final void b() {
+        TL_stories.StoryItem storyItem;
+        yhb yhbVar = (yhb) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        String str = (String) this.f;
+        int i = yhbVar.a;
+        HashSet hashSet = yhbVar.t;
+        int i2 = this.c;
+        if (tLObject != null) {
+            TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+            pk7.u1(i).m4(tL_stories_stories.users, false);
+            pk7.u1(i).f4(tL_stories_stories.chats, false);
+            for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
+                if (tL_stories_stories.stories.get(i3).id == i2) {
+                    storyItem = tL_stories_stories.stories.get(i3);
+                    break;
+                }
+            }
+        }
+        storyItem = null;
+        yhbVar.W.remove(str);
+        long j = this.b;
+        if (storyItem != null) {
+            storyItem.dialogId = j;
+            TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
+            tL_updateStory.peer = pk7.u1(i).A1(j);
+            tL_updateStory.story = storyItem;
+            yhbVar.b0(tL_updateStory);
+            return;
+        }
+        Iterator it = hashSet.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            String str2 = (String) it.next();
+            if (str2.endsWith(":" + j + ":" + i2)) {
+                hashSet.remove(str2);
+                break;
+            }
+        }
+        hashSet.add(str);
+        yhbVar.l.edit().putStringSet("unsupported_stories_checked", hashSet).apply();
+    }
+
+    private final void c() {
+        String str;
+        String str2;
+        rwb rwbVar = (rwb) this.d;
+        ArrayList arrayList = (ArrayList) this.e;
+        ArrayList arrayList2 = (ArrayList) this.f;
+        kp6 kp6Var = rwbVar.l;
+        kp6 kp6Var2 = rwbVar.k;
+        kp6 kp6Var3 = rwbVar.j;
+        if (this.c == rwbVar.c) {
+            long j = this.b;
+            kp6Var3.k(j, arrayList);
+            kp6Var2.k(j, arrayList2);
+            ArrayList arrayList3 = (ArrayList) kp6Var.f(j);
+            kp6Var.l(j);
+            if (j == rwbVar.d) {
+                b57 b57Var = rwbVar.b;
+                if (j != 0) {
+                    ArrayList arrayList4 = (ArrayList) kp6Var3.f(j);
+                    ArrayList arrayList5 = (ArrayList) kp6Var2.f(j);
+                    if (arrayList4 != null && !arrayList4.isEmpty() && arrayList5 != null) {
+                        b57Var.t0(arrayList5);
+                        o47 o47Var = (o47) b57Var.b;
+                        if (qi3.D(j)) {
+                            TLRPC.User user = (TLRPC.User) rwbVar.h.f(j);
+                            if (user != null) {
+                                str2 = yx2.m(0, user.first_name, user.last_name);
                             } else {
-                                y92Var2.R.setDirection(1);
-                                y92Var2.R.setTranslationY(view.getY());
+                                str2 = "DELETED USER";
                             }
-                            y92Var2.R.setDelegate(v92Var);
-                            y92Var2.R.e();
-                        }
-                        y92Var2.c0[i] = editable;
-                        y92Var2.w0(b2, v92Var);
-                        y92Var2.h0();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                ((String[]) this.b)[0] = editable.toString();
-                ((mp0) obj).run();
-                return;
-            case 4:
-                gq2 gq2Var = (gq2) obj;
-                jq2 jq2Var = gq2Var.f;
-                if (!gq2Var.e && ((String) this.b) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.b).toString(), editable.toString())) {
-                    int b3 = dff.b(Integer.parseInt(editable.toString()), 0, 255);
-                    byte b4 = gq2Var.d;
-                    if (b4 != 1) {
-                        if (b4 != 2) {
-                            argb = Color.argb(Color.alpha(jq2Var.o1), b3, Color.green(jq2Var.o1), Color.blue(jq2Var.o1));
+                            o47Var.a.setQueueTitle(str2);
                         } else {
-                            argb = Color.argb(Color.alpha(jq2Var.o1), Color.red(jq2Var.o1), Color.green(jq2Var.o1), b3);
-                        }
-                    } else {
-                        argb = Color.argb(Color.alpha(jq2Var.o1), Color.red(jq2Var.o1), b3, Color.blue(jq2Var.o1));
-                    }
-                    int i2 = jq2.s1;
-                    jq2Var.y0(argb, 5);
-                    return;
-                }
-                return;
-            case 5:
-                return;
-            case 6:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (passcodeActivity.y == 1 && !passcodeActivity.I) {
-                    if (TextUtils.isEmpty(editable) && passcodeActivity.s.getVisibility() != 8) {
-                        if (((AtomicBoolean) this.b).get()) {
-                            passcodeActivity.s.callOnClick();
-                        }
-                        cm.W3(passcodeActivity.s, false, 0.1f, true, true);
-                        return;
-                    } else if (!TextUtils.isEmpty(editable) && passcodeActivity.s.getVisibility() != 0) {
-                        cm.W3(passcodeActivity.s, true, 0.1f, true, true);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 7:
-                kx8 kx8Var = ((ix8) obj).d;
-                fx8 fx8Var = (fx8) this.b;
-                if (fx8Var.getTag() == null) {
-                    co9 N2 = kx8Var.c.N(kx8Var.m0);
-                    if (N2 != null && kx8Var.U != null) {
-                        for (ImageSpan imageSpan3 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                            editable.removeSpan(imageSpan3);
-                        }
-                        m14.l(editable, fx8Var.getEditField().getPaint().getFontMetricsInt(), false);
-                        kx8Var.U.setDirection(1);
-                        kx8Var.U.setDelegate(fx8Var);
-                        kx8Var.U.setTranslationY(N2.a.getY());
-                        kx8Var.U.e();
-                    }
-                    kx8Var.I = editable;
-                    if (N2 != null) {
-                        kx8Var.B0(kx8Var.m0, N2.a);
-                    }
-                    kx8Var.r0();
-                    return;
-                }
-                return;
-            case 8:
-                kx8 kx8Var2 = ((ix8) obj).d;
-                gx8 gx8Var = (gx8) this.b;
-                if (gx8Var.getTag() == null) {
-                    co9 N3 = kx8Var2.c.N(kx8Var2.m0);
-                    if (N3 != null && kx8Var2.U != null) {
-                        for (ImageSpan imageSpan4 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                            editable.removeSpan(imageSpan4);
-                        }
-                        m14.l(editable, gx8Var.getEditField().getPaint().getFontMetricsInt(), false);
-                        kx8Var2.U.setDirection(1);
-                        kx8Var2.U.setDelegate(gx8Var);
-                        kx8Var2.U.setTranslationY(N3.a.getY());
-                        kx8Var2.U.e();
-                    }
-                    kx8Var2.J = editable;
-                    if (N3 != null) {
-                        kx8Var2.B0(kx8Var2.n0, N3.a);
-                    }
-                    kx8Var2.r0();
-                    return;
-                }
-                return;
-            case 9:
-                kx8 kx8Var3 = ((ix8) obj).d;
-                a7c a7cVar2 = kx8Var3.c;
-                hx8 hx8Var = (hx8) this.b;
-                View I2 = a7cVar2.I(hx8Var);
-                if (I2 != null) {
-                    co9Var2 = a7cVar2.W(I2);
-                }
-                if (co9Var2 != null) {
-                    View view2 = co9Var2.a;
-                    int b5 = co9Var2.b() - kx8Var3.r0;
-                    if (b5 >= 0 && b5 < kx8Var3.w.length) {
-                        if (kx8Var3.U != null) {
-                            for (ImageSpan imageSpan5 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                                editable.removeSpan(imageSpan5);
-                            }
-                            m14.l(editable, hx8Var.getEditField().getPaint().getFontMetricsInt(), false);
-                            float y2 = (view2.getY() - cm.M(166.0f)) + view2.getMeasuredHeight();
-                            if (y2 > 0.0f) {
-                                kx8Var3.U.setDirection(0);
-                                kx8Var3.U.setTranslationY(y2);
+                            TLRPC.Chat chat = (TLRPC.Chat) rwbVar.i.f(-j);
+                            if (chat != null) {
+                                str = chat.title;
                             } else {
-                                kx8Var3.U.setDirection(1);
-                                kx8Var3.U.setTranslationY(view2.getY());
+                                str = "DELETED CHAT";
                             }
-                            kx8Var3.U.setDelegate(hx8Var);
-                            kx8Var3.U.e();
+                            o47Var.a.setQueueTitle(str);
                         }
-                        kx8Var3.w[b5] = editable;
-                        kx8Var3.B0(b5, hx8Var);
-                        kx8Var3.r0();
-                        return;
+                        fc7 fc7Var = (fc7) arrayList4.get(0);
+                        y07 y07Var = new y07();
+                        y07Var.i((long) (fc7Var.P0() * 1000.0d));
+                        y07Var.j("android.media.metadata.ARTIST", fc7Var.A1(true));
+                        y07Var.j("android.media.metadata.TITLE", fc7Var.C1(true));
+                        b57Var.r0(new MediaMetadataCompat(y07Var.a));
                     }
-                    return;
                 }
-                return;
-            case 10:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                if (((TextView) this.b).getAlpha() > 0.0f) {
-                    cm.r(runnableArr[0]);
-                    cm.f3(runnableArr[0]);
-                    return;
+            }
+            if (arrayList3 != null) {
+                for (int i = 0; i < arrayList3.size(); i++) {
+                    ((Runnable) arrayList3.get(i)).run();
                 }
-                return;
-            case 11:
-                ((String[]) this.b)[0] = editable.toString();
-                ((x84) obj).k3.O(true);
-                return;
-            case 12:
-                ((String[]) this.b)[0] = editable.toString();
-                ((x84) obj).k3.O(true);
-                return;
-            case 13:
-                ((String[]) this.b)[0] = editable.toString();
-                ((x84) obj).k3.O(true);
-                return;
-            default:
-                ((hob) this.b).run();
-                oqb oqbVar = (oqb) obj;
-                nz3 nz3Var = oqbVar.S1;
-                if (!oqbVar.W1) {
-                    if (oqbVar.X1 && editable != null) {
-                        String substring = editable.toString().substring(8);
-                        oqbVar.W1 = true;
-                        nz3Var.d.setText(substring);
-                        mz3 mz3Var = nz3Var.d;
-                        mz3Var.setSelection(0, mz3Var.getText().length());
-                        oqbVar.W1 = false;
-                        oqbVar.X1 = false;
-                        oqbVar.T0(substring);
-                        return;
-                    }
-                    if (editable != null) {
-                        str = editable.toString();
-                    }
-                    oqbVar.T0(str);
-                    return;
-                }
-                return;
+            }
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return;
-            case 4:
-                this.b = charSequence.toString();
-                return;
-            case 5:
-                EditText editText = (EditText) this.b;
-                editText.post(new t46(this, editText, (AtomicReference) this.c, (byte) 25));
-                return;
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            default:
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h00.run():void");
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        int i4;
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-                return;
-            default:
-                oqb oqbVar = (oqb) this.c;
-                if (!oqbVar.W1) {
-                    boolean z = false;
-                    if (charSequence != null && i == 8 && charSequence.subSequence(0, i).toString().equals("https://") && charSequence.length() >= (i4 = i3 + i) && charSequence.subSequence(i, i4).toString().startsWith("https://")) {
-                        z = true;
-                    }
-                    oqbVar.X1 = z;
-                    return;
-                }
-                return;
-        }
+    public h00(dr0 dr0Var, long[] jArr, long j, int i, Runnable runnable) {
+        this.a = (byte) 1;
+        this.d = dr0Var;
+        this.e = jArr;
+        this.b = j;
+        this.c = i;
+        this.f = runnable;
     }
 
-    public h00(Object obj, Object obj2, boolean z, byte b) {
+    public h00(Context context, int i, h05 h05Var, long j, g35 g35Var) {
+        this.a = (byte) 0;
+        this.d = context;
+        this.c = i;
+        this.e = h05Var;
+        this.b = j;
+        this.f = g35Var;
+    }
+
+    public h00(Object obj, int i, long j, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.d = obj;
+        this.c = i;
+        this.b = j;
+        this.e = obj2;
+        this.f = obj3;
     }
 
-    public h00(gq2 gq2Var) {
-        this.a = (byte) 4;
-        this.c = gq2Var;
+    public h00(Object obj, long j, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = i;
+        this.e = obj2;
+        this.f = obj3;
     }
 
-    private final void a(Editable editable) {
+    public h00(Object obj, Object obj2, int i, Object obj3, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = i;
+        this.f = obj3;
+        this.b = j;
     }
 
-    private final void A(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void B(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void g(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void h(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void i(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void j(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void k(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void l(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void m(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void n(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void o(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void p(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void q(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void r(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void s(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void t(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void u(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void v(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void w(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void x(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void y(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void z(int i, int i2, int i3, CharSequence charSequence) {
+    public h00(Object obj, Object obj2, Serializable serializable, int i, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.f = serializable;
+        this.c = i;
+        this.b = j;
     }
 }

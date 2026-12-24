@@ -1,31 +1,19 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class bh3 implements mw7 {
-    public static final String b = tz4.a;
-    public final m06 a;
+import android.view.View;
+public final class bh3 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public bh3(m06 m06Var) {
-        this.a = m06Var;
+    public bh3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final void f(cs7 cs7Var) {
-        this.a.f(cs7Var);
-    }
-
-    @Override
-    public final void g(int i, ByteBuffer byteBuffer, x21 x21Var) {
-        this.a.g(i, byteBuffer, x21Var);
-    }
-
-    @Override
-    public final int j(ew4 ew4Var) {
-        return this.a.j(ew4Var);
+    public final void onClick(android.view.View r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bh3.onClick(android.view.View):void");
     }
 }

@@ -1,20 +1,19 @@
 package defpackage;
-public final class sh3 extends zp {
-    public final byte c;
+public final class sh3 extends RuntimeException {
+    public final transient a03 a;
 
-    @Override
-    public final int h(int i, int i2) {
-        switch (this.c) {
-            case 1:
-                return i % i2;
-            default:
-                return super.h(i, i2);
-        }
+    public sh3(a03 a03Var) {
+        this.a = a03Var;
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        return 1;
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    @Override
+    public final String getLocalizedMessage() {
+        return this.a.toString();
     }
 }

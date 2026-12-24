@@ -1,73 +1,169 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class xv3 implements Runnable {
-    public final byte a;
-    public final bw3 b;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ProviderInfo;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.util.Log;
+import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+public final class xv3 {
+    public static Boolean d = null;
+    public static String e = null;
+    public static boolean f = false;
+    public static int g = -1;
+    public static Boolean h;
+    public static oqf l;
+    public static msf m;
+    public final Context a;
+    public static final ThreadLocal i = new ThreadLocal();
+    public static final qb4 j = new qb4((byte) 4);
+    public static final und k = new Object();
+    public static final wrd b = new Object();
+    public static final rud c = new rud((byte) 3);
 
-    public xv3(bw3 bw3Var, byte b) {
-        this.a = b;
-        this.b = bw3Var;
+    public xv3(Context context) {
+        this.a = context;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        bw3 bw3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    bw3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    SQLiteCursor queryFinalized = bw3Var.getMessagesStorage().b.queryFinalized("SELECT data, state FROM downloading_documents ORDER BY date DESC", new Object[0]);
-                    while (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        int intValue = queryFinalized.intValue(1);
-                        if (byteBufferValue != null) {
-                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, ztc.h(bw3Var.currentAccount).n);
-                                ug7 ug7Var = new ug7(bw3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(ug7Var);
-                                if (intValue == 0) {
-                                    arrayList.add(ug7Var);
-                                } else {
-                                    arrayList2.add(ug7Var);
-                                }
-                            }
-                            byteBufferValue.reuse();
-                        }
+    public static int a(Context context, String str) {
+        try {
+            ClassLoader classLoader = context.getApplicationContext().getClassLoader();
+            StringBuilder sb = new StringBuilder(str.length() + 61);
+            sb.append("com.google.android.gms.dynamite.descriptors.");
+            sb.append(str);
+            sb.append(".ModuleDescriptor");
+            Class<?> loadClass = classLoader.loadClass(sb.toString());
+            Field declaredField = loadClass.getDeclaredField("MODULE_ID");
+            Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
+            if (!o9f.a(declaredField.get(null), str)) {
+                String valueOf = String.valueOf(declaredField.get(null));
+                StringBuilder sb2 = new StringBuilder(valueOf.length() + 50 + str.length() + 1);
+                sb2.append("Module descriptor id '");
+                sb2.append(valueOf);
+                sb2.append("' didn't match expected id '");
+                sb2.append(str);
+                sb2.append("'");
+                Log.e("DynamiteModule", sb2.toString());
+                return 0;
+            }
+            return declaredField2.getInt(null);
+        } catch (ClassNotFoundException unused) {
+            StringBuilder sb3 = new StringBuilder(str.length() + 45);
+            sb3.append("Local module descriptor class for ");
+            sb3.append(str);
+            sb3.append(" not found.");
+            Log.w("DynamiteModule", sb3.toString());
+            return 0;
+        } catch (Exception e2) {
+            Log.e("DynamiteModule", "Failed to load module descriptor class: ".concat(String.valueOf(e2.getMessage())));
+            return 0;
+        }
+    }
+
+    public static defpackage.xv3 c(android.content.Context r29, defpackage.wv3 r30, java.lang.String r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xv3.c(android.content.Context, wv3, java.lang.String):xv3");
+    }
+
+    public static int d(android.content.Context r13, java.lang.String r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xv3.d(android.content.Context, java.lang.String, boolean):int");
+    }
+
+    public static boolean e(Context context) {
+        int i2;
+        ApplicationInfo applicationInfo;
+        Boolean bool = Boolean.TRUE;
+        if (bool.equals(null) || bool.equals(h)) {
+            return true;
+        }
+        boolean z = false;
+        if (h == null) {
+            PackageManager packageManager = context.getPackageManager();
+            if (Build.VERSION.SDK_INT >= 29) {
+                i2 = 268435456;
+            } else {
+                i2 = 0;
+            }
+            ProviderInfo resolveContentProvider = packageManager.resolveContentProvider("com.google.android.gms.chimera", i2);
+            if (p65.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
+                z = true;
+            }
+            h = Boolean.valueOf(z);
+            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & 129) == 0) {
+                Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
+                f = true;
+            }
+        }
+        if (!z) {
+            Log.e("DynamiteModule", "Invalid GmsCore APK, remote loading disabled.");
+        }
+        return z;
+    }
+
+    public static int f(android.content.Context r14, java.lang.String r15, boolean r16, boolean r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xv3.f(android.content.Context, java.lang.String, boolean, boolean):int");
+    }
+
+    public static void g(ClassLoader classLoader) {
+        try {
+            msf msfVar = null;
+            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
+            if (iBinder != null) {
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
+                if (queryLocalInterface instanceof msf) {
+                    msfVar = (msf) queryLocalInterface;
+                } else {
+                    msfVar = new iid(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
+                }
+            }
+            m = msfVar;
+        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
+            throw new Exception("Failed to instantiate dynamite loader", e2);
+        }
+    }
+
+    public static oqf h(Context context) {
+        oqf oqfVar;
+        synchronized (xv3.class) {
+            oqf oqfVar2 = l;
+            if (oqfVar2 != null) {
+                return oqfVar2;
+            }
+            try {
+                IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
+                if (iBinder == null) {
+                    oqfVar = 0;
+                } else {
+                    IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
+                    if (queryLocalInterface instanceof oqf) {
+                        oqfVar = (oqf) queryLocalInterface;
+                    } else {
+                        oqfVar = new iid(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
                     }
-                    queryFinalized.dispose();
-                } catch (Exception e) {
-                    pj4.g(e, true);
                 }
-                bw3Var.getFileLoader().m(arrayList);
-                bw3Var.getFileLoader().m(arrayList2);
-                cm.f3(new l43(bw3Var, arrayList, arrayList2, (byte) 11));
-                return;
-            case 1:
-                bw3Var.getNotificationCenter().a(bw3Var, 146);
-                bw3Var.getNotificationCenter().a(bw3Var, 145);
-                bw3Var.getNotificationCenter().a(bw3Var, 144);
-                bw3Var.getNotificationCenter().a(bw3Var, 143);
-                bw3Var.getNotificationCenter().a(bw3Var, 138);
-                bw3Var.getNotificationCenter().a(bw3Var, 139);
-                bw3Var.s(false);
-                return;
-            default:
-                try {
-                    bw3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    pj4.g(e2, true);
-                    return;
+                if (oqfVar != 0) {
+                    l = oqfVar;
+                    return oqfVar;
                 }
+            } catch (Exception e2) {
+                String message = e2.getMessage();
+                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 45);
+                sb.append("Failed to load IDynamiteLoader from GmsCore: ");
+                sb.append(message);
+                Log.e("DynamiteModule", sb.toString());
+            }
+            return null;
+        }
+    }
+
+    public final IBinder b(String str) {
+        try {
+            return (IBinder) this.a.getClassLoader().loadClass(str).newInstance();
+        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e2) {
+            throw new Exception("Failed to instantiate module class: ".concat(str), e2);
         }
     }
 }

@@ -1,289 +1,123 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class q4a implements wt8 {
-    public final zt8 a = vg3.c().h(this);
-    public au8 b;
-    public a5a c;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+public final class q4a implements kvc {
+    public final Application a;
+    public final jvc b;
+    public final Bundle c;
+    public final ea6 d;
+    public final op e;
 
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final void C(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override
-    public final View E(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override
-    public final boolean I() {
-        z5a z5aVar;
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null && ug7Var.l4() && ug7Var.F0() != null) {
-            z5aVar = ug7Var.R1(y5a.a(ug7Var.F0().id));
+    public q4a(Application application, p4a p4aVar, Bundle bundle) {
+        jvc jvcVar;
+        this.e = p4aVar.g();
+        this.d = p4aVar.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            jvcVar = jvc.H;
+            if (jvcVar == null) {
+                jvcVar = new jvc(application);
+                jvc.H = jvcVar;
+            }
         } else {
-            z5aVar = null;
+            jvcVar = new jvc(null);
         }
-        if (z5aVar != null && MediaController.x().A(ug7Var) <= z5aVar.e + 100) {
-            return true;
-        }
-        return false;
+        this.b = jvcVar;
     }
 
     @Override
-    public final View L() {
+    public final hvc f(Class cls, t43 t43Var) {
+        Constructor a;
+        hvc b;
+        AutoCloseable autoCloseable;
+        Application application;
+        Constructor a2;
+        t43Var.getClass();
+        String str = (String) t43Var.b(kif.e);
+        if (str != null) {
+            if (t43Var.b(yvd.a) != null && t43Var.b(yvd.b) != null) {
+                Application application2 = (Application) t43Var.b(jvc.I);
+                boolean isAssignableFrom = cm.class.isAssignableFrom(cls);
+                if (isAssignableFrom && application2 != null) {
+                    a2 = r4a.a(cls, r4a.a);
+                } else {
+                    a2 = r4a.a(cls, r4a.b);
+                }
+                if (a2 == null) {
+                    return this.b.f(cls, t43Var);
+                }
+                if (isAssignableFrom && application2 != null) {
+                    return r4a.b(cls, a2, application2, yvd.a(t43Var));
+                }
+                return r4a.b(cls, a2, yvd.a(t43Var));
+            } else if (this.d != null) {
+                ea6 ea6Var = this.d;
+                if (ea6Var != null) {
+                    boolean isAssignableFrom2 = cm.class.isAssignableFrom(cls);
+                    if (isAssignableFrom2 && this.a != null) {
+                        a = r4a.a(cls, r4a.a);
+                    } else {
+                        a = r4a.a(cls, r4a.b);
+                    }
+                    if (a == null) {
+                        if (this.a != null) {
+                            return this.b.e(cls);
+                        }
+                        nm5 nm5Var = nm5.F;
+                        if (nm5Var == null) {
+                            nm5Var = new nm5((byte) 29);
+                            nm5.F = nm5Var;
+                        }
+                        return nm5Var.e(cls);
+                    }
+                    op opVar = this.e;
+                    opVar.getClass();
+                    Bundle bundle = this.c;
+                    Bundle c = opVar.c(str);
+                    Class[] clsArr = i4a.f;
+                    i4a a3 = zcf.a(c, bundle);
+                    j4a j4aVar = new j4a(str, a3);
+                    j4aVar.a(opVar, ea6Var);
+                    da6 da6Var = ((oa6) ea6Var).b;
+                    if (da6Var != da6.b && da6Var.compareTo(da6.d) < 0) {
+                        ea6Var.a(new se3(ea6Var, opVar, (byte) 1));
+                    } else {
+                        opVar.g();
+                    }
+                    if (isAssignableFrom2 && (application = this.a) != null) {
+                        b = r4a.b(cls, a, application, a3);
+                    } else {
+                        b = r4a.b(cls, a, a3);
+                    }
+                    hvc hvcVar = b;
+                    hvcVar.getClass();
+                    ivc ivcVar = hvcVar.a;
+                    if (ivcVar.d) {
+                        ivc.a(j4aVar);
+                        return hvcVar;
+                    }
+                    synchronized (ivcVar.a) {
+                        autoCloseable = (AutoCloseable) ivcVar.b.put("androidx.lifecycle.savedstate.vm.tag", j4aVar);
+                    }
+                    ivc.a(autoCloseable);
+                    return hvcVar;
+                }
+                gic.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+                return null;
+            } else {
+                cub.b("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+                return null;
+            }
+        }
+        cub.b("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
         return null;
     }
 
     @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final int Q() {
-        return 1;
-    }
-
-    @Override
-    public final int V() {
-        return 1;
-    }
-
-    @Override
-    public final boolean X() {
-        return false;
-    }
-
-    @Override
-    public final boolean Y() {
-        return false;
-    }
-
-    @Override
-    public final rv8 Z() {
-        return null;
-    }
-
-    @Override
-    public final void a() {
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null) {
-            MediaController.x().P(ug7Var, true);
-        }
-    }
-
-    @Override
-    public final boolean a0() {
-        return false;
-    }
-
-    public final void b() {
-        this.a.b();
-    }
-
-    @Override
-    public final void c(long j) {
-        ug7 ug7Var = MediaController.x().y0;
-        long duration = getDuration();
-        if (ug7Var != null && duration > 0) {
-            MediaController.x().f0(ug7Var, ((float) j) / ((float) duration));
-        }
-    }
-
-    @Override
-    public final void e0() {
-        this.b = null;
-        MediaController x = MediaController.x();
-        boolean z = this.a.f;
-        if (x.L0 == this) {
-            x.L0 = null;
-            b0d b0dVar = x.I0;
-            if (b0dVar != null) {
-                b0dVar.z0(null);
-            }
-            if (z) {
-                x.l(true, true, false, false);
-            }
-        }
-    }
-
-    @Override
-    public final boolean g() {
-        if (MediaController.x().y0 != null && !MediaController.x().G()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final long getDuration() {
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null) {
-            return (long) (ug7Var.M0() * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override
-    public final void i() {
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null) {
-            MediaController.x().Q(ug7Var);
-        }
-    }
-
-    @Override
-    public final int i0() {
-        return 1;
-    }
-
-    @Override
-    public final long k() {
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null) {
-            return (long) (ug7Var.M0() * ug7Var.b0 * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override
-    public final a5a o0() {
-        z5a z5aVar;
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null && ug7Var.l4() && ug7Var.F0() != null) {
-            z5aVar = ug7Var.R1(y5a.a(ug7Var.F0().id));
-        } else {
-            z5aVar = null;
-        }
-        if (z5aVar == null) {
-            return null;
-        }
-        a5a a5aVar = this.c;
-        if (a5aVar == null) {
-            a5aVar = new a5a();
-            this.c = a5aVar;
-        }
-        a5aVar.f(z5aVar, Math.max(0L, MediaController.x().A(ug7Var)));
-        return this.c;
-    }
-
-    @Override
-    public final int p() {
-        return 0;
-    }
-
-    @Override
-    public final float p0() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void q(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override
-    public final boolean s() {
-        TLRPC.Message message;
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var == null) {
-            return false;
-        }
-        if (!ug7Var.k4() && ((message = ug7Var.k) == null || !message.noforwards)) {
-            long B0 = ug7.B0(message);
-            if (!gl3.B(B0) && !ep7.s1(ug7Var.K1).E2(B0)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean t() {
-        return false;
-    }
-
-    @Override
-    public final boolean u0() {
-        TLRPC.Document F0;
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null && (F0 = ug7Var.F0()) != null && ug7Var.R1(y5a.a(F0.id)) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean x0() {
-        return false;
-    }
-
-    @Override
-    public final boolean y(boolean z, float f, vfa vfaVar) {
-        return false;
-    }
-
-    @Override
-    public final boolean y0() {
-        return false;
-    }
-
-    @Override
-    public final void T() {
-    }
-
-    @Override
-    public final void h0() {
-    }
-
-    @Override
-    public final void G(View view) {
-    }
-
-    @Override
-    public final void J(View view) {
-    }
-
-    @Override
-    public final void P(au8 au8Var) {
-    }
-
-    @Override
-    public final void W(float f) {
-    }
-
-    @Override
-    public final void f0(View view) {
-    }
-
-    @Override
-    public final void l(View view) {
-    }
-
-    @Override
-    public final void z0(int i) {
-    }
-
-    @Override
-    public final void q0(int i, ArrayList arrayList) {
-    }
-
-    @Override
-    public final void t0(Canvas canvas, int i, int i2) {
+    public final hvc g(uk2 uk2Var, t43 t43Var) {
+        return m0c.a(this, uk2Var, t43Var);
     }
 }

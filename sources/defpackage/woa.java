@@ -1,43 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class woa extends LinearLayout {
-    public final k3b a;
-    public final TextView b;
-    public final TextView c;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class woa extends si9 {
+    public final byte a;
+    public final tpa b;
 
-    public woa(Context context, f6c f6cVar) {
-        super(context);
-        setLayoutParams(new on9(-1, -2));
-        setOrientation(0);
-        setGravity(16);
-        int M = cm.M(14.0f);
-        int i = M / 2;
-        setPadding(M, i, M, i);
-        k3b k3bVar = new k3b(context);
-        this.a = k3bVar;
-        addView(k3bVar, zdf.c(40.0f, 40));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, zdf.m(1.0f, 0, -1, 12, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i2 = j6c.y8;
-        m7c.X(textView, i2, f6cVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setTag(textView);
-        textView.setMaxLines(1);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        m7c.Y(textView2, m7c.g(i2, 102), f6cVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTag(textView2);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView2);
+    public woa(tpa tpaVar, byte b) {
+        this.a = b;
+        this.b = tpaVar;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        f31 f31Var;
+        byte b = this.a;
+        tpa tpaVar = this.b;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    tpaVar.Q0();
+                    tpaVar.h2 = tpaVar.g2;
+                }
+                b41 b41Var = b41.x;
+                if (b41Var != null && (f31Var = b41Var.e) != null && (f31Var.getParent() instanceof View) && ((View) b41.x.e.getParent()).getParent() == tpaVar.s1) {
+                    b41.e();
+                    return;
+                }
+                return;
+            case 1:
+                if (i2 != 0) {
+                    tpaVar.Q0();
+                    tpaVar.h2 = tpaVar.g2;
+                    return;
+                }
+                return;
+            default:
+                if (i2 != 0) {
+                    tpaVar.Q0();
+                    tpaVar.h2 = tpaVar.g2;
+                    return;
+                }
+                return;
+        }
     }
 }

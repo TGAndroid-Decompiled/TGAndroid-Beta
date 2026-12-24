@@ -1,150 +1,32 @@
 package defpackage;
+public final class qb1 implements sv3 {
+    public final byte a;
+    public final wb1 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qb1 extends View {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public final ld0 c;
-    public final gm0 d;
-    public final gm0 e;
-    public final Paint f;
-    public final Paint h;
-    public float n;
-    public float r;
-    public float s;
-    public boolean w;
-    public long x;
-
-    public qb1(Context context) {
-        super(context);
-        this.a = new ImageReceiver(this);
-        this.b = new ImageReceiver(this);
-        this.c = new ld0((f6c) null);
-        gm0 gm0Var = new gm0(9);
-        this.d = gm0Var;
-        gm0 gm0Var2 = new gm0(12);
-        this.e = gm0Var2;
-        Paint paint = new Paint(1);
-        this.f = paint;
-        Paint paint2 = new Paint();
-        this.h = paint2;
-        paint2.setColor(Integer.MIN_VALUE);
-        paint.setColor(j6c.v0(null, j6c.Zg, false));
-        gm0Var.a = 48.0f;
-        gm0Var.b = 58.999996f;
-        gm0Var2.a = 51.0f;
-        gm0Var2.b = 61.0f;
-        gm0Var.b();
-        gm0Var2.b();
-    }
-
-    public final void a(TLObject tLObject) {
-        qy5 qy5Var;
-        qy5 a;
-        ld0 ld0Var = this.c;
-        ld0Var.o(tLObject);
-        this.a.T(tLObject, ld0Var, null);
-        if (tLObject instanceof TLRPC.User) {
-            a = qy5.l(ztc.w0, 1, (TLRPC.User) tLObject);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            a = qy5.a(1, (TLRPC.Chat) tLObject);
-        } else {
-            qy5Var = null;
-            this.b.c0(qy5Var, "50_50_b", new ColorDrawable(j6c.v0(null, j6c.ch, false)), null, tLObject, 0);
-            invalidate();
-        }
-        qy5Var = a;
-        this.b.c0(qy5Var, "50_50_b", new ColorDrawable(j6c.v0(null, j6c.ch, false)), null, tLObject, 0);
-        invalidate();
+    public qb1(wb1 wb1Var, byte b) {
+        this.a = b;
+        this.b = wb1Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.H();
-        this.b.H();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-        this.b.J();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int height;
-        long min;
-        float f;
-        int width = getWidth();
-        float f2 = width;
-        float height2 = getHeight();
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(0.0f, 0.0f, f2, height2);
-        imageReceiver.g(canvas);
-        canvas.drawRect(0.0f, 0.0f, f2, height2, this.h);
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j = this.x;
-        if (j == 0) {
-            min = 16;
-        } else {
-            min = Math.min(48L, uptimeMillis - j);
-        }
-        this.x = uptimeMillis;
-        float f3 = this.n;
-        float f4 = (float) min;
-        this.n = (Math.min(1.0f, f4 / 120.0f) * (this.r - f3)) + f3;
-        float f5 = this.s;
-        if (this.w) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.s = (Math.min(1.0f, f4 / 200.0f) * (f - f5)) + f5;
-        float min2 = Math.min(width, height) * 0.42f;
-        float f6 = f2 / 2.0f;
-        float min3 = (height2 / 2.0f) - (Math.min(width, height) * 0.04f);
-        if (this.s > 0.01f) {
-            float f7 = this.n;
-            gm0 gm0Var = this.e;
-            gm0Var.e(f7, 1.0f);
-            float f8 = this.n;
-            gm0 gm0Var2 = this.d;
-            gm0Var2.e(f8, 1.0f);
-            float f9 = (((this.n * 0.8f) + 1.0f) * min2) / 100.0f;
-            canvas.save();
-            canvas.translate(f6, min3);
-            canvas.scale(f9, f9);
-            int i = (int) (this.s * 76.0f);
-            Paint paint = this.f;
-            paint.setAlpha(i);
-            gm0Var.a(0.0f, 0.0f, canvas, paint);
-            paint.setAlpha((int) (this.s * 110.0f));
-            gm0Var2.a(0.0f, 0.0f, canvas, paint);
-            canvas.restore();
-        }
-        float f10 = (this.n * 0.2f * this.s) + 1.0f;
-        float f11 = min2 / 2.0f;
-        ImageReceiver imageReceiver2 = this.a;
-        imageReceiver2.p0((int) f11);
-        imageReceiver2.h0(f6 - f11, min3 - f11, min2, min2);
-        canvas.save();
-        canvas.scale(f10, f10, f6, min3);
-        imageReceiver2.g(canvas);
-        canvas.restore();
-        if (this.s <= 0.01f && Math.abs(this.r - this.n) <= 0.005f) {
-            this.x = 0L;
-        } else {
-            invalidate();
+    public final void a(l1b l1bVar, float f, float f2) {
+        float f3;
+        byte b = this.a;
+        wb1 wb1Var = this.b;
+        switch (b) {
+            case 0:
+                if (wb1Var.P) {
+                    f3 = f / 500.0f;
+                } else {
+                    f3 = 1.0f - (f / 500.0f);
+                }
+                wb1Var.d0 = f3;
+                wb1Var.fragmentView.invalidate();
+                return;
+            default:
+                wb1Var.G = f / 500.0f;
+                wb1Var.fragmentView.invalidate();
+                return;
         }
     }
 }

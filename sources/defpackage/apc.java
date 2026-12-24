@@ -1,23 +1,25 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class apc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final int b;
-    public final epc c;
+import android.content.Context;
+public final class apc extends wnc {
+    public final k0c c0;
+    public jp2 d0;
+    public boolean e0;
 
-    public apc(epc epcVar, int i) {
-        this.c = epcVar;
-        this.b = i;
+    public apc(Context context, k0c k0cVar) {
+        super(6, 0, k0cVar, context, false, false);
+        this.c0 = k0cVar;
+        this.c.setTextSize(14);
+        this.b.setTranslationY(-bm.O(0.33f));
+        this.c.setTranslationY(-bm.O(0.67f));
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        epc epcVar = this.c;
-        epcVar.R = true;
-        epcVar.n.scrollBy(0, floatValue - this.a);
-        epcVar.R = false;
-        this.a = floatValue;
+    public final void i(int i) {
+        jp2 jp2Var;
+        super.i(i);
+        if (this.e0 && (jp2Var = this.d0) != null) {
+            this.a.setImageDrawable(jp2Var);
+        }
     }
 }

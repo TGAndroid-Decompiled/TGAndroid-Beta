@@ -1,11 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class jp3 {
-    public HashSet a;
-    public HashSet b;
-    public HashSet c;
-    public ArrayList d;
-    public vc e;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class jp3 implements kp3 {
+    public long a;
+
+    @Override
+    public final int c(int i, int i2, float[] fArr) {
+        int nativeDecodeRead;
+        long j = this.a;
+        if (j != 0) {
+            nativeDecodeRead = DictationAsr.nativeDecodeRead(j, fArr, i, i2);
+            return Math.max(0, nativeDecodeRead);
+        }
+        return 0;
+    }
+
+    @Override
+    public final synchronized void close() {
+        long j = this.a;
+        if (j != 0) {
+            DictationAsr.nativeDecodeClose(j);
+            this.a = 0L;
+        }
+    }
 }

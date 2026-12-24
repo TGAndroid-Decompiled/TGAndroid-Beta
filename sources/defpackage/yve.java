@@ -1,25 +1,20 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class yve extends c4 implements eu9 {
-    public static final Parcelable.Creator<yve> CREATOR = new roe((byte) 20);
-    public final Status a;
-
-    public yve(Status status) {
-        this.a = status;
-    }
+public final class yve implements m08 {
+    public static final yve a = new Object();
+    public static final pe4 b = new pe4("detectorOptions", o40.o(m0c.q(q3e.class, new i2e(1))));
+    public static final pe4 c = new pe4("errorCodes", o40.o(m0c.q(q3e.class, new i2e(2))));
+    public static final pe4 d = new pe4("totalInitializationMs", o40.o(m0c.q(q3e.class, new i2e(3))));
+    public static final pe4 e = new pe4("loggingInitializationMs", o40.o(m0c.q(q3e.class, new i2e(4))));
+    public static final pe4 f = new pe4("otherErrors", o40.o(m0c.q(q3e.class, new i2e(5))));
 
     @Override
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.k(parcel, 1, this.a, i);
-        hkf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        dgf dgfVar = (dgf) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, dgfVar.a);
+        n08Var.a(c, dgfVar.b);
+        n08Var.a(d, null);
+        n08Var.a(e, null);
+        n08Var.a(f, null);
     }
 }

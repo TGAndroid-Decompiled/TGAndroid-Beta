@@ -1,96 +1,56 @@
 package defpackage;
 
-import android.content.Context;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class clc extends yqc {
-    public static final int b = 0;
+import org.telegram.tgnet.TLObject;
+public class clc extends URLSpan {
+    public final boolean a;
+    public final gzb b;
+    public TLObject c;
+    public String d;
 
-    static {
-        yqc.h(new yqc());
+    public clc(String str, gzb gzbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = gzbVar;
     }
 
-    public static zqc i(TL_wallet.walletTransaction wallettransaction, dlc dlcVar) {
-        String a;
-        zqc M = zqc.M(clc.class);
-        blc blcVar = new blc(wallettransaction);
-        blcVar.set(wallettransaction);
-        blcVar.id = wallettransaction.id;
-        blcVar.random_id = wallettransaction.random_id;
-        blcVar.gasless = wallettransaction.gasless;
-        blcVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
-        blcVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
-        blcVar.nft = wallettransaction.nft;
-        M.H = blcVar;
-        M.I = dlcVar;
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        if (walletTransactionPeer == null) {
-            a = null;
+    @Override
+    public void onClick(View view) {
+        String url = getURL();
+        if (url.startsWith("@")) {
+            s11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
+            return;
+        }
+        s11.u(view.getContext(), url);
+    }
+
+    @Override
+    public void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        gzb gzbVar = this.b;
+        if (gzbVar != null) {
+            gzbVar.a(textPaint);
+        }
+        if (i == color && !this.a) {
+            z = true;
         } else {
-            a = dlcVar.a(walletTransactionPeer.address);
+            z = false;
         }
-        M.m = a;
-        return M;
+        textPaint.setUnderlineText(z);
     }
 
-    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
-        TL_wallet.walletTransaction wallettransaction3;
-        TL_wallet.walletTransaction wallettransaction4;
-        if (wallettransaction instanceof blc) {
-            wallettransaction3 = ((blc) wallettransaction).a;
-        } else {
-            wallettransaction3 = wallettransaction;
-        }
-        if (wallettransaction2 instanceof blc) {
-            wallettransaction4 = ((blc) wallettransaction2).a;
-        } else {
-            wallettransaction4 = wallettransaction2;
-        }
-        if (wallettransaction3 != wallettransaction4 && !c.A0(wallettransaction, wallettransaction2) && !c.A0(wallettransaction3, wallettransaction4)) {
-            return false;
-        }
-        return true;
+    public clc(String str, int i) {
+        this(str, (gzb) null);
+        this.a = true;
     }
 
-    @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        ((elc) view).h((TL_wallet.walletTransaction) zqcVar.H, (dlc) zqcVar.I, z);
-    }
-
-    @Override
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        Object obj = zqcVar.H;
-        if (obj instanceof TL_wallet.walletTransaction) {
-            Object obj2 = zqcVar2.H;
-            if (obj2 instanceof TL_wallet.walletTransaction) {
-                return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new elc(i, f6cVar, context);
-    }
-
-    @Override
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        Object obj = zqcVar.H;
-        if (obj instanceof TL_wallet.walletTransaction) {
-            Object obj2 = zqcVar2.H;
-            if (obj2 instanceof TL_wallet.walletTransaction) {
-                return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
+    public clc(String str) {
+        this(str, (gzb) null);
     }
 }

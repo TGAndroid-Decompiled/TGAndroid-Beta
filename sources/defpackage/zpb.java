@@ -1,19 +1,7 @@
 package defpackage;
-public final class zpb {
-    public int a;
-    public int b;
-
-    public final int a() {
-        if (this.a == 6) {
-            int i = this.b;
-            if (i == 7) {
-                return 1;
-            }
-            if (i == 6) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
-    }
+public final class zpb extends gdf {
+    public static final zpb b = new gdf();
+    public static final zpb c = new gdf();
+    public static final zpb d = new gdf();
+    public static final zpb e = new gdf();
 }

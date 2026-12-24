@@ -1,135 +1,209 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import j$.util.DesugarCollections;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-public final class y33 {
-    public static final HashMap f;
-    public static final String g;
-    public final Context a;
-    public final dx5 b;
-    public final es c;
-    public final lu4 d;
-    public final le1 e;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_phone_createConferenceCall;
+import org.telegram.ui.ActionBar.e;
+public final class y33 extends sz0 {
+    public final FrameLayout O1;
+    public final l61 P1;
+    public final l61 Q1;
+    public final ArrayList R1;
+    public final HashSet S1;
+    public boolean T1;
+    public jmc U1;
 
-    static {
-        HashMap hashMap = new HashMap();
-        f = hashMap;
-        fr1.p(5, hashMap, "armeabi", 6, "armeabi-v7a");
-        fr1.p(9, hashMap, "arm64-v8a", 0, "x86");
-        hashMap.put("x86_64", 1);
-        Locale locale = Locale.US;
-        g = "Crashlytics Android SDK/20.1.1";
-    }
-
-    public y33(Context context, dx5 dx5Var, es esVar, lu4 lu4Var, le1 le1Var) {
-        this.a = context;
-        this.b = dx5Var;
-        this.c = esVar;
-        this.d = lu4Var;
-        this.e = le1Var;
-    }
-
-    public static sa0 c(zjd zjdVar, int i) {
-        sa0 sa0Var;
-        String str = (String) zjdVar.c;
-        String str2 = (String) zjdVar.b;
-        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) zjdVar.d;
-        int i2 = 0;
-        if (stackTraceElementArr == null) {
-            stackTraceElementArr = new StackTraceElement[0];
-        }
-        zjd zjdVar2 = (zjd) zjdVar.e;
-        if (i >= 8) {
-            zjd zjdVar3 = zjdVar2;
-            while (zjdVar3 != null) {
-                zjdVar3 = (zjd) zjdVar3.e;
-                i2++;
-            }
-        }
-        int i3 = i2;
-        List d = d(stackTraceElementArr, 4);
-        if (d != null) {
-            byte b = (byte) (0 | 1);
-            if (zjdVar2 != null && i3 == 0) {
-                sa0Var = c(zjdVar2, i + 1);
-            } else {
-                sa0Var = null;
-            }
-            if (b == 1) {
-                return new sa0(str, str2, d, sa0Var, i3);
-            }
-            StringBuilder sb = new StringBuilder();
-            if ((b & 1) == 0) {
-                sb.append(" overflowCount");
-            }
-            wzb.b(xv2.o("Missing required properties:", sb));
-            return null;
-        }
-        ild.c("Null frames");
-        return null;
-    }
-
-    public static List d(StackTraceElement[] stackTraceElementArr, int i) {
-        long j;
+    public y33(Activity activity, HashSet hashSet) {
+        super((Context) activity, (e) null, false, false, (k0c) new n83());
         ArrayList arrayList = new ArrayList();
-        for (StackTraceElement stackTraceElement : stackTraceElementArr) {
-            ?? obj = new Object();
-            obj.e = i;
-            obj.f = (byte) (obj.f | 4);
-            long j2 = 0;
-            if (stackTraceElement.isNativeMethod()) {
-                j = Math.max(stackTraceElement.getLineNumber(), 0L);
-            } else {
-                j = 0;
+        this.R1 = arrayList;
+        HashSet hashSet2 = new HashSet();
+        this.S1 = hashSet2;
+        arrayList.addAll(hashSet);
+        hashSet2.addAll(hashSet);
+        H(p0c.b5);
+        this.r = false;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.O1 = frameLayout;
+        LinearLayout k = xu2.k(activity, 1);
+        frameLayout.addView(k, n6f.e(-1, -1, 119));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageResource(2131231277);
+        imageView.setColorFilter(new PorterDuffColorFilter(-8090220, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(imageView, n6f.d(24, 24.0f, 53, 0.0f, 14.0f, 14.0f, 0.0f));
+        bdf.a(imageView);
+        imageView.setOnClickListener(new View.OnClickListener(this) {
+            public final y33 b;
+
+            {
+                this.b = this;
             }
-            String str = stackTraceElement.getClassName() + "." + stackTraceElement.getMethodName();
-            String fileName = stackTraceElement.getFileName();
-            if (!stackTraceElement.isNativeMethod() && stackTraceElement.getLineNumber() > 0) {
-                j2 = stackTraceElement.getLineNumber();
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                y33 y33Var = this.b;
+                switch (b) {
+                    case 0:
+                        y33Var.dismiss();
+                        return;
+                    case 1:
+                        y33Var.U0(false);
+                        return;
+                    default:
+                        y33Var.U0(true);
+                        return;
+                }
             }
-            obj.a = j;
-            obj.b = str;
-            obj.c = fileName;
-            obj.d = j2;
-            obj.f = (byte) (((byte) (obj.f | 1)) | 2);
-            arrayList.add(obj.a());
+        });
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        int M = bm.M(80.0f);
+        int i = p0c.xi;
+        ShapeDrawable I = p0c.I(M, p0c.u0(i, this.H0));
+        n1c M2 = r1c.M(i);
+        k0c k0cVar = this.H0;
+        frameLayout2.setBackground(I);
+        r1c.j(frameLayout2, I, M2, null, k0cVar);
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(2131231096);
+        frameLayout2.addView(imageView2, n6f.e(56, 56, 17));
+        k.addView(frameLayout2, n6f.t(80, 80, 1, 2, 21, 2, 13));
+        int i2 = p0c.A6;
+        ud6 a = sef.a(activity, 20.0f, i2, true, this.H0);
+        a.setText(wi6.M0(2131749155, null));
+        a.setGravity(17);
+        k.addView(a, n6f.t(-1, -2, 1, 2, 0, 2, 4));
+        ud6 a2 = sef.a(activity, 14.0f, i2, false, this.H0);
+        a2.setText(bm.W2(wi6.M0(2131749156, null)));
+        a2.setGravity(17);
+        a2.setMaxWidth(in5.a(a2.getText(), a2.getPaint()));
+        k.addView(a2, n6f.t(-1, -2, 1, 2, 0, 2, 23));
+        jmc jmcVar = this.U1;
+        if (jmcVar != null) {
+            jmcVar.O(false);
         }
-        return DesugarCollections.unmodifiableList(arrayList);
+        qe3 qe3Var = new qe3();
+        qe3Var.m = false;
+        qe3Var.C = false;
+        qe3Var.o(a73.h);
+        qe3Var.n(350L);
+        this.j1.setItemAnimator(qe3Var);
+        this.j1.setOnItemClickListener(new uv2(this, (byte) 6));
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        LinearLayout k2 = xu2.k(activity, 0);
+        k2.setPadding(bm.M(14.0f) + this.s0, bm.M(14.0f), bm.M(14.0f) + this.s0, bm.M(14.0f));
+        frameLayout3.addView(k2, n6f.e(-1, -2, 87));
+        l61 l61Var = new l61(this.H0, activity, true);
+        this.P1 = l61Var;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "x  ");
+        spannableStringBuilder.setSpan(new gp2(2131232652, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) wi6.M0(2131749153, null));
+        l61Var.i(spannableStringBuilder, false, true);
+        k2.addView(l61Var, n6f.q(-1, 48, 1.0f, 119, 0, 0, 6, 0));
+        l61Var.setOnClickListener(new View.OnClickListener(this) {
+            public final y33 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                y33 y33Var = this.b;
+                switch (b) {
+                    case 0:
+                        y33Var.dismiss();
+                        return;
+                    case 1:
+                        y33Var.U0(false);
+                        return;
+                    default:
+                        y33Var.U0(true);
+                        return;
+                }
+            }
+        });
+        l61 l61Var2 = new l61(this.H0, activity, true);
+        this.Q1 = l61Var2;
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "x  ");
+        spannableStringBuilder2.setSpan(new gp2(2131232654, 0), 0, 1, 33);
+        spannableStringBuilder2.append((CharSequence) wi6.M0(2131749154, null));
+        l61Var2.i(spannableStringBuilder2, false, true);
+        k2.addView(l61Var2, n6f.q(-1, 48, 1.0f, 119, 6, 0, 0, 0));
+        l61Var2.setOnClickListener(new View.OnClickListener(this) {
+            public final y33 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                y33 y33Var = this.b;
+                switch (b) {
+                    case 0:
+                        y33Var.dismiss();
+                        return;
+                    case 1:
+                        y33Var.U0(false);
+                        return;
+                    default:
+                        y33Var.U0(true);
+                        return;
+                }
+            }
+        });
+        this.b.addView(frameLayout3, n6f.e(-1, -2, 87));
+        bi9 bi9Var = this.j1;
+        int i3 = this.s0;
+        bi9Var.setPadding(i3, 0, i3, bm.M(76.0f));
     }
 
-    public static ta0 e() {
-        return new ta0(0L, "0", "0");
+    @Override
+    public final ai9 C0(bi9 bi9Var) {
+        jmc jmcVar = new jmc(bi9Var, getContext(), this.a, 0, true, new ka2(this, (byte) 14), this.H0);
+        this.U1 = jmcVar;
+        return jmcVar;
     }
 
-    public final List a() {
-        byte b = (byte) (((byte) (0 | 1)) | 2);
-        es esVar = this.c;
-        String str = esVar.e;
-        if (str != null) {
-            String str2 = esVar.b;
-            if (b == 3) {
-                return Collections.singletonList(new ra0(str, str2, 0L, 0L));
-            }
-            StringBuilder sb = new StringBuilder();
-            if ((b & 1) == 0) {
-                sb.append(" baseAddress");
-            }
-            if ((b & 2) == 0) {
-                sb.append(" size");
-            }
-            wzb.b(xv2.o("Missing required properties:", sb));
-            return null;
+    @Override
+    public final CharSequence F0() {
+        return wi6.M0(2131749155, null);
+    }
+
+    public final void U0(boolean z) {
+        l61 l61Var;
+        if (this.T1) {
+            return;
         }
-        ild.c("Null name");
-        return null;
-    }
-
-    public final defpackage.za0 b(int r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y33.b(int):za0");
+        this.T1 = true;
+        if (z) {
+            l61Var = this.Q1;
+        } else {
+            l61Var = this.P1;
+        }
+        l61 l61Var2 = l61Var;
+        l61Var2.setLoading(true);
+        HashSet hashSet = new HashSet();
+        hashSet.addAll(this.S1);
+        TLMethod_phone_createConferenceCall tLMethod_phone_createConferenceCall = new TLMethod_phone_createConferenceCall();
+        tLMethod_phone_createConferenceCall.random_id = Utilities.b.nextInt();
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_phone_createConferenceCall, new bk1(this, l61Var2, z, hashSet, (byte) 3));
     }
 }

@@ -38,7 +38,7 @@ public class YuvHelper {
             I420Copy(byteBuffer, i, byteBuffer2, i2, byteBuffer3, i3, slice, i6, slice2, i8, byteBuffer4.slice(), i8, i4, i5);
             return;
         }
-        ild.b(byteBuffer4.capacity(), le9.m(i15, "Expected destination buffer capacity to be at least ", " was "));
+        hed.e(byteBuffer4.capacity(), nu9.m(i15, "Expected destination buffer capacity to be at least ", " was "));
     }
 
     public static void I420Rotate(ByteBuffer byteBuffer, int i, ByteBuffer byteBuffer2, int i2, ByteBuffer byteBuffer3, int i3, ByteBuffer byteBuffer4, int i4, int i5, int i6) {
@@ -72,7 +72,7 @@ public class YuvHelper {
             YuvHelperJni.get().i420Rotate(byteBuffer, i, byteBuffer2, i2, byteBuffer3, i3, slice, i7, slice2, i10, byteBuffer4.slice(), i10, i4, i5, i6);
             return;
         }
-        ild.b(byteBuffer4.capacity(), le9.m(i13, "Expected destination buffer capacity to be at least ", " was "));
+        hed.e(byteBuffer4.capacity(), nu9.m(i13, "Expected destination buffer capacity to be at least ", " was "));
     }
 
     public static void I420ToNV12(ByteBuffer byteBuffer, int i, ByteBuffer byteBuffer2, int i2, ByteBuffer byteBuffer3, int i3, ByteBuffer byteBuffer4, int i4, int i5, int i6, int i7) {
@@ -89,19 +89,36 @@ public class YuvHelper {
             I420ToNV12(byteBuffer, i, byteBuffer2, i2, byteBuffer3, i3, slice, i6, byteBuffer4.slice(), i8 << 1, i4, i5);
             return;
         }
-        ild.b(byteBuffer4.capacity(), le9.m(i11, "Expected destination buffer capacity to be at least ", " was "));
+        hed.e(byteBuffer4.capacity(), nu9.m(i11, "Expected destination buffer capacity to be at least ", " was "));
     }
 
     private static <T> T checkNotNull(T t, String str) {
         if (t != null) {
             return t;
         }
-        ild.c(nk4.q(str, " should not be null"));
+        hed.f(ho4.o(str, " should not be null"));
         return null;
     }
 
     public static void copyPlane(ByteBuffer byteBuffer, int i, ByteBuffer byteBuffer2, int i2, int i3, int i4) {
         YuvHelperJni.get().copyPlane((ByteBuffer) checkNotNull(byteBuffer, "src"), i, (ByteBuffer) checkNotNull(byteBuffer2, "dst"), i2, i3, i4);
+    }
+
+    public static void I420ToNV12(ByteBuffer byteBuffer, int i, ByteBuffer byteBuffer2, int i2, ByteBuffer byteBuffer3, int i3, ByteBuffer byteBuffer4, int i4, int i5) {
+        I420ToNV12(byteBuffer, i, byteBuffer2, i2, byteBuffer3, i3, byteBuffer4, i4, i5, i4, i5);
+    }
+
+    public static void I420ToNV12(ByteBuffer byteBuffer, int i, ByteBuffer byteBuffer2, int i2, ByteBuffer byteBuffer3, int i3, ByteBuffer byteBuffer4, int i4, ByteBuffer byteBuffer5, int i5, int i6, int i7) {
+        checkNotNull(byteBuffer, "srcY");
+        checkNotNull(byteBuffer2, "srcU");
+        checkNotNull(byteBuffer3, "srcV");
+        checkNotNull(byteBuffer4, "dstY");
+        checkNotNull(byteBuffer5, "dstUV");
+        if (i6 > 0 && i7 > 0) {
+            YuvHelperJni.get().i420ToNV12(byteBuffer, i, byteBuffer2, i2, byteBuffer3, i3, byteBuffer4, i4, byteBuffer5, i5, i6, i7);
+        } else {
+            vi6.i("I420ToNV12: width and height should not be negative");
+        }
     }
 
     public static void I420Copy(ByteBuffer byteBuffer, int i, ByteBuffer byteBuffer2, int i2, ByteBuffer byteBuffer3, int i3, ByteBuffer byteBuffer4, int i4, int i5) {
@@ -122,24 +139,7 @@ public class YuvHelper {
         if (i7 > 0 && i8 > 0) {
             YuvHelperJni.get().i420Copy(byteBuffer, i, byteBuffer2, i2, byteBuffer3, i3, byteBuffer4, i4, byteBuffer5, i5, byteBuffer6, i6, i7, i8);
         } else {
-            nn6.k("I420Copy: width and height should not be negative");
-        }
-    }
-
-    public static void I420ToNV12(ByteBuffer byteBuffer, int i, ByteBuffer byteBuffer2, int i2, ByteBuffer byteBuffer3, int i3, ByteBuffer byteBuffer4, int i4, int i5) {
-        I420ToNV12(byteBuffer, i, byteBuffer2, i2, byteBuffer3, i3, byteBuffer4, i4, i5, i4, i5);
-    }
-
-    public static void I420ToNV12(ByteBuffer byteBuffer, int i, ByteBuffer byteBuffer2, int i2, ByteBuffer byteBuffer3, int i3, ByteBuffer byteBuffer4, int i4, ByteBuffer byteBuffer5, int i5, int i6, int i7) {
-        checkNotNull(byteBuffer, "srcY");
-        checkNotNull(byteBuffer2, "srcU");
-        checkNotNull(byteBuffer3, "srcV");
-        checkNotNull(byteBuffer4, "dstY");
-        checkNotNull(byteBuffer5, "dstUV");
-        if (i6 > 0 && i7 > 0) {
-            YuvHelperJni.get().i420ToNV12(byteBuffer, i, byteBuffer2, i2, byteBuffer3, i3, byteBuffer4, i4, byteBuffer5, i5, i6, i7);
-        } else {
-            nn6.k("I420ToNV12: width and height should not be negative");
+            vi6.i("I420Copy: width and height should not be negative");
         }
     }
 

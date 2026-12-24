@@ -1,15 +1,15 @@
 package defpackage;
-public final class lne implements j58 {
+public final class lne implements m08 {
     public static final lne a = new Object();
 
     static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(3)), 4)), 5)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            k58 k58Var = (k58) obj2;
+            n08 n08Var = (n08) obj2;
             throw null;
         }
         throw new ClassCastException();

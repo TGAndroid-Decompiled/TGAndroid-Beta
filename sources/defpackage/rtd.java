@@ -1,64 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class rtd extends oa5 {
-    public final q2c F;
+import android.text.TextUtils;
+import android.util.Log;
+import java.net.UnknownHostException;
+public abstract class rtd {
+    public static final Object a = new Object();
 
-    public rtd(Context context, Looper looper, wk4 wk4Var, q2c q2cVar, wa5 wa5Var, xa5 xa5Var) {
-        super(270, wk4Var, wa5Var, xa5Var, context, looper);
-        this.F = q2cVar;
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public static String a(String str, Throwable th) {
+        String replace;
+        if (th == null) {
+            replace = null;
+        } else {
+            synchronized (a) {
+                Throwable th2 = th;
+                while (true) {
+                    if (th2 != null) {
+                        if (th2 instanceof UnknownHostException) {
+                            replace = "UnknownHostException (no network)";
+                            break;
+                        }
+                        th2 = th2.getCause();
+                    } else {
+                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
+                        break;
+                    }
+                }
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        if (queryLocalInterface instanceof htd) {
-            return (htd) queryLocalInterface;
+        if (!TextUtils.isEmpty(replace)) {
+            return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
         }
-        return new kpd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+        return str;
     }
 
-    @Override
-    public final lf4[] f() {
-        return d4e.c;
-    }
-
-    @Override
-    public final Bundle h() {
-        q2c q2cVar = this.F;
-        q2cVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = q2cVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
+    public static void b(String str, String str2) {
+        synchronized (a) {
+            Log.d(str, a(str2, null));
         }
-        return bundle;
     }
 
-    @Override
-    public final int i() {
-        return 203400000;
+    public static void c(String str, String str2) {
+        synchronized (a) {
+            Log.e(str, a(str2, null));
+        }
     }
 
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    public static void d(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.e(str, a(str2, th));
+        }
     }
 
-    @Override
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
+    public static void e(String str, String str2) {
+        synchronized (a) {
+            Log.i(str, a(str2, null));
+        }
     }
 
-    @Override
-    public final boolean p() {
-        return true;
+    public static void f(String str, String str2) {
+        synchronized (a) {
+            Log.w(str, a(str2, null));
+        }
+    }
+
+    public static void g(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.w(str, a(str2, th));
+        }
     }
 }

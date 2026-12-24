@@ -1,88 +1,36 @@
 package defpackage;
 
-import java.util.Map;
-public final class tz implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public uz c;
+import android.view.View;
+public final class tz implements View.OnClickListener {
+    public final byte a;
+    public final f00 b;
 
-    public final Object clone() {
-        try {
-            return (tz) super.clone();
-        } catch (CloneNotSupportedException e) {
-            nhc.n(e);
-            return null;
-        }
+    public tz(f00 f00Var, byte b) {
+        this.a = b;
+        this.b = f00Var;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void onClick(View view) {
+        byte b = this.a;
+        f00 f00Var = this.b;
+        switch (b) {
+            case 0:
+                f00Var.dismiss();
+                return;
+            case 1:
+                int value = f00Var.T1.getValue();
+                int e = (int) f00Var.c2.e();
+                if (value < e) {
+                    bm.D3(f00Var.R1);
+                    o40.w(wi6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new j41(f00Var.c, f00Var.H0), 2131624070, 36);
+                    return;
+                }
+                f00Var.X0(value);
+                return;
+            default:
+                f00Var.T1.setValueAnimated((int) f00Var.c2.e());
+                return;
         }
-        if (obj != null && tz.class == obj.getClass()) {
-            tz tzVar = (tz) obj;
-            String str = this.a;
-            String str2 = tzVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = tzVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        String str = this.a;
-        int i2 = 0;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i3 = i * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i3 + i2;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        uz uzVar = this.c;
-        String str3 = this.a;
-        int f = uzVar.f(str3);
-        String str4 = "";
-        if (f != -1 && (str = uzVar.c[f]) != null) {
-            str4 = str;
-        }
-        int f2 = uzVar.f(str3);
-        if (f2 != -1) {
-            uzVar.c[f2] = str2;
-        }
-        this.b = str2;
-        return str4;
     }
 }

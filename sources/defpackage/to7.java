@@ -1,6 +1,3 @@
 package defpackage;
-public interface to7 {
-    void a();
-
-    void i(boolean z);
+public final class to7 extends Exception {
 }

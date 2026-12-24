@@ -1,63 +1,30 @@
 package defpackage;
-public enum dec extends lfc {
-    public dec() {
-        super("AttributeValue_unquoted", 39);
+
+import android.animation.ValueAnimator;
+public final class dec implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final fec b;
+
+    public dec(fec fecVar, byte b) {
+        this.a = b;
+        this.b = fecVar;
     }
 
     @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        String h = qm1Var.h(lfc.L0);
-        if (h.length() > 0) {
-            vccVar.i.w(h);
-        }
-        char d = qm1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '`') {
-                    gdc gdcVar = lfc.a;
-                    if (d != 65535) {
-                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                            if (d != '&') {
-                                if (d != '\'') {
-                                    switch (d) {
-                                        case '<':
-                                        case '=':
-                                            break;
-                                        case '>':
-                                            vccVar.k();
-                                            vccVar.c = gdcVar;
-                                            return;
-                                        default:
-                                            vccVar.i.v(d);
-                                            return;
-                                    }
-                                }
-                            } else {
-                                int[] c = vccVar.c('>', true);
-                                qcc qccVar = vccVar.i;
-                                if (c != null) {
-                                    qccVar.x(c);
-                                    return;
-                                } else {
-                                    qccVar.v('&');
-                                    return;
-                                }
-                            }
-                        }
-                    } else {
-                        vccVar.l(this);
-                        vccVar.c = gdcVar;
-                        return;
-                    }
-                }
-                vccVar.m(this);
-                vccVar.i.v(d);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        fec fecVar = this.b;
+        switch (b) {
+            case 0:
+                es1 es1Var = fecVar.f;
+                es1Var.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                es1Var.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                es1Var.invalidate();
                 return;
-            }
-            vccVar.c = lfc.a0;
-            return;
+            default:
+                fecVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fecVar.h();
+                return;
         }
-        vccVar.m(this);
-        vccVar.i.v((char) 65533);
     }
 }

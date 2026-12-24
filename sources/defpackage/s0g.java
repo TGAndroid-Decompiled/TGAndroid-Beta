@@ -1,42 +1,76 @@
 package defpackage;
-public final class s0g extends v4g {
-    private static final s0g zzb;
-    private int zzd;
-    private int zze;
-    private d5g zzf;
-    private d5g zzg;
-    private int zzh;
 
-    static {
-        s0g s0gVar = new s0g();
-        zzb = s0gVar;
-        v4g.e(s0g.class, s0gVar);
-    }
+import android.content.ContentResolver;
+import android.net.Uri;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
+public abstract class s0g {
+    public static HashMap f;
+    public static Object k;
+    public static boolean l;
+    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
+    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
+    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
+    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
+    public static final AtomicBoolean e = new AtomicBoolean();
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public static final HashMap i = new HashMap();
+    public static final HashMap j = new HashMap();
+    public static final String[] m = new String[0];
 
-    public s0g() {
-        r6g r6gVar = r6g.d;
-        this.zzf = r6gVar;
-        this.zzg = r6gVar;
-    }
-
-    @Override
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new u4g(zzb);
+    public static Object a(HashMap hashMap, String str, Object obj) {
+        synchronized (s0g.class) {
+            if (hashMap.containsKey(str)) {
+                Object obj2 = hashMap.get(str);
+                if (obj2 != null) {
+                    obj = obj2;
                 }
-                return new s0g();
+                return obj;
             }
-            return new s6g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001᠌\u0000\u0002\u001b\u0003\u001b\u0004င\u0001", new Object[]{"zzd", "zze", en2.y, "zzf", xyf.class, "zzg", xyf.class, "zzh"});
+            return null;
         }
-        return (byte) 1;
+    }
+
+    public static java.lang.String b(android.content.ContentResolver r14, java.lang.String r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s0g.b(android.content.ContentResolver, java.lang.String):java.lang.String");
+    }
+
+    public static void c(ContentResolver contentResolver) {
+        HashMap hashMap = f;
+        AtomicBoolean atomicBoolean = e;
+        if (hashMap == null) {
+            atomicBoolean.set(false);
+            f = new HashMap();
+            k = new Object();
+            l = false;
+            contentResolver.registerContentObserver(a, true, new ze1(null, (byte) 1));
+        } else if (atomicBoolean.getAndSet(false)) {
+            f.clear();
+            g.clear();
+            h.clear();
+            i.clear();
+            j.clear();
+            k = new Object();
+            l = false;
+        }
+    }
+
+    public static void d(Object obj, String str, String str2) {
+        synchronized (s0g.class) {
+            if (obj == k) {
+                f.put(str, str2);
+            }
+        }
+    }
+
+    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
+        synchronized (s0g.class) {
+            if (obj == k) {
+                hashMap.put(str, obj2);
+                f.remove(str);
+            }
+        }
     }
 }

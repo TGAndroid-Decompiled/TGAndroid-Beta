@@ -1,8 +1,8 @@
 package defpackage;
-public final class xc3 extends b81 {
-    public int d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
+public final class xc3 {
+    public final zc3 a;
+
+    public xc3(zc3 zc3Var, z10 z10Var) {
+        this.a = zc3Var;
+    }
 }

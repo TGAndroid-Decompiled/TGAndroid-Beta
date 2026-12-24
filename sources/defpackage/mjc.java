@@ -1,33 +1,8 @@
 package defpackage;
-public final class mjc implements Runnable {
-    public final byte a;
-    public final ekc b;
+public interface mjc {
+    void a(int i, m88 m88Var);
 
-    public mjc(ekc ekcVar, byte b) {
-        this.a = b;
-        this.b = ekcVar;
-    }
+    void c(w5c w5cVar, bb4 bb4Var, ljc ljcVar);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ekc ekcVar = this.b;
-        switch (b) {
-            case 0:
-                if (ekcVar.i()) {
-                    ekcVar.j();
-                    return;
-                }
-                return;
-            default:
-                ujc ujcVar = ekcVar.N;
-                ujcVar.G1(true);
-                sjc sjcVar = ekcVar.y;
-                sjcVar.G1(true);
-                ekcVar.Q.a(true, true);
-                cm.Y3(sjcVar);
-                cm.Y3(ujcVar);
-                return;
-        }
-    }
+    void d();
 }

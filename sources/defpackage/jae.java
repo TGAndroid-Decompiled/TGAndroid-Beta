@@ -1,50 +1,45 @@
 package defpackage;
+public final class jae extends qae {
+    public final transient int c;
+    public final transient int d;
+    public final qae e;
 
-import android.location.Location;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class jae extends jpd {
-    public final byte b;
-    public final TaskCompletionSource c;
-
-    public jae(TaskCompletionSource taskCompletionSource, byte b) {
-        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = taskCompletionSource;
-                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
-                return;
-            default:
-                this.c = taskCompletionSource;
-                return;
-        }
+    public jae(qae qaeVar, int i, int i2) {
+        this.e = qaeVar;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final boolean e(Parcel parcel, int i) {
-        byte b = this.b;
-        TaskCompletionSource taskCompletionSource = this.c;
-        switch (b) {
-            case 0:
-                if (i != 1) {
-                    return false;
-                }
-                t6e.b(parcel);
-                amf.a((Status) t6e.a(parcel, Status.CREATOR), (Location) t6e.a(parcel, Location.CREATOR), taskCompletionSource);
-                return true;
-            default:
-                if (i != 1) {
-                    return false;
-                }
-                qp6 qp6Var = (qp6) t6e.a(parcel, qp6.CREATOR);
-                t6e.b(parcel);
-                Status status = qp6Var.a;
-                ?? obj = new Object();
-                obj.a = qp6Var;
-                amf.a(status, obj, taskCompletionSource);
-                return true;
-        }
+    public final Object get(int i) {
+        rkf.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override
+    public final int i() {
+        return this.e.j() + this.c + this.d;
+    }
+
+    @Override
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override
+    public final Object[] l() {
+        return this.e.l();
+    }
+
+    @Override
+    public final qae subList(int i, int i2) {
+        rkf.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

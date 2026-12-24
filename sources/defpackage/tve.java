@@ -1,18 +1,28 @@
 package defpackage;
-public final class tve implements j58 {
-    public static final tve a = new Object();
-    public static final fi4 b = new fi4("imageFormat", y40.o(cyb.o(mae.class, new e9e(1))));
-    public static final fi4 c = new fi4("originalImageSize", y40.o(cyb.o(mae.class, new e9e(2))));
-    public static final fi4 d = new fi4("compressedImageSize", y40.o(cyb.o(mae.class, new e9e(3))));
-    public static final fi4 e = new fi4("isOdmlImage", y40.o(cyb.o(mae.class, new e9e(4))));
+public enum tve implements d7f {
+    UNKNOWN_FORMAT(0),
+    CONTACT_INFO(1),
+    EMAIL(2),
+    ISBN(3),
+    PHONE(4),
+    PRODUCT(5),
+    SMS(6),
+    TEXT(7),
+    URL(8),
+    WIFI(9),
+    GEO(10),
+    CALENDAR_EVENT(11),
+    DRIVER_LICENSE(12),
+    BOARDING_PASS(13);
+    
+    public final byte a;
+
+    tve(int i) {
+        this.a = i;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ugf ugfVar = (ugf) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, ugfVar.a);
-        k58Var.a(c, ugfVar.b);
-        k58Var.a(d, null);
-        k58Var.a(e, null);
+    public final String toString() {
+        return "<" + tve.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

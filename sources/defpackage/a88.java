@@ -1,40 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class a88 implements yvc {
-    public final Context a;
-    public final int b;
-    public final long c;
-    public final TLRPC.TL_textWithEntities d;
-    public final boolean e;
-    public final f6c f;
-    public final yvc g;
-    public final d51 h;
-    public final Runnable i;
-    public final Runnable j;
-    public final bb9 k;
-    public final h9b l;
+import j$.util.Objects;
+public final class a88 {
+    public final Object a;
+    public final Object b;
 
-    public a88(Context context, int i, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, f6c f6cVar, yvc yvcVar, d51 d51Var, Runnable runnable, Runnable runnable2, bb9 bb9Var, h9b h9bVar) {
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        this.d = tL_textWithEntities;
-        this.e = z;
-        this.f = f6cVar;
-        this.g = yvcVar;
-        this.h = d51Var;
-        this.i = runnable;
-        this.j = runnable2;
-        this.k = bb9Var;
-        this.l = h9bVar;
+    public a88(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    @Override
-    public final void a(Object obj) {
-        h9b h9bVar = this.l;
-        j88.d(this.a, this.b, (TL_stars.TL_starGiftUnique) obj, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, h9bVar);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof a88)) {
+            return false;
+        }
+        a88 a88Var = (a88) obj;
+        if (!Objects.equals(a88Var.a, this.a) || !Objects.equals(a88Var.b, this.b)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Object obj = this.a;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        Object obj2 = this.b;
+        if (obj2 != null) {
+            i = obj2.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    public final String toString() {
+        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

@@ -1,80 +1,36 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 public final class djd {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public ro1 l;
-    public final ArrayList m = new ArrayList();
+    public final byte a;
+    public final long b;
 
-    public djd(int i) {
+    public djd(int i, long j) {
         this.a = i;
+        this.b = j;
     }
 
-    public final void a() {
-        ro1 ro1Var;
-        if (!this.c) {
-            this.c = true;
-            if (!this.g) {
-                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof djd) {
+                djd djdVar = (djd) obj;
+                if (this.a == djdVar.a && this.b == djdVar.b) {
+                    return true;
+                }
+                return false;
             }
-            if (!this.i && (ro1Var = this.l) != null) {
-                ro1Var.run();
-            }
+            return false;
         }
+        return true;
     }
 
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!hwa.s0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(ix0 ix0Var) {
-        if (this.c) {
-            return;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            fjd.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = ix0Var.getUrl();
-        this.e = ix0Var.getProgress();
-        this.f = ix0Var.b;
-        ro1 ro1Var = this.l;
-        if (ro1Var != null) {
-            ro1Var.run();
-        }
-        this.l = fjd.e(ix0Var, new bjd(this, (byte) 1));
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return j47.p(sb, this.b, "}");
     }
 }

@@ -1,142 +1,168 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Optional;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import java.util.NavigableSet;
-import java.util.TreeSet;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class b43 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final byte f = 15;
-    public static final z33 g = new Object();
-    public static final a43 h = new a43((byte) 0);
-    public static final o23 i = new o23((byte) 3);
-    public final AtomicInteger a = new AtomicInteger(0);
-    public final wk4 b;
-    public final le1 c;
-    public final p23 d;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.CancellationSignal;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import androidx.credentials.playservices.controllers.identityauth.HiddenActivity;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public final class b43 implements aw4 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public b43(wk4 wk4Var, le1 le1Var, p23 p23Var) {
-        this.b = wk4Var;
-        this.c = le1Var;
-        this.d = p23Var;
+    public b43(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
+        this.c = obj3;
+        this.d = obj4;
     }
 
-    public static void b(List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            ((File) it.next()).delete();
-        }
-    }
-
-    public static String f(File file) {
-        byte[] bArr = new byte[8192];
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        FileInputStream fileInputStream = new FileInputStream(file);
-        while (true) {
-            try {
-                int read = fileInputStream.read(bArr);
-                if (read > 0) {
-                    byteArrayOutputStream.write(bArr, 0, read);
+    @Override
+    public final Object invoke(Object obj) {
+        Object obj2;
+        byte b = this.a;
+        emc emcVar = emc.a;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        Object obj5 = this.e;
+        Object obj6 = this.b;
+        switch (b) {
+            case 0:
+                CancellationSignal cancellationSignal = (CancellationSignal) obj6;
+                g43 g43Var = (g43) obj5;
+                Context context = g43Var.e;
+                Executor executor = (Executor) obj4;
+                w43 w43Var = (w43) obj3;
+                m33 m33Var = (m33) obj;
+                PendingIntent pendingIntent = m33Var.a;
+                r33 r33Var = m33Var.b;
+                if (pendingIntent == null) {
+                    if (r33Var == null) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!t53.a(cancellationSignal)) {
+                            executor.execute(new z33(w43Var, (byte) 1));
+                        }
+                        return emcVar;
+                    }
                 } else {
-                    String str = new String(byteArrayOutputStream.toByteArray(), e);
-                    fileInputStream.close();
-                    return str;
+                    Intent intent = new Intent(context, HiddenActivity.class);
+                    g53.a(g43Var.i, intent, "CREATE_PUBLIC_KEY_CREDENTIAL");
+                    intent.putExtra("EXTRA_FLOW_PENDING_INTENT", pendingIntent);
+                    try {
+                        context.startActivity(intent);
+                    } catch (Exception unused) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!t53.a(cancellationSignal)) {
+                            Executor executor2 = g43Var.g;
+                            if (executor2 != null) {
+                                executor2.execute(new a43(g43Var, (byte) 0));
+                            } else {
+                                ry5.e("executor");
+                                throw null;
+                            }
+                        }
+                    }
                 }
-            } catch (Throwable th) {
-                try {
-                    fileInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
+                if (r33Var != null) {
+                    s33 a = hte.a(r33Var.a, r33Var.b);
+                    if (a instanceof j43) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!t53.a(cancellationSignal)) {
+                            executor.execute(new qy2(w43Var, (j43) a, (byte) 9));
+                        }
+                        return emcVar;
+                    }
                 }
-                throw th;
-            }
-        }
-    }
-
-    public static void g(File file, String str) {
-        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(file), e);
-        try {
-            outputStreamWriter.write(str);
-            outputStreamWriter.close();
-        } catch (Throwable th) {
-            try {
-                outputStreamWriter.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public final t33 a(String str, na0 na0Var) {
-        String str2 = na0Var.b;
-        if (Build.VERSION.SDK_INT >= 37 && (str2.equals("crash") || str2.equals("ndk-crash"))) {
-            return (t33) Optional.of(this.b.b(str, "profiling-manager-info")).filter(new zh((byte) 4)).flatMap(new m10((byte) 5)).map(new jh1(na0Var, (byte) 1)).orElse(na0Var);
-        }
-        return na0Var;
-    }
-
-    public final ArrayList c() {
-        ArrayList arrayList = new ArrayList();
-        wk4 wk4Var = this.b;
-        arrayList.addAll(wk4.g(((File) wk4Var.f).listFiles()));
-        arrayList.addAll(wk4.g(((File) wk4Var.h).listFiles()));
-        a43 a43Var = h;
-        Collections.sort(arrayList, a43Var);
-        List g2 = wk4.g(((File) wk4Var.e).listFiles());
-        Collections.sort(g2, a43Var);
-        arrayList.addAll(g2);
-        return arrayList;
-    }
-
-    public final NavigableSet d() {
-        return new TreeSet(wk4.g(((File) this.b.d).list())).descendingSet();
-    }
-
-    public final void e(t33 t33Var, String str, boolean z) {
-        String str2;
-        wk4 wk4Var = this.b;
-        int i2 = this.c.c().a.a;
-        g.getClass();
-        String B0 = z33.a.B0(t33Var);
-        String format = String.format(Locale.US, "%010d", Integer.valueOf(this.a.getAndIncrement()));
-        if (z) {
-            str2 = "_";
-        } else {
-            str2 = "";
-        }
-        try {
-            g(wk4Var.b(str, ny6.m("event", format, str2)), B0);
-        } catch (IOException e2) {
-            Log.w("FirebaseCrashlytics", "Could not persist event for session " + str, e2);
-        }
-        o23 o23Var = new o23((byte) 4);
-        File file = new File((File) wk4Var.d, str);
-        file.mkdirs();
-        List<File> g2 = wk4.g(file.listFiles(o23Var));
-        Collections.sort(g2, new a43((byte) 1));
-        int size = g2.size();
-        for (File file2 : g2) {
-            if (size > i2) {
-                wk4.f(file2);
-                size--;
-            } else {
-                return;
-            }
+                if (pendingIntent == null) {
+                    CredentialProviderPlayServicesImpl.Companion.getClass();
+                    if (!t53.a(cancellationSignal)) {
+                        executor.execute(new z33(w43Var, (byte) 0));
+                    }
+                }
+                return emcVar;
+            case 1:
+                CancellationSignal cancellationSignal2 = (CancellationSignal) obj6;
+                tz4 tz4Var = (tz4) obj5;
+                Context context2 = tz4Var.e;
+                Executor executor3 = (Executor) obj4;
+                w43 w43Var2 = (w43) obj3;
+                wg8 wg8Var = (wg8) obj;
+                CredentialProviderPlayServicesImpl.Companion.getClass();
+                if (!t53.a(cancellationSignal2)) {
+                    Intent intent2 = new Intent(context2, HiddenActivity.class);
+                    g53.a(tz4Var.i, intent2, "BEGIN_SIGN_IN");
+                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", wg8Var.a);
+                    try {
+                        context2.startActivity(intent2);
+                    } catch (Exception unused2) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!t53.a(cancellationSignal2)) {
+                            executor3.execute(new z33(w43Var2, (byte) 9));
+                        }
+                    }
+                }
+                return emcVar;
+            default:
+                String str = (String) obj5;
+                String str2 = (String) obj4;
+                mu8 mu8Var = (mu8) obj3;
+                ir7 ir7Var = (ir7) obj;
+                ((rm5) obj6).getClass();
+                mu8 mu8Var2 = rm5.c;
+                mu8 mu8Var3 = rm5.d;
+                String str3 = "";
+                if (((String) t4f.a(ir7Var, mu8Var3, "")).equals(str)) {
+                    mu8 d = rm5.d(ir7Var, str);
+                    if (d != null && !d.a.equals(str2)) {
+                        rm5.f(ir7Var, str);
+                        HashSet hashSet = new HashSet((Collection) t4f.a(ir7Var, mu8Var, new HashSet()));
+                        hashSet.add(str);
+                        ir7Var.d(mu8Var, hashSet);
+                    }
+                    return null;
+                }
+                long longValue = ((Long) t4f.a(ir7Var, mu8Var2, 0L)).longValue();
+                if (longValue + 1 == 30) {
+                    long longValue2 = ((Long) t4f.a(ir7Var, mu8Var2, 0L)).longValue();
+                    Set hashSet2 = new HashSet();
+                    String str4 = null;
+                    for (Map.Entry entry : ir7Var.a().entrySet()) {
+                        if (entry.getValue() instanceof Set) {
+                            Set<String> set = (Set) entry.getValue();
+                            for (String str5 : set) {
+                                if (str4 == null || str4.compareTo(str5) > 0) {
+                                    str3 = ((mu8) entry.getKey()).a;
+                                    str4 = str5;
+                                    hashSet2 = set;
+                                }
+                            }
+                        }
+                    }
+                    obj2 = null;
+                    HashSet hashSet3 = new HashSet(hashSet2);
+                    hashSet3.remove(str4);
+                    str3.getClass();
+                    ir7Var.d(new mu8(str3), hashSet3);
+                    longValue = longValue2 - 1;
+                    ir7Var.d(mu8Var2, Long.valueOf(longValue));
+                } else {
+                    obj2 = null;
+                }
+                HashSet hashSet4 = new HashSet((Collection) t4f.a(ir7Var, mu8Var, new HashSet()));
+                hashSet4.add(str);
+                ir7Var.d(mu8Var, hashSet4);
+                ir7Var.d(mu8Var2, Long.valueOf(longValue + 1));
+                ir7Var.d(mu8Var3, str);
+                return obj2;
         }
     }
 }

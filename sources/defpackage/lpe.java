@@ -1,5 +1,17 @@
 package defpackage;
+public final class lpe implements m08 {
+    public static final lpe a = new Object();
 
-import java.util.RandomAccess;
-public abstract class lpe extends cie implements RandomAccess {
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,25 +1,24 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class q2c implements yo {
-    public static final q2c b = new q2c(null);
-    public final String a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class q2c extends AnimatorListenerAdapter {
+    public final k3c a;
 
-    public q2c(String str) {
-        this.a = str;
+    public q2c(k3c k3cVar) {
+        this.a = k3cVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        char c;
+        k3c k3cVar = this.a;
+        n9d[] n9dVarArr = k3cVar.L0;
+        if (k3cVar.Y0 != null) {
+            c = 0;
+        } else {
+            c = 2;
         }
-        if (!(obj instanceof q2c)) {
-            return false;
-        }
-        return ghf.a(this.a, ((q2c) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+        n9dVarArr[c].setVisibility(4);
     }
 }

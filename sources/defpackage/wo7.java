@@ -1,8 +1,24 @@
 package defpackage;
+public final class wo7 extends q2 implements Runnable {
+    public final Runnable n;
 
-import org.telegram.tgnet.TLRPC;
-public final class wo7 {
-    public long a;
-    public long b;
-    public TLRPC.SendMessageAction c;
+    public wo7(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
+    }
+
+    @Override
+    public final String j() {
+        return "task=[" + this.n + "]";
+    }
+
+    @Override
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Throwable th) {
+            m(th);
+            throw th;
+        }
+    }
 }

@@ -1,29 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 public final class h6d implements Runnable {
     public final byte a;
-    public final VoIPService b;
-    public final TLRPC.GroupCallParticipant c;
+    public final AtomicBoolean b;
+    public final vpc c;
 
-    public h6d(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
+    public h6d(AtomicBoolean atomicBoolean, vpc vpcVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = groupCallParticipant;
+        this.b = atomicBoolean;
+        this.c = vpcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
-        VoIPService voIPService = this.b;
+        vpc vpcVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$29(groupCallParticipant);
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, vpcVar);
+                return;
+            case 1:
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, vpcVar);
                 return;
             default:
-                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, vpcVar);
                 return;
         }
     }

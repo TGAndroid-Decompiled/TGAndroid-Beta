@@ -1,34 +1,48 @@
 package defpackage;
-
-import android.text.style.CharacterStyle;
-public final class so1 implements rvc {
+public final class so1 implements vpc {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final zv1 b;
+    public final String c;
+    public final tw0 d;
 
-    public so1(zw1 zw1Var, es1 es1Var, bf2 bf2Var, String str, CharacterStyle characterStyle) {
-        this.a = (byte) 1;
-        this.b = zw1Var;
-        this.c = es1Var;
-        this.d = bf2Var;
-        this.e = str;
-        this.f = characterStyle;
+    public so1(byte b, tw0 tw0Var, zv1 zv1Var, String str) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = str;
+        this.d = tw0Var;
     }
 
     @Override
-    public final void a(java.lang.Object r30, java.lang.Object r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.so1.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public so1(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = obj3;
-        this.e = obj4;
-        this.f = obj5;
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        tw0 tw0Var = this.d;
+        String str = this.c;
+        zv1 zv1Var = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        zv1Var.getClass();
+        switch (b) {
+            case 0:
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        zv1Var.getMessagesController().m(str, true);
+                    }
+                    tw0Var.run();
+                    s11.o(zv1Var.getParentActivity(), str, false, null);
+                    return;
+                }
+                return;
+            default:
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        zv1Var.getMessagesController().m(str, false);
+                    }
+                    tw0Var.run();
+                    zv1Var.getParentActivity();
+                    s11.p(str);
+                    return;
+                }
+                return;
+        }
     }
 }

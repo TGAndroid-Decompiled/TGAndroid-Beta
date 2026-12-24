@@ -1,25 +1,14 @@
 package defpackage;
+public final class jv5 extends v2 {
+    public final lv5 d;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-public final class jv5 implements kv5 {
-    public IBinder a;
-
-    public final void a(int i, Bundle bundle) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            cbf.a(obtain, bundle);
-            this.a.transact(3001, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    public jv5(lv5 lv5Var, int i) {
+        super(lv5Var.size(), i);
+        this.d = lv5Var;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 }

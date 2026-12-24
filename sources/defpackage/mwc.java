@@ -1,59 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class mwc extends c4 {
-    public static final Parcelable.Creator<mwc> CREATOR = new rfe((byte) 7);
-    public final String a;
-    public final String b;
+import java.util.ArrayList;
+public interface mwc {
+    void F(ArrayList arrayList);
 
-    public mwc(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+    void K();
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
-            }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
+    void a(float f);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mwc)) {
-            return false;
-        }
-        mwc mwcVar = (mwc) obj;
-        if (vf1.d(this.a, mwcVar.a) && vf1.d(this.b, mwcVar.b)) {
-            return true;
-        }
-        return false;
-    }
+    boolean b();
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
+    void c(int i, boolean z);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.s(parcel, r);
-    }
+    void g();
+
+    boolean t(int i);
 }

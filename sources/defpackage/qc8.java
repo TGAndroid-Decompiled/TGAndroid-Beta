@@ -1,27 +1,33 @@
 package defpackage;
-public final class qc8 implements Runnable {
-    public final byte a;
-    public final sc8 b;
-    public final ty c;
 
-    public qc8(sc8 sc8Var, ty tyVar, byte b) {
-        this.a = b;
-        this.b = sc8Var;
-        this.c = tyVar;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
+import org.telegram.ui.p;
+public final class qc8 implements hd8 {
+    public final p a;
+
+    public qc8(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ty tyVar = this.c;
-        sc8 sc8Var = this.b;
-        switch (b) {
-            case 0:
-                sc8Var.p(tyVar, true);
-                return;
-            default:
-                sc8Var.f.f(new qc8(sc8Var, tyVar, (byte) 0));
-                return;
-        }
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
+    }
+
+    @Override
+    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tLMethod_payments_validateRequestedInfo;
+        pVar.I0(tLMethod_payments_validateRequestedInfo.info);
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void a(TL_account.Password password) {
     }
 }

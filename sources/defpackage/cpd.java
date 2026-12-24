@@ -1,121 +1,100 @@
 package defpackage;
-public final class cpd implements xfa {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
 
-    public cpd(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = dgf.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class cpd extends twd {
+    public final byte r;
+    public final sk9 s;
+
+    public cpd(sk9 sk9Var) {
+        super(sk9Var, true);
+        this.r = (byte) 4;
+        this.s = sk9Var;
     }
 
     @Override
-    public final long a() {
-        return this.f;
-    }
-
-    @Override
-    public final long b() {
-        return this.a + this.b;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.g != null) {
-            return true;
+    public final void n() {
+        byte b = this.r;
+        sk9 sk9Var = this.s;
+        switch (b) {
+            case 0:
+                esd esdVar = sk9Var.c;
+                lsd o = o();
+                esdVar.getClass();
+                JSONObject jSONObject = new JSONObject();
+                long l = esdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put("type", "GET_STATUS");
+                    t77 t77Var = esdVar.f;
+                    if (t77Var != null) {
+                        jSONObject.put("mediaSessionId", t77Var.b);
+                    }
+                } catch (JSONException unused) {
+                }
+                esdVar.n(l, jSONObject.toString());
+                esdVar.p.a(l, o);
+                return;
+            case 1:
+                sk9Var.c.a(o(), -1, null);
+                return;
+            case 2:
+                sk9Var.c.a(o(), 1, null);
+                return;
+            case 3:
+                sk9Var.c.a(o(), 0, 2);
+                return;
+            case 4:
+                esd esdVar2 = sk9Var.c;
+                lsd o2 = o();
+                esdVar2.getClass();
+                JSONObject jSONObject2 = new JSONObject();
+                long l2 = esdVar2.l();
+                try {
+                    jSONObject2.put("requestId", l2);
+                    jSONObject2.put("type", "QUEUE_GET_ITEM_IDS");
+                    jSONObject2.put("mediaSessionId", esdVar2.p());
+                } catch (JSONException unused2) {
+                }
+                esdVar2.n(l2, jSONObject2.toString());
+                esdVar2.r.a(l2, o2);
+                return;
+            case 5:
+                esd esdVar3 = sk9Var.c;
+                lsd o3 = o();
+                esdVar3.getClass();
+                JSONObject jSONObject3 = new JSONObject();
+                long l3 = esdVar3.l();
+                try {
+                    jSONObject3.put("requestId", l3);
+                    jSONObject3.put("type", "PAUSE");
+                    jSONObject3.put("mediaSessionId", esdVar3.p());
+                } catch (JSONException unused3) {
+                }
+                esdVar3.n(l3, jSONObject3.toString());
+                esdVar3.k.a(l3, o3);
+                return;
+            default:
+                esd esdVar4 = sk9Var.c;
+                lsd o4 = o();
+                esdVar4.getClass();
+                JSONObject jSONObject4 = new JSONObject();
+                long l4 = esdVar4.l();
+                try {
+                    jSONObject4.put("requestId", l4);
+                    jSONObject4.put("type", "PLAY");
+                    jSONObject4.put("mediaSessionId", esdVar4.p());
+                } catch (JSONException unused4) {
+                }
+                esdVar4.n(l4, jSONObject4.toString());
+                esdVar4.l.a(l4, o4);
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final long d(long j) {
-        long j2;
-        double d;
-        long j3 = j - this.a;
-        if (c() && j3 > this.b) {
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d2 = (j3 * 256.0d) / this.e;
-            int f = ovc.f(jArr, (long) d2, true);
-            long j4 = this.c;
-            long j5 = (f * j4) / 100;
-            long j6 = jArr[f];
-            int i = f + 1;
-            long j7 = (j4 * i) / 100;
-            if (f == 99) {
-                j2 = 256;
-            } else {
-                j2 = jArr[i];
-            }
-            if (j6 == j2) {
-                d = 0.0d;
-            } else {
-                d = (d2 - j6) / (j2 - j6);
-            }
-            return Math.round(d * (j7 - j5)) + j5;
-        }
-        return 0L;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final rfa f(long j) {
-        double d;
-        double d2;
-        boolean c = c();
-        int i = this.b;
-        long j2 = this.a;
-        if (!c) {
-            ufa ufaVar = new ufa(0L, j2 + i);
-            return new rfa(ufaVar, ufaVar);
-        }
-        long k = ovc.k(j, 0L, this.c);
-        double d3 = (k * 100.0d) / this.c;
-        double d4 = 0.0d;
-        if (d3 <= 0.0d) {
-            d = 256.0d;
-        } else if (d3 >= 100.0d) {
-            d = 256.0d;
-            d4 = 256.0d;
-        } else {
-            int i2 = (int) d3;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d5 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
-            }
-            d4 = ((d2 - d5) * (d3 - i2)) + d5;
-        }
-        long j3 = this.e;
-        ufa ufaVar2 = new ufa(k, j2 + ovc.k(Math.round((d4 / d) * j3), i, j3 - 1));
-        return new rfa(ufaVar2, ufaVar2);
-    }
-
-    @Override
-    public final int g() {
-        return this.d;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+    public cpd(sk9 sk9Var, byte b) {
+        super(sk9Var, false);
+        this.r = b;
+        this.s = sk9Var;
     }
 }

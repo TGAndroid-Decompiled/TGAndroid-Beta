@@ -1,3 +1,10 @@
 package defpackage;
-public final class si9 extends ff1 {
+
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class si9 {
+    public void a(RecyclerView recyclerView, int i) {
+    }
+
+    public void b(RecyclerView recyclerView, int i, int i2) {
+    }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class hke implements j58 {
-    public static final hke a = new Object();
+public enum hke implements d7f {
+    REASON_UNKNOWN(0),
+    REASON_MISSING(1),
+    REASON_UPGRADE(2),
+    REASON_INVALID(3);
+    
+    public final byte a;
 
-    static {
-        cyb.w(cyb.m(pyd.class, new ixd(1)));
+    hke(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + hke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

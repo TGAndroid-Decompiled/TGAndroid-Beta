@@ -1,19 +1,17 @@
 package defpackage;
+public final class eb0 extends ya4 {
+    public final db0 a;
 
-import java.util.List;
-public final class eb0 extends s33 {
-    public final List a;
-
-    public eb0(List list) {
-        this.a = list;
+    public eb0(db0 db0Var) {
+        this.a = db0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof s33) {
-            return this.a.equals(((eb0) ((s33) obj)).a);
+        if (obj instanceof ya4) {
+            return this.a.equals(((eb0) ((ya4) obj)).a);
         }
         return false;
     }
@@ -23,6 +21,6 @@ public final class eb0 extends s33 {
     }
 
     public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        return "ExternalPrivacyContext{prequest=" + this.a + "}";
     }
 }

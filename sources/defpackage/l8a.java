@@ -1,29 +1,32 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class l8a extends mh0 {
-    public int d;
+import org.telegram.tgnet.TLRPC;
+public final class l8a implements Runnable {
+    public final byte a;
+    public final q8a b;
+    public final TLRPC.TL_encryptedChatDiscarded c;
+
+    public l8a(q8a q8aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
+        this.a = b;
+        this.b = q8aVar;
+        this.c = tL_encryptedChatDiscarded;
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = dcf.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        q8a q8aVar = this.b;
+        switch (b) {
+            case 0:
+                q8aVar.getMessagesController().i4(tL_encryptedChatDiscarded, false);
+                q8aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                return;
+            default:
+                q8aVar.getMessagesController().i4(tL_encryptedChatDiscarded, false);
+                q8aVar.getMessagesStorage().a2(tL_encryptedChatDiscarded);
+                q8aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                return;
         }
-        if (obj != null && l8a.class == obj.getClass() && this.d == ((l8a) obj).d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

@@ -1,16 +1,20 @@
 package defpackage;
 
 import android.content.Context;
-public final class rsa extends e89 {
-    public final ata K;
+import android.os.Bundle;
+public final class rsa extends iw1 {
+    public final kua f;
 
-    public rsa(ata ataVar, ata ataVar2, Context context) {
-        super(ataVar2, context);
-        this.K = ataVar;
+    public rsa(kua kuaVar, Context context, tr5 tr5Var, Bundle bundle) {
+        super(context, tr5Var, bundle);
+        this.f = kuaVar;
     }
 
     @Override
-    public final void f() {
-        this.K.c.k3.O(true);
+    public final void b(boolean z) {
+        t7 t7Var = this.f.b0;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
+        }
     }
 }

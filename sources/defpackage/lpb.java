@@ -1,4 +1,3 @@
 package defpackage;
-public interface lpb {
-    long get();
+public abstract class lpb extends kpb {
 }

@@ -1,23 +1,9 @@
 package defpackage;
+public final class h8a {
+    public final byte a;
+    public byte b;
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class h8a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final List a;
-
-    public h8a(List list) {
-        this.a = list;
-    }
-
-    @Override
-    public final Object call(long j) {
-        return RtpTransceiver.d(j, this.a);
-    }
-
-    @Override
-    public final void run(long j) {
-        RtpSender.c(j, this.a);
+    public h8a(int i) {
+        this.a = i;
     }
 }

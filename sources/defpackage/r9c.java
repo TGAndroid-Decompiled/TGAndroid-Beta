@@ -1,63 +1,31 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class r9c extends FrameLayout {
-    public TextView a;
-    public ImageView b;
-    public boolean c;
-
-    public final void a(String str, boolean z, boolean z2) {
-        int i;
-        this.a.setText(str);
-        ImageView imageView = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        imageView.setVisibility(i);
-        this.c = z2;
+public enum r9c extends t9c {
+    public r9c() {
+        super("TagOpen", 7);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (on6.a0) {
-                M = 0.0f;
-            } else {
-                M = cm.M(20.0f);
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        char i = rl1Var.i();
+        if (i != '!') {
+            if (i != '/') {
+                if (i != '?') {
+                    if (rl1Var.o()) {
+                        d7cVar.d(true);
+                        d7cVar.c = t9c.r;
+                        return;
+                    }
+                    d7cVar.m(this);
+                    d7cVar.f('<');
+                    d7cVar.c = t9c.a;
+                    return;
+                }
+                d7cVar.a(t9c.g0);
+                return;
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (on6.a0) {
-                i = cm.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, j6c.h0);
+            d7cVar.a(t9c.n);
+            return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(50.0f) + (this.c ? 1 : 0), 1073741824));
-    }
-
-    public void setTypeChecked(boolean z) {
-        int i;
-        ImageView imageView = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        imageView.setVisibility(i);
+        d7cVar.a(t9c.h0);
     }
 }

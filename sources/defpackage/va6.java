@@ -1,20 +1,12 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class va6 implements v05, Serializable {
-    public final byte a;
-
-    public va6(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    public final String toString() {
-        po9.a.getClass();
-        return qo9.a(this);
-    }
+import android.animation.ValueAnimator;
+import java.util.ArrayList;
+public final class va6 {
+    public boolean a;
+    public final ArrayList b = new ArrayList();
+    public float c;
+    public boolean d;
+    public float e;
+    public ValueAnimator f;
 }

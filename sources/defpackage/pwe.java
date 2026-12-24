@@ -1,97 +1,31 @@
 package defpackage;
-
-import java.math.RoundingMode;
-import java.util.Arrays;
-public final class pwe {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
-
-    public pwe(String str, char[] cArr, byte[] bArr, boolean z) {
-        int numberOfLeadingZeros;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            if (length > 0) {
-                switch (txe.a[roundingMode.ordinal()]) {
-                    case 1:
-                        if (((length - 1) & length) != 0) {
-                            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-                        }
-                    case 2:
-                    case 3:
-                        numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
-                        break;
-                    case 4:
-                    case 5:
-                        numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
-                        numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
-                        break;
-                    default:
-                        throw new AssertionError();
-                }
-                this.d = numberOfLeadingZeros;
-                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                int i = 1 << (3 - numberOfTrailingZeros);
-                this.e = i;
-                this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
-                this.c = length - 1;
-                this.g = bArr;
-                boolean[] zArr = new boolean[i];
-                for (int i2 = 0; i2 < this.f; i2++) {
-                    int i3 = this.d;
-                    RoundingMode roundingMode2 = RoundingMode.CEILING;
-                    zArr[ktf.a(i2 << 3, i3)] = true;
-                }
-                this.h = z;
-                return;
+public abstract class pwe {
+    public static final Object a(long j, nz2 nz2Var) {
+        if (j > 0) {
+            gc1 gc1Var = new gc1(1, l4f.a(nz2Var));
+            gc1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(gc1Var.e).b(j, gc1Var);
             }
-            throw new IllegalArgumentException("x (0) must be > 0");
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException(le9.l(cArr.length, "Illegal alphabet length "), e);
+            Object q = gc1Var.q();
+            if (q == j03.a) {
+                return q;
+            }
         }
+        return emc.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof pwe) {
-            pwe pweVar = (pwe) obj;
-            if (this.h == pweVar.h && Arrays.equals(this.b, pweVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int hashCode = Arrays.hashCode(this.b);
-        if (true != this.h) {
-            i = 1237;
+    public static final og3 b(a03 a03Var) {
+        og3 og3Var;
+        yz2 yz2Var = a03Var.get(bm2.b);
+        if (yz2Var instanceof og3) {
+            og3Var = (og3) yz2Var;
         } else {
-            i = 1231;
+            og3Var = null;
         }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    public pwe(java.lang.String r10, char[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pwe.<init>(java.lang.String, char[]):void");
+        if (og3Var == null) {
+            return rd3.a;
+        }
+        return og3Var;
     }
 }

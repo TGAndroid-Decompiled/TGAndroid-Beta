@@ -1,56 +1,43 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public class drc extends URLSpan {
-    public final boolean a;
-    public final a5c b;
-    public TLObject c;
-    public String d;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.VectorDrawable;
+public final class drc extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    public drc(String str, a5c a5cVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = a5cVar;
+    public drc(Drawable.ConstantState constantState) {
+        this.a = constantState;
     }
 
     @Override
-    public void onClick(View view) {
-        String url = getURL();
-        if (url.startsWith("@")) {
-            l21.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-            return;
-        }
-        l21.u(view.getContext(), url);
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
     }
 
     @Override
-    public void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        a5c a5cVar = this.b;
-        if (a5cVar != null) {
-            a5cVar.a(textPaint);
-        }
-        if (i == color && !this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
+    public int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
     }
 
-    public drc(String str, int i) {
-        this(str, (a5c) null);
-        this.a = true;
+    @Override
+    public final Drawable newDrawable() {
+        erc ercVar = new erc();
+        ercVar.b = (VectorDrawable) this.a.newDrawable();
+        return ercVar;
     }
 
-    public drc(String str) {
-        this(str, (a5c) null);
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        erc ercVar = new erc();
+        ercVar.b = (VectorDrawable) this.a.newDrawable(resources);
+        return ercVar;
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        erc ercVar = new erc();
+        ercVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
+        return ercVar;
     }
 }

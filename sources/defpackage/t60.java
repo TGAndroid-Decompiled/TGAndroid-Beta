@@ -1,32 +1,14 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class t60 extends c4 {
-    public static final Parcelable.Creator<t60> CREATOR = new rfe((byte) 13);
-    public final boolean a;
-
-    public t60(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof t60) || this.a != ((t60) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
-    }
+public final class t60 implements m08 {
+    public static final t60 a = new Object();
+    public static final pe4 b = pe4.c("clearBlob");
+    public static final pe4 c = pe4.c("encryptedBlob");
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        hkf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        ba4 ba4Var = (ba4) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, ((cb0) ba4Var).a);
+        n08Var.a(c, ((cb0) ba4Var).b);
     }
 }

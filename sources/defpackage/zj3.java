@@ -1,12 +1,43 @@
 package defpackage;
-public interface zj3 {
-    void a(z2c z2cVar, z2c z2cVar2, int i);
 
-    char b();
+import android.app.Activity;
+public final class zj3 implements cqc {
+    public final byte a;
+    public final Activity b;
 
-    int c();
+    public zj3(Activity activity, byte b) {
+        this.a = b;
+        this.b = activity;
+    }
 
-    int d(yj3 yj3Var, yj3 yj3Var2);
-
-    char e();
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        Activity activity = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                if (bool.booleanValue()) {
+                    if (!haf.a()) {
+                        haf.f();
+                        return;
+                    } else {
+                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (bool.booleanValue()) {
+                    if (!haf.a()) {
+                        haf.f();
+                        return;
+                    } else {
+                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+                        return;
+                    }
+                }
+                return;
+        }
+    }
 }

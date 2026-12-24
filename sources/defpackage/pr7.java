@@ -1,14 +1,61 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
 public final class pr7 {
-    public final long a;
-    public final TLRPC.TL_messageReactions b;
-    public final TLRPC.TL_messageReactions c;
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    public pr7(long j, TLRPC.Message message, TLRPC.Message message2) {
-        this.a = ug7.T1(j, message2);
-        this.b = message.reactions;
-        this.c = message2.reactions;
+    public pr7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[131];
+        this.d = bArr;
+        bArr[2] = 1;
+    }
+
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.b) {
+            return;
+        }
+        int i3 = i2 - i;
+        byte[] bArr2 = this.d;
+        int length = bArr2.length;
+        int i4 = this.e + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.d = bArr2;
+        }
+        System.arraycopy(bArr, i, bArr2, this.e, i3);
+        this.e += i3;
+    }
+
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
+        }
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        boolean z = true;
+        uaf.p(!this.b);
+        if (i != this.a) {
+            z = false;
+        }
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
+        }
     }
 }

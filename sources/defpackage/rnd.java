@@ -1,24 +1,39 @@
 package defpackage;
-public final class rnd extends qnd {
-    public rnd() {
+
+import android.os.Bundle;
+public abstract class rnd {
+    public Boolean a;
+    public boolean b;
+    public final rh0 c;
+    public final int d;
+    public final Bundle e;
+    public final rh0 f;
+
+    public rnd(rh0 rh0Var, int i, Bundle bundle) {
+        this.f = rh0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = rh0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override
-    public void c(int i, u16 u16Var) {
-        this.c.setInsets(bod.a(i), u16Var.d());
+    public abstract boolean a();
+
+    public abstract void b(kv2 kv2Var);
+
+    public final void c() {
+        d();
+        rh0 rh0Var = this.c;
+        synchronized (rh0Var.q) {
+            rh0Var.q.remove(this);
+        }
     }
 
-    @Override
-    public void d(int i, u16 u16Var) {
-        this.c.setInsetsIgnoringVisibility(bod.a(i), u16Var.d());
-    }
-
-    @Override
-    public void j(int i, boolean z) {
-        this.c.setVisible(bod.a(i), z);
-    }
-
-    public rnd(cod codVar) {
-        super(codVar);
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

@@ -1,33 +1,107 @@
 package defpackage;
-public abstract class c2 implements g13 {
-    public final h13 a;
+public abstract class c2 extends t26 implements nz2, i03 {
+    public final a03 d;
 
-    public c2(h13 h13Var) {
-        this.a = h13Var;
+    public c2(a03 a03Var, boolean z) {
+        super(z);
+        y((f26) a03Var.get(nm5.c));
+        this.d = a03Var.plus(this);
     }
 
     @Override
-    public final Object fold(Object obj, l05 l05Var) {
-        return l05Var.invoke(obj, this);
+    public String D() {
+        return super.D();
     }
 
     @Override
-    public g13 get(h13 h13Var) {
-        return f0f.a(this, h13Var);
+    public final void G(Object obj) {
+        boolean z;
+        if (obj instanceof hs2) {
+            hs2 hs2Var = (hs2) obj;
+            Throwable th = hs2Var.a;
+            if (cy.a.getIntVolatile(hs2Var, hs2.b) != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            P(th, z);
+            return;
+        }
+        Q(obj);
+    }
+
+    public final void R(l03 l03Var, c2 c2Var, ow4 ow4Var) {
+        int ordinal = l03Var.ordinal();
+        emc emcVar = emc.a;
+        if (ordinal != 0) {
+            if (ordinal != 1) {
+                if (ordinal != 2) {
+                    if (ordinal == 3) {
+                        try {
+                            a03 a03Var = this.d;
+                            Object c = qwd.c(a03Var, null);
+                            nkc.a(2, ow4Var);
+                            Object invoke = ow4Var.invoke(c2Var, this);
+                            qwd.a(a03Var, c);
+                            if (invoke != j03.a) {
+                                resumeWith(invoke);
+                                return;
+                            }
+                            return;
+                        } catch (Throwable th) {
+                            return;
+                        }
+                    }
+                    throw new RuntimeException();
+                }
+                l4f.a(((yg0) ow4Var).create(c2Var, this)).resumeWith(emcVar);
+                return;
+            }
+            return;
+        }
+        try {
+            k88.b(l4f.a(((yg0) ow4Var).create(c2Var, this)), emcVar);
+        } finally {
+            resumeWith(new ap9(th));
+        }
     }
 
     @Override
-    public final h13 getKey() {
-        return this.a;
+    public final a03 c() {
+        return this.d;
     }
 
     @Override
-    public i13 minusKey(h13 h13Var) {
-        return f0f.b(this, h13Var);
+    public final a03 getContext() {
+        return this.d;
     }
 
     @Override
-    public final i13 plus(i13 i13Var) {
-        return f0f.c(this, i13Var);
+    public final String l() {
+        return getClass().getSimpleName().concat(" was cancelled");
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        Throwable a = bp9.a(obj);
+        if (a != null) {
+            obj = new hs2(a, false);
+        }
+        Object C = C(obj);
+        if (C == ltd.b) {
+            return;
+        }
+        g(C);
+    }
+
+    @Override
+    public final void x(is2 is2Var) {
+        pse.a(this.d, is2Var);
+    }
+
+    public void Q(Object obj) {
+    }
+
+    public void P(Throwable th, boolean z) {
     }
 }

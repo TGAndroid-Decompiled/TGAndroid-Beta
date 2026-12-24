@@ -1,17 +1,17 @@
 package defpackage;
-public final class qle implements j58 {
-    public static final qle a = new Object();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
+import com.google.android.gms.common.api.Status;
+public final class qle implements cp9 {
+    public final Status a;
+    public final int b;
+
+    public qle(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

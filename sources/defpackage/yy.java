@@ -1,48 +1,69 @@
 package defpackage;
-public final class yy implements nc9 {
+
+import android.view.animation.DecelerateInterpolator;
+import android.view.inputmethod.InputMethodManager;
+public final class yy implements Runnable {
     public final byte a;
+    public final hz b;
 
-    public yy(int i) {
-        this.a = i;
+    public yy(hz hzVar, byte b) {
+        this.a = b;
+        this.b = hzVar;
     }
 
     @Override
-    public final Class annotationType() {
-        return nc9.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof nc9) {
-                nc9 nc9Var = (nc9) obj;
-                if (this.a == nc9Var.tag() && mc9.a.equals(nc9Var.intEncoding())) {
-                    return true;
+    public final void run() {
+        byte b = this.a;
+        hz hzVar = this.b;
+        switch (b) {
+            case 0:
+                hzVar.b.invalidate();
+                d22 d22Var = hzVar.d;
+                if (d22Var != null) {
+                    d22Var.invalidate();
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            case 1:
+                hzVar.q();
+                return;
+            case 2:
+                hzVar.U = false;
+                if (!hzVar.N) {
+                    hzVar.q();
+                    return;
+                }
+                return;
+            case 3:
+                if (!hzVar.N) {
+                    if (hzVar.b0 >= 0 && hzVar.T.g > 0) {
+                        hzVar.t();
+                        return;
+                    } else {
+                        hzVar.f();
+                        return;
+                    }
+                }
+                return;
+            default:
+                DecelerateInterpolator decelerateInterpolator = hz.q0;
+                ez ezVar = hzVar.b;
+                if (hzVar.b0 >= 0 && ezVar.getWindowToken() != null) {
+                    try {
+                        InputMethodManager inputMethodManager = (InputMethodManager) ezVar.getContext().getSystemService("input_method");
+                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(ezVar.getWindowToken(), 0, new cz(hzVar, hzVar.c0)) && !hzVar.d0) {
+                            yy yyVar = hzVar.e0;
+                            bm.r(yyVar);
+                            bm.h3(yyVar, 2500L);
+                            return;
+                        }
+                        return;
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                        return;
+                    }
+                }
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (mc9.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final mc9 intEncoding() {
-        return mc9.a;
-    }
-
-    @Override
-    public final int tag() {
-        return this.a;
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + mc9.a + ')';
     }
 }

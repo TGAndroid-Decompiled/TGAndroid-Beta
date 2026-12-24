@@ -1,69 +1,141 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class st2 extends c4 {
-    public static final Parcelable.Creator<st2> CREATOR = new k6e((byte) 6);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+import java.util.List;
+public final class st2 implements hja {
+    public final gk9 a;
+    public long b;
 
-    public st2(int i, int i2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof st2)) {
-            return false;
+    public st2(List list, List list2) {
+        boolean z;
+        iv5 p = lv5.p();
+        if (list.size() == list2.size()) {
+            z = true;
+        } else {
+            z = false;
         }
-        st2 st2Var = (st2) obj;
-        if (this.a != st2Var.a || this.b != st2Var.b || this.c != st2Var.c || this.d != st2Var.d) {
-            return false;
+        uaf.f(z);
+        for (int i = 0; i < list.size(); i++) {
+            p.c(new rt2((hja) list.get(i), (List) list2.get(i)));
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        int i2 = this.b;
-        int length2 = String.valueOf(i2).length();
-        int i3 = this.c;
-        int length3 = String.valueOf(i3).length();
-        boolean z = this.d;
-        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
-        sb.append("ComplianceOptions{callerProductId=");
-        sb.append(i);
-        sb.append(", dataOwnerProductId=");
-        sb.append(i2);
-        sb.append(", processingReason=");
-        sb.append(i3);
-        sb.append(", isUserData=");
-        sb.append(z);
-        sb.append("}");
-        return sb.toString();
+        this.a = p.f();
+        this.b = -9223372036854775807L;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        hkf.s(parcel, r);
+    public final boolean g() {
+        int i = 0;
+        while (true) {
+            gk9 gk9Var = this.a;
+            if (i >= gk9Var.d) {
+                return false;
+            }
+            if (((rt2) gk9Var.get(i)).a.g()) {
+                return true;
+            }
+            i++;
+        }
+    }
+
+    @Override
+    public final long h() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (true) {
+            gk9 gk9Var = this.a;
+            if (i >= gk9Var.d) {
+                break;
+            }
+            long h = ((rt2) gk9Var.get(i)).a.h();
+            if (h != Long.MIN_VALUE) {
+                j = Math.min(j, h);
+            }
+            i++;
+        }
+        if (j == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return j;
+    }
+
+    @Override
+    public final boolean t(ei6 ei6Var) {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        do {
+            long h = h();
+            if (h == Long.MIN_VALUE) {
+                return z3;
+            }
+            int i = 0;
+            z = false;
+            while (true) {
+                gk9 gk9Var = this.a;
+                if (i < gk9Var.d) {
+                    long h2 = ((rt2) gk9Var.get(i)).a.h();
+                    if (h2 != Long.MIN_VALUE && h2 <= ei6Var.a) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (h2 == h || z2) {
+                        z |= ((rt2) gk9Var.get(i)).a.t(ei6Var);
+                    }
+                    i++;
+                } else {
+                    z3 |= z;
+                }
+            }
+        } while (z);
+        return z3;
+    }
+
+    @Override
+    public final long v() {
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        long j2 = Long.MAX_VALUE;
+        while (true) {
+            gk9 gk9Var = this.a;
+            if (i >= gk9Var.d) {
+                break;
+            }
+            rt2 rt2Var = (rt2) gk9Var.get(i);
+            long v = rt2Var.a.v();
+            lv5 lv5Var = rt2Var.b;
+            if ((lv5Var.contains(1) || lv5Var.contains(2) || lv5Var.contains(4)) && v != Long.MIN_VALUE) {
+                j = Math.min(j, v);
+            }
+            if (v != Long.MIN_VALUE) {
+                j2 = Math.min(j2, v);
+            }
+            i++;
+        }
+        if (j != Long.MAX_VALUE) {
+            this.b = j;
+            return j;
+        } else if (j2 == Long.MAX_VALUE) {
+            return Long.MIN_VALUE;
+        } else {
+            long j3 = this.b;
+            if (j3 != -9223372036854775807L) {
+                return j3;
+            }
+            return j2;
+        }
+    }
+
+    @Override
+    public final void w(long j) {
+        int i = 0;
+        while (true) {
+            gk9 gk9Var = this.a;
+            if (i < gk9Var.d) {
+                ((rt2) gk9Var.get(i)).w(j);
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

@@ -1,14 +1,50 @@
 package defpackage;
-public abstract class n3e {
-    public static final Object a = new Object();
 
-    public static final Object a(z5b z5bVar, int i) {
-        Object obj;
-        z5bVar.getClass();
-        int a2 = fw3.a(z5bVar.c, i, z5bVar.a);
-        if (a2 >= 0 && (obj = z5bVar.b[a2]) != a) {
-            return obj;
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class n3e extends hid {
+    public final byte b;
+    public final TaskCompletionSource c;
+
+    public n3e(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
+                return;
+            default:
+                this.c = taskCompletionSource;
+                return;
         }
-        return null;
+    }
+
+    @Override
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i != 1) {
+                    return false;
+                }
+                wzd.b(parcel);
+                nef.a((Status) wzd.a(parcel, Status.CREATOR), (Location) wzd.a(parcel, Location.CREATOR), taskCompletionSource);
+                return true;
+            default:
+                if (i != 1) {
+                    return false;
+                }
+                xk6 xk6Var = (xk6) wzd.a(parcel, xk6.CREATOR);
+                wzd.b(parcel);
+                Status status = xk6Var.a;
+                ?? obj = new Object();
+                obj.a = xk6Var;
+                nef.a(status, obj, taskCompletionSource);
+                return true;
+        }
     }
 }

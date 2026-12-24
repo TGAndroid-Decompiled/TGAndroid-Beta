@@ -1,111 +1,84 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class lf5 implements rvc {
-    public final byte a;
-    public final wf5 b;
-    public final long c;
-    public final int d;
-    public final Object e;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class lf5 extends LinearLayout {
+    public final byte a = 1;
+    public final LinearLayout b;
+    public final LinearLayout c;
 
-    public lf5(wf5 wf5Var, Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.b = wf5Var;
-        this.e = obj;
-        this.c = j;
-        this.d = i;
+    public lf5(Context context) {
+        super(context);
+        setOrientation(0);
+        setGravity(17);
+        setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
+        LinearLayout a = a(2131232345, wi6.M0(2131745861, null));
+        this.c = a;
+        addView(a, n6f.o(-2, -1));
+        LinearLayout a2 = a(2131231740, wi6.M0(2131751291, null));
+        this.b = a2;
+        addView(a2, n6f.o(-2, -1));
+    }
+
+    public final LinearLayout a(int i, String str) {
+        Context context = getContext();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(17);
+        linearLayout.setPadding(bm.M(25.0f), bm.M(7.0f), bm.M(25.0f), bm.M(7.0f));
+        linearLayout.addView(ho4.k(context, i), n6f.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
+        TextView textView = new TextView(context);
+        textView.setGravity(16);
+        textView.setText(str);
+        textView.setTextSize(2, 14.0f);
+        textView.setSingleLine(true);
+        textView.setTextColor(-1);
+        linearLayout.addView(textView, n6f.o(-2, -2));
+        bdf.a(linearLayout);
+        return linearLayout;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        final long j;
-        final int i;
-        final TL_wallet.tonConnectRequest tonconnectrequest;
-        TL_wallet.tonConnectSession tonconnectsession;
+    public final void onMeasure(int i, int i2) {
         byte b = this.a;
-        Object obj3 = this.e;
+        LinearLayout linearLayout = this.c;
+        LinearLayout linearLayout2 = this.b;
         switch (b) {
             case 0:
-                final bf5 bf5Var = (bf5) obj3;
-                final TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                final wf5 wf5Var = this.b;
-                c cVar = wf5Var.b;
-                byte[] bArr = null;
-                if (tL_error == null && tonconnectpending != null) {
-                    ArrayList<TL_wallet.tonConnectRequest> arrayList = tonconnectpending.requests;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (true) {
-                        j = this.c;
-                        i = this.d;
-                        if (i2 < size) {
-                            TL_wallet.tonConnectRequest tonconnectrequest2 = arrayList.get(i2);
-                            i2++;
-                            TL_wallet.tonConnectRequest tonconnectrequest3 = tonconnectrequest2;
-                            if (tonconnectrequest3.session_id == j && tonconnectrequest3.msg_id == i) {
-                                tonconnectrequest = tonconnectrequest3;
-                            }
-                        } else {
-                            tonconnectrequest = null;
-                        }
-                    }
-                    if (tonconnectrequest != null && (tonconnectsession = tonconnectpending.session) != null && tonconnectsession.id == j && tonconnectrequest.expires > wf5Var.f.getCurrentTime()) {
-                        final String y = cVar.y();
-                        if (cVar.E() != null) {
-                            bArr = (byte[]) cVar.E().clone();
-                        }
-                        final byte[] bArr2 = bArr;
-                        cVar.F(true, false, false, new rvc() {
-                            @Override
-                            public final void a(Object obj4, Object obj5) {
-                                wf5 wf5Var2 = wf5.this;
-                                bf5 bf5Var2 = bf5Var;
-                                TL_wallet.tonConnectPending tonconnectpending2 = tonconnectpending;
-                                TL_wallet.tonConnectRequest tonconnectrequest4 = tonconnectrequest;
-                                String str = y;
-                                byte[] bArr3 = bArr2;
-                                long j2 = j;
-                                int i3 = i;
-                                pd5 pd5Var = (pd5) obj4;
-                                String str2 = (String) obj5;
-                                wf5Var2.getClass();
-                                if (pd5Var != null && str2 == null) {
-                                    pd5 b2 = pd5Var.b();
-                                    Utilities.e.b(new au0(wf5Var2, tonconnectpending2, tonconnectrequest4, b2, str, bArr3, new ai2(b2, bf5Var2, (byte) 23), j2, i3));
-                                    return;
-                                }
-                                wf5Var2.h = false;
-                                if (str2 == null) {
-                                    str2 = "Recovery phrase is unavailable";
-                                }
-                                bf5Var2.a(null, str2);
-                            }
-                        });
-                        return;
-                    }
-                    wf5Var.h = false;
-                    bf5Var.a(null, "This request has expired or has already been answered");
+                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
+                if (linearLayout != null) {
+                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), 1073741824), 0);
+                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
                     return;
                 }
-                wf5Var.h = false;
-                bf5Var.a(null, wf5.z(tL_error, "getPending"));
+                setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
                 return;
             default:
-                yvc yvcVar = (yvc) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 == null && (bool instanceof TLRPC.TL_boolTrue)) {
-                    this.b.d(this.d, this.c, yvcVar);
-                    return;
-                } else {
-                    yvcVar.a(wf5.z(tL_error2, "closeSession"));
-                    return;
-                }
+                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
+                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                int paddingRight = getPaddingRight() + getPaddingLeft();
+                int paddingTop = getPaddingTop();
+                int max = Math.max(0, size - paddingRight);
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - (getPaddingBottom() + paddingTop)), 1073741824);
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE);
+                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
+                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
+                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
+                layoutParams2.width = min;
+                layoutParams.width = min;
+                super.onMeasure(i, i2);
+                return;
         }
+    }
+
+    public lf5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
+        super(context);
+        this.b = linearLayout;
+        this.c = linearLayout2;
     }
 }

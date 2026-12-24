@@ -1,17 +1,38 @@
 package defpackage;
-public final class zb1 extends b4 {
-    public final ac1 n;
 
-    public zb1(ac1 ac1Var) {
-        this.n = ac1Var;
+import org.telegram.messenger.camera.CameraView;
+public final class zb1 implements Runnable {
+    public final byte a;
+    public final CameraView.CameraGLThread b;
+
+    public zb1(CameraView.CameraGLThread cameraGLThread, byte b) {
+        this.a = b;
+        this.b = cameraGLThread;
     }
 
     @Override
-    public final String i() {
-        yb1 yb1Var = (yb1) this.n.a.get();
-        if (yb1Var == null) {
-            return "Completer object has been garbage collected, future will fail soon";
+    public final void run() {
+        byte b = this.a;
+        CameraView.CameraGLThread cameraGLThread = this.b;
+        switch (b) {
+            case 0:
+                cameraGLThread.lambda$onDraw$4();
+                return;
+            case 1:
+                cameraGLThread.lambda$onDraw$5();
+                return;
+            case 2:
+                cameraGLThread.lambda$new$0();
+                return;
+            case 3:
+                cameraGLThread.lambda$new$1();
+                return;
+            case 4:
+                cameraGLThread.lambda$new$2();
+                return;
+            default:
+                cameraGLThread.lambda$new$3();
+                return;
         }
-        return "tag=[" + yb1Var.a + "]";
     }
 }

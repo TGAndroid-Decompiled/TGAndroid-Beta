@@ -1,32 +1,10 @@
 package defpackage;
-
-import android.view.View;
-public final class r80 implements View.OnClickListener {
-    public final byte a;
-    public final uy8 b;
-
-    public r80(uy8 uy8Var, byte b) {
-        this.a = b;
-        this.b = uy8Var;
-    }
+public final class r80 implements m08 {
+    public static final r80 a = new Object();
+    public static final pe4 b = new pe4("messagingClientEvent", o40.o(o40.n(p79.class, new ty(1))));
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        uy8 uy8Var = this.b;
-        switch (b) {
-            case 0:
-                uy8Var.b(true);
-                return;
-            case 1:
-                uy8Var.b(true);
-                return;
-            case 2:
-                uy8Var.b(true);
-                return;
-            default:
-                uy8Var.b(true);
-                return;
-        }
+    public final void a(Object obj, Object obj2) {
+        ((n08) obj2).a(b, ((jn7) obj).a);
     }
 }

@@ -1,253 +1,159 @@
 package defpackage;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.ui.PhotoViewer;
-public final class vc8 extends FrameLayout {
-    public Bitmap a;
-    public HashMap b;
-    public boolean c;
-    public BitmapDrawable d;
-    public boolean e;
-    public boolean f;
-    public uc8 h;
-    public boolean n;
-    public final zi7 r;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.p;
+public final class vc8 extends WebViewClient {
+    public final byte a;
+    public final Context b;
+    public final p c;
 
-    public vc8(Context context) {
-        super(context);
-        this.e = true;
-        this.r = new zi7(this, (byte) 5);
+    public vc8(p pVar, Context context, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = context;
     }
 
-    public final void a() {
-        this.a = null;
-        this.d = null;
-        setBackground(null);
-        HashMap hashMap = this.b;
-        if (hashMap != null) {
-            hashMap.clear();
+    @Override
+    public final void onPageFinished(WebView webView, String str) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.O0(true, false);
+                pVar.R0();
+                return;
+            default:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.O0(true, false);
+                pVar.R0();
+                return;
         }
-        removeAllViews();
     }
 
-    public final void b(java.util.ArrayList r26, boolean r27, boolean r28, boolean r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vc8.b(java.util.ArrayList, boolean, boolean, boolean):void");
-    }
-
-    public final void c() {
-        this.f = false;
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            getChildAt(i).setVisibility(0);
+    @Override
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    if (!bm.O1(pVar.getParentActivity())) {
+                        return true;
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                    de deVar = alertDialog$Builder.a;
+                    deVar.S = wi6.M0(2131752060, null);
+                    deVar.U = bm.R2(wi6.M0(2131752061, null), -1, 0, new a58(this, (byte) 10), null);
+                    alertDialog$Builder.j(wi6.M0(2131747424, null), null);
+                    alertDialog$Builder.o();
+                    return true;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return false;
+                }
+            default:
+                try {
+                    if (!bm.O1(pVar.getParentActivity())) {
+                        return true;
+                    }
+                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                    de deVar2 = alertDialog$Builder2.a;
+                    deVar2.S = wi6.M0(2131752060, null);
+                    deVar2.U = bm.R2(wi6.M0(2131752061, null), -1, 0, new a58(this, (byte) 12), null);
+                    alertDialog$Builder2.j(wi6.M0(2131747424, null), null);
+                    alertDialog$Builder2.o();
+                    return true;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return false;
+                }
         }
-        setBackground(this.d);
     }
 
-    public final void d() {
-        uc8 uc8Var;
-        long j;
+    @Override
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
         boolean z;
-        if (this.b != null && (uc8Var = this.h) != null) {
-            PhotoViewer photoViewer = ((op8) uc8Var).a;
-            Drawable[] drawableArr = PhotoViewer.i9;
-            b0d b0dVar = photoViewer.J2;
-            if (b0dVar != null) {
-                j = b0dVar.S();
-            } else {
-                j = 0;
-            }
-            for (Map.Entry entry : this.b.entrySet()) {
-                zxc zxcVar = (zxc) entry.getValue();
-                if (zxcVar.a == 11) {
-                    boolean z2 = true;
-                    int i = 0;
-                    if (!this.f && j >= zxcVar.V && j < zxcVar.W) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    View view = (View) entry.getKey();
-                    if (view.getVisibility() != 0) {
-                        z2 = false;
-                    }
-                    if (z2 != z) {
-                        if (!z) {
-                            i = 4;
+        Uri parse;
+        byte b = this.a;
+        Context context = this.b;
+        boolean z2 = false;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    Uri parse2 = Uri.parse(str);
+                    if ("t.me".equals(parse2.getHost())) {
+                        pVar.i0();
+                    } else if (!p.i1.contains(parse2.getScheme())) {
+                        if (p.h1.contains(parse2.getScheme())) {
+                            return false;
                         }
-                        view.setVisibility(i);
-                    }
-                    if (z && (view instanceof zz3)) {
-                        ((zz3) view).B(j);
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (!this.e) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public Bitmap getBitmap() {
-        return this.a;
-    }
-
-    public Bitmap getThumb() {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        float max = Math.max(measuredWidth / cm.M(120.0f), measuredHeight / cm.M(120.0f));
-        Bitmap createBitmap = Bitmap.createBitmap((int) (measuredWidth / max), (int) (measuredHeight / max), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        float f = 1.0f / max;
-        canvas.scale(f, f);
-        draw(canvas);
-        return createBitmap;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        zi7 zi7Var = this.r;
-        removeCallbacks(zi7Var);
-        if (this.n) {
-            postOnAnimation(zi7Var);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.r);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int measuredHeight;
-        if (this.b != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight2 = getMeasuredHeight();
-            int childCount = getChildCount();
-            for (int i8 = 0; i8 < childCount; i8++) {
-                View childAt = getChildAt(i8);
-                zxc zxcVar = (zxc) this.b.get(childAt);
-                if (zxcVar != null) {
-                    int measuredWidth2 = childAt.getMeasuredWidth();
-                    int measuredHeight3 = childAt.getMeasuredHeight();
-                    if (childAt instanceof zz3) {
-                        if (zxcVar.A) {
-                            i5 = ((int) (((zxcVar.f / 2.0f) + zxcVar.c) * measuredWidth)) - (childAt.getMeasuredWidth() / 2);
-                            i7 = (int) (((zxcVar.g / 2.0f) + zxcVar.d) * measuredHeight2);
-                            measuredHeight = childAt.getMeasuredHeight() / 2;
-                        } else {
-                            i5 = ((int) (measuredWidth * zxcVar.y)) - (childAt.getMeasuredWidth() / 2);
-                            i7 = (int) (measuredHeight2 * zxcVar.z);
-                            measuredHeight = childAt.getMeasuredHeight() / 2;
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), 210);
+                            }
+                        } catch (ActivityNotFoundException unused) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                            de deVar = alertDialog$Builder.a;
+                            deVar.S = pVar.q0;
+                            deVar.U = wi6.M0(2131747022, null);
+                            alertDialog$Builder.j(wi6.M0(2131747424, null), null);
+                            alertDialog$Builder.o();
                         }
-                        i6 = i7 - measuredHeight;
-                    } else {
-                        i5 = (int) (measuredWidth * zxcVar.c);
-                        i6 = (int) (measuredHeight2 * zxcVar.d);
                     }
-                    childAt.layout(i5, i6, measuredWidth2 + i5, measuredHeight3 + i6);
+                    return true;
+                } catch (Exception unused2) {
+                    return false;
                 }
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        this.c = true;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        if (this.b != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            int childCount = getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                zxc zxcVar = (zxc) this.b.get(childAt);
-                if (zxcVar != null) {
-                    if (childAt instanceof zz3) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(zxcVar.q, 1073741824), 0);
-                        if (zxcVar.A) {
-                            f = (zxcVar.f * getMeasuredWidth()) / zxcVar.q;
-                        } else {
-                            f = zxcVar.v * ((zxcVar.w * measuredWidth) / zxcVar.q);
+            default:
+                pVar.E = !str.equals(pVar.y);
+                try {
+                    parse = Uri.parse(str);
+                } catch (Exception unused3) {
+                }
+                if ("t.me".equals(parse.getHost())) {
+                    pVar.i0();
+                    return true;
+                } else if (p.i1.contains(parse.getScheme())) {
+                    return true;
+                } else {
+                    if (!p.h1.contains(parse.getScheme())) {
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z2 = true;
+                            }
+                            if (!z2) {
+                                return true;
+                            }
+                            pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), 210);
+                            return true;
+                        } catch (ActivityNotFoundException unused4) {
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
+                            de deVar2 = alertDialog$Builder2.a;
+                            deVar2.S = pVar.q0;
+                            deVar2.U = wi6.M0(2131747022, null);
+                            alertDialog$Builder2.j(wi6.M0(2131747424, null), null);
+                            alertDialog$Builder2.o();
+                            return true;
                         }
-                        childAt.setScaleX(f);
-                        childAt.setScaleY(f);
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec((int) (measuredWidth * zxcVar.f), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (measuredHeight * zxcVar.g), 1073741824));
                     }
+                    return super.shouldOverrideUrlLoading(webView, str);
                 }
-            }
         }
-        this.c = false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.c) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public void setAlpha(float f) {
-        super.setAlpha(f);
-        BitmapDrawable bitmapDrawable = this.d;
-        if (bitmapDrawable != null) {
-            bitmapDrawable.setAlpha((int) (255.0f * f));
-        }
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt != null && childAt.getParent() == this) {
-                childAt.setAlpha(f);
-            }
-        }
-    }
-
-    public void setBitmap(Bitmap bitmap) {
-        this.a = bitmap;
-        BitmapDrawable bitmapDrawable = new BitmapDrawable(bitmap);
-        this.d = bitmapDrawable;
-        setBackground(bitmapDrawable);
-    }
-
-    public void setVideoPosition(uc8 uc8Var) {
-        this.h = uc8Var;
     }
 }

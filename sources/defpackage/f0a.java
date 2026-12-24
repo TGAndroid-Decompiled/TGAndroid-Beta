@@ -1,67 +1,107 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-public final class f0a extends yz9 {
-    public final Paint c0;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Locale;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class f0a extends e {
+    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+    public final byte a;
+    public bi9 b;
+    public ai9 c;
 
-    public f0a(d1a d1aVar, Rect rect, int i) {
-        super(d1aVar, rect, i);
-        this.c0 = new Paint(1);
+    public f0a(Bundle bundle, byte b) {
+        super(bundle);
+        this.a = b;
     }
 
-    @Override
-    public final int J() {
-        Rect rect = this.b;
-        return le9.w(6.0f, rect.top, 1) + rect.bottom;
-    }
-
-    @Override
-    public final int L() {
-        Rect rect = this.b;
-        return cm.M(32.0f) + rect.left + rect.right;
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        int i;
-        int i2;
-        float f;
-        d1a d1aVar = this.a;
-        if (d1aVar.D()) {
-            i = j6c.pl;
+    public static String Z(int i) {
+        if (i % 1000000 == 0) {
+            return (i / 1000000) + " Mbps";
+        } else if (i > 1000000) {
+            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
         } else {
-            i = j6c.ol;
+            return (i / 1000) + " kbps";
         }
-        int u0 = j6c.u0(i, d1aVar.D);
-        Paint paint = this.c0;
-        paint.setColor(u0);
-        float f2 = -d1aVar.S;
-        int i3 = d1aVar.C + d1aVar.T;
-        Rect rect = this.b;
-        float f3 = (i3 - rect.left) - rect.right;
-        float f4 = 0.0f;
-        if (d1aVar.s) {
-            if (this.X) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            if (this.W) {
-                f4 = 1.0f;
-            }
-            f4 = cm.U1(f, f4, d1aVar.t);
-        } else if (this.W) {
-            f4 = 1.0f;
+    }
+
+    public final void a0(int i, CharSequence[] charSequenceArr, e0a e0aVar) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+        String M0 = wi6.M0(i, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        alertDialog$Builder.e(charSequenceArr, new ii(this, e0aVar, (byte) 10));
+        showDialog(deVar);
+    }
+
+    @Override
+    public final View createView(Context context) {
+        switch (this.a) {
+            case 0:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(2131231248);
+                this.simpleActionBar.setTitle(wi6.M0(2131745574, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new ey8(this, (byte) 11));
+                FrameLayout frameLayout = new FrameLayout(context);
+                this.fragmentView = frameLayout;
+                bi9 bi9Var = new bi9(context, null);
+                this.b = bi9Var;
+                bi9Var.z1();
+                this.b.setSectionsDrawBackground(true);
+                this.b.setLayoutManager(new cc6());
+                this.b.setVerticalScrollBarEnabled(false);
+                bi9 bi9Var2 = this.b;
+                z30 z30Var = new z30(context, (byte) 1);
+                this.c = z30Var;
+                bi9Var2.setAdapter(z30Var);
+                this.b.setOnItemClickListener(new fe9(this, (byte) 4));
+                frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+                return this.fragmentView;
+            default:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(2131231248);
+                this.simpleActionBar.setTitle(wi6.M0(2131753904, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 4));
+                FrameLayout frameLayout2 = new FrameLayout(context);
+                this.fragmentView = frameLayout2;
+                bi9 bi9Var3 = new bi9(context, null);
+                this.b = bi9Var3;
+                bi9Var3.setSectionsDrawBackground(true);
+                this.b.z1();
+                this.b.setLayoutManager(new cc6());
+                this.b.setVerticalScrollBarEnabled(false);
+                bi9 bi9Var4 = this.b;
+                z30 z30Var2 = new z30(context, (byte) 0);
+                this.c = z30Var2;
+                bi9Var4.setAdapter(z30Var2);
+                this.b.setOnItemClickListener(new u(this, (byte) 5));
+                frameLayout2.addView(this.b, n6f.c(-1.0f, -1));
+                return this.fragmentView;
         }
-        e0a e0aVar = this.R;
-        if (e0aVar != null) {
-            i2 = e0aVar.b.bottom;
-        } else {
-            i2 = 0;
+    }
+
+    @Override
+    public final bi9 getListViewForSimpleGlass() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            default:
+                return this.b;
         }
-        float U1 = cm.U1((-1.0f) - i2, cm.M(6.0f), f4);
-        canvas.drawRect(f2, U1, f3, U1 + 1.0f, paint);
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        byte b = this.a;
+        return true;
     }
 }

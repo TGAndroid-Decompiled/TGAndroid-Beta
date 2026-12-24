@@ -1,38 +1,16 @@
 package defpackage;
 
-import android.os.BadParcelableException;
+import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class u6e {
-    public static final int a = 0;
-
-    static {
-        u6e.class.getClassLoader();
-    }
-
-    public static void a(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+public abstract class u6e extends jud implements ece {
+    public static ece asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        throw new BadParcelableException(le9.l(dataAvail, "Parcel data not fully consumed, unread size: "));
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof ece) {
+            return (ece) queryLocalInterface;
         }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
-
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+        return new o0e(iBinder);
     }
 }

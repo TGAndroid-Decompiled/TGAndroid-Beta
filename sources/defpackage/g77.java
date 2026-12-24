@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.widget.TextView;
-public final class g77 extends co9 {
-    public TextView v;
+public interface g77 {
+    void a(bi0 bi0Var, y4c y4cVar);
 }

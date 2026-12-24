@@ -1,27 +1,32 @@
 package defpackage;
-public final class bk0 {
-    public int a;
-    public int b;
-    public String c;
+public final class bk0 implements Runnable {
+    public final byte a;
+    public final kk0 b;
 
-    public static g1 a() {
-        ?? obj = new Object();
-        obj.b = 0;
-        obj.c = "";
-        return obj;
+    public bk0(kk0 kk0Var, byte b) {
+        this.a = b;
+        this.b = kk0Var;
     }
 
-    public final String toString() {
-        l1e l1eVar;
-        int i = this.a;
-        int i2 = z6e.a;
-        s8e s8eVar = l1e.c;
-        Integer valueOf = Integer.valueOf(i);
-        if (!s8eVar.containsKey(valueOf)) {
-            l1eVar = l1e.RESPONSE_CODE_UNSPECIFIED;
-        } else {
-            l1eVar = (l1e) s8eVar.get(valueOf);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        kk0 kk0Var = this.b;
+        switch (b) {
+            case 0:
+                vk0 vk0Var = kk0Var.m0;
+                i7e i7eVar = vk0Var.c;
+                i7e i7eVar2 = i7eVar;
+                if (i7eVar == null) {
+                    ?? obj = new Object();
+                    vk0Var.c = obj;
+                    i7eVar2 = obj;
+                }
+                i7eVar2.b();
+                return;
+            default:
+                kk0Var.m0.u = false;
+                return;
         }
-        return ny6.n("Response Code: ", l1eVar.toString(), ", Debug Message: ", this.c);
     }
 }

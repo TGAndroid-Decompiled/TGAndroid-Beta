@@ -1,32 +1,13 @@
 package defpackage;
-public final class kp5 {
-    public final rkc a;
-    public long b;
-    public boolean c;
-    public int d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public long k;
-    public long l;
-    public boolean m;
 
-    public kp5(rkc rkcVar) {
-        this.a = rkcVar;
-    }
+import java.util.Map;
+public final class kp5 extends ip5 {
+    public final int c;
+    public final Map d;
 
-    public final void a(int i) {
-        long j = this.l;
-        if (j != -9223372036854775807L) {
-            long j2 = this.b;
-            long j3 = this.k;
-            if (j2 != j3) {
-                boolean z = this.m;
-                this.a.a(j, z ? 1 : 0, (int) (j2 - j3), i, null);
-            }
-        }
+    public kp5(int i, aa3 aa3Var, Map map) {
+        super(nu9.k(i, "Response code: "), aa3Var, 2004);
+        this.c = i;
+        this.d = map;
     }
 }

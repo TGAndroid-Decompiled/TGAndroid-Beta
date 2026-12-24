@@ -1,27 +1,32 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import java.lang.reflect.Array;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public final class tqc extends sqc {
-    @Override
-    public final Typeface i(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(this.f, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            nhc.n(e);
-            return null;
-        }
+import org.telegram.tgnet.OutputSerializedData;
+public final class tqc implements cqc {
+    public final byte a;
+    public final OutputSerializedData b;
+
+    public tqc(OutputSerializedData outputSerializedData, byte b) {
+        this.a = b;
+        this.b = outputSerializedData;
     }
 
     @Override
-    public final Method l(Class cls) {
-        Class cls2 = Integer.TYPE;
-        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), String.class, cls2, cls2);
-        declaredMethod.setAccessible(true);
-        return declaredMethod;
+    public final void a(Object obj) {
+        byte b = this.a;
+        OutputSerializedData outputSerializedData = this.b;
+        switch (b) {
+            case 0:
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                return;
+            case 1:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                return;
+            case 2:
+                outputSerializedData.writeByteArray((byte[]) obj);
+                return;
+            default:
+                outputSerializedData.writeString((String) obj);
+                return;
+        }
     }
 }

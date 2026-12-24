@@ -1,28 +1,50 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class qp6 extends c4 implements eu9 {
-    public static final Parcelable.Creator<qp6> CREATOR = new evd((byte) 3);
-    public final Status a;
-    public final rp6 b;
+import android.media.LoudnessCodecController;
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class qp6 {
+    public final HashSet a = new HashSet();
+    public LoudnessCodecController b;
 
-    public qp6(Status status, rp6 rp6Var) {
-        this.a = status;
-        this.b = rp6Var;
+    public final void a(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null && !loudnessCodecController.addMediaCodec(mediaCodec)) {
+            return;
+        }
+        uaf.p(this.a.add(mediaCodec));
     }
 
-    @Override
-    public final Status a() {
-        return this.a;
+    public final void b() {
+        this.a.clear();
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.k(parcel, 1, this.a, i);
-        hkf.k(parcel, 2, this.b, i);
-        hkf.s(parcel, r);
+    public final void c(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController;
+        if (this.a.remove(mediaCodec) && (loudnessCodecController = this.b) != null) {
+            loudnessCodecController.removeMediaCodec(mediaCodec);
+        }
+    }
+
+    public final void d(int i) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+            this.b = null;
+        }
+        LoudnessCodecController create = LoudnessCodecController.create(i, pr3.a, (LoudnessCodecController$OnLoudnessCodecUpdateListener) new Object());
+        this.b = create;
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            if (!create.addMediaCodec((MediaCodec) it.next())) {
+                it.remove();
+            }
+        }
     }
 }

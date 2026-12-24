@@ -1,36 +1,40 @@
 package defpackage;
-public final class yy0 implements Runnable {
-    public final byte a;
-    public final i3b b;
 
-    public yy0(i3b i3bVar, byte b) {
-        this.a = b;
-        this.b = i3bVar;
+import android.content.DialogInterface;
+public final class yy0 implements DialogInterface.OnDismissListener {
+    public final byte a = 1;
+    public final cqc b;
+    public final boolean[] c;
+
+    public yy0(cqc cqcVar, boolean[] zArr) {
+        this.b = cqcVar;
+        this.c = zArr;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        i3b i3bVar = this.b;
+        boolean[] zArr = this.c;
+        cqc cqcVar = this.b;
         switch (b) {
             case 0:
-                i3bVar.a(true);
-                return;
-            case 1:
-                i3bVar.a(true);
-                return;
-            case 2:
-                i3bVar.a(true);
-                return;
-            case 3:
-                if (!i3bVar.L && i3bVar.c0) {
-                    i3bVar.c();
+                if (!zArr[0]) {
+                    cqcVar.a(Boolean.FALSE);
+                    zArr[0] = true;
                     return;
                 }
                 return;
             default:
-                i3bVar.a(true);
+                if (!zArr[0]) {
+                    cqcVar.a(Boolean.FALSE);
+                    return;
+                }
                 return;
         }
+    }
+
+    public yy0(boolean[] zArr, cqc cqcVar) {
+        this.c = zArr;
+        this.b = cqcVar;
     }
 }

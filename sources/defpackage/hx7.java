@@ -1,118 +1,34 @@
 package defpackage;
 
-import java.io.ByteArrayInputStream;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.URLDecoder;
-import java.nio.charset.Charset;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.regex.Pattern;
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 public abstract class hx7 {
-    public static final Logger d;
-    public volatile ServerSocket a;
-    public Thread b;
-    public mk2 c;
-
-    static {
-        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
-        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
-        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
-        d = Logger.getLogger(hx7.class.getName());
-    }
-
-    public static String a(String str) {
-        try {
-            return URLDecoder.decode(str, "UTF8");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
+    public static Notification.BubbleMetadata a(ix7 ix7Var) {
+        boolean z;
+        if (ix7Var == null) {
             return null;
         }
-    }
-
-    public static fx7 b(int i, String str, String str2) {
-        String str3;
-        byte[] bArr;
-        bx7 bx7Var = new bx7(str);
-        if (str2 == null) {
-            return new fx7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
-        }
-        String str4 = "US-ASCII";
-        String str5 = bx7Var.b;
-        if (str5 == null) {
-            str3 = "US-ASCII";
+        PendingIntent pendingIntent = ix7Var.a;
+        IconCompat iconCompat = ix7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, d4f.a(iconCompat, null));
+        Notification.BubbleMetadata.Builder deleteIntent = builder.setDeleteIntent(null);
+        boolean z2 = true;
+        if ((ix7Var.d & 1) != 0) {
+            z = true;
         } else {
-            str3 = str5;
+            z = false;
         }
-        try {
-            if (!Charset.forName(str3).newEncoder().canEncode(str2) && str5 == null) {
-                bx7Var = new bx7(str + "; charset=UTF-8");
-            }
-            String str6 = bx7Var.b;
-            if (str6 != null) {
-                str4 = str6;
-            }
-            bArr = str2.getBytes(str4);
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
-            bArr = new byte[0];
+        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
+        if ((ix7Var.d & 2) == 0) {
+            z2 = false;
         }
-        return new fx7(i, bx7Var.a, new ByteArrayInputStream(bArr), bArr.length);
-    }
-
-    public static final void c(Object obj) {
-        if (obj != null) {
-            try {
-                if (obj instanceof Closeable) {
-                    ((Closeable) obj).close();
-                } else if (obj instanceof Socket) {
-                    ((Socket) obj).close();
-                } else if (obj instanceof ServerSocket) {
-                    ((ServerSocket) obj).close();
-                } else {
-                    throw new IllegalArgumentException("Unknown object to close");
-                }
-            } catch (IOException e) {
-                d.log(Level.SEVERE, "Could not close", (Throwable) e);
-            }
+        autoExpandBubble.setSuppressNotification(z2);
+        int i = ix7Var.c;
+        if (i != 0) {
+            builder.setDesiredHeight(i);
         }
-    }
-
-    public static boolean f(fx7 fx7Var) {
-        String str = fx7Var.b;
-        if (str != null) {
-            if (str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json")) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public abstract fx7 d(dx7 dx7Var);
-
-    public final void e() {
-        this.a = new ServerSocket();
-        this.a.setReuseAddress(true);
-        q6 q6Var = new q6(this);
-        Thread thread = new Thread(q6Var);
-        this.b = thread;
-        thread.setDaemon(true);
-        this.b.setName("NanoHttpd Main Listener");
-        this.b.start();
-        while (!q6Var.b && ((IOException) q6Var.c) == null) {
-            try {
-                Thread.sleep(10L);
-            } catch (Throwable unused) {
-            }
-        }
-        IOException iOException = (IOException) q6Var.c;
-        if (iOException == null) {
-            return;
-        }
-        throw iOException;
+        return builder.build();
     }
 }

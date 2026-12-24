@@ -1,192 +1,210 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class k95 implements me7 {
-    public final zh0 a;
-    public final zm0 b;
-    public final f6c c;
-    public final int d;
-    public FrameLayout e;
-    public View f;
-    public i3b h;
-    public boolean n;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_wallet_getTransactions;
+import org.telegram.ui.Wallet.b;
+import org.telegram.ui.Wallet.c;
+public final class k95 implements vpc {
+    public final byte a;
+    public final b b;
+    public final TLMethod_wallet_getTransactions c;
 
-    public k95(zh0 zh0Var, zm0 zm0Var, f6c f6cVar, int i) {
-        this.a = zh0Var;
-        this.b = zm0Var;
-        this.c = f6cVar;
-        this.d = i;
+    public k95(b bVar, TLMethod_wallet_getTransactions tLMethod_wallet_getTransactions, byte b) {
+        this.a = b;
+        this.b = bVar;
+        this.c = tLMethod_wallet_getTransactions;
     }
 
     @Override
-    public final boolean a() {
-        return false;
-    }
-
-    @Override
-    public final void b(i3b i3bVar, t7 t7Var) {
+    public final void a(Object obj, Object obj2) {
         boolean z;
-        int i = 0;
-        if (i3bVar != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.n = z;
-        FrameLayout frameLayout = this.e;
-        if (z) {
-            i = 4;
-        }
-        frameLayout.setVisibility(i);
-    }
-
-    @Override
-    public final boolean c(t7 t7Var, RectF rectF) {
-        int i = this.d;
-        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
-        return true;
-    }
-
-    public final boolean d(FrameLayout frameLayout, View view, i3b i3bVar, y56 y56Var) {
-        FrameLayout frameLayout2;
-        if (i3bVar == null || i3bVar.L || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(y56Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
-            return false;
-        }
-        if (this.n && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
-            frameLayout2.setVisibility(0);
-        }
-        this.e = frameLayout;
-        this.f = view;
-        this.h = i3bVar;
-        y56Var.p = new yy0(i3bVar, (byte) 2);
-        i3bVar.f(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) y56Var.H);
-        return true;
-    }
-
-    @Override
-    public final boolean e() {
-        return true;
-    }
-
-    @Override
-    public final boolean f(t7 t7Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
-    }
-
-    @Override
-    public final int getButtonsGlassBackgroundColor() {
-        return this.b.j();
-    }
-
-    @Override
-    public final zm0 getButtonsGlassColorProvider() {
-        return this.b;
-    }
-
-    @Override
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override
-    public final zm0 getMenuGlassColorProvider() {
-        return this.b;
-    }
-
-    @Override
-    public final View getMenuHostView() {
-        return this.e;
-    }
-
-    @Override
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override
-    public final f6c getMenuResourcesProvider() {
-        return this.c;
-    }
-
-    @Override
-    public final int getMenuRise() {
-        return cm.M(8.0f);
-    }
-
-    @Override
-    public final int getMenuShiftX() {
-        return 0;
-    }
-
-    @Override
-    public final int getMenuShiftY() {
-        return 0;
-    }
-
-    @Override
-    public final View getMenuView() {
-        return this.f;
-    }
-
-    @Override
-    public final i3b getOpenMenuOverlay() {
-        if (this.n) {
-            return this.h;
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final boolean j(t7 t7Var) {
-        return true;
-    }
-
-    @Override
-    public final hn0 k(i3b i3bVar) {
-        hn0 c = this.a.e.c(i3bVar, null, false);
-        c.q(this.b);
-        wz8.s(c, cm.M(23.0f), 6.0f);
-        return c;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final void setMenuGlassFrostedProgress(float f) {
-        z95 z95Var = this.a.f;
-        if (z95Var != null) {
-            z95Var.j(f);
+        boolean z2;
+        boolean z3;
+        byte b = this.a;
+        TLMethod_wallet_getTransactions tLMethod_wallet_getTransactions = this.c;
+        b bVar = this.b;
+        switch (b) {
+            case 0:
+                TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                int i = bVar.n.a;
+                bVar.m = -1;
+                int i2 = 0;
+                bVar.l = false;
+                if (wallettransactions != null) {
+                    pk7.u1(i).m4(wallettransactions.users, false);
+                    pk7.u1(i).f4(wallettransactions.chats, false);
+                    int size = wallettransactions.transactions.size();
+                    c.q(wallettransactions.transactions);
+                    ArrayList<TL_wallet.walletTransaction> arrayList = wallettransactions.transactions;
+                    int size2 = arrayList.size();
+                    while (i2 < size2) {
+                        TL_wallet.walletTransaction wallettransaction = arrayList.get(i2);
+                        i2++;
+                        TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
+                        if (wallettransaction2 != null) {
+                            TL_wallet.walletTransaction c = bVar.c(wallettransaction2);
+                            bVar.e(wallettransaction2);
+                            if (c != null) {
+                                c.set(wallettransaction2);
+                                if (!TextUtils.equals(c.id, wallettransaction2.id)) {
+                                    c.id = wallettransaction2.id;
+                                }
+                            } else {
+                                bVar.b.add(wallettransaction2);
+                            }
+                        }
+                    }
+                    String str = wallettransactions.next_offset;
+                    bVar.h = str;
+                    if (size < tLMethod_wallet_getTransactions.limit || TextUtils.isEmpty(str)) {
+                        bVar.i = true;
+                    }
+                } else {
+                    bVar.i = true;
+                }
+                bVar.l();
+                bVar.j();
+                return;
+            default:
+                HashMap hashMap = bVar.f;
+                HashSet hashSet = bVar.d;
+                TL_wallet.walletTransactions wallettransactions2 = (TL_wallet.walletTransactions) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                ArrayList arrayList2 = bVar.b;
+                c cVar = bVar.n;
+                int i3 = cVar.a;
+                g85 g85Var = cVar.J;
+                bVar.k = -1;
+                bVar.j = false;
+                if (wallettransactions2 != null) {
+                    pk7.u1(i3).m4(wallettransactions2.users, false);
+                    pk7.u1(i3).f4(wallettransactions2.chats, false);
+                    int size3 = wallettransactions2.transactions.size();
+                    c.q(wallettransactions2.transactions);
+                    ArrayList<TL_wallet.walletTransaction> arrayList3 = wallettransactions2.transactions;
+                    int size4 = arrayList3.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size4) {
+                            TL_wallet.walletTransaction wallettransaction3 = arrayList3.get(i4);
+                            i4++;
+                            if (bVar.c(wallettransaction3) != null) {
+                                boolean z4 = false;
+                                for (int size5 = wallettransactions2.transactions.size() - 1; size5 >= 0; size5--) {
+                                    TL_wallet.walletTransaction wallettransaction4 = wallettransactions2.transactions.get(size5);
+                                    TL_wallet.walletTransaction c2 = bVar.c(wallettransaction4);
+                                    bVar.e(wallettransaction4);
+                                    if (c2 != null) {
+                                        boolean A0 = c.A0(c2);
+                                        boolean z5 = c2.set(wallettransaction4);
+                                        if (!TextUtils.equals(c2.id, wallettransaction4.id)) {
+                                            c2.id = wallettransaction4.id;
+                                            z5 = true;
+                                        }
+                                        if (z5) {
+                                            z4 = true;
+                                        }
+                                        if (!A0 && c.A0(c2)) {
+                                            bm.r(g85Var);
+                                            bm.h3(g85Var, 300L);
+                                        }
+                                    } else {
+                                        arrayList2.add(0, wallettransaction4);
+                                        if (c.A0(wallettransaction4)) {
+                                            bm.r(g85Var);
+                                            bm.h3(g85Var, 300L);
+                                        }
+                                        z4 = true;
+                                    }
+                                }
+                                z = z4;
+                            }
+                        } else {
+                            if (arrayList2.isEmpty() && !bVar.i) {
+                                z2 = false;
+                            } else {
+                                z2 = true;
+                            }
+                            boolean z6 = bVar.l;
+                            if (z6) {
+                                bVar.a();
+                            }
+                            ArrayList arrayList4 = new ArrayList();
+                            int size6 = arrayList2.size();
+                            int i5 = 0;
+                            while (i5 < size6) {
+                                Object obj3 = arrayList2.get(i5);
+                                i5++;
+                                TL_wallet.walletTransaction wallettransaction5 = (TL_wallet.walletTransaction) obj3;
+                                Iterator it = hashSet.iterator();
+                                while (true) {
+                                    if (!it.hasNext()) {
+                                        break;
+                                    } else if (hashMap.get((String) it.next()) == wallettransaction5) {
+                                        arrayList4.add(wallettransaction5);
+                                    }
+                                }
+                            }
+                            ArrayList<TL_wallet.walletTransaction> arrayList5 = wallettransactions2.transactions;
+                            int size7 = arrayList5.size();
+                            int i6 = 0;
+                            while (i6 < size7) {
+                                TL_wallet.walletTransaction wallettransaction6 = arrayList5.get(i6);
+                                i6++;
+                                TL_wallet.walletTransaction wallettransaction7 = wallettransaction6;
+                                bVar.e(wallettransaction7);
+                                if (z2 && c.A0(wallettransaction7)) {
+                                    bm.r(g85Var);
+                                    bm.h3(g85Var, 300L);
+                                }
+                            }
+                            arrayList2.clear();
+                            arrayList2.addAll(wallettransactions2.transactions);
+                            int size8 = arrayList4.size();
+                            int i7 = 0;
+                            while (i7 < size8) {
+                                Object obj4 = arrayList4.get(i7);
+                                i7++;
+                                TL_wallet.walletTransaction wallettransaction8 = (TL_wallet.walletTransaction) obj4;
+                                Iterator it2 = hashSet.iterator();
+                                while (true) {
+                                    if (!it2.hasNext()) {
+                                        break;
+                                    } else if (hashMap.get((String) it2.next()) == wallettransaction8) {
+                                        bVar.g(wallettransaction8);
+                                    }
+                                }
+                            }
+                            String str2 = wallettransactions2.next_offset;
+                            bVar.h = str2;
+                            if (size3 >= tLMethod_wallet_getTransactions.limit && !TextUtils.isEmpty(str2)) {
+                                z3 = false;
+                            } else {
+                                z3 = true;
+                            }
+                            bVar.i = z3;
+                            if (z6) {
+                                bVar.i();
+                            }
+                            z = true;
+                        }
+                    }
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    bVar.l();
+                    bVar.j();
+                    return;
+                }
+                return;
         }
     }
 }

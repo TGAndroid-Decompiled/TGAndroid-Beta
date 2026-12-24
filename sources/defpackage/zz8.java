@@ -1,131 +1,148 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.text.TextUtils;
 import org.telegram.messenger.Utilities;
-public final class zz8 extends FrameLayout implements y98 {
-    public final f6c a;
-    public final ArrayList b;
-    public final yz8 c;
-    public final yz8 d;
-    public final yz8 e;
-    public final boolean f;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_account_confirmSimBindNative;
+import org.telegram.tlgen.TLMethod_stickers_createStickerSet;
+import org.telegram.ui.Wallet.c;
+public final class zz8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public zz8(Context context, f6c f6cVar) {
-        super(context);
-        ce6[] values;
-        this.b = new ArrayList();
-        this.a = f6cVar;
-        for (ce6 ce6Var : ce6.values()) {
-            if (ce6Var.e) {
-                this.b.add(ce6Var);
-            }
-            if (this.b.size() == 3) {
-                break;
-            }
-        }
-        if (this.b.size() < 3) {
-            pj4.g(new IllegalArgumentException("There should be at least 3 premium icons!"), true);
-            this.f = true;
-            return;
-        }
-        this.c = a(context, 0);
-        this.d = a(context, 1);
-        this.e = a(context, 2);
-        setClipChildren(false);
+    public zz8(jia jiaVar, TLRPC.TL_error tL_error, TLMethod_stickers_createStickerSet tLMethod_stickers_createStickerSet, TLObject tLObject) {
+        this.a = (byte) 18;
+        this.b = jiaVar;
+        this.d = tL_error;
+        this.e = tLMethod_stickers_createStickerSet;
+        this.c = tLObject;
     }
 
-    public final yz8 a(Context context, int i) {
-        ce6 ce6Var = (ce6) this.b.get(i);
-        ?? nsVar = new ns(context);
-        vcb vcbVar = new vcb(20);
-        nsVar.e = vcbVar;
-        Paint paint = new Paint(1);
-        nsVar.f = paint;
-        vcbVar.r = (byte) 12;
-        vcbVar.s = (byte) 8;
-        vcbVar.t = (byte) 6;
-        if (i == 1) {
-            vcbVar.N = 1001;
+    private final void a() {
+        swa swaVar = (swa) this.b;
+        TLObject tLObject = (TLObject) this.c;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
+        TL_account.inputSimStatus inputsimstatus = (TL_account.inputSimStatus) this.e;
+        boolean z = false;
+        swaVar.y = false;
+        int currentTime = swaVar.getConnectionsManager().getCurrentTime();
+        boolean z2 = true;
+        if (tLObject instanceof TLRPC.Updates) {
+            swaVar.w = 0;
+            swaVar.h = currentTime;
+            swaVar.P = "ok";
+            swaVar.b((TLRPC.Updates) tLObject, "report");
+            if (swaVar.c != null && swaVar.c.restricted) {
+                swaVar.P = "restricted";
+            }
+            z = true;
+        } else {
+            if (tL_error != null) {
+                swaVar.v("report error " + tL_error.text);
+                String h = uwa.h(tL_error);
+                if (h != null) {
+                    swaVar.P = h;
+                }
+                String str = tL_error.text;
+                if (str != null && str.startsWith("FLOOD_WAIT_")) {
+                    swaVar.s = Math.max(60, Utilities.z(tL_error.text).intValue()) + currentTime;
+                } else {
+                    int i = tL_error.code;
+                    if (i != 400 && i != 403 && !"SIM_BIND_NOT_IN_SCOPE".equals(tL_error.text) && !"SIM_BIND_MOBILE_REQUIRED".equals(tL_error.text)) {
+                        swaVar.w = currentTime + 60;
+                    } else {
+                        z2 = false;
+                        z = true;
+                    }
+                }
+            }
+            z2 = false;
         }
-        if (i == 0) {
-            vcbVar.N = 1002;
+        if (z) {
+            swaVar.f.remove(inputsimstatus);
         }
-        vcbVar.O = this.a;
-        vcbVar.P = j6c.Ik;
-        vcbVar.c();
-        paint.setColor(-1);
-        nsVar.setLayoutParams(zdf.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
-        nsVar.setForeground(ce6Var.c);
-        nsVar.setBackgroundResource(ce6Var.b);
-        nsVar.setPadding(cm.M(8.0f));
-        nsVar.setBackgroundOuterPadding(cm.M(32.0f));
-        addView(nsVar);
-        return nsVar;
+        swaVar.D();
+        cqc cqcVar = swaVar.I;
+        if (cqcVar != null && swaVar.H == inputsimstatus.seq) {
+            swaVar.I = null;
+            swaVar.H = 0L;
+            cqcVar.a(Boolean.valueOf(z2));
+        }
+        if (z) {
+            swaVar.m();
+        }
+    }
+
+    private final void b() {
+        swa swaVar = (swa) this.b;
+        String str = (String) this.c;
+        TL_account.inputSimStatus inputsimstatus = (TL_account.inputSimStatus) this.d;
+        gr9 gr9Var = (gr9) this.e;
+        TLMethod_account_confirmSimBindNative tLMethod_account_confirmSimBindNative = new TLMethod_account_confirmSimBindNative();
+        tLMethod_account_confirmSimBindNative.nonce = str;
+        tLMethod_account_confirmSimBindNative.status = inputsimstatus;
+        swaVar.getConnectionsManager().sendRequest(tLMethod_account_confirmSimBindNative, new qi2((Object) swaVar, (Object) inputsimstatus, (Object) gr9Var, false, (Object) str, (byte) 5), 2);
+    }
+
+    private final void c() {
+        o6b o6bVar = (o6b) this.b;
+        TLObject tLObject = (TLObject) this.c;
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.d;
+        String str = (String) this.e;
+        if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+            TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+            if ((tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) && !o6bVar.I && o6bVar.d3 == nftitem && TextUtils.equals(o6bVar.C2, str)) {
+                pk7.u1(o6bVar.a).m4(tL_payments_uniqueStarGift.users, false);
+                pk7.u1(o6bVar.a).f4(tL_payments_uniqueStarGift.chats, false);
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) tL_payments_uniqueStarGift.gift;
+                c.T(nftitem.gift, tL_starGiftUnique);
+                nftitem.gift = tL_starGiftUnique;
+                o6bVar.m2(str, tL_starGiftUnique, o6bVar.A2);
+            }
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.f) {
-            return;
-        }
-        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int M = cm.M(76.0f);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c.getLayoutParams();
-        layoutParams.height = M;
-        layoutParams.width = M;
-        float f = M;
-        layoutParams.bottomMargin = (int) ((min * 0.1f) + f);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.d.getLayoutParams();
-        layoutParams2.height = M;
-        layoutParams2.width = M;
-        int i3 = (int) (f * 0.95f);
-        layoutParams2.rightMargin = i3;
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.e.getLayoutParams();
-        layoutParams3.height = M;
-        layoutParams3.width = M;
-        layoutParams3.leftMargin = i3;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zz8.run():void");
     }
 
-    @Override
-    public void setOffset(float f) {
-        if (this.f) {
-            return;
-        }
-        float abs = Math.abs(f / getMeasuredWidth());
-        float interpolation = i83.i.getInterpolation(abs);
-        int right = getRight();
-        yz8 yz8Var = this.e;
-        yz8Var.setTranslationX(((yz8Var.getWidth() * 1.5f) + (right - yz8Var.getRight()) + cm.M(32.0f)) * interpolation);
-        yz8Var.setTranslationY(cm.M(16.0f) * interpolation);
-        float f2 = 1.0f;
-        float i = Utilities.i(cm.U1(1.0f, 1.5f, interpolation), 1.0f, 0.0f);
-        yz8Var.setScaleX(i);
-        yz8Var.setScaleY(i);
-        int top = getTop();
-        yz8 yz8Var2 = this.c;
-        yz8Var2.setTranslationY((((top - yz8Var2.getTop()) - (yz8Var2.getHeight() * 1.8f)) - cm.M(32.0f)) * abs);
-        yz8Var2.setTranslationX(cm.M(16.0f) * abs);
-        float i2 = Utilities.i(cm.U1(1.0f, 1.8f, abs), 1.0f, 0.0f);
-        yz8Var2.setScaleX(i2);
-        yz8Var2.setScaleY(i2);
-        float interpolation2 = i83.g.getInterpolation(abs);
-        int left = getLeft();
-        yz8 yz8Var3 = this.d;
-        yz8Var3.setTranslationX((((left - yz8Var3.getLeft()) - (yz8Var3.getWidth() * 2.5f)) + cm.M(32.0f)) * interpolation2);
-        yz8Var3.setTranslationY(((yz8Var3.getHeight() * 2.5f) + (getBottom() - yz8Var3.getBottom()) + cm.M(32.0f)) * interpolation2);
-        float i3 = Utilities.i(cm.U1(1.0f, 2.5f, abs), 1.0f, 0.0f);
-        yz8Var3.setScaleX(i3);
-        yz8Var3.setScaleY(i3);
-        if (abs < 0.4f) {
-            f2 = abs / 0.4f;
-        }
-        yz8Var.h = f2;
-        yz8Var2.h = f2;
-        yz8Var3.h = f2;
+    public zz8(byte b, Object obj, Object obj2, Object obj3, TLObject tLObject) {
+        this.a = b;
+        this.c = tLObject;
+        this.b = obj;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public zz8(bna bnaVar, TLRPC.TL_error tL_error, TLObject tLObject, String str) {
+        this.a = (byte) 22;
+        this.b = bnaVar;
+        this.d = tL_error;
+        this.c = tLObject;
+        this.e = str;
+    }
+
+    public zz8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    public zz8(Object obj, TLObject tLObject, Object obj2, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = tLObject;
+        this.e = obj2;
+        this.d = tL_error;
     }
 }

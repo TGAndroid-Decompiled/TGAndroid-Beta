@@ -1,117 +1,62 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vsc {
-    public final boolean a;
-    public boolean d;
-    public boolean e;
-    public final wsc g;
-    public final ArrayList b = new ArrayList();
-    public String c = "";
-    public int f = -1;
+import java.nio.ByteBuffer;
+public final class vsc extends o3 {
+    public static final gm3 h;
+    public static final gm3 n;
+    public static final gm3 r;
+    public int e;
+    public int[] f;
 
-    public vsc(wsc wscVar, boolean z) {
-        this.g = wscVar;
-        this.a = z;
+    static {
+        pb4 pb4Var = new pb4(vsc.class, "VideoMediaHeaderBox.java");
+        h = pb4Var.e(pb4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
+        n = pb4Var.e(pb4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
+        r = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
+        pb4Var.e(pb4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
+        pb4Var.e(pb4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
     }
 
-    public final void a() {
-        String replace;
-        String str;
-        String str2;
-        if (!this.d && !this.e) {
-            this.d = true;
-            wsc wscVar = this.g;
-            ys9 ys9Var = wscVar.S1;
-            String str3 = this.c;
-            ys9Var.getClass();
-            TL_stars.getUnlistedStarGifts getunlistedstargifts = new TL_stars.getUnlistedStarGifts();
-            getunlistedstargifts.offerable = this.a;
-            getunlistedstargifts.offset = str3;
-            getunlistedstargifts.limit = 30;
-            ArrayList<Long> arrayList = getunlistedstargifts.gift_ids;
-            ArrayList arrayList2 = ys9Var.b;
-            arrayList.addAll(arrayList2);
-            boolean m = ys9Var.m();
-            ys9Var.l(getunlistedstargifts.attributes, !m);
-            if (!TextUtils.isEmpty(ys9Var.c)) {
-                boolean startsWith = ys9Var.c.startsWith("#");
-                String str4 = ys9Var.c;
-                if (startsWith) {
-                    replace = str4.substring(1).replace(",", "");
-                } else {
-                    replace = str4.replace(",", "");
-                }
-                if (replace.matches("\\d{1,9}")) {
-                    getunlistedstargifts.gift_num = Integer.parseInt(replace);
-                } else {
-                    String lowerCase = ys9Var.c.toLowerCase();
-                    int i = 0;
-                    if (!m && ys9Var.l.isEmpty()) {
-                        ArrayList arrayList3 = ys9Var.h;
-                        int size = arrayList3.size();
-                        int i2 = 0;
-                        while (i2 < size) {
-                            Object obj = arrayList3.get(i2);
-                            i2++;
-                            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj;
-                            if (stargiftattributemodel.document != null && (str2 = stargiftattributemodel.name) != null && str2.toLowerCase().contains(lowerCase)) {
-                                TL_stars.starGiftAttributeIdModel stargiftattributeidmodel = new TL_stars.starGiftAttributeIdModel();
-                                stargiftattributeidmodel.document_id = stargiftattributemodel.document.id;
-                                getunlistedstargifts.attributes.add(stargiftattributeidmodel);
-                            }
-                        }
-                    }
-                    if (ys9Var.m.isEmpty()) {
-                        ArrayList arrayList4 = ys9Var.i;
-                        int size2 = arrayList4.size();
-                        int i3 = 0;
-                        while (i3 < size2) {
-                            Object obj2 = arrayList4.get(i3);
-                            i3++;
-                            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj2;
-                            String str5 = stargiftattributebackdrop.name;
-                            if (str5 != null && str5.toLowerCase().contains(lowerCase)) {
-                                TL_stars.starGiftAttributeIdBackdrop stargiftattributeidbackdrop = new TL_stars.starGiftAttributeIdBackdrop();
-                                stargiftattributeidbackdrop.backdrop_id = stargiftattributebackdrop.backdrop_id;
-                                getunlistedstargifts.attributes.add(stargiftattributeidbackdrop);
-                            }
-                        }
-                    }
-                    if (ys9Var.n.isEmpty()) {
-                        ArrayList arrayList5 = ys9Var.j;
-                        int size3 = arrayList5.size();
-                        int i4 = 0;
-                        while (i4 < size3) {
-                            Object obj3 = arrayList5.get(i4);
-                            i4++;
-                            TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj3;
-                            if (stargiftattributepattern.document != null && (str = stargiftattributepattern.name) != null && str.toLowerCase().contains(lowerCase)) {
-                                TL_stars.starGiftAttributeIdPattern stargiftattributeidpattern = new TL_stars.starGiftAttributeIdPattern();
-                                stargiftattributeidpattern.document_id = stargiftattributepattern.document.id;
-                                getunlistedstargifts.attributes.add(stargiftattributeidpattern);
-                            }
-                        }
-                    }
-                    if (arrayList2.isEmpty()) {
-                        ArrayList arrayList6 = afb.v(ys9Var.a, false).H;
-                        int size4 = arrayList6.size();
-                        while (i < size4) {
-                            Object obj4 = arrayList6.get(i);
-                            i++;
-                            TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
-                            String str6 = starGift.title;
-                            if (str6 != null && str6.toLowerCase().contains(lowerCase)) {
-                                getunlistedstargifts.gift_ids.add(Long.valueOf(starGift.id));
-                            }
-                        }
-                    }
-                }
-            }
-            this.f = ConnectionsManager.getInstance(wscVar.a).sendRequest(getunlistedstargifts, new u2a(this, (byte) 21));
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = p4f.f(byteBuffer);
+        this.f = new int[3];
+        for (int i = 0; i < 3; i++) {
+            this.f[i] = p4f.f(byteBuffer);
         }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        r4f.d(this.e, byteBuffer);
+        for (int i : this.f) {
+            r4f.d(i, byteBuffer);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return 12L;
+    }
+
+    public final String toString() {
+        yja b = pb4.b(r, this, this);
+        ym9.a().getClass();
+        ym9.b(b);
+        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
+        xr1.s(pb4.b(h, this, this));
+        sb.append(this.e);
+        sb.append(";opcolor0=");
+        gm3 gm3Var = n;
+        xr1.s(pb4.b(gm3Var, this, this));
+        sb.append(this.f[0]);
+        sb.append(";opcolor1=");
+        xr1.s(pb4.b(gm3Var, this, this));
+        sb.append(this.f[1]);
+        sb.append(";opcolor2=");
+        xr1.s(pb4.b(gm3Var, this, this));
+        return nu9.l(sb, this.f[2], "]");
     }
 }

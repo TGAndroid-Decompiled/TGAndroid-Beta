@@ -1,17 +1,23 @@
 package defpackage;
-public final class ose implements j58 {
-    public static final ose a = new Object();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ose extends c4 {
+    public static final Parcelable.Creator<ose> CREATOR = new uhe((byte) 14);
+    public final int a;
+    public final txd b;
+
+    public ose(int i, txd txdVar) {
+        this.a = i;
+        this.b = txdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.k(parcel, 3, this.b, i);
+        ucf.s(parcel, r);
     }
 }

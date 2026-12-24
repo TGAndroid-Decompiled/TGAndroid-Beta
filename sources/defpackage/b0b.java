@@ -1,120 +1,138 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class b0b {
-    public boolean g;
-    public boolean h;
-    public int k;
-    public int m;
-    public int n;
-    public boolean o;
-    public int p;
-    public boolean r;
-    public boolean s;
-    public final ArrayList a = new ArrayList();
-    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ArrayList e = new ArrayList();
-    public final int[] f = {0, 0};
-    public final boolean[] i = {false, true};
-    public final int[] j = {0, 0};
-    public boolean l = true;
-    public byte q = 0;
-    public final un9 t = new un9();
+import java.util.Arrays;
+public final class b0b implements Cloneable {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public final boolean a(ug7 ug7Var, int i, boolean z, boolean z2) {
-        SparseArray[] sparseArrayArr = this.b;
-        SparseArray sparseArray = sparseArrayArr[i];
-        int f1 = ug7Var.f1();
-        String str = ug7Var.Y;
-        if (sparseArray.indexOfKey(f1) >= 0) {
-            return false;
+    public b0b() {
+        int i;
+        int i2 = 4;
+        while (true) {
+            i = 40;
+            if (i2 >= 32) {
+                break;
+            }
+            int i3 = (1 << i2) - 12;
+            if (40 <= i3) {
+                i = i3;
+                break;
+            }
+            i2++;
         }
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            hashMap.put(str, arrayList);
-            ArrayList arrayList2 = this.c;
-            if (z) {
-                arrayList2.add(0, str);
+        int i4 = i / 4;
+        this.a = new int[i4];
+        this.b = new Object[i4];
+    }
+
+    public final void a(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 != 0 && i <= this.a[i2 - 1]) {
+            c(i, obj);
+            return;
+        }
+        if (i2 >= this.a.length) {
+            int i3 = (i2 + 1) << 2;
+            int i4 = 4;
+            while (true) {
+                if (i4 >= 32) {
+                    break;
+                }
+                int i5 = (1 << i4) - 12;
+                if (i3 <= i5) {
+                    i3 = i5;
+                    break;
+                }
+                i4++;
+            }
+            int i6 = i3 / 4;
+            this.a = Arrays.copyOf(this.a, i6);
+            this.b = Arrays.copyOf(this.b, i6);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c = i2 + 1;
+    }
+
+    public final b0b clone() {
+        Object clone = super.clone();
+        clone.getClass();
+        b0b b0bVar = (b0b) clone;
+        b0bVar.a = (int[]) this.a.clone();
+        b0bVar.b = (Object[]) this.b.clone();
+        return b0bVar;
+    }
+
+    public final void c(int i, Object obj) {
+        int a = st3.a(this.c, i, this.a);
+        if (a >= 0) {
+            this.b[a] = obj;
+            return;
+        }
+        int i2 = ~a;
+        int i3 = this.c;
+        if (i2 < i3) {
+            Object[] objArr = this.b;
+            if (objArr[i2] == kwd.a) {
+                this.a[i2] = i;
+                objArr[i2] = obj;
+                return;
+            }
+        }
+        if (i3 >= this.a.length) {
+            int i4 = (i3 + 1) << 2;
+            int i5 = 4;
+            while (true) {
+                if (i5 >= 32) {
+                    break;
+                }
+                int i6 = (1 << i5) - 12;
+                if (i4 <= i6) {
+                    i4 = i6;
+                    break;
+                }
+                i5++;
+            }
+            int i7 = i4 / 4;
+            this.a = Arrays.copyOf(this.a, i7);
+            this.b = Arrays.copyOf(this.b, i7);
+        }
+        int i8 = this.c;
+        if (i8 - i2 != 0) {
+            int[] iArr = this.a;
+            int i9 = i2 + 1;
+            st.b(i9, i2, i8, iArr, iArr);
+            Object[] objArr2 = this.b;
+            st.c(i9, i2, this.c, objArr2, objArr2);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c++;
+    }
+
+    public final String toString() {
+        int i = this.c;
+        if (i <= 0) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(i * 28);
+        sb.append('{');
+        int i2 = this.c;
+        for (int i3 = 0; i3 < i2; i3++) {
+            if (i3 > 0) {
+                sb.append(", ");
+            }
+            sb.append(this.a[i3]);
+            sb.append('=');
+            Object obj = this.b[i3];
+            if (obj != this) {
+                sb.append(obj);
             } else {
-                arrayList2.add(str);
+                sb.append("(this Map)");
             }
         }
-        ArrayList arrayList3 = this.a;
-        if (z) {
-            arrayList.add(0, ug7Var);
-            arrayList3.add(0, ug7Var);
-        } else {
-            arrayList.add(ug7Var);
-            arrayList3.add(ug7Var);
-        }
-        sparseArrayArr[i].put(ug7Var.f1(), ug7Var);
-        int[] iArr = this.j;
-        if (!z2) {
-            if (ug7Var.f1() > 0) {
-                iArr[i] = Math.min(ug7Var.f1(), iArr[i]);
-                this.k = Math.max(ug7Var.f1(), this.k);
-            }
-        } else {
-            iArr[i] = Math.max(ug7Var.f1(), iArr[i]);
-            this.k = Math.min(ug7Var.f1(), this.k);
-        }
-        if (!this.r && ug7.Q4(ug7Var.k)) {
-            this.r = true;
-        }
-        if (!this.s && ug7.W3(ug7Var.k)) {
-            this.s = true;
-        }
-        return true;
-    }
-
-    public final ug7 b(int i, int i2) {
-        SparseArray[] sparseArrayArr = this.b;
-        ug7 ug7Var = (ug7) sparseArrayArr[i2].get(i);
-        if (ug7Var != null) {
-            String str = ug7Var.Y;
-            HashMap hashMap = this.d;
-            ArrayList arrayList = (ArrayList) hashMap.get(str);
-            if (arrayList == null) {
-                return null;
-            }
-            arrayList.remove(ug7Var);
-            this.a.remove(ug7Var);
-            sparseArrayArr[i2].remove(ug7Var.f1());
-            if (arrayList.isEmpty()) {
-                hashMap.remove(str);
-                this.c.remove(str);
-            }
-            int[] iArr = this.f;
-            int i3 = iArr[i2] - 1;
-            iArr[i2] = i3;
-            if (i3 < 0) {
-                iArr[i2] = 0;
-            }
-            return ug7Var;
-        }
-        return null;
-    }
-
-    public final int c() {
-        int[] iArr = this.f;
-        return iArr[0] + iArr[1];
-    }
-
-    public final void d(int i, int i2, int i3) {
-        SparseArray[] sparseArrayArr = this.b;
-        ug7 ug7Var = (ug7) sparseArrayArr[i].get(i2);
-        if (ug7Var != null) {
-            sparseArrayArr[i].remove(i2);
-            sparseArrayArr[i].put(i3, ug7Var);
-            ug7Var.k.id = i3;
-            int[] iArr = this.j;
-            iArr[i] = Math.min(i3, iArr[i]);
-        }
+        sb.append('}');
+        return sb.toString();
     }
 }

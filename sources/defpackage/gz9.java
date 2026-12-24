@@ -1,44 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class gz9 extends yqc {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class gz9 extends FrameLayout {
+    public final Paint a;
+    public final y09 b;
+    public final RectF c;
+    public final float d;
+    public float e;
 
-    static {
-        yqc.h(new yqc());
+    public gz9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        y09 y09Var = new y09(this, (byte) 1);
+        this.b = y09Var;
+        this.c = new RectF();
+        this.d = (bm.M(3.0f) * 0.5f) + bm.M(5.0f);
+        a(paint, 0.2f);
+        a(y09Var, 1.0f);
+        setWillNotDraw(false);
+    }
+
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
-    public final void b(android.view.View r1, defpackage.zqc r2, boolean r3, defpackage.ksc r4, defpackage.qsc r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gz9.b(android.view.View, zqc, boolean, ksc, qsc):void");
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float f = this.d;
+        RectF rectF = this.c;
+        rectF.set(f, f, getWidth() - f, getHeight() - f);
+        canvas.drawOval(rectF, this.a);
+        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
     }
 
-    @Override
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        if (zqcVar.d == zqcVar2.d) {
-            return true;
+    public Paint getPaint() {
+        return this.b;
+    }
+
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.e == max) {
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        hz9 hz9Var = new hz9(context, f6cVar);
-        hz9Var.setBackground(new qw9(j6c.u0(j6c.X5, f6cVar)));
-        return hz9Var;
-    }
-
-    @Override
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        if (zqcVar.d == zqcVar2.d) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+        this.e = max;
+        invalidate();
     }
 }

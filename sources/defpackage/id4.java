@@ -1,50 +1,52 @@
 package defpackage;
 
-import java.util.List;
-public interface id4 {
-    boolean a(int i, long j);
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
+public final class id4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final float a;
 
-    void b(long j, long j2, long j3, List list, wy6[] wy6VarArr);
+    public id4(float f) {
+        this.a = f;
+    }
 
-    nkc c();
+    @Override
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= bm.M(10.0f);
+                fontMetricsInt.top -= bm.M(10.0f);
+            }
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = bm.M(10.0f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = bm.M(10.0f) + fontMetricsInt.bottom;
+            }
+        }
+    }
 
-    int d();
+    @Override
+    public final int getLeadingMargin(boolean z) {
+        return bm.M(2.0f);
+    }
 
-    int e(ew4 ew4Var);
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+    }
 
-    void enable();
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(this.a);
+        textPaint.setTextScaleX(1.0f);
+    }
 
-    void f();
-
-    boolean g(long j, el2 el2Var, List list);
-
-    void h(boolean z);
-
-    ew4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    ew4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    @Override
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    }
 }

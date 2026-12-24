@@ -1,26 +1,37 @@
 package defpackage;
-public final class f86 implements Runnable {
-    public final byte a;
-    public final h86 b;
-    public final boolean c;
 
-    public f86(h86 h86Var, boolean z, byte b) {
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class f86 implements vd {
+    public final byte a;
+    public final LaunchActivity b;
+    public final int c;
+
+    public f86(LaunchActivity launchActivity, int i, byte b) {
         this.a = b;
-        this.b = h86Var;
-        this.c = z;
+        this.b = launchActivity;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
+    public final void u(de deVar, int i) {
         byte b = this.a;
-        boolean z = this.c;
-        h86 h86Var = this.b;
+        int i2 = this.c;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                cm.f3(new f86(h86Var, z, (byte) 1));
+                String str = LaunchActivity.G1;
+                ArrayList arrayList = launchActivity.e0;
+                if (!arrayList.isEmpty()) {
+                    pk7.u1(i2).K3("spambot", (e) o40.h(1, arrayList), 1, null);
+                    return;
+                }
                 return;
             default:
-                h86Var.setJoinRequest(z);
+                String str2 = LaunchActivity.G1;
+                launchActivity.n1 = i2;
+                launchActivity.requestPermissions(new String[]{xwa.c()}, 240);
                 return;
         }
     }

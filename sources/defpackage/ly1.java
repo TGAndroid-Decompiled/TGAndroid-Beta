@@ -1,31 +1,33 @@
 package defpackage;
 
-import android.view.View;
+import android.app.Dialog;
+import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ly1 implements View.OnLongClickListener {
+public final class ly1 implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
-    public final ChatActivityEnterView b;
+    public final Dialog b;
+    public final ChatActivityEnterView c;
 
-    public ly1(ChatActivityEnterView chatActivityEnterView, byte b) {
+    public ly1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
         this.a = b;
-        this.b = chatActivityEnterView;
+        this.c = chatActivityEnterView;
+        this.b = dialog;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
+    public final boolean onPreDraw() {
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
+        Dialog dialog = this.b;
+        ChatActivityEnterView chatActivityEnterView = this.c;
         switch (b) {
             case 0:
-                float f = ChatActivityEnterView.j9;
-                return chatActivityEnterView.m1(view);
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new ep1(dialog, (byte) 14), 100L);
+                return true;
             default:
-                float f2 = ChatActivityEnterView.j9;
-                yz1 yz1Var = chatActivityEnterView.I0;
-                if (yz1Var != null && yz1Var.length() > 0) {
-                    return chatActivityEnterView.m1(view);
-                }
-                return false;
+                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.q0.postDelayed(new ep1(dialog, (byte) 14), 100L);
+                return true;
         }
     }
 }

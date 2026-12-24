@@ -1,18 +1,7 @@
 package defpackage;
-
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class s1d {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = e2d.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
-
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
-
-    public static void c(View view) {
-        view.requestApplyInsets();
-    }
+public final class s1d {
+    public int a;
+    public int b;
+    public long c;
+    public float d;
 }

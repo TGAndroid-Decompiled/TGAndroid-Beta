@@ -1,22 +1,40 @@
 package defpackage;
-public enum mdc extends lfc {
-    public mdc() {
-        super("ScriptDataEscapedLessthanSign", 24);
+
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
+public final class mdc {
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public on9 b;
+    public final ScheduledThreadPoolExecutor c;
+
+    public mdc(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        if (qm1Var.o()) {
-            vccVar.e();
-            vccVar.h.append(qm1Var.i());
-            vccVar.h("<" + qm1Var.i());
-            vccVar.a(lfc.U);
-        } else if (qm1Var.m('/')) {
-            vccVar.e();
-            vccVar.a(lfc.S);
-        } else {
-            vccVar.f('<');
-            vccVar.c = lfc.O;
+    public final synchronized abc a() {
+        abc abcVar;
+        String H = this.b.H();
+        Pattern pattern = abc.d;
+        abcVar = null;
+        if (!TextUtils.isEmpty(H)) {
+            String[] split = H.split("!", -1);
+            if (split.length == 2) {
+                abcVar = new abc(split[0], split[1]);
+            }
         }
+        return abcVar;
+    }
+
+    public final synchronized void b() {
+        this.b = on9.q(this.a, this.c);
+    }
+
+    public final synchronized void c(abc abcVar) {
+        this.b.N(abcVar.c);
     }
 }

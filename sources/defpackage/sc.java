@@ -10,34 +10,33 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.s;
 public final class sc extends Drawable {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public sc(int i, f6c f6cVar, Context context, boolean z) {
+    public sc(int i, k0c k0cVar, Context context, boolean z) {
         String str;
-        this.a = (byte) 4;
+        this.a = (byte) 3;
         if (z) {
             str = "BoostLevelPlus";
         } else {
             str = "BoostLevel";
         }
-        this.c = new y2c(on6.G(i, str, new Object[0]), 12.0f, cm.o());
-        Drawable e = y40.e(context, 2131231989);
+        this.c = new dxb(wi6.G(i, str, new Object[0]), 12.0f, bm.o());
+        Drawable e = o40.e(context, 2131231989);
         this.b = e;
         e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        this.d = new p09(j6c.uk, j6c.vk, -1, -1, f6cVar);
+        this.d = new ov8(p0c.uk, p0c.vk, -1, -1, k0cVar);
     }
 
     public final void a() {
-        ((hn) this.d).e(true, 0.0f);
+        ((gn) this.d).f(true, 0.0f);
         invalidateSelf();
     }
 
-    public final void d(int i) {
+    public final void c(int i) {
         Rect rect = (Rect) this.c;
         if (rect.left == 0 && rect.top == 0 && rect.right == 0 && rect.bottom == i) {
             return;
@@ -51,7 +50,6 @@ public final class sc extends Drawable {
     public final void draw(Canvas canvas) {
         Rect bounds;
         byte b = this.a;
-        float f = 0.0f;
         Object obj = this.c;
         Object obj2 = this.b;
         Object obj3 = this.d;
@@ -60,13 +58,13 @@ public final class sc extends Drawable {
                 Drawable drawable = (Drawable) obj2;
                 drawable.setBounds(getBounds());
                 drawable.draw(canvas);
-                float e = ((hn) obj3).e(false, 1.0f);
+                float f = ((gn) obj3).f(false, 1.0f);
                 float width = (bounds.width() * 0.352f) + bounds.left;
                 float height = (bounds.height() * 0.248f) + bounds.top;
-                float width2 = bounds.width() * 0.105f * ((float) (1.0d - Math.sin(cm.s(e, 0.0f, 2.0f, 1.5f) * 3.141592653589793d)));
+                float width2 = bounds.width() * 0.105f * ((float) (1.0d - Math.sin(bm.s(f, 0.0f, 2.0f, 1.5f) * 3.141592653589793d)));
                 float width3 = (bounds.width() * 0.215f) + bounds.left;
                 float height2 = (bounds.height() * 0.43f) + bounds.top;
-                float width4 = bounds.width() * 0.09f * ((float) (1.0d - Math.sin(cm.s(e, 1.0f, 2.0f, 1.5f) * 3.141592653589793d)));
+                float width4 = bounds.width() * 0.09f * ((float) (1.0d - Math.sin(bm.s(f, 1.0f, 2.0f, 1.5f) * 3.141592653589793d)));
                 Drawable drawable2 = (Drawable) obj;
                 drawable2.setBounds((int) (width - width2), (int) (height - width2), (int) (width + width2), (int) (height + width2));
                 drawable2.draw(canvas);
@@ -76,15 +74,15 @@ public final class sc extends Drawable {
             case 1:
                 Paint paint = (Paint) obj2;
                 Rect rect = (Rect) obj3;
-                if (!rect.isEmpty() && paint.getAlpha() != 0 && !cm.n0) {
+                if (!rect.isEmpty() && paint.getAlpha() != 0 && !bm.n0) {
                     canvas.drawRect(rect, paint);
                     return;
                 }
                 return;
             case 2:
                 Paint paint2 = (Paint) obj3;
-                bf2 bf2Var = (bf2) obj2;
-                int s = j6c.s(j6c.u0(j6c.la, bf2Var.pc), j6c.p1(0.5f, j6c.u0(j6c.s6, bf2Var.pc)));
+                yd2 yd2Var = (yd2) obj2;
+                int s = p0c.s(p0c.u0(p0c.la, yd2Var.ic), p0c.p1(0.5f, p0c.u0(p0c.s6, yd2Var.ic)));
                 int[] iArr = (int[]) obj;
                 if (s != iArr[0]) {
                     int alpha = paint2.getAlpha();
@@ -94,49 +92,19 @@ public final class sc extends Drawable {
                 }
                 canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint2);
                 return;
-            case 3:
-                Rect rect2 = (Rect) obj;
-                s sVar = (s) obj3;
-                Paint paint3 = sVar.G2;
-                fs4 fs4Var = sVar.M;
-                if (sVar.w2 > 0.001f) {
-                    paint3.setColor(-419441142);
-                    f6c f6cVar = sVar.h;
-                    if (f6cVar == null || !f6cVar.a()) {
-                        f = sVar.I2.getAlpha();
-                    }
-                    paint3.setAlpha((int) ((1.0f - f) * sVar.w2 * 230.0f));
-                    canvas.drawCircle(fs4Var.getWidth() / 2.0f, fs4Var.getHeight() / 2.0f, cm.O(0.5f) + ((Math.min(fs4Var.getWidth(), fs4Var.getHeight()) / 2.0f) - cm.O(3.0f)), paint3);
-                    Drawable drawable3 = fs4Var.getDrawable();
-                    if (drawable3 != null) {
-                        int intrinsicWidth = drawable3.getIntrinsicWidth();
-                        int intrinsicHeight = drawable3.getIntrinsicHeight();
-                        rect2.set(drawable3.getBounds());
-                        drawable3.setBounds((fs4Var.getWidth() - intrinsicWidth) / 2, (fs4Var.getHeight() - intrinsicHeight) / 2, (fs4Var.getWidth() + intrinsicWidth) / 2, (fs4Var.getHeight() + intrinsicHeight) / 2);
-                        drawable3.setColorFilter((PorterDuffColorFilter) obj2);
-                        drawable3.setAlpha((int) (sVar.w2 * 255.0f));
-                        drawable3.draw(canvas);
-                        drawable3.setAlpha(255);
-                        drawable3.setColorFilter(fs4Var.getColorFilter());
-                        drawable3.setBounds(rect2);
-                        return;
-                    }
-                    return;
-                }
-                return;
             default:
                 int i = getBounds().left;
                 int centerY = getBounds().centerY();
-                RectF rectF = cm.P;
+                RectF rectF = bm.P;
                 float f2 = centerY;
-                rectF.set(i, f2 - (cm.M(18.33f) / 2.0f), getIntrinsicWidth() + i, (cm.M(18.33f) / 2.0f) + f2);
-                p09 p09Var = (p09) obj3;
-                p09Var.e(rectF);
-                canvas.drawRoundRect(rectF, cm.M(10.0f), cm.M(10.0f), p09Var.f);
-                Drawable drawable4 = (Drawable) obj2;
-                drawable4.setBounds(cm.M(3.33f) + i, (int) (f2 - ((drawable4.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable4.getIntrinsicWidth() * 0.875f) + cm.M(3.33f) + i), (int) ny6.b(drawable4.getIntrinsicHeight(), 0.875f, 2.0f, f2));
-                drawable4.draw(canvas);
-                ((y2c) obj).c(cm.M(3.66f) + i + (drawable4.getIntrinsicWidth() * 0.875f), f2, 1.0f, -1, canvas);
+                rectF.set(i, f2 - (bm.M(18.33f) / 2.0f), getIntrinsicWidth() + i, (bm.M(18.33f) / 2.0f) + f2);
+                ov8 ov8Var = (ov8) obj3;
+                ov8Var.e(rectF);
+                canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), ov8Var.f);
+                Drawable drawable3 = (Drawable) obj2;
+                drawable3.setBounds(bm.M(3.33f) + i, (int) (f2 - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + bm.M(3.33f) + i), (int) ho4.A(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f2));
+                drawable3.draw(canvas);
+                ((dxb) obj).c(bm.M(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f2, 1.0f, -1, canvas);
                 return;
         }
     }
@@ -156,8 +124,8 @@ public final class sc extends Drawable {
         switch (this.a) {
             case 0:
                 return ((Drawable) this.b).getIntrinsicHeight();
-            case 4:
-                return cm.M(18.33f);
+            case 3:
+                return bm.M(18.33f);
             default:
                 return super.getIntrinsicHeight();
         }
@@ -168,9 +136,9 @@ public final class sc extends Drawable {
         switch (this.a) {
             case 0:
                 return ((Drawable) this.b).getIntrinsicWidth();
-            case 4:
+            case 3:
                 float intrinsicWidth = ((Drawable) this.b).getIntrinsicWidth() * 0.875f;
-                return (int) (((y2c) this.c).j() + intrinsicWidth + cm.M(9.66f));
+                return (int) (((dxb) this.c).j() + intrinsicWidth + bm.M(9.66f));
             default:
                 return super.getIntrinsicWidth();
         }
@@ -185,8 +153,6 @@ public final class sc extends Drawable {
                 return -2;
             case 1:
                 return 0;
-            case 3:
-                return -3;
         }
     }
 
@@ -225,9 +191,8 @@ public final class sc extends Drawable {
                 invalidateSelf();
                 return;
             case 2:
-                ((Paint) this.d).setAlpha(j6c.p1(i / 255.0f, ((int[]) obj2)[0]));
+                ((Paint) this.d).setAlpha(p0c.p1(i / 255.0f, ((int[]) obj2)[0]));
                 return;
-            case 3:
             default:
                 return;
         }
@@ -248,7 +213,6 @@ public final class sc extends Drawable {
             case 2:
                 ((Paint) this.d).setColorFilter(colorFilter);
                 return;
-            case 3:
             default:
                 return;
         }
@@ -257,13 +221,7 @@ public final class sc extends Drawable {
     private final void b(int i) {
     }
 
-    private final void c(int i) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
-    }
-
-    private final void f(ColorFilter colorFilter) {
+    private final void d(ColorFilter colorFilter) {
     }
 
     public sc() {
@@ -276,24 +234,17 @@ public final class sc extends Drawable {
         paint.setColor(-16777216);
     }
 
-    public sc(bf2 bf2Var, int[] iArr, Paint paint) {
+    public sc(yd2 yd2Var, int[] iArr, Paint paint) {
         this.a = (byte) 2;
-        this.b = bf2Var;
+        this.b = yd2Var;
         this.c = iArr;
         this.d = paint;
     }
 
     public sc(Context context) {
         this.a = (byte) 0;
-        this.d = new hn(new rc(this, (byte) 0), 1200L, i83.h, 0);
-        this.b = y40.e(context, 2131231501);
-        this.c = y40.e(context, 2131231502);
-    }
-
-    public sc(s sVar) {
-        this.a = (byte) 3;
-        this.d = sVar;
-        this.b = new PorterDuffColorFilter(-14013910, PorterDuff.Mode.SRC_IN);
-        this.c = new Rect();
+        this.d = new gn(new rc(this, (byte) 0), 1200L, a73.h, 0);
+        this.b = o40.e(context, 2131231501);
+        this.c = o40.e(context, 2131231502);
     }
 }

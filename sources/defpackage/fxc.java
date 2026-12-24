@@ -1,8 +1,21 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.Map;
-import java.util.WeakHashMap;
-public abstract class fxc {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
+public final class fxc implements EglBase14.Context {
+    public final EGLContext a;
+
+    public fxc(EGLContext eGLContext) {
+        this.a = eGLContext;
+    }
+
+    @Override
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
+    }
+
+    @Override
+    public final EGLContext getRawContext() {
+        return this.a;
+    }
 }

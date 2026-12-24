@@ -1,35 +1,28 @@
 package defpackage;
-public final class am3 implements lr7 {
-    public final byte a;
-    public final bp3 b;
 
-    public am3(bp3 bp3Var, byte b) {
-        this.a = b;
-        this.b = bp3Var;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class am3 extends ou4 {
+    public final byte L;
+
+    public am3(Context context, k0c k0cVar, byte b) {
+        super(context, k0cVar);
+        this.L = b;
     }
 
     @Override
-    public final void a(int i) {
-        byte b = this.a;
-        boolean z = true;
-        bp3 bp3Var = this.b;
-        switch (b) {
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.L) {
             case 0:
-                if (i == 0) {
-                    z = false;
+                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
+                    return false;
                 }
-                bp3Var.Z1 = z;
-                ep7.f1().edit().putBoolean("askAboutContacts", bp3Var.Z1).apply();
-                bp3Var.J2(false);
-                return;
+                return super.dispatchTouchEvent(motionEvent);
             default:
-                if (i == 0) {
-                    z = false;
+                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
+                    return false;
                 }
-                bp3Var.Z1 = z;
-                ep7.f1().edit().putBoolean("askAboutContacts", bp3Var.Z1).commit();
-                bp3Var.J2(false);
-                return;
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 }

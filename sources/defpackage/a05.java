@@ -1,3 +1,25 @@
 package defpackage;
-public interface a05 extends m05 {
+
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class a05 implements ecb {
+    public final TaskCompletionSource a;
+
+    public a05(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override
+    public final boolean b(rb0 rb0Var) {
+        int i = rb0Var.b;
+        if (i == 3 || i == 4 || i == 5) {
+            this.a.trySetResult(rb0Var.a);
+            return true;
+        }
+        return false;
+    }
 }

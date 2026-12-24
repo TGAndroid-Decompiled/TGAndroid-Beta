@@ -1,14 +1,20 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public interface hv6 {
-    ca5 E();
+import org.telegram.messenger.MediaController;
+public final class hv6 implements Runnable {
+    public final MediaController a;
 
-    void J();
+    public hv6(MediaController mediaController) {
+        this.a = mediaController;
+    }
 
-    boolean d0(MotionEvent motionEvent, boolean z);
-
-    ca5 k();
-
-    void x();
+    @Override
+    public final void run() {
+        MediaController mediaController = this.a;
+        fc7 fc7Var = mediaController.v0;
+        if (fc7Var == null) {
+            return;
+        }
+        uf4.I(fc7Var.K1).e0(mediaController.v0.I0(), true, false);
+    }
 }

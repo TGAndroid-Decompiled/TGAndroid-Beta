@@ -1,20 +1,23 @@
 package defpackage;
-public final class zc4 {
-    public final fd4 a;
 
-    public zc4(fd4 fd4Var) {
-        this.a = fd4Var;
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
+public final class zc4 implements LineHeightSpan {
+    public final int a;
+    public final int b;
+
+    public zc4(Paint.FontMetricsInt fontMetricsInt, int i) {
+        this.a = fontMetricsInt.ascent - i;
+        this.b = fontMetricsInt.top - i;
     }
 
-    public final void a() {
-        fd4 fd4Var = this.a;
-        if (!fd4Var.P) {
-            if (fd4Var.X) {
-                fd4Var.W.getClass();
-            } else if (!fd4Var.n0) {
-                return;
-            }
+    @Override
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (i4 == i3) {
+            return;
         }
-        fd4Var.h.j(2);
+        int i5 = this.a;
+        fontMetricsInt.ascent = i5;
+        fontMetricsInt.top = Math.min(this.b, i5);
     }
 }

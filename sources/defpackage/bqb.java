@@ -1,100 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class bqb extends FrameLayout implements c6c {
-    public final Paint a;
-    public final Paint b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final y93 f;
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class bqb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public boolean f;
+    public long g;
+    public final za0 h;
 
-    public bqb(Context context, y93 y93Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.f = y93Var;
-        paint.setColor(j6c.u0(j6c.k7, y93Var));
-        paint2.setColor(-1);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        xv2.q(14.0f, 1, 2131744189, textView, null);
-        textView.setTextColor(-1);
-        addView(textView, zdf.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 8.0f);
-        textView2.setTextColor(j6c.p1(0.5f, -1));
-        textView2.setVisibility(8);
-        textView2.setTranslationY(cm.M(9.0f));
-        addView(textView2, zdf.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.e = textView3;
-        textView3.setPadding(cm.M(13.0f), 0, cm.M(13.0f), 0);
-        int M = cm.M(16.0f);
-        textView3.setBackground(j6c.g0(M, M, M, M, 536870911, 956301311, 956301311));
-        textView3.setTypeface(cm.o());
-        nk4.u(14.0f, 2131743465, 1, textView3, null);
-        textView3.setTextColor(-1);
-        textView3.setGravity(17);
-        addView(textView3, zdf.d(-2, 32.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+    public bqb(za0 za0Var, int i) {
+        this.h = za0Var;
+        this.a = i;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float M = cm.M(23.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawCircle(M, height, cm.M(10.0f), this.a);
-        RectF rectF = cm.P;
-        rectF.set(M - cm.M(1.0f), height - cm.O(4.6f), cm.M(1.0f) + M, cm.O(1.6f) + height);
-        Paint paint = this.b;
-        canvas.drawRoundRect(rectF, cm.M(3.0f), cm.M(3.0f), paint);
-        rectF.set(M - cm.M(1.0f), cm.O(2.6f) + height, M + cm.M(1.0f), cm.O(4.6f) + height);
-        canvas.drawRoundRect(rectF, cm.M(3.0f), cm.M(3.0f), paint);
-    }
-
-    public void set(TLRPC.TL_error tL_error) {
-        TextView textView = this.c;
-        TextView textView2 = this.d;
-        if (tL_error != null && !TextUtils.isEmpty(tL_error.text)) {
-            textView.setTranslationY(-cm.O(5.33f));
-            textView2.setText(tL_error.text);
-            textView2.setVisibility(0);
+    public final void a() {
+        Object l;
+        za0 za0Var = this.h;
+        ktb ktbVar = (ktb) za0Var.f;
+        o94 o94Var = (o94) za0Var.a;
+        if (!o94Var.i()) {
+            if (this.f) {
+                ktbVar.g(2);
+            }
+            this.f = false;
             return;
         }
-        textView.setTranslationY(0.0f);
-        textView2.setVisibility(8);
-    }
-
-    @Override
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.e.setOnClickListener(onClickListener);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(j6c.u0(j6c.k7, this.f));
-            invalidate();
-        } catch (Exception e) {
-            pj4.g(e, true);
+        y4c y0 = o94Var.y0();
+        if (y0.p()) {
+            l = null;
+        } else {
+            l = y0.l(o94Var.A());
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        int k0 = o94Var.k0();
+        int L = o94Var.L();
+        long k = o94Var.k();
+        if (l != null && k0 == -1) {
+            k -= spc.i0(y0.g(l, (v4c) za0Var.e).e);
+        }
+        ((itb) za0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.f;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
+            if (elapsedRealtime - this.g >= i) {
+                ((j94) za0Var.c).a.t1(new a94(2, new eqb(2, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.f = true;
+        this.g = elapsedRealtime;
+        this.b = l;
+        this.c = k0;
+        this.d = L;
+        this.e = k;
+        ktbVar.g(2);
+        ktbVar.a.sendEmptyMessageDelayed(2, i);
     }
 }

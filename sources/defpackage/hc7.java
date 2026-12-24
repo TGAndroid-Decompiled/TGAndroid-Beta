@@ -1,160 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.provider.MediaStore;
-import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.util.SparseBooleanArray;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.TreeSet;
 public final class hc7 {
-    public final Context a;
-    public final String b;
+    public final Boolean a;
+    public final byte b;
+    public final long c;
+    public final ArrayList e;
+    public final SparseBooleanArray g;
+    public final boolean i;
+    public final boolean j;
+    public final jc7 k;
+    public final LongSparseArray d = new LongSparseArray();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public hc7(Context context) {
-        String str;
-        if (Build.VERSION.SDK_INT > 28) {
-            str = "date_modified";
-        } else {
-            str = "datetaken";
-        }
-        this.b = str;
-        this.a = context;
+    public hc7(defpackage.jc7 r21, java.lang.Boolean r22, int r23, java.util.ArrayList r24, long r25, android.util.SparseBooleanArray r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hc7.<init>(jc7, java.lang.Boolean, int, java.util.ArrayList, long, android.util.SparseBooleanArray):void");
     }
 
-    public final long[] a(Uri uri, boolean z) {
-        long j;
-        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
-        try {
-            if (query != null) {
-                int count = query.getCount();
-                long[] jArr = new long[count];
-                int i = 0;
-                while (query.moveToNext() && i < count) {
-                    int i2 = i + 1;
-                    int i3 = query.getInt(0);
-                    if (z) {
-                        j = 4294967296L;
-                    } else {
-                        j = 0;
-                    }
-                    jArr[i] = j | (i3 & 4294967295L);
-                    i = i2;
-                }
-                if (i != count) {
-                    jArr = Arrays.copyOf(jArr, i);
-                }
-                query.close();
-                return jArr;
-            }
-            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-        } catch (Throwable th) {
-            if (query != null) {
-                try {
-                    query.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-            }
-            throw th;
-        }
-    }
-
-    public final re3 b(String str, String[] strArr) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        HashMap hashMap = new HashMap();
-        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
-        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
-        return new re3((q15[]) arrayList.toArray(new q15[0]), (q15[]) arrayList2.toArray(new q15[0]), hashMap, (byte) 9);
-    }
-
-    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        String str2 = this.b;
-        int i5 = 8;
-        int i6 = 7;
-        int i7 = 6;
-        int i8 = 4;
-        int i9 = 2;
-        int i10 = 5;
-        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
-        try {
-            if (query != null) {
-                arrayList.ensureCapacity(arrayList.size() + query.getCount());
-                while (query.moveToNext()) {
-                    String string = query.getString(3);
-                    if (!TextUtils.isEmpty(string)) {
-                        int i11 = query.getInt(1);
-                        if (!hashMap.containsKey(Integer.valueOf(i11))) {
-                            i = i9;
-                            hashMap.put(Integer.valueOf(i11), query.getString(i));
-                        } else {
-                            i = i9;
+    public final hc7 a(ArrayList arrayList) {
+        ArrayList arrayList2 = this.e;
+        if (arrayList2 != null && arrayList2.size() <= 1 && arrayList != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList2.size(); i++) {
+                fc7 fc7Var = (fc7) arrayList2.get(i);
+                if (fc7Var != null) {
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= arrayList.size()) {
+                            break;
                         }
-                        int i12 = query.getInt(0);
-                        int i13 = i8;
-                        long j = query.getLong(i13);
-                        if (z) {
-                            i3 = 0;
-                            i2 = i10;
-                        } else {
-                            i2 = i10;
-                            i3 = query.getInt(i2);
+                        fc7 fc7Var2 = (fc7) arrayList.get(i2);
+                        if (fc7Var2 != null && fc7Var.i1() == fc7Var2.i1() && fc7.E0(fc7Var.k) == fc7.E0(fc7Var2.k)) {
+                            arrayList2.set(i, fc7Var2);
+                            z = true;
+                            break;
                         }
-                        if (z) {
-                            i4 = (int) (query.getLong(i2) / 1000);
-                        } else {
-                            i4 = 0;
-                        }
-                        int i14 = i7;
-                        int i15 = i6;
-                        int i16 = i5;
-                        arrayList.add(new q15(i12, i11, i3, i4, query.getInt(i14), query.getInt(i15), j, query.getLong(i16), string, z));
-                        i8 = i13;
-                        i9 = i;
-                        i10 = i2;
-                        i7 = i14;
-                        i6 = i15;
-                        i5 = i16;
+                        i2++;
                     }
                 }
-                query.close();
-                return;
             }
-            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-        } catch (Throwable th) {
-            if (query != null) {
-                try {
-                    query.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
+            if (z) {
+                return new hc7(this.k, this.a, this.b, arrayList2, this.c, null);
             }
-            throw th;
-        }
-    }
-
-    public final yh4 d() {
-        if (Build.VERSION.SDK_INT >= 30) {
-            Context context = this.a;
-            TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
-            if (treeSet.size() != 1) {
-                return null;
-            }
-            String str = (String) treeSet.iterator().next();
-            long generation = MediaStore.getGeneration(context, str);
-            ?? obj = new Object();
-            obj.a = str + ":" + MediaStore.getVersion(context, str);
-            obj.b = generation;
-            return obj;
+            return null;
         }
         return null;
+    }
+
+    public final void b(ArrayList arrayList) {
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i < arrayList2.size()) {
+                fc7 fc7Var = (fc7) arrayList2.get(i);
+                if (this.g.get(fc7Var.i1(), false)) {
+                    arrayList.add(fc7Var);
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

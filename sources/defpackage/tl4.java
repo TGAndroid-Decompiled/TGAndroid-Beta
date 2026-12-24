@@ -1,40 +1,11 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class tl4 implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final AlertDialog$Builder b;
-
-    public tl4(AlertDialog$Builder alertDialog$Builder, byte b) {
-        this.a = b;
-        this.b = alertDialog$Builder;
-    }
-
-    @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
-        switch (b) {
-            case 0:
-                cm.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
-            case 1:
-                cm.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
-            case 2:
-                cm.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
-            default:
-                if (i != 5) {
-                    return false;
-                }
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return true;
+import android.graphics.drawable.AnimatedVectorDrawable;
+import android.graphics.drawable.Drawable;
+public abstract class tl4 {
+    public static void a(Drawable drawable) {
+        if (drawable instanceof AnimatedVectorDrawable) {
+            ((AnimatedVectorDrawable) drawable).start();
         }
     }
 }

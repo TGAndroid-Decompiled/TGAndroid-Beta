@@ -1,408 +1,193 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.animation.LinearInterpolator;
-import android.view.animation.PathInterpolator;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class rfd {
-    public final d42 a;
-    public final ViewGroup b;
-    public final View c;
-    public final add d;
-    public final vbd e;
-    public final TL_wallet.walletTransaction f;
-    public final Runnable g;
-    public final pfd h;
-    public final add i;
-    public final hfd j = new hfd();
-    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
-    public final float l;
-    public final AnimatorSet m;
-    public final RectF n;
-    public final RectF o;
-    public elc p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public final long t;
-    public final ofd u;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import java.util.Locale;
+import org.json.JSONObject;
+public abstract class rfd {
+    public static final int[] a = {p0c.la, p0c.Pc, p0c.Yd, p0c.Rc, p0c.Hd};
+    public static final int[] b = {p0c.lb, p0c.Qc, p0c.dc, p0c.Sc, p0c.Nb};
+    public static final int[] c = {p0c.ob, p0c.pb, p0c.qb};
 
-    public rfd(ViewGroup viewGroup, View view, add addVar, vbd vbdVar, TL_wallet.walletTransaction wallettransaction, Runnable runnable, d42 d42Var) {
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.m = animatorSet;
-        this.o = new RectF();
-        this.t = SystemClock.uptimeMillis();
-        this.u = new Runnable(this) {
-            public final rfd b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                elc elcVar;
-                TL_wallet.walletTransaction wallettransaction2;
-                byte b = r2;
-                rfd rfdVar = this.b;
-                switch (b) {
-                    case 0:
-                        add addVar2 = rfdVar.d;
-                        ViewGroup viewGroup2 = rfdVar.b;
-                        AnimatorSet animatorSet2 = rfdVar.m;
-                        add addVar3 = rfdVar.i;
-                        RectF rectF = rfdVar.o;
-                        RectF rectF2 = rfdVar.n;
-                        if (!rfdVar.s && !rfdVar.r) {
-                            rfdVar.e();
-                            rfdVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
-                            vbd vbdVar2 = rfdVar.e;
-                            TL_wallet.walletTransaction wallettransaction3 = rfdVar.f;
-                            qsc qscVar = vbdVar2.C0[0];
-                            elc elcVar2 = null;
-                            if (qscVar != null) {
-                                int i = 0;
-                                while (true) {
-                                    if (i < qscVar.getChildCount()) {
-                                        View childAt = qscVar.getChildAt(i);
-                                        if ((childAt instanceof elc) && (wallettransaction2 = (elcVar = (elc) childAt).c0) != null && clc.j(wallettransaction2, wallettransaction3)) {
-                                            elcVar2 = elcVar;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (elcVar2 != null && elcVar2.getWidth() > 0) {
-                                elc elcVar3 = rfdVar.p;
-                                if (elcVar3 != elcVar2) {
-                                    if (elcVar3 != null) {
-                                        elcVar3.f(false);
-                                    }
-                                    rfdVar.p = elcVar2;
-                                    elcVar2.f(true);
-                                }
-                                add pendingDiamond = rfdVar.p.getPendingDiamond();
-                                if (rfdVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !rfdVar.p.isLayoutRequested()) {
-                                    rectF.set(rfdVar.d(pendingDiamond));
-                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
-                                        rfdVar.r = true;
-                                        addVar3.c(addVar2);
-                                        addVar3.setAlpha(1.0f);
-                                        addVar2.setAlpha(0.0f);
-                                        rfdVar.j.b(rectF2.centerX(), rectF2.centerY());
-                                        animatorSet2.start();
-                                        return;
-                                    }
-                                }
-                            }
-                            if (SystemClock.uptimeMillis() - rfdVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
-                                rfdVar.h.postOnAnimation(rfdVar.u);
-                                return;
-                            }
-                            rfdVar.r = true;
-                            addVar3.setAlpha(0.0f);
-                            animatorSet2.setDuration(180L);
-                            animatorSet2.start();
-                            return;
-                        }
-                        return;
-                    default:
-                        rfdVar.q = true;
-                        return;
-                }
-            }
-        };
-        this.a = d42Var;
-        this.b = viewGroup;
-        this.c = view;
-        this.d = addVar;
-        this.l = addVar.getAlpha();
-        this.e = vbdVar;
-        this.f = wallettransaction;
-        this.g = runnable;
-        RectF a = a(addVar, viewGroup);
-        this.n = a;
-        pfd pfdVar = new pfd(this, viewGroup.getContext());
-        this.h = pfdVar;
-        pfdVar.setClipChildren(false);
-        pfdVar.setClipToPadding(false);
-        pfdVar.setClickable(true);
-        add addVar2 = new add(60, viewGroup.getContext(), true);
-        this.i = addVar2;
-        addVar2.setContinuousRotation(540.0f);
-        addVar2.c(addVar);
-        addVar2.setAlpha(0.0f);
-        pfdVar.addView(addVar2, zdf.e(60, 60, 51));
-        viewGroup.addView(pfdVar, new ViewGroup.LayoutParams(-1, -1));
-        c(a.centerX(), a.centerY(), a.width());
-        addVar2.l(new Runnable(this) {
-            public final rfd b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                elc elcVar;
-                TL_wallet.walletTransaction wallettransaction2;
-                byte b = r2;
-                rfd rfdVar = this.b;
-                switch (b) {
-                    case 0:
-                        add addVar22 = rfdVar.d;
-                        ViewGroup viewGroup2 = rfdVar.b;
-                        AnimatorSet animatorSet2 = rfdVar.m;
-                        add addVar3 = rfdVar.i;
-                        RectF rectF = rfdVar.o;
-                        RectF rectF2 = rfdVar.n;
-                        if (!rfdVar.s && !rfdVar.r) {
-                            rfdVar.e();
-                            rfdVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
-                            vbd vbdVar2 = rfdVar.e;
-                            TL_wallet.walletTransaction wallettransaction3 = rfdVar.f;
-                            qsc qscVar = vbdVar2.C0[0];
-                            elc elcVar2 = null;
-                            if (qscVar != null) {
-                                int i = 0;
-                                while (true) {
-                                    if (i < qscVar.getChildCount()) {
-                                        View childAt = qscVar.getChildAt(i);
-                                        if ((childAt instanceof elc) && (wallettransaction2 = (elcVar = (elc) childAt).c0) != null && clc.j(wallettransaction2, wallettransaction3)) {
-                                            elcVar2 = elcVar;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (elcVar2 != null && elcVar2.getWidth() > 0) {
-                                elc elcVar3 = rfdVar.p;
-                                if (elcVar3 != elcVar2) {
-                                    if (elcVar3 != null) {
-                                        elcVar3.f(false);
-                                    }
-                                    rfdVar.p = elcVar2;
-                                    elcVar2.f(true);
-                                }
-                                add pendingDiamond = rfdVar.p.getPendingDiamond();
-                                if (rfdVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !rfdVar.p.isLayoutRequested()) {
-                                    rectF.set(rfdVar.d(pendingDiamond));
-                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
-                                        rfdVar.r = true;
-                                        addVar3.c(addVar22);
-                                        addVar3.setAlpha(1.0f);
-                                        addVar22.setAlpha(0.0f);
-                                        rfdVar.j.b(rectF2.centerX(), rectF2.centerY());
-                                        animatorSet2.start();
-                                        return;
-                                    }
-                                }
-                            }
-                            if (SystemClock.uptimeMillis() - rfdVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
-                                rfdVar.h.postOnAnimation(rfdVar.u);
-                                return;
-                            }
-                            rfdVar.r = true;
-                            addVar3.setAlpha(0.0f);
-                            animatorSet2.setDuration(180L);
-                            animatorSet2.start();
-                            return;
-                        }
-                        return;
-                    default:
-                        rfdVar.q = true;
-                        return;
-                }
-            }
-        });
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.setDuration(600L);
-        ofFloat.setInterpolator(new LinearInterpolator());
-        ofFloat.addUpdateListener(new oed(this, (byte) 3));
-        animatorSet.playTogether(ofFloat);
-        animatorSet.addListener(new qfd(this, d42Var, addVar));
-        vbdVar.e1();
-        vbdVar.n1(false);
-        za zaVar = vbdVar.a;
-        if (zaVar != null) {
-            zaVar.I0();
-            vbdVar.a.j3.g1(0, 0);
-            qsc qscVar = vbdVar.C0[0];
-            if (qscVar != null) {
-                ksc kscVar = qscVar.k3;
-                qscVar.I0();
-                kscVar.O(false);
-                for (int i = 0; i < kscVar.H.size(); i++) {
-                    zqc G = kscVar.G(i);
-                    if (G != null) {
-                        Object obj = G.H;
-                        if (obj instanceof TL_wallet.walletTransaction) {
-                            TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) obj;
-                            int i2 = clc.b;
-                            if ((wallettransaction2 instanceof blc ? ((blc) wallettransaction2).a : wallettransaction2) == wallettransaction || c.A0((TL_wallet.walletTransaction) obj, wallettransaction)) {
-                                qscVar.j3.g1(i, 0);
-                                break;
-                            }
-                        } else {
-                            continue;
-                        }
-                    }
-                }
-            }
-        }
-        this.h.post(this.u);
-    }
-
-    public static RectF a(View view, ViewGroup viewGroup) {
-        RectF rectF = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
-        while (view != viewGroup) {
-            view.getMatrix().mapRect(rectF);
-            rectF.offset(view.getLeft(), view.getTop());
-            ViewParent parent = view.getParent();
-            if (!(parent instanceof View)) {
-                break;
-            }
-            view = (View) parent;
-            rectF.offset(-view.getScrollX(), -view.getScrollY());
-        }
-        return rectF;
-    }
-
-    public static void f(View view, View view2, ViewGroup viewGroup, RectF rectF) {
-        if (view.isAttachedToWindow() && view.getWidth() > 0 && view.getHeight() > 0) {
-            RectF rectF2 = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
-            while (view != viewGroup) {
-                view.getMatrix().mapRect(rectF2);
-                if (view == view2) {
-                    rectF2.offset(0.0f, -view2.getTranslationY());
-                }
-                rectF2.offset(view.getLeft(), view.getTop());
-                ViewParent parent = view.getParent();
-                if (parent instanceof View) {
-                    view = (View) parent;
-                    rectF2.offset(-view.getScrollX(), -view.getScrollY());
-                } else {
-                    return;
-                }
-            }
-            rectF.set(rectF2);
-        }
-    }
-
-    public final void b() {
-        TL_wallet.walletTransaction wallettransaction;
-        if (this.s) {
-            return;
-        }
-        this.s = true;
-        ofd ofdVar = this.u;
-        pfd pfdVar = this.h;
-        pfdVar.removeCallbacks(ofdVar);
-        add addVar = this.i;
-        addVar.l(null);
-        elc elcVar = this.p;
-        if (elcVar != null && (wallettransaction = elcVar.c0) != null && clc.j(wallettransaction, this.f)) {
-            add pendingDiamond = this.p.getPendingDiamond();
-            if (pendingDiamond != null) {
-                pendingDiamond.c(addVar);
-            }
-            this.p.f(false);
-            RectF rectF = this.o;
-            if (!rectF.isEmpty()) {
-                float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - cm.M(150.0f))) * 2.0f) / 0.6f) / cm.p;
-                elc elcVar2 = this.p;
-                elcVar2.d();
-                j7b j7bVar = new j7b(new ns4(0.0f));
-                elcVar2.P = j7bVar;
-                k7b k7bVar = new k7b(0.0f);
-                k7bVar.a(0.65f);
-                k7bVar.b(200.0f);
-                j7bVar.m = k7bVar;
-                elcVar2.P.f(0.001f);
-                elcVar2.P.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
-                elcVar2.P.b(new z20(elcVar2, (byte) 18));
-                elcVar2.P.h();
-            }
-        }
-        addVar.setPaused(true);
-        pfdVar.removeView(addVar);
-        pfdVar.setClickable(false);
-        this.d.setAlpha(this.l);
-        d42 d42Var = this.a;
-        ViewGroup viewGroup = this.b;
-        if (d42Var == null) {
-            this.c.setTranslationY(0.0f);
+    public static String a(k0c k0cVar, boolean z) {
+        boolean o;
+        int[] iArr;
+        int i;
+        Object obj;
+        String str = "light";
+        if (k0cVar != null) {
+            o = k0cVar.a();
         } else {
-            d42Var.V0(1.0f);
-            if (this.j.d()) {
-                vbd vbdVar = this.e;
-                if (vbdVar.getParentLayout() != null) {
-                    ViewGroup view = vbdVar.getParentLayout().getView();
-                    if (view.isAttachedToWindow()) {
-                        int[] iArr = new int[2];
-                        int[] iArr2 = new int[2];
-                        viewGroup.getLocationOnScreen(iArr);
-                        view.getLocationOnScreen(iArr2);
-                        viewGroup.removeView(pfdVar);
-                        pfdVar.setTranslationX(iArr[0] - iArr2[0]);
-                        pfdVar.setTranslationY(iArr[1] - iArr2[1]);
-                        view.addView(pfdVar, new ViewGroup.LayoutParams(-1, -1));
-                        viewGroup = view;
+            o = p0c.I.o();
+        }
+        if (z) {
+            iArr = b;
+        } else {
+            iArr = a;
+        }
+        try {
+            int b2 = b(k0cVar, z);
+            if (o) {
+                i = -16777216;
+            } else {
+                i = -1;
+            }
+            int s = p0c.s(i, b2);
+            int u0 = p0c.u0(iArr[1], k0cVar);
+            int u02 = p0c.u0(iArr[2], k0cVar);
+            int u03 = p0c.u0(iArr[3], k0cVar);
+            int u04 = p0c.u0(iArr[4], k0cVar);
+            int u05 = p0c.u0(p0c.xi, k0cVar);
+            int u06 = p0c.u0(p0c.Bi, k0cVar);
+            int s2 = p0c.s(s, p0c.p1(0.1f, u04));
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("bg_color", c(s, s));
+            jSONObject.put("text_color", c(u0, s));
+            jSONObject.put("hint_color", c(u02, s));
+            jSONObject.put("link_color", c(u03, s));
+            jSONObject.put("button_color", c(u05, s));
+            jSONObject.put("button_text_color", c(u06, u05));
+            jSONObject.put("secondary_bg_color", c(s2, s));
+            jSONObject.put("accent_text_color", c(u04, s));
+            jSONObject.put("subtitle_text_color", c(u02, s));
+            jSONObject.put("destructive_text_color", c(p0c.u0(p0c.j7, k0cVar), s));
+            jSONObject.put("section_bg_color", c(s, s));
+            jSONObject.put("section_header_text_color", c(u04, s));
+            jSONObject.put("section_separator_color", c(p0c.p1(0.12f, u0), s));
+            jSONObject.put("header_bg_color", c(s2, s));
+            jSONObject.put("bottom_bar_bg_color", c(s2, s));
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("text", c(u04, s));
+            JSONObject jSONObject3 = new JSONObject();
+            if (!o) {
+                obj = "light";
+            } else {
+                obj = "dark";
+            }
+            jSONObject3.put("colorScheme", obj);
+            jSONObject3.put("params", jSONObject);
+            jSONObject3.put("button", jSONObject2);
+            jSONObject3.put("text", f());
+            return jSONObject3.toString();
+        } catch (Exception e) {
+            zf4.g(e, true);
+            StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
+            if (o) {
+                str = "dark";
+            }
+            return o40.l(sb, str, "\"}");
+        }
+    }
+
+    public static int b(k0c k0cVar, boolean z) {
+        int i;
+        int i2;
+        int i3;
+        if (z) {
+            i = b[0];
+        } else {
+            i = a[0];
+        }
+        int u0 = p0c.u0(i, k0cVar);
+        if (z) {
+            int[] iArr = c;
+            int i4 = iArr[0];
+            if (k0cVar != null) {
+                i2 = k0cVar.j(i4);
+            } else {
+                i2 = p0c.dm.get(i4);
+            }
+            if (i2 != 0) {
+                int red = Color.red(u0);
+                int green = Color.green(u0);
+                int blue = Color.blue(u0);
+                int i5 = 1;
+                for (int i6 : iArr) {
+                    if (k0cVar != null) {
+                        i3 = k0cVar.j(i6);
+                    } else {
+                        i3 = p0c.dm.get(i6);
+                    }
+                    if (i3 != 0) {
+                        int red2 = Color.red(i3) + red;
+                        int green2 = Color.green(i3) + green;
+                        i5++;
+                        blue = Color.blue(i3) + blue;
+                        green = green2;
+                        red = red2;
                     }
                 }
+                return Color.argb(Color.alpha(u0), red / i5, green / i5, blue / i5);
             }
         }
-        this.g.run();
-        cm.g3(new mad(this, viewGroup, (byte) 14), 650L);
+        return u0;
     }
 
-    public final void c(float f, float f2, float f3) {
-        float M = cm.M(60.0f);
-        pfd pfdVar = this.h;
-        float f4 = M / 2.0f;
-        add addVar = this.i;
-        addVar.setTranslationX((f - pfdVar.getLeft()) - f4);
-        addVar.setTranslationY((f2 - pfdVar.getTop()) - f4);
-        float f5 = f3 / M;
-        addVar.setScaleX(f5);
-        addVar.setScaleY(f5);
+    public static String c(int i, int i2) {
+        int s = p0c.s(i2, i);
+        return String.format(Locale.US, "#%02x%02x%02x", Integer.valueOf(Color.red(s)), Integer.valueOf(Color.green(s)), Integer.valueOf(Color.blue(s)));
     }
 
-    public final RectF d(add addVar) {
-        d42 d42Var = this.a;
-        ViewGroup viewGroup = this.b;
-        if (d42Var == null) {
-            return a(addVar, viewGroup);
+    public static String d(boolean z) {
+        String str;
+        StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
+        if (z) {
+            str = "dark";
+        } else {
+            str = "light";
         }
-        ViewGroup viewGroup2 = (ViewGroup) addVar.getRootView();
-        RectF a = a(addVar, viewGroup2);
-        int[] iArr = new int[2];
-        viewGroup2.getLocationOnScreen(iArr);
-        a.offset(iArr[0], iArr[1]);
-        viewGroup.getLocationOnScreen(iArr);
-        a.offset(-iArr[0], -iArr[1]);
-        return a;
+        return o40.l(sb, str, "\"}");
     }
 
-    public final void e() {
-        RectF rectF = this.n;
-        ViewGroup viewGroup = this.b;
-        d42 d42Var = this.a;
-        add addVar = this.d;
-        if (d42Var == null) {
-            f(addVar, this.c, viewGroup, rectF);
-        } else if (addVar.isAttachedToWindow() && addVar.getRootView() == viewGroup.getRootView()) {
-            rectF.set(a(addVar, viewGroup));
-            rectF.offset(0.0f, -d42Var.H1);
+    public static int e(k0c k0cVar, boolean z) {
+        int i;
+        int[] iArr;
+        int[] iArr2;
+        int i2;
+        int i3 = 0;
+        if (k0cVar == null ? p0c.I.o() : k0cVar.a()) {
+            i = 1;
+        } else {
+            i = 0;
         }
+        if (z) {
+            iArr = b;
+        } else {
+            iArr = a;
+        }
+        for (int i4 : iArr) {
+            i = (i * 31) + p0c.u0(i4, k0cVar);
+        }
+        if (z) {
+            for (int i5 : c) {
+                int i6 = i * 31;
+                if (k0cVar != null) {
+                    i2 = k0cVar.j(i5);
+                } else {
+                    i2 = p0c.dm.get(i5);
+                }
+                i = i6 + i2;
+            }
+        }
+        int u0 = (((p0c.u0(p0c.j7, k0cVar) + ((p0c.u0(p0c.Bi, k0cVar) + ((p0c.u0(p0c.xi, k0cVar) + (i * 31)) * 31)) * 31)) * 31) + hqa.T0) * 31;
+        TextPaint textPaint = p0c.i2;
+        if (textPaint != null) {
+            i3 = Float.floatToIntBits(textPaint.getTextSize());
+        }
+        return hx9.k0() + ((u0 + i3) * 31);
+    }
+
+    public static JSONObject f() {
+        JSONObject jSONObject = new JSONObject();
+        jSONObject.put("fontSize", hqa.T0);
+        TextPaint textPaint = p0c.i2;
+        if (textPaint != null && textPaint.getTextSize() > 0.0f) {
+            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+            jSONObject.put("lineHeight", Math.round(Math.max(1.0f, Math.min(3.0f, ((fontMetrics.descent - fontMetrics.ascent) + fontMetrics.leading) / textPaint.getTextSize())) * 100.0f) / 100.0d);
+        }
+        int round = Math.round(hx9.k0() / bm.p);
+        jSONObject.put("padding", "8px " + round + "px");
+        return jSONObject;
     }
 }

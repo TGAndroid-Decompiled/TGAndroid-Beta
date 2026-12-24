@@ -1,46 +1,44 @@
 package defpackage;
+public final class buc {
+    public static final buc d = new buc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.UserInfoActivity;
-public final class buc implements yvc {
-    public final byte a;
-    public final UserInfoActivity b;
-
-    public buc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    static {
+        String str = spc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.N = (TL_account.TL_birthday) obj;
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.k3.O(true);
-                }
-                userInfoActivity.m0(true);
-                return;
-            default:
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                if (userInfoActivity.O != chat) {
-                    userInfoActivity.O = chat;
-                    if (chat != null) {
-                        xv2.v(null, 2131751192, d51.b0(userInfoActivity), 2131623990, 36);
-                    }
-                    userInfoActivity.m0(true);
-                    za zaVar2 = userInfoActivity.y;
-                    if (zaVar2 != null) {
-                        zaVar2.k3.O(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public buc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof buc) {
+            buc bucVar = (buc) obj;
+            if (this.a == bucVar.a && this.b == bucVar.b && this.c == bucVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
+    }
+
+    public buc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

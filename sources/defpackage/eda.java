@@ -1,142 +1,100 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-public final class eda extends View {
-    public dda a;
-    public final hn b;
-    public final hn0 c;
-    public vk9 d;
-    public boolean e;
-    private final Path f;
-    public final RectF h;
-    public final RectF n;
-    public boolean r;
-    public final fda s;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class eda extends FrameLayout {
+    public final int a;
+    public final ad0 b;
+    public final mf0 c;
+    public final TextView d;
+    public ViewPropertyAnimator e;
 
-    public eda(fda fdaVar, Context context) {
-        super(context);
-        this.s = fdaVar;
-        this.b = new hn(this, 0L, 260L, i83.h);
-        this.f = new Path();
-        this.h = new RectF();
-        this.n = new RectF();
-        nkf.a(this);
-        jn0 jn0Var = fdaVar.w;
-        if (jn0Var != null) {
-            hn0 c = jn0Var.c(this, null, false);
-            c.q(fdaVar.x);
-            c.v(cm.M(5.0f));
-            c.s = false;
-            fn0 fn0Var = c.m0;
-            if (fn0Var != null) {
-                fn0Var.g(false);
-            }
-            wz8.s(c, cm.M(6.0f), 4.0f);
-            this.c = c;
-        }
+    public eda(Activity activity, int i) {
+        super(activity);
+        this.a = i;
+        this.b = new ad0((k0c) null);
+        mf0 mf0Var = new mf0(activity);
+        this.c = mf0Var;
+        mf0Var.setRoundRadius(bm.M(15.0f));
+        addView(mf0Var, n6f.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-1);
+        textView.setTypeface(bm.o());
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, n6f.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 12.0f);
+        textView2.setTextColor(p0c.p1(0.85f, -1));
+        addView(textView2, n6f.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
+        textView2.setText(bm.J2(wi6.M0(2131748476, null), false, bm.M(2.6666667f), bm.M(0.33f), 1.0f, 2131232255));
+        set(null);
     }
 
     public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
+        ViewPropertyAnimator viewPropertyAnimator = this.e;
+        if (viewPropertyAnimator != null) {
+            viewPropertyAnimator.cancel();
+            this.e = null;
+        }
+        float f = 0.0f;
+        int i = 0;
+        if (z2) {
+            setVisibility(0);
+            ViewPropertyAnimator animate = animate();
+            if (z) {
+                f = 1.0f;
+            }
+            ViewPropertyAnimator duration = animate.alpha(f).setInterpolator(a73.h).withEndAction(new n68((byte) 11, this, z)).setDuration(320L);
+            this.e = duration;
+            duration.start();
             return;
         }
-        this.e = z;
-        dda ddaVar = this.a;
-        if (ddaVar != null) {
-            ddaVar.o = z;
-            hn hnVar = this.b;
-            if (z2) {
-                ddaVar.h = ddaVar.M;
-                ddaVar.f = ddaVar.N;
-                ddaVar.g = ddaVar.O;
-                hnVar.e(true, 0.0f);
-            } else {
-                hnVar.e(true, 1.0f);
-            }
-            invalidate();
+        if (!z) {
+            i = 8;
         }
+        setVisibility(i);
+        if (z) {
+            f = 1.0f;
+        }
+        setAlpha(f);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (!this.r) {
-            dda ddaVar = this.a;
-            if (ddaVar != null) {
-                ddaVar.a();
-            }
-            this.r = true;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.r) {
-            dda ddaVar = this.a;
-            if (ddaVar != null) {
-                ddaVar.b();
-            }
-            this.r = false;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        fda fdaVar = this.s;
-        Paint paint = fdaVar.y;
-        int width = (getWidth() - this.a.z) / 2;
-        int height = getHeight();
-        dda ddaVar = this.a;
-        int i2 = ddaVar.A;
-        int i3 = (height - i2) / 2;
-        hn0 hn0Var = this.c;
-        if (hn0Var != null) {
-            Rect rect = cm.Q;
-            rect.set(width, i3, ddaVar.z + width, i2 + i3);
-            RectF rectF = this.n;
-            rectF.set(rect);
-            RectF rectF2 = this.h;
-            if (!rectF.equals(rectF2)) {
-                rectF2.set(rectF);
-                wk9.h(rectF2, rectF, this.f);
-            }
-            rect.inset(-cm.M(4.0f), -cm.M(4.0f));
-            rect.right = cm.M(1.0f) + rect.right;
-            hn0Var.setBounds(rect);
-            canvas.save();
-            canvas.clipPath(this.f);
-            hn0Var.draw(canvas);
-            f6c f6cVar = fdaVar.c;
-            if (f6cVar == null ? j6c.I.o() : f6cVar.a()) {
-                i = 687865855;
-            } else {
-                i = -1;
-            }
-            paint.setColor(i);
-            canvas.drawPath(this.f, paint);
-            canvas.restore();
-        }
-        this.a.d(canvas, width, i3, this.b.e(false, 1.0f), 1.0f, false, false, 0.0f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int M2 = cm.M(8.67f);
-        dda ddaVar = this.a;
-        if (ddaVar != null) {
-            M = ddaVar.z;
+    public void set(TLRPC.InputPeer inputPeer) {
+        long m;
+        String str;
+        int i = this.a;
+        if (inputPeer == null) {
+            m = znc.h(i).e();
         } else {
-            M = cm.M(44.33f);
+            m = qi3.m(inputPeer);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M2 + M, 1073741824), i2);
+        int i2 = (m > 0L ? 1 : (m == 0L ? 0 : -1));
+        TextView textView = this.d;
+        mf0 mf0Var = this.c;
+        ad0 ad0Var = this.b;
+        if (i2 >= 0) {
+            TLRPC.User Z1 = pk7.u1(i).Z1(Long.valueOf(m));
+            ad0Var.q(Z1);
+            mf0Var.g(Z1, ad0Var);
+            textView.setText(moc.r(Z1));
+            return;
+        }
+        TLRPC.Chat M0 = pk7.u1(i).M0(Long.valueOf(-m));
+        ad0Var.p(M0);
+        mf0Var.g(M0, ad0Var);
+        if (M0 == null) {
+            str = "";
+        } else {
+            str = M0.title;
+        }
+        textView.setText(str);
     }
 }

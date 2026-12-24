@@ -1,36 +1,18 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.SystemClock;
 public abstract class gud {
-    public static final int a = 0;
+    public static final std a;
 
     static {
-        gud.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+        std stdVar;
+        try {
+            SystemClock.elapsedRealtimeNanos();
+            stdVar = new std((byte) 0);
+        } catch (Throwable unused) {
+            SystemClock.elapsedRealtime();
+            stdVar = new std((byte) 1);
         }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(le9.l(dataAvail, "Parcel data not fully consumed, unread size: "));
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+        a = stdVar;
     }
 }

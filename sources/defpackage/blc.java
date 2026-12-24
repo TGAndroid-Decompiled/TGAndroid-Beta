@@ -1,10 +1,56 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class blc extends TL_wallet.walletTransaction {
-    public final TL_wallet.walletTransaction a;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class blc extends MetricAffectingSpan {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final gzb e;
 
-    public blc(TL_wallet.walletTransaction wallettransaction) {
-        this.a = wallettransaction;
+    public blc(CharSequence charSequence, int i, int i2, byte b, gzb gzbVar) {
+        this.a = charSequence;
+        this.b = i;
+        this.c = i2;
+        this.d = b;
+        this.e = gzbVar;
+    }
+
+    public final void a() {
+        bm.g(this.a.subSequence(this.b, this.c).toString());
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(bm.M(hqa.T0 - 1));
+        byte b = this.d;
+        if (b == 2) {
+            textPaint.setColor(-1);
+        } else if (b == 1) {
+            textPaint.setColor(p0c.v0(null, p0c.Qc, false));
+        } else {
+            textPaint.setColor(p0c.v0(null, p0c.Pc, false));
+        }
+        gzb gzbVar = this.e;
+        if (gzbVar != null) {
+            gzbVar.a(textPaint);
+            return;
+        }
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(bm.M(hqa.T0 - 1));
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        gzb gzbVar = this.e;
+        if (gzbVar != null) {
+            gzbVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+        }
     }
 }

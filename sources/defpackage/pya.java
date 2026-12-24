@@ -1,18 +1,74 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class pya extends tva {
-    public final e T2;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.View;
+public abstract class pya extends oya {
+    public Activity U;
+    public final Rect V;
+    public int W;
+    public boolean a0;
 
-    public pya(Context context, String str, String str2, f6c f6cVar, e eVar) {
-        super(context, null, str, false, str2, false, f6cVar);
-        this.T2 = eVar;
+    public pya(Context context, Activity activity) {
+        super(context, null);
+        this.V = new Rect();
+        setActivity(activity);
     }
 
     @Override
-    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        cm.g3(new e59(this.T2, cu6Var, i, (byte) 12), 100L);
+    public int J() {
+        View rootView = getRootView();
+        Rect rect = this.V;
+        getWindowVisibleDisplayFrame(rect);
+        int i = 0;
+        if (this.a0) {
+            int height = rootView.getHeight();
+            if (rect.top != 0) {
+                i = bm.m;
+            }
+            return ((height - i) - bm.s1(rootView)) - (rect.bottom - rect.top);
+        }
+        int height2 = (this.U.getWindow().getDecorView().getHeight() - bm.s1(rootView)) - rootView.getBottom();
+        if (height2 <= Math.max(bm.M(10.0f), bm.m)) {
+            return 0;
+        }
+        return height2;
+    }
+
+    @Override
+    public void K() {
+        boolean z;
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.W = J();
+        Point point = bm.q;
+        if (point.x > point.y) {
+            z = true;
+        } else {
+            z = false;
+        }
+        post(new n68((byte) 14, this, z));
+    }
+
+    @Override
+    public int getKeyboardHeight() {
+        return this.W;
+    }
+
+    @Override
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        K();
+    }
+
+    public void setActivity(Activity activity) {
+        this.U = activity;
+    }
+
+    public void setWithoutWindow(boolean z) {
+        this.a0 = z;
     }
 }

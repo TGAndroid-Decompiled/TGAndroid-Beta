@@ -1,17 +1,20 @@
 package defpackage;
-public final class tae implements j58 {
-    public static final tae a = new Object();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import android.net.Uri;
+public abstract class tae {
+    public static Uri a(Uri uri) {
+        if (uri.isHierarchical() && uri.getQueryParameter("CMCD") != null) {
+            Uri.Builder buildUpon = uri.buildUpon();
+            buildUpon.clearQuery();
+            for (String str : uri.getQueryParameterNames()) {
+                if (!str.equals("CMCD")) {
+                    for (String str2 : uri.getQueryParameters(str)) {
+                        buildUpon.appendQueryParameter(str, str2);
+                    }
+                }
+            }
+            return buildUpon.build();
         }
-        throw new ClassCastException();
+        return uri;
     }
 }

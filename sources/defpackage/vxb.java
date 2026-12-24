@@ -1,101 +1,60 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
-public final class vxb extends ActionMode {
-    public final Context a;
-    public final i9 b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class vxb extends wxb {
+    public Drawable E;
+    public int F;
+    public boolean G;
+    public final k0c x;
+    public ColorDrawable y;
 
-    public vxb(Context context, i9 i9Var) {
-        this.a = context;
-        this.b = i9Var;
+    public vxb(Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        this.x = k0cVar;
+    }
+
+    public void setBackground(boolean z) {
+        int i;
+        Context context = getContext();
+        if (z) {
+            i = 2131231238;
+        } else {
+            i = 2131231237;
+        }
+        int i2 = p0c.V6;
+        k0c k0cVar = this.x;
+        Drawable W0 = p0c.W0(context, i, p0c.u0(i2, k0cVar));
+        ColorDrawable colorDrawable = new ColorDrawable(p0c.u0(p0c.U6, k0cVar));
+        this.y = colorDrawable;
+        this.E = W0;
+        jp2 jp2Var = new jp2(colorDrawable, W0, 0, 0);
+        jp2Var.x = true;
+        setBackground(jp2Var);
     }
 
     @Override
-    public final void finish() {
-        this.b.b();
-    }
-
-    @Override
-    public final View getCustomView() {
-        return this.b.c();
-    }
-
-    @Override
-    public final Menu getMenu() {
-        return new bf7(this.a, this.b.d());
-    }
-
-    @Override
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override
-    public final void setTitle(int i) {
-        this.b.o(i);
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            ColorDrawable colorDrawable = this.y;
+            k0c k0cVar = this.x;
+            if (colorDrawable != null) {
+                colorDrawable.setColor(p0c.u0(p0c.U6, k0cVar));
+            }
+            if (this.E != null) {
+                int u0 = p0c.u0(p0c.V6, k0cVar);
+                if (u0 != this.F || !this.G) {
+                    this.F = u0;
+                    this.G = true;
+                    this.E.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+                }
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

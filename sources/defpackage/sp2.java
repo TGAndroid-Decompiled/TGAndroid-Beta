@@ -1,177 +1,251 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.text.TextUtils;
-import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.app.ActivityManager;
+import android.content.Context;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Debug;
+import android.util.Log;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Scanner;
 public abstract class sp2 {
-    public static final Pattern a = Pattern.compile("^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
-    public static final Pattern b = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
-    public static final Pattern c = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d*\\.?\\d*?)\\)$");
-    public static final HashMap d;
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+    public static final int[] b = {96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350};
+    public static final int[] c = {0, 1, 2, 3, 4, 5, 6, 8, -1, -1, -1, 7, 8, -1, 8, -1};
 
-    static {
-        HashMap hashMap = new HashMap();
-        d = hashMap;
-        fr1.p(-984833, hashMap, "aliceblue", -332841, "antiquewhite");
-        hashMap.put("aqua", -16711681);
-        hashMap.put("aquamarine", -8388652);
-        fr1.p(-983041, hashMap, "azure", -657956, "beige");
-        fr1.p(-6972, hashMap, "bisque", -16777216, "black");
-        fr1.p(-5171, hashMap, "blanchedalmond", -16776961, "blue");
-        fr1.p(-7722014, hashMap, "blueviolet", -5952982, "brown");
-        fr1.p(-2180985, hashMap, "burlywood", -10510688, "cadetblue");
-        fr1.p(-8388864, hashMap, "chartreuse", -2987746, "chocolate");
-        fr1.p(-32944, hashMap, "coral", -10185235, "cornflowerblue");
-        fr1.p(-1828, hashMap, "cornsilk", -2354116, "crimson");
-        hashMap.put("cyan", -16711681);
-        hashMap.put("darkblue", -16777077);
-        fr1.p(-16741493, hashMap, "darkcyan", -4684277, "darkgoldenrod");
-        hashMap.put("darkgray", -5658199);
-        hashMap.put("darkgreen", -16751616);
-        hashMap.put("darkgrey", -5658199);
-        hashMap.put("darkkhaki", -4343957);
-        fr1.p(-7667573, hashMap, "darkmagenta", -11179217, "darkolivegreen");
-        fr1.p(-29696, hashMap, "darkorange", -6737204, "darkorchid");
-        fr1.p(-7667712, hashMap, "darkred", -1468806, "darksalmon");
-        fr1.p(-7357297, hashMap, "darkseagreen", -12042869, "darkslateblue");
-        hashMap.put("darkslategray", -13676721);
-        hashMap.put("darkslategrey", -13676721);
-        hashMap.put("darkturquoise", -16724271);
-        hashMap.put("darkviolet", -7077677);
-        fr1.p(-60269, hashMap, "deeppink", -16728065, "deepskyblue");
-        hashMap.put("dimgray", -9868951);
-        hashMap.put("dimgrey", -9868951);
-        hashMap.put("dodgerblue", -14774017);
-        hashMap.put("firebrick", -5103070);
-        fr1.p(-1296, hashMap, "floralwhite", -14513374, "forestgreen");
-        hashMap.put("fuchsia", -65281);
-        hashMap.put("gainsboro", -2302756);
-        fr1.p(-460545, hashMap, "ghostwhite", -10496, "gold");
-        hashMap.put("goldenrod", -2448096);
-        hashMap.put("gray", -8355712);
-        fr1.p(-16744448, hashMap, "green", -5374161, "greenyellow");
-        hashMap.put("grey", -8355712);
-        hashMap.put("honeydew", -983056);
-        fr1.p(-38476, hashMap, "hotpink", -3318692, "indianred");
-        fr1.p(-11861886, hashMap, "indigo", -16, "ivory");
-        fr1.p(-989556, hashMap, "khaki", -1644806, "lavender");
-        fr1.p(-3851, hashMap, "lavenderblush", -8586240, "lawngreen");
-        fr1.p(-1331, hashMap, "lemonchiffon", -5383962, "lightblue");
-        fr1.p(-1015680, hashMap, "lightcoral", -2031617, "lightcyan");
-        hashMap.put("lightgoldenrodyellow", -329006);
-        hashMap.put("lightgray", -2894893);
-        hashMap.put("lightgreen", -7278960);
-        hashMap.put("lightgrey", -2894893);
-        fr1.p(-18751, hashMap, "lightpink", -24454, "lightsalmon");
-        fr1.p(-14634326, hashMap, "lightseagreen", -7876870, "lightskyblue");
-        hashMap.put("lightslategray", -8943463);
-        hashMap.put("lightslategrey", -8943463);
-        hashMap.put("lightsteelblue", -5192482);
-        hashMap.put("lightyellow", -32);
-        fr1.p(-16711936, hashMap, "lime", -13447886, "limegreen");
-        hashMap.put("linen", -331546);
-        hashMap.put("magenta", -65281);
-        fr1.p(-8388608, hashMap, "maroon", -10039894, "mediumaquamarine");
-        fr1.p(-16777011, hashMap, "mediumblue", -4565549, "mediumorchid");
-        fr1.p(-7114533, hashMap, "mediumpurple", -12799119, "mediumseagreen");
-        fr1.p(-8689426, hashMap, "mediumslateblue", -16713062, "mediumspringgreen");
-        fr1.p(-12004916, hashMap, "mediumturquoise", -3730043, "mediumvioletred");
-        fr1.p(-15132304, hashMap, "midnightblue", -655366, "mintcream");
-        fr1.p(-6943, hashMap, "mistyrose", -6987, "moccasin");
-        fr1.p(-8531, hashMap, "navajowhite", -16777088, "navy");
-        fr1.p(-133658, hashMap, "oldlace", -8355840, "olive");
-        fr1.p(-9728477, hashMap, "olivedrab", -23296, "orange");
-        fr1.p(-47872, hashMap, "orangered", -2461482, "orchid");
-        fr1.p(-1120086, hashMap, "palegoldenrod", -6751336, "palegreen");
-        fr1.p(-5247250, hashMap, "paleturquoise", -2396013, "palevioletred");
-        fr1.p(-4139, hashMap, "papayawhip", -9543, "peachpuff");
-        fr1.p(-3308225, hashMap, "peru", -16181, "pink");
-        fr1.p(-2252579, hashMap, "plum", -5185306, "powderblue");
-        fr1.p(-8388480, hashMap, "purple", -10079335, "rebeccapurple");
-        fr1.p(-65536, hashMap, "red", -4419697, "rosybrown");
-        fr1.p(-12490271, hashMap, "royalblue", -7650029, "saddlebrown");
-        fr1.p(-360334, hashMap, "salmon", -744352, "sandybrown");
-        fr1.p(-13726889, hashMap, "seagreen", -2578, "seashell");
-        fr1.p(-6270419, hashMap, "sienna", -4144960, "silver");
-        fr1.p(-7876885, hashMap, "skyblue", -9807155, "slateblue");
-        hashMap.put("slategray", -9404272);
-        hashMap.put("slategrey", -9404272);
-        hashMap.put("snow", -1286);
-        hashMap.put("springgreen", -16711809);
-        fr1.p(-12156236, hashMap, "steelblue", -2968436, "tan");
-        fr1.p(-16744320, hashMap, "teal", -2572328, "thistle");
-        fr1.p(-40121, hashMap, "tomato", 0, "transparent");
-        fr1.p(-12525360, hashMap, "turquoise", -1146130, "violet");
-        fr1.p(-663885, hashMap, "wheat", -1, "white");
-        fr1.p(-657931, hashMap, "whitesmoke", -256, "yellow");
-        hashMap.put("yellowgreen", -6632142);
+    public static synchronized long a(Context context) {
+        long j;
+        synchronized (sp2.class) {
+            ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+            ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo);
+            j = memoryInfo.totalMem;
+        }
+        return j;
     }
 
-    public static int a(String str, boolean z) {
-        Pattern pattern;
-        int parseInt;
-        nif.f(!TextUtils.isEmpty(str));
-        String replace = str.replace(" ", "");
-        if (replace.charAt(0) == '#') {
-            int parseLong = (int) Long.parseLong(replace.substring(1), 16);
-            if (replace.length() == 7) {
-                return parseLong | (-16777216);
+    public static void b(Closeable closeable, String str) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException e) {
+                Log.e("FirebaseCrashlytics", str, e);
             }
-            if (replace.length() == 9) {
-                return ((parseLong & 255) << 24) | (parseLong >>> 8);
-            }
-            ce8.d();
-            return 0;
         }
-        if (replace.startsWith("rgba")) {
-            if (z) {
-                pattern = c;
-            } else {
-                pattern = b;
+    }
+
+    public static boolean c(Context context, String str, boolean z) {
+        Resources resources;
+        if (context != null && (resources = context.getResources()) != null) {
+            int e = e(context, str, "bool");
+            if (e > 0) {
+                return resources.getBoolean(e);
             }
-            Matcher matcher = pattern.matcher(replace);
-            if (matcher.matches()) {
-                if (z) {
-                    String group = matcher.group(4);
-                    group.getClass();
-                    parseInt = (int) (Float.parseFloat(group) * 255.0f);
-                } else {
-                    String group2 = matcher.group(4);
-                    group2.getClass();
-                    parseInt = Integer.parseInt(group2, 10);
+            int e2 = e(context, str, "string");
+            if (e2 > 0) {
+                return Boolean.parseBoolean(context.getString(e2));
+            }
+        }
+        return z;
+    }
+
+    public static int d() {
+        boolean h = h();
+        ?? r0 = h;
+        if (i()) {
+            r0 = (h ? 1 : 0) | true;
+        }
+        if (!Debug.isDebuggerConnected() && !Debug.waitingForDebugger()) {
+            return r0;
+        }
+        return r0 | 4;
+    }
+
+    public static int e(Context context, String str, String str2) {
+        String packageName;
+        Resources resources = context.getResources();
+        int i = context.getApplicationContext().getApplicationInfo().icon;
+        if (i > 0) {
+            try {
+                packageName = context.getResources().getResourcePackageName(i);
+                if ("android".equals(packageName)) {
+                    packageName = context.getPackageName();
                 }
-                String group3 = matcher.group(1);
-                group3.getClass();
-                int parseInt2 = Integer.parseInt(group3, 10);
-                String group4 = matcher.group(2);
-                group4.getClass();
-                int parseInt3 = Integer.parseInt(group4, 10);
-                String group5 = matcher.group(3);
-                group5.getClass();
-                return Color.argb(parseInt, parseInt2, parseInt3, Integer.parseInt(group5, 10));
-            }
-        } else if (replace.startsWith("rgb")) {
-            Matcher matcher2 = a.matcher(replace);
-            if (matcher2.matches()) {
-                String group6 = matcher2.group(1);
-                group6.getClass();
-                int parseInt4 = Integer.parseInt(group6, 10);
-                String group7 = matcher2.group(2);
-                group7.getClass();
-                int parseInt5 = Integer.parseInt(group7, 10);
-                String group8 = matcher2.group(3);
-                group8.getClass();
-                return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
+            } catch (Resources.NotFoundException unused) {
+                packageName = context.getPackageName();
             }
         } else {
-            Integer num = (Integer) d.get(vde.c(replace));
-            if (num != null) {
-                return num.intValue();
+            packageName = context.getPackageName();
+        }
+        return resources.getIdentifier(str, str2, packageName);
+    }
+
+    public static int f(jf1 jf1Var) {
+        int f = jf1Var.f(4);
+        if (f == 15) {
+            if (jf1Var.b() >= 24) {
+                return jf1Var.f(24);
+            }
+            throw p88.a("AAC header insufficient data", null);
+        } else if (f < 13) {
+            return b[f];
+        } else {
+            throw p88.a("AAC header wrong Sampling Frequency Index", null);
+        }
+    }
+
+    public static String g(byte[] bArr) {
+        char[] cArr = new char[bArr.length << 1];
+        for (int i = 0; i < bArr.length; i++) {
+            byte b2 = bArr[i];
+            int i2 = i << 1;
+            char[] cArr2 = a;
+            cArr[i2] = cArr2[(b2 & 255) >>> 4];
+            cArr[i2 + 1] = cArr2[b2 & 15];
+        }
+        return new String(cArr);
+    }
+
+    public static boolean h() {
+        if (!Build.PRODUCT.contains("sdk")) {
+            String str = Build.HARDWARE;
+            if (!str.contains("goldfish") && !str.contains("ranchu")) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public static boolean i() {
+        boolean h = h();
+        String str = Build.TAGS;
+        if ((!h && str != null && str.contains("test-keys")) || xr1.u("/system/app/Superuser.apk")) {
+            return true;
+        }
+        File file = new File("/system/xbin/su");
+        if (!h && file.exists()) {
+            return true;
+        }
+        return false;
+    }
+
+    public static h1 j(jf1 jf1Var, boolean z) {
+        int f = jf1Var.f(5);
+        if (f == 31) {
+            f = jf1Var.f(6) + 32;
+        }
+        int f2 = f(jf1Var);
+        int f3 = jf1Var.f(4);
+        String k = nu9.k(f, "mp4a.40.");
+        if (f == 5 || f == 29) {
+            f2 = f(jf1Var);
+            int f4 = jf1Var.f(5);
+            if (f4 == 31) {
+                f4 = jf1Var.f(6) + 32;
+            }
+            f = f4;
+            if (f == 22) {
+                f3 = jf1Var.f(4);
             }
         }
-        ce8.d();
-        return 0;
+        if (z) {
+            if (f != 1 && f != 2 && f != 3 && f != 4 && f != 6 && f != 7 && f != 17) {
+                switch (f) {
+                    case 19:
+                    case 20:
+                    case 21:
+                    case 22:
+                    case 23:
+                        break;
+                    default:
+                        throw p88.d("Unsupported audio object type: " + f);
+                }
+            }
+            if (jf1Var.e()) {
+                rtd.f("AacUtil", "Unexpected frameLengthFlag = 1");
+            }
+            if (jf1Var.e()) {
+                jf1Var.n(14);
+            }
+            boolean e = jf1Var.e();
+            if (f3 != 0) {
+                if (f == 6 || f == 20) {
+                    jf1Var.n(3);
+                }
+                if (e) {
+                    if (f == 22) {
+                        jf1Var.n(16);
+                    }
+                    if (f == 17 || f == 19 || f == 20 || f == 23) {
+                        jf1Var.n(3);
+                    }
+                    jf1Var.n(1);
+                }
+                switch (f) {
+                    case 17:
+                    case 19:
+                    case 20:
+                    case 21:
+                    case 22:
+                    case 23:
+                        int f5 = jf1Var.f(2);
+                        if (f5 == 2 || f5 == 3) {
+                            throw p88.d("Unsupported epConfig: " + f5);
+                        }
+                }
+            } else {
+                hed.b();
+                return null;
+            }
+        }
+        int i = c[f3];
+        if (i != -1) {
+            ?? obj = new Object();
+            obj.a = f2;
+            obj.b = i;
+            obj.c = k;
+            return obj;
+        }
+        throw p88.a(null, null);
+    }
+
+    public static String k(String str) {
+        byte[] bytes = str.getBytes();
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-1");
+            messageDigest.update(bytes);
+            return g(messageDigest.digest());
+        } catch (NoSuchAlgorithmException e) {
+            Log.e("FirebaseCrashlytics", "Could not create hashing algorithm: SHA-1, returning empty string.", e);
+            return "";
+        }
+    }
+
+    public static String l(FileInputStream fileInputStream) {
+        String str;
+        Scanner useDelimiter = new Scanner(fileInputStream).useDelimiter("\\A");
+        try {
+            if (useDelimiter.hasNext()) {
+                str = useDelimiter.next();
+            } else {
+                str = "";
+            }
+            useDelimiter.close();
+            return str;
+        } catch (Throwable th) {
+            if (useDelimiter != null) {
+                try {
+                    useDelimiter.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
+        }
     }
 }

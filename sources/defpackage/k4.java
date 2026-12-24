@@ -16,17 +16,17 @@ public final class k4 implements ValueAnimator.AnimatorUpdateListener {
         o4 o4Var = this.b;
         switch (b) {
             case 0:
-                o4Var.N = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o4Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 o4Var.invalidate();
-                o4Var.S = null;
+                o4Var.P = null;
                 return;
             case 1:
-                o4Var.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o4Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 o4Var.invalidate();
-                o4Var.T = null;
+                o4Var.Q = null;
                 return;
             default:
-                o4Var.d0.b(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                o4Var.a0.b(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 return;
         }
     }

@@ -1,14 +1,18 @@
 package defpackage;
 
-import android.view.View;
-public interface ux7 {
-    void k(int i, View view);
+import android.app.Notification;
+import android.app.RemoteInput;
+import android.os.Bundle;
+public abstract class ux7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
+    }
 
-    void m(View view, int i, int i2, int i3, int i4, int i5);
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
+    }
 
-    boolean n(View view, View view2, int i, int i2);
-
-    void q(View view, View view2, int i, int i2);
-
-    void r(View view, int i, int i2, int[] iArr, int i3);
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
+    }
 }

@@ -1,25 +1,17 @@
 package defpackage;
+public final class lje implements m08 {
+    public static final lje a = new Object();
 
-import android.content.Context;
-public final class lje extends b63 {
-    public final ts7 b;
-
-    public lje(ts7 ts7Var) {
-        super((byte) 4);
-        this.b = ts7Var;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
     }
 
     @Override
-    public final Object a(Object obj) {
-        s1e q51Var;
-        sx5 sx5Var = (sx5) obj;
-        Context b = this.b.b();
-        va5.b.getClass();
-        if (ob5.a(b) >= 204700000) {
-            q51Var = new q9d(b, sx5Var);
-        } else {
-            q51Var = new q51(b, sx5Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return new k2f(sx5Var, q51Var, mvf.c());
+        throw new ClassCastException();
     }
 }

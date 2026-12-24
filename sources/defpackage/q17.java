@@ -1,137 +1,180 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class q17 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final long d;
-    public final Object e;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class q17 extends j37 {
+    public final String f;
+    public final MediaRouter2.RoutingController g;
+    public final Messenger h;
+    public final Messenger i;
+    public final Handler k;
+    public o27 o;
+    public final u17 p;
+    public final SparseArray j = new SparseArray();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final v86 m = new v86(this, (byte) 26);
+    public int n = -1;
 
-    public q17(l47 l47Var, long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages) {
-        this.a = (byte) 1;
-        this.b = l47Var;
-        this.c = j;
-        this.d = j2;
-        this.e = tL_channels_getMessages;
+    public q17(u17 u17Var, MediaRouter2.RoutingController routingController, String str) {
+        Messenger messenger;
+        this.p = u17Var;
+        this.g = routingController;
+        this.f = str;
+        Messenger n = u17.n(routingController);
+        this.h = n;
+        if (n == null) {
+            messenger = null;
+        } else {
+            messenger = new Messenger(new d1(this));
+        }
+        this.i = messenger;
+        this.k = new Handler(Looper.getMainLooper());
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        long j;
-        long j2;
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                l47 l47Var = (l47) obj2;
-                int[] iArr = (int[]) obj;
-                l47Var.getClass();
-                for (int i3 = 0; i3 < 9; i3++) {
-                    if (iArr[i3] < 0) {
-                        iArr[i3] = 0;
-                    }
-                }
-                boolean z = tLObject instanceof Vector;
-                long j3 = this.c;
-                long j4 = this.d;
-                if (z) {
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    int i4 = 0;
-                    while (i4 < size) {
-                        TLRPC.TL_messages_searchCounter tL_messages_searchCounter = (TLRPC.TL_messages_searchCounter) vector.objects.get(i4);
-                        TLRPC.MessagesFilter messagesFilter = tL_messages_searchCounter.filter;
-                        if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotoVideo) {
-                            i2 = 0;
-                        } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterDocument) {
-                            i2 = 1;
-                        } else {
-                            if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterRoundVoice) {
-                                i = 2;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterUrl) {
-                                i = 3;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterMusic) {
-                                i = 4;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterGif) {
-                                i = 5;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotos) {
-                                i = 6;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterVideo) {
-                                i = 7;
-                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
-                                i = 8;
-                            } else {
-                                j = j3;
-                                j2 = j4;
-                                i4++;
-                                j3 = j;
-                                j4 = j2;
-                            }
-                            i2 = i;
-                        }
-                        int i5 = tL_messages_searchCounter.count;
-                        iArr[i2] = i5;
-                        long j5 = j3;
-                        long j6 = j4;
-                        l47Var.L1(i2, i5, j5, j6);
-                        j = j5;
-                        j2 = j6;
-                        i4++;
-                        j3 = j;
-                        j4 = j2;
-                    }
-                }
-                cm.f3(new p17(l47Var, j3, j4, iArr, (byte) 2));
+    public final void d() {
+        this.g.release();
+    }
+
+    @Override
+    public final void f(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        routingController.setVolume(i);
+        this.n = i;
+        Handler handler = this.k;
+        v86 v86Var = this.m;
+        handler.removeCallbacks(v86Var);
+        handler.postDelayed(v86Var, 1000L);
+    }
+
+    @Override
+    public final void i(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        int i2 = this.n;
+        if (i2 < 0) {
+            i2 = routingController.getVolume();
+        }
+        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
+        this.n = max;
+        this.g.setVolume(max);
+        Handler handler = this.k;
+        v86 v86Var = this.m;
+        handler.removeCallbacks(v86Var);
+        handler.postDelayed(v86Var, 1000L);
+    }
+
+    @Override
+    public final void m(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
                 return;
-            case 1:
-                l47 l47Var2 = (l47) obj2;
-                TLRPC.TL_channels_getMessages tL_channels_getMessages = (TLRPC.TL_channels_getMessages) obj;
-                long j7 = this.d;
-                if (tL_error == null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    l47.O1(messages_messages.messages);
-                    if (!messages_messages.messages.isEmpty()) {
-                        l47Var2.getMessagesController().M0(Long.valueOf(this.c));
-                        py5.T(messages_messages.messages);
-                        l47Var2.m(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
-                        l47Var2.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
-                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
-                        if (!arrayList.isEmpty()) {
-                            l47Var2.getMessagesStorage().a.b(new xn6(l47Var2, arrayList, j7, (byte) 3));
-                            return;
-                        }
-                        return;
-                    }
-                }
-                l47Var2.getMessagesStorage().i2(j7, tL_channels_getMessages.id, false, -1, 0, false, null);
+            } else {
+                this.g.selectRoute(o);
                 return;
-            case 2:
-                pcb pcbVar = (pcb) obj2;
-                yvc yvcVar = (yvc) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    ep7.s1(pcbVar.a).Z3((TLRPC.Updates) tLObject, false);
-                }
-                cm.f3(new de5(pcbVar, yvcVar, tL_error, tLObject, this.c, this.d));
+            }
+        }
+        Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
+    }
+
+    @Override
+    public final void n(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
                 return;
-            default:
-                cm.f3(new b45((khc) obj2, tLObject, (TLRPC.TL_forumTopic) obj, this.c, this.d, (byte) 1));
+            } else {
+                this.g.deselectRoute(o);
                 return;
+            }
+        }
+        Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
+    }
+
+    @Override
+    public final void o(List list) {
+        if (list != null && !list.isEmpty()) {
+            String str = (String) list.get(0);
+            u17 u17Var = this.p;
+            MediaRoute2Info o = u17Var.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
+                return;
+            }
+            u17Var.r.transferTo(o);
+            return;
+        }
+        Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
+    }
+
+    public final String p() {
+        o27 o27Var = this.o;
+        if (o27Var != null) {
+            return o27Var.d();
+        }
+        return this.g.getId();
+    }
+
+    public final void q(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 7;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
         }
     }
 
-    public q17(Object obj, Object obj2, long j, long j2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.d = j2;
+    public final void r(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 8;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
+        }
     }
 }

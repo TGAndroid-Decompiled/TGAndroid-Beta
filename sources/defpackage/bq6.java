@@ -1,18 +1,4 @@
 package defpackage;
-public enum bq6 implements u48 {
-    LOG_ENVIRONMENT_UNKNOWN(0),
-    LOG_ENVIRONMENT_AUTOPUSH(1),
-    LOG_ENVIRONMENT_STAGING(2),
-    LOG_ENVIRONMENT_PROD(3);
-    
-    public final byte a;
-
-    bq6(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
-    }
+public abstract class bq6 extends it2 {
+    public abstract Object h(fx5 fx5Var);
 }

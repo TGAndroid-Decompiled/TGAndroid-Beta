@@ -1,25 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class wc6 implements Runnable {
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.EditText;
+public final class wc6 extends EditText {
     public final byte a;
-    public final TLObject b;
-    public final int c;
 
-    public wc6(int i, TLObject tLObject) {
-        this.a = (byte) 2;
-        this.c = i;
-        this.b = tLObject;
+    public wc6(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wc6.run():void");
-    }
-
-    public wc6(TLObject tLObject, int i, byte b) {
-        this.a = b;
-        this.b = tLObject;
-        this.c = i;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

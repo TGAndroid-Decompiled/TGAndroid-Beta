@@ -1,35 +1,34 @@
 package defpackage;
-public final class cwb extends fwb {
-    public final fwb c;
-    public final Object[][] d;
-    public final fwb[] e;
-    public final fwb f;
 
-    public cwb(fwb fwbVar, Object[][] objArr, fwb[] fwbVarArr, fwb fwbVar2) {
-        this.c = fwbVar;
-        this.d = objArr;
-        this.e = fwbVarArr;
-        this.f = fwbVar2;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class cwb extends ReplacementSpan {
+    public float a;
+    public final String b;
+    public final int c;
+    public final Paint d;
+
+    public cwb(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
     @Override
-    public final Object c(l55 l55Var) {
-        Object c = this.c.c(l55Var);
-        if (c != null) {
-            int i = 0;
-            while (true) {
-                Object[][] objArr = this.d;
-                if (i >= objArr.length) {
-                    break;
-                }
-                for (Object obj : objArr[i]) {
-                    if (fwb.b(c, obj)) {
-                        return this.e[i].c(l55Var);
-                    }
-                }
-                i++;
-            }
-        }
-        return this.f.c(l55Var);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        paint.setColor(this.c);
+        float M = bm.M(19.0f) / 2.0f;
+        canvas.drawRoundRect(f, f2 - M, f + this.a + bm.M(11.33f), f2 + M, M, M, this.d);
+        canvas.drawText(this.b, bm.O(5.66f) + f, i5 - bm.M(6.0f), paint);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = bm.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

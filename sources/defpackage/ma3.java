@@ -1,157 +1,125 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.view.View;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.DataAutoDownloadActivity;
-import org.telegram.ui.Wallet.c;
-public final class ma3 implements View.OnClickListener {
-    public final byte a = 1;
-    public final int b;
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+public final class ma3 extends lsb implements ow4 {
+    public final byte a;
+    public Object b;
     public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
 
-    public ma3(f71 f71Var, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, boolean[] zArr, jz0 jz0Var, f71 f71Var2, nx0 nx0Var, int i) {
-        this.c = f71Var;
-        this.d = tL_messages_requestUrlAuth;
-        this.e = zArr;
-        this.f = jz0Var;
-        this.h = f71Var2;
-        this.n = nx0Var;
-        this.b = i;
+    public ma3(Object obj, nz2 nz2Var, byte b) {
+        super(2, nz2Var);
+        this.a = b;
+        this.c = obj;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final nz2 create(Object obj, nz2 nz2Var) {
         byte b = this.a;
-        JSONObject jSONObject = null;
-        int i = this.b;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                ((DataAutoDownloadActivity) obj6).v0((c3c) obj5, (c3c[]) obj4, this.b, (my6[]) obj3, (f3c[]) obj2, (AnimatorSet[]) obj, view);
-                return;
+                ma3 ma3Var = new ma3((acb) obj2, nz2Var, (byte) 0);
+                ma3Var.b = obj;
+                return ma3Var;
             case 1:
-                TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = (TLRPC.TL_messages_requestUrlAuth) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                jz0 jz0Var = (jz0) obj3;
-                f71 f71Var = (f71) obj2;
-                nx0 nx0Var = (nx0) obj;
-                if (!((f71) obj6).U) {
-                    if (tL_messages_requestUrlAuth != null && !TextUtils.isEmpty(tL_messages_requestUrlAuth.url)) {
-                        if (!f71Var.U) {
-                            f71Var.setLoading(true);
-                            if (nx0Var != null) {
-                                boolean z = nx0.U0;
-                                try {
-                                    jSONObject = new JSONObject();
-                                } catch (Exception unused) {
-                                }
-                                nx0Var.v("oauth_result_failed", jSONObject);
-                            }
-                            TLRPC.TL_messages_declineUrlAuth tL_messages_declineUrlAuth = new TLRPC.TL_messages_declineUrlAuth();
-                            tL_messages_declineUrlAuth.url = tL_messages_requestUrlAuth.url;
-                            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_declineUrlAuth, new tc((byte) 0), new tm7(zArr, jz0Var, (byte) 3));
-                            return;
-                        }
-                        return;
-                    }
-                    zArr[0] = true;
-                    jz0Var.dismiss();
-                    return;
-                }
-                return;
+                ma3 ma3Var2 = new ma3((ps2) obj2, nz2Var, (byte) 1);
+                ma3Var2.b = obj;
+                return ma3Var2;
             case 2:
-                f71 f71Var2 = (f71) obj6;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj5;
-                jz0[] jz0VarArr = (jz0[]) obj4;
-                f6c f6cVar = (f6c) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                Activity activity = (Activity) obj;
-                if (!f71Var2.U) {
-                    f71Var2.setLoading(true);
-                    if (starsSubscription.chat_invite_hash != null) {
-                        TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite = new TLRPC.TL_messages_checkChatInvite();
-                        tL_messages_checkChatInvite.hash = starsSubscription.chat_invite_hash;
-                        int i2 = this.b;
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_checkChatInvite, new bw0(f71Var2, jz0VarArr, f6cVar, i2, tL_messages_checkChatInvite));
-                        return;
-                    } else if (starsSubscription.invoice_slug != null) {
-                        zArr2[0] = true;
-                        l21.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new hgb(f71Var2), null, false, true, false, false);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
+                ma3 ma3Var3 = new ma3((aw4) obj2, nz2Var, (byte) 2);
+                ma3Var3.b = obj;
+                return ma3Var3;
             default:
-                boolean[] zArr3 = (boolean[]) obj6;
-                dy7[] dy7VarArr = (dy7[]) obj5;
-                f6c f6cVar2 = (f6c) obj4;
-                h7b h7bVar = (h7b) obj3;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
-                String str = (String) obj;
-                if (!zArr3[0]) {
-                    zArr3[0] = true;
-                    kw0 kw0Var = new kw0(zArr3, dy7VarArr, f6cVar2, h7bVar, (byte) 17);
-                    if (wallettransaction.comment_encrypted_preparing) {
-                        kw0Var.a(wallettransaction.comment, null);
-                        return;
-                    }
-                    c D = c.D(i);
-                    String str2 = wallettransaction.comment;
-                    c.S("decrypting transaction comment");
-                    D.F(true, false, false, new o(D, kw0Var, str, str2));
-                    return;
-                }
-                return;
+                ma3 ma3Var4 = new ma3((Set) obj2, nz2Var, (byte) 3);
+                ma3Var4.b = obj;
+                return ma3Var4;
         }
     }
 
-    public ma3(f71 f71Var, TL_stars.StarsSubscription starsSubscription, int i, jz0[] jz0VarArr, f6c f6cVar, boolean[] zArr, Activity activity) {
-        this.c = f71Var;
-        this.d = starsSubscription;
-        this.b = i;
-        this.e = jz0VarArr;
-        this.f = f6cVar;
-        this.h = zArr;
-        this.n = activity;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        switch (b) {
+            case 0:
+                return ((ma3) create((acb) obj, (nz2) obj2)).invokeSuspend(emcVar);
+            case 1:
+                ((ma3) create((i03) obj, (nz2) obj2)).invokeSuspend(emcVar);
+                return emcVar;
+            case 2:
+                ((ma3) create((ir7) obj, (nz2) obj2)).invokeSuspend(emcVar);
+                return emcVar;
+            default:
+                return ((ma3) create((ir7) obj, (nz2) obj2)).invokeSuspend(emcVar);
+        }
     }
 
-    public ma3(DataAutoDownloadActivity dataAutoDownloadActivity, c3c c3cVar, c3c[] c3cVarArr, int i, my6[] my6VarArr, f3c[] f3cVarArr, AnimatorSet[] animatorSetArr) {
-        this.c = dataAutoDownloadActivity;
-        this.d = c3cVar;
-        this.e = c3cVarArr;
-        this.b = i;
-        this.f = my6VarArr;
-        this.h = f3cVarArr;
-        this.n = animatorSetArr;
-    }
-
-    public ma3(boolean[] zArr, dy7[] dy7VarArr, f6c f6cVar, h7b h7bVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
-        this.c = zArr;
-        this.d = dy7VarArr;
-        this.e = f6cVar;
-        this.f = h7bVar;
-        this.h = wallettransaction;
-        this.b = i;
-        this.n = str;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        boolean z = false;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                icf.b(obj);
+                acb acbVar = (acb) this.b;
+                if ((acbVar instanceof a93) && acbVar.a <= ((acb) obj2).a) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 1:
+                icf.b(obj);
+                a03 c = ((i03) this.b).c();
+                ps2 ps2Var = (ps2) obj2;
+                try {
+                    b4c b4cVar = new b4c();
+                    b4cVar.f = x4f.c(x4f.b(c), true, b4cVar);
+                    while (true) {
+                        Unsafe unsafe = cy.a;
+                        long j = b4c.h;
+                        int intVolatile = unsafe.getIntVolatile(b4cVar, j);
+                        if (intVolatile != 0) {
+                            if (intVolatile != 2 && intVolatile != 3) {
+                                b4c.n(intVolatile);
+                                throw null;
+                            }
+                        } else if (unsafe.compareAndSwapInt(b4cVar, j, intVolatile, 0)) {
+                        }
+                    }
+                    ps2Var.invoke();
+                    b4cVar.m();
+                    return emcVar;
+                } catch (InterruptedException e) {
+                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
+                }
+            case 2:
+                icf.b(obj);
+                ((aw4) obj2).invoke((ir7) this.b);
+                return emcVar;
+            default:
+                icf.b(obj);
+                Set<mu8> keySet = ((ir7) this.b).a().keySet();
+                ArrayList arrayList = new ArrayList(eo2.c(keySet, 10));
+                for (mu8 mu8Var : keySet) {
+                    arrayList.add(mu8Var.a);
+                }
+                Set<String> set = (Set) obj2;
+                if (set != uua.a) {
+                    if (!set.isEmpty()) {
+                        for (String str : set) {
+                            if (!arrayList.contains(str)) {
+                                z = true;
+                            }
+                        }
+                    }
+                } else {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+        }
     }
 }

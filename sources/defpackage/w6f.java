@@ -1,18 +1,17 @@
 package defpackage;
-public enum w6f implements eyd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
+public final class w6f implements m08 {
+    public static final w6f a = new Object();
 
-    w6f(int i) {
-        this.a = i;
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,25 +1,24 @@
 package defpackage;
+public final class yoc implements Runnable {
+    public final byte a;
+    public final dpc b;
 
-import org.telegram.tgnet.TLRPC;
-public final class yoc implements imb {
-    public final epc a;
-
-    public yoc(epc epcVar) {
-        this.a = epcVar;
+    public yoc(dpc dpcVar, byte b) {
+        this.a = b;
+        this.b = dpcVar;
     }
 
     @Override
-    public final boolean b() {
-        return this.a.b.a();
-    }
-
-    @Override
-    public final boolean d() {
-        return this.a.b.c();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    public final void run() {
+        byte b = this.a;
+        dpc dpcVar = this.b;
+        switch (b) {
+            case 0:
+                dpcVar.P1.O(true);
+                return;
+            default:
+                dpcVar.P1.O(false);
+                return;
+        }
     }
 }

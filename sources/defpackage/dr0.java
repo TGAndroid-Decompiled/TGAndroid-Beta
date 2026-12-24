@@ -1,261 +1,133 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.HashSet;
-public final class dr0 extends View implements c6c {
-    public final w2a H;
-    public boolean I;
-    public int J;
-    public bi9 K;
-    public int L;
-    public int M;
-    public final RectF a;
-    public final Paint b;
-    public final TextPaint c;
-    public final ar0 d;
-    public final bi9 e;
-    public boolean f;
-    public float h;
-    public String n;
-    public StaticLayout r;
-    public float s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+import org.telegram.messenger.a;
+public final class dr0 extends zg0 {
+    public static volatile dr0[] f = new dr0[4];
+    public final vx9 a;
+    public final vx9 b;
+    public final Set c;
+    public final LongSparseArray d;
+    public final SharedPreferences e;
 
-    public dr0(Context context) {
-        super(context);
-        this.a = new RectF();
-        this.b = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        ar0 ar0Var = new ar0(this);
-        this.d = ar0Var;
-        bi9 bi9Var = new bi9(2131623945, cm.M(20.0f), cm.M(20.0f));
-        this.e = bi9Var;
-        this.n = on6.M0(2131752866, null);
-        this.I = true;
-        updateColors();
-        ar0Var.n = true;
-        ar0Var.h = false;
-        ar0Var.a(false, 0.0f);
-        ar0Var.setCallback(this);
-        textPaint.setTypeface(cm.o());
-        ar0Var.a.setStrokeCap(Paint.Cap.ROUND);
-        ar0Var.l = true;
-        int M = cm.M(16.0f);
-        int v0 = j6c.v0(null, j6c.zi, false);
-        this.J = v0;
-        w2a g0 = j6c.g0(M, M, M, M, 0, v0, v0);
-        this.H = g0;
-        g0.setCallback(this);
-        bi9Var.setCallback(this);
-        bi9Var.N(this);
-        setContentDescription(on6.M0(2131754913, "AccDescrBotMenu"));
+    public dr0(int i) {
+        super(i);
+        this.a = new vx9((byte) 13);
+        this.b = new vx9((byte) 13);
+        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
+        this.d = new LongSparseArray();
+        Context context = a.b;
+        this.e = context.getSharedPreferences("bot_drafts" + i, 0);
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.Of));
-        hashSet.add(Integer.valueOf(j6c.Qf));
-        hashSet.add(Integer.valueOf(j6c.zi));
+    public static dr0 b(int i) {
+        dr0 dr0Var;
+        dr0 dr0Var2 = f[i];
+        if (dr0Var2 == null) {
+            synchronized (dr0.class) {
+                dr0Var = f[i];
+                if (dr0Var == null) {
+                    dr0[] dr0VarArr = f;
+                    dr0 dr0Var3 = new dr0(i);
+                    dr0VarArr[i] = dr0Var3;
+                    dr0Var = dr0Var3;
+                }
+            }
+            return dr0Var;
+        }
+        return dr0Var2;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        if (this.r != null) {
-            boolean z2 = this.f;
-            float f = this.h;
-            if (z2) {
-                if (f != 1.0f) {
-                    float f2 = f + 0.10666667f;
-                    this.h = f2;
-                    if (f2 > 1.0f) {
-                        this.h = 1.0f;
-                    } else {
-                        invalidate();
-                    }
-                    z = true;
+    public static boolean d(int i, long j) {
+        if (j > 0) {
+            return moc.w(pk7.u1(i).Z1(Long.valueOf(j)));
+        }
+        pk7.u1(i).M0(Long.valueOf(-j));
+        return false;
+    }
+
+    public final boolean a(final org.telegram.tgnet.TLMethod r21, java.util.List r22, final java.lang.Runnable r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dr0.a(org.telegram.tgnet.TLMethod, java.util.List, java.lang.Runnable):boolean");
+    }
+
+    public final boolean c(int i, long j) {
+        LongSparseArray Z = this.a.Z(j, i);
+        if (Z != null && Z.size() > 0) {
+            int size = Z.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                if (!((yq0) Z.valueAt(i2)).e) {
+                    return true;
                 }
-                z = false;
-            } else {
-                if (f != 0.0f) {
-                    float f3 = f - 0.10666667f;
-                    this.h = f3;
-                    if (f3 < 0.0f) {
-                        this.h = 0.0f;
-                    } else {
-                        invalidate();
-                    }
-                    z = true;
-                }
-                z = false;
-            }
-            float interpolation = i83.f.getInterpolation(this.h);
-            if (z && interpolation > 0.0f) {
-                this.c.setAlpha((int) (255.0f * interpolation));
-            }
-            if (this.I) {
-                this.a.set(0.0f, 0.0f, cyb.e(this.s, cm.M(4.0f), interpolation, cm.M(40.0f)), getMeasuredHeight());
-                canvas.drawRoundRect(this.a, cm.M(16.0f), cm.M(16.0f), this.b);
-                int v0 = j6c.v0(null, j6c.zi, false);
-                if (v0 != this.J) {
-                    w2a w2aVar = this.H;
-                    this.J = v0;
-                    j6c.F1(w2aVar, v0, true);
-                }
-                w2a w2aVar2 = this.H;
-                RectF rectF = this.a;
-                w2aVar2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                this.H.draw(canvas);
-            }
-            if (this.x) {
-                canvas.save();
-                canvas.translate(cm.M(9.5f), cm.M(6.0f));
-                bi9 bi9Var = this.e;
-                bi9Var.setBounds(0, 0, bi9Var.b, bi9Var.c);
-                bi9Var.draw(canvas);
-                canvas.restore();
-                if (bi9Var.m0) {
-                    invalidate();
-                }
-            } else {
-                canvas.save();
-                canvas.translate(cm.M(8.0f), cm.M(4.0f));
-                this.d.draw(canvas);
-                canvas.restore();
-            }
-            if (interpolation > 0.0f) {
-                canvas.save();
-                canvas.translate(cm.M(34.0f), (getMeasuredHeight() - this.r.getHeight()) / 2.0f);
-                this.r.draw(canvas);
-                canvas.restore();
             }
         }
-        super.dispatchDraw(canvas);
+        return false;
     }
 
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.H.setState(getDrawableState());
+    public final boolean e(long j, long j2) {
+        return this.e.getBoolean(j + "_" + j2, false);
     }
 
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.H.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int size = (View.MeasureSpec.getSize(i2) + View.MeasureSpec.getSize(i)) << 16;
-        if (this.M != size || this.r == null) {
-            this.d.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            TextPaint textPaint = this.c;
-            textPaint.setTextSize(cm.M(15.0f));
-            this.M = size;
-            CharSequence m = m14.m(this.n, textPaint.getFontMetricsInt(), false, null, 0);
-            int i3 = (int) (cm.q.x * 0.6f);
-            StaticLayout c = gib.c(m, textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
-            this.r = c;
-            if (c.getLineCount() > 0) {
-                f = this.r.getLineWidth(0);
-            } else {
-                f = 0.0f;
-            }
-            this.s = f;
-        }
-        int M = cm.M(40.0f);
-        if (this.f) {
-            M = le9.w(4.0f, (int) this.s, M);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(32.0f), 1073741824));
-    }
-
-    public void setDrawBackgroundDrawable(boolean z) {
-        this.I = z;
-        invalidate();
-    }
-
-    public void setOpened(boolean z) {
-        float f;
-        if (this.w != z) {
-            this.w = z;
-        }
-        int i = 1;
-        if (this.x) {
-            if (this.y != z) {
-                bi9 bi9Var = this.e;
-                bi9Var.stop();
-                bi9Var.h = true;
-                if (z) {
-                    i = bi9Var.e[0];
-                }
-                bi9Var.L(i);
-                bi9Var.start();
-                this.y = z;
-                return;
-            }
+    public final void f(long j, int i, long j2) {
+        long j3 = i;
+        yq0 yq0Var = (yq0) this.a.h0(j, j3, j2);
+        if (yq0Var == null) {
             return;
         }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d.a(true, f);
+        getNotificationCenter().k(xw7.T5, new zq0(j, yq0Var.b, j3));
     }
 
-    public void setWebView(boolean z) {
-        this.x = z;
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        TextPaint textPaint = this.c;
-        try {
-            this.b.setColor(j6c.v0(null, j6c.Of, false));
-            int v0 = j6c.v0(null, j6c.Qf, false);
-            ar0 ar0Var = this.d;
-            ar0Var.k = v0;
-            ar0Var.j = v0;
-            bi9 bi9Var = this.e;
-            if (bi9Var != null && (bi9Var != this.K || v0 != this.L)) {
-                this.K = bi9Var;
-                this.L = v0;
-                bi9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+    public final void g(int i, long j) {
+        LongSparseArray longSparseArray = this.d;
+        List<xm7> list = (List) longSparseArray.get(j);
+        if (list != null) {
+            longSparseArray.remove(j);
+            for (xm7 xm7Var : list) {
+                xm7Var.a(i);
             }
-            int alpha = textPaint.getAlpha();
-            textPaint.setColor(v0);
-            if (alpha != 255) {
-                textPaint.setAlpha(alpha);
-            }
-            invalidate();
-        } catch (Exception e) {
-            pj4.g(e, true);
         }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && this.H != drawable) {
-            return false;
+    public final void h(int i, long j) {
+        long j2;
+        vx9 vx9Var;
+        long j3 = i;
+        vx9 vx9Var2 = this.a;
+        long j4 = j;
+        LongSparseArray Z = vx9Var2.Z(j4, j3);
+        if (Z != null) {
+            int size = Z.size();
+            int i2 = 0;
+            while (i2 < size) {
+                yq0 yq0Var = (yq0) Z.valueAt(i2);
+                if (yq0Var.e) {
+                    long j5 = j3;
+                    getNotificationCenter().k(xw7.T5, new zq0(j4, yq0Var.b, j5));
+                    vx9Var = vx9Var2;
+                    vx9Var.h0(j, j5, yq0Var.a);
+                    j2 = j5;
+                    i2--;
+                    size--;
+                } else {
+                    j2 = j3;
+                    vx9Var = vx9Var2;
+                }
+                i2++;
+                j4 = j;
+                vx9Var2 = vx9Var;
+                j3 = j2;
+            }
         }
-        return true;
+    }
+
+    public final void i(long j, long j2, boolean z) {
+        SharedPreferences.Editor edit = this.e.edit();
+        edit.putBoolean(j + "_" + j2, z).apply();
     }
 }

@@ -1,114 +1,17 @@
 package defpackage;
-public abstract class a0f {
-    public static final t43 a(CharSequence charSequence, String str) {
-        String str2;
-        boolean z = true;
-        switch (str.hashCode()) {
-            case -2055374133:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_USER_CANCELED")) {
-                    return new r43(charSequence);
-                }
-                break;
-            case -1166690414:
-                if (str.equals("androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION")) {
-                    return new s43(charSequence, (byte) 3);
-                }
-                break;
-            case -580283253:
-                if (str.equals("androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION")) {
-                    return new s43(charSequence, (byte) 1);
-                }
-                break;
-            case 1316905704:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_UNKNOWN")) {
-                    return new s43(charSequence, (byte) 2);
-                }
-                break;
-            case 2092588512:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_INTERRUPTED")) {
-                    return new v43(charSequence);
-                }
-                break;
-            case 2131915191:
-                if (str.equals("android.credentials.CreateCredentialException.TYPE_NO_CREATE_OPTIONS")) {
-                    return new w43(charSequence);
-                }
-                break;
-        }
-        if (str.startsWith("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
-            int i = p53.c;
-            if (charSequence != null) {
-                str2 = charSequence.toString();
-            } else {
-                str2 = null;
-            }
-            try {
-                if (cvb.f(0, 2, str, "androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION") < 0) {
-                    z = false;
-                }
-                if (z) {
-                    int i2 = p53.c;
-                    return w1f.a(str, str2);
-                }
-                throw new Exception();
-            } catch (pz4 unused) {
-                return new s43(str2, str);
-            }
-        }
-        return new s43(charSequence, str);
+public final class a0f implements m08 {
+    public static final a0f a = new Object();
+
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
-    public static final s35 b(CharSequence charSequence, String str) {
-        String str2;
-        switch (str.hashCode()) {
-            case -781118336:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_UNKNOWN")) {
-                    return new r35(charSequence, (byte) 2);
-                }
-                break;
-            case -408155724:
-                if (str.equals("androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION")) {
-                    return new r35(charSequence, (byte) 3);
-                }
-                break;
-            case -45448328:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_INTERRUPTED")) {
-                    return new t35(charSequence);
-                }
-                break;
-            case 580557411:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_USER_CANCELED")) {
-                    return new p35(charSequence);
-                }
-                break;
-            case 627896683:
-                if (str.equals("android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL")) {
-                    return new y08(charSequence);
-                }
-                break;
-            case 1594095913:
-                if (str.equals("androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION")) {
-                    return new r35(charSequence, (byte) 1);
-                }
-                break;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        if (str.startsWith("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
-            int i = y35.b;
-            if (charSequence != null) {
-                str2 = charSequence.toString();
-            } else {
-                str2 = null;
-            }
-            try {
-                if (str.startsWith("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION")) {
-                    int i2 = y35.b;
-                    return t9f.a(str, str2);
-                }
-                throw new Exception();
-            } catch (pz4 unused) {
-                return new r35(str2, str);
-            }
-        }
-        return new r35(charSequence, str);
+        throw new ClassCastException();
     }
 }

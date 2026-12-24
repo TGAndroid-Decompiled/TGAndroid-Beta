@@ -1,40 +1,60 @@
 package defpackage;
+public final class pv7 extends qe3 {
+    public final rv7 F;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.Set;
-import java.util.SortedMap;
-public final class pv7 extends z2 {
-    public transient ov7 h;
-
-    @Override
-    public final Map d() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new g3(this, (NavigableMap) map);
-        }
-        if (map instanceof SortedMap) {
-            return new j3(this, (SortedMap) map);
-        }
-        return new e3(this, map, (byte) 0);
+    public pv7(rv7 rv7Var) {
+        this.F = rv7Var;
     }
 
     @Override
-    public final Set f() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new h3(this, (NavigableMap) map);
+    public final long K(long j, long j2, long j3) {
+        long j4;
+        long j5 = 0;
+        if (j > 0) {
+            j4 = 150;
+        } else {
+            j4 = 0;
         }
-        if (map instanceof SortedMap) {
-            return new k3(this, (SortedMap) map);
+        if (j2 > 0 || j3 > 0) {
+            j5 = 150;
         }
-        return new f3(this, map);
+        return j4 + j5;
     }
 
     @Override
-    public final Collection m() {
-        return (List) this.h.get();
+    public final long L() {
+        return 150L;
+    }
+
+    @Override
+    public final void M() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void O() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void P(cj9 cj9Var) {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void Q() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
     }
 }

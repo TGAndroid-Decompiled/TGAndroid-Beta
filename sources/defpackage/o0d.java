@@ -1,84 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.List;
-public final class o0d implements czc {
-    public final dzc a;
-    public final Object b = new Object();
-    public final t6c c;
-    public final boolean d;
-    public final long e;
-    public int f;
-    public int g;
-    public final p0d h;
+import android.animation.ValueAnimator;
+public final class o0d implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final p0d b;
 
-    public o0d(p0d p0dVar, Context context, bzc bzcVar, rp2 rp2Var, jsf jsfVar, List list, t6c t6cVar, long j, boolean z) {
-        this.h = p0dVar;
-        this.c = t6cVar;
-        this.d = z;
-        this.e = j;
-        dzc a = bzcVar.a(context, rp2Var, this, bu3.a, j, z);
-        this.a = a;
-        a.h(list);
-        a.m(jsfVar);
+    public o0d(p0d p0dVar, byte b) {
+        this.a = b;
+        this.b = p0dVar;
     }
 
     @Override
-    public final void a(long j) {
-        this.h.h = j;
-        try {
-            this.h.f.b();
-        } catch (td4 e) {
-            this.c.accept(e);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        p0d p0dVar = this.b;
+        switch (b) {
+            case 0:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                p0dVar.d = intValue;
+                p0dVar.e = intValue;
+                p0dVar.f = intValue;
+                p0dVar.h = intValue;
+                p0dVar.n = intValue;
+                p0dVar.invalidate();
+                return;
+            default:
+                p0dVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p0dVar.d = bm.Y1(floatValue, p0dVar.G, bm.M(56.0f));
+                p0dVar.e = bm.Y1(floatValue, p0dVar.G, bm.M(36.0f));
+                p0dVar.f = bm.Y1(floatValue, p0dVar.G, bm.M(60.0f));
+                p0dVar.h = bm.Y1(floatValue, p0dVar.G, bm.M(36.0f));
+                p0dVar.n = bm.Y1(floatValue, p0dVar.G, bm.M(64.0f));
+                p0dVar.r = bm.Y1(floatValue, 0, bm.M(50.0f));
+                p0dVar.s = bm.Y1(floatValue, 0, bm.M(20.0f));
+                p0dVar.w = bm.Y1(floatValue, 0, 0);
+                p0dVar.x = bm.Y1(floatValue, 0, bm.M(-20.0f));
+                p0dVar.y = bm.Y1(floatValue, 0, bm.M(-40.0f));
+                p0dVar.invalidate();
+                return;
         }
-    }
-
-    public final void b() {
-        boolean z;
-        int i;
-        synchronized (this.b) {
-            int i2 = this.g;
-            if (i2 > 0 && (i = this.f) < -1) {
-                z = true;
-                this.f = i + 1;
-                this.g = i2 - 1;
-            } else {
-                z = false;
-            }
-        }
-        if (z) {
-            this.a.k(-3L);
-        }
-    }
-
-    @Override
-    public final void c(kyc kycVar) {
-        this.c.accept(td4.e(kycVar));
-    }
-
-    @Override
-    public final void g(int i, int i2) {
-        dyb dybVar;
-        try {
-            dybVar = this.h.f.a(i, i2);
-        } catch (td4 e) {
-            this.c.accept(e);
-            dybVar = null;
-        }
-        this.a.p(dybVar);
-    }
-
-    @Override
-    public final void i(long j, boolean z) {
-        if (!this.d) {
-            synchronized (this.b) {
-                this.g++;
-            }
-            b();
-        }
-    }
-
-    @Override
-    public final void k(float f) {
     }
 }

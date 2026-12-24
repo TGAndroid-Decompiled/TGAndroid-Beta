@@ -2,88 +2,136 @@ package defpackage;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.method.KeyListener;
-import android.text.method.NumberKeyListener;
+import android.text.InputFilter;
 import android.util.AttributeSet;
 import android.view.ActionMode;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.AutoCompleteTextView;
-public class lp extends AutoCompleteTextView implements ubc {
-    public static final int[] d = {16843126};
-    public final u25 a;
-    public final qr b;
-    public final o97 c;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+public final class lp extends Button implements b6c {
+    public final xy4 a;
+    public final pr b;
+    public iq c;
 
     public lp(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968624);
-        sbc.a(context);
-        s9c.a(getContext(), this);
-        e29 T = e29.T(getContext(), attributeSet, d, 2130968624);
-        if (((TypedArray) T.c).hasValue(0)) {
-            setDropDownBackgroundDrawable(T.G(0));
+        super(context, attributeSet, 2130968648);
+        z5c.a(context);
+        x3c.a(getContext(), this);
+        xy4 xy4Var = new xy4(this);
+        this.a = xy4Var;
+        xy4Var.h(attributeSet, 2130968648);
+        pr prVar = new pr(this);
+        this.b = prVar;
+        prVar.f(attributeSet, 2130968648);
+        prVar.b();
+        getEmojiTextViewHelper().a(attributeSet, 2130968648);
+    }
+
+    private iq getEmojiTextViewHelper() {
+        iq iqVar = this.c;
+        if (iqVar == null) {
+            iq iqVar2 = new iq(this);
+            this.c = iqVar2;
+            return iqVar2;
         }
-        T.X();
-        u25 u25Var = new u25(this);
-        this.a = u25Var;
-        u25Var.h(attributeSet, 2130968624);
-        qr qrVar = new qr(this);
-        this.b = qrVar;
-        qrVar.f(attributeSet, 2130968624);
-        qrVar.b();
-        o97 o97Var = new o97(this);
-        this.c = o97Var;
-        o97Var.H(attributeSet, 2130968624);
-        KeyListener keyListener = getKeyListener();
-        if (!(keyListener instanceof NumberKeyListener)) {
-            boolean isFocusable = super.isFocusable();
-            boolean isClickable = super.isClickable();
-            boolean isLongClickable = super.isLongClickable();
-            int inputType = super.getInputType();
-            KeyListener G = o97Var.G(keyListener);
-            if (G != keyListener) {
-                super.setKeyListener(G);
-                super.setRawInputType(inputType);
-                super.setFocusable(isFocusable);
-                super.setClickable(isClickable);
-                super.setLongClickable(isLongClickable);
-            }
-        }
+        return iqVar;
     }
 
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        u25 u25Var = this.a;
-        if (u25Var != null) {
-            u25Var.b();
+        xy4 xy4Var = this.a;
+        if (xy4Var != null) {
+            xy4Var.b();
         }
-        qr qrVar = this.b;
-        if (qrVar != null) {
-            qrVar.b();
+        pr prVar = this.b;
+        if (prVar != null) {
+            prVar.b();
         }
     }
 
     @Override
+    public int getAutoSizeMaxTextSize() {
+        if (ywc.b) {
+            return super.getAutoSizeMaxTextSize();
+        }
+        pr prVar = this.b;
+        if (prVar != null) {
+            return Math.round(prVar.i.e);
+        }
+        return -1;
+    }
+
+    @Override
+    public int getAutoSizeMinTextSize() {
+        if (ywc.b) {
+            return super.getAutoSizeMinTextSize();
+        }
+        pr prVar = this.b;
+        if (prVar != null) {
+            return Math.round(prVar.i.d);
+        }
+        return -1;
+    }
+
+    @Override
+    public int getAutoSizeStepGranularity() {
+        if (ywc.b) {
+            return super.getAutoSizeStepGranularity();
+        }
+        pr prVar = this.b;
+        if (prVar != null) {
+            return Math.round(prVar.i.c);
+        }
+        return -1;
+    }
+
+    @Override
+    public int[] getAutoSizeTextAvailableSizes() {
+        if (ywc.b) {
+            return super.getAutoSizeTextAvailableSizes();
+        }
+        pr prVar = this.b;
+        if (prVar != null) {
+            return prVar.i.f;
+        }
+        return new int[0];
+    }
+
+    @Override
+    public int getAutoSizeTextType() {
+        if (ywc.b) {
+            if (super.getAutoSizeTextType() == 1) {
+                return 1;
+            }
+            return 0;
+        }
+        pr prVar = this.b;
+        if (prVar != null) {
+            return prVar.i.a;
+        }
+        return 0;
+    }
+
+    @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return dnf.d(super.getCustomSelectionActionModeCallback());
+        return wef.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        u25 u25Var = this.a;
-        if (u25Var != null) {
-            return u25Var.f();
+        xy4 xy4Var = this.a;
+        if (xy4Var != null) {
+            return xy4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        u25 u25Var = this.a;
-        if (u25Var != null) {
-            return u25Var.g();
+        xy4 xy4Var = this.a;
+        if (xy4Var != null) {
+            return xy4Var.g();
         }
         return null;
     }
@@ -97,101 +145,169 @@ public class lp extends AutoCompleteTextView implements ubc {
     }
 
     @Override
-    public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        sce.a(editorInfo, onCreateInputConnection, this);
-        return this.c.I(onCreateInputConnection, editorInfo);
+    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        super.onInitializeAccessibilityEvent(accessibilityEvent);
+        accessibilityEvent.setClassName(Button.class.getName());
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        pr prVar = this.b;
+        if (prVar != null && !ywc.b) {
+            prVar.i.a();
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        pr prVar = this.b;
+        if (prVar != null) {
+            zr zrVar = prVar.i;
+            if (!ywc.b && zrVar.f()) {
+                zrVar.a();
+            }
+        }
+    }
+
+    @Override
+    public void setAllCaps(boolean z) {
+        super.setAllCaps(z);
+        getEmojiTextViewHelper().b(z);
+    }
+
+    @Override
+    public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
+        if (ywc.b) {
+            super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
+            return;
+        }
+        pr prVar = this.b;
+        if (prVar != null) {
+            prVar.i(i, i2, i3, i4);
+        }
+    }
+
+    @Override
+    public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
+        if (ywc.b) {
+            super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
+            return;
+        }
+        pr prVar = this.b;
+        if (prVar != null) {
+            prVar.j(iArr, i);
+        }
+    }
+
+    @Override
+    public void setAutoSizeTextTypeWithDefaults(int i) {
+        if (ywc.b) {
+            super.setAutoSizeTextTypeWithDefaults(i);
+            return;
+        }
+        pr prVar = this.b;
+        if (prVar != null) {
+            prVar.k(i);
+        }
     }
 
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        u25 u25Var = this.a;
-        if (u25Var != null) {
-            u25Var.i();
+        xy4 xy4Var = this.a;
+        if (xy4Var != null) {
+            xy4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        u25 u25Var = this.a;
-        if (u25Var != null) {
-            u25Var.j(i);
-        }
-    }
-
-    @Override
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        qr qrVar = this.b;
-        if (qrVar != null) {
-            qrVar.b();
-        }
-    }
-
-    @Override
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        qr qrVar = this.b;
-        if (qrVar != null) {
-            qrVar.b();
+        xy4 xy4Var = this.a;
+        if (xy4Var != null) {
+            xy4Var.j(i);
         }
     }
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(dnf.e(callback, this));
-    }
-
-    @Override
-    public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(tce.a(getContext(), i));
+        super.setCustomSelectionActionModeCallback(wef.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
-        this.c.T(z);
+        getEmojiTextViewHelper().c(z);
     }
 
     @Override
-    public void setKeyListener(KeyListener keyListener) {
-        super.setKeyListener(this.c.G(keyListener));
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((qye) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    }
+
+    public void setSupportAllCaps(boolean z) {
+        pr prVar = this.b;
+        if (prVar != null) {
+            prVar.a.setAllCaps(z);
+        }
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        u25 u25Var = this.a;
-        if (u25Var != null) {
-            u25Var.p(colorStateList);
+        xy4 xy4Var = this.a;
+        if (xy4Var != null) {
+            xy4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        u25 u25Var = this.a;
-        if (u25Var != null) {
-            u25Var.q(mode);
+        xy4 xy4Var = this.a;
+        if (xy4Var != null) {
+            xy4Var.q(mode);
         }
     }
 
     @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        qr qrVar = this.b;
-        qrVar.l(colorStateList);
-        qrVar.b();
+        pr prVar = this.b;
+        prVar.l(colorStateList);
+        prVar.b();
     }
 
     @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        qr qrVar = this.b;
-        qrVar.m(mode);
-        qrVar.b();
+        pr prVar = this.b;
+        prVar.m(mode);
+        prVar.b();
     }
 
     @Override
     public final void setTextAppearance(Context context, int i) {
         super.setTextAppearance(context, i);
-        qr qrVar = this.b;
-        if (qrVar != null) {
-            qrVar.g(context, i);
+        pr prVar = this.b;
+        if (prVar != null) {
+            prVar.g(context, i);
+        }
+    }
+
+    @Override
+    public final void setTextSize(int i, float f) {
+        boolean z = ywc.b;
+        if (z) {
+            super.setTextSize(i, f);
+            return;
+        }
+        pr prVar = this.b;
+        if (prVar != null) {
+            zr zrVar = prVar.i;
+            if (!z && !zrVar.f()) {
+                zrVar.g(f, i);
+            }
         }
     }
 }

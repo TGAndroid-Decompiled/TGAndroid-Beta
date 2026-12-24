@@ -1,11 +1,13 @@
 package defpackage;
 
-import androidx.datastore.core.NativeSharedCounter;
-public final class iwa {
-    public static final NativeSharedCounter b = new Object();
-    public final long a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class iwa extends c4 {
+    public static final Parcelable.Creator<iwa> CREATOR = new w47((byte) 19);
 
-    public iwa(long j) {
-        this.a = j;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        ucf.s(parcel, ucf.r(parcel, 20293));
     }
 }

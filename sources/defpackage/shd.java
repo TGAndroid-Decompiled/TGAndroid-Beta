@@ -1,59 +1,96 @@
 package defpackage;
 
-import java.util.List;
-public final class shd implements pe4 {
-    public re4 a;
-    public rkc b;
-    public byte c;
-    public long d;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class shd implements ServiceConnection {
+    public final Context a;
+    public final Intent b;
+    public final ScheduledThreadPoolExecutor c;
+    public final ArrayDeque d;
     public qhd e;
-    public int f;
-    public long g;
+    public boolean f;
 
-    @Override
-    public final int b(defpackage.qe4 r23, defpackage.w31 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.shd.b(qe4, w31):int");
+    public shd(Context context) {
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new xz7("Firebase-FirebaseInstanceIdServiceConnection"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = new ArrayDeque();
+        this.f = false;
+        Context applicationContext = context.getApplicationContext();
+        this.a = applicationContext;
+        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
+        this.c = scheduledThreadPoolExecutor;
     }
 
-    @Override
-    public final boolean c(qe4 qe4Var) {
-        return u3e.a((tf3) qe4Var);
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        byte b;
-        if (j == 0) {
-            b = 0;
-        } else {
-            b = 4;
+    public final synchronized void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "flush queue called");
         }
-        this.c = b;
-        qhd qhdVar = this.e;
-        if (qhdVar != null) {
-            qhdVar.b(j2);
+        while (!this.d.isEmpty()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "found intent to be delivered");
+            }
+            qhd qhdVar = this.e;
+            if (qhdVar != null && qhdVar.isBinderAlive()) {
+                if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
+                }
+                this.e.a((rhd) this.d.poll());
+            } else {
+                c();
+                return;
+            }
         }
     }
 
-    @Override
-    public final List e() {
-        xu4 xu4Var = uz5.b;
-        return hp9.e;
+    public final synchronized Task b(Intent intent) {
+        rhd rhdVar;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
+        }
+        rhdVar = new rhd(intent);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
+        rhdVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new oed(scheduledThreadPoolExecutor.schedule(new j6d(rhdVar, (byte) 16), 20L, TimeUnit.SECONDS), (byte) 5));
+        this.d.add(rhdVar);
+        a();
+        return rhdVar.b.getTask();
+    }
+
+    public final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.shd.c():void");
     }
 
     @Override
-    public final void f(re4 re4Var) {
-        this.a = re4Var;
-        this.b = re4Var.I1(0, 1);
-        re4Var.E0();
+    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+        }
+        this.f = false;
+        if (!(iBinder instanceof qhd)) {
+            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
+            ArrayDeque arrayDeque = this.d;
+            while (!arrayDeque.isEmpty()) {
+                ((rhd) arrayDeque.poll()).b.trySetResult(null);
+            }
+            return;
+        }
+        this.e = (qhd) iBinder;
+        a();
     }
 
     @Override
-    public final pe4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+        }
+        a();
     }
 }

@@ -1,28 +1,39 @@
 package defpackage;
+public final class o4c implements t3a {
+    public final t3a a;
+    public final long b;
 
-import android.graphics.Path;
-public class o4c extends Path {
-    public float a;
-
-    private o4c() {
-        this.a = 0.0f;
+    public o4c(t3a t3aVar, long j) {
+        this.a = t3aVar;
+        this.b = j;
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final void f() {
+        this.a.f();
+    }
+
+    @Override
+    public final boolean j() {
+        return this.a.j();
+    }
+
+    @Override
+    public final int o(long j) {
+        return this.a.o(j - this.b);
+    }
+
+    @Override
+    public final int r(fn4 fn4Var, ic3 ic3Var, int i) {
+        int r = this.a.r(fn4Var, ic3Var, i);
+        if (r == -4) {
+            ic3Var.e += this.b;
         }
-    }
-
-    @Override
-    public final void reset() {
-        super.reset();
-        this.a = 0.0f;
-    }
-
-    public o4c(int i) {
-        this();
+        return r;
     }
 }

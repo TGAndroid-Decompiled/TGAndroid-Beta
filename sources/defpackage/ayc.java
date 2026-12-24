@@ -1,128 +1,100 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import java.nio.FloatBuffer;
-import java.util.ArrayList;
-import org.telegram.messenger.video.MediaCodecPlayer;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class ayc extends TLObject {
-    public static final int C = 0;
-    public MediaCodecPlayer B;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e = 1.0f;
-    public long f = 0;
-    public boolean i = true;
-    public float j;
-    public float k;
-    public int l;
-    public int m;
-    public long o;
-    public oo2 r;
-    public FloatBuffer s;
-    public FloatBuffer t;
-    public gn u;
-    public float v;
-    public SurfaceTexture z;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.KeyEvent;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
+public final class ayc extends m0d {
+    private final Path s;
+    public final RectF w;
+    public up x;
+    public final hyc y;
 
-    public static ArrayList a(aqb aqbVar) {
-        if (aqbVar != null && aqbVar.T != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i = 0; i < aqbVar.T.size(); i++) {
-                aqb aqbVar2 = (aqb) aqbVar.T.get(i);
-                ?? tLObject = new TLObject();
-                tLObject.e = 1.0f;
-                tLObject.f = 0L;
-                tLObject.i = true;
-                tLObject.b = aqbVar2.K;
-                tLObject.c = aqbVar2.Y;
-                tLObject.d = aqbVar2.L.getAbsolutePath();
-                tLObject.e = aqbVar2.P;
-                tLObject.i = aqbVar2.U;
-                tLObject.f = aqbVar2.X;
-                tLObject.j = aqbVar2.V;
-                tLObject.k = aqbVar2.W;
-                tLObject.l = aqbVar2.k0;
-                tLObject.m = aqbVar2.l0;
-                tLObject.o = aqbVar2.h0;
-                tLObject.r = (oo2) aqbVar.S.e.get(i);
-                arrayList.add(tLObject);
+    public ayc(Activity activity, boolean z, hyc hycVar) {
+        super(activity);
+        this.y = hycVar;
+        this.c = new qo((int[]) null);
+        this.a = activity;
+        setSystemUiVisibility(1792);
+        bm.i2(activity);
+        OrientationHelper.cameraRotationDisabled = true;
+        if (!z) {
+            this.e = true;
+        }
+        this.s = new Path();
+        this.w = new RectF();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        hyc hycVar = this.y;
+        if (hycVar.E0 && getAlpha() != 0.0f) {
+            float scaleX = hycVar.d0.getScaleX() * hycVar.d0.getWidth();
+            float scaleY = hycVar.d0.getScaleY() * hycVar.d0.getHeight();
+            float x = hycVar.d0.getX() + ((hycVar.d0.getWidth() - scaleX) / 2.0f);
+            float y = hycVar.d0.getY() + ((hycVar.d0.getHeight() - scaleY) / 2.0f);
+            canvas.save();
+            this.s.rewind();
+            RectF rectF = this.w;
+            rectF.set(x, y, scaleX + x, scaleY + y);
+            float M = bm.M(4.0f);
+            this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
+            this.s.close();
+            canvas.clipPath(this.s);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        VoIPServiceState sharedState;
+        hyc hycVar = this.y;
+        if (!hycVar.G0 && !hycVar.E0) {
+            int keyCode = keyEvent.getKeyCode();
+            if (keyCode == 4 && keyEvent.getAction() == 1) {
+                hycVar.g();
+                return true;
+            } else if ((keyCode == 25 || keyCode == 24) && hycVar.p0 == 15 && (sharedState = VoIPService.getSharedState()) != null) {
+                sharedState.stopRinging();
+                return true;
+            } else {
+                return super.dispatchKeyEvent(keyEvent);
             }
-            return arrayList;
         }
-        return null;
+        return false;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2;
-        boolean z3;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        boolean z4 = false;
-        if ((readInt32 & 1) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final void draw(Canvas canvas) {
+        if (this.y.l1) {
+            return;
         }
-        this.b = z2;
-        if ((readInt32 & 2) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.i = z3;
-        if ((readInt32 & 4) != 0) {
-            z4 = true;
-        }
-        this.c = z4;
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readInt64(z);
-        this.j = inputSerializedData.readFloat(z);
-        this.k = inputSerializedData.readFloat(z);
-        this.l = inputSerializedData.readInt32(z);
-        this.m = inputSerializedData.readInt32(z);
-        this.o = inputSerializedData.readInt64(z);
+        super.draw(canvas);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        int i2;
-        int i3;
-        boolean z = this.b;
-        int i4 = this.a;
-        if (z) {
-            i = i4 | 1;
-        } else {
-            i = i4 & (-2);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (Build.VERSION.SDK_INT >= 33 && this.x == null) {
+            this.x = t4.j(this, new rxc(this.y, (byte) 14));
         }
-        this.a = i;
-        if (this.i) {
-            i2 = i | 2;
-        } else {
-            i2 = i & (-3);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        up upVar;
+        if (Build.VERSION.SDK_INT >= 33 && (upVar = this.x) != null) {
+            t4.l(this, upVar);
+            this.x = null;
         }
-        this.a = i2;
-        if (this.c) {
-            i3 = i2 | 4;
-        } else {
-            i3 = i2 & (-5);
-        }
-        this.a = i3;
-        outputSerializedData.writeInt32(i3);
-        outputSerializedData.writeString(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeInt64(this.f);
-        outputSerializedData.writeFloat(this.j);
-        outputSerializedData.writeFloat(this.k);
-        outputSerializedData.writeInt32(this.l);
-        outputSerializedData.writeInt32(this.m);
-        outputSerializedData.writeInt64(this.o);
+        super.onDetachedFromWindow();
     }
 }

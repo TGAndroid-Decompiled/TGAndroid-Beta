@@ -1,6 +1,8 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public interface ntb {
-    boolean h(MotionEvent motionEvent);
+import android.media.MediaRouter2;
+public abstract class ntb {
+    public static boolean a(MediaRouter2 mediaRouter2) {
+        return mediaRouter2.showSystemOutputSwitcher();
+    }
 }

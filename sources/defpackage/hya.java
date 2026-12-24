@@ -1,17 +1,50 @@
 package defpackage;
+public final class hya extends xv5 {
+    public final transient Object d;
 
-import android.content.Context;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class hya extends ScrollSlidingTextTabStrip {
-    public final m0b u0;
-
-    public hya(m0b m0bVar, Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        this.u0 = m0bVar;
+    public hya(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
     @Override
-    public final int f(int i) {
-        return this.u0.h1(i);
+    public final lv5 c() {
+        return lv5.u(this.d);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final xmc iterator() {
+        return new r16(this.d);
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

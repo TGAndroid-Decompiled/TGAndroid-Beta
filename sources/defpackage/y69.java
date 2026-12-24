@@ -1,28 +1,32 @@
 package defpackage;
+public final class y69 implements Runnable {
+    public final byte a;
+    public final e79 b;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class y69 implements xg2 {
-    public final bp3 a;
-    public final z69 b;
-
-    public y69(z69 z69Var, bp3 bp3Var) {
-        this.b = z69Var;
-        this.a = bp3Var;
+    public y69(e79 e79Var, byte b) {
+        this.a = b;
+        this.b = e79Var;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        ProfileActivity profileActivity = this.b.b;
-        profileActivity.Q1 = true;
-        this.a.removeSelfFromStack();
-        v18 notificationCenter = profileActivity.getNotificationCenter();
-        int i2 = v18.s;
-        notificationCenter.n(profileActivity, i2);
-        profileActivity.getNotificationCenter().k(i2, new Object[0]);
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
+    public final void run() {
+        byte b = this.a;
+        e79 e79Var = this.b;
+        switch (b) {
+            case 0:
+                e79Var.e0 = true;
+                return;
+            case 1:
+                e79Var.x();
+                return;
+            default:
+                if (!e79Var.k0) {
+                    g17 g17Var = e79Var.J;
+                    g17Var.getClass();
+                    g17Var.f(e79Var);
+                    return;
+                }
+                return;
+        }
     }
 }

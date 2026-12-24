@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class pbe {
-    public static void a(int i, int i2, int i3) {
-        if (i >= 0 && i2 <= i3) {
-            if (i <= i2) {
-                return;
-            }
-            nn6.k(y40.h(i, i2, "fromIndex: ", " > toIndex: "));
-            return;
+public final class pbe implements m08 {
+    public static final pbe a = new Object();
+
+    static {
+        m0c.y(m0c.n(lqd.class, new ipd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        nn6.h(i3, xv2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        throw new ClassCastException();
     }
 }

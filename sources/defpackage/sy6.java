@@ -1,45 +1,17 @@
 package defpackage;
+public final class sy6 implements Runnable {
+    public final byte a;
+    public final uz6 b;
+    public final boolean c;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class sy6 implements aza {
-    public final uy6 a;
-
-    public sy6(uy6 uy6Var) {
-        this.a = uy6Var;
+    public sy6(uz6 uz6Var, boolean z, byte b) {
+        this.a = b;
+        this.b = uz6Var;
+        this.c = z;
     }
 
     @Override
-    public final void c0() {
-        this.a.m0();
-    }
-
-    @Override
-    public final bn9 d() {
-        return null;
-    }
-
-    @Override
-    public final TLRPC.Chat e() {
-        return null;
-    }
-
-    @Override
-    public final boolean e0() {
-        return false;
-    }
-
-    @Override
-    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override
-    public final boolean w() {
-        return true;
-    }
-
-    @Override
-    public final void N() {
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sy6.run():void");
     }
 }

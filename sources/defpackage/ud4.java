@@ -1,24 +1,30 @@
 package defpackage;
-public final class ud4 {
-    public String h;
-    public String o;
-    public sz5 a = new nz5(4);
-    public long b = -9223372036854775807L;
-    public long c = -1;
-    public int d = -2147483647;
-    public int e = -1;
-    public int f = -2147483647;
-    public String g = null;
-    public int i = -2147483647;
-    public rp2 j = null;
-    public int k = -1;
-    public int l = -1;
-    public int m = 0;
-    public String n = null;
-    public byte p = 0;
-    public td4 q = null;
+public final class ud4 implements Runnable {
+    public final byte a;
+    public final String b;
+    public final ee4 c;
 
-    public final wd4 a() {
-        return new wd4(this.a.g(), this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+    public ud4(String str, ee4 ee4Var, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = ee4Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ee4 ee4Var = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                be4.h(str).b(ee4Var);
+                return;
+            default:
+                ge4 h = be4.h(str);
+                h.c();
+                h.l = ee4Var;
+                h.d();
+                return;
+        }
     }
 }

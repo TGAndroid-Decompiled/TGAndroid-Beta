@@ -1,35 +1,39 @@
 package defpackage;
-public final class bsb implements Runnable {
-    public final byte a;
-    public final qtb b;
-    public final boolean c;
+public final class bsb implements zrb {
+    public static final u50 d = new u50((byte) 7);
+    public final Object a = new Object();
+    public volatile zrb b;
+    public Object c;
 
-    public bsb(qtb qtbVar, boolean z, byte b) {
-        this.a = b;
-        this.b = qtbVar;
-        this.c = z;
+    public bsb(zrb zrbVar) {
+        this.b = zrbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        qtb qtbVar = this.b;
-        switch (b) {
-            case 0:
-                qtbVar.V = null;
-                qtbVar.e = false;
-                qtbVar.p(z);
-                return;
-            case 1:
-                qtbVar.d(z);
-                return;
-            default:
-                if (!z) {
-                    qtbVar.N0.b(false, false);
-                    return;
+    public final Object get() {
+        zrb zrbVar = this.b;
+        u50 u50Var = d;
+        if (zrbVar != u50Var) {
+            synchronized (this.a) {
+                if (this.b != u50Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = u50Var;
+                    return obj;
                 }
-                return;
+            }
         }
+        return this.c;
+    }
+
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

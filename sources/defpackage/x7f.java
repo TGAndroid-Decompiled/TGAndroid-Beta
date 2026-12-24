@@ -1,3 +1,4 @@
 package defpackage;
-public final class x7f extends kpd implements hif {
+public abstract class x7f {
+    public static Boolean a;
 }

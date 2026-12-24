@@ -1,39 +1,7 @@
 package defpackage;
-
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-public final class r6c implements Runnable {
-    public final byte a;
-    public final ThemeActivity b;
-
-    public r6c(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
-    }
-
+public final class r6c extends s6c {
     @Override
-    public final void run() {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 0:
-                themeActivity.b.j1(new s6c(themeActivity, (byte) 0));
-                return;
-            default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(j6c.x, j6c.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
-                }
-                cm.f3(new hob(themeActivity, str, (byte) 18));
-                return;
-        }
+    public final String toString() {
+        return o40.l(new StringBuilder("<![CDATA["), this.e, "]]>");
     }
 }

@@ -1,64 +1,67 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class j20 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final e10 g;
-    public final int h;
-    public final int i;
-    public final boolean j;
-    public final boolean k;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class j20 implements Runnable {
+    public final byte a;
+    public final g16 b;
+    public final g16 c;
 
-    public j20(i20 i20Var) {
-        this.a = i20Var.a;
-        this.b = i20Var.b;
-        this.c = i20Var.c;
-        this.d = i20Var.d;
-        this.e = i20Var.e;
-        this.f = i20Var.f;
-        this.g = i20Var.g;
-        this.h = i20Var.h;
-        this.i = i20Var.i;
-        this.j = i20Var.j;
-        this.k = i20Var.k;
+    public j20(g16 g16Var, g16 g16Var2, byte b) {
+        this.a = b;
+        this.b = g16Var;
+        this.c = g16Var2;
     }
 
-    public final i20 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        obj.h = this.h;
-        obj.i = this.i;
-        obj.j = this.j;
-        obj.k = this.k;
-        return obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && j20.class == obj.getClass()) {
-                j20 j20Var = (j20) obj;
-                if (this.a == j20Var.a && this.b == j20Var.b && this.c == j20Var.c && this.d == j20Var.d && this.e == j20Var.e && this.f == j20Var.f && this.h == j20Var.h && this.i == j20Var.i && this.j == j20Var.j && this.k == j20Var.k && this.g.equals(j20Var.g)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        g16 g16Var = this.c;
+        g16 g16Var2 = this.b;
+        switch (b) {
+            case 0:
+                g16Var2.N(g16Var);
+                return;
+            case 1:
+                g16Var2.N(g16Var);
+                return;
+            case 2:
+                g16Var2.N(g16Var);
+                return;
+            case 3:
+                g16Var2.N(g16Var);
+                return;
+            case 4:
+                g16Var2.N(g16Var);
+                return;
+            case 5:
+                g16Var2.N(g16Var);
+                return;
+            case 6:
+                g16Var2.N(g16Var);
+                return;
+            case 7:
+                g16Var2.N(g16Var);
+                return;
+            case 8:
+                Drawable[] drawableArr = PhotoViewer.f9;
+                g16Var2.N(g16Var);
+                return;
+            case 9:
+                g16Var2.N(g16Var);
+                return;
+            case 10:
+                g16Var2.N(g16Var);
+                return;
+            case 11:
+                g16Var2.N(g16Var);
+                return;
+            case 12:
+                g16Var2.N(g16Var);
+                return;
+            default:
+                g16Var2.N(g16Var);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d), Boolean.valueOf(this.e), Integer.valueOf(this.f), this.g, Integer.valueOf(this.h), Integer.valueOf(this.i), Boolean.valueOf(this.k), Boolean.valueOf(this.j));
     }
 }

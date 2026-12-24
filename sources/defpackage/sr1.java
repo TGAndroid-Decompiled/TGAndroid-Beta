@@ -1,64 +1,66 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ProfileActivity;
-public final class sr1 implements View.OnClickListener {
-    public final di7 a;
-    public final bn9 b;
-    public final LinearLayout c;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final int[] e;
-    public final zw1 f;
+import org.telegram.ui.ActionBar.e;
+public final class sr1 extends z92 {
+    public final zv1 B0;
 
-    public sr1(zw1 zw1Var, di7 di7Var, bn9 bn9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.f = zw1Var;
-        this.a = di7Var;
-        this.b = bn9Var;
-        this.c = linearLayout;
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.e = iArr;
+    public sr1(zv1 zv1Var, Context context, zv1 zv1Var2, boolean z, k0c k0cVar) {
+        super(context, zv1Var2, z, k0cVar);
+        this.B0 = zv1Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        di7 di7Var = this.a;
-        ArrayList arrayList = di7Var.b;
-        ArrayList arrayList2 = di7Var.c;
-        zw1 zw1Var = this.f;
-        if (zw1Var.m9 != null && !arrayList2.isEmpty()) {
-            if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-                TLObject tLObject = (TLObject) arrayList2.get(0);
-                if (tLObject != null) {
-                    Bundle bundle = new Bundle();
-                    if (tLObject instanceof TLRPC.User) {
-                        bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                    } else if (tLObject instanceof TLRPC.Chat) {
-                        bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-                    }
-                    zw1Var.presentFragment(new ProfileActivity(bundle, null));
-                    zw1Var.S5(true);
-                    return;
+    public final boolean a() {
+        boolean z;
+        zv1 zv1Var = this.B0;
+        if (!zv1Var.tb && !zv1Var.isInPreviewMode()) {
+            z = ((e) zv1Var).inBubbleMode;
+            if (!z && zv1Var.l0 != null && !zv1Var.I3) {
+                if ((!zv1Var.i8() || zv1Var.y4) && !moc.B(zv1Var.f)) {
+                    return true;
                 }
-                return;
+                return false;
             }
-            if (hwa.Y0 > 0 && zw1Var.p1.getKeyboardHeight() < cm.M(20.0f)) {
-                w41 t = new d51(p31.a(zw1Var.getParentActivity()), zw1Var.Ka).t(cm.V2(on6.M0(2131748170, null)), null);
-                zw1Var.F1 = t;
-                t.j = 4000;
-                t.j();
-                hwa.O(hwa.Y0 - 1);
-            }
-            bn9 bn9Var = this.b;
-            bn9Var.requestLayout();
-            this.c.requestLayout();
-            bn9Var.getAdapter().f();
-            this.d.getSwipeBack().e(this.e[0]);
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        zv1 zv1Var = this.B0;
+        TLRPC.User user = zv1Var.f;
+        if (user != null && user.linked_community_id != 0) {
+            zv1Var.showDialog(new gr2(zv1Var, zv1Var.f.linked_community_id, null, null));
+            return true;
+        }
+        TLRPC.Chat chat = zv1Var.e;
+        if (chat != null && chat.linked_community_id != 0) {
+            zv1Var.showDialog(new gr2(zv1Var, zv1Var.e.linked_community_id, null, null));
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        String str;
+        zv1 zv1Var = this.B0;
+        if (zv1Var.h8()) {
+            str = "";
+        } else {
+            str = null;
+        }
+        zv1Var.Aa(str);
+    }
+
+    @Override
+    public final boolean o() {
+        if (this.B0.h4 == 3) {
+            return true;
+        }
+        return false;
     }
 }

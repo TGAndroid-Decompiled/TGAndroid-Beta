@@ -1,36 +1,53 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class g64 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final i84 c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class g64 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public c64 f;
+    public xp0 h;
 
-    public g64(i84 i84Var, boolean z, byte b) {
-        this.a = b;
-        this.c = i84Var;
-        this.b = z;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231248);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 15));
+        this.simpleActionBar.setTitle(wi6.M0(2131743458, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        c64 c64Var = new c64(this, new ka2(this, (byte) 27), new dx3(this, (byte) 8), null);
+        this.f = c64Var;
+        c64Var.z1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, n6f.e(-1, -1, 119));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        i84 i84Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    i84Var.y.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    i84Var.H.setVisibility(4);
-                    return;
-                }
-                return;
-        }
+    public final bi9 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().M0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

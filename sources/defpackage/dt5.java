@@ -1,205 +1,111 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-public final class dt5 extends HorizontalScrollView {
-    public static final RectF w = new RectF();
-    public final f6c a;
-    public final hn b;
-    public final hn c;
-    public final LinearLayout d;
-    public final Paint e;
-    public final TextPaint f;
-    public boolean h;
-    public int n;
-    private final Path r;
-    private final Path s;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.io.Closeable;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.ArrayDeque;
+import java.util.concurrent.Future;
+public final class dt5 implements Closeable {
+    public final URL a;
+    public volatile Future b;
+    public Task c;
 
-    public dt5(Context context, f6c f6cVar) {
-        super(context);
-        this.e = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.r = new Path();
-        this.s = new Path();
-        this.a = f6cVar;
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        linearLayout.setLayerType(0, null);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, zdf.x(-1, -1, 8388611));
-        textPaint.setTextSize(cm.M(13.0f));
-        textPaint.setTypeface(cm.o());
-        hn hnVar = new hn(new Runnable(this) {
-            public final dt5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                int i = 0;
-                dt5 dt5Var = this.b;
-                switch (b) {
-                    case 0:
-                        dt5Var.invalidate();
-                        LinearLayout linearLayout2 = dt5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                    default:
-                        dt5Var.invalidate();
-                        LinearLayout linearLayout3 = dt5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                }
-            }
-        });
-        this.b = hnVar;
-        hnVar.g = 180L;
-        hn hnVar2 = new hn(new Runnable(this) {
-            public final dt5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                int i = 0;
-                dt5 dt5Var = this.b;
-                switch (b) {
-                    case 0:
-                        dt5Var.invalidate();
-                        LinearLayout linearLayout2 = dt5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                    default:
-                        dt5Var.invalidate();
-                        LinearLayout linearLayout3 = dt5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                }
-            }
-        });
-        this.c = hnVar2;
-        hnVar2.g = 180L;
-        setVerticalScrollBarEnabled(false);
-        setHorizontalScrollBarEnabled(false);
+    public dt5(URL url) {
+        this.a = url;
     }
 
-    public final void a(int i, boolean z) {
-        this.n = i;
-        LinearLayout linearLayout = this.d;
-        boolean z2 = !z;
-        this.b.e(z2, linearLayout.getChildAt(i).getLeft());
-        this.c.e(z2, linearLayout.getChildAt(i).getRight());
-    }
-
-    public final void b(ArrayList arrayList, lr7 lr7Var) {
-        LinearLayout linearLayout = this.d;
-        linearLayout.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            CharSequence charSequence = (CharSequence) arrayList.get(i);
-            wb wbVar = new wb(getContext(), (byte) 16);
-            wbVar.setDrawingCacheEnabled(false);
-            wbVar.setOnClickListener(new ve(this, i, lr7Var, (byte) 8));
-            wbVar.setPadding(cm.M(12.0f), cm.M(5.0f), cm.M(12.0f), cm.M(5.0f));
-            LinearLayout.LayoutParams o = zdf.o(-2, -2);
-            if (i < arrayList.size() - 1) {
-                o.rightMargin = cm.M(4.0f);
-            }
-            wbVar.b = new y2c(charSequence, this.f);
-            linearLayout.addView(wbVar, o);
+    public final Bitmap a() {
+        byte[] a;
+        int i;
+        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
+        URL url = this.a;
+        if (isLoggable) {
+            Log.i("FirebaseMessaging", "Starting download of: " + url);
         }
+        URLConnection openConnection = url.openConnection();
+        if (openConnection.getContentLength() <= 1048576) {
+            InputStream inputStream = openConnection.getInputStream();
+            try {
+                r61 r61Var = new r61(inputStream);
+                ArrayDeque arrayDeque = new ArrayDeque(20);
+                int i2 = 128;
+                int i3 = 0;
+                loop0: while (true) {
+                    int i4 = 2;
+                    if (i3 < 2147483639) {
+                        int min = Math.min(i2, 2147483639 - i3);
+                        byte[] bArr = new byte[min];
+                        arrayDeque.add(bArr);
+                        int i5 = 0;
+                        while (i5 < min) {
+                            int read = r61Var.read(bArr, i5, min - i5);
+                            if (read == -1) {
+                                a = f9e.a(arrayDeque, i3);
+                                break loop0;
+                            }
+                            i5 += read;
+                            i3 += read;
+                        }
+                        long j = i2;
+                        if (i2 < 4096) {
+                            i4 = 4;
+                        }
+                        long j2 = j * i4;
+                        if (j2 > 2147483647L) {
+                            i = Integer.MAX_VALUE;
+                        } else if (j2 < -2147483648L) {
+                            i = Integer.MIN_VALUE;
+                        } else {
+                            i = (int) j2;
+                        }
+                        i2 = i;
+                    } else if (r61Var.read() == -1) {
+                        a = f9e.a(arrayDeque, 2147483639);
+                    } else {
+                        throw new OutOfMemoryError("input is too large to fit in a byte array");
+                    }
+                }
+                if (inputStream != null) {
+                    inputStream.close();
+                }
+                if (Log.isLoggable("FirebaseMessaging", 2)) {
+                    Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
+                }
+                if (a.length <= 1048576) {
+                    Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
+                    if (decodeByteArray != null) {
+                        if (Log.isLoggable("FirebaseMessaging", 3)) {
+                            Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
+                        }
+                        return decodeByteArray;
+                    }
+                    vg.f(url, "Failed to decode image: ");
+                    return null;
+                }
+                vi6.l("Image exceeds max size of 1048576");
+                return null;
+            } catch (Throwable th) {
+                if (inputStream != null) {
+                    try {
+                        inputStream.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                }
+                throw th;
+            }
+        }
+        vi6.l("Content-Length exceeds max size of 1048576");
+        return null;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int u0;
-        int u02;
-        RectF rectF = w;
-        rectF.set(this.b.c(), 0.0f, this.c.c(), getMeasuredHeight());
-        this.r.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        this.r.addRoundRect(rectF, cm.M(13.0f), cm.M(13.0f), direction);
-        this.r.close();
-        this.s.rewind();
-        Path path = this.s;
-        LinearLayout linearLayout = this.d;
-        path.addRect(0.0f, 0.0f, linearLayout.getMeasuredWidth(), getMeasuredHeight(), direction);
-        this.s.addRoundRect(rectF, cm.M(13.0f), cm.M(13.0f), Path.Direction.CCW);
-        this.s.close();
-        boolean z = this.h;
-        f6c f6cVar = this.a;
-        if (z) {
-            u0 = j6c.p1(0.1f, j6c.u0(j6c.xi, f6cVar));
-        } else {
-            u0 = j6c.u0(j6c.s6, f6cVar) & 520093695;
-        }
-        Paint paint = this.e;
-        paint.setColor(u0);
-        canvas.drawPath(this.r, paint);
-        int u03 = j6c.u0(j6c.s6, f6cVar);
-        TextPaint textPaint = this.f;
-        textPaint.setColor(u03);
-        canvas.save();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        if (this.h) {
-            u02 = j6c.u0(j6c.xi, f6cVar);
-        } else {
-            u02 = j6c.u0(j6c.S8, f6cVar);
-        }
-        textPaint.setColor(u02);
-        canvas.save();
-        canvas.clipPath(this.r);
-        for (int i = 0; i < linearLayout.getChildCount(); i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (rectF.right >= childAt.getLeft() && rectF.left <= childAt.getRight()) {
-                canvas.save();
-                canvas.translate(childAt.getLeft(), childAt.getTop());
-                childAt.draw(canvas);
-                canvas.restore();
-            }
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a(this.n, false);
-    }
-
-    public void setAccent(boolean z) {
-        this.h = z;
+    public final void close() {
+        this.b.cancel(true);
     }
 }

@@ -1,73 +1,17 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.ProfileActivity;
-public final class bn5 extends RadialProgressView {
-    public final byte R = 2;
-    public final Paint S;
-    public final Object T;
-
-    public bn5(fn5 fn5Var, Context context) {
-        super(context, null);
-        this.T = fn5Var;
-        Paint paint = new Paint(1);
-        this.S = paint;
-        paint.setColor(1426063360);
+public abstract class bn5 {
+    public static int[] a() {
+        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, 280, 10, -2013375, -1482439, -7666429, 500, 900, 200, 7, -1214690, -1214690, -6606592, 250, 600, 150, 4, -1926647, -1926647, -6668800, 100, 300, 110, 3, -12539616, -12539616, -15244800, 50, 120, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.R;
-        Object obj = this.T;
-        Paint paint = this.S;
-        switch (b) {
-            case 0:
-                fn5 fn5Var = (fn5) obj;
-                xf0 xf0Var = fn5Var.b;
-                if (xf0Var.getImageReceiver().D() && xf0Var.getAlpha() > 0.0f) {
-                    paint.setAlpha((int) (xf0Var.getAlpha() * xf0Var.getImageReceiver().l1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                fn5Var.y.setProgressColor(lq2.o(-1, (int) (xf0Var.getAlpha() * xf0Var.getImageReceiver().l1 * 255.0f)));
-                super.onDraw(canvas);
-                return;
-            case 1:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                d69 d69Var = profileActivity.i0;
-                if (d69Var != null && d69Var.getImageReceiver().D()) {
-                    paint.setAlpha((int) (profileActivity.i0.getImageReceiver().l1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                super.onDraw(canvas);
-                return;
-            default:
-                ata ataVar = (ata) obj;
-                xf0 xf0Var2 = ataVar.K;
-                if (xf0Var2 != null && xf0Var2.getImageReceiver().D()) {
-                    paint.setAlpha((int) (ataVar.K.getImageReceiver().l1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                super.onDraw(canvas);
-                return;
+    public static int b(int i, int i2, int i3) {
+        int[] iArr = pk7.u1(i).W3;
+        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
+            int i5 = i4 * 7;
+            if (i2 >= iArr[i5]) {
+                return iArr[i5 + 1 + i3];
+            }
         }
-    }
-
-    public bn5(ata ataVar, Context context) {
-        super(context, null);
-        this.T = ataVar;
-        Paint paint = new Paint(1);
-        this.S = paint;
-        paint.setColor(1426063360);
-    }
-
-    public bn5(ProfileActivity profileActivity, Context context) {
-        super(context, null);
-        this.T = profileActivity;
-        Paint paint = new Paint(1);
-        this.S = paint;
-        paint.setColor(1426063360);
+        return 0;
     }
 }

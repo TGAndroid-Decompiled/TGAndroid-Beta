@@ -1,34 +1,37 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class e8b implements TextWatcher {
-    public boolean a;
-    public final int b;
-    public final EditTextBoldCursor c;
-    public final l98 d;
-    public final int[] e;
-    public final TextView f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class e8b implements RequestDelegate {
+    public final byte a;
+    public final a9b b;
 
-    public e8b(int i, EditTextBoldCursor editTextBoldCursor, l98 l98Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = l98Var;
-        this.e = iArr;
-        this.f = textView;
+    public e8b(a9b a9bVar, byte b) {
+        this.a = b;
+        this.b = a9bVar;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e8b.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        a9b a9bVar = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 1));
+                return;
+            case 1:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 2));
+                return;
+            case 2:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 3));
+                return;
+            case 3:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 4));
+                return;
+            default:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 0));
+                return;
+        }
     }
 }

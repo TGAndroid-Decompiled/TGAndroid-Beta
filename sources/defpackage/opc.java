@@ -1,204 +1,209 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.Pair;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.TreeSet;
-public final class opc {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final long d;
-    public final long e;
-    public final spc f;
-    public final String[] g;
-    public final String h;
-    public final String i;
-    public final opc j;
-    public final HashMap k;
-    public final HashMap l;
-    public ArrayList m;
+import org.telegram.ui.UsersSelectActivity;
+public final class opc extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public wj5 d;
+    public wj5 e;
+    public final UsersSelectActivity f;
 
-    public opc(String str, String str2, long j, long j2, spc spcVar, String[] strArr, String str3, String str4, opc opcVar) {
-        boolean z;
-        this.a = str;
-        this.b = str2;
-        this.i = str4;
-        this.f = spcVar;
-        this.g = strArr;
-        if (str2 != null) {
-            z = true;
-        } else {
-            z = false;
+    public opc(UsersSelectActivity usersSelectActivity, Context context) {
+        super(context);
+        this.f = usersSelectActivity;
+        this.c = new ArrayList();
+    }
+
+    public final void a(wj5 wj5Var, boolean z) {
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.Q.add(wj5Var);
+        long uid = wj5Var.getUid();
+        if (uid > -9223372036854775801L) {
+            usersSelectActivity.x++;
         }
-        this.c = z;
-        this.d = j;
-        this.e = j2;
-        str3.getClass();
-        this.h = str3;
-        this.j = opcVar;
-        this.k = new HashMap();
-        this.l = new HashMap();
-    }
-
-    public static opc a(String str) {
-        return new opc(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
-    }
-
-    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
-        if (!treeMap.containsKey(str)) {
-            j83 j83Var = new j83();
-            j83Var.a = new SpannableStringBuilder();
-            j83Var.b = null;
-            treeMap.put(str, j83Var);
+        usersSelectActivity.P.k(uid, wj5Var);
+        n7 n7Var = usersSelectActivity.c;
+        n7Var.u(false, TextUtils.isEmpty(n7Var.getText()));
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            this.a.setupEndValues();
+            this.a.cancel();
         }
-        CharSequence charSequence = ((j83) treeMap.get(str)).a;
-        charSequence.getClass();
-        return (SpannableStringBuilder) charSequence;
-    }
-
-    public final opc b(int i) {
-        ArrayList arrayList = this.m;
-        if (arrayList != null) {
-            return (opc) arrayList.get(i);
+        this.b = false;
+        if (z) {
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.a = animatorSet2;
+            animatorSet2.addListener(new eeb(this, (byte) 23));
+            this.a.setDuration(150L);
+            this.d = wj5Var;
+            ArrayList arrayList = this.c;
+            arrayList.clear();
+            arrayList.add(ObjectAnimator.ofFloat(this.d, View.SCALE_X, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(this.d, View.SCALE_Y, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(this.d, View.ALPHA, 0.0f, 1.0f));
         }
-        throw new IndexOutOfBoundsException();
+        addView(wj5Var);
     }
 
-    public final int c() {
-        ArrayList arrayList = this.m;
-        if (arrayList == null) {
-            return 0;
+    public final void b(wj5 wj5Var) {
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.w = true;
+        long uid = wj5Var.getUid();
+        if (uid > -9223372036854775801L) {
+            usersSelectActivity.x--;
         }
-        return arrayList.size();
+        usersSelectActivity.P.l(uid);
+        usersSelectActivity.Q.remove(wj5Var);
+        wj5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            this.a.cancel();
+        }
+        this.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.a = animatorSet2;
+        animatorSet2.addListener(new sa8((Object) this, (Object) wj5Var, (byte) 22));
+        this.a.setDuration(150L);
+        this.e = wj5Var;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(this.e, View.SCALE_X, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.e, View.SCALE_Y, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.e, View.ALPHA, 1.0f, 0.0f));
+        requestLayout();
     }
 
-    public final void d(TreeSet treeSet, boolean z) {
-        boolean z2;
-        String str = this.a;
-        boolean equals = "p".equals(str);
-        boolean equals2 = "div".equals(str);
-        if (z || equals || (equals2 && this.i != null)) {
-            long j = this.d;
-            if (j != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j));
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        Property property;
+        Property property2;
+        ArrayList arrayList;
+        int E;
+        int i3;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - bm.M(26.0f);
+        int M2 = bm.M(10.0f);
+        int M3 = bm.M(10.0f);
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            property = View.TRANSLATION_Y;
+            property2 = View.TRANSLATION_X;
+            arrayList = this.c;
+            if (i4 >= childCount) {
+                break;
             }
-            long j2 = this.e;
-            if (j2 != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j2));
-            }
-        }
-        if (this.m != null) {
-            for (int i = 0; i < this.m.size(); i++) {
-                opc opcVar = (opc) this.m.get(i);
-                if (!z && !equals) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+            View childAt = getChildAt(i4);
+            if (childAt instanceof wj5) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
+                if (childAt != this.e && childAt.getMeasuredWidth() + i5 > M) {
+                    M2 = nu9.w(8.0f, childAt.getMeasuredHeight(), M2);
+                    i5 = 0;
                 }
-                opcVar.d(treeSet, z2);
-            }
-        }
-    }
-
-    public final boolean f(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
-        long j3 = this.e;
-        if (i != 0 || j3 != -9223372036854775807L) {
-            if (j2 > j || j3 != -9223372036854775807L) {
-                if (j2 != -9223372036854775807L || j >= j3) {
-                    if (j2 <= j && j < j3) {
-                        return true;
-                    }
-                    return false;
+                if (childAt.getMeasuredWidth() + i6 > M) {
+                    M3 = nu9.w(8.0f, childAt.getMeasuredHeight(), M3);
+                    i6 = 0;
                 }
-                return true;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void g(long j, String str, ArrayList arrayList) {
-        String str2;
-        String str3 = this.h;
-        if (!"".equals(str3)) {
-            str = str3;
-        }
-        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
-            arrayList.add(new Pair(str, str2));
-            return;
-        }
-        for (int i = 0; i < c(); i++) {
-            b(i).g(j, str, arrayList);
-        }
-    }
-
-    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.opc.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
-    }
-
-    public final void i(long j, boolean z, String str, TreeMap treeMap) {
-        String str2;
-        boolean z2;
-        HashMap hashMap = this.k;
-        hashMap.clear();
-        HashMap hashMap2 = this.l;
-        hashMap2.clear();
-        String str3 = this.a;
-        if (!"metadata".equals(str3)) {
-            String str4 = this.h;
-            if ("".equals(str4)) {
-                str2 = str;
-            } else {
-                str2 = str4;
-            }
-            if (this.c && z) {
-                SpannableStringBuilder e = e(str2, treeMap);
-                String str5 = this.b;
-                str5.getClass();
-                e.append((CharSequence) str5);
-            } else if ("br".equals(str3) && z) {
-                e(str2, treeMap).append('\n');
-            } else if (f(j)) {
-                for (Map.Entry entry : treeMap.entrySet()) {
-                    CharSequence charSequence = ((j83) entry.getValue()).a;
-                    charSequence.getClass();
-                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
-                }
-                boolean equals = "p".equals(str3);
-                for (int i = 0; i < c(); i++) {
-                    opc b = b(i);
-                    if (!z && !equals) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    b.i(j, z2, str2, treeMap);
-                }
-                if (equals) {
-                    SpannableStringBuilder e2 = e(str2, treeMap);
-                    int length = e2.length() - 1;
-                    while (true) {
-                        if (length < 0) {
-                            break;
-                        } else if (e2.charAt(length) == ' ') {
-                            length--;
-                        } else if (e2.charAt(length) != '\n') {
-                            e2.append('\n');
+                int M4 = bm.M(13.0f) + i5;
+                if (!this.b) {
+                    wj5 wj5Var = this.e;
+                    if (childAt == wj5Var) {
+                        childAt.setTranslationX(bm.M(13.0f) + i6);
+                        childAt.setTranslationY(M3);
+                    } else if (wj5Var != null) {
+                        float f = M4;
+                        if (childAt.getTranslationX() != f) {
+                            i3 = 1;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, property2, f));
+                        } else {
+                            i3 = 1;
                         }
+                        float f2 = M2;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr = new float[i3];
+                            fArr[0] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, property, fArr));
+                        }
+                    } else {
+                        childAt.setTranslationX(M4);
+                        childAt.setTranslationY(M2);
                     }
                 }
-                for (Map.Entry entry2 : treeMap.entrySet()) {
-                    CharSequence charSequence2 = ((j83) entry2.getValue()).a;
-                    charSequence2.getClass();
-                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
+                if (childAt != this.e) {
+                    i5 = nu9.w(9.0f, childAt.getMeasuredWidth(), i5);
                 }
+                i6 = nu9.w(9.0f, childAt.getMeasuredWidth(), i6);
             }
+            i4++;
         }
+        if (bm.S1()) {
+            E = bm.M(372.0f) / 3;
+        } else {
+            Point point = bm.q;
+            E = vu8.E(158.0f, Math.min(point.x, point.y), 3);
+        }
+        if (M - i5 < E) {
+            M2 += bm.M(40.0f);
+            i5 = 0;
+        }
+        if (M - i6 < E) {
+            M3 += bm.M(40.0f);
+        }
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.c.measure(View.MeasureSpec.makeMeasureSpec(M - i5, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
+        if (!this.b) {
+            int M5 = bm.M(42.0f) + M3;
+            int M6 = bm.M(16.0f) + i5;
+            usersSelectActivity.S = M2;
+            if (this.a != null) {
+                int M7 = bm.M(42.0f) + M2;
+                if (usersSelectActivity.E != M7) {
+                    arrayList.add(ObjectAnimator.ofInt(usersSelectActivity, "containerHeight", M7));
+                }
+                float f3 = M6;
+                if (usersSelectActivity.c.getTranslationX() != f3) {
+                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, property2, f3));
+                }
+                float translationY = usersSelectActivity.c.getTranslationY();
+                float f4 = usersSelectActivity.S;
+                if (translationY != f4) {
+                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, property, f4));
+                }
+                usersSelectActivity.c.setAllowDrawCursor(false);
+                this.a.playTogether(arrayList);
+                this.a.start();
+                this.b = true;
+            } else {
+                usersSelectActivity.E = M5;
+                usersSelectActivity.c.setTranslationX(M6);
+                usersSelectActivity.c.setTranslationY(usersSelectActivity.S);
+            }
+        } else if (this.a != null && !usersSelectActivity.w && this.e == null) {
+            n7 n7Var = usersSelectActivity.c;
+            n7Var.bringPointIntoView(n7Var.getSelectionStart());
+        }
+        setMeasuredDimension(size, usersSelectActivity.E);
     }
 }

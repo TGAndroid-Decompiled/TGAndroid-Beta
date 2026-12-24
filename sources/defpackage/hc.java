@@ -8,10 +8,10 @@ import android.graphics.Paint;
 import android.graphics.RuntimeShader;
 import android.graphics.Shader;
 import android.os.Build;
-public abstract class hc implements chd {
+public abstract class hc implements bad {
     public final Paint a;
     public final RuntimeShader b;
-    public final yta c;
+    public final yna c;
     public final float[] d;
     public final Matrix e;
     public final Matrix f;
@@ -20,7 +20,7 @@ public abstract class hc implements chd {
     public hc(String str) {
         Paint paint = new Paint();
         this.a = paint;
-        this.c = new yta(Shader.TileMode.REPEAT);
+        this.c = new yna(Shader.TileMode.REPEAT);
         this.d = new float[4];
         this.e = new Matrix();
         this.f = new Matrix();
@@ -29,59 +29,59 @@ public abstract class hc implements chd {
         paint.setShader(b);
     }
 
-    public final void a(Canvas canvas, qgd qgdVar) {
-        int i = qgdVar.a;
+    public final void a(Canvas canvas, p9d p9dVar) {
+        int i = p9dVar.a;
         Paint paint = this.a;
         if (i >= 255) {
             paint.setXfermode(nc.a);
             paint.setAlpha(255);
         } else {
             paint.setXfermode(null);
-            paint.setAlpha(qgdVar.a);
+            paint.setAlpha(p9dVar.a);
         }
-        canvas.drawRect(qgdVar.b, paint);
+        canvas.drawRect(p9dVar.b, paint);
     }
 
-    public final boolean b(qgd qgdVar) {
+    public final boolean b(p9d p9dVar) {
         boolean z = this.h;
         Matrix matrix = this.f;
-        if (z && matrix.equals(qgdVar.c)) {
+        if (z && matrix.equals(p9dVar.c)) {
             return false;
         }
         this.h = true;
-        matrix.set(qgdVar.c);
+        matrix.set(p9dVar.c);
         return true;
     }
 
-    public final void c(String str, yta ytaVar, Bitmap bitmap, Matrix matrix, boolean z) {
-        if (!ytaVar.c(bitmap) && !z) {
+    public final void c(String str, yna ynaVar, Bitmap bitmap, Matrix matrix, boolean z) {
+        if (!ynaVar.c(bitmap) && !z) {
             return;
         }
-        ytaVar.d.setLocalMatrix(matrix);
-        this.b.setInputBuffer(str, ytaVar.d);
+        ynaVar.d.setLocalMatrix(matrix);
+        this.b.setInputBuffer(str, ynaVar.d);
     }
 
-    public final void d(qgd qgdVar) {
-        Bitmap bitmap = qgdVar.k;
-        Matrix matrix = qgdVar.d;
-        yta ytaVar = this.c;
-        boolean c = ytaVar.c(bitmap);
+    public final void d(p9d p9dVar) {
+        Bitmap bitmap = p9dVar.k;
+        Matrix matrix = p9dVar.d;
+        yna ynaVar = this.c;
+        boolean c = ynaVar.c(bitmap);
         Matrix matrix2 = this.e;
         if (!c && matrix2.equals(matrix)) {
             return;
         }
         matrix2.set(matrix);
-        ytaVar.d.setLocalMatrix(matrix);
+        ynaVar.d.setLocalMatrix(matrix);
         float[] fArr = this.d;
-        yta.d(matrix, fArr);
+        yna.d(matrix, fArr);
         boolean z = false;
         int i = 1;
-        if (yta.a(fArr[0]) && yta.a(fArr[1])) {
+        if (yna.a(fArr[0]) && yna.a(fArr[1])) {
             z = true;
         }
-        if (ytaVar.c != z) {
-            ytaVar.c = z;
-            BitmapShader bitmapShader = ytaVar.d;
+        if (ynaVar.c != z) {
+            ynaVar.c = z;
+            BitmapShader bitmapShader = ynaVar.d;
             if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
                 if (!z) {
                     i = 2;
@@ -89,6 +89,6 @@ public abstract class hc implements chd {
                 bitmapShader.setFilterMode(i);
             }
         }
-        this.b.setInputBuffer("shaderPattern", ytaVar.d);
+        this.b.setInputBuffer("shaderPattern", ynaVar.d);
     }
 }

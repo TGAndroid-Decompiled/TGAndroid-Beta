@@ -1,9 +1,11 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public final class ssa extends ka9 {
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class ssa extends ViewOutlineProvider {
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), bm.M(24.0f) + view.getHeight(), bm.M(24.0f));
     }
 }

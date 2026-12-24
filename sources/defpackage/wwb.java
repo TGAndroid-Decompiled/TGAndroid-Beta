@@ -1,10 +1,24 @@
 package defpackage;
-public interface wwb {
-    public static final e4g E = new e4g((byte) 27);
 
-    ywb M(ew4 ew4Var);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
+public final class wwb extends c4 {
+    public static final Parcelable.Creator<wwb> CREATOR = new fkd((byte) 0);
+    public final int a;
+    public List b;
 
-    int b1(ew4 ew4Var);
+    public wwb(int i, List list) {
+        this.a = i;
+        this.b = list;
+    }
 
-    boolean s(ew4 ew4Var);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        ucf.p(parcel, 2, this.b);
+        ucf.s(parcel, r);
+    }
 }

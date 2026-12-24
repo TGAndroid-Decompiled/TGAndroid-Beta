@@ -1,10 +1,20 @@
 package defpackage;
-public final class im0 {
-    public final byte[] a;
-    public final byte[] b;
+public interface im0 {
+    int H0();
 
-    public im0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
-    }
+    int P0();
+
+    int P1();
+
+    float S0();
+
+    float T0();
+
+    int j();
+
+    int r0();
+
+    float x1();
+
+    int y1();
 }

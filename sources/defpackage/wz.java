@@ -1,19 +1,33 @@
 package defpackage;
-public final class wz implements df4, w13 {
-    public final k00 a;
 
-    @Override
-    public final void L(int i, float f, float f2, ef4 ef4Var) {
-        this.a.Z0();
+import android.content.Context;
+import android.view.View;
+public final class wz implements View.OnClickListener {
+    public final byte a;
+    public final Context b;
+    public final k0c c;
+
+    public wz(Context context, k0c k0cVar, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = k0cVar;
     }
 
     @Override
-    public final void n(long j) {
-        k00 k00Var = this.a;
-        k00Var.a1(j, k00Var.q2);
-    }
-
-    @Override
-    public final void z0(float f, int i) {
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                new vab(this.b, this.c).show();
+                return;
+            case 1:
+                new vab(this.b, this.c).show();
+                return;
+            case 2:
+                new vab(this.b, this.c).show();
+                return;
+            default:
+                new vab(this.b, this.c).show();
+                return;
+        }
     }
 }

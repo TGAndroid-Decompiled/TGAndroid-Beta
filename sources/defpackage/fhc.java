@@ -1,33 +1,24 @@
 package defpackage;
+public final class fhc implements g66, f66 {
+    public final aic a;
+    public final fc7 b;
+    public final b31 c;
+    public final ir2 d;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class fhc implements RequestDelegate {
-    public final long a;
-    public final int b;
-    public final khc c;
-
-    public fhc(khc khcVar, long j, int i) {
-        this.c = khcVar;
-        this.a = j;
-        this.b = i;
+    public fhc(aic aicVar, fc7 fc7Var, b31 b31Var, ir2 ir2Var) {
+        this.a = aicVar;
+        this.b = fc7Var;
+        this.c = b31Var;
+        this.d = ir2Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-            khc khcVar = this.c;
-            ep7 messagesController = khcVar.getMessagesController();
-            int i = tL_messages_affectedHistory.pts;
-            int i2 = tL_messages_affectedHistory.pts_count;
-            long j = this.a;
-            messagesController.W3(i, i2, j);
-            int i3 = tL_messages_affectedHistory.offset;
-            if (i3 > 0) {
-                khcVar.c(this.b, i3, j);
-            }
-        }
+    public final void a(String str) {
+        bm.g3(new y7b(this.a, this.b, str, this.c, this.d, (byte) 11));
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        bm.g3(new x3b(this.a, this.b, this.c, this.d, (byte) 18));
     }
 }

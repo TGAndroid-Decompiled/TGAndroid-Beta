@@ -1,27 +1,78 @@
 package defpackage;
-public final class ew8 extends rw4 {
-    public final tac f;
 
-    public ew8(uac uacVar) {
-        super(uacVar);
-        this.f = new tac();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ew8 extends bi9 {
+    public final Paint f3;
+    private Path g3;
+    public final hw8 h3;
+
+    public ew8(hw8 hw8Var, Context context) {
+        super(context, null);
+        this.h3 = hw8Var;
+        Paint paint = new Paint(1);
+        this.f3 = paint;
+        paint.setColor(p0c.v0(null, p0c.b5, false));
+        this.g3 = new Path();
     }
 
     @Override
-    public final rac f(int i, rac racVar, boolean z) {
-        uac uacVar = this.e;
-        rac f = uacVar.f(i, racVar, z);
-        if (uacVar.m(f.c, this.f, 0L).a()) {
-            Object obj = racVar.a;
-            Object obj2 = racVar.b;
-            int i2 = racVar.c;
-            long j = racVar.d;
-            long j2 = racVar.e;
-            ha haVar = ha.c;
-            f.h(obj, obj2, i2, j, j2, true);
-            return f;
+    public final void dispatchDraw(Canvas canvas) {
+        this.g3.rewind();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.g3.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
+        int v0 = p0c.v0(null, p0c.b5, false);
+        Paint paint = this.f3;
+        paint.setColor(v0);
+        canvas.drawPath(this.g3, paint);
+        canvas.save();
+        canvas.clipPath(this.g3);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.h3.n.r0 >= 1.0f) {
+            return false;
         }
-        f.f = true;
-        return f;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.h3.n.r0 >= 1.0f) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        PremiumPreviewFragment premiumPreviewFragment = this.h3.n;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            ArrayList arrayList = premiumPreviewFragment.d;
+            if (i5 < arrayList.size()) {
+                premiumPreviewFragment.N.a((jw8) arrayList.get(i5), false);
+                premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+                ((jw8) arrayList.get(i5)).h = i6;
+                i6 += premiumPreviewFragment.N.getMeasuredHeight();
+                i5++;
+            } else {
+                premiumPreviewFragment.P = i6;
+                return;
+            }
+        }
     }
 }

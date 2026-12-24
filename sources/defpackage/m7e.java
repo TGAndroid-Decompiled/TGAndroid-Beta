@@ -1,58 +1,21 @@
 package defpackage;
-public final class m7e extends z7e {
-    public final transient z7e r;
 
-    public m7e(z7e z7eVar) {
-        super((byte) 4);
-        this.r = z7eVar;
-    }
+import java.nio.charset.Charset;
+public final class m7e {
+    public static final y1e b = new y1e((byte) 1);
+    public final a8e a;
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        z7e z7eVar = this.r;
-        irf.a(i, z7eVar.size());
-        return z7eVar.get((z7eVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        z7e z7eVar = this.r;
-        int lastIndexOf = z7eVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public m7e() {
+        s9e s9eVar;
+        try {
+            s9eVar = (s9e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            s9eVar = b;
         }
-        return (z7eVar.size() - 1) - lastIndexOf;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        z7e z7eVar = this.r;
-        int indexOf = z7eVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
-        }
-        return (z7eVar.size() - 1) - indexOf;
-    }
-
-    @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final z7e y() {
-        return this.r;
-    }
-
-    @Override
-    public final z7e subList(int i, int i2) {
-        z7e z7eVar = this.r;
-        irf.b(i, i2, z7eVar.size());
-        return z7eVar.subList(z7eVar.size() - i2, z7eVar.size() - i).y();
+        s9e[] s9eVarArr = {y1e.b, s9eVar};
+        ?? obj = new Object();
+        obj.a = s9eVarArr;
+        Charset charset = k2e.a;
+        this.a = obj;
     }
 }

@@ -1,32 +1,61 @@
 package defpackage;
 
-import java.util.function.ToDoubleFunction;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class x38 implements ToDoubleFunction {
-    public final byte a;
+import java.util.Calendar;
+import java.util.Locale;
+public final class x38 {
+    public int a;
+    public int b;
 
-    public x38(byte b) {
-        this.a = b;
+    public x38(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 1:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 2:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 3:
-                return t8b.U0((TL_stars.starGiftAttributeBackdrop) obj);
-            case 4:
-                return t8b.U0((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return t8b.U0((TL_stars.starGiftAttributeModel) obj);
-            default:
-                return ((v0d) obj).a;
+    public static String a(int i) {
+        String str;
+        String str2;
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        wi6 D0 = wi6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = wi6.c0;
+                    if (z) {
+                        str = "HH:mm";
+                    } else {
+                        str = "h:mm a";
+                    }
+                    if (z) {
+                        str2 = "HH:mm";
+                    } else {
+                        str2 = "h:mm a";
+                    }
+                    D0.c = wi6.k(str, str2, locale);
+                }
+            }
         }
+        String format = D0.c.format(calendar.getTime());
+        if (i > 1440) {
+            return wi6.a0(null, null, 2131752723, format);
+        }
+        return format;
+    }
+
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

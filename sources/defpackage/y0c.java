@@ -1,25 +1,39 @@
 package defpackage;
 
-import android.util.Pair;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class y0c extends ArrayList {
-    public final Class a;
-    public final Class b;
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
+public final class y0c implements mh9, vd {
+    public final byte a;
+    public final ThemeActivity b;
 
-    public y0c(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
+    public y0c(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    public final e29 f() {
-        int size = size();
-        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
-        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
-        for (int i = 0; i < size; i++) {
-            objArr[i] = ((Pair) get(i)).first;
-            objArr2[i] = ((Pair) get(i)).second;
+    @Override
+    public final int run() {
+        return this.b.B0();
+    }
+
+    @Override
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                dk.T(themeActivity, 0, null, null);
+                return;
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
         }
-        return new e29(objArr, objArr2);
     }
 }

@@ -1,36 +1,30 @@
 package defpackage;
+public final class b06 implements Runnable {
+    public final byte a;
+    public final n7 b;
 
-import j$.util.Objects;
-public final class b06 extends xsc {
-    public int b;
-    public Object c;
-    public final xsc d;
-
-    public b06(xsc xscVar) {
-        super((byte) 0);
-        this.d = xscVar;
+    public b06(n7 n7Var, byte b) {
+        this.a = b;
+        this.b = n7Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b <= 0 && !this.d.hasNext()) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        n7 n7Var = this.b;
+        switch (b) {
+            case 0:
+                bm.I3(n7Var);
+                return;
+            case 1:
+                bm.I3(n7Var);
+                return;
+            case 2:
+                bm.I3(n7Var);
+                return;
+            default:
+                bm.I3(n7Var);
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            f58 f58Var = (f58) this.d.next();
-            this.c = f58Var.a;
-            i = f58Var.a();
-            this.b = i;
-        }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
     }
 }

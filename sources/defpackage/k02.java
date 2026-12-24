@@ -1,84 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class k02 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final int c;
-    public final Object d;
+public interface k02 {
+    oya D();
 
-    public k02(int i, long j, ug7 ug7Var) {
-        this.a = (byte) 4;
-        this.b = j;
-        this.c = i;
-        this.d = ug7Var;
-    }
+    boolean K();
 
-    private final void a() {
-        ug7 ug7Var = (ug7) this.d;
-        HashMap hashMap = iu8.d;
-        long j = this.b;
-        ArrayList arrayList = (ArrayList) hashMap.remove(Long.valueOf(j));
-        if (iu8.e.remove(Long.valueOf(j))) {
-            int i = this.c;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    iu8.b(i, ug7Var, (Runnable) obj);
-                }
-                return;
-            }
-            iu8.b(i, ug7Var, null);
-        }
-    }
+    long M();
 
-    private final void b() {
-        int i;
-        k5 k5Var = (k5) this.d;
-        noa B = noa.B(k5Var.a);
-        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.b);
-        if (arrayList != null && !arrayList.isEmpty()) {
-            zna znaVar = (zna) arrayList.get(0);
-            ug7 ug7Var = (ug7) y40.g(1, znaVar.x);
-            znaVar.G = ug7Var.f1();
-            ug7Var.k.params.put("final", "1");
-            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-            tL_messages_messages.messages.add(ug7Var.k);
-            if (!znaVar.I && !znaVar.J) {
-                sr7 a0 = sr7.a0(k5Var.a);
-                long j = znaVar.a;
-                if (this.c != 0) {
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                a0.l1(-2, 0, i, j, 0L, tL_messages_messages, false);
-            }
-            B.s0(znaVar, true);
-        }
-    }
+    long a();
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k02.run():void");
-    }
+    long c();
 
-    public k02(Object obj, int i, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.b = j;
-    }
+    TLRPC.Chat f();
 
-    public k02(Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = i;
-    }
+    ze2 getGroupCall();
+
+    TLRPC.User i();
+
+    void k(int i, int i2, boolean z, int i3, boolean z2, int i4);
+
+    boolean o();
+
+    z92 q();
+
+    void s();
 }

@@ -1,35 +1,34 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class az4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final bz4 b;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class az4 {
+    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
+    public int a = -1;
+    public int b = -1;
 
-    public az4(bz4 bz4Var, byte b) {
-        this.a = b;
-        this.b = bz4Var;
+    public final boolean a(String str) {
+        Matcher matcher = c.matcher(str);
+        if (matcher.find()) {
+            try {
+                String group = matcher.group(1);
+                String str2 = spc.a;
+                int parseInt = Integer.parseInt(group, 16);
+                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
+                if (parseInt > 0 || parseInt2 > 0) {
+                    this.a = parseInt;
+                    this.b = parseInt2;
+                    return true;
+                }
+                return false;
+            } catch (NumberFormatException unused) {
+                return false;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        bz4 bz4Var = this.b;
-        switch (b) {
-            case 0:
-                int[] iArr = bz4Var.M;
-                bz4Var.L = iArr;
-                bz4Var.N = 0.0f;
-                bz4Var.c(iArr, 0);
-                if (bz4Var.isAttachedToWindow()) {
-                    cm.g3(bz4Var.Q, 2000L);
-                    return;
-                }
-                return;
-            default:
-                bz4Var.V = 1.0f;
-                bz4Var.invalidate();
-                return;
-        }
+    public final void b(defpackage.pn7 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.az4.b(pn7):void");
     }
 }

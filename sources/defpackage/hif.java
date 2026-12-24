@@ -1,8 +1,6 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface hif extends IInterface {
-    void t(yve yveVar);
-
-    void zze();
+public abstract class hif {
+    public void a() {
+        throw null;
+    }
 }

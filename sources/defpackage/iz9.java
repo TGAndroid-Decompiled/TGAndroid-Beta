@@ -1,40 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public abstract class iz9 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+public final class iz9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final kz9 a;
 
-    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
-        synchronized (iz9.class) {
-            a.clear();
-            b.clear();
-            int i = 0;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    TLRPC.Photo photo = (TLRPC.Photo) obj;
-                    if (photo != null) {
-                        a.put(Long.valueOf(photo.id), photo);
-                    }
+    public iz9(kz9 kz9Var) {
+        this.a = kz9Var;
+    }
+
+    @Override
+    public final void onCameraInit() {
+        kz9 kz9Var = this.a;
+        jz9 jz9Var = kz9Var.a;
+        if (kz9Var.c > 0) {
+            return;
+        }
+        CameraController.getInstance().recordVideo(jz9Var.getCameraSessionObject(), kz9Var.b, false, new iz9(kz9Var), new hz9(kz9Var, (byte) 1), jz9Var, true);
+    }
+
+    @Override
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        kz9 kz9Var = this.a;
+        kz9Var.d = currentTimeMillis;
+        bm.r(kz9Var.h);
+        if (!kz9Var.y) {
+            if (j > 1000) {
+                kz9Var.a.destroy(true, null);
+                xp0 xp0Var = kz9Var.n;
+                if (xp0Var != null) {
+                    xp0Var.a(kz9Var.b, str, Long.valueOf(j));
+                    return;
                 }
+                return;
             }
-            if (arrayList2 != null) {
-                int size2 = arrayList2.size();
-                while (i < size2) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    TLRPC.Document document = (TLRPC.Document) obj2;
-                    if (document != null) {
-                        b.put(Long.valueOf(document.id), document);
-                    }
-                }
-            }
+            kz9Var.a(false);
         }
     }
 }

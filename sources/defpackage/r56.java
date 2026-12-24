@@ -1,27 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class r56 extends o8 {
-    public final ViewGroup p;
-    public final y56 q;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class r56 extends ml9 {
+    public final Bitmap F;
+    public final sm8 G;
 
-    public r56(y56 y56Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.q = y56Var;
-        this.p = viewGroup;
+    public r56(sm8 sm8Var, Context context, v78 v78Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, v78Var, bitmap, null, null);
+        this.G = sm8Var;
+        this.F = bitmap2;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.p;
-        y56 y56Var = this.q;
-        y56Var.w(viewGroup);
-        Runnable runnable = y56Var.p;
-        if (runnable != null) {
-            runnable.run();
-            y56Var.p = null;
+    public final void g(b21 b21Var) {
+        int indexOf = b21.a.indexOf(b21Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
         }
+        sm8 sm8Var = this.G;
+        sm8Var.U0.b(indexOf);
+        sm8Var.s(b21Var);
     }
 }

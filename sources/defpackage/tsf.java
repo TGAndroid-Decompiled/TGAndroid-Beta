@@ -1,83 +1,37 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class tsf extends xsc implements ListIterator {
-    public final int b;
-    public int c;
-    public final fxf d;
-
-    public tsf(fxf fxfVar, int i) {
-        super((byte) 3);
-        int size = fxfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = fxfVar;
-            return;
-        }
-        au3.e(lsf.c(i, size, "index"));
-        throw null;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
+public final class tsf {
+    public static void a() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    public static void b(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
     }
 
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public static void c(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
+    public static void d(int i, Object obj) {
+        String obj2 = obj.toString();
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public static void e(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
     }
 
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        wd5.o();
-        return null;
+    public static void f(String str) {
+        throw new zzsx(str);
     }
 
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        wd5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public static void g(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
     }
 }

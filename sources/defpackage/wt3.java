@@ -1,184 +1,293 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Locale;
 public final class wt3 {
-    public static final HashSet h = new HashSet(Arrays.asList("a", "an", "and", "the", "but", "so", "or", "to", "of", "in", "on", "at", "for", "with", "it", "it's", "that", "this", "these", "those", "then", "than", "also", "because", "which", "who", "if", "when", "while", "just", "like", "is", "are", "was", "were", "be", "been", "we", "you", "they", "he", "she", "my", "our", "your", "their", "his", "her", "not", "as", "what", "how", "why", "where", "there", "here", "now", "do", "does", "did", "have", "has", "had", "will", "would", "can", "could", "should", "maybe", "really", "very", "too", "и", "а", "но", "что", "как", "это", "в", "во", "на", "с", "со", "к", "по", "за", "из", "у", "о", "об", "от", "до", "для", "что-то", "где", "почему", "зачем", "сейчас", "не", "ни", "же", "ли", "бы", "то", "так", "там", "тут", "вот", "ну", "или", "если", "когда", "потому", "чтобы", "мы", "вы", "он", "она", "они", "оно", "ты", "я", "мой", "моя", "мне", "меня", "его", "её", "их", "был", "была", "было", "были", "будет", "уже", "ещё", "еще", "тоже", "очень", "просто", "наверное", "может"));
-    public boolean d;
-    public boolean f;
-    public ie3 g;
-    public final StringBuilder a = new StringBuilder();
-    public String b = "";
-    public String c = "";
-    public int e = -1;
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final byte d;
+    public boolean e;
+    public final RenderNode[] f;
+    public long g;
+    public final RectF h = new RectF();
+    public final erb i = new Object();
+    public final ArrayList j = new ArrayList();
+    public int k;
+    public int l;
+    public Rect m;
 
-    public static String b(String str) {
-        if (str == null) {
-            return "null";
-        }
-        return "<" + str.length() + " chars>";
-    }
-
-    public static java.lang.String d(java.lang.String r7, java.lang.String r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wt3.d(java.lang.String, java.lang.String):java.lang.String");
-    }
-
-    public static String e(int i, String str) {
-        String[] split = str.trim().split("\\s+");
-        int i2 = 0;
-        int i3 = 0;
-        while (i2 < split.length && i3 < i) {
-            if (!j(split[i2]).isEmpty()) {
-                i3++;
-            }
-            i2++;
-        }
-        StringBuilder sb = new StringBuilder();
-        while (i2 < split.length) {
-            if (sb.length() > 0) {
-                sb.append(' ');
-            }
-            sb.append(split[i2]);
-            i2++;
-        }
-        return sb.toString();
-    }
-
-    public static String h(String str, String str2) {
-        String trim;
-        String str3 = "";
-        if (str == null) {
-            trim = "";
+    public wt3(boolean z) {
+        byte b;
+        boolean e = nf6.e(262144);
+        this.a = e;
+        this.c = true;
+        if (!e && !z) {
+            b = 8;
         } else {
-            trim = str.trim();
+            b = 1;
         }
-        if (str2 != null) {
-            str3 = str2.trim();
-        }
-        if (trim.isEmpty()) {
-            return str3;
-        }
-        if (str3.isEmpty()) {
-            return trim;
-        }
-        boolean z = true;
-        char charAt = trim.charAt(trim.length() - 1);
-        if (charAt != '.' && charAt != '?' && charAt != '!' && charAt != 8230) {
-            z = false;
-        }
-        int codePointAt = str3.codePointAt(0);
-        if (z) {
-            if (Character.isLowerCase(codePointAt)) {
-                str3 = new String(Character.toChars(Character.toUpperCase(codePointAt))).concat(str3.substring(Character.charCount(codePointAt)));
-            }
-        } else if (Character.isUpperCase(codePointAt)) {
-            int i = 0;
-            while (true) {
-                if ((i >= str3.length() || !Character.isLetter(str3.charAt(i))) && (i >= str3.length() || str3.charAt(i) != '\'')) {
-                    break;
-                }
+        this.d = b;
+        this.b = z;
+        this.f = new RenderNode[e ? 2 : 1];
+        int i = 0;
+        while (true) {
+            RenderNode[] renderNodeArr = this.f;
+            if (i < renderNodeArr.length) {
+                renderNodeArr[i] = bw1.k();
                 i++;
-            }
-            String substring = str3.substring(0, i);
-            Locale locale = Locale.ROOT;
-            String lowerCase = substring.toLowerCase(locale);
-            if (str3.substring(Character.charCount(codePointAt), i).equals(str3.substring(Character.charCount(codePointAt), i).toLowerCase(locale)) && h.contains(lowerCase)) {
-                str3 = new String(Character.toChars(Character.toLowerCase(codePointAt))).concat(str3.substring(Character.charCount(codePointAt)));
+            } else {
+                return;
             }
         }
-        return ny6.m(trim, " ", str3);
     }
 
-    public static String j(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isLetterOrDigit(charAt) || charAt == '\'') {
-                sb.append(Character.toLowerCase(charAt));
+    public static float a(float f, float f2) {
+        float f3;
+        float f4 = 0.0f;
+        if (f > 0.0f) {
+            f3 = (f * 0.57735f) + 0.5f;
+        } else {
+            f3 = 0.0f;
+        }
+        float f5 = f3 / f2;
+        if (f5 > 0.5f) {
+            f4 = (f5 - 0.5f) / 0.57735f;
+        }
+        return Math.max(1.0f, f4);
+    }
+
+    public final void b(Canvas canvas, int i) {
+        if (canvas.isHardwareAccelerated()) {
+            boolean z = this.a;
+            if (!z && this.c) {
+                canvas.drawRenderNode(this.f[0]);
+                return;
+            } else if (i == -2) {
+                canvas.drawRenderNode(this.f[!z ? 1 : 0]);
+                return;
+            } else if (i == -4) {
+                canvas.drawRenderNode(this.f[0]);
+                return;
+            } else if (i == -3) {
+                canvas.drawRenderNode(this.f[1]);
+                return;
+            } else {
+                return;
             }
         }
-        return sb.toString();
+        cub.a();
     }
 
-    public static boolean k(String str, String str2) {
-        if (str.length() < 3 || str2.length() < 3 || !str.regionMatches(0, str2, 0, Math.min(3, Math.min(str.length(), str2.length()))) || Math.abs(str.length() - str2.length()) > 4) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean l(ArrayList arrayList, ArrayList arrayList2, int i) {
-        if (i > 0 && arrayList.size() >= i && arrayList2.size() >= i) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (((String) arrayList.get(i2)).equals(arrayList2.get(i2))) {
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public static ArrayList n(String str) {
-        ArrayList arrayList = new ArrayList();
-        if (str != null) {
-            for (String str2 : str.trim().split("\\s+")) {
-                String j = j(str2);
-                if (!j.isEmpty()) {
-                    arrayList.add(j);
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public final void a(java.lang.String r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wt3.a(java.lang.String, boolean):void");
-    }
-
-    public final void c(String str) {
-        String h2 = h(this.b, this.c);
-        this.b = "";
-        this.c = "";
-        this.d = false;
-        this.f = false;
-        if (!h2.isEmpty()) {
-            StringBuilder sb = this.a;
-            String d = d(sb.toString(), h2);
-            if (!d.isEmpty()) {
-                String h3 = h(sb.toString(), d);
-                sb.setLength(0);
-                sb.append(h3);
-            }
-            i("session " + this.e + " close(" + str + ") +\"" + b(d) + "\" → " + sb.length() + " chars");
+    public final void c(Canvas canvas, int i) {
+        int i2;
+        boolean z = this.a;
+        if (!z && this.c) {
+            i2 = 0;
+        } else if (i == -2) {
+            i2 = !z ? 1 : 0;
+        } else if (i == -4) {
+            i2 = 3;
+        } else if (i == -3) {
+            i2 = 1;
+        } else {
             return;
         }
-        i("session " + this.e + " close(" + str + ") empty");
-    }
-
-    public final void f(int i, String str) {
-        if (!g(i)) {
-            i("session " + i + " end(" + str + ") for a closed session ignored");
-            return;
-        }
-        c(str);
-    }
-
-    public final boolean g(int i) {
-        if (this.f && i == this.e) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void i(String str) {
-        if (this.g != null) {
-            pj4.b("Dictation: ".concat(str));
+        for (int i3 = 0; i3 < this.k; i3++) {
+            vt3 vt3Var = (vt3) this.j.get(i3);
+            Rect rect = vt3Var.d;
+            if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom)) {
+                canvas.save();
+                Rect rect2 = vt3Var.d;
+                canvas.translate(rect2.left, rect2.top);
+                RenderNode d = d(i2, i3);
+                if (!d.hasDisplayList()) {
+                    this.e = true;
+                }
+                canvas.drawRenderNode(d);
+                canvas.restore();
+            }
         }
     }
 
-    public final String m() {
-        return h(h(this.a.toString(), this.b), this.c);
+    public final RenderNode d(int i, int i2) {
+        ut3 ut3Var;
+        vt3 vt3Var = (vt3) this.j.get(i2);
+        if (this.a && (ut3Var = vt3Var.c) != null) {
+            if (i == 3) {
+                return ut3Var.c[0];
+            }
+            if (i == 0) {
+                RenderNode[] renderNodeArr = ut3Var.c;
+                return renderNodeArr[renderNodeArr.length - 1];
+            }
+            return vt3Var.b.c[0];
+        }
+        RenderNode[] renderNodeArr2 = vt3Var.b.c;
+        return renderNodeArr2[Math.min(i, renderNodeArr2.length - 1)];
+    }
+
+    public final void e(vp5 vp5Var, int i, int i2) {
+        long j;
+        int i3 = 0;
+        int i4 = 0;
+        while (true) {
+            int i5 = this.k;
+            ArrayList arrayList = this.j;
+            if (i3 < i5) {
+                vt3 vt3Var = (vt3) arrayList.get(i3);
+                Rect rect = vt3Var.d;
+                RectF rectF = this.h;
+                rectF.set(rect);
+                erb erbVar = this.i;
+                erbVar.a = 0L;
+                erbVar.b = false;
+                vp5Var.a(erbVar, rectF);
+                boolean z = erbVar.b;
+                if (z) {
+                    j = -1;
+                } else {
+                    j = erbVar.a;
+                }
+                if (z || vt3Var.e != j || !vt3Var.a.hasDisplayList()) {
+                    vt3Var.e = j;
+                    if (this.m == null) {
+                        vt3 vt3Var2 = (vt3) arrayList.get(i3);
+                        Rect rect2 = vt3Var2.d;
+                        this.m = rect2;
+                        this.l = i3;
+                        int width = rect2.width();
+                        byte b = this.d;
+                        int i6 = width / b;
+                        int height = rect2.height() / b;
+                        vt3Var2.a.setPosition(0, 0, i6, height);
+                        RecordingCanvas beginRecording = vt3Var2.a.beginRecording(i6, height);
+                        float f = 1.0f / b;
+                        beginRecording.scale(f, f);
+                        beginRecording.save();
+                        beginRecording.translate(-rect.left, -rect.top);
+                        vp5Var.e(beginRecording, rectF);
+                        beginRecording.restore();
+                        if (this.m != null) {
+                            vt3 vt3Var3 = (vt3) arrayList.get(this.l);
+                            vt3Var3.a.endRecording();
+                            ut3 ut3Var = vt3Var3.b;
+                            ut3 ut3Var2 = vt3Var3.c;
+                            RenderNode renderNode = vt3Var3.a;
+                            if (ut3Var2 != null) {
+                                ut3Var2.a(renderNode);
+                                ut3Var.a(ut3Var2.c[0]);
+                            } else {
+                                ut3Var.a(renderNode);
+                            }
+                            this.m = null;
+                            i4++;
+                        } else {
+                            cub.a();
+                            return;
+                        }
+                    } else {
+                        cub.a();
+                        return;
+                    }
+                }
+                i3++;
+            } else if (i4 > 0) {
+                long s = uz6.s(uz6.s(0L, i), i2);
+                int i7 = 0;
+                boolean z2 = false;
+                while (true) {
+                    RenderNode[] renderNodeArr = this.f;
+                    if (i7 >= renderNodeArr.length) {
+                        break;
+                    }
+                    RenderNode renderNode2 = renderNodeArr[i7];
+                    s = uz6.s(s, renderNode2.getUniqueId());
+                    for (int i8 = 0; i8 < this.k; i8++) {
+                        RenderNode d = d(i7, i8);
+                        Rect rect3 = ((vt3) arrayList.get(i8)).d;
+                        s = uz6.s(uz6.s(uz6.s(uz6.s(uz6.s(s, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
+                    }
+                    if (!renderNode2.hasDisplayList()) {
+                        z2 = true;
+                    }
+                    i7++;
+                }
+                if (s != this.g || z2) {
+                    this.g = s;
+                    int i9 = 0;
+                    while (true) {
+                        RenderNode[] renderNodeArr2 = this.f;
+                        if (i9 < renderNodeArr2.length) {
+                            RenderNode renderNode3 = renderNodeArr2[i9];
+                            renderNode3.setPosition(0, 0, i, i2);
+                            RecordingCanvas beginRecording2 = renderNode3.beginRecording(i, i2);
+                            for (int i10 = 0; i10 < this.k; i10++) {
+                                beginRecording2.save();
+                                Rect rect4 = ((vt3) arrayList.get(i10)).d;
+                                beginRecording2.translate(rect4.left, rect4.top);
+                                beginRecording2.drawRenderNode(d(i9, i10));
+                                beginRecording2.restore();
+                            }
+                            renderNode3.endRecording();
+                            i9++;
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void f(float f, float f2) {
+        for (int i = 0; i < this.k; i++) {
+            vt3 vt3Var = (vt3) this.j.get(i);
+            vt3Var.b.b(f, f2);
+            ut3 ut3Var = vt3Var.c;
+            if (ut3Var != null) {
+                ut3Var.b(f, f2);
+            }
+        }
+    }
+
+    public final void g(int i, ArrayList arrayList) {
+        ArrayList arrayList2;
+        this.k = i;
+        while (true) {
+            int i2 = this.k;
+            arrayList2 = this.j;
+            if (i2 <= arrayList2.size()) {
+                break;
+            }
+            arrayList2.add(new vt3(this));
+        }
+        for (int i3 = 0; i3 < this.k; i3++) {
+            ((vt3) arrayList2.get(i3)).a((RectF) arrayList.get(i3));
+        }
+    }
+
+    public final void h(h55 h55Var) {
+        ArrayList arrayList;
+        this.k = h55Var.b;
+        while (true) {
+            int i = this.k;
+            arrayList = this.j;
+            if (i <= arrayList.size()) {
+                break;
+            }
+            arrayList.add(new vt3(this));
+        }
+        for (int i2 = 0; i2 < this.k; i2++) {
+            ((vt3) arrayList.get(i2)).a(h55Var.c(i2));
+        }
     }
 }

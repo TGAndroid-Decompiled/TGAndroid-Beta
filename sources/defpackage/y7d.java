@@ -1,36 +1,52 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class y7d implements ValueAnimator.AnimatorUpdateListener {
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+public final class y7d extends d6 {
     public final byte a;
-    public final b8d b;
+    public final e b;
 
-    public y7d(b8d b8dVar, byte b) {
+    public y7d(e eVar, byte b) {
         this.a = b;
-        this.b = b8dVar;
+        this.b = eVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void b(int i) {
+        int i2;
         byte b = this.a;
-        b8d b8dVar = this.b;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                b8dVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b8dVar.invalidate();
-                return;
-            case 1:
-                b8dVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                b8dVar.invalidate();
-                return;
-            case 2:
-                b8dVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                b8dVar.invalidate();
-                return;
+                e8d e8dVar = (e8d) eVar;
+                if (i == -1) {
+                    e8dVar.finishFragment();
+                    return;
+                } else if (i == 2) {
+                    Activity parentActivity = e8dVar.getParentActivity();
+                    i2 = ((e) e8dVar).currentAccount;
+                    s4d.P0(i2, e8dVar.getResourceProvider(), parentActivity);
+                    return;
+                } else if (i == 3) {
+                    e8dVar.u0();
+                    return;
+                } else {
+                    return;
+                }
             default:
-                b8dVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                b8dVar.invalidate();
-                return;
+                ji2 ji2Var = (ji2) eVar;
+                if (i == -1) {
+                    if (ji2Var.h0(true)) {
+                        ji2Var.finishFragment();
+                        return;
+                    }
+                    return;
+                } else if (i == 1) {
+                    ji2Var.z0();
+                    return;
+                } else {
+                    return;
+                }
         }
     }
 }

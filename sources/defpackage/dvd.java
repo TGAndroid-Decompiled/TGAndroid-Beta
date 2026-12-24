@@ -1,19 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class dvd extends c4 {
-    public static final Parcelable.Creator<dvd> CREATOR = new pzd((byte) 13);
-    public final String a;
-
-    public dvd(String str) {
-        this.a = str;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.s(parcel, r);
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class dvd {
+    public static Task a(BasePendingResult basePendingResult, zg8 zg8Var) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        basePendingResult.b(new kmd(basePendingResult, taskCompletionSource, zg8Var));
+        return taskCompletionSource.getTask();
     }
 }

@@ -1,18 +1,60 @@
 package defpackage;
-public final class o44 extends r09 {
-    @Override
-    public final void invalidate() {
-        if (vt5.b(this)) {
-            return;
-        }
-        super.invalidate();
-    }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (vt5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
-    }
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public interface o44 {
+    boolean A();
+
+    long a();
+
+    boolean b();
+
+    boolean c();
+
+    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
+
+    void e(Object obj, Object obj2);
+
+    int f();
+
+    void g(djc djcVar);
+
+    boolean h();
+
+    void i(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void j(int i);
+
+    boolean k();
+
+    boolean l();
+
+    void m(String str);
+
+    void n();
+
+    float o();
+
+    void p();
+
+    void q(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void r(int i);
+
+    void s(ArrayList arrayList);
+
+    void t();
+
+    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
+
+    void v();
+
+    void w(long j, TLRPC.Document document, String str, boolean z);
+
+    void x(View view, TLRPC.Document document, String str, Object obj, bc7 bc7Var, boolean z, int i);
+
+    void y(long j);
+
+    boolean z();
 }

@@ -1,51 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class xad extends dy7 {
-    public final ViewGroup V1;
-    public final View[] W1;
-    public final Context X1;
+import java.math.BigInteger;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Arrays;
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+public abstract class xad {
+    public static final BigInteger a = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF", 16);
+    public static final BigInteger b = BigInteger.valueOf(2);
+    public static ry0 c;
+    public static ko2 d;
 
-    public xad(Context context, ViewGroup viewGroup, f6c f6cVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
-        super(context, viewGroup, f6cVar);
-        this.V1 = viewGroup2;
-        this.W1 = viewArr;
-        this.X1 = context2;
+    public static byte[] a(ko2 ko2Var, String str, int i, boolean z) {
+        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
+        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 9);
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.putInt(bytes.length);
+        allocate.put(bytes);
+        allocate.putInt(i);
+        allocate.put(z ? (byte) 1 : (byte) 0);
+        byte[] array = allocate.array();
+        byte[] bArr = new byte[12];
+        new SecureRandom().nextBytes(bArr);
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(1, new SecretKeySpec((byte[]) ko2Var.f, "AES"), new GCMParameterSpec(128, bArr));
+        byte[] doFinal = cipher.doFinal(array);
+        byte[] bArr2 = new byte[doFinal.length + 28];
+        System.arraycopy((byte[]) ko2Var.b, 0, bArr2, 0, 16);
+        System.arraycopy(bArr, 0, bArr2, 16, 12);
+        System.arraycopy(doFinal, 0, bArr2, 28, doFinal.length);
+        return bArr2;
     }
 
-    @Override
-    public final void J0(float f) {
-        super.J0(f);
-        if (this.V1 instanceof p3d) {
-            this.t0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
+    public static byte[] b(BigInteger bigInteger) {
+        byte[] byteArray = bigInteger.toByteArray();
+        if (byteArray.length == 256) {
+            return byteArray;
         }
+        if (byteArray.length == 257 && byteArray[0] == 0) {
+            return Arrays.copyOfRange(byteArray, 1, byteArray.length);
+        }
+        if (byteArray.length < 256) {
+            byte[] bArr = new byte[256];
+            System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
+            return bArr;
+        }
+        hed.d(byteArray.length, "unexpected DH value size ");
+        return null;
     }
 
-    @Override
-    public final boolean P0() {
-        return !(this.V1 instanceof p3d);
+    public static String c(byte[] bArr) {
+        StringBuilder sb = new StringBuilder(bArr.length << 1);
+        int length = bArr.length;
+        for (int i = 0; i < length; i++) {
+            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
+        }
+        return sb.toString();
     }
 
-    @Override
-    public final int T0() {
-        return j6c.u0(j6c.X5, this.K0);
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        if (this.V1 instanceof p3d) {
-            View[] viewArr = this.W1;
-            if (viewArr[0] == null) {
-                jla jlaVar = new jla(this, this.X1);
-                viewArr[0] = jlaVar;
-                this.b.addView(jlaVar, 0, zdf.e(-1, 50, 80));
+    public static byte[] d(byte[]... bArr) {
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            for (byte[] bArr2 : bArr) {
+                messageDigest.update(bArr2);
             }
-            this.b.setBackground(null);
-            this.b.setPadding(0, 0, 0, 0);
-            this.m1.setPadding(0, 0, 0, 0);
+            return messageDigest.digest();
+        } catch (Exception e) {
+            cub.c(e);
+            return null;
         }
     }
 }

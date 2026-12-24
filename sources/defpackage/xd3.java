@@ -1,88 +1,64 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public class xd3 extends w21 {
-    public ew4 a;
-    public final e83 b = new e83();
-    public ByteBuffer c;
-    public boolean d;
-    public long e;
-    public ByteBuffer f;
-    public final byte h;
-    public final int n;
+import android.content.Context;
+import android.os.Build;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public final class xd3 implements om5, pm5 {
+    public final m96 a;
+    public final Context b;
+    public final x79 c;
+    public final Set d;
+    public final Executor e;
 
-    static {
-        h57.a("media3.decoder");
+    public xd3(Context context, String str, Set set, x79 x79Var, Executor executor) {
+        this.a = new m96(new ft2(context, str, (byte) 1));
+        this.d = set;
+        this.e = executor;
+        this.c = x79Var;
+        this.b = context;
     }
 
-    public xd3(int i, int i2) {
-        this.h = i;
-        this.n = i2;
+    public final synchronized int a() {
+        long currentTimeMillis = System.currentTimeMillis();
+        rm5 rm5Var = (rm5) this.a.get();
+        if (rm5Var.g(currentTimeMillis)) {
+            rm5Var.e();
+            return 3;
+        }
+        return 1;
     }
 
-    public final ByteBuffer b(int i) {
-        int capacity;
-        byte b = this.h;
-        if (b == 1) {
-            return ByteBuffer.allocate(i);
-        }
-        if (b == 2) {
-            return ByteBuffer.allocateDirect(i);
-        }
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            capacity = 0;
+    public final Task b() {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = ui0.k(this.b);
         } else {
-            capacity = byteBuffer.capacity();
+            z = true;
         }
-        throw new IllegalStateException("Buffer too small (" + capacity + " < " + i + ")");
+        if (!z) {
+            return Tasks.forResult("");
+        }
+        return Tasks.call(this.e, new wd3(this, (byte) 0));
     }
 
-    public final void c(int i) {
-        int i2 = i + this.n;
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            this.c = b(i2);
+    public final void c() {
+        boolean z;
+        if (this.d.size() <= 0) {
+            Tasks.forResult(null);
             return;
         }
-        int capacity = byteBuffer.capacity();
-        int position = byteBuffer.position();
-        int i3 = i2 + position;
-        if (capacity >= i3) {
-            this.c = byteBuffer;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = ui0.k(this.b);
+        } else {
+            z = true;
+        }
+        if (!z) {
+            Tasks.forResult(null);
             return;
         }
-        ByteBuffer b = b(i3);
-        b.order(byteBuffer.order());
-        if (position > 0) {
-            byteBuffer.flip();
-            b.put(byteBuffer);
-        }
-        this.c = b;
-    }
-
-    @Override
-    public void clear() {
-        super.clear();
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.clear();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.clear();
-        }
-        this.d = false;
-    }
-
-    public final void e() {
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.flip();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.flip();
-        }
+        Tasks.call(this.e, new wd3(this, (byte) 1));
     }
 }

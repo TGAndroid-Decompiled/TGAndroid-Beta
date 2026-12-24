@@ -1,32 +1,67 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-public final class h8c extends FrameLayout {
-    public final int a;
-    public final Rect b;
-    public final f9c c;
-
-    public h8c(f9c f9cVar, Context context, int i, Rect rect) {
-        super(context);
-        this.c = f9cVar;
-        this.a = i;
-        this.b = rect;
+public enum h8c extends t9c {
+    public h8c() {
+        super("BeforeAttributeValue", 36);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        f9c f9cVar = this.c;
-        Drawable drawable = f9cVar.r;
-        Rect rect = this.b;
-        if (this.a == 0) {
-            drawable.setBounds(f9cVar.a0.getLeft() - rect.left, 0, f9cVar.a0.getRight() + rect.right, getMeasuredHeight());
-        } else {
-            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        l8c l8cVar = t9c.d0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"') {
+                    if (d != '`') {
+                        o7c o7cVar = t9c.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                if (d != '&') {
+                                    if (d != '\'') {
+                                        switch (d) {
+                                            case '<':
+                                            case '=':
+                                                break;
+                                            case '>':
+                                                d7cVar.m(this);
+                                                d7cVar.k();
+                                                d7cVar.c = o7cVar;
+                                                return;
+                                            default:
+                                                rl1Var.q();
+                                                d7cVar.c = l8cVar;
+                                                return;
+                                        }
+                                    } else {
+                                        d7cVar.c = t9c.c0;
+                                        return;
+                                    }
+                                } else {
+                                    rl1Var.q();
+                                    d7cVar.c = l8cVar;
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            d7cVar.l(this);
+                            d7cVar.k();
+                            d7cVar.c = o7cVar;
+                            return;
+                        }
+                    }
+                    d7cVar.m(this);
+                    d7cVar.i.v(d);
+                    d7cVar.c = l8cVar;
+                    return;
+                }
+                d7cVar.c = t9c.b0;
+                return;
+            }
+            return;
         }
-        f9cVar.r.draw(canvas);
+        d7cVar.m(this);
+        d7cVar.i.v((char) 65533);
+        d7cVar.c = l8cVar;
     }
 }

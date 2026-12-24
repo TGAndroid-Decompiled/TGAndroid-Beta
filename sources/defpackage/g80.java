@@ -1,10 +1,32 @@
 package defpackage;
-public final class g80 implements j58 {
-    public static final g80 a = new Object();
-    public static final fi4 b = fi4.c("content");
+
+import android.view.View;
+public final class g80 implements View.OnClickListener {
+    public final byte a;
+    public final tt8 b;
+
+    public g80(tt8 tt8Var, byte b) {
+        this.a = b;
+        this.b = tt8Var;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ((k58) obj2).a(b, ((ab0) ((p33) obj)).a);
+    public final void onClick(View view) {
+        byte b = this.a;
+        tt8 tt8Var = this.b;
+        switch (b) {
+            case 0:
+                tt8Var.b(true);
+                return;
+            case 1:
+                tt8Var.b(true);
+                return;
+            case 2:
+                tt8Var.b(true);
+                return;
+            default:
+                tt8Var.b(true);
+                return;
+        }
     }
 }

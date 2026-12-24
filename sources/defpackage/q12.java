@@ -1,40 +1,63 @@
 package defpackage;
-public final class q12 {
-    public static final q12 d;
-    public static final q12 e;
-    public static final q12[] f;
-    public final p12 a;
-    public final p12 b;
-    public final int c;
 
-    static {
-        p12 p12Var = p12.a;
-        p12 p12Var2 = p12.b;
-        q12 q12Var = new q12("VOICE_TO_VIDEO", 0, p12Var, p12Var2, 2131624345);
-        d = q12Var;
-        p12 p12Var3 = p12.c;
-        p12 p12Var4 = p12.d;
-        q12 q12Var2 = new q12("STICKER_TO_KEYBOARD", 1, p12Var3, p12Var4, 2131624240);
-        p12 p12Var5 = p12.e;
-        q12 q12Var3 = new q12("SMILE_TO_KEYBOARD", 2, p12Var5, p12Var4, 2131624207);
-        q12 q12Var4 = new q12("VIDEO_TO_VOICE", 3, p12Var2, p12Var, 2131624345);
-        e = q12Var4;
-        q12 q12Var5 = new q12("KEYBOARD_TO_STICKER", 4, p12Var4, p12Var3, 2131624093);
-        p12 p12Var6 = p12.f;
-        f = new q12[]{q12Var, q12Var2, q12Var3, q12Var4, q12Var5, new q12("KEYBOARD_TO_GIF", 5, p12Var4, p12Var6, 2131624091), new q12("KEYBOARD_TO_SMILE", 6, p12Var4, p12Var5, 2131624092), new q12("GIF_TO_KEYBOARD", 7, p12Var6, p12Var4, 2131624046), new q12("GIF_TO_SMILE", 8, p12Var6, p12Var5, 2131624047), new q12("SMILE_TO_GIF", 9, p12Var5, p12Var6, 2131624206), new q12("SMILE_TO_STICKER", 10, p12Var5, p12Var3, 2131624208), new q12("STICKER_TO_SMILE", 11, p12Var3, p12Var5, 2131624241)};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class q12 extends FrameLayout {
+    private final Path a;
+    public final ue3 b;
+    public int c;
+    public final u22 d;
+
+    public q12(u22 u22Var, Context context) {
+        super(context);
+        this.d = u22Var;
+        this.a = new Path();
+        this.b = new ue3((byte) 9);
     }
 
-    public q12(String str, int i, p12 p12Var, p12 p12Var2, int i2) {
-        this.a = p12Var;
-        this.b = p12Var2;
-        this.c = i2;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        u22 u22Var = this.d;
+        qm0 qm0Var = u22Var.K1;
+        if (qm0Var != null) {
+            qm0Var.setBounds(0, (int) u22Var.Z2, getMeasuredWidth(), getMeasuredHeight());
+            qm0Var.draw(canvas);
+        }
+        float M = bm.M(20.0f);
+        int M2 = bm.M(7.0f);
+        int M3 = bm.M(7.0f);
+        RectF rectF = bm.P;
+        float f = M2;
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, 255, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), bm.M(6.0f) + M2);
+        ue3 ue3Var = this.b;
+        ue3Var.q(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - M3) - bm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
+        ue3Var.q(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public static q12 valueOf(String str) {
-        return (q12) Enum.valueOf(q12.class, str);
-    }
-
-    public static q12[] values() {
-        return (q12[]) f.clone();
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        ImageView imageView = this.d.C0;
+        int top = i5 - imageView.getTop();
+        super.onLayout(z, i, i2, i3, i4);
+        this.c = getHeight();
+        if (imageView.getVisibility() == 0 && getHeight() - imageView.getTop() != top) {
+            imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
+            imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(a73.h).start();
+        }
     }
 }

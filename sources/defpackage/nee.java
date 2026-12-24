@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class nee {
-    public void a() {
+public final class nee implements m08 {
+    public static final nee a = new Object();
+
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)));
     }
 
-    public void b(int i, int i2) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

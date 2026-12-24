@@ -1,75 +1,52 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.PathInterpolator;
-import java.util.List;
-public final class jnd extends mnd {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final if4 f = new if4((byte) 0);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+public final class jnd extends th0 {
+    public final byte q;
 
-    public static void e(View view, nnd nndVar) {
-        and i = i(view);
-        if (i != null) {
-            i.b(nndVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2), nndVar);
-            }
-        }
+    public jnd(bld bldVar, byte b) {
+        super(y50.a, bldVar);
+        this.q = b;
     }
 
-    public static void f(View view, nnd nndVar, cod codVar, boolean z) {
-        and i = i(view);
-        if (i != null) {
-            i.a = codVar;
-            if (!z) {
-                i.c(nndVar);
-                z = true;
-            }
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), nndVar, codVar, z);
-            }
-        }
+    @Override
+    public final void a(cp9 cp9Var) {
+        a(cp9Var);
     }
 
-    public static void g(View view, cod codVar, List list) {
-        and i = i(view);
-        if (i != null) {
-            i.d(codVar, list);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), codVar, list);
-            }
-        }
+    @Override
+    public final cp9 d(Status status) {
+        byte b = this.q;
+        return status;
     }
 
-    public static void h(View view, nnd nndVar, hsa hsaVar) {
-        and i = i(view);
-        if (i != null) {
-            i.e(nndVar, hsaVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), nndVar, hsaVar);
-            }
+    @Override
+    public final void n(k65 k65Var) {
+        switch (this.q) {
+            case 0:
+                dnd dndVar = (dnd) k65Var;
+                nnd nndVar = (nnd) dndVar.k();
+                gnd gndVar = new gnd(this, (byte) 0);
+                GoogleSignInOptions googleSignInOptions = dndVar.F;
+                Parcel e = nndVar.e();
+                int i = and.a;
+                e.writeStrongBinder(gndVar);
+                and.c(e, googleSignInOptions);
+                nndVar.f(e, 102);
+                return;
+            default:
+                dnd dndVar2 = (dnd) k65Var;
+                nnd nndVar2 = (nnd) dndVar2.k();
+                gnd gndVar2 = new gnd(this, (byte) 1);
+                GoogleSignInOptions googleSignInOptions2 = dndVar2.F;
+                Parcel e2 = nndVar2.e();
+                int i2 = and.a;
+                e2.writeStrongBinder(gndVar2);
+                and.c(e2, googleSignInOptions2);
+                nndVar2.f(e2, 103);
+                return;
         }
-    }
-
-    public static and i(View view) {
-        Object tag = view.getTag(2131296700);
-        if (tag instanceof ind) {
-            return ((ind) tag).a;
-        }
-        return null;
     }
 }

@@ -1,192 +1,153 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.File;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class kz9 {
-    public static ColorMatrixColorFilter f;
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public Bitmap c;
-    public final RadialProgress2 d;
-    public nc7 e;
+public abstract class kz9 extends FrameLayout {
+    public ValueAnimator E;
+    public float F;
+    public final jz9 a;
+    public final File b;
+    public long c;
+    public long d;
+    public final Paint e;
+    public final Paint f;
+    public final hz9 h;
+    public xp0 n;
+    public fd1 r;
+    public float s;
+    public k0a w;
+    public ValueAnimator x;
+    public boolean y;
 
-    public kz9(hz9 hz9Var, f6c f6cVar) {
-        this.a = new ImageReceiver(hz9Var);
-        this.b = new ImageReceiver(hz9Var);
-        RadialProgress2 radialProgress2 = new RadialProgress2(hz9Var, f6cVar);
-        this.d = radialProgress2;
-        radialProgress2.d = -1;
-        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        radialProgress2.setIcon(3, false, false);
+    public kz9(Context context) {
+        super(context);
+        this.c = -1L;
+        this.d = -1L;
+        this.e = new Paint(1);
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new hz9(this, (byte) 0);
+        this.s = 1.0f;
+        this.y = false;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.b = hkb.w(znc.t0, "mp4");
+        jz9 jz9Var = new jz9(this, context);
+        this.a = jz9Var;
+        jz9Var.setScaleX(0.0f);
+        jz9Var.setScaleY(0.0f);
+        addView(jz9Var);
+        jz9Var.setDelegate(new iz9(this));
+        jz9Var.initTexture();
+        setWillNotDraw(false);
     }
 
-    public final void a() {
-        String str;
-        String sb;
-        TLRPC.Photo photo;
-        TLRPC.Document document;
-        TLRPC.PhotoSize photoSize;
-        int abs;
-        nc7 nc7Var = this.e;
-        TLRPC.PhotoSize photoSize2 = null;
-        ImageReceiver imageReceiver = this.a;
-        if (nc7Var == null) {
-            imageReceiver.f0(null);
-            return;
+    public final void a(boolean z) {
+        fd1 fd1Var = this.r;
+        if (fd1Var != null) {
+            fd1Var.run();
+            this.r = null;
         }
-        int i = cm.q.x;
-        String o = nk4.o(i, i, "_");
-        StringBuilder sb2 = new StringBuilder();
-        nc7 nc7Var2 = this.e;
-        if (nc7Var2 == null) {
-            sb = "null";
-        } else {
-            if (nc7Var2.b) {
-                str = "v";
-            } else if (nc7Var2.c) {
-                str = "a";
-            } else {
-                str = "p";
-            }
-            if (nc7Var2.e != null) {
-                StringBuilder l = y40.l(str, ":local:");
-                l.append(this.e.e);
-                sb = l.toString();
-            } else {
-                long j = 0;
-                if (nc7Var2.b()) {
-                    nc7 nc7Var3 = this.e;
-                    TLRPC.Document document2 = nc7Var3.h;
-                    if (document2 != null) {
-                        j = document2.id;
-                    } else {
-                        TLRPC.Photo photo2 = nc7Var3.g;
-                        if (photo2 != null) {
-                            j = photo2.id;
-                        }
-                    }
-                }
-                StringBuilder l2 = y40.l(str, ":");
-                l2.append((int) this.e.a);
-                l2.append(":");
-                l2.append(j);
-                sb = l2.toString();
-            }
+        bm.r(this.h);
+        this.a.destroy(true, null);
+        try {
+            this.b.delete();
+        } catch (Exception unused) {
         }
-        sb2.append(sb);
-        sb2.append("@");
-        sb2.append(o);
-        if (sb2.toString().equals(null)) {
-            return;
-        }
-        this.e.getClass();
-        nc7 nc7Var4 = this.e;
-        boolean z = nc7Var4.b;
-        String str2 = nc7Var4.e;
         if (z) {
-            if (str2 != null) {
-                imageReceiver.n0(0, 0, false);
-                imageReceiver.X(qy5.o(this.e.e), "g", null, o, null, o, null, 0L, null, null, 0);
-            } else if (nc7Var4.b() && (document = this.e.h) != null) {
-                ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
-                int a1 = cm.a1(false);
-                if (arrayList == null) {
-                    photoSize = null;
-                } else {
-                    int i2 = Integer.MAX_VALUE;
-                    photoSize = null;
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        TLRPC.PhotoSize photoSize3 = arrayList.get(i3);
-                        if (!(photoSize3 instanceof TLRPC.TL_photoStrippedSize) && !(photoSize3 instanceof TLRPC.TL_photoPathSize) && (abs = Math.abs(Math.max(photoSize3.w, photoSize3.h) - a1)) < i2) {
-                            photoSize = photoSize3;
-                            i2 = abs;
-                        }
-                    }
-                }
-                ArrayList<TLRPC.PhotoSize> arrayList2 = this.e.h.thumbs;
-                if (arrayList2 != null) {
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= arrayList2.size()) {
-                            break;
-                        } else if (arrayList2.get(i4) instanceof TLRPC.TL_photoStrippedSize) {
-                            photoSize2 = arrayList2.get(i4);
-                            break;
-                        } else {
-                            i4++;
-                        }
-                    }
-                }
-                imageReceiver.n0(0, 0, false);
-                imageReceiver.X(qy5.b(this.e.h), "g", qy5.c(photoSize, this.e.h), o, qy5.c(photoSize2, this.e.h), o, null, 0L, null, this.e.h, 0);
-            } else {
-                imageReceiver.f0(null);
+            if (getParent() instanceof ViewGroup) {
+                ((ViewGroup) getParent()).removeView(this);
+                return;
             }
-        } else if (str2 != null) {
-            imageReceiver.n0(nc7Var4.l, nc7Var4.m, true);
-            imageReceiver.c0(qy5.g(this.e.e), o, null, null, null, 0);
-        } else if (nc7Var4.b() && (photo = this.e.g) != null) {
-            TLRPC.PhotoSize x = kj4.x(photo.sizes, cm.a1(false), false, null, false);
-            TLRPC.PhotoSize x2 = kj4.x(this.e.g.sizes, 100, false, null, false);
-            imageReceiver.n0(0, 0, false);
-            imageReceiver.Y(qy5.i(x, this.e.g), o, qy5.i(x2, this.e.g), o, null, 0L, null, this.e.g, 0);
-        } else {
-            imageReceiver.f0(null);
+            return;
+        }
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
+        this.E = ofFloat;
+        ofFloat.addUpdateListener(new s39(this, (byte) 17));
+        this.E.addListener(new o29(this, (byte) 9));
+        this.E.setInterpolator(a73.h);
+        this.E.setDuration(280L);
+        this.E.start();
+    }
+
+    public final long b() {
+        if (this.c < 0) {
+            return 0L;
+        }
+        long j = this.d;
+        if (j < 0) {
+            j = System.currentTimeMillis();
+        }
+        return Math.min(59500L, j - this.c);
+    }
+
+    public abstract void c();
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF = bm.P;
+        jz9 jz9Var = this.a;
+        rectF.set(((1.0f - jz9Var.getScaleX()) * (jz9Var.getWidth() / 2.0f)) + jz9Var.getX(), ((1.0f - jz9Var.getScaleY()) * (jz9Var.getHeight() / 2.0f)) + jz9Var.getY(), (jz9Var.getX() + jz9Var.getWidth()) - ((1.0f - jz9Var.getScaleX()) * (jz9Var.getWidth() / 2.0f)), (jz9Var.getY() + jz9Var.getHeight()) - ((1.0f - jz9Var.getScaleY()) * (jz9Var.getHeight() / 2.0f)));
+        int p1 = p0c.p1(this.s, 536870912);
+        Paint paint = this.e;
+        paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(0.66f), p1);
+        paint.setAlpha((int) (this.s * 255.0f));
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
+        super.dispatchDraw(canvas);
+        k0a k0aVar = this.w;
+        if (k0aVar != null && k0aVar.getWidth() > 0 && this.w.getHeight() > 0) {
+            canvas.save();
+            canvas.translate(rectF.left, rectF.top);
+            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
+            float alpha = this.w.getAlpha();
+            this.w.setDraw(true);
+            this.w.setAlpha(1.0f - this.s);
+            this.w.draw(canvas);
+            this.w.setAlpha(alpha);
+            this.w.setDraw(false);
+            canvas.restore();
+        }
+        if (this.c > 0) {
+            float i = Utilities.i(((float) b()) / 59500.0f, 1.0f, 0.0f);
+            Paint paint2 = this.f;
+            paint2.setStrokeWidth(bm.M(3.33f));
+            paint2.setColor(p0c.p1(this.s, -1090519041));
+            paint2.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.33f), p0c.p1(this.s, 536870912));
+            rectF.inset(-bm.M(7.665f), -bm.M(7.665f));
+            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
+            if (this.d <= 0) {
+                invalidate();
+            }
         }
     }
 
-    public final boolean b() {
-        ImageReceiver imageReceiver;
-        Bitmap m;
-        if (c() && (m = (imageReceiver = this.a).m()) != null && !m.isRecycled()) {
-            ImageReceiver imageReceiver2 = this.b;
-            if ((imageReceiver2.m() == null || imageReceiver.l() == null) && (m != this.c || imageReceiver2.m() == null)) {
-                this.c = m;
-                imageReceiver2.e0(Utilities.D(m, false));
-                ColorMatrixColorFilter colorMatrixColorFilter = f;
-                if (colorMatrixColorFilter == null) {
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    cm.o2(colorMatrix, 0.9f);
-                    cm.i(colorMatrix, 0.6f);
-                    ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
-                    f = colorMatrixColorFilter2;
-                    colorMatrixColorFilter = colorMatrixColorFilter2;
-                }
-                imageReceiver2.r1 = colorMatrixColorFilter;
-            }
-            if (imageReceiver2.m() != null) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        jz9 jz9Var = this.a;
+        int measuredWidth = ((i3 - i) - jz9Var.getMeasuredWidth()) - bm.M(16.0f);
+        int M = bm.M(72.0f);
+        jz9Var.layout(measuredWidth, M, jz9Var.getMeasuredWidth() + measuredWidth, jz9Var.getMeasuredHeight() + M);
     }
 
-    public final boolean c() {
-        nc7 nc7Var = this.e;
-        if (nc7Var != null) {
-            if (nc7Var.e != null || nc7Var.b()) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        nc7 nc7Var = this.e;
-        if (nc7Var != null && !nc7Var.b && !nc7Var.b()) {
-            int i = this.e.l;
-            if (i == 90 || i == 270) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int min = (int) (Math.min(size, size2) * 0.43f);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
+        setMeasuredDimension(size, size2);
     }
 }

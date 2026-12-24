@@ -1,54 +1,25 @@
 package defpackage;
+public final class hp9 extends j26 {
+    public final k26 e;
 
-import j$.util.Objects;
-public final class hp9 extends uz5 {
-    public static final hp9 e = new hp9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
-
-    public hp9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public hp9(k26 k26Var) {
+        this.e = k26Var;
     }
 
     @Override
-    public final int g(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override
-    public final Object get(int i) {
-        nif.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override
-    public final int k() {
-        return this.d;
-    }
-
-    @Override
-    public final int l() {
-        return 0;
-    }
-
-    @Override
-    public final boolean m() {
+    public final boolean k() {
         return false;
     }
 
     @Override
-    public final int size() {
-        return this.d;
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof hs2;
+        k26 k26Var = this.e;
+        if (z) {
+            k26Var.resumeWith(icf.a(((hs2) v).a));
+        } else {
+            k26Var.resumeWith(ltd.a(v));
+        }
     }
 }

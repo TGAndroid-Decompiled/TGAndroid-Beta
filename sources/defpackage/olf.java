@@ -1,18 +1,57 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
 public abstract class olf {
-    public static lde a(kwb kwbVar) {
-        i7e i7eVar = (i7e) ts7.c().a(i7e.class);
-        s4g b = a5g.b();
-        ?? ys7Var = new ys7((wcf) i7eVar.a.c(kwbVar), (Executor) i7eVar.b.a.get());
-        ?? obj = new Object();
-        obj.c = wuf.TYPE_THIN;
-        hsa hsaVar = new hsa((byte) 23, false);
-        hsaVar.c = kwbVar.a();
-        hsaVar.b = nvf.NO_ERROR;
-        obj.d = new y0g(hsaVar);
-        mke.a(1, new if1(b, new ty((wk4) obj, 1), qvf.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 5));
-        return ys7Var;
+    public static String a(ste steVar) {
+        StringBuilder sb = new StringBuilder(steVar.k());
+        for (int i = 0; i < steVar.k(); i++) {
+            byte c = steVar.c(i);
+            if (c != 34) {
+                if (c != 39) {
+                    if (c != 92) {
+                        switch (c) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (c >= 32 && c <= 126) {
+                                    sb.append((char) c);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((c >>> 6) & 3) + 48));
+                                    sb.append((char) (((c >>> 3) & 7) + 48));
+                                    sb.append((char) ((c & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
+                }
+            } else {
+                sb.append("\\\"");
+            }
+        }
+        return sb.toString();
     }
 }

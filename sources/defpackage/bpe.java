@@ -1,17 +1,3 @@
 package defpackage;
-public final class bpe implements j58 {
-    public static final bpe a = new Object();
-
-    static {
-        cyb.w(cyb.l(nxd.class, new mwd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public final class bpe extends iid implements r0f {
 }

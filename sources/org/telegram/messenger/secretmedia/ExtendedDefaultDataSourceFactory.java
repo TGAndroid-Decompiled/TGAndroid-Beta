@@ -3,17 +3,17 @@ package org.telegram.messenger.secretmedia;
 import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
-public final class ExtendedDefaultDataSourceFactory implements gb3 {
-    private final gb3 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements v93 {
+    private final v93 baseDataSourceFactory;
     private final Context context;
-    private final olc listener;
+    private final ufc listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, olc olcVar, gb3 gb3Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, ufc ufcVar, v93 v93Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = olcVar;
-        this.baseDataSourceFactory = gb3Var;
+        this.listener = ufcVar;
+        this.baseDataSourceFactory = v93Var;
     }
 
     @Override
@@ -25,11 +25,11 @@ public final class ExtendedDefaultDataSourceFactory implements gb3 {
         this.mtprotoUris.put(j, uri);
     }
 
-    public ExtendedDefaultDataSourceFactory(android.content.Context r3, java.lang.String r4, defpackage.olc r5) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory.<init>(android.content.Context, java.lang.String, olc):void");
+    public ExtendedDefaultDataSourceFactory(android.content.Context r3, java.lang.String r4, defpackage.ufc r5) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory.<init>(android.content.Context, java.lang.String, ufc):void");
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (olc) null);
+        this(context, str, (ufc) null);
     }
 }

@@ -1,394 +1,197 @@
 package defpackage;
 
-import android.graphics.Paint;
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.PorterDuff;
-import android.graphics.drawable.RippleDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.ViewGroup;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class f64 implements l03 {
-    public final i84 a;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.Serializable;
+import java.util.HashSet;
+public final class f64 extends LinearLayout implements h0c {
+    public final k0c a;
+    public final FrameLayout[] b;
+    public final mf0[] c;
+    public final FrameLayout[] d;
+    public final FrameLayout[] e;
+    public final float[] f;
+    public final int[] h;
+    public cqc n;
+    public ykc r;
+    public int s;
+    public ValueAnimator w;
+    public int x;
+    public static final int[] y = {2131624297, 2131624295, 2131624296};
+    public static final int[] E = {2131743462, 2131743463, 2131743459};
 
-    public f64(i84 i84Var) {
-        this.a = i84Var;
-    }
-
-    @Override
-    public final ug7 B() {
-        return null;
-    }
-
-    @Override
-    public final boolean D() {
-        return false;
-    }
-
-    @Override
-    public final void E(TLRPC.Document document) {
-        e eVar = this.a.c2;
-        if (eVar instanceof zw1) {
-            ((zw1) eVar).Cb(document);
+    public f64(Context context, k0c k0cVar) {
+        super(context);
+        int i = 3;
+        this.b = new FrameLayout[3];
+        this.c = new mf0[3];
+        this.d = new FrameLayout[3];
+        this.e = new FrameLayout[3];
+        this.f = new float[3];
+        this.h = new int[3];
+        int i2 = -1;
+        this.s = -1;
+        this.a = k0cVar;
+        ?? r5 = 0;
+        setOrientation(0);
+        setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+        setClipChildren(false);
+        int i3 = 0;
+        while (i3 < i) {
+            FrameLayout frameLayout = new FrameLayout(context);
+            frameLayout.setClipChildren(r5);
+            bdf.b(frameLayout, 0.05f, 1.25f);
+            frameLayout.setOnClickListener(new w0(this, i3, (byte) 6));
+            addView(frameLayout, n6f.p(r5, i2, 1.0f, 119));
+            this.b[i3] = frameLayout;
+            mf0 mf0Var = new mf0(context);
+            mf0Var.setImageDrawable(new cd9(y[i3], bm.M(160.0f), bm.M(160.0f)));
+            frameLayout.addView(mf0Var, n6f.d(160, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
+            this.c[i3] = mf0Var;
+            FrameLayout frameLayout2 = new FrameLayout(context);
+            TextView b = sef.b(context, 14.0f, p0c.t6, true, null);
+            int[] iArr = E;
+            b.setText(wi6.M0(iArr[i3], null));
+            b.setSingleLine();
+            b.setPadding(bm.M(10.0f), r5, bm.M(10.0f), r5);
+            frameLayout2.addView(b, n6f.e(-2, -2, 17));
+            FrameLayout frameLayout3 = new FrameLayout(context);
+            frameLayout3.setPadding(bm.M(10.0f), r5, bm.M(10.0f), r5);
+            int M = bm.M(13.0f);
+            int i4 = p0c.xi;
+            ShapeDrawable Z = p0c.Z(M, p0c.u0(i4, k0cVar));
+            n1c M2 = r1c.M(i4);
+            frameLayout3.setBackground(Z);
+            r1c.j(frameLayout3, Z, M2, null, k0cVar);
+            frameLayout2.addView(frameLayout3, n6f.e(-2, 26, 17));
+            TextView b2 = sef.b(context, 14.0f, p0c.a6, true, null);
+            b2.setText(wi6.M0(iArr[i3], null));
+            b2.setSingleLine();
+            frameLayout3.addView(b2, n6f.e(-2, -2, 17));
+            frameLayout.addView(frameLayout2, n6f.e(-2, 26, 49));
+            this.d[i3] = frameLayout2;
+            this.e[i3] = frameLayout3;
+            i3++;
+            i = 3;
+            i2 = -1;
+            r5 = 0;
         }
+        boolean z = r5;
+        b(z ? 1 : 0, z);
     }
 
-    @Override
-    public final boolean F() {
-        return true;
-    }
-
-    @Override
-    public final boolean G(TLRPC.Document document) {
-        return true;
-    }
-
-    @Override
-    public final void H(TLRPC.Document document) {
-        TLRPC.TL_stickers_removeStickerFromSet tL_stickers_removeStickerFromSet = new TLRPC.TL_stickers_removeStickerFromSet();
-        tL_stickers_removeStickerFromSet.sticker = l47.c0(document, "").document;
-        ConnectionsManager.getInstance(this.a.g1).sendRequest(tL_stickers_removeStickerFromSet, new uf(this, (byte) 23));
-    }
-
-    @Override
-    public final String I(boolean z) {
-        i84 i84Var = this.a;
-        if (z) {
-            gn9 adapter = i84Var.l0.getAdapter();
-            n74 n74Var = i84Var.n0;
-            if (adapter == n74Var) {
-                return n74Var.x;
+    public final void a() {
+        for (int i = 0; i < 3; i++) {
+            int i2 = p0c.w6;
+            k0c k0cVar = this.a;
+            int f = fp2.f(this.f[i], p0c.u0(i2, k0cVar), p0c.u0(p0c.xi, k0cVar));
+            int[] iArr = this.h;
+            if (f != iArr[i]) {
+                iArr[i] = f;
+                mf0[] mf0VarArr = this.c;
+                mf0VarArr[i].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
+                mf0VarArr[i].invalidate();
             }
-            return null;
         }
-        gn9 adapter2 = i84Var.T.getAdapter();
-        i74 i74Var = i84Var.W;
-        if (adapter2 == i74Var) {
-            return i74Var.w;
-        }
-        return null;
     }
 
     @Override
-    public final void J(TLRPC.Document document) {
-        d51 d51Var;
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(ug7.U(document));
-        valueOf.setSpan(new cn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
-        if (cm.g(valueOf)) {
-            i84 i84Var = this.a;
-            e eVar = i84Var.c2;
-            if (eVar != null) {
-                d51Var = d51.b0(eVar);
-            } else {
-                d51Var = new d51(i84Var.r, i84Var.d2);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.w6));
+    }
+
+    public final void b(int i, boolean z) {
+        float f;
+        if (this.s != i) {
+            this.s = i;
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
             }
-            d51Var.i(on6.M0(2131751143, null)).j();
-        }
-    }
-
-    @Override
-    public final boolean K() {
-        return false;
-    }
-
-    @Override
-    public final y56 N(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override
-    public final void P(Object obj, Object obj2) {
-        i84 i84Var = this.a;
-        n54 n54Var = i84Var.l0;
-        if (n54Var.getAdapter() != i84Var.r0 && n54Var.getAdapter() != i84Var.n0) {
-            return;
-        }
-        i84Var.x1.e(obj, obj2);
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final void S() {
-        this.a.W();
-    }
-
-    @Override
-    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        if (inputStickerSet == null) {
-            return;
-        }
-        this.a.x1.c(null, inputStickerSet, false);
-    }
-
-    @Override
-    public final boolean U(TLRPC.Document document) {
-        if (document != null) {
-            ArrayList arrayList = m14.i;
-            if (arrayList.contains("animated_" + document.id)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final Boolean W(TLRPC.Document document) {
-        TLRPC.User f;
-        boolean z;
-        if (!ztc.h(ztc.w0).p() || (f = ztc.h(ztc.w0).f()) == null) {
-            return null;
-        }
-        Long i = muc.i(f);
-        if (document != null && (i == null || i.longValue() != document.id)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final boolean X() {
-        return true;
-    }
-
-    @Override
-    public final long a() {
-        return this.a.x1.a();
-    }
-
-    @Override
-    public final boolean b() {
-        return this.a.x1.b();
-    }
-
-    @Override
-    public final boolean d() {
-        return this.a.x1.d();
-    }
-
-    @Override
-    public final TLRPC.TL_messageMediaPoll e() {
-        return null;
-    }
-
-    @Override
-    public final boolean f(TLRPC.Document document) {
-        return this.a.x1.k();
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer j() {
-        return null;
-    }
-
-    @Override
-    public final boolean l() {
-        i84 i84Var = this.a;
-        if (i84Var.c2 == null && i84Var.y0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean n() {
-        return false;
-    }
-
-    @Override
-    public final boolean o(int i) {
-        e eVar = this.a.c2;
-        if (i == 2) {
-            if ((eVar instanceof zw1) && ((zw1) eVar).T4()) {
-                if (!ztc.h(ztc.w0).p()) {
-                    if (((zw1) eVar).j() == null || !muc.D(((zw1) eVar).j())) {
-                        return false;
-                    }
-                    return true;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        this.a.x1.x(null, document, str, obj, null, z, i);
-    }
-
-    @Override
-    public final void r(TLRPC.Document document) {
-        TLRPC.InputStickerSet inputStickerSet;
-        int i = 0;
-        while (true) {
-            if (i < document.attributes.size()) {
-                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeSticker) && (inputStickerSet = documentAttribute.stickerset) != null) {
+            int i2 = 0;
+            while (true) {
+                float f2 = 1.0f;
+                if (i2 >= 3) {
                     break;
                 }
-                i++;
-            } else {
-                inputStickerSet = null;
-                break;
-            }
-        }
-        i84 i84Var = this.a;
-        lmb.B0(i84Var.c2, l47.d0(i84Var.g1).n0(inputStickerSet, true), document);
-    }
-
-    @Override
-    public final boolean s() {
-        return false;
-    }
-
-    @Override
-    public final void t(TLRPC.Document document) {
-        if (document != null) {
-            String str = "animated_" + document.id;
-            HashMap hashMap = m14.h;
-            hashMap.remove(str);
-            ArrayList arrayList = m14.i;
-            arrayList.remove(str);
-            if (hashMap.isEmpty() || arrayList.isEmpty()) {
-                m14.a(m14.o[0]);
-            }
-            t64 t64Var = this.a.V;
-            if (t64Var != null) {
-                t64Var.F(false);
-            }
-        }
-    }
-
-    @Override
-    public final void v() {
-        v64 v64Var = this.a.T;
-        if (v64Var != null && v64Var.k3 != null) {
-            while (v64Var.k3.size() > 0) {
-                u64 u64Var = (u64) v64Var.k3.valueAt(0);
-                v64Var.k3.removeAt(0);
-                if (u64Var != null) {
-                    if (u64Var.d.getBackground() instanceof RippleDrawable) {
-                        u64Var.d.getBackground().setState(new int[0]);
-                    }
-                    u64Var.d.setPressed(false);
+                if (i2 != i) {
+                    f2 = 0.0f;
                 }
+                FrameLayout[] frameLayoutArr = this.e;
+                if (z) {
+                    vu8.u(frameLayoutArr[i2].animate().scaleX(f2).scaleY(f2).alpha(f2), a73.h, 320L);
+                } else {
+                    frameLayoutArr[i2].animate().cancel();
+                    frameLayoutArr[i2].setScaleX(f2);
+                    frameLayoutArr[i2].setScaleY(f2);
+                    frameLayoutArr[i2].setAlpha(f2);
+                }
+                i2++;
             }
-        }
-    }
-
-    @Override
-    public final void w(TLRPC.Document document) {
-        TLRPC.EmojiStatus emojiStatus;
-        Object obj;
-        d51 d51Var;
-        i84 i84Var = this.a;
-        FrameLayout frameLayout = i84Var.r;
-        e eVar = i84Var.c2;
-        f6c f6cVar = i84Var.d2;
-        if (document == null) {
-            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = document.id;
-            emojiStatus = tL_emojiStatus;
-        }
-        TLRPC.User f = ztc.h(ztc.w0).f();
-        if (f == null) {
-            obj = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            obj = f.emoji_status;
-        }
-        ep7.s1(i84Var.g1).w5(emojiStatus, null);
-        s34 s34Var = new s34(this, obj, (byte) 1);
-        if (document == null) {
-            o41 o41Var = new o41(i84Var.getContext(), f6cVar);
-            o41Var.b.setText(on6.M0(2131745893, null));
-            ImageView imageView = o41Var.a;
-            imageView.setImageResource(2131232376);
-            imageView.setScaleX(0.8f);
-            imageView.setScaleY(0.8f);
-            m7c.s(imageView, j6c.t9, f6cVar, PorterDuff.Mode.MULTIPLY);
-            u41 u41Var = new u41(f6cVar, i84Var.getContext(), true);
-            u41Var.b = s34Var;
-            o41Var.setButton(u41Var);
-            if (eVar != null) {
-                w41.g(eVar, o41Var, 1500).j();
-                return;
+            float[] fArr = this.f;
+            if (z) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.w = ofFloat;
+                ofFloat.addUpdateListener(new d64(this, (Serializable) ((float[]) fArr.clone()), i, (byte) 0));
+                this.w.addListener(new zi2(this, (byte) 21));
+                this.w.setInterpolator(a73.h);
+                this.w.setDuration(320L);
+                this.w.start();
             } else {
-                w41.f(frameLayout, o41Var, 1500).j();
-                return;
+                for (int i3 = 0; i3 < 3; i3++) {
+                    if (i3 == i) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    fArr[i3] = f;
+                }
+                a();
+            }
+            cd9 x = this.c[i].getImageReceiver().x();
+            if (x != null) {
+                if (x.p() > 0.8f) {
+                    x.P(false, 0.0f);
+                }
+                x.D(true);
             }
         }
-        if (eVar != null) {
-            d51Var = d51.b0(eVar);
-        } else {
-            d51Var = new d51(frameLayout, f6cVar);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int max = Math.max(bm.M(48.0f), Math.min(bm.M(160.0f), (int) (((((size - getPaddingLeft()) - getPaddingRight()) / 3) - bm.M(8.0f)) / 0.61f)));
+        if (max != this.x) {
+            this.x = max;
+            for (int i3 = 0; i3 < 3; i3++) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c[i3].getLayoutParams();
+                layoutParams.height = max;
+                layoutParams.width = max;
+                ((FrameLayout.LayoutParams) this.d[i3].getLayoutParams()).topMargin = bm.M(22.0f) + max;
+            }
         }
-        d51Var.r(document, on6.M0(2131745143, null), on6.M0(2131743407, null), s34Var).j();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(66.0f) + max, 1073741824));
     }
 
     @Override
-    public final boolean y() {
-        return true;
-    }
-
-    @Override
-    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
-        i84 i84Var = this.a;
-        n54 n54Var = i84Var.l0;
-        if (n54Var.getAdapter() == i84Var.r0) {
-            i84Var.x1.u(null, obj, null, obj2, z, i, i2);
-        } else if (n54Var.getAdapter() == i84Var.n0) {
-            i84Var.x1.u(null, obj, null, obj2, z, i, i2);
+    public final void updateColors() {
+        try {
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null && valueAnimator.isRunning()) {
+                return;
+            }
+            a();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-    }
-
-    @Override
-    public final void R() {
-    }
-
-    @Override
-    public final void u() {
-    }
-
-    @Override
-    public final void A(String str) {
-    }
-
-    @Override
-    public final void O(goa goaVar) {
-    }
-
-    @Override
-    public final void V(String str) {
-    }
-
-    @Override
-    public final void q(String str) {
-    }
-
-    @Override
-    public final void x(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void m(CharSequence charSequence, String str, py1 py1Var) {
     }
 }

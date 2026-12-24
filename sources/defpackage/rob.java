@@ -1,107 +1,11 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.media.AudioManager;
-import android.os.Build;
-import android.view.KeyEvent;
 import android.view.View;
-public final class rob extends View {
-    public Paint a;
-    public boolean b;
-    public x1b c;
-    public hn d;
-    public hn e;
-    public float f;
+public abstract class rob {
+    public abstract void a(Canvas canvas, float f);
 
-    public final void a(boolean z) {
-        x1b x1bVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        int streamVolume = audioManager.getStreamVolume(3);
-        float f = streamMaxVolume;
-        int max = (int) Math.max(1.0f, f / 15.0f);
-        if (z) {
-            int i = streamVolume + max;
-            if (i <= streamMaxVolume) {
-                streamMaxVolume = i;
-            }
-        } else {
-            streamMaxVolume = streamVolume - max;
-            if (streamMaxVolume < 0) {
-                streamMaxVolume = 0;
-            }
-        }
-        audioManager.setStreamVolume(3, streamMaxVolume, 0);
-        float f2 = streamMaxVolume / f;
-        this.f = f2;
-        if (!this.b) {
-            this.e.e(true, f2);
-        }
-        invalidate();
-        this.b = true;
-        cm.r(x1bVar);
-        cm.g3(x1bVar, 2000L);
-    }
+    public abstract void b(boolean z);
 
-    public final void b() {
-        int i;
-        x1b x1bVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        if (Build.VERSION.SDK_INT >= 28) {
-            i = audioManager.getStreamMinVolume(3);
-        } else {
-            i = 0;
-        }
-        int streamVolume = audioManager.getStreamVolume(3);
-        if (streamVolume <= i) {
-            a(true);
-        } else if (!this.b) {
-            float f = streamVolume / streamMaxVolume;
-            this.f = f;
-            this.e.e(true, f);
-            this.b = true;
-            invalidate();
-            cm.r(x1bVar);
-            cm.g3(x1bVar, 2000L);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
-        super.onDraw(canvas);
-        hn hnVar = this.e;
-        hnVar.e(false, this.f);
-        hn hnVar2 = this.d;
-        if (this.b) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        hnVar2.e(false, f);
-        if (hnVar2.c != 0.0f) {
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            paint.setAlpha((int) (hnVar2.c * 255.0f));
-            RectF rectF = cm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth() * hnVar.c, getMeasuredHeight());
-            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
-        }
-    }
-
-    @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 0 && i == 24) {
-            a(true);
-            return true;
-        } else if (keyEvent.getAction() == 0 && i == 25) {
-            a(false);
-            return true;
-        } else {
-            return super.onKeyDown(i, keyEvent);
-        }
-    }
+    public abstract void c(View view);
 }

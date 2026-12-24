@@ -1,44 +1,44 @@
 package defpackage;
+public final class vy8 {
+    public static final uy8 Companion = new Object();
+    public final int a;
+    public final String b;
 
-import android.view.View;
-import java.io.Serializable;
-public final class vy8 implements wd, wvc {
-    public final byte a;
-    public final wy8 b;
-
-    public vy8(wy8 wy8Var, byte b) {
-        this.a = b;
-        this.b = wy8Var;
+    public vy8(int i, int i2, String str) {
+        if (3 == (i & 3)) {
+            this.a = i2;
+            this.b = str;
+            return;
+        }
+        paf.a(i, 3, ty8.a.d());
+        throw null;
     }
 
-    @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        if (((zqc) obj).d == 1) {
-            f3c f3cVar = (f3c) view;
-            boolean z = !f3cVar.e.h;
-            wy8 wy8Var = this.b;
-            wy8Var.n = z;
-            f3cVar.setChecked(z);
-            wy8Var.d.k3.O(true);
-            wy8Var.g0(true);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof vy8)) {
+            return false;
+        }
+        vy8 vy8Var = (vy8) obj;
+        if (this.a == vy8Var.a && ry5.a(this.b, vy8Var.b)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        wy8 wy8Var = this.b;
-        switch (b) {
-            case 0:
-                wy8Var.k0();
-                return;
-            default:
-                wy8Var.finishFragment();
-                return;
-        }
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
+    }
+
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public vy8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

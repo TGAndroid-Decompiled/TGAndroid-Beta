@@ -1,58 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class ky0 extends w42 {
-    public final byte g0;
-    public final Object h0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.WindowManager;
+public final class ky0 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ry0 b;
 
-    public ky0(byte b, Context context, Object obj) {
-        super(context);
-        this.g0 = b;
-        this.h0 = obj;
+    public ky0(ry0 ry0Var, byte b) {
+        this.a = b;
+        this.b = ry0Var;
     }
 
     @Override
-    public final void onMeasure(int r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ky0.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.g0) {
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ry0 ry0Var = this.b;
+        switch (b) {
             case 0:
-                if (!((ty0) this.h0).K) {
-                    super.requestLayout();
+                AnimatorSet animatorSet = ry0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ry0Var.y0 = null;
+                    ry0Var.z0 = (byte) 0;
                     return;
                 }
                 return;
             default:
-                super.requestLayout();
+                AnimatorSet animatorSet2 = ry0Var.y0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ry0Var.y0 = null;
+                    ry0Var.z0 = (byte) 0;
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        switch (this.g0) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ry0 ry0Var = this.b;
+        switch (b) {
             case 0:
-                super.setTranslationY(f);
-                ty0 ty0Var = (ty0) this.h0;
-                xr0 xr0Var = ty0Var.r0;
-                if (xr0Var != null) {
-                    xr0Var.setTranslationY(cm.M(24.0f) + f);
+                AnimatorSet animatorSet = ry0Var.y0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ry0Var.y0 = null;
+                    ry0Var.z0 = (byte) 0;
+                    ry0Var.i0();
+                    my0 my0Var = ry0Var.x0;
+                    if (my0Var != null) {
+                        my0Var.a();
+                    }
+                    if (ry0Var.J) {
+                        ry0Var.c.setLayerType(0, null);
+                    }
+                    if (ry0Var.V) {
+                        WindowManager.LayoutParams attributes = ry0Var.getWindow().getAttributes();
+                        attributes.flags &= -1025;
+                        ry0Var.getWindow().setAttributes(attributes);
+                    }
                 }
-                FrameLayout frameLayout = ty0Var.u0;
-                if (frameLayout != null) {
-                    int currentActionBarHeight = a.getCurrentActionBarHeight() - cm.M(24.0f);
-                    int M = cm.M(70.0f) + ty0Var.n.top;
-                    frameLayout.setTranslationY(ty0Var.x.getTranslationY() + cm.X1(ty0Var.k0, currentActionBarHeight, M));
-                    return;
+                if (ry0Var.J0) {
+                    xw7.e().k(102, 512);
                 }
+                ry0Var.K0.e();
                 return;
             default:
-                super.setTranslationY(f);
+                AnimatorSet animatorSet2 = ry0Var.y0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ry0Var.y0 = null;
+                    ry0Var.z0 = (byte) 0;
+                    bm.g3(new ys0(this, (byte) 8));
+                }
+                xw7.e().k(102, 512);
                 return;
         }
     }

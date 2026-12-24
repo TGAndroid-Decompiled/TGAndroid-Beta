@@ -1,17 +1,15 @@
 package defpackage;
+public final class p16 extends v2 {
+    public static final p16 e = new p16(new Object[0]);
+    public final Object[] d;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-public interface p16 {
-    Uri d();
+    public p16(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
+    }
 
-    void e();
-
-    Uri f();
-
-    ClipDescription getDescription();
-
-    Object h();
-
-    void j();
+    @Override
+    public final Object a(int i) {
+        return this.d[i];
+    }
 }

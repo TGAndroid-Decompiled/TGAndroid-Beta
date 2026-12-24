@@ -1,115 +1,73 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class xl4 extends rl4 {
-    public final yl4 I;
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.os.CancellationSignal;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public abstract class xl4 {
+    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, wl4 wl4Var) {
+        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, wl4Var, null);
+    }
 
-    public xl4(yl4 yl4Var, Activity activity, e eVar) {
-        super(activity);
-        this.I = yl4Var;
-        this.H = new float[2];
-        this.r = eVar;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        int M = cm.M(8.0f);
-        int i = j6c.Y6;
-        int v0 = j6c.v0(null, i, false);
-        int v02 = j6c.v0(null, i, false);
-        int i2 = j6c.c6;
-        int s = j6c.s(v02, j6c.v0(null, i2, false));
-        Drawable g0 = j6c.g0(M, M, M, M, v0, s, s);
-        i7c M2 = m7c.M(i);
-        i7c p = m7c.p(i, i2);
-        frameLayout.setBackground(g0);
-        m7c.j(frameLayout, g0, M2, p, null);
-        frameLayout.setOnClickListener(new ol4(this, (byte) 0));
-        addView(frameLayout, zdf.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
-        t3b t3bVar = new t3b(activity);
-        this.b = t3bVar;
-        t3bVar.setTextSize(16);
-        int i3 = j6c.A6;
-        m7c.W(t3bVar, i3, null);
-        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
-        ?? obj = new Object();
-        obj.a |= 256;
-        spannableString.setSpan(new b5c(obj, 0), 0, spannableString.length(), 33);
-        t3bVar.l(spannableString, false);
-        t3bVar.setAlpha(1.0f);
-        frameLayout.addView(t3bVar, zdf.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        t3b t3bVar2 = new t3b(activity);
-        this.c = t3bVar2;
-        t3bVar2.setTextSize(16);
-        m7c.W(t3bVar2, i3, null);
-        t3bVar2.l(spannableString, false);
-        t3bVar2.setAlpha(0.0f);
-        frameLayout.addView(t3bVar2, zdf.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.d = imageView;
-        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231252));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        m7c.s(imageView, j6c.l5, null, PorterDuff.Mode.SRC_IN);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(8);
-        imageView.setContentDescription(on6.M0(2131754834, null));
-        imageView.setOnClickListener(new ol4(this, (byte) 1));
-        frameLayout.addView(imageView, zdf.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
-        ql4 ql4Var = new ql4(activity);
-        this.e = ql4Var;
-        addView(ql4Var, zdf.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
-        ac acVar = new ac(activity, (byte) 19);
-        this.f = acVar;
-        acVar.setGravity(17);
-        int i4 = j6c.Bi;
-        m7c.X(acVar, i4, null);
-        acVar.setBackground(j6c.V(822083583, 8, 8));
-        acVar.setTypeface(cm.o());
-        acVar.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "..").setSpan(new mq2(0, activity.getDrawable(2131232118)), 0, 1, 0);
-        spannableStringBuilder.setSpan(new wk3(cm.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) on6.M0(2131748608, null));
-        spannableStringBuilder.append((CharSequence) ".").setSpan(new wk3(cm.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        acVar.setText(spannableStringBuilder);
-        acVar.setOnClickListener(new ol4(this, (byte) 2));
-        acVar.setAlpha(0.0f);
-        acVar.setVisibility(8);
-        ql4Var.addView(acVar, zdf.e(-1, -1, 3));
-        ac acVar2 = new ac(activity, (byte) 20);
-        this.h = acVar2;
-        acVar2.setGravity(17);
-        m7c.X(acVar2, i4, null);
-        acVar2.setBackground(j6c.V(822083583, 8, 8));
-        acVar2.setTypeface(cm.o());
-        acVar2.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) "..").setSpan(new mq2(0, activity.getDrawable(2131232378)), 0, 1, 0);
-        spannableStringBuilder2.setSpan(new wk3(cm.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) on6.M0(2131748607, null));
-        spannableStringBuilder2.append((CharSequence) ".").setSpan(new wk3(cm.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
-        acVar2.setText(spannableStringBuilder2);
-        acVar2.setOnClickListener(new ol4(this, (byte) 3));
-        acVar2.setAlpha(0.0f);
-        acVar2.setVisibility(8);
-        ql4Var.addView(acVar2, zdf.e(-1, -1, 5));
-        TextView textView = new TextView(activity);
-        this.n = textView;
-        textView.setGravity(17);
-        m7c.X(textView, i4, null);
-        textView.setBackground(j6c.V(822083583, 8, 8));
-        textView.setTypeface(cm.o());
-        textView.setTextSize(14.0f);
-        textView.setText("Generate Invite Link");
-        textView.setOnClickListener(new p20(this, (byte) 6));
-        textView.setAlpha(1.0f);
-        textView.setVisibility(0);
-        ql4Var.addView(textView, zdf.c(-1.0f, -1));
+    public static FingerprintManager.CryptoObject b(Object obj) {
+        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
+    }
+
+    public static FingerprintManager c(Context context) {
+        int i = Build.VERSION.SDK_INT;
+        if (i == 23) {
+            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+        }
+        if (i > 23 && context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
+            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+        }
+        return null;
+    }
+
+    public static boolean d(Object obj) {
+        return ((FingerprintManager) obj).hasEnrolledFingerprints();
+    }
+
+    public static boolean e(Object obj) {
+        return ((FingerprintManager) obj).isHardwareDetected();
+    }
+
+    public static ue3 f(Object obj) {
+        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
+        if (cryptoObject != null) {
+            if (cryptoObject.getCipher() != null) {
+                return new ue3(cryptoObject.getCipher());
+            }
+            if (cryptoObject.getSignature() != null) {
+                return new ue3(cryptoObject.getSignature());
+            }
+            if (cryptoObject.getMac() != null) {
+                return new ue3(cryptoObject.getMac());
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public static FingerprintManager.CryptoObject g(ue3 ue3Var) {
+        if (ue3Var == null) {
+            return null;
+        }
+        Mac mac = (Mac) ue3Var.d;
+        Signature signature = (Signature) ue3Var.b;
+        Cipher cipher = (Cipher) ue3Var.c;
+        if (cipher != null) {
+            return new FingerprintManager.CryptoObject(cipher);
+        }
+        if (signature != null) {
+            return new FingerprintManager.CryptoObject(signature);
+        }
+        if (mac == null) {
+            return null;
+        }
+        return new FingerprintManager.CryptoObject(mac);
     }
 }

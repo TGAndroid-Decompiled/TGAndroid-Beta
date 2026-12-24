@@ -1,38 +1,27 @@
 package defpackage;
+public final class yk1 {
+    public static final xk1 b = new Object();
+    public final Object a;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class yk1 implements Runnable {
-    public final byte a;
-    public final rl1 b;
-    public final njb c;
-    public final TwoStepVerificationActivity d;
-
-    public yk1(rl1 rl1Var, njb njbVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = rl1Var;
-        this.c = njbVar;
-        this.d = twoStepVerificationActivity;
+    public final boolean equals(Object obj) {
+        if (obj instanceof yk1) {
+            if (!this.a.equals(((yk1) obj).a)) {
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        njb njbVar = this.c;
-        rl1 rl1Var = this.b;
-        switch (b) {
-            case 0:
-                rl1Var.D0.setLoading(false);
-                njbVar.presentFragment(twoStepVerificationActivity);
-                return;
-            case 1:
-                rl1Var.J0.setLoading(false);
-                njbVar.presentFragment(twoStepVerificationActivity);
-                return;
-            default:
-                rl1Var.J0.setLoading(false);
-                njbVar.presentFragment(twoStepVerificationActivity);
-                return;
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof wk1) {
+            return ((wk1) obj).toString();
         }
+        return "Value(" + obj + ')';
     }
 }

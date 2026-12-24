@@ -1,163 +1,118 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class xk3 {
-    public final yk3 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public HashMap f;
-    public CharSequence g;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.ui.PhotoViewer;
+public final class xk3 extends b02 {
+    public final Object A0;
+    public final byte z0 = 3;
 
-    public xk3(yk3 yk3Var) {
-        this.a = yk3Var;
+    public xk3(mt9 mt9Var, Context context, k0c k0cVar) {
+        super(2131232724, k0cVar, context, true);
+        this.A0 = mt9Var;
     }
 
-    public final void a(int i, ug7 ug7Var, TLRPC.Chat chat) {
-        int i2;
-        int i3;
-        int i4;
-        ArrayList arrayList;
-        long j;
-        boolean z;
-        int i5;
-        boolean z2;
-        if (ug7Var != null && chat != null) {
-            i2 = ug7Var.f1();
-        } else {
-            i2 = 0;
+    @Override
+    public final boolean b() {
+        switch (this.z0) {
+            case 0:
+            case 1:
+                return false;
+            case 2:
+                return ((sr9) this.A0).i0();
+            default:
+                return super.b();
         }
-        if (this.b != i2 || this.e) {
-            this.f = null;
-            this.c = 0;
-            this.d = false;
-            this.e = false;
-            this.b = i2;
-            TextPaint textPaint = j6c.C0[0];
-            if (chat != null) {
-                ArrayList l = ep7.s1(i).m4.l(chat.id);
-                if (l != null && !l.isEmpty()) {
-                    ArrayList arrayList2 = new ArrayList(l);
-                    Collections.sort(arrayList2, Comparator$CC.comparingInt(new in((byte) 4)));
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    if (ug7Var != null && !dg2.p0(chat)) {
-                        j = ug7.e2(i, ug7Var.k, true, false);
-                        i4 = 1;
-                        arrayList = arrayList2;
-                        TLRPC.TL_forumTopic f = ep7.s1(i).m4.f(chat.id, j);
-                        if (f != null) {
-                            CharSequence j2 = lw4.j(f, textPaint, null);
-                            spannableStringBuilder.append(j2);
-                            if (f.unread_count > 0) {
-                                i5 = j2.length();
-                            } else {
-                                i5 = 0;
-                            }
-                            this.c = j2.length();
-                            if (ug7Var.T3()) {
-                                this.d = false;
-                                z2 = false;
-                            } else {
-                                if (f.unread_count > 0) {
-                                    z2 = true;
-                                } else {
-                                    z2 = false;
-                                }
-                                this.d = z2;
-                            }
-                        } else {
-                            this.d = false;
-                            z2 = false;
-                            i5 = 0;
-                        }
-                        if (z2) {
-                            spannableStringBuilder.append((CharSequence) " ");
-                            spannableStringBuilder.setSpan(new wk3(cm.M(3.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                    } else {
-                        i4 = 1;
-                        arrayList = arrayList2;
-                        j = 0;
-                        z = false;
-                        i5 = 0;
-                    }
-                    if (dg2.p0(chat)) {
-                        this.f = new HashMap();
-                        int i6 = 0;
-                        while (i6 < Math.min(4, arrayList.size())) {
-                            if (spannableStringBuilder.length() != 0) {
-                                spannableStringBuilder.append((CharSequence) "  ");
-                            }
-                            ArrayList arrayList3 = arrayList;
-                            long n = gl3.n(((TLRPC.TL_forumTopic) arrayList3.get(i6)).from_id);
-                            ae0 ae0Var = new ae0(i, this.a);
-                            ae0Var.h = false;
-                            ae0Var.c(n);
-                            this.f.put(Long.valueOf(n), ae0Var);
-                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(gl3.k(ztc.w0, n));
-                            valueOf.insert(0, (CharSequence) "  ");
-                            valueOf.setSpan(ae0Var, 0, i4, 33);
-                            spannableStringBuilder.append((CharSequence) valueOf);
-                            i6++;
-                            arrayList = arrayList3;
-                            i4 = 1;
-                        }
-                    } else {
-                        ArrayList arrayList4 = arrayList;
-                        boolean z3 = true;
-                        for (int i7 = 0; i7 < Math.min(4, arrayList4.size()); i7++) {
-                            TextPaint textPaint2 = textPaint;
-                            if (((TLRPC.TL_forumTopic) arrayList4.get(i7)).id == j) {
-                                textPaint = textPaint2;
-                            } else {
-                                if (spannableStringBuilder.length() != 0) {
-                                    if (z3 && z) {
-                                        spannableStringBuilder.append((CharSequence) " ");
-                                    } else {
-                                        spannableStringBuilder.append((CharSequence) ", ");
-                                    }
-                                }
-                                textPaint = textPaint2;
-                                spannableStringBuilder.append(lw4.j((TLRPC.ForumTopic) arrayList4.get(i7), textPaint, null));
-                                z3 = false;
-                            }
-                        }
-                    }
-                    if (i5 > 0) {
-                        Typeface o = cm.o();
-                        int i8 = j6c.R8;
-                        ?? metricAffectingSpan = new MetricAffectingSpan();
-                        metricAffectingSpan.a = o;
-                        metricAffectingSpan.c = i8;
-                        metricAffectingSpan.b = j6c.v0(null, i8, false);
-                        spannableStringBuilder.setSpan(metricAffectingSpan, 0, Math.min(spannableStringBuilder.length(), i5 + 2), 0);
-                    }
-                    this.g = spannableStringBuilder;
-                } else if (!ep7.s1(i).m4.e(chat.id)) {
-                    ep7.s1(i).m4.n(0, chat.id, true);
-                    this.g = on6.M0(2131748461, null);
-                    this.e = true;
-                } else {
-                    if (dg2.p0(chat)) {
-                        i3 = 2131747800;
-                    } else {
-                        i3 = 2131747747;
-                    }
-                    this.g = on6.M0(i3, null);
+    }
+
+    @Override
+    public final boolean d() {
+        byte b = this.z0;
+        Object obj = this.A0;
+        switch (b) {
+            case 0:
+            case 1:
+                return true;
+            case 2:
+                if (!((sr9) obj).M0 && this.w <= 0) {
+                    return false;
                 }
-            }
+                return true;
+            case 3:
+                if (!((mt9) obj).a0 && this.w <= 0) {
+                    return false;
+                }
+                return true;
+            default:
+                return true;
         }
+    }
+
+    @Override
+    public final int getFillColor() {
+        byte b = this.z0;
+        Object obj = this.A0;
+        switch (b) {
+            case 1:
+                int i = p0c.ig;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                return ((PhotoViewer) obj).z0(i);
+            case 4:
+                return p0c.u0(p0c.M5, ((tpa) obj).H0);
+            default:
+                return super.getFillColor();
+        }
+    }
+
+    @Override
+    public final boolean j() {
+        switch (this.z0) {
+            case 0:
+            case 1:
+            case 4:
+                return true;
+            case 2:
+            case 3:
+            default:
+                return super.j();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.z0) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(wi6.G(((om3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    public xk3(sr9 sr9Var, Context context, int i, k0c k0cVar) {
+        super(i, k0cVar, context, true);
+        this.A0 = sr9Var;
+    }
+
+    public xk3(tpa tpaVar, Context context, k0c k0cVar) {
+        super(2131232724, k0cVar, context, false);
+        this.A0 = tpaVar;
+    }
+
+    public xk3(om3 om3Var, Context context, k0c k0cVar) {
+        super(2131232724, k0cVar, context, false);
+        this.A0 = om3Var;
+    }
+
+    public xk3(PhotoViewer photoViewer, Context context, k0c k0cVar) {
+        super(2131232724, k0cVar, context, false);
+        this.A0 = photoViewer;
     }
 }

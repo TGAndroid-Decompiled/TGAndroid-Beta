@@ -1,5 +1,10 @@
 package defpackage;
+public final class m0e {
+    public final oce a;
+    public final m84 b;
 
-import android.os.IInterface;
-public interface m0e extends IInterface {
+    public m0e(oce oceVar, m84 m84Var) {
+        this.a = oceVar;
+        this.b = m84Var;
+    }
 }

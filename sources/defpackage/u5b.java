@@ -1,260 +1,225 @@
 package defpackage;
-public final class u5b {
-    public final int a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final s5b i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public double q;
+public final class u5b implements Runnable {
+    public final byte a;
+    public final a6b b;
 
-    public u5b(int i, int i2, float f, float f2, int i3, boolean z) {
-        s5b t5bVar;
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-        this.d = f2;
-        this.e = i / i3;
-        this.f = i / 400;
-        int i4 = i / 65;
-        this.g = i4;
-        this.h = i4 << 1;
-        if (z) {
-            t5bVar = new r5b(this);
-        } else {
-            t5bVar = new t5b(this);
-        }
-        this.i = t5bVar;
+    public u5b(a6b a6bVar, byte b) {
+        this.a = b;
+        this.b = a6bVar;
     }
 
-    public final void a(int i, int i2) {
-        s5b s5bVar = this.i;
-        s5bVar.i(i2);
-        Object b = s5bVar.b();
-        int i3 = this.b;
-        System.arraycopy(b, i * i3, s5bVar.h(), this.k * i3, i3 * i2);
-        this.k += i2;
-    }
-
-    public final void b() {
-        int i;
-        float f;
-        int i2;
-        int i3;
-        double d;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        long j;
-        long j2;
-        int i11;
+    @Override
+    public final void run() {
         boolean z;
-        int i12 = this.k;
-        float f2 = this.c;
-        float f3 = this.d;
-        double d2 = f2 / f3;
-        float f4 = this.e * f3;
-        int i13 = (d2 > 1.0000100135803223d ? 1 : (d2 == 1.0000100135803223d ? 0 : -1));
-        int i14 = this.a;
-        int i15 = 1;
-        s5b s5bVar = this.i;
-        int i16 = this.b;
-        if (i13 <= 0 && d2 >= 0.9999899864196777d) {
-            a(0, this.j);
-            this.j = 0;
-        } else {
-            int i17 = this.j;
-            int i18 = this.h;
-            if (i17 >= i18) {
-                int i19 = 0;
-                while (true) {
-                    int i20 = this.o;
-                    if (i20 > 0) {
-                        int min = Math.min(i18, i20);
-                        a(i19, min);
-                        this.o -= min;
-                        i19 += min;
-                        f = f4;
-                        d = d2;
-                        i6 = i15;
-                        i4 = i18;
-                    } else {
-                        if (i14 > 4000) {
-                            i = i14 / 4000;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        boolean z9;
+        boolean z10;
+        boolean z11;
+        boolean z12;
+        boolean z13;
+        boolean z14;
+        byte b = this.a;
+        a6b a6bVar = this.b;
+        switch (b) {
+            case 0:
+                a6bVar.b();
+                return;
+            case 1:
+                k6b k6bVar = a6bVar.a;
+                if (!a6bVar.u) {
+                    a6bVar.v = false;
+                    if (a6bVar.o) {
+                        boolean z15 = true;
+                        a6bVar.u = true;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        float min = Math.min(((float) (currentTimeMillis - a6bVar.m)) / 1000.0f, 0.25f);
+                        float f = a6bVar.n + min;
+                        a6bVar.n = f;
+                        w5b w5bVar = a6bVar.j;
+                        if (f > bm.V1(0.1f, 1.0f, a6bVar.t)) {
+                            z = true;
                         } else {
-                            i = i15;
+                            z = false;
                         }
-                        int i21 = this.g;
-                        int i22 = this.f;
-                        if (i16 == i15 && i == i15) {
-                            i2 = s5bVar.f(i19, i22, i21);
-                            f = f4;
+                        float f2 = w5bVar.f(z, min);
+                        w5b w5bVar2 = a6bVar.k;
+                        if (a6bVar.n > bm.V1(0.1f, 1.0f, a6bVar.t)) {
+                            z2 = true;
                         } else {
-                            s5bVar.e(i19, i);
-                            f = f4;
-                            int q = s5bVar.q(i22 / i, i21 / i);
-                            if (i != i15) {
-                                int i23 = q * i;
-                                int i24 = i << 2;
-                                int i25 = i23 - i24;
-                                int i26 = i23 + i24;
-                                if (i25 >= i22) {
-                                    i22 = i25;
-                                }
-                                if (i26 <= i21) {
-                                    i21 = i26;
-                                }
-                                if (i16 == i15) {
-                                    i2 = s5bVar.f(i19, i22, i21);
-                                } else {
-                                    s5bVar.e(i19, i15);
-                                    i2 = s5bVar.q(i22, i21);
-                                }
-                            } else {
-                                i2 = q;
-                            }
+                            z2 = false;
                         }
-                        if (s5bVar.j()) {
-                            i3 = this.p;
+                        float f3 = w5bVar2.f(z2, min);
+                        float f4 = a6bVar.i.f(a6bVar.j.b(0.5f), min);
+                        w5b w5bVar3 = a6bVar.h;
+                        if (a6bVar.j.b(0.5f) && a6bVar.i.b(0.5f)) {
+                            z3 = true;
                         } else {
-                            i3 = i2;
+                            z3 = false;
                         }
-                        s5bVar.g();
-                        this.p = i2;
-                        int i27 = (d2 > 1.0d ? 1 : (d2 == 1.0d ? 0 : -1));
-                        double d3 = this.q;
-                        if (i27 > 0) {
-                            if (d2 >= 2.0d) {
-                                i7 = i15;
-                                double d4 = (i3 / (d2 - 1.0d)) + d3;
-                                i8 = (int) Math.round(d4);
-                                d = d2;
-                                this.q = d4 - i8;
-                                s5bVar = s5bVar;
+                        float f5 = w5bVar3.f(z3, min);
+                        a6bVar.m = currentTimeMillis;
+                        if (a6bVar.j.c() && a6bVar.i.c() && a6bVar.h.c() && !a6bVar.p) {
+                            a6bVar.p = true;
+                            bm.g3(new u5b(a6bVar, (byte) 2));
+                        }
+                        if (a6bVar.j.c() && a6bVar.i.c() && a6bVar.h.b(0.25f) && !a6bVar.q) {
+                            a6bVar.q = true;
+                            bm.g3(new u5b(a6bVar, (byte) 3));
+                        }
+                        f6b f6bVar = a6bVar.b;
+                        if (f6bVar != null) {
+                            w5b w5bVar4 = a6bVar.h;
+                            v5b v5bVar = w5bVar4.b;
+                            float f6 = w5bVar4.e - f5;
+                            float f7 = f6 - 1.0f;
+                            v5b v5bVar2 = w5bVar4.i;
+                            if (v5bVar == v5bVar2) {
+                                z12 = true;
                             } else {
-                                d = d2;
-                                i7 = i15;
-                                double d5 = (((2.0d - d) * i3) / (d - 1.0d)) + d3;
-                                int round = (int) Math.round(d5);
-                                this.o = round;
-                                this.q = d5 - round;
-                                i8 = i3;
+                                z12 = false;
                             }
-                            s5bVar.i(i8);
-                            int i28 = i18;
-                            int i29 = i8;
-                            s5bVar.m(i29, this.b, this.k, i19, i19 + i3);
-                            this.k += i29;
-                            i19 = i3 + i29 + i19;
-                            i4 = i28;
-                            i6 = i7;
+                            v5b v5bVar3 = w5bVar4.c;
+                            if (v5bVar3 == v5bVar2) {
+                                z13 = true;
+                            } else {
+                                z13 = false;
+                            }
+                            v5b v5bVar4 = w5bVar4.d;
+                            float f8 = f6 + 1.0f;
+                            if (v5bVar4 == v5bVar2) {
+                                z14 = true;
+                            } else {
+                                z14 = false;
+                            }
+                            f6bVar.a(v5bVar, f7, z12, v5bVar3, f6, z13, v5bVar4, f8, z14);
+                        }
+                        f6b f6bVar2 = a6bVar.c;
+                        if (f6bVar2 != null) {
+                            w5b w5bVar5 = a6bVar.i;
+                            v5b v5bVar5 = w5bVar5.b;
+                            float f9 = w5bVar5.e - f4;
+                            float f10 = f9 - 1.0f;
+                            v5b v5bVar6 = w5bVar5.i;
+                            if (v5bVar5 == v5bVar6) {
+                                z9 = true;
+                            } else {
+                                z9 = false;
+                            }
+                            v5b v5bVar7 = w5bVar5.c;
+                            if (v5bVar7 == v5bVar6) {
+                                z10 = true;
+                            } else {
+                                z10 = false;
+                            }
+                            v5b v5bVar8 = w5bVar5.d;
+                            float f11 = f9 + 1.0f;
+                            if (v5bVar8 == v5bVar6) {
+                                z11 = true;
+                            } else {
+                                z11 = false;
+                            }
+                            f6bVar2.a(v5bVar5, f10, z9, v5bVar7, f9, z10, v5bVar8, f11, z11);
+                        }
+                        f6b f6bVar3 = a6bVar.d;
+                        if (f6bVar3 != null) {
+                            w5b w5bVar6 = a6bVar.k;
+                            v5b v5bVar9 = w5bVar6.b;
+                            float f12 = w5bVar6.e - f3;
+                            float f13 = f12 - 1.0f;
+                            v5b v5bVar10 = w5bVar6.i;
+                            if (v5bVar9 == v5bVar10) {
+                                z6 = true;
+                            } else {
+                                z6 = false;
+                            }
+                            v5b v5bVar11 = w5bVar6.c;
+                            if (v5bVar11 == v5bVar10) {
+                                z7 = true;
+                            } else {
+                                z7 = false;
+                            }
+                            v5b v5bVar12 = w5bVar6.d;
+                            float f14 = f12 + 1.0f;
+                            if (v5bVar12 == v5bVar10) {
+                                z8 = true;
+                            } else {
+                                z8 = false;
+                            }
+                            f6bVar3.a(v5bVar9, f13, z6, v5bVar11, f12, z7, v5bVar12, f14, z8);
+                        }
+                        k6bVar.g(0, ((z5b) a6bVar.i.c).c, true);
+                        d6b d6bVar = k6bVar.c;
+                        w5b w5bVar7 = a6bVar.h;
+                        v5b v5bVar13 = w5bVar7.b;
+                        y5b y5bVar = (y5b) v5bVar13;
+                        float f15 = w5bVar7.e - f5;
+                        float f16 = f15 - 1.0f;
+                        v5b v5bVar14 = w5bVar7.i;
+                        if (v5bVar13 == v5bVar14) {
+                            z4 = true;
                         } else {
-                            d = d2;
-                            int i30 = i15;
-                            i4 = i18;
-                            if (d < 0.5d) {
-                                double d6 = ((i3 * d) / (1.0d - d)) + d3;
-                                i5 = (int) Math.round(d6);
-                                this.q = d6 - i5;
-                            } else {
-                                double d7 = ((((2.0d * d) - 1.0d) * i3) / (1.0d - d)) + d3;
-                                int round2 = (int) Math.round(d7);
-                                this.o = round2;
-                                this.q = d7 - round2;
-                                i5 = i3;
-                            }
-                            int i31 = i3 + i5;
-                            s5bVar.i(i31);
-                            i6 = i30;
-                            System.arraycopy(s5bVar.b(), i19 * i16, s5bVar.h(), this.k * i16, i3 * i16);
-                            int i32 = i19;
-                            s5bVar.m(i5, this.b, this.k + i3, i3 + i19, i32);
-                            this.k += i31;
-                            i19 = i32 + i5;
+                            z4 = false;
                         }
-                    }
-                    if (i19 + i4 > i17) {
-                        break;
-                    }
-                    i18 = i4;
-                    f4 = f;
-                    i15 = i6;
-                    d2 = d;
-                }
-                int i33 = this.j - i19;
-                System.arraycopy(s5bVar.b(), i19 * i16, s5bVar.b(), 0, i33 * i16);
-                this.j = i33;
-                if (f == 1.0f && this.k != i12) {
-                    long j3 = i14 / f;
-                    long j4 = i14;
-                    while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
-                        j3 /= 2;
-                        j4 /= 2;
-                    }
-                    int i34 = this.k - i12;
-                    s5bVar.n(i34);
-                    System.arraycopy(s5bVar.h(), i12 * i16, s5bVar.l(), this.l * i16, i34 * i16);
-                    this.k = i12;
-                    this.l += i34;
-                    int i35 = 0;
-                    while (true) {
-                        i9 = this.l - 1;
-                        if (i35 >= i9) {
-                            break;
+                        v5b v5bVar15 = w5bVar7.c;
+                        y5b y5bVar2 = (y5b) v5bVar15;
+                        if (v5bVar15 == v5bVar14) {
+                            z5 = true;
+                        } else {
+                            z5 = false;
                         }
-                        while (true) {
-                            i10 = this.m + 1;
-                            j = i10;
-                            j2 = this.n;
-                            i11 = i6;
-                            if (j * j3 <= j2 * j4) {
-                                break;
-                            }
-                            s5bVar.i(i11);
-                            s5bVar.k(j4, i35, j3);
-                            this.n += i11;
-                            this.k += i11;
+                        v5b v5bVar16 = w5bVar7.d;
+                        y5b y5bVar3 = (y5b) v5bVar16;
+                        float f17 = f15 + 1.0f;
+                        if (v5bVar16 != v5bVar14) {
+                            z15 = false;
                         }
-                        this.m = i10;
-                        if (j == j4) {
-                            this.m = 0;
-                            if (j2 == j3) {
-                                z = i11;
-                            } else {
-                                z = 0;
-                            }
-                            nif.q(z);
-                            this.n = 0;
-                        }
-                        i35++;
-                        i6 = i11;
-                    }
-                    if (i9 != 0) {
-                        System.arraycopy(s5bVar.l(), i9 * i16, s5bVar.l(), 0, (this.l - i9) * i16);
-                        this.l -= i9;
+                        w5b w5bVar8 = a6bVar.j;
+                        float f18 = w5bVar8.e - f2;
+                        d6bVar.a = y5bVar;
+                        d6bVar.b = y5bVar2;
+                        d6bVar.c = y5bVar3;
+                        d6bVar.d = f16;
+                        d6bVar.e = f15;
+                        d6bVar.f = f17;
+                        d6bVar.h = z4;
+                        d6bVar.n = z5;
+                        d6bVar.r = z15;
+                        d6bVar.s = (x5b) w5bVar8.b;
+                        d6bVar.w = (x5b) w5bVar8.c;
+                        d6bVar.x = (x5b) w5bVar8.d;
+                        d6bVar.y = f18 - 1.0f;
+                        d6bVar.E = f18;
+                        d6bVar.F = f18 + 1.0f;
+                        d6bVar.invalidate();
+                        a6bVar.u = false;
+                        a6bVar.b();
                         return;
                     }
                     return;
                 }
-            }
-        }
-        f = f4;
-        i6 = 1;
-        if (f == 1.0f) {
+                return;
+            case 2:
+                a6bVar.o = false;
+                a6bVar.a.c.c();
+                y2b y2bVar = a6bVar.r;
+                if (y2bVar != null) {
+                    y2bVar.run();
+                    return;
+                }
+                return;
+            default:
+                y2b y2bVar2 = a6bVar.s;
+                if (y2bVar2 != null) {
+                    y2bVar2.run();
+                    return;
+                }
+                return;
         }
     }
 }

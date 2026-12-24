@@ -1,65 +1,473 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class m41 extends FrameLayout {
-    public final hn a;
-    public final hn b;
-    public final Paint c;
-    public final RectF d;
-    public final long e;
-    public final n41 f;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+import android.support.v4.media.MediaBrowserCompat$MediaItem;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.view.View;
+import com.google.android.gms.identitycredentials.GetCredentialRequest;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class m41 implements Parcelable.Creator {
+    public static final m41 b = new m41((byte) 1);
+    public final byte a;
 
-    public m41(n41 n41Var, Activity activity) {
-        super(activity);
-        this.f = n41Var;
-        i83 i83Var = i83.h;
-        this.a = new hn(320L, this, i83Var);
-        this.b = new hn(320L, this, i83Var);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(268435455);
-        paint.setStrokeWidth(cm.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.d = new RectF();
-        this.e = System.currentTimeMillis();
+    public m41(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        int i;
-        n41 n41Var = this.f;
-        float e = this.a.e(false, n41Var.a);
-        if (n41Var.a >= 1.0f) {
-            z = true;
-        } else {
-            z = false;
+    public final Object createFromParcel(final Parcel parcel) {
+        Bundle bundle;
+        boolean z = false;
+        ls2 ls2Var = null;
+        r2 = null;
+        Bundle bundle2 = null;
+        Uri uri = null;
+        Bundle bundle3 = null;
+        ArrayList arrayList = null;
+        Bundle bundle4 = null;
+        Bundle bundle5 = null;
+        String str = null;
+        PendingIntent pendingIntent = null;
+        switch (this.a) {
+            case 0:
+                Bundle readBundle = parcel.readBundle(m41.class.getClassLoader());
+                Objects.requireNonNull(readBundle);
+                return new n41(readBundle);
+            case 1:
+                int dataPosition = parcel.dataPosition();
+                if (parcel.readInt() == -204102970) {
+                    int z2 = tcf.z(parcel);
+                    while (parcel.dataPosition() < z2) {
+                        int readInt = parcel.readInt();
+                        char c = (char) readInt;
+                        if (c != 1) {
+                            if (c != 2) {
+                                tcf.y(parcel, readInt);
+                            } else {
+                                z = tcf.n(parcel, readInt);
+                            }
+                        } else {
+                            ls2Var = (ls2) tcf.g(parcel, readInt, ls2.CREATOR);
+                        }
+                    }
+                    tcf.m(parcel, z2);
+                    return new ip(ls2Var, z);
+                }
+                parcel.setDataPosition(dataPosition - 4);
+                return ip.d;
+            case 2:
+                return new t9(parcel);
+            case 3:
+                ?? baseSavedState = new View.BaseSavedState(parcel);
+                if (parcel.readByte() != 0) {
+                    z = true;
+                }
+                baseSavedState.a = z;
+                return baseSavedState;
+            case 4:
+                return new ue0(parcel);
+            case 5:
+                return new ve0(parcel);
+            case 6:
+                int z3 = tcf.z(parcel);
+                while (parcel.dataPosition() < z3) {
+                    int readInt2 = parcel.readInt();
+                    if (((char) readInt2) != 1) {
+                        tcf.y(parcel, readInt2);
+                    } else {
+                        z = tcf.n(parcel, readInt2);
+                    }
+                }
+                tcf.m(parcel, z3);
+                return new al2(z);
+            case 7:
+                int z4 = tcf.z(parcel);
+                while (parcel.dataPosition() < z4) {
+                    tcf.y(parcel, parcel.readInt());
+                }
+                tcf.m(parcel, z4);
+                return new Object();
+            case 8:
+                int z5 = tcf.z(parcel);
+                while (parcel.dataPosition() < z5) {
+                    int readInt3 = parcel.readInt();
+                    if (((char) readInt3) != 1) {
+                        tcf.y(parcel, readInt3);
+                    } else {
+                        z = tcf.n(parcel, readInt3);
+                    }
+                }
+                tcf.m(parcel, z5);
+                return new el2(z);
+            case 9:
+                int z6 = tcf.z(parcel);
+                while (parcel.dataPosition() < z6) {
+                    int readInt4 = parcel.readInt();
+                    if (((char) readInt4) != 1) {
+                        tcf.y(parcel, readInt4);
+                    } else {
+                        z = tcf.n(parcel, readInt4);
+                    }
+                }
+                tcf.m(parcel, z6);
+                return new kl2(z);
+            case 10:
+                int z7 = tcf.z(parcel);
+                r33 r33Var = null;
+                while (parcel.dataPosition() < z7) {
+                    int readInt5 = parcel.readInt();
+                    char c2 = (char) readInt5;
+                    if (c2 != 1) {
+                        if (c2 != 2) {
+                            tcf.y(parcel, readInt5);
+                        } else {
+                            r33Var = (r33) tcf.g(parcel, readInt5, r33.CREATOR);
+                        }
+                    } else {
+                        pendingIntent = (PendingIntent) tcf.g(parcel, readInt5, PendingIntent.CREATOR);
+                    }
+                }
+                tcf.m(parcel, z7);
+                return new m33(pendingIntent, r33Var);
+            case 11:
+                int z8 = tcf.z(parcel);
+                String str2 = null;
+                Bundle bundle6 = null;
+                Bundle bundle7 = null;
+                String str3 = null;
+                String str4 = null;
+                ResultReceiver resultReceiver = null;
+                while (parcel.dataPosition() < z8) {
+                    int readInt6 = parcel.readInt();
+                    switch ((char) readInt6) {
+                        case 1:
+                            str2 = tcf.h(parcel, readInt6);
+                            break;
+                        case 2:
+                            bundle6 = tcf.a(parcel, readInt6);
+                            break;
+                        case 3:
+                            bundle7 = tcf.a(parcel, readInt6);
+                            break;
+                        case 4:
+                            str3 = tcf.h(parcel, readInt6);
+                            break;
+                        case 5:
+                            str4 = tcf.h(parcel, readInt6);
+                            break;
+                        case 6:
+                            resultReceiver = (ResultReceiver) tcf.g(parcel, readInt6, ResultReceiver.CREATOR);
+                            break;
+                        default:
+                            tcf.y(parcel, readInt6);
+                            break;
+                    }
+                }
+                tcf.m(parcel, z8);
+                return new p33(str2, bundle6, bundle7, str3, str4, resultReceiver);
+            case 12:
+                int z9 = tcf.z(parcel);
+                Bundle bundle8 = null;
+                while (parcel.dataPosition() < z9) {
+                    int readInt7 = parcel.readInt();
+                    char c3 = (char) readInt7;
+                    if (c3 != 1) {
+                        if (c3 != 2) {
+                            tcf.y(parcel, readInt7);
+                        } else {
+                            bundle8 = tcf.a(parcel, readInt7);
+                        }
+                    } else {
+                        str = tcf.h(parcel, readInt7);
+                    }
+                }
+                tcf.m(parcel, z9);
+                return new r33(str, bundle8);
+            case 13:
+                int z10 = tcf.z(parcel);
+                String str5 = "";
+                String str6 = str5;
+                String str7 = str6;
+                Bundle bundle9 = null;
+                Bundle bundle10 = null;
+                String str8 = null;
+                while (parcel.dataPosition() < z10) {
+                    int readInt8 = parcel.readInt();
+                    switch ((char) readInt8) {
+                        case 1:
+                            str5 = tcf.h(parcel, readInt8);
+                            break;
+                        case 2:
+                            bundle9 = tcf.a(parcel, readInt8);
+                            break;
+                        case 3:
+                            bundle10 = tcf.a(parcel, readInt8);
+                            break;
+                        case 4:
+                            str8 = tcf.h(parcel, readInt8);
+                            break;
+                        case 5:
+                            str6 = tcf.h(parcel, readInt8);
+                            break;
+                        case 6:
+                            str7 = tcf.h(parcel, readInt8);
+                            break;
+                        default:
+                            tcf.y(parcel, readInt8);
+                            break;
+                    }
+                }
+                tcf.m(parcel, z10);
+                return new y43(str5, bundle9, bundle10, str8, str6, str7);
+            case 14:
+                int z11 = tcf.z(parcel);
+                while (parcel.dataPosition() < z11) {
+                    int readInt9 = parcel.readInt();
+                    if (((char) readInt9) != 1) {
+                        tcf.y(parcel, readInt9);
+                    } else {
+                        bundle5 = tcf.a(parcel, readInt9);
+                    }
+                }
+                tcf.m(parcel, z11);
+                return new u53(bundle5);
+            case 15:
+                return new iu3(parcel);
+            case 16:
+                return new hu3(parcel);
+            case 17:
+                int z12 = tcf.z(parcel);
+                while (parcel.dataPosition() < z12) {
+                    int readInt10 = parcel.readInt();
+                    if (((char) readInt10) != 1) {
+                        tcf.y(parcel, readInt10);
+                    } else {
+                        bundle4 = tcf.a(parcel, readInt10);
+                    }
+                }
+                tcf.m(parcel, z12);
+                return new ja4(bundle4);
+            case 18:
+                ?? obj = new Object();
+                obj.a = parcel.readString();
+                obj.b = parcel.readInt();
+                return obj;
+            case 19:
+                ?? obj2 = new Object();
+                obj2.e = null;
+                obj2.f = new ArrayList();
+                obj2.h = new ArrayList();
+                obj2.a = parcel.createStringArrayList();
+                obj2.b = parcel.createStringArrayList();
+                obj2.c = (ue0[]) parcel.createTypedArray(ue0.CREATOR);
+                obj2.d = parcel.readInt();
+                obj2.e = parcel.readString();
+                obj2.f = parcel.createStringArrayList();
+                obj2.h = parcel.createTypedArrayList(ve0.CREATOR);
+                obj2.n = parcel.createTypedArrayList(du4.CREATOR);
+                return obj2;
+            case 20:
+                return new tu4(parcel);
+            case 21:
+                int z13 = tcf.z(parcel);
+                Bundle bundle11 = null;
+                String str9 = null;
+                ResultReceiver resultReceiver2 = null;
+                while (parcel.dataPosition() < z13) {
+                    int readInt11 = parcel.readInt();
+                    char c4 = (char) readInt11;
+                    if (c4 != 1) {
+                        if (c4 != 2) {
+                            if (c4 != 3) {
+                                if (c4 != 4) {
+                                    tcf.y(parcel, readInt11);
+                                } else {
+                                    resultReceiver2 = (ResultReceiver) tcf.g(parcel, readInt11, ResultReceiver.CREATOR);
+                                }
+                            } else {
+                                str9 = tcf.h(parcel, readInt11);
+                            }
+                        } else {
+                            bundle11 = tcf.a(parcel, readInt11);
+                        }
+                    } else {
+                        arrayList = tcf.l(parcel, readInt11, y43.CREATOR);
+                    }
+                }
+                tcf.m(parcel, z13);
+                return new GetCredentialRequest(arrayList, bundle11, str9, resultReceiver2);
+            case 22:
+                int z14 = tcf.z(parcel);
+                while (parcel.dataPosition() < z14) {
+                    int readInt12 = parcel.readInt();
+                    if (((char) readInt12) != 1) {
+                        tcf.y(parcel, readInt12);
+                    } else {
+                        bundle3 = tcf.a(parcel, readInt12);
+                    }
+                }
+                tcf.m(parcel, z14);
+                return new yv5(bundle3);
+            case 23:
+                parcel.getClass();
+                Parcelable readParcelable = parcel.readParcelable(IntentSender.class.getClassLoader());
+                readParcelable.getClass();
+                return new jy5((IntentSender) readParcelable, (Intent) parcel.readParcelable(Intent.class.getClassLoader()), parcel.readInt(), parcel.readInt());
+            case 24:
+                ?? obj3 = new Object();
+                obj3.a = parcel.readInt();
+                obj3.b = parcel.readInt();
+                if (parcel.readInt() == 1) {
+                    z = true;
+                }
+                obj3.c = z;
+                return obj3;
+            case 25:
+                return new Parcelable(parcel) {
+                    public static final Parcelable.Creator<MediaBrowserCompat$MediaItem> CREATOR = new m41((byte) 25);
+                    public final int a;
+                    public final MediaDescriptionCompat b;
+
+                    {
+                        this.a = parcel.readInt();
+                        this.b = MediaDescriptionCompat.CREATOR.createFromParcel(parcel);
+                    }
+
+                    @Override
+                    public final int describeContents() {
+                        return 0;
+                    }
+
+                    public final String toString() {
+                        return "MediaItem{mFlags=" + this.a + ", mDescription=" + this.b + '}';
+                    }
+
+                    @Override
+                    public final void writeToParcel(Parcel parcel2, int i) {
+                        parcel2.writeInt(this.a);
+                        this.b.writeToParcel(parcel2, i);
+                    }
+                };
+            case 26:
+                MediaDescription mediaDescription = (MediaDescription) MediaDescription.CREATOR.createFromParcel(parcel);
+                String mediaId = mediaDescription.getMediaId();
+                CharSequence title = mediaDescription.getTitle();
+                CharSequence subtitle = mediaDescription.getSubtitle();
+                CharSequence description = mediaDescription.getDescription();
+                Bitmap iconBitmap = mediaDescription.getIconBitmap();
+                Uri iconUri = mediaDescription.getIconUri();
+                Bundle o = spc.o(mediaDescription.getExtras());
+                if (o != null) {
+                    try {
+                        Bundle bundle12 = new Bundle(o);
+                        Uri uri2 = (Uri) bundle12.getParcelable("android.support.v4.media.description.MEDIA_URI");
+                        if (uri2 != null) {
+                            if (!bundle12.containsKey("android.support.v4.media.description.NULL_BUNDLE_FLAG") || bundle12.size() != 2) {
+                                bundle12.remove("android.support.v4.media.description.MEDIA_URI");
+                                bundle12.remove("android.support.v4.media.description.NULL_BUNDLE_FLAG");
+                            }
+                            bundle = bundle2;
+                            uri = uri2;
+                        }
+                        bundle2 = bundle12;
+                        bundle = bundle2;
+                        uri = uri2;
+                    } catch (RuntimeException e) {
+                        rtd.g("MediaDescriptionCompat", "Failed to parse extras", e);
+                        bundle = null;
+                    }
+                } else {
+                    bundle = o;
+                }
+                if (uri == null) {
+                    uri = mediaDescription.getMediaUri();
+                }
+                xz6 xz6Var = new xz6(mediaId, title, subtitle, description, iconBitmap, iconUri, bundle, uri);
+                xz6Var.s = mediaDescription;
+                return xz6Var;
+            case 27:
+                return MediaDescriptionCompat.a(MediaDescription.CREATOR.createFromParcel(parcel));
+            case 28:
+                return new z07(parcel);
+            default:
+                return new MediaMetadataCompat(parcel);
         }
-        float d = this.b.d(z);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        RectF rectF = this.d;
-        rectF.set(width - cm.O(13.0f), height - cm.O(13.0f), cm.O(13.0f) + width, cm.O(13.0f) + height);
-        float currentTimeMillis = (((float) (System.currentTimeMillis() - this.e)) * 0.45f) % 5400.0f;
-        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
-        for (int i2 = 0; i2 < 4; i2++) {
-            if4 if4Var = ql2.h;
-            if4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
-            max += if4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new n41[i];
+            case 1:
+                return new ip[i];
+            case 2:
+                return new t9[i];
+            case 3:
+                return new dr[i];
+            case 4:
+                return new ue0[i];
+            case 5:
+                return new ve0[i];
+            case 6:
+                return new al2[i];
+            case 7:
+                return new dl2[i];
+            case 8:
+                return new el2[i];
+            case 9:
+                return new kl2[i];
+            case 10:
+                return new m33[i];
+            case 11:
+                return new p33[i];
+            case 12:
+                return new r33[i];
+            case 13:
+                return new y43[i];
+            case 14:
+                return new u53[i];
+            case 15:
+                return new iu3[i];
+            case 16:
+                return new hu3[i];
+            case 17:
+                return new ja4[i];
+            case 18:
+                return new du4[i];
+            case 19:
+                return new ju4[i];
+            case 20:
+                return new tu4[i];
+            case 21:
+                return new GetCredentialRequest[i];
+            case 22:
+                return new yv5[i];
+            case 23:
+                return new jy5[i];
+            case 24:
+                return new bc6[i];
+            case 25:
+                return new MediaBrowserCompat$MediaItem[i];
+            case 26:
+                return new xz6[i];
+            case 27:
+                return new MediaDescriptionCompat[i];
+            case 28:
+                return new z07[i];
+            default:
+                return new MediaMetadataCompat[i];
         }
-        int p1 = j6c.p1((1.0f - d) * 1.0f, -1);
-        Paint paint = this.c;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
-        if (e < 1.0f && d < 1.0f) {
-            invalidate();
-        }
-        super.onDraw(canvas);
     }
 }

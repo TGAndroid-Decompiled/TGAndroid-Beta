@@ -1,35 +1,52 @@
 package defpackage;
 
-import android.view.View;
-public final class lu implements Runnable {
+import android.content.Context;
+import android.net.Uri;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.o;
+public final class lu implements RequestDelegate {
     public final byte a = 0;
-    public final ax b;
-    public final View c;
+    public final int b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public lu(ax axVar, View view) {
-        this.b = axVar;
-        this.c = view;
+    public lu(r11 r11Var, de[] deVarArr, int i, Uri uri, Context context, boolean z) {
+        this.d = r11Var;
+        this.e = deVarArr;
+        this.b = i;
+        this.f = uri;
+        this.g = context;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        View view = this.c;
-        ax axVar = this.b;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
         switch (b) {
             case 0:
-                view.post(new lu(axVar, view));
+                bm.g3(new du((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (fc7) obj2, this.c, (String) obj));
                 return;
             default:
-                axVar.M.clear();
-                axVar.O.set(null);
-                view.invalidate();
+                bm.g3(new du((r11) obj4, (de[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
                 return;
         }
     }
 
-    public lu(View view, ax axVar) {
-        this.c = view;
-        this.b = axVar;
+    public lu(o oVar, int i, TLRPC.WebPage webPage, fc7 fc7Var, boolean z, String str) {
+        this.d = oVar;
+        this.b = i;
+        this.e = webPage;
+        this.f = fc7Var;
+        this.c = z;
+        this.g = str;
     }
 }

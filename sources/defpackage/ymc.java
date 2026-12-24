@@ -1,13 +1,12 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class ymc extends h7b {
+import android.text.PrecomputedText;
+public final class ymc extends mo7 {
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        l7b.a(canvas, getLayout());
-        canvas.restore();
+    public final boolean c(CharSequence charSequence) {
+        if (!(charSequence instanceof PrecomputedText)) {
+            return false;
+        }
+        return true;
     }
 }

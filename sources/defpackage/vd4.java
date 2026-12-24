@@ -1,16 +1,61 @@
 package defpackage;
-public final class vd4 {
-    public final long a;
-    public final ew4 b;
-    public final ew4 c;
-    public final String d;
-    public final String e;
 
-    public vd4(long j, ew4 ew4Var, ew4 ew4Var2, String str, String str2) {
-        this.a = j;
-        this.b = ew4Var;
-        this.c = ew4Var2;
-        this.d = str;
-        this.e = str2;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class vd4 implements Continuation, NativeLifecycleLock.NativePointerCallable, fkb {
+    public final byte a;
+    public final String b;
+
+    public vd4(ko2 ko2Var, String str) {
+        this.a = (byte) 2;
+        this.b = str;
+    }
+
+    @Override
+    public final Object call(long j) {
+        MediaStream lambda$createLocalMediaStream$1;
+        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
+        return lambda$createLocalMediaStream$1;
+    }
+
+    @Override
+    public final Bitmap i(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b, options);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        byte b = this.a;
+        String str = this.b;
+        switch (b) {
+            case 1:
+                if (task.isSuccessful()) {
+                    String str2 = (String) task.getResult();
+                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
+                        return str;
+                    }
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
+                }
+                throw new ExecutionException(task.getException());
+            default:
+                if (!task.isSuccessful()) {
+                    return Tasks.forException(ko2.q(task));
+                }
+                return Tasks.forResult(new Pair((String) task.getResult(), str));
+        }
+    }
+
+    public vd4(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

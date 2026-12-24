@@ -2,7 +2,7 @@ package defpackage;
 public abstract class p3 {
     protected int memoizedHashCode;
 
-    public abstract int a(vaa vaaVar);
+    public abstract int a(z4a z4aVar);
 
-    public abstract void b(mo2 mo2Var);
+    public abstract void b(hn2 hn2Var);
 }

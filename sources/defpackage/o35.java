@@ -1,31 +1,39 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class o35 implements eib {
-    public final cwc a;
-    public final TaskCompletionSource b;
+import android.content.Context;
+import android.view.View;
+public final class o35 extends o6b {
+    public final byte C3 = 0;
+    public final sz0 D3;
 
-    public o35(cwc cwcVar, TaskCompletionSource taskCompletionSource) {
-        this.a = cwcVar;
-        this.b = taskCompletionSource;
+    public o35(a45 a45Var, Context context, int i, long j, k0c k0cVar) {
+        super(context, i, j, k0cVar, null);
+        this.D3 = a45Var;
     }
 
     @Override
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override
-    public final boolean b(cc0 cc0Var) {
-        if (cc0Var.b == 4 && !this.a.a(cc0Var)) {
-            String str = cc0Var.c;
-            if (str != null) {
-                this.b.setResult(new tb0(cc0Var.e, cc0Var.f, str));
-                return true;
-            }
-            ild.c("Null token");
+    public final int J() {
+        switch (this.C3) {
+            case 1:
+                return ((o6b) this.D3).J();
+            default:
+                return super.J();
         }
-        return false;
+    }
+
+    @Override
+    public final j41 j() {
+        switch (this.C3) {
+            case 0:
+                a45 a45Var = (a45) this.D3;
+                return new j41(a45Var.c, a45Var.H0);
+            default:
+                return super.j();
+        }
+    }
+
+    public o35(o6b o6bVar, Context context, int i, long j, k0c k0cVar, View view) {
+        super(context, i, j, k0cVar, view);
+        this.D3 = o6bVar;
     }
 }

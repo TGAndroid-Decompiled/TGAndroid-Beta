@@ -1,58 +1,121 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
-public final class juc {
-    public static final juc[] f = new juc[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final iuc e = new iuc(this);
+public final class juc extends View {
+    public ShapeDrawable a;
+    public Drawable b;
+    public StaticLayout c;
+    public TextPaint d;
+    public long e;
+    public float f;
+    public float h;
+    public boolean n;
+    public int r;
 
-    public juc(int i) {
-        this.a = i;
+    public final void a(boolean z) {
+        this.n = z;
+        invalidate();
     }
 
-    public final void a(bn9 bn9Var) {
-        long j;
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < bn9Var.getChildCount(); i++) {
-            View childAt = bn9Var.getChildAt(i);
-            if (childAt instanceof yk3) {
-                j = ((yk3) childAt).getDialogId();
-            } else if (childAt instanceof wtc) {
-                j = ((wtc) childAt).getDialogId();
-            } else {
-                j = 0;
-            }
-            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i3 = this.a;
-            if (i2 > 0) {
-                TLRPC.User X1 = ep7.s1(i3).X1(Long.valueOf(j));
-                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
-                }
-            } else {
-                TLRPC.Chat M0 = ep7.s1(i3).M0(Long.valueOf(-j));
-                if (dg2.T(M0) && !dg2.p0(M0) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
-                }
-            }
+    public final void b() {
+        int i;
+        Drawable drawable = this.b;
+        this.d.setColor(p0c.v0(null, p0c.ag, false));
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            i = p0c.bg;
+            p0c.A1(p0c.v0(null, i, false), shapeDrawable);
+        } else {
+            int M = bm.M(5.0f);
+            i = p0c.bg;
+            this.a = p0c.Z(M, p0c.v0(null, i, false));
         }
-        if (!arrayList.isEmpty()) {
-            this.d.addAll(arrayList);
-            iuc iucVar = this.e;
-            cm.r(iucVar);
-            cm.g3(iucVar, 300L);
+        int v0 = p0c.v0(null, i, false);
+        if (v0 == this.r && drawable.getColorFilter() != null) {
+            return;
+        }
+        this.r = v0;
+        drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Drawable drawable = this.b;
+        if (this.c != null) {
+            boolean z = this.n;
+            float f2 = this.h;
+            if (z) {
+                if (f2 != 1.0f) {
+                    float f3 = f2 + 0.12f;
+                    this.h = f3;
+                    if (f3 > 1.0f) {
+                        this.h = 1.0f;
+                    }
+                    invalidate();
+                }
+            } else {
+                if (f2 != 0.0f) {
+                    float f4 = f2 - 0.12f;
+                    this.h = f4;
+                    if (f4 < 0.0f) {
+                        this.h = 0.0f;
+                    }
+                    invalidate();
+                }
+                if (this.h == 0.0f) {
+                    return;
+                }
+            }
+            float f5 = this.h;
+            if (f5 > 0.5f) {
+                f = 1.0f;
+            } else {
+                f = f5 / 0.5f;
+            }
+            int i = (int) (f * 255.0f);
+            canvas.save();
+            float f6 = this.h;
+            canvas.scale(f6, f6, this.f, getMeasuredHeight());
+            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
+            this.a.setBounds(-bm.M(8.0f), 0, bm.M(8.0f) + this.c.getWidth(), (int) (bm.O(4.0f) + this.c.getHeight()));
+            drawable.setBounds(xr1.A(2, this.c.getWidth() / 2, drawable), (int) (bm.O(4.0f) + this.c.getHeight()), xr1.x(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (bm.O(4.0f) + this.c.getHeight())));
+            drawable.setAlpha(i);
+            this.a.setAlpha(i);
+            this.d.setAlpha(i);
+            drawable.draw(canvas);
+            this.a.draw(canvas);
+            canvas.translate(0.0f, bm.O(1.0f));
+            this.c.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + bm.M(4.0f) + this.c.getHeight(), 1073741824));
+    }
+
+    public void setCx(float f) {
+        this.f = f;
+        invalidate();
+    }
+
+    public void setTime(int i) {
+        long j = i;
+        if (j != this.e) {
+            this.e = j;
+            String h0 = bm.h0(i, false, false);
+            TextPaint textPaint = this.d;
+            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
         }
     }
 }

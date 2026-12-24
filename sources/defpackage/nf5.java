@@ -1,115 +1,138 @@
 package defpackage;
 
-import java.util.Arrays;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class nf5 implements rvc {
-    public final byte a = 0;
-    public final boolean b;
-    public final byte[] c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+public final class nf5 extends hxe {
+    public final jg5 a;
 
-    public nf5(wf5 wf5Var, byte[] bArr, sf5 sf5Var, cd5 cd5Var, boolean z, pd5 pd5Var) {
-        this.d = wf5Var;
-        this.c = bArr;
-        this.e = sf5Var;
-        this.f = cd5Var;
-        this.b = z;
-        this.g = pd5Var;
+    public nf5(jg5 jg5Var) {
+        this.a = jg5Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        int i;
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                wf5 wf5Var = (wf5) this.d;
-                byte[] bArr = this.c;
-                sf5 sf5Var = (sf5) this.e;
-                cd5 cd5Var = (cd5) this.f;
-                boolean z = this.b;
-                pd5 pd5Var = (pd5) this.g;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (bArr != null) {
-                    Arrays.fill(bArr, (byte) 0);
-                }
-                if (tL_error == null) {
-                    if (bool instanceof TLRPC.TL_boolTrue) {
-                        sf5Var.o = true;
-                        if (!z && sf5Var.l < 0) {
-                            if ("disconnect".equals(sf5Var.e)) {
-                                wf5Var.y(sf5Var, pd5Var, new JSONObject(), -1, null, cd5Var);
-                                return;
-                            } else if ("signData".equals(sf5Var.e)) {
-                                if (wf5Var.A(sf5Var) && !wf5Var.i(sf5Var)) {
-                                    Utilities.e.b(new eq1(wf5Var, pd5Var, sf5Var, cd5Var, (byte) 27));
-                                    return;
-                                } else {
-                                    wf5Var.y(sf5Var, pd5Var, null, 0, "Request expired or wallet changed", cd5Var);
-                                    return;
-                                }
-                            } else if ("signMessage".equals(sf5Var.e)) {
-                                WalletEngine2 walletEngine2 = wf5Var.b.b;
-                                if (walletEngine2 != null && wf5Var.A(sf5Var) && !wf5Var.i(sf5Var)) {
-                                    vf5 vf5Var = sf5Var.f;
-                                    walletEngine2.signMessage(pd5Var, vf5Var, "ton-connect:" + sf5Var.a.id + ":" + sf5Var.b, new kw0(wf5Var, sf5Var, pd5Var, cd5Var, (byte) 8));
-                                    return;
-                                }
-                                wf5Var.y(sf5Var, pd5Var, null, 0, "Wallet unavailable or request expired", cd5Var);
-                                return;
-                            } else {
-                                wf5Var.B(sf5Var, pd5Var, cd5Var);
-                                return;
-                            }
-                        }
-                        if (z) {
-                            i = 300;
-                            str = "User declined the request";
-                        } else {
-                            i = sf5Var.l;
-                            str = sf5Var.j;
-                        }
-                        wf5Var.y(sf5Var, pd5Var, null, i, str, cd5Var);
-                        return;
-                    }
-                } else if ("TONCONNECT_REQUEST_ALREADY_CLAIMED".equals(tL_error.text) || "TONCONNECT_REQUEST_EXPIRED".equals(tL_error.text) || "TONCONNECT_REQUEST_NOT_FOUND".equals(tL_error.text)) {
-                    sf5Var.n = true;
-                }
-                cd5Var.a(wf5.z(tL_error, "claimRequest"));
-                return;
-            default:
-                boolean z2 = this.b;
-                xld xldVar = (xld) this.d;
-                TLRPC.WidgetQueryType widgetQueryType = (TLRPC.WidgetQueryType) this.e;
-                byte[] bArr2 = this.c;
-                int[] iArr = (int[]) this.f;
-                hr3 hr3Var = (hr3) this.g;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (!z2 && tL_error2 != null && (str2 = tL_error2.text) != null && (str2.startsWith("INPUT_METHOD_INVALID") || tL_error2.text.startsWith("INPUT_CONSTRUCTOR_INVALID"))) {
-                    amd.k[xldVar.b] = true;
-                    amd.z(xldVar, widgetQueryType, bArr2, iArr, hr3Var);
-                    return;
-                }
-                hr3Var.a(tL_messages_botWidgetQueryAnswer, tL_error2);
-                return;
-        }
+    public final boolean a(int i, int i2) {
+        return true;
     }
 
-    public nf5(boolean z, xld xldVar, TLRPC.WidgetQueryType widgetQueryType, byte[] bArr, int[] iArr, hr3 hr3Var) {
-        this.b = z;
-        this.d = xldVar;
-        this.e = widgetQueryType;
-        this.c = bArr;
-        this.f = iArr;
-        this.g = hr3Var;
+    @Override
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        jg5 jg5Var = this.a;
+        eg5 eg5Var = jg5Var.E1;
+        int i8 = eg5Var.x;
+        if (i8 >= 0) {
+            if (i == jg5Var.S4) {
+                if (i2 != i8) {
+                    if (i2 != i8) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i8) {
+                return false;
+            }
+        }
+        int i9 = eg5Var.y;
+        if (i9 >= 0) {
+            if (i == jg5Var.f5) {
+                if (i2 != i9) {
+                    if (i2 != i9) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i9) {
+                return false;
+            }
+        }
+        int i10 = eg5Var.E;
+        if (i10 >= 0) {
+            if (i == jg5Var.g5) {
+                if (i2 != i10) {
+                    if (i2 != i10) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i10) {
+                return false;
+            }
+        }
+        int i11 = eg5Var.L;
+        if (i11 >= 0) {
+            if (i == jg5Var.R4) {
+                if (i2 != i11) {
+                    if (i2 != i11) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i11) {
+                return false;
+            }
+        }
+        int i12 = eg5Var.K;
+        if (i12 >= 0) {
+            if (i == jg5Var.e5) {
+                if (i2 != i12) {
+                    if (i2 != i12) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i12) {
+                return false;
+            }
+        }
+        int i13 = eg5Var.J;
+        if (i13 < 0 || i13 != i2 || i != jg5Var.d5) {
+            int i14 = jg5Var.y2 - 1;
+            int i15 = eg5Var.G - 1;
+            if (i == i14) {
+                if (i2 != i15) {
+                    return false;
+                }
+            } else if (i2 != i15) {
+                if (i2 >= eg5Var.H && i2 < eg5Var.I && i >= (i7 = jg5Var.b5) && i < jg5Var.c5) {
+                    return ((af2) jg5Var.u2.get(i - i7)).equals((af2) jg5Var.f2.get(i2 - eg5Var.H));
+                }
+                if (i2 >= eg5Var.d && i2 < eg5Var.e && i >= (i6 = jg5Var.T4) && i < jg5Var.U4) {
+                    TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) jg5Var.t2.get(i - i6);
+                    if (fc7.F1(groupCallParticipant.peer) == fc7.F1(((TLRPC.GroupCallParticipant) jg5Var.P2.g.get(i2 - eg5Var.d)).peer)) {
+                        if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
+                            return false;
+                        }
+                    } else {
+                        return false;
+                    }
+                } else if (i2 >= eg5Var.f && i2 < eg5Var.h && i >= (i5 = jg5Var.V4) && i < jg5Var.W4) {
+                    return ((Long) jg5Var.v2.get(i - i5)).equals((Long) jg5Var.P2.j.get(i2 - eg5Var.f));
+                } else {
+                    if (i2 >= eg5Var.n && i2 < eg5Var.r && i >= (i4 = jg5Var.X4) && i < jg5Var.Y4) {
+                        return ((Long) jg5Var.w2.get(i - i4)).equals((Long) jg5Var.P2.m.get(i2 - eg5Var.n));
+                    }
+                    if (i2 >= eg5Var.s && i2 < eg5Var.w && i >= (i3 = jg5Var.Z4) && i < jg5Var.a5) {
+                        return ((Long) jg5Var.x2.get(i - i3)).equals((Long) jg5Var.P2.l.get(i2 - eg5Var.s));
+                    }
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.E1.G;
+    }
+
+    @Override
+    public final int d() {
+        return this.a.y2;
     }
 }

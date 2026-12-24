@@ -1,106 +1,115 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import com.google.android.gms.common.api.Status;
-public final class n93 extends Binder implements IInterface {
-    public final byte a = 0;
-    public final Object b;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import java.io.File;
+import java.util.LinkedHashSet;
+public final class n93 extends lsb implements aw4 {
+    public final byte a;
+    public boolean b;
+    public final Object c;
 
-    public n93(c5g c5gVar) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
+    public n93(Object obj, nz2 nz2Var, byte b) {
+        super(1, nz2Var);
+        this.a = b;
+        this.c = obj;
     }
 
     @Override
-    public final IBinder asBinder() {
+    public final nz2 create(nz2 nz2Var) {
         byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        switch (this.a) {
+        Object obj = this.c;
+        switch (b) {
             case 0:
-                Handler handler = (Handler) this.b;
-                Bundle bundle = null;
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            if (i != 5) {
-                                if (i != 1598968902) {
-                                    return super.onTransact(i, parcel, parcel2, i2);
-                                }
-                                parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                                return true;
-                            }
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            String readString = parcel.readString();
-                            if (parcel.readInt() != 0) {
-                                bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                            }
-                            handler.post(new rw(this, readString, bundle, (byte) 5));
-                            parcel2.writeNoException();
-                            return true;
-                        }
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        if (parcel.readInt() != 0) {
-                            bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                        }
-                        handler.post(new rw(this, bundle, (byte) 4));
-                        parcel2.writeNoException();
-                        return true;
-                    }
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    String readString2 = parcel.readString();
-                    if (parcel.readInt() != 0) {
-                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                    }
-                    handler.post(new rw(this, readString2, bundle, (byte) 3));
-                    parcel2.writeNoException();
-                    return true;
-                }
-                parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                int readInt = parcel.readInt();
-                if (parcel.readInt() != 0) {
-                    bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                }
-                handler.post(new rw(this, readInt, bundle));
-                parcel2.writeNoException();
-                return true;
+                return new n93((sua) obj, nz2Var, (byte) 0);
             default:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 4) {
-                            return false;
-                        }
-                        xuf xufVar = (xuf) r6e.a(parcel, xuf.CREATOR);
-                        return true;
-                    }
-                    Status status = (Status) r6e.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) r6e.a(parcel, ParcelFileDescriptor.CREATOR);
-                    return true;
-                }
-                ((hzf) this.b).a((Status) r6e.a(parcel, Status.CREATOR));
-                return true;
+                return new n93((ab3) obj, nz2Var, (byte) 1);
         }
     }
 
-    public n93(hzf hzfVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = hzfVar;
+    @Override
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        nz2 nz2Var = (nz2) obj;
+        switch (b) {
+            case 0:
+                return ((n93) create(nz2Var)).invokeSuspend(emcVar);
+            default:
+                return ((n93) create(nz2Var)).invokeSuspend(emcVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        j03 j03Var = j03.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                emc emcVar = emc.a;
+                if (z) {
+                    if (z) {
+                        icf.b(obj);
+                        return emcVar;
+                    }
+                    cub.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                icf.b(obj);
+                sua suaVar = (sua) obj2;
+                this.b = true;
+                SharedPreferences.Editor edit = ((SharedPreferences) suaVar.e.getValue()).edit();
+                LinkedHashSet<String> linkedHashSet = suaVar.f;
+                if (linkedHashSet == null) {
+                    edit.clear();
+                } else {
+                    for (String str : linkedHashSet) {
+                        edit.remove(str);
+                    }
+                }
+                if (edit.commit()) {
+                    if (((SharedPreferences) suaVar.e.getValue()).getAll().isEmpty()) {
+                        Context context = suaVar.c;
+                        String str2 = suaVar.d;
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            qua.a(context, str2);
+                        } else {
+                            File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str2.concat(".xml"));
+                            File file2 = new File(file.getPath() + ".bak");
+                            file.delete();
+                            file2.delete();
+                        }
+                    }
+                    if (linkedHashSet != null) {
+                        linkedHashSet.clear();
+                    }
+                    if (emcVar == j03Var) {
+                        return j03Var;
+                    }
+                    return emcVar;
+                }
+                vi6.l("Unable to delete migrated keys from SharedPreferences.");
+                return null;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        icf.b(obj);
+                        return obj;
+                    }
+                    cub.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                icf.b(obj);
+                this.b = true;
+                Object invoke = ((ab3) obj2).invoke(this);
+                if (invoke == j03Var) {
+                    return j03Var;
+                }
+                return invoke;
+        }
     }
 }

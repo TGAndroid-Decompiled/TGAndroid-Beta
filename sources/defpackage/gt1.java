@@ -1,127 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class gt1 extends zd7 {
-    public boolean c0;
-    public final zw1 d0;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class gt1 extends hf9 {
+    public final int[] n1;
+    public ValueAnimator o1;
+    public boolean p1;
+    public final zv1 q1;
 
-    public gt1(zw1 zw1Var, Context context, long j, long j2, zw1 zw1Var2, f6c f6cVar) {
-        super(context, j, j2, zw1Var2, f6cVar);
-        this.d0 = zw1Var;
-        this.c0 = true;
+    public gt1(zv1 zv1Var, zv1 zv1Var2, Activity activity, int i, k0c k0cVar) {
+        super(3, i, k0cVar, activity, zv1Var2);
+        this.q1 = zv1Var;
+        this.n1 = new int[2];
+        this.p1 = true;
     }
 
     @Override
-    public final boolean a() {
-        zw1 zw1Var = this.d0;
-        if (zw1Var.W.getVisibility() == 0 && !zw1Var.F3) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() <= 0.0f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void j() {
-        this.d0.id();
-    }
-
-    @Override
-    public final void k(TLRPC.BotInlineResult botInlineResult) {
-        zw1 zw1Var = this.d0;
-        if (zw1Var.getParentActivity() != null && botInlineResult.content != null) {
-            if (!botInlineResult.type.equals("video") && !botInlineResult.type.equals("web_player_video")) {
-                zw1Var.Sa(0, botInlineResult.content.url, null, null, false);
-                return;
-            }
-            int[] h1 = ug7.h1(botInlineResult);
-            pr1 pr1Var = zw1Var.pb;
-            String str = botInlineResult.title;
-            if (str == null) {
-                str = "";
-            }
-            String str2 = str;
-            String str3 = botInlineResult.description;
-            String str4 = botInlineResult.content.url;
-            f14.D0(zw1Var, null, pr1Var, str2, str3, str4, str4, h1[0], h1[1], -1, zw1Var.b8());
-        }
-    }
-
-    @Override
-    public final void l(boolean z) {
-        String str;
-        zw1 zw1Var = this.d0;
-        ot1 ot1Var = zw1Var.d0;
-        if (ot1Var != null) {
-            pd7 adapter = getAdapter();
-            TLRPC.User user = adapter.A0;
-            if (user != null) {
-                str = user.bot_inline_placeholder;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        aVar = ((e) this.q1).actionBar;
+        t7 i6 = aVar.t(null).i(28);
+        if (i6 != null) {
+            int[] iArr = this.n1;
+            getLocationInWindow(iArr);
+            float x = getX();
+            float width = getWidth() + x;
+            i6.getLocationInWindow(iArr);
+            float width2 = (i6.getWidth() / 2.0f) + iArr[0];
+            int M = bm.M(20.0f);
+            boolean z2 = wi6.a0;
+            if (z2) {
+                i5 = -1;
             } else {
-                String str2 = adapter.u0;
-                if (str2 != null && str2.equals("gif")) {
-                    str = on6.M0(2131745368, null);
-                } else {
-                    str = null;
-                }
+                i5 = 1;
             }
-            ot1Var.setCaption(str);
-            fz1 fz1Var = zw1Var.d0.H2;
-            if (fz1Var != null) {
-                if (z) {
-                    fz1Var.e = true;
-                    fz1Var.b = System.currentTimeMillis();
-                    fz1Var.invalidateSelf();
-                    return;
-                }
-                fz1Var.e = false;
-            }
-        }
-    }
-
-    @Override
-    public final void m() {
-        zw1 zw1Var = this.d0;
-        if (zw1Var.u5 && ((getAdapter().V == null || zw1Var.v5 || zw1Var.w5) && zw1Var.h != null && getAdapter().V != null)) {
-            SharedPreferences e1 = ep7.e1();
-            if (!e1.getBoolean("secretbot", false)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zw1Var.Ka, zw1Var.getParentActivity());
-                String M0 = on6.M0(2131689472, null);
-                ee eeVar = alertDialog$Builder.a;
-                eeVar.V = M0;
-                eeVar.X = on6.M0(2131745298, null);
-                alertDialog$Builder.j(on6.M0(2131747437, null), null);
-                zw1Var.showDialog(eeVar);
-                e1.edit().putBoolean("secretbot", true).commit();
-            }
-        }
-        zw1Var.id();
-    }
-
-    @Override
-    public final void n(boolean z) {
-        boolean z2;
-        if (this.c0 != z) {
-            zw1 zw1Var = this.d0;
-            gxb gxbVar = zw1Var.v1;
-            if (!zw1Var.isInPreviewMode() && z) {
-                z2 = true;
+            float f = width2 + (M * i5);
+            boolean z3 = this.p1;
+            if (z2) {
+                q(!z3, f - x);
             } else {
-                z2 = false;
+                q(!z3, f - width);
             }
-            cm.S3(gxbVar, z2, false);
-            this.c0 = z;
+            this.p1 = false;
         }
+    }
+
+    public final void q(boolean z, float f) {
+        ValueAnimator valueAnimator = this.o1;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.o1 = null;
+        }
+        if (!z) {
+            setBubbleOffset(f);
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.V0, f);
+        this.o1 = ofFloat;
+        ofFloat.addUpdateListener(new g0(this, (byte) 29));
+        this.o1.setInterpolator(a73.h);
+        this.o1.setDuration(420L);
+        this.o1.start();
     }
 }

@@ -1,11 +1,23 @@
 package defpackage;
-public final class k13 implements h13 {
-    public final xz4 a;
-    public final h13 b;
 
-    public k13(h13 h13Var, xz4 xz4Var) {
-        h13Var.getClass();
-        this.a = xz4Var;
-        this.b = h13Var instanceof k13 ? ((k13) h13Var).b : h13Var;
+import android.util.Log;
+import java.util.concurrent.Callable;
+public final class k13 implements Callable {
+    public final long a;
+    public final l13 b;
+
+    public k13(l13 l13Var, long j) {
+        this.b = l13Var;
+        this.a = j;
+    }
+
+    @Override
+    public final Object call() {
+        j47.j(1, "fatal").putLong("timestamp", this.a);
+        ((nm5) this.b.k.a.a).getClass();
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
+        }
+        return null;
     }
 }

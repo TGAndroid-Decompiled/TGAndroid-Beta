@@ -1,71 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class rf8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final lg8 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+public final class rf8 extends l97 {
+    public final vg8 W;
 
-    public rf8(lg8 lg8Var, boolean z, byte b) {
-        this.a = b;
-        this.c = lg8Var;
-        this.b = z;
+    public rf8(vg8 vg8Var, Context context, long j, e eVar, n83 n83Var) {
+        super(context, j, 0L, eVar, n83Var);
+        this.W = vg8Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        lg8 lg8Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = lg8Var.Q;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    lg8Var.Q = null;
-                    return;
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = lg8Var.Q;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    lg8Var.Q = null;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        lg8 lg8Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = lg8Var.Q;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        lg8Var.R.setVisibility(4);
-                        return;
-                    } else {
-                        lg8Var.P.getContentView().setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = lg8Var.Q;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        lg8Var.T.setVisibility(4);
-                        return;
-                    } else {
-                        lg8Var.S.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
+    public final void f(Canvas canvas, Rect rect, float f) {
+        vg8 vg8Var = this.W;
+        eq eqVar = vg8Var.q1;
+        eqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = bm.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) eqVar.a);
+        canvas.drawRoundRect(rectF, f, f, vg8Var.O1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, vg8Var.c0.c("paintDivider"));
         }
     }
 }

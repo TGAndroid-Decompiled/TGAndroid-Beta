@@ -1,25 +1,15 @@
 package defpackage;
-public final class ls6 implements wd {
-    public final byte a;
-    public final ys6 b;
+public final class ls6 implements kw4 {
+    public final pr4 a;
+    public final Object b;
 
-    public ls6(ys6 ys6Var, byte b) {
-        this.a = b;
-        this.b = ys6Var;
+    public ls6(pr4 pr4Var, Object obj) {
+        this.a = pr4Var;
+        this.b = obj;
     }
 
     @Override
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        ys6 ys6Var = this.b;
-        switch (b) {
-            case 0:
-                ys6Var.c(true);
-                ys6Var.y0.S1(0, true, null, true);
-                return;
-            default:
-                ys6Var.y0.S1(0, true, null, true);
-                return;
-        }
+    public final Object apply(Object obj) {
+        return ((kw4) this.a.b).apply(obj);
     }
 }

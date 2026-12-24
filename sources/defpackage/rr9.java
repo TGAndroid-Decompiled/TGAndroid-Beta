@@ -1,157 +1,112 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-public class rr9 extends Fragment {
-    public static final int b = 0;
-    public kf8 a;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class rr9 extends Drawable implements Drawable.Callback {
+    public final Drawable a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public final Outline e;
+    public boolean f;
+    public final boolean h;
+    public boolean n;
 
-    public static final class a implements Application.ActivityLifecycleCallbacks {
-        public static final qr9 Companion = new Object();
-
-        public static final void registerIn(Activity activity) {
-            Companion.getClass();
-            qr9.a(activity);
-        }
-
-        @Override
-        public void onActivityCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityDestroyed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPaused(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPostCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-            int i = rr9.b;
-            pr9.a(activity, ue6.ON_CREATE);
-        }
-
-        @Override
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            int i = rr9.b;
-            pr9.a(activity, ue6.ON_RESUME);
-        }
-
-        @Override
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            int i = rr9.b;
-            pr9.a(activity, ue6.ON_START);
-        }
-
-        @Override
-        public void onActivityPreDestroyed(Activity activity) {
-            activity.getClass();
-            int i = rr9.b;
-            pr9.a(activity, ue6.ON_DESTROY);
-        }
-
-        @Override
-        public void onActivityPrePaused(Activity activity) {
-            activity.getClass();
-            int i = rr9.b;
-            pr9.a(activity, ue6.ON_PAUSE);
-        }
-
-        @Override
-        public void onActivityPreStopped(Activity activity) {
-            activity.getClass();
-            int i = rr9.b;
-            pr9.a(activity, ue6.ON_STOP);
-        }
-
-        @Override
-        public void onActivityResumed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-            activity.getClass();
-            bundle.getClass();
-        }
-
-        @Override
-        public void onActivityStarted(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityStopped(Activity activity) {
-            activity.getClass();
-        }
+    public rr9(Drawable drawable) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        this.d = new RectF();
+        this.e = new Outline();
+        this.f = true;
+        this.a = drawable;
+        drawable.setCallback(this);
+        paint.setColor(0);
+        this.h = true;
+        a(p0c.I.o());
     }
 
-    public final void a(ue6 ue6Var) {
-        if (Build.VERSION.SDK_INT < 29) {
-            Activity activity = getActivity();
-            activity.getClass();
-            pr9.a(activity, ue6Var);
+    public final void a(boolean z) {
+        float f;
+        this.n = z;
+        float M = bm.M(12.0f);
+        float M2 = bm.M(4.0f);
+        if (z) {
+            f = 0.3f;
+        } else {
+            f = 0.1f;
         }
+        this.b.setShadowLayer(M, 0.0f, M2, p0c.p1(f, -16777216));
     }
 
     @Override
-    public final void onActivityCreated(Bundle bundle) {
-        super.onActivityCreated(bundle);
-        a(ue6.ON_CREATE);
+    public final void draw(android.graphics.Canvas r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr9.draw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        a(ue6.ON_DESTROY);
-        this.a = null;
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final void onPause() {
-        super.onPause();
-        a(ue6.ON_PAUSE);
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
     }
 
     @Override
-    public final void onResume() {
-        super.onResume();
-        kf8 kf8Var = this.a;
-        if (kf8Var != null) {
-            ((g49) kf8Var.b).a();
-        }
-        a(ue6.ON_RESUME);
+    public final boolean isStateful() {
+        return this.a.isStateful();
     }
 
     @Override
-    public final void onStart() {
-        super.onStart();
-        kf8 kf8Var = this.a;
-        if (kf8Var != null) {
-            g49 g49Var = (g49) kf8Var.b;
-            int i = g49Var.a + 1;
-            g49Var.a = i;
-            if (i == 1 && g49Var.d) {
-                g49Var.f.e(ue6.ON_START);
-                g49Var.d = false;
-            }
-        }
-        a(ue6.ON_START);
+    public final void jumpToCurrentState() {
+        this.a.jumpToCurrentState();
     }
 
     @Override
-    public final void onStop() {
-        super.onStop();
-        a(ue6.ON_STOP);
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+        this.f = true;
+    }
+
+    @Override
+    public final boolean onStateChange(int[] iArr) {
+        return this.a.setState(iArr);
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setHotspot(float f, float f2) {
+        this.a.setHotspot(f, f2);
+    }
+
+    @Override
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        this.a.setHotspotBounds(i, i2, i3, i4);
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

@@ -1,100 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class wx9 implements mz9 {
-    public final nc7 a;
-    public final mm0 b;
-    public final ky9 c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wx9 extends c4 {
+    public static final Parcelable.Creator<wx9> CREATOR = new ynd((byte) 17);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final int e;
 
-    public wx9(ky9 ky9Var, nc7 nc7Var, mm0 mm0Var) {
-        this.c = ky9Var;
-        this.a = nc7Var;
-        this.b = mm0Var;
+    public wx9(int i, int i2, int i3, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = i2;
+        this.e = i3;
     }
 
     @Override
-    public final void a() {
-        nc7 nc7Var = this.a;
-        nc7Var.a = (byte) 3;
-        ky9 ky9Var = this.c;
-        ky9Var.l4.remove(nc7Var);
-        ky9Var.y4(this.b, nc7Var);
-        ky9Var.t3.onContentChanged();
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            nc7 nc7Var = this.a;
-            nc7Var.j = i;
-            nc7Var.k = i2;
-        }
-        View J1 = this.c.J1(this.b);
-        if (J1 instanceof hz9) {
-            J1.requestLayout();
-            J1.invalidate();
-        }
-    }
-
-    @Override
-    public final void c(TLRPC.Photo photo) {
-        int i;
-        int i2;
-        nc7 nc7Var = this.a;
-        nc7Var.g = photo;
-        nc7Var.a = (byte) 2;
-        TLRPC.PhotoSize x = kj4.x(photo.sizes, cm.a1(false), false, null, false);
-        if (x != null && (i = x.w) > 0 && (i2 = x.h) > 0) {
-            nc7Var.j = i;
-            nc7Var.k = i2;
-        }
-        mm0 mm0Var = this.b;
-        TL_iv.PageBlock Q3 = ky9.Q3(mm0Var, nc7Var);
-        if (Q3 instanceof TL_iv.pageBlockPhoto) {
-            ((TL_iv.pageBlockPhoto) Q3).photo_id = photo.id;
-        }
-        ky9 ky9Var = this.c;
-        ky9Var.l4.remove(nc7Var);
-        ky9Var.v4(mm0Var);
-        ky9Var.t3.onContentChanged();
-    }
-
-    @Override
-    public final void d(TLRPC.Document document) {
-        nc7 nc7Var = this.a;
-        nc7Var.h = document;
-        nc7Var.a = (byte) 2;
-        mm0 mm0Var = this.b;
-        TL_iv.PageBlock Q3 = ky9.Q3(mm0Var, nc7Var);
-        if (Q3 instanceof TL_iv.pageBlockVideo) {
-            ((TL_iv.pageBlockVideo) Q3).video_id = document.id;
-        }
-        ky9 ky9Var = this.c;
-        ky9Var.l4.remove(nc7Var);
-        ky9Var.v4(mm0Var);
-        ky9Var.t3.onContentChanged();
-    }
-
-    @Override
-    public final void g(float f) {
-        this.a.f = f;
-        mm0 mm0Var = this.b;
-        ky9 ky9Var = this.c;
-        View J1 = ky9Var.J1(mm0Var);
-        if (J1 instanceof hz9) {
-            J1.requestLayout();
-            J1.invalidate();
-        }
-        ky9Var.t3.onContentChanged();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void f(TLRPC.Document document) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        ucf.s(parcel, r);
     }
 }

@@ -1,87 +1,93 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.method.PasswordTransformationMethod;
-import android.text.method.TransformationMethod;
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-public final class u44 extends f6f {
-    public final TextView a;
-    public final j34 b;
-    public boolean c = true;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class u44 extends FrameLayout implements h0c {
+    public final ImageView a;
+    public final TextView b;
+    public final RadialProgressView c;
+    public boolean d;
+    public final n54 e;
 
-    public u44(TextView textView) {
-        this.a = textView;
-        this.b = new j34(textView);
+    public u44(n54 n54Var, Context context) {
+        super(context);
+        this.e = n54Var;
+        q1c q1cVar = r1c.a;
+        ImageView imageView = new ImageView(getContext());
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231223);
+        int i = p0c.xf;
+        k0c k0cVar = n54Var.a2;
+        r1c.s(imageView, i, k0cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, n6f.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        ho4.u(16.0f, 2131747804, 1, textView, null);
+        r1c.X(textView, i, k0cVar);
+        addView(textView, n6f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, k0cVar);
+        this.c = radialProgressView;
+        radialProgressView.setVisibility(8);
+        radialProgressView.setProgressColor(n54Var.x(p0c.b6));
+        addView(radialProgressView, n6f.e(-2, -2, 17));
     }
 
-    @Override
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        if (!this.c) {
-            SparseArray sparseArray = new SparseArray(1);
-            for (int i = 0; i < inputFilterArr.length; i++) {
-                InputFilter inputFilter = inputFilterArr[i];
-                if (inputFilter instanceof j34) {
-                    sparseArray.put(i, inputFilter);
-                }
-            }
-            if (sparseArray.size() == 0) {
-                return inputFilterArr;
-            }
-            int length = inputFilterArr.length;
-            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
-            int i2 = 0;
-            for (int i3 = 0; i3 < length; i3++) {
-                if (sparseArray.indexOfKey(i3) < 0) {
-                    inputFilterArr2[i2] = inputFilterArr[i3];
-                    i2++;
-                }
-            }
-            return inputFilterArr2;
-        }
-        int length2 = inputFilterArr.length;
-        int i4 = 0;
-        while (true) {
-            j34 j34Var = this.b;
-            if (i4 < length2) {
-                if (inputFilterArr[i4] == j34Var) {
-                    return inputFilterArr;
-                }
-                i4++;
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        if (this.d != z) {
+            this.d = z;
+            int i3 = 0;
+            if (z) {
+                i = 8;
             } else {
-                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
-                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
-                inputFilterArr3[length2] = j34Var;
-                return inputFilterArr3;
+                i = 0;
             }
+            this.a.setVisibility(i);
+            if (z) {
+                i2 = 8;
+            } else {
+                i2 = 0;
+            }
+            this.b.setVisibility(i2);
+            if (!z) {
+                i3 = 8;
+            }
+            this.c.setVisibility(i3);
         }
     }
 
     @Override
-    public final void b(boolean z) {
-        if (z) {
-            d();
+    public final void onMeasure(int i, int i2) {
+        int M;
+        n54 n54Var = this.e;
+        int measuredHeight = n54Var.i0.getMeasuredHeight();
+        if (!this.d) {
+            M = (int) (vu8.E(8.0f, measuredHeight - n54Var.c1, 3) * 1.7f);
+        } else {
+            M = measuredHeight - bm.M(80.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.c.setProgressColor(this.e.x(p0c.b6));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 
     @Override
-    public final void c(boolean z) {
-        this.c = z;
-        d();
-        TextView textView = this.a;
-        textView.setFilters(a(textView.getFilters()));
-    }
-
-    public final void d() {
-        TextView textView = this.a;
-        TransformationMethod transformationMethod = textView.getTransformationMethod();
-        if (this.c) {
-            if (!(transformationMethod instanceof b54) && !(transformationMethod instanceof PasswordTransformationMethod)) {
-                transformationMethod = new b54(transformationMethod);
-            }
-        } else if (transformationMethod instanceof b54) {
-            transformationMethod = ((b54) transformationMethod).a;
-        }
-        textView.setTransformationMethod(transformationMethod);
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

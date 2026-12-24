@@ -1,19 +1,17 @@
 package defpackage;
+public final class r7f implements m08 {
+    public static final r7f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class r7f extends c4 {
-    public static final Parcelable.Creator<r7f> CREATOR = new s7f((byte) 6);
-    public final byte[] a;
-
-    public r7f(byte[] bArr) {
-        this.a = bArr;
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.c(parcel, 2, this.a);
-        hkf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

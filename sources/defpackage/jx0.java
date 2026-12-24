@@ -1,44 +1,68 @@
 package defpackage;
 
-import org.json.JSONObject;
-public final class jx0 {
-    public final String a;
-    public final String b;
-    public final int c;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.ui.LaunchActivity;
+public final class jx0 implements RequestDelegate {
+    public final byte a;
+    public final int b;
 
-    public jx0(JSONObject jSONObject) {
-        this.c = -1;
-        this.a = jSONObject.getString("id");
-        String string = jSONObject.getString("type");
-        switch (string.hashCode()) {
-            case -1829997182:
-                if (string.equals("destructive")) {
-                    this.c = j6c.k7;
-                    break;
-                }
-                break;
-            case -1367724422:
-                if (string.equals("cancel")) {
-                    this.b = on6.M0(2131752564, null);
+    public jx0(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new kx0(i, (byte) 0));
+                return;
+            case 1:
+                String str = LaunchActivity.G1;
+                bm.g3(new z76(tLObject, i, (byte) 1));
+                return;
+            case 2:
+                String str2 = LaunchActivity.G1;
+                bm.g3(new z76(tLObject, i, (byte) 0));
+                return;
+            case 3:
+                if (tLObject instanceof TL_feed.FeedSettings) {
+                    kv7.a(i, (TL_feed.FeedSettings) tLObject);
                     return;
                 }
-                break;
-            case 3548:
-                if (string.equals("ok")) {
-                    this.b = on6.M0(2131747437, null);
+                return;
+            case 4:
+                if (tLObject instanceof TL_feed.FeedSettings) {
+                    kv7.a(i, (TL_feed.FeedSettings) tLObject);
                     return;
                 }
-                break;
-            case 94756344:
-                if (string.equals("close")) {
-                    this.b = on6.M0(2131752000, null);
+                return;
+            case 5:
+                OpusDred.lambda$download$8(i, tLObject, tL_error);
+                return;
+            case 6:
+                bm.g3(new z76(i, tLObject));
+                return;
+            case 7:
+                VoIPGroupNotification.a(i, tLObject, tL_error);
+                return;
+            case 8:
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    pk7.u1(i).b4((TLRPC.TL_updates) tLObject, false);
                     return;
                 }
-                break;
-            case 1544803905:
-                string.equals("default");
-                break;
+                return;
+            default:
+                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
+                return;
         }
-        this.b = jSONObject.getString("text");
     }
 }

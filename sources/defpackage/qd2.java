@@ -1,32 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class qd2 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class qd2 extends AnimatorListenerAdapter {
     public final byte a;
-    public final rd2 b;
-    public final String c;
+    public final yd2 b;
 
-    public qd2(rd2 rd2Var, String str, byte b) {
+    public qd2(yd2 yd2Var, byte b) {
         this.a = b;
-        this.b = rd2Var;
-        this.c = str;
+        this.b = yd2Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yd2 yd2Var = this.b;
+        switch (b) {
             case 0:
-                rd2 rd2Var = this.b;
-                String str = this.c;
-                rd2Var.getClass();
-                cm.f3(new qd2(rd2Var, str, (byte) 1));
+                yd2Var.T5.O0 = true;
+                yd2Var.invalidate();
                 return;
             default:
-                rd2 rd2Var2 = this.b;
-                String str2 = this.c;
-                rd2Var2.f = null;
-                Utilities.g.b(new hq1(rd2Var2, str2, new ArrayList(rd2Var2.h.w), (byte) 14));
+                yd2Var.setSelectedBackgroundProgress(0.0f);
                 return;
         }
     }

@@ -1,37 +1,34 @@
 package defpackage;
-public abstract class qg3 {
-    public static final int[] a;
 
-    static {
-        int[] iArr = new int[ue6.values().length];
-        try {
-            iArr[ue6.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class qg3 implements ug3 {
+    public final byte a;
+    public final tg3 b;
+    public final Runnable c;
+    public final long d;
+    public final long e;
+    public final TimeUnit f;
+
+    public qg3(tg3 tg3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+        this.a = b;
+        this.b = tg3Var;
+        this.c = runnable;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
+    }
+
+    @Override
+    public final ScheduledFuture a(mnd mndVar) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        tg3 tg3Var = this.b;
+        switch (b) {
+            case 0:
+                return tg3Var.b.scheduleAtFixedRate(new rg3(tg3Var, runnable, mndVar, (byte) 0), this.d, this.e, this.f);
+            default:
+                return tg3Var.b.scheduleWithFixedDelay(new rg3(tg3Var, runnable, mndVar, (byte) 2), this.d, this.e, this.f);
         }
-        try {
-            iArr[ue6.ON_START.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[ue6.ON_RESUME.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[ue6.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[ue6.ON_STOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[ue6.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[ue6.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
     }
 }

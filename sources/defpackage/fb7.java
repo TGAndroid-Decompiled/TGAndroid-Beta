@@ -1,7 +1,6 @@
 package defpackage;
-public final class fb7 implements pw2 {
-    @Override
-    public final uj6 run() {
-        return jz5.b;
-    }
+
+import android.graphics.Canvas;
+public interface fb7 {
+    void a(Canvas canvas);
 }

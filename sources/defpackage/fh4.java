@@ -1,91 +1,159 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import j$.util.concurrent.ConcurrentMap$EL;
+import java.io.File;
+import java.io.RandomAccessFile;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
-public final class fh4 extends yqc {
-    static {
-        yqc.h(new yqc());
-    }
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class fh4 implements x93, ff4 {
+    public static final ConcurrentHashMap I = new ConcurrentHashMap();
+    public static final ConcurrentHashMap J = new ConcurrentHashMap();
+    public boolean E = true;
+    public final ArrayList F = new ArrayList(1);
+    public int G;
+    public da3 H;
+    public ef4 a;
+    public Uri b;
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long h;
+    public CountDownLatch n;
+    public RandomAccessFile r;
+    public TLRPC.TL_document s;
+    public Object w;
+    public int x;
+    public File y;
 
-    public static zqc i(gh4 gh4Var) {
-        boolean z;
-        char c;
-        zqc M = zqc.M(fh4.class);
-        M.H = gh4Var;
-        StringBuilder sb = new StringBuilder(gh4Var.b);
-        sb.append('|');
-        sb.append(gh4Var.d);
-        sb.append('|');
-        sb.append((CharSequence) gh4Var.c);
-        sb.append("|null|");
-        sb.append(gh4Var.g);
-        sb.append('|');
-        boolean z2 = false;
-        if (gh4Var.h != null) {
-            z = true;
-        } else {
-            z = false;
+    public static Uri k(int i, Object obj, TLRPC.Document document) {
+        String t = uf4.t(null, document);
+        uf4.I(i);
+        File L = uf4.L(document);
+        if (L != null && L.exists()) {
+            return Uri.fromFile(L);
         }
-        sb.append(z);
-        ArrayList arrayList = gh4Var.i;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            eh4 eh4Var = (eh4) obj;
-            sb.append('|');
-            sb.append(eh4Var.a);
-            if (gh4Var.j.contains(eh4Var.a)) {
-                c = '+';
-            } else {
-                c = '-';
+        try {
+            StringBuilder sb = new StringBuilder("?account=");
+            sb.append(i);
+            sb.append("&id=");
+            sb.append(document.id);
+            sb.append("&hash=");
+            sb.append(document.access_hash);
+            sb.append("&dc=");
+            sb.append(document.dc_id);
+            sb.append("&size=");
+            sb.append(document.size);
+            sb.append("&mime=");
+            sb.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+            sb.append("&rid=");
+            sb.append(uf4.I(i).H(obj));
+            sb.append("&name=");
+            sb.append(URLEncoder.encode(uf4.D(document), "UTF-8"));
+            sb.append("&reference=");
+            byte[] bArr = document.file_reference;
+            if (bArr == null) {
+                bArr = new byte[0];
             }
-            sb.append(c);
+            sb.append(Utilities.f(bArr));
+            String sb2 = sb.toString();
+            return Uri.parse("tg://" + t + sb2);
+        } catch (UnsupportedEncodingException e) {
+            zf4.g(e, true);
+            return null;
         }
-        ArrayList arrayList2 = gh4Var.l;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList2.get(i2);
-            i2++;
-            sb.append('|');
-            sb.append((CharSequence) ((ch4) obj2).a);
-            sb.append(true);
+    }
+
+    @Override
+    public final void a() {
+        CountDownLatch countDownLatch = this.n;
+        this.n = null;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
         }
-        sb.append('|');
-        if (gh4Var.m != null) {
-            z2 = true;
+    }
+
+    @Override
+    public final void addTransferListener(ufc ufcVar) {
+        ufcVar.getClass();
+        ArrayList arrayList = this.F;
+        if (!arrayList.contains(ufcVar)) {
+            arrayList.add(ufcVar);
+            this.G++;
         }
-        sb.append(z2);
-        M.I = sb.toString();
-        return M;
     }
 
     @Override
-    public final void b(android.view.View r16, defpackage.zqc r17, boolean r18, defpackage.ksc r19, defpackage.qsc r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh4.b(android.view.View, zqc, boolean, ksc, qsc):void");
+    public final void close() {
+        zf4.d("FileStreamLoadOperation " + this.s.id + " close me=" + this);
+        ef4 ef4Var = this.a;
+        if (ef4Var != null) {
+            Utilities.d.b(new ve4(ef4Var, this, (byte) 1));
+        }
+        RandomAccessFile randomAccessFile = this.r;
+        if (randomAccessFile != null) {
+            try {
+                randomAccessFile.close();
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+            this.r = null;
+        }
+        this.b = null;
+        I.remove(Long.valueOf(this.s.id));
+        if (this.f) {
+            this.f = false;
+            da3 da3Var = this.H;
+            String str = spc.a;
+            for (int i = 0; i < this.G; i++) {
+                ((bd3) ((ufc) this.F.get(i))).g(da3Var, this.E);
+            }
+            this.H = null;
+        }
+        CountDownLatch countDownLatch = this.n;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            this.n = null;
+        }
+    }
+
+    public final void g(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh4.g(int):void");
     }
 
     @Override
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        return TextUtils.equals((String) zqcVar.I, (String) zqcVar2.I);
+    public final Map getResponseHeaders() {
+        return Collections.EMPTY_MAP;
     }
 
     @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new ih4(i, f6cVar, context);
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    public final int h() {
+        Integer num = (Integer) ConcurrentMap$EL.getOrDefault(J, Long.valueOf(this.s.id), null);
+        if (num != null) {
+            return num.intValue();
+        }
+        return 3;
     }
 
     @Override
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        return ((gh4) zqcVar.H).a.equals(((gh4) zqcVar2.H).a);
+    public final long open(defpackage.da3 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh4.open(da3):long");
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final int read(byte[] r27, int r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh4.read(byte[], int, int):int");
     }
 }

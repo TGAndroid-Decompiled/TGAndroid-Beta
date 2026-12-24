@@ -1,36 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class cmc extends bn9 {
-    public final rmc j3;
+import android.text.TextUtils;
+import org.json.JSONObject;
+public final class cmc {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    public cmc(rmc rmcVar, Context context) {
-        super(context, null);
-        this.j3 = rmcVar;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            rmc rmcVar = this.j3;
-            if (y < rmcVar.B0(true) - getTop()) {
-                rmcVar.dismiss();
-                return true;
-            }
+    public cmc(String str) {
+        int i;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString("type");
+        this.c = optString;
+        if (jSONObject.has("statusCode")) {
+            i = jSONObject.optInt("statusCode");
+        } else {
+            i = 0;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        this.d = i;
+        if (!TextUtils.isEmpty(optString)) {
+            jSONObject.optString("serializedDocid");
+        } else {
+            vi6.i("Product type cannot be empty.");
+            throw null;
+        }
     }
 
-    @Override
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        return true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof cmc)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((cmc) obj).a);
     }
 
-    @Override
-    public final void requestChildFocus(View view, View view2) {
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return nu9.l(sb, this.d, "}");
     }
 }

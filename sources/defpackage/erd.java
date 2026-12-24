@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.os.IBinder;
-public interface erd {
-    Object a(IBinder iBinder);
+public abstract class erd extends hid implements krd {
+    public static final int b = 0;
 }

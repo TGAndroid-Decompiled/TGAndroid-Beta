@@ -1,16 +1,10 @@
 package defpackage;
 
-import java.io.IOException;
-public interface wb7 {
-    void O(int i, sb7 sb7Var, im6 im6Var, k57 k57Var, int i2);
-
-    void i(int i, sb7 sb7Var, k57 k57Var);
-
-    void k(int i, sb7 sb7Var, k57 k57Var);
-
-    void t(int i, sb7 sb7Var, im6 im6Var, k57 k57Var);
-
-    void v(int i, sb7 sb7Var, im6 im6Var, k57 k57Var);
-
-    void x(int i, sb7 sb7Var, im6 im6Var, k57 k57Var, IOException iOException, boolean z);
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class wb7 extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(p0c.i2.linkColor);
+    }
 }

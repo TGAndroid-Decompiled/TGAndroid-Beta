@@ -1,159 +1,196 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class zya extends an9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public final m0b r;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class zya extends zo9 implements ow4 {
+    public Object b;
+    public Iterator c;
+    public int d;
+    public int e;
+    public byte f;
+    public Object h;
+    public final Iterator n;
 
-    public zya(m0b m0bVar, Context context) {
-        this.r = m0bVar;
-        this.c = context;
+    public zya(Iterator it, nz2 nz2Var) {
+        super(2, nz2Var);
+        this.n = it;
     }
 
     @Override
-    public final boolean D(co9 co9Var) {
-        int i = co9Var.f;
-        if (i != 14 && i != 25) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void E(long j) {
-        e eVar = this.r.i1;
-        if (!this.e) {
-            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
-            TLRPC.InputUser o1 = eVar.getMessagesController().o1(F());
-            tL_messages_getCommonChats.user_id = o1;
-            if (o1 instanceof TLRPC.TL_inputUserEmpty) {
-                return;
-            }
-            tL_messages_getCommonChats.limit = 100;
-            tL_messages_getCommonChats.max_id = j;
-            this.e = true;
-            f();
-            this.n = eVar.getConnectionsManager().sendRequest(tL_messages_getCommonChats, new u2a(this, (byte) 3));
-            eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
-        }
-    }
-
-    public final long F() {
-        m0b m0bVar = this.r;
-        long j = m0bVar.a1;
-        if (gl3.B(j)) {
-            return m0bVar.i1.getMessagesController().a1(Integer.valueOf((int) (j & 4294967295L))).user_id;
-        }
-        return j;
-    }
-
-    public final boolean G() {
-        TLRPC.User X1;
-        if (!this.d.isEmpty() && (X1 = this.r.i1.getMessagesController().X1(Long.valueOf(F()))) != null && !X1.bot && !X1.self && !muc.z(X1)) {
-            return true;
-        }
-        return false;
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        zya zyaVar = new zya(this.n, nz2Var);
+        zyaVar.h = obj;
+        return zyaVar;
     }
 
     @Override
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 1;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty()) {
-            if (G()) {
-                size++;
-            }
-            if (!this.h) {
-                return size + 1;
-            }
-            return size;
-        }
-        return size;
+    public final Object invoke(Object obj, Object obj2) {
+        return ((zya) create((fja) obj, (nz2) obj2)).invokeSuspend(emc.a);
     }
 
     @Override
-    public final int d(int i) {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 15;
-        }
-        if (G()) {
-            if (i == 0) {
-                return 25;
-            }
-            i--;
-        }
-        if (i < arrayList.size()) {
-            return 14;
-        }
-        return 16;
-    }
-
-    @Override
-    public final void t(co9 co9Var, int i) {
-        int i2 = co9Var.f;
-        View view = co9Var.a;
-        boolean z = false;
-        if (i2 == 14) {
-            if (view instanceof cb9) {
-                cb9 cb9Var = (cb9) view;
-                if (G()) {
-                    i--;
+    public final Object invokeSuspend(Object obj) {
+        byte b;
+        int i;
+        int i2;
+        ArrayList arrayList;
+        Iterator it;
+        int i3;
+        int i4;
+        int i5;
+        ox9 ox9Var;
+        Object[] array;
+        fja fjaVar = (fja) this.h;
+        byte b2 = this.f;
+        boolean z = true;
+        j03 j03Var = j03.a;
+        if (b2 != 0) {
+            if (b2 != 1) {
+                if (b2 != 2) {
+                    if (b2 != 3) {
+                        if (b2 != 4) {
+                            if (b2 == 5) {
+                                ox9 ox9Var2 = (ox9) this.b;
+                            } else {
+                                cub.b("call to 'resume' before 'invoke' with coroutine");
+                                return null;
+                            }
+                        } else {
+                            i4 = this.e;
+                            i5 = this.d;
+                            ox9Var = (ox9) this.b;
+                            icf.b(obj);
+                            ox9Var.i();
+                        }
+                    } else {
+                        i4 = this.e;
+                        int i6 = this.d;
+                        Iterator it2 = this.c;
+                        ox9 ox9Var3 = (ox9) this.b;
+                        icf.b(obj);
+                        ox9Var3.i();
+                        while (true) {
+                            int i7 = ox9Var3.b;
+                            Object[] objArr = ox9Var3.a;
+                            if (it2.hasNext()) {
+                                Object next = it2.next();
+                                boolean z2 = z;
+                                if (ox9Var3.c() != i7) {
+                                    int i8 = ox9Var3.c;
+                                    int i9 = ox9Var3.d;
+                                    objArr[(i8 + i9) % i7] = next;
+                                    ox9Var3.d = i9 + 1;
+                                    if (ox9Var3.c() == i7) {
+                                        if (ox9Var3.d < 20) {
+                                            int i10 = i7 + (i7 >> 1) + 1;
+                                            if (i10 > 20) {
+                                                i10 = 20;
+                                            }
+                                            if (ox9Var3.c == 0) {
+                                                array = Arrays.copyOf(objArr, i10);
+                                            } else {
+                                                array = ox9Var3.toArray(new Object[i10]);
+                                            }
+                                            ox9Var3 = new ox9(ox9Var3.d, array);
+                                        } else {
+                                            ArrayList arrayList2 = new ArrayList(ox9Var3);
+                                            this.h = fjaVar;
+                                            this.b = ox9Var3;
+                                            this.c = it2;
+                                            this.d = i6;
+                                            this.e = i4;
+                                            this.f = (byte) 3;
+                                            fjaVar.c(arrayList2, this);
+                                            return j03Var;
+                                        }
+                                    }
+                                    z = z2;
+                                } else {
+                                    cub.b("ring buffer is full");
+                                    return null;
+                                }
+                            } else {
+                                i5 = i6;
+                                ox9Var = ox9Var3;
+                                break;
+                            }
+                        }
+                    }
+                    if (ox9Var.d > 20) {
+                        ArrayList arrayList3 = new ArrayList(ox9Var);
+                        this.h = fjaVar;
+                        this.b = ox9Var;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 4;
+                        fjaVar.c(arrayList3, this);
+                        return j03Var;
+                    }
+                    if (!ox9Var.isEmpty()) {
+                        this.h = null;
+                        this.b = null;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 5;
+                        fjaVar.c(ox9Var, this);
+                        return j03Var;
+                    }
+                    return emc.a;
                 }
-                ArrayList arrayList = this.d;
-                cb9Var.x((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
-                if (i != arrayList.size() - 1 || !this.h) {
-                    z = true;
-                }
-                cb9Var.P = z;
+                ArrayList arrayList4 = (ArrayList) this.b;
+                icf.b(obj);
+                return emc.a;
             }
-        } else if (i2 == 25 && (view instanceof lv6)) {
-            ((lv6) view).b(2131232190, 5, on6.a0(null, null, 2131751704, muc.k(this.r.i1.getMessagesController().X1(Long.valueOf(F())), true)), true);
-        }
-    }
-
-    @Override
-    public final co9 x(ViewGroup viewGroup, int i) {
-        cb9 cb9Var;
-        m0b m0bVar = this.r;
-        f6c f6cVar = m0bVar.s1;
-        Context context = this.c;
-        if (i != 14) {
-            if (i != 15) {
-                if (i != 25) {
-                    js4 js4Var = new js4(context, f6cVar);
-                    js4Var.setIsSingleCell(true);
-                    js4Var.x = false;
-                    js4Var.setViewType(1);
-                    cb9Var = js4Var;
-                } else {
-                    lv6 lv6Var = new lv6(context, f6cVar);
-                    lv6Var.a(j6c.p6, j6c.o6);
-                    lv6Var.setTextLeft(cm.C);
-                    cb9Var = lv6Var;
-                }
-            } else {
-                xi G = m0b.G(6, m0bVar.a1, f6cVar, context);
-                G.setLayoutParams(new on9(-1, -1));
-                return new co9(G);
-            }
+            b = 1;
+            i = this.e;
+            int i11 = this.d;
+            Iterator it3 = this.c;
+            ArrayList arrayList5 = (ArrayList) this.b;
+            icf.b(obj);
+            arrayList = new ArrayList(20);
+            it = it3;
+            i3 = i11;
+            i2 = i;
         } else {
-            cb9 cb9Var2 = new cb9(context, f6cVar);
-            cb9Var2.I0 = true;
-            cb9Var = cb9Var2;
+            b = 1;
+            icf.b(obj);
+            i = 0;
+            i2 = 0;
+            arrayList = new ArrayList(20);
+            it = this.n;
+            i3 = 20;
         }
-        return ny6.g(cb9Var, cb9Var, -1, -2);
+        while (it.hasNext()) {
+            Object next2 = it.next();
+            if (i > 0) {
+                i--;
+            } else {
+                arrayList.add(next2);
+                if (arrayList.size() == 20) {
+                    this.h = fjaVar;
+                    this.b = arrayList;
+                    this.c = it;
+                    this.d = i3;
+                    this.e = i2;
+                    this.f = b;
+                    fjaVar.c(arrayList, this);
+                    return j03Var;
+                }
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            this.h = null;
+            this.b = null;
+            this.c = null;
+            this.d = i3;
+            this.e = i2;
+            this.f = (byte) 2;
+            fjaVar.c(arrayList, this);
+            return j03Var;
+        }
+        return emc.a;
     }
 }

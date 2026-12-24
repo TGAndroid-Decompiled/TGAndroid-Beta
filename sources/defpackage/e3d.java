@@ -1,106 +1,86 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class e3d extends AnimatorListenerAdapter {
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class e3d implements cqc {
     public final byte a;
-    public final p3d b;
+    public final s4d b;
 
-    public e3d(p3d p3dVar, byte b) {
+    public e3d(s4d s4dVar, byte b) {
         this.a = b;
-        this.b = p3dVar;
+        this.b = s4dVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        p3d p3dVar = this.b;
+        int i = 0;
+        s4d s4dVar = this.b;
         switch (b) {
             case 0:
-                View[] viewArr = p3dVar.e;
-                View[] viewArr2 = p3dVar.e;
-                if (viewArr[1] != null) {
-                    p3dVar.G();
-                    p3dVar.h.put(p3dVar.f[1], viewArr2[1]);
-                    p3dVar.removeView(viewArr2[1]);
-                    p3dVar.F(viewArr2[0], 0.0f);
-                    viewArr2[1] = null;
-                }
-                p3dVar.W = null;
-                p3dVar.x(true);
-                f3d f3dVar = p3dVar.Q;
-                if (f3dVar != null) {
-                    f3dVar.w.invalidate();
-                    p3dVar.Q.w.m1();
-                    p3dVar.Q.invalidate();
-                }
-                p3dVar.u();
-                p3dVar.N.e();
-                return;
-            case 1:
-                p3dVar.x = null;
-                View[] viewArr3 = p3dVar.e;
-                if (viewArr3[1] != null) {
-                    if (!p3dVar.J) {
-                        p3dVar.G();
-                    }
-                    p3dVar.h.put(p3dVar.f[1], viewArr3[1]);
-                    p3dVar.removeView(viewArr3[1]);
-                    viewArr3[1].setVisibility(8);
-                    viewArr3[1] = null;
-                }
-                p3dVar.y = false;
-                p3dVar.M = false;
-                f3d f3dVar2 = p3dVar.Q;
-                if (f3dVar2 != null) {
-                    f3dVar2.setEnabled(true);
-                }
-                p3dVar.x(false);
-                p3dVar.u();
-                p3dVar.N.e();
-                return;
-            case 2:
-                p3dVar.x = null;
-                View[] viewArr4 = p3dVar.e;
-                View view = viewArr4[1];
-                if (view != null) {
-                    p3dVar.removeView(view);
-                    viewArr4[1] = null;
-                }
-                p3dVar.y = false;
-                f3d f3dVar3 = p3dVar.Q;
-                if (f3dVar3 != null) {
-                    f3dVar3.setEnabled(true);
-                    f3d f3dVar4 = p3dVar.Q;
-                    f3dVar4.N = false;
-                    f3dVar4.a = 1.0f;
-                    f3dVar4.w.m1();
-                    p3dVar.Q.invalidate();
+                Boolean bool = (Boolean) obj;
+                s4dVar.J0.setClickable(!bool.booleanValue());
+                s4dVar.K0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    s4dVar.k0 = 1;
+                    s4dVar.x0.setPosition(1);
+                    s4dVar.x0.post(new a3d(s4dVar, (byte) 9));
                     return;
                 }
                 return;
-            default:
-                p3dVar.x = null;
-                View[] viewArr5 = p3dVar.e;
-                if (viewArr5[1] != null) {
-                    if (!p3dVar.J) {
-                        p3dVar.G();
+            case 1:
+                s4dVar.q0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                pmc[] pmcVarArr = s4dVar.z0;
+                pmc pmcVar = pmcVarArr[1];
+                if (pmcVar != null) {
+                    s4d.h1(pmcVar, true);
+                    pmcVarArr[1].B0(0);
+                    pmcVarArr[1].post(new a3d(s4dVar, (byte) 9));
+                    return;
+                }
+                return;
+            case 2:
+                float floatValue = ((Float) obj).floatValue();
+                if (s4dVar.I0 != floatValue) {
+                    s4dVar.I0 = floatValue;
+                    float w = xr1.w(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i2 = 0;
+                    while (true) {
+                        int childCount = s4dVar.H0.getChildCount();
+                        d1c d1cVar = s4dVar.H0;
+                        if (i2 < childCount) {
+                            View childAt = d1cVar.getChildAt(i2);
+                            childAt.setAlpha(w);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i2++;
+                        } else {
+                            if (floatValue != 0.0f) {
+                                i = 4;
+                            }
+                            d1cVar.setImportantForAccessibility(i);
+                            s4dVar.H0.requestLayout();
+                            return;
+                        }
                     }
-                    p3dVar.h.put(p3dVar.f[1], viewArr5[1]);
-                    p3dVar.removeView(viewArr5[1]);
-                    viewArr5[1].setVisibility(8);
-                    viewArr5[1] = null;
+                } else {
+                    return;
                 }
-                p3dVar.y = false;
-                p3dVar.M = false;
-                f3d f3dVar5 = p3dVar.Q;
-                if (f3dVar5 != null) {
-                    f3dVar5.setEnabled(true);
+            case 3:
+                s4dVar.I0((String) obj);
+                return;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!s4dVar.isFinished) {
+                    if (user == null) {
+                        bm.g3(new a3d(s4dVar, (byte) 17));
+                        return;
+                    } else {
+                        s4dVar.presentFragment(new e8d(user));
+                        return;
+                    }
                 }
-                p3dVar.x(false);
-                p3dVar.u();
-                p3dVar.N.e();
                 return;
         }
     }

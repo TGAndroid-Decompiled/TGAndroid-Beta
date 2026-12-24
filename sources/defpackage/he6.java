@@ -1,6 +1,7 @@
 package defpackage;
-
-import java.util.List;
-public interface he6 extends List {
-    Object a();
+public abstract class he6 extends ql0 {
+    @Override
+    public void a(t4e t4eVar) {
+        t4eVar.k(this);
+    }
 }

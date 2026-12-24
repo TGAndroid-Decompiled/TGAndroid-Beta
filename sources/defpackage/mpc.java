@@ -1,45 +1,21 @@
 package defpackage;
-public final class mpc {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+public final class mpc implements Runnable {
+    public final byte a;
+    public final npc b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
 
-    public mpc(int i, int i2, int i3) {
-        String str;
-        if (i == Integer.MIN_VALUE) {
-            str = "";
-        } else {
-            str = fr1.o(i, "/");
-        }
-        this.a = str;
-        this.b = i2;
-        this.c = i3;
-        this.d = Integer.MIN_VALUE;
-        this.e = "";
+    public mpc(npc npcVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = npcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
-    public final void a() {
-        int i;
-        int i2 = this.d;
-        if (i2 == Integer.MIN_VALUE) {
-            i = this.b;
-        } else {
-            i = i2 + this.c;
-        }
-        this.d = i;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
-        }
-        wzb.b("generateNewId() must be called before retrieving ids.");
-    }
-
-    public mpc(int i, int i2) {
-        this(Integer.MIN_VALUE, i, i2);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mpc.run():void");
     }
 }

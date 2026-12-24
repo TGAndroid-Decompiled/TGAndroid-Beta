@@ -1,32 +1,37 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.webkit.JsPromptResult;
-import android.widget.TextView;
-public final class dx0 implements TextView.OnEditorActionListener {
-    public final boolean[] a;
-    public final JsPromptResult b;
-    public final lz3 c;
-    public final ee d;
+import org.telegram.tgnet.TLRPC;
+public final class dx0 implements cqc {
+    public final byte a;
+    public final by0 b;
 
-    public dx0(boolean[] zArr, JsPromptResult jsPromptResult, lz3 lz3Var, ee eeVar) {
-        this.a = zArr;
-        this.b = jsPromptResult;
-        this.c = lz3Var;
-        this.d = eeVar;
+    public dx0(by0 by0Var, byte b) {
+        this.a = b;
+        this.b = by0Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    public final void a(Object obj) {
+        byte b = this.a;
+        by0 by0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                tx0 tx0Var = by0Var.E;
+                if (tx0Var != null) {
+                    if (bool.booleanValue()) {
+                        tx0Var.Q = System.currentTimeMillis();
+                        tx0Var.v("main_button_pressed", null);
+                        return;
+                    }
+                    tx0Var.Q = System.currentTimeMillis();
+                    tx0Var.v("secondary_button_pressed", null);
+                    return;
+                }
+                return;
+            default:
+                bm.g3(new d40(by0Var, (TLRPC.UserFull) obj, (byte) 21));
+                return;
         }
-        boolean[] zArr = this.a;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            this.b.confirm(this.c.getText().toString());
-            this.d.dismiss();
-        }
-        return true;
     }
 }

@@ -1,128 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.media.Spatializer;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import j$.util.Objects;
-import java.util.List;
-public final class b6b {
-    public final Spatializer a;
-    public final boolean b;
-    public final Handler c;
-    public final a6b d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class b6b extends Drawable {
+    public final float a;
+    public final Paint b;
 
-    public b6b(Context context, Runnable runnable, Boolean bool) {
-        AudioManager e;
-        boolean z;
-        if (context == null) {
-            e = null;
-        } else {
-            e = a20.e(context);
-        }
-        if (e != null && (bool == null || !bool.booleanValue())) {
-            Spatializer spatializer = e.getSpatializer();
-            this.a = spatializer;
-            if (spatializer.getImmersiveAudioLevel() != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.b = z;
-            Looper myLooper = Looper.myLooper();
-            myLooper.getClass();
-            Handler handler = new Handler(myLooper);
-            this.c = handler;
-            a6b a6bVar = new a6b(runnable);
-            this.d = a6bVar;
-            spatializer.addOnSpatializerStateChangedListener(new b60(handler, (byte) 0), a6bVar);
-            return;
-        }
-        this.a = null;
-        this.b = false;
-        this.c = null;
-        this.d = null;
+    public b6b(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
-    public final boolean a(e10 e10Var, ew4 ew4Var) {
-        int i;
-        if (this.a == null || !this.b || !c() || !d()) {
-            return false;
-        }
-        String str = ew4Var.t;
-        int i2 = ew4Var.N;
-        if (Objects.equals(str, "audio/eac3-joc")) {
-            if (i2 == 16) {
-                i = 12;
-            }
-            i = i2;
-        } else if (Objects.equals(str, "audio/iamf")) {
-            if (i2 == -1) {
-                i = 6;
-            }
-            i = i2;
-        } else {
-            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
-                i = 24;
-            }
-            i = i2;
-        }
-        int i3 = ew4Var.O;
-        if (i3 == -1 || i2 != i) {
-            i3 = ovc.v(i);
-        }
-        if (i3 == 0) {
-            return false;
-        }
-        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
-        int i4 = ew4Var.P;
-        if (i4 != -1) {
-            channelMask.setSampleRate(i4);
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.canBeSpatialized(e10Var.b(), channelMask.build());
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = bm.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        bm.Q(canvas, rectF, f);
     }
 
-    public final List b() {
-        if (this.a != null && this.b && c() && d()) {
-            if (Build.VERSION.SDK_INT >= 36) {
-                Spatializer spatializer = this.a;
-                spatializer.getClass();
-                return spatializer.getSpatializedChannelMasks();
-            }
-            return uz5.u(252);
-        }
-        xu4 xu4Var = uz5.b;
-        return hp9.e;
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final boolean c() {
-        Spatializer spatializer = this.a;
-        if (spatializer != null && spatializer.isAvailable()) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void setAlpha(int i) {
     }
 
-    public final boolean d() {
-        Spatializer spatializer = this.a;
-        if (spatializer != null && spatializer.isEnabled()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void e() {
-        a6b a6bVar;
-        Handler handler;
-        Spatializer spatializer = this.a;
-        if (spatializer != null && (a6bVar = this.d) != null && (handler = this.c) != null) {
-            spatializer.removeOnSpatializerStateChangedListener(a6bVar);
-            handler.removeCallbacksAndMessages(null);
-        }
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

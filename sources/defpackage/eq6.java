@@ -1,10 +1,28 @@
 package defpackage;
 public final class eq6 {
-    public final long a;
-    public final dq6 b;
+    public short a;
 
-    public eq6(long j, dq6 dq6Var) {
-        this.a = j;
-        this.b = dq6Var;
+    public final void a(byte b) {
+        boolean z;
+        int i = 128;
+        do {
+            short s = this.a;
+            boolean z2 = false;
+            if ((32768 & s) == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if ((b & i) == 0) {
+                z2 = true;
+            }
+            short s2 = (short) (s << 1);
+            if (z ^ z2) {
+                this.a = (short) (s2 ^ 32773);
+            } else {
+                this.a = s2;
+            }
+            i >>>= 1;
+        } while (i != 0);
     }
 }

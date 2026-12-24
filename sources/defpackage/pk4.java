@@ -1,88 +1,99 @@
 package defpackage;
 
-import java.io.File;
+import android.content.Context;
 import java.util.ArrayList;
-import java.util.Map;
-public final class pk4 extends va6 implements xz4 {
-    public static final pk4 c = new pk4(1, (byte) 0);
-    public static final pk4 d = new pk4(1, (byte) 1);
-    public static final pk4 e = new pk4(1, (byte) 2);
-    public final byte b;
+import org.telegram.messenger.MediaController;
+public final class pk4 extends fqa {
+    public final byte m0;
+    public final ai9 n0;
 
-    public pk4(int i, byte b) {
-        super(i);
-        this.b = b;
+    public pk4(qk4 qk4Var, Context context) {
+        super(1, null, context);
+        this.m0 = (byte) 0;
+        this.n0 = qk4Var;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        String valueOf;
-        byte[] bArr;
-        int i;
-        switch (this.b) {
+    public final boolean d(fc7 fc7Var) {
+        long playlistTopicId;
+        long playlistTopicId2;
+        byte b = this.m0;
+        ArrayList arrayList = null;
+        ai9 ai9Var = this.n0;
+        switch (b) {
             case 0:
-                File file = (File) obj;
-                file.getClass();
-                String absolutePath = file.getCanonicalFile().getAbsolutePath();
-                absolutePath.getClass();
-                return new a4b(absolutePath);
+                vk4 vk4Var = ((qk4) ai9Var).w;
+                if (!fc7.b5(fc7Var.k) && !fc7Var.q4()) {
+                    if (!fc7Var.S3()) {
+                        return false;
+                    }
+                    String str = vk4Var.R;
+                    long j = vk4Var.F;
+                    long j2 = vk4Var.I;
+                    yv6 yv6Var = new yv6(str, j, j2, j2, vk4Var.E);
+                    yv6Var.g = vk4Var.O;
+                    yv6Var.h = vk4Var.w;
+                    yv6Var.f = vk4Var.P;
+                    yv6Var.i = vk4Var.K;
+                    return MediaController.y().m0(vk4Var.f, fc7Var, 0L, true, yv6Var, 0L);
+                }
+                boolean Q = MediaController.y().Q(fc7Var);
+                MediaController y = MediaController.y();
+                if (Q) {
+                    arrayList = vk4Var.f;
+                }
+                y.q0(arrayList, false);
+                return Q;
             case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                entry.getClass();
-                Object value = entry.getValue();
-                if (value instanceof byte[]) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append((CharSequence) "[");
-                    int i2 = 0;
-                    for (byte b : (byte[]) value) {
-                        i2++;
-                        if (i2 > 1) {
-                            sb.append((CharSequence) ", ");
-                        }
-                        sb.append((CharSequence) String.valueOf((int) b));
+                hta htaVar = (hta) ai9Var;
+                if (!fc7.b5(fc7Var.k) && !fc7Var.q4()) {
+                    if (!fc7Var.S3()) {
+                        return false;
                     }
-                    sb.append((CharSequence) "]");
-                    valueOf = sb.toString();
-                } else {
-                    valueOf = String.valueOf(entry.getValue());
+                    MediaController y2 = MediaController.y();
+                    ArrayList arrayList2 = htaVar.d;
+                    kua kuaVar = htaVar.w;
+                    long j3 = kuaVar.S0;
+                    playlistTopicId = kuaVar.getPlaylistTopicId();
+                    return y2.m0(arrayList2, fc7Var, j3, true, null, playlistTopicId);
                 }
-                return ny6.o(((nz8) entry.getKey()).a, " = ", valueOf, new StringBuilder("  "));
+                boolean Q2 = MediaController.y().Q(fc7Var);
+                MediaController y3 = MediaController.y();
+                if (Q2) {
+                    arrayList = htaVar.d;
+                }
+                y3.q0(arrayList, false);
+                if (fc7Var.q4()) {
+                    MediaController.y().i0(false);
+                }
+                return Q2;
             default:
-                ArrayList arrayList = ((lqd) obj).a;
-                ArrayList arrayList2 = new ArrayList(jp2.c(arrayList, 10));
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    hqd hqdVar = (hqd) obj2;
-                    int i4 = hqdVar.c;
-                    if (i4 != 0) {
-                        if (i4 != 1) {
-                            i = 2;
-                            if (i4 != 2) {
-                                i = 3;
-                                if (i4 != 3) {
-                                    i = 4;
-                                    if (i4 != 4) {
-                                        hpd.f(hqdVar.c, "Unknown capability status: ");
-                                        return null;
-                                    }
-                                } else {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        } else {
-                            i = 1;
-                        }
-                    } else {
-                        i = 0;
+                xta xtaVar = (xta) ai9Var;
+                byte b2 = xtaVar.d;
+                kua kuaVar2 = xtaVar.f;
+                if (!fc7.b5(fc7Var.k) && !fc7Var.q4()) {
+                    if (!fc7Var.S3()) {
+                        return false;
                     }
-                    arrayList2.add(new hxc(hqdVar.a, i, hqdVar.b));
+                    MediaController y4 = MediaController.y();
+                    ArrayList arrayList3 = kuaVar2.f1[b2].a;
+                    long j4 = kuaVar2.S0;
+                    playlistTopicId2 = kuaVar2.getPlaylistTopicId();
+                    return y4.m0(arrayList3, fc7Var, j4, true, null, playlistTopicId2);
                 }
-                return arrayList2;
+                boolean Q3 = MediaController.y().Q(fc7Var);
+                MediaController y5 = MediaController.y();
+                if (Q3) {
+                    arrayList = kuaVar2.f1[b2].a;
+                }
+                y5.q0(arrayList, false);
+                return Q3;
         }
+    }
+
+    public pk4(ai9 ai9Var, Context context, k0c k0cVar, byte b) {
+        super(0, k0cVar, context);
+        this.m0 = b;
+        this.n0 = ai9Var;
     }
 }

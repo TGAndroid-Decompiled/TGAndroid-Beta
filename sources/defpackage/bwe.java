@@ -1,13 +1,16 @@
 package defpackage;
-public final class bwe {
-    public final Throwable a;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class bwe {
+    public static final byte[] a;
 
     static {
-        new bwe(new i2("Failure occurred while trying to finish a future.", (byte) 3));
-    }
-
-    public bwe(Throwable th) {
-        boolean z = zuf.d;
-        this.a = th;
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

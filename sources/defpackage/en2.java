@@ -1,691 +1,593 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.RectF;
-import android.os.Bundle;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.SystemClock;
-import android.text.style.CharacterStyle;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.nio.ShortBuffer;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class en2 implements spa, ju2, tlc, vjb, z31, zda, k2d, ve2, b50, a63, nm6 {
-    public final byte a;
-    public static final en2 b = new en2((byte) 1);
-    public static final en2 c = new en2((byte) 2);
-    public static final en2 d = new en2((byte) 3);
-    public static final qqa e = new qqa(null, null, null, null, null);
-    public static final en2 f = new en2((byte) 5);
-    public static final en2 h = new en2((byte) 6);
-    public static final en2 n = new en2((byte) 7);
-    public static final en2 r = new en2((byte) 8);
-    public static final en2 s = new en2((byte) 9);
-    public static final en2 w = new en2((byte) 10);
-    public static final en2 x = new en2((byte) 11);
-    public static final en2 y = new en2((byte) 12);
-    public static final en2 H = new en2((byte) 13);
+public final class en2 extends fn2 {
+    public final FileInputStream c;
+    public final byte[] d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j = Integer.MAX_VALUE;
 
-    public en2(byte b2) {
-        this.a = b2;
+    public en2(FileInputStream fileInputStream) {
+        Charset charset = my5.a;
+        this.c = fileInputStream;
+        this.d = new byte[4096];
+        this.e = 0;
+        this.g = 0;
+        this.i = 0;
     }
 
-    public static byte[] s(uz5 uz5Var, long j) {
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(uz5Var.size());
-        Iterator<E> it = uz5Var.iterator();
-        while (it.hasNext()) {
-            k83 k83Var = (k83) it.next();
-            Bundle a = k83Var.a();
-            Bitmap bitmap = k83Var.d;
-            if (bitmap != null) {
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                nif.q(bitmap.compress(Bitmap.CompressFormat.PNG, 0, byteArrayOutputStream));
-                a.putByteArray(k83.x, byteArrayOutputStream.toByteArray());
-            }
-            arrayList.add(a);
+    public final byte[] A(int i) {
+        if (i == 0) {
+            return my5.b;
         }
-        Bundle bundle = new Bundle();
-        bundle.putParcelableArrayList("c", arrayList);
-        bundle.putLong("d", j);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeBundle(bundle);
-        byte[] marshall = obtain.marshall();
-        obtain.recycle();
-        return marshall;
+        if (i >= 0) {
+            int i2 = this.i;
+            int i3 = this.g;
+            int i4 = i2 + i3 + i;
+            if (i4 - Integer.MAX_VALUE <= 0) {
+                int i5 = this.j;
+                if (i4 <= i5) {
+                    int i6 = this.e - i3;
+                    int i7 = i - i6;
+                    FileInputStream fileInputStream = this.c;
+                    if (i7 >= 4096) {
+                        try {
+                            if (i7 > fileInputStream.available()) {
+                                return null;
+                            }
+                        } catch (zy5 e) {
+                            e.a = true;
+                            throw e;
+                        }
+                    }
+                    byte[] bArr = new byte[i];
+                    System.arraycopy(this.d, this.g, bArr, 0, i6);
+                    this.i += this.e;
+                    this.g = 0;
+                    this.e = 0;
+                    while (i6 < i) {
+                        try {
+                            int read = fileInputStream.read(bArr, i6, i - i6);
+                            if (read != -1) {
+                                this.i += read;
+                                i6 += read;
+                            } else {
+                                throw zy5.e();
+                            }
+                        } catch (zy5 e2) {
+                            e2.a = true;
+                            throw e2;
+                        }
+                    }
+                    return bArr;
+                }
+                J((i5 - i2) - i3);
+                throw zy5.e();
+            }
+            throw new IOException("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
+        }
+        throw zy5.d();
     }
 
-    public static void w(rde rdeVar, vj6 vj6Var, boolean z, TaskCompletionSource taskCompletionSource) {
-        lf4[] lf4VarArr;
-        IInterface kpdVar;
-        IInterface kpdVar2;
-        synchronized (rdeVar.G) {
-            fce fceVar = (fce) rdeVar.G.remove(vj6Var);
-            if (fceVar == null) {
-                taskCompletionSource.setResult(Boolean.FALSE);
-                return;
-            }
-            lf4 lf4Var = null;
-            fceVar.b.k().b = null;
-            if (z) {
-                ycf ycfVar = rdeVar.B;
-                if (ycfVar == null) {
-                    lf4VarArr = null;
+    public final ArrayList B(int i) {
+        ArrayList arrayList = new ArrayList();
+        while (i > 0) {
+            int min = Math.min(i, 4096);
+            byte[] bArr = new byte[min];
+            int i2 = 0;
+            while (i2 < min) {
+                int read = this.c.read(bArr, i2, min - i2);
+                if (read != -1) {
+                    this.i += read;
+                    i2 += read;
                 } else {
-                    lf4VarArr = ycfVar.b;
+                    throw zy5.e();
                 }
-                if (lf4VarArr != null) {
-                    int length = lf4VarArr.length;
-                    int i = 0;
+            }
+            i -= min;
+            arrayList.add(bArr);
+        }
+        return arrayList;
+    }
+
+    public final int C() {
+        int i = this.g;
+        if (this.e - i < 4) {
+            I(4);
+            i = this.g;
+        }
+        this.g = i + 4;
+        byte[] bArr = this.d;
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public final long D() {
+        int i = this.g;
+        if (this.e - i < 8) {
+            I(8);
+            i = this.g;
+        }
+        this.g = i + 8;
+        byte[] bArr = this.d;
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    }
+
+    public final int E() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.en2.E():int");
+    }
+
+    public final long F() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.en2.F():long");
+    }
+
+    public final long G() {
+        long j = 0;
+        for (int i = 0; i < 64; i += 7) {
+            if (this.g == this.e) {
+                I(1);
+            }
+            int i2 = this.g;
+            this.g = i2 + 1;
+            byte b = this.d[i2];
+            j |= (b & Byte.MAX_VALUE) << i;
+            if ((b & 128) == 0) {
+                return j;
+            }
+        }
+        throw zy5.c();
+    }
+
+    public final void H() {
+        int i = this.e + this.f;
+        this.e = i;
+        int i2 = this.i + i;
+        int i3 = this.j;
+        if (i2 > i3) {
+            int i4 = i2 - i3;
+            this.f = i4;
+            this.e = i - i4;
+            return;
+        }
+        this.f = 0;
+    }
+
+    public final void I(int i) {
+        if (!K(i)) {
+            if (i > (Integer.MAX_VALUE - this.i) - this.g) {
+                throw new IOException("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
+            }
+            throw zy5.e();
+        }
+    }
+
+    public final void J(int i) {
+        int i2 = this.e;
+        int i3 = this.g;
+        int i4 = i2 - i3;
+        if (i <= i4 && i >= 0) {
+            this.g = i3 + i;
+            return;
+        }
+        FileInputStream fileInputStream = this.c;
+        if (i >= 0) {
+            int i5 = this.i;
+            int i6 = i5 + i3;
+            int i7 = i6 + i;
+            int i8 = this.j;
+            if (i7 <= i8) {
+                this.i = i6;
+                this.e = 0;
+                this.g = 0;
+                while (i4 < i) {
+                    long j = i - i4;
+                    try {
+                        try {
+                            long skip = fileInputStream.skip(j);
+                            int i9 = (skip > 0L ? 1 : (skip == 0L ? 0 : -1));
+                            if (i9 >= 0 && skip <= j) {
+                                if (i9 == 0) {
+                                    break;
+                                }
+                                i4 += (int) skip;
+                            } else {
+                                throw new IllegalStateException(fileInputStream.getClass() + "#skip returned invalid result: " + skip + "\nThe InputStream implementation is buggy.");
+                            }
+                        } catch (zy5 e) {
+                            e.a = true;
+                            throw e;
+                        }
+                    } finally {
+                        this.i += i4;
+                        H();
+                    }
+                }
+                if (i4 < i) {
+                    int i10 = this.e;
+                    int i11 = i10 - this.g;
+                    this.g = i10;
+                    I(1);
                     while (true) {
-                        if (i >= length) {
-                            break;
+                        int i12 = i - i11;
+                        int i13 = this.e;
+                        if (i12 > i13) {
+                            i11 += i13;
+                            this.g = i13;
+                            I(1);
+                        } else {
+                            this.g = i12;
+                            return;
                         }
-                        lf4 lf4Var2 = lf4VarArr[i];
-                        if ("location_updates_with_callback".equals(lf4Var2.a)) {
-                            lf4Var = lf4Var2;
-                            break;
-                        }
-                        i++;
-                    }
-                    if (lf4Var != null && lf4Var.b() >= 1) {
-                        zsf zsfVar = (zsf) rdeVar.k();
-                        dae daeVar = new dae(Boolean.TRUE, taskCompletionSource);
-                        Parcel R = zsfVar.R();
-                        int i2 = t6e.a;
-                        R.writeInt(1);
-                        int r2 = hkf.r(R, 20293);
-                        hkf.q(R, 1, 4);
-                        R.writeInt(2);
-                        hkf.f(R, 3, fceVar);
-                        hkf.s(R, r2);
-                        t6e.c(R, daeVar);
-                        zsfVar.V(R, 89);
                     }
                 }
-                zsf zsfVar2 = (zsf) rdeVar.k();
-                pae paeVar = new pae(taskCompletionSource);
-                int i3 = fce.c;
-                IInterface queryLocalInterface = fceVar.queryLocalInterface("com.google.android.gms.location.ILocationCallback");
-                if (queryLocalInterface instanceof b1g) {
-                    kpdVar = (b1g) queryLocalInterface;
-                } else {
-                    kpdVar = new kpd(fceVar, "com.google.android.gms.location.ILocationCallback", (byte) 5);
-                }
-                IInterface queryLocalInterface2 = paeVar.queryLocalInterface("com.google.android.gms.location.internal.IFusedLocationProviderCallback");
-                if (queryLocalInterface2 instanceof hif) {
-                    kpdVar2 = (hif) queryLocalInterface2;
-                } else {
-                    kpdVar2 = new kpd(paeVar, "com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 5);
-                }
-                Parcel R2 = zsfVar2.R();
-                int i4 = t6e.a;
-                R2.writeInt(1);
-                int r3 = hkf.r(R2, 20293);
-                hkf.q(R2, 1, 4);
-                R2.writeInt(2);
-                hkf.f(R2, 5, kpdVar.asBinder());
-                hkf.f(R2, 6, kpdVar2.asBinder());
-                hkf.s(R2, r3);
-                zsfVar2.V(R2, 59);
             } else {
-                taskCompletionSource.setResult(Boolean.TRUE);
+                J((i8 - i5) - i3);
+                throw zy5.e();
             }
+        } else {
+            throw zy5.d();
+        }
+    }
+
+    public final boolean K(int i) {
+        FileInputStream fileInputStream = this.c;
+        int i2 = this.g;
+        int i3 = i2 + i;
+        int i4 = this.e;
+        if (i3 > i4) {
+            int i5 = this.i;
+            if (i <= (Integer.MAX_VALUE - i5) - i2 && i5 + i2 + i <= this.j) {
+                byte[] bArr = this.d;
+                if (i2 > 0) {
+                    if (i4 > i2) {
+                        System.arraycopy(bArr, i2, bArr, 0, i4 - i2);
+                    }
+                    i5 = this.i + i2;
+                    this.i = i5;
+                    i4 = this.e - i2;
+                    this.e = i4;
+                    this.g = 0;
+                }
+                try {
+                    int read = fileInputStream.read(bArr, i4, Math.min(bArr.length - i4, (Integer.MAX_VALUE - i5) - i4));
+                    if (read != 0 && read >= -1 && read <= bArr.length) {
+                        if (read > 0) {
+                            this.e += read;
+                            H();
+                            if (this.e >= i) {
+                                return true;
+                            }
+                            return K(i);
+                        }
+                    } else {
+                        throw new IllegalStateException(fileInputStream.getClass() + "#read(byte[]) returned invalid result: " + read + "\nThe InputStream implementation is buggy.");
+                    }
+                } catch (zy5 e) {
+                    e.a = true;
+                    throw e;
+                }
+            }
+            return false;
+        }
+        cub.b(ho4.n(i, "refillBuffer() called when ", " bytes were already available in buffer"));
+        return false;
+    }
+
+    @Override
+    public final void a(int i) {
+        if (this.h == i) {
+            return;
+        }
+        throw new IOException("Protocol message end-group tag did not match expected tag.");
+    }
+
+    @Override
+    public final int b() {
+        return this.i + this.g;
+    }
+
+    @Override
+    public final boolean c() {
+        if (this.g == this.e && !K(1)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(int i) {
+        this.j = i;
+        H();
+    }
+
+    @Override
+    public final int e(int i) {
+        if (i >= 0) {
+            int i2 = this.i + this.g + i;
+            if (i2 >= 0) {
+                int i3 = this.j;
+                if (i2 <= i3) {
+                    this.j = i2;
+                    H();
+                    return i3;
+                }
+                throw zy5.e();
+            }
+            throw new IOException("Failed to parse the message.");
+        }
+        throw zy5.d();
+    }
+
+    @Override
+    public final boolean f() {
+        if (F() != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final w61 g() {
+        int E = E();
+        int i = this.e;
+        int i2 = this.g;
+        int i3 = i - i2;
+        byte[] bArr = this.d;
+        if (E <= i3 && E > 0) {
+            w61 j = w61.j(i2, E, bArr);
+            this.g += E;
+            return j;
+        } else if (E == 0) {
+            return w61.c;
+        } else {
+            if (E >= 0) {
+                byte[] A = A(E);
+                if (A != null) {
+                    return w61.j(0, A.length, A);
+                }
+                int i4 = this.g;
+                int i5 = this.e;
+                int i6 = i5 - i4;
+                this.i += i5;
+                this.g = 0;
+                this.e = 0;
+                ArrayList B = B(E - i6);
+                byte[] bArr2 = new byte[E];
+                System.arraycopy(bArr, i4, bArr2, 0, i6);
+                int size = B.size();
+                int i7 = 0;
+                while (i7 < size) {
+                    Object obj = B.get(i7);
+                    i7++;
+                    byte[] bArr3 = (byte[]) obj;
+                    System.arraycopy(bArr3, 0, bArr2, i6, bArr3.length);
+                    i6 += bArr3.length;
+                }
+                w61 w61Var = w61.c;
+                return new w61(bArr2);
+            }
+            throw zy5.d();
         }
     }
 
     @Override
-    public final boolean A(bf2 bf2Var, TLRPC.TodoItem todoItem) {
-        return false;
+    public final double h() {
+        return Double.longBitsToDouble(D());
     }
 
     @Override
-    public final void C0(a41 a41Var, k31 k31Var, l31 l31Var, fx fxVar) {
-        j7b j7bVar = new j7b(a41Var, a41.IN_OUT_OFFSET_Y, a41Var.getHeight());
-        j7bVar.m.a(0.8f);
-        j7bVar.m.b(400.0f);
-        j7bVar.a(new ey0(l31Var, (byte) 2));
-        j7bVar.b(new x31(fxVar, a41Var, (byte) 0));
-        j7bVar.h();
-        k31Var.run();
+    public final int i() {
+        return E();
     }
 
     @Override
-    public final boolean H0(bf2 bf2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
+    public final int j() {
+        return C();
     }
 
     @Override
-    public final qt8 H1() {
-        return null;
+    public final long k() {
+        return D();
     }
 
     @Override
-    public final boolean I() {
-        return false;
+    public final float l() {
+        return Float.intBitsToFloat(C());
     }
 
     @Override
-    public final boolean K() {
-        return false;
+    public final int m() {
+        return E();
     }
 
     @Override
-    public final boolean K1(long j) {
-        return false;
+    public final long n() {
+        return F();
     }
 
     @Override
-    public final boolean O1(ug7 ug7Var) {
+    public final int o() {
+        return C();
+    }
+
+    @Override
+    public final long p() {
+        return D();
+    }
+
+    @Override
+    public final int q() {
+        int E = E();
+        return (E >>> 1) ^ (-(E & 1));
+    }
+
+    @Override
+    public final long r() {
+        long F = F();
+        return (F >>> 1) ^ (-(F & 1));
+    }
+
+    @Override
+    public final String s() {
+        int E = E();
+        byte[] bArr = this.d;
+        if (E > 0) {
+            int i = this.e;
+            int i2 = this.g;
+            if (E <= i - i2) {
+                String str = new String(bArr, i2, E, my5.a);
+                this.g += E;
+                return str;
+            }
+        }
+        if (E == 0) {
+            return "";
+        }
+        if (E >= 0) {
+            if (E <= this.e) {
+                I(E);
+                String str2 = new String(bArr, this.g, E, my5.a);
+                this.g += E;
+                return str2;
+            }
+            return new String(z(E), my5.a);
+        }
+        throw zy5.d();
+    }
+
+    @Override
+    public final String t() {
+        int E = E();
+        int i = this.g;
+        int i2 = this.e;
+        int i3 = i2 - i;
+        byte[] bArr = this.d;
+        if (E <= i3 && E > 0) {
+            this.g = i + E;
+        } else if (E == 0) {
+            return "";
+        } else {
+            if (E >= 0) {
+                i = 0;
+                if (E <= i2) {
+                    I(E);
+                    this.g = E;
+                } else {
+                    bArr = z(E);
+                }
+            } else {
+                throw zy5.d();
+            }
+        }
+        return rpc.a.a(i, E, bArr);
+    }
+
+    @Override
+    public final int u() {
+        if (c()) {
+            this.h = 0;
+            return 0;
+        }
+        int E = E();
+        this.h = E;
+        if ((E >>> 3) != 0) {
+            return E;
+        }
+        throw new IOException("Protocol message contained an invalid tag (zero).");
+    }
+
+    @Override
+    public final int v() {
+        return E();
+    }
+
+    @Override
+    public final long w() {
+        return F();
+    }
+
+    @Override
+    public final boolean x(int i) {
+        int i2 = i & 7;
+        int i3 = 0;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        if (i2 == 4) {
+                            return false;
+                        }
+                        if (i2 == 5) {
+                            J(4);
+                            return true;
+                        }
+                        throw zy5.b();
+                    }
+                    y();
+                    a(((i >>> 3) << 3) | 4);
+                    return true;
+                }
+                J(E());
+                return true;
+            }
+            J(8);
+            return true;
+        }
+        int i4 = this.e - this.g;
+        byte[] bArr = this.d;
+        if (i4 >= 10) {
+            while (i3 < 10) {
+                int i5 = this.g;
+                this.g = i5 + 1;
+                if (bArr[i5] < 0) {
+                    i3++;
+                }
+            }
+            throw zy5.c();
+        }
+        while (i3 < 10) {
+            if (this.g == this.e) {
+                I(1);
+            }
+            int i6 = this.g;
+            this.g = i6 + 1;
+            if (bArr[i6] < 0) {
+                i3++;
+            }
+        }
+        throw zy5.c();
         return true;
     }
 
-    @Override
-    public final int P() {
-        return 0;
-    }
-
-    @Override
-    public final String P0(bf2 bf2Var) {
-        return null;
-    }
-
-    @Override
-    public final int R(bf2 bf2Var) {
-        return 0;
-    }
-
-    @Override
-    public final boolean R0(bf2 bf2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override
-    public final boolean R1(bf2 bf2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override
-    public final jx1 T() {
-        return null;
-    }
-
-    @Override
-    public final boolean U1(bf2 bf2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override
-    public final void a() {
-        synchronized (i3e.a) {
-            Object obj = i3e.b;
-            synchronized (obj) {
-                if (i3e.c) {
-                    return;
-                }
-                long b2 = i3e.b();
-                synchronized (obj) {
-                    SystemClock.elapsedRealtime();
-                    i3e.d = b2;
-                    i3e.c = true;
-                }
-            }
+    public final byte[] z(int i) {
+        byte[] A = A(i);
+        if (A != null) {
+            return A;
         }
-    }
-
-    @Override
-    public final CharacterStyle a0(bf2 bf2Var) {
-        return null;
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        return (byte[]) obj;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean b2(int i) {
-        return false;
-    }
-
-    @Override
-    public final Object c() {
-        return e;
-    }
-
-    @Override
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override
-    public final boolean c2(bf2 bf2Var, ug7 ug7Var) {
-        return false;
-    }
-
-    @Override
-    public final Exception d(Status status) {
-        return nce.a(status);
-    }
-
-    @Override
-    public final void e(Object obj, mrc mrcVar) {
-        byte[] bytes = j86.d.b(qqa.Companion.serializer(), (qqa) obj).getBytes(sm1.a);
-        bytes.getClass();
-        mrcVar.a.write(bytes);
-    }
-
-    @Override
-    public final l4c e2() {
-        return null;
-    }
-
-    @Override
-    public final Object f(FileInputStream fileInputStream) {
-        try {
-            j86 j86Var = j86.d;
-            String str = new String(wge.b(fileInputStream), sm1.a);
-            e4g e4gVar = j86Var.b;
-            return (qqa) j86Var.a(qqa.Companion.serializer(), str);
-        } catch (Exception e2) {
-            throw new IOException("Cannot parse session configs", e2);
+        int i2 = this.g;
+        int i3 = this.e;
+        int i4 = i3 - i2;
+        this.i += i3;
+        this.g = 0;
+        this.e = 0;
+        ArrayList B = B(i - i4);
+        byte[] bArr = new byte[i];
+        System.arraycopy(this.d, i2, bArr, 0, i4);
+        int size = B.size();
+        int i5 = 0;
+        while (i5 < size) {
+            Object obj = B.get(i5);
+            i5++;
+            byte[] bArr2 = (byte[]) obj;
+            System.arraycopy(bArr2, 0, bArr, i4, bArr2.length);
+            i4 += bArr2.length;
         }
-    }
-
-    @Override
-    public final void h(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2) {
-        shortBuffer2.put(shortBuffer);
-    }
-
-    @Override
-    public final boolean h1() {
-        return false;
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final boolean i1(ug7 ug7Var) {
-        return fr1.a(ug7Var);
-    }
-
-    @Override
-    public final void j(a41 a41Var, k31 k31Var, rt0 rt0Var, r72 r72Var) {
-        a41Var.setInOutOffset(a41Var.getMeasuredHeight());
-        r72Var.accept(Float.valueOf(a41Var.getTranslationY()));
-        j7b j7bVar = new j7b((Object) a41Var, a41.IN_OUT_OFFSET_Y, 0.0f);
-        j7bVar.m.a(0.8f);
-        j7bVar.m.b(400.0f);
-        j7bVar.a(new y31(a41Var, rt0Var, (byte) 0));
-        j7bVar.b(new x31(r72Var, a41Var, (byte) 1));
-        j7bVar.h();
-        k31Var.run();
-    }
-
-    @Override
-    public final boolean j0(bf2 bf2Var, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean j1(bf2 bf2Var, int i) {
-        return false;
-    }
-
-    @Override
-    public final boolean m0(bf2 bf2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override
-    public final h2d n(Class cls, b63 b63Var) {
-        b63Var.getClass();
-        return new sm6();
-    }
-
-    @Override
-    public final h2d q(xl2 xl2Var, b63 b63Var) {
-        return cyb.a(this, xl2Var, b63Var);
-    }
-
-    @Override
-    public final boolean q0(bf2 bf2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override
-    public final void s1(bf2 bf2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        l21.u(bf2Var.getContext(), str);
-    }
-
-    @Override
-    public final String t(long j) {
-        return null;
-    }
-
-    @Override
-    public final boolean u0(bf2 bf2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean u1() {
-        return false;
-    }
-
-    @Override
-    public final int v0() {
-        return 0;
-    }
-
-    @Override
-    public final Object x(pp2 pp2Var) {
-        switch (this.a) {
-            case 5:
-                return new bv7(pp2Var.H(av7.class));
-            default:
-                return new av7(pp2Var.e(kde.class));
-        }
-    }
-
-    @Override
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean z1(cn cnVar) {
-        return false;
-    }
-
-    @Override
-    public final void S0() {
-    }
-
-    @Override
-    public final void X1() {
-    }
-
-    @Override
-    public final void d2() {
-    }
-
-    @Override
-    public final void finish() {
-    }
-
-    @Override
-    public final void g() {
-    }
-
-    @Override
-    public final void k() {
-    }
-
-    @Override
-    public final void p0() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void y1() {
-    }
-
-    @Override
-    public final void D0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void E(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void E1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void G1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void L0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void M1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void Q(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void Q0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void S(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void T0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void U(ug7 ug7Var) {
-    }
-
-    @Override
-    public final void W0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void Y(int i) {
-    }
-
-    @Override
-    public final void Y0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void Y1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void d0(ug7 ug7Var) {
-    }
-
-    @Override
-    public final void e0(String str) {
-    }
-
-    @Override
-    public final void f2(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void g1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void h0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void l(float f2) {
-    }
-
-    @Override
-    public final void l1(rg7 rg7Var) {
-    }
-
-    @Override
-    public final void m(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void t1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void u(yk3 yk3Var) {
-    }
-
-    @Override
-    public final void z(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void B0(bf2 bf2Var, boolean z) {
-    }
-
-    @Override
-    public final void I0(bf2 bf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void J1(String str, String str2) {
-    }
-
-    @Override
-    public final void Q1(bf2 bf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override
-    public final void V(bf2 bf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override
-    public final void W(bf2 bf2Var, lb8 lb8Var) {
-    }
-
-    @Override
-    public final void f0(bf2 bf2Var, int i) {
-    }
-
-    @Override
-    public final void k0(bf2 bf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void k1(bf2 bf2Var, boolean z) {
-    }
-
-    @Override
-    public final void p1(bf2 bf2Var, int i) {
-    }
-
-    @Override
-    public final void t0(bf2 bf2Var, long j) {
-    }
-
-    @Override
-    public final void v1(bf2 bf2Var, hs0 hs0Var) {
-    }
-
-    @Override
-    public final void D(bf2 bf2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override
-    public final void D1(bf2 bf2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override
-    public final void J(bf2 bf2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override
-    public final void M0(bf2 bf2Var, float f2, float f3) {
-    }
-
-    @Override
-    public final void W1(bf2 bf2Var, float f2, float f3) {
-    }
-
-    @Override
-    public final void a2(bf2 bf2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void f1(bf2 bf2Var, float f2, float f3) {
-    }
-
-    @Override
-    public final void l0(bf2 bf2Var, int i, int i2) {
-    }
-
-    @Override
-    public final int o(int i, int i2, int i3) {
-        return i;
-    }
-
-    @Override
-    public final void q1(bf2 bf2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void v(bf2 bf2Var, float f2, float f3) {
-    }
-
-    @Override
-    public final void X(bf2 bf2Var, TLRPC.User user, float f2, float f3) {
-    }
-
-    @Override
-    public final void o0(bf2 bf2Var, float f2, float f3, boolean z) {
-    }
-
-    @Override
-    public final void p(bf2 bf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override
-    public final void y(bf2 bf2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override
-    public final void H(bf2 bf2Var, int i, float f2, float f3, boolean z) {
-    }
-
-    @Override
-    public final void U0(bf2 bf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
-    }
-
-    @Override
-    public final void a1(bf2 bf2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void P1(bf2 bf2Var, TLRPC.Chat chat, int i, float f2, float f3, boolean z) {
-    }
-
-    @Override
-    public final void r1(ug7 ug7Var, String str, String str2, String str3, String str4, int i, int i2) {
+        return bArr;
     }
 }

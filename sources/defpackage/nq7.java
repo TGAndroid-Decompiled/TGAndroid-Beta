@@ -1,64 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class nq7 implements Runnable {
-    public final byte a = 1;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final TLObject f;
+import androidx.datastore.core.NativeSharedCounter;
+public final class nq7 extends lsb implements ow4 {
+    public final byte a;
+    public final rq7 b;
 
-    public nq7(sr7 sr7Var, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
-        this.e = sr7Var;
-        this.b = j;
-        this.d = z;
-        this.f = inputPeer;
-        this.c = j2;
+    public nq7(rq7 rq7Var, nz2 nz2Var, byte b) {
+        super(2, nz2Var);
+        this.a = b;
+        this.b = rq7Var;
     }
 
     @Override
-    public final void run() {
-        TLRPC.PeerSettings peerSettings;
+    public final nz2 create(Object obj, nz2 nz2Var) {
         byte b = this.a;
-        TLObject tLObject = this.f;
-        Object obj = this.e;
+        rq7 rq7Var = this.b;
         switch (b) {
             case 0:
-                ((sr7) obj).getMessagesController().L3(this.b, this.d, (TLRPC.InputPeer) tLObject, this.c);
-                return;
+                return new nq7(rq7Var, nz2Var, (byte) 0);
             default:
-                afb afbVar = (afb) obj;
-                int i = afbVar.a;
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    long j = this.b;
-                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                    long j2 = this.c;
-                    if (i2 != 0) {
-                        afbVar.a0(-j, j2, this.d);
-                        return;
-                    }
-                    TLRPC.UserFull Y1 = ep7.s1(i).Y1(j2);
-                    if (Y1 != null && (peerSettings = Y1.settings) != null) {
-                        peerSettings.flags &= -16385;
-                        peerSettings.charge_paid_message_stars = 0L;
-                    }
-                    ep7.s1(i).c4.edit().putLong(ny6.l(j2, "dialog_bar_paying_"), 0L).apply();
-                    ep7.s1(i).i3(ep7.s1(i).X1(Long.valueOf(j2)), ep7.s1(i).M0(Long.valueOf(-j2)), true);
-                    gz2.r(i).D(true);
-                    v18.f(i).k(243, Long.valueOf(j2));
-                    return;
-                }
-                return;
+                return new nq7(rq7Var, nz2Var, (byte) 1);
         }
     }
 
-    public nq7(afb afbVar, TLObject tLObject, long j, long j2, boolean z) {
-        this.e = afbVar;
-        this.f = tLObject;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        i03 i03Var = (i03) obj;
+        nz2 nz2Var = (nz2) obj2;
+        switch (b) {
+            case 0:
+                return ((nq7) create(i03Var, nz2Var)).invokeSuspend(emcVar);
+            default:
+                return ((nq7) create(i03Var, nz2Var)).invokeSuspend(emcVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = iqa.b;
+        rq7 rq7Var = this.b;
+        icf.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((iqa) rq7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((iqa) rq7Var.i.getValue()).a));
+        }
     }
 }

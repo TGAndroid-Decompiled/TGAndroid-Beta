@@ -1,24 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class z84 extends yqc {
-    public static final int b = 0;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public interface z84 {
+    Map c(byte[] bArr);
 
-    static {
-        yqc.h(new yqc());
-    }
+    y84 f();
 
-    @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        a94 a94Var = (a94) view;
-        a94Var.n = (yvc) zqcVar.H;
-        a94Var.r = zqcVar;
-        a94Var.b(zqcVar.A, false);
-    }
+    uv4 i(byte[] bArr);
 
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new a94(context, f6cVar);
-    }
+    byte[] j();
+
+    void k(byte[] bArr, byte[] bArr2);
+
+    void l(byte[] bArr);
+
+    byte[] o(byte[] bArr, byte[] bArr2);
+
+    void p(d65 d65Var);
+
+    void release();
+
+    void t(byte[] bArr);
+
+    x84 u(byte[] bArr, List list, int i, HashMap hashMap);
+
+    int w();
+
+    void x(byte[] bArr, vq8 vq8Var);
+
+    boolean z(String str, byte[] bArr);
 }

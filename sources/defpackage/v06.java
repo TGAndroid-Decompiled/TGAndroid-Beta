@@ -1,23 +1,69 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class v06 {
-    public long a;
-    public float b;
-    public float c;
-    public boolean d;
-    public float e;
-    public final RectF f = new RectF();
-    public int g;
-    public final Paint h;
-    public final int i;
+import android.view.View;
+public final class v06 implements View.OnClickListener {
+    public final byte a;
+    public final g16 b;
+    public final Runnable c;
 
-    public v06(int i) {
-        this.i = i;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public v06(g16 g16Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = g16Var;
+        this.c = runnable;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        g16 g16Var = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                if (g16Var.Q) {
+                    g16Var.v();
+                    return;
+                }
+                return;
+            case 1:
+                g16Var.v();
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    int i = -g16Var.R;
+                    g16Var.R = i;
+                    bm.E3(i, view, null);
+                    cy0.APP_ERROR.a();
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                runnable.run();
+                if (g16Var.Q) {
+                    g16Var.v();
+                    return;
+                }
+                return;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (g16Var.Q) {
+                    g16Var.v();
+                    return;
+                }
+                return;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (g16Var.Q) {
+                    g16Var.v();
+                    return;
+                }
+                return;
+        }
     }
 }

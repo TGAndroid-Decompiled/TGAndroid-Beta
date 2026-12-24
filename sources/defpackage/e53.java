@@ -1,176 +1,106 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class e53 extends k01 {
-    public final t76 R1;
-    public final ArrayList S1;
-    public final boolean T1;
-    public final boolean U1;
-    public final boolean V1;
-    public boolean W1;
-    public TLRPC.Peer X1;
-    public TLRPC.InputPeer Y1;
-    public final e Z1;
-    public final long a2;
+import android.content.pm.PackageManager;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.LinkedHashMap;
+import java.util.concurrent.Executor;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class e53 extends g53 {
+    public final Context e;
+    public w43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final f43 i;
 
-    public e53(e eVar, ArrayList arrayList, long j, t76 t76Var) {
-        super(eVar, false);
+    public e53(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new f43(this, new Handler(Looper.getMainLooper()), (byte) 1);
+    }
+
+    public final defpackage.yz4 d(defpackage.dwa r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e53.d(dwa):yz4");
+    }
+
+    public final w43 e() {
+        w43 w43Var = this.f;
+        if (w43Var != null) {
+            return w43Var;
+        }
+        ry5.e("callback");
+        throw null;
+    }
+
+    public final Executor f() {
+        Executor executor = this.g;
+        if (executor != null) {
+            return executor;
+        }
+        ry5.e("executor");
+        throw null;
+    }
+
+    public final void g(xz4 xz4Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var) {
         boolean z;
-        String a0;
-        boolean z2;
-        String a02;
-        TLRPC.Chat M0 = ep7.s1(this.a).M0(Long.valueOf(-j));
-        this.Z1 = eVar;
-        this.a2 = j;
-        this.t1 = 0.26f;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        this.S1 = arrayList2;
-        this.R1 = t76Var;
-        boolean W = dg2.W(M0);
-        this.V1 = W;
-        this.X1 = (TLRPC.Peer) arrayList2.get(0);
-        if (arrayList2.size() > 1) {
-            z = true;
+        xz4Var.getClass();
+        w43Var.getClass();
+        executor.getClass();
+        this.h = cancellationSignal;
+        this.f = w43Var;
+        this.g = executor;
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (t53.a(cancellationSignal)) {
+            return;
+        }
+        Context context = this.e;
+        context.getClass();
+        qi0 qi0Var = new qi0(false);
+        ni0 ni0Var = new ni0(false, null, null, true, null, null, false);
+        pi0 pi0Var = new pi0(false, null, null);
+        oi0 oi0Var = new oi0(null, false);
+        PackageManager packageManager = context.getPackageManager();
+        packageManager.getClass();
+        long j = packageManager.getPackageInfo("com.google.android.gms", 0).versionCode;
+        pi0 pi0Var2 = pi0Var;
+        oi0 oi0Var2 = oi0Var;
+        boolean z2 = false;
+        for (z43 z43Var : xz4Var.a) {
+            if ((z43Var instanceof c05) && !z2) {
+                if (j >= 231815000) {
+                    LinkedHashMap linkedHashMap = w89.a;
+                    oi0Var2 = new oi0(((c05) z43Var).e, true);
+                } else {
+                    LinkedHashMap linkedHashMap2 = w89.a;
+                    JSONObject jSONObject = new JSONObject(((c05) z43Var).e);
+                    String optString = jSONObject.optString("rpId", "");
+                    optString.getClass();
+                    if (optString.length() != 0) {
+                        pi0Var2 = new pi0(true, obf.a(jSONObject), optString);
+                    } else {
+                        throw new JSONException("GetPublicKeyCredentialOption - rpId not specified in the request or is unexpectedly empty");
+                    }
+                }
+                z2 = true;
+            }
+        }
+        if (j > 241217000) {
+            z = xz4Var.b;
         } else {
             z = false;
         }
-        this.T1 = z;
-        this.U1 = dg2.w(14, M0);
-        Context context = this.b.getContext();
-        this.b.addView(new wb((byte) 10, context, this), zdf.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(cm.o());
-        if (W) {
-            a0 = on6.a0(null, null, 2131742973, new Object[0]);
-        } else {
-            a0 = on6.a0(null, null, 2131742842, new Object[0]);
-        }
-        textView.setText(a0);
-        m7c.X(textView, j6c.Bi, null);
-        int M = cm.M(8.0f);
-        int i = j6c.xi;
-        int v0 = j6c.v0(null, i, false);
-        int i2 = j6c.X5;
-        int o = lq2.o(j6c.v0(null, i2, false), 120);
-        w2a g0 = j6c.g0(M, M, M, M, v0, o, o);
-        i7c M2 = m7c.M(i);
-        i7c g = m7c.g(i2, 120);
-        textView.setBackground(g0);
-        m7c.j(textView, g0, M2, g, null);
-        this.b.addView(textView, zdf.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(17);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(cm.o());
-        if (W) {
-            z2 = false;
-            a02 = on6.a0(null, null, 2131742980, new Object[0]);
-        } else {
-            z2 = false;
-            a02 = on6.a0(null, null, 2131742859, new Object[0]);
-        }
-        textView2.setText(a02);
-        textView2.setLetterSpacing(0.025f);
-        m7c.X(textView2, i, null);
-        int M3 = cm.M(8.0f);
-        int o2 = lq2.o(j6c.v0(null, i, z2), 120);
-        w2a g02 = j6c.g0(M3, M3, M3, M3, 0, o2, o2);
-        i7c g2 = m7c.g(i, 120);
-        textView2.setBackground(g02);
-        m7c.j(textView2, g02, null, g2, null);
-        this.b.addView(textView2, zdf.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
-        textView.setOnClickListener(new View.OnClickListener(this) {
-            public final e53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                e53 e53Var = this.b;
-                switch (b) {
-                    case 0:
-                        e53Var.Y1 = ep7.s1(e53Var.a).j1(ug7.C1(e53Var.X1));
-                        e53Var.dismiss();
-                        return;
-                    default:
-                        e53Var.Y1 = ep7.s1(e53Var.a).j1(ug7.C1(e53Var.X1));
-                        e53Var.W1 = true;
-                        e53Var.dismiss();
-                        return;
-                }
-            }
-        });
-        textView2.setOnClickListener(new View.OnClickListener(this) {
-            public final e53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                e53 e53Var = this.b;
-                switch (b) {
-                    case 0:
-                        e53Var.Y1 = ep7.s1(e53Var.a).j1(ug7.C1(e53Var.X1));
-                        e53Var.dismiss();
-                        return;
-                    default:
-                        e53Var.Y1 = ep7.s1(e53Var.a).j1(ug7.C1(e53Var.X1));
-                        e53Var.W1 = true;
-                        e53Var.dismiss();
-                        return;
-                }
-            }
-        });
-        bn9 bn9Var = this.m1;
-        int i3 = this.v0;
-        bn9Var.setPadding(i3, 0, i3, cm.M(120.0f));
-        this.m1.setOnItemClickListener(new t(this, (byte) 18));
-        D();
-        R0();
-    }
-
-    @Override
-    public final an9 B0(bn9 bn9Var) {
-        return new d53(this);
-    }
-
-    @Override
-    public final void C() {
-        super.C();
-        TLRPC.InputPeer inputPeer = this.Y1;
-        if (inputPeer != null) {
-            boolean z = true;
-            if (this.S1.size() <= 1) {
-                z = false;
-            }
-            this.R1.a(inputPeer, z, this.W1, false);
-        }
-    }
-
-    @Override
-    public final CharSequence E0() {
-        if (this.V1) {
-            return on6.M0(2131744427, null);
-        }
-        return on6.M0(2131744424, null);
+        umd a = e4f.a(context);
+        new ni0(false, null, null, true, null, null, false);
+        ri0 ri0Var = new ri0(qi0Var, ni0Var, a.l, false, 0, pi0Var2, oi0Var2, z);
+        kwb b = lwb.b();
+        b.c = new vb4[]{new vb4("auth_api_credentials_begin_sign_in", 8L)};
+        b.a = new k59(a, ri0Var);
+        b.b = false;
+        b.d = (char) 1553;
+        a.e(0, b.a()).addOnSuccessListener(new uv2(new c53(cancellationSignal, this, (byte) 0), (byte) 8)).addOnFailureListener(new g92(this, cancellationSignal, (byte) 13));
     }
 }

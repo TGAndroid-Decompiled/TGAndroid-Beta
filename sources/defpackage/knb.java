@@ -1,142 +1,108 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class knb {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public boolean i;
-    public final vnb j;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import java.util.Arrays;
+public final class knb extends FrameLayout {
+    public final Rect a;
+    public final Rect b;
+    public RenderNode c;
+    public final xnb d;
 
-    public knb(int i, long j, vnb vnbVar) {
+    public knb(xnb xnbVar, Activity activity) {
+        super(activity);
+        this.d = xnbVar;
+        this.a = new Rect();
+        this.b = new Rect();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
         boolean z;
-        this.j = vnbVar;
-        this.a = i;
-        this.b = j;
-        if (j == ztc.h(i).e()) {
+        RecordingCanvas recordingCanvas;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 31 && canvas.isHardwareAccelerated() && !bm.n0) {
+            RenderNode renderNode = this.c;
+            if (renderNode == null) {
+                renderNode = new RenderNode("StoryRecorder.PreviewView");
+                this.c = renderNode;
+            }
+            renderNode.setPosition(0, 0, getWidth(), getHeight());
+            recordingCanvas = this.c.beginRecording();
             z = true;
         } else {
             z = false;
+            recordingCanvas = canvas;
         }
-        this.c = z;
-        d();
+        super.dispatchDraw(recordingCanvas);
+        if (z && i >= 31) {
+            this.c.endRecording();
+            an0 an0Var = this.d.s0;
+            if (an0Var != null) {
+                an0Var.g(this, this.c);
+            }
+            canvas.drawRenderNode(this.c);
+        }
     }
 
-    public final boolean a() {
-        if ((this.c || this.j.h(this.b)) && this.f && this.h.size() < ep7.s1(this.a).q4.D.f()) {
+    @Override
+    public final void invalidate() {
+        ValueAnimator valueAnimator = this.d.F;
+        if (valueAnimator != null && valueAnimator.isRunning()) {
+            return;
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (Build.VERSION.SDK_INT >= 29) {
+            int i5 = i3 - i;
+            int i6 = i4 - i2;
+            int M = bm.M(40.0f);
+            Rect rect = this.a;
+            rect.set(0, i6 - bm.M(120.0f), M, i6);
+            Rect rect2 = this.b;
+            rect2.set(i5 - bm.M(40.0f), i6 - bm.M(120.0f), i5, i6);
+            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        xnb xnbVar = this.d;
+        bj8 bj8Var = xnbVar.G1;
+        if (bj8Var != null) {
+            yg9 yg9Var = bj8Var.e;
+            yg9Var.a = 0.0f;
+            yg9Var.b = 0.0f;
+            yg9Var.c = bj8Var.getMeasuredWidth();
+            yg9Var.d = xnbVar.G1.getMeasuredHeight();
+        }
+        zi8 zi8Var = xnbVar.F1;
+        if (zi8Var != null) {
+            jya jyaVar = zi8Var.d;
+            jyaVar.a = zi8Var.getMeasuredWidth();
+            jyaVar.b = xnbVar.F1.getMeasuredHeight();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        unb unbVar = this.d.w2;
+        if (unbVar != null) {
+            unbVar.h(motionEvent);
             return true;
         }
-        return false;
-    }
-
-    public final pnb b(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 < arrayList.size()) {
-                pnb pnbVar = (pnb) arrayList.get(i2);
-                if (i == pnbVar.a) {
-                    return pnbVar;
-                }
-                i2++;
-            } else {
-                return null;
-            }
-        }
-    }
-
-    public final int c(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 < arrayList.size()) {
-                if (i == ((pnb) arrayList.get(i2)).a) {
-                    return i2;
-                }
-                i2++;
-            } else {
-                return -1;
-            }
-        }
-    }
-
-    public final void d() {
-        if (!this.e && !this.f) {
-            this.e = true;
-            boolean z = this.d;
-            long j = this.b;
-            int i = this.a;
-            if (!z) {
-                sr7 a0 = sr7.a0(i);
-                a0.a.b(new xn6(a0, j, new l59(this, (byte) 1), (byte) 17));
-                return;
-            }
-            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
-            tL_getAlbums.peer = ep7.s1(i).j1(j);
-            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new u2a(this, (byte) 12));
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList2 = this.h;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            pnb pnbVar = (pnb) obj;
-            hashMap.put(Integer.valueOf(pnbVar.a), pnbVar);
-        }
-        ArrayList arrayList3 = new ArrayList();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj2;
-            num.intValue();
-            pnb pnbVar2 = (pnb) hashMap.get(num);
-            if (pnbVar2 != null) {
-                arrayList3.add(pnbVar2);
-            }
-        }
-        arrayList2.clear();
-        arrayList2.addAll(arrayList3);
-    }
-
-    public final void f() {
-        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
-        int i = this.a;
-        tL_reorderAlbums.peer = ep7.s1(i).j1(this.b);
-        tL_reorderAlbums.order = new ArrayList<>();
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            tL_reorderAlbums.order.add(Integer.valueOf(((pnb) obj).a));
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
-    }
-
-    public final void g(boolean z) {
-        int i = this.a;
-        sr7 a0 = sr7.a0(i);
-        iu3 iu3Var = a0.a;
-        long j = this.b;
-        iu3Var.b(new ar7(a0, j, this.h, (byte) 2));
-        if (z) {
-            v18.f(i).k(v18.m3, Long.valueOf(j), this);
-        }
+        return super.onTouchEvent(motionEvent);
     }
 }

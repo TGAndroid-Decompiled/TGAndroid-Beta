@@ -1,19 +1,19 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
 public abstract class clf {
-    public final es7 a(gs7 gs7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = gs7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
+    public static zhf a;
+
+    public static synchronized hkf a(mjf mjfVar) {
+        hkf hkfVar;
+        synchronized (clf.class) {
+            zhf zhfVar = a;
+            if (zhfVar == null) {
+                zhfVar = new zhf((byte) 1);
+                a = zhfVar;
+            }
+            hkfVar = (hkf) zhfVar.c(mjfVar);
         }
-        nif.f(z);
-        return b(gs7Var, byteBuffer);
+        return hkfVar;
     }
 
-    public abstract es7 b(gs7 gs7Var, ByteBuffer byteBuffer);
+    public abstract void b(Exception exc);
 }

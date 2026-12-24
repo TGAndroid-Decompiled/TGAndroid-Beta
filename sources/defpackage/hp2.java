@@ -1,227 +1,69 @@
 package defpackage;
+public final class hp2 implements ow4 {
+    public final byte a;
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Set;
-public abstract class hp2 extends np2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, xz4 xz4Var) {
-        iterable.getClass();
-        sb.append(charSequence2);
-        int i = 0;
-        for (Object obj : iterable) {
-            i++;
-            if (i > 1) {
-                sb.append(charSequence);
-            }
-            dvb.a(sb, obj, xz4Var);
-        }
-        sb.append(charSequence3);
+    public hp2(byte b) {
+        this.a = b;
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, xz4 xz4Var, int i) {
-        String str4;
-        String str5;
-        if ((i & 1) != 0) {
-            str = ", ";
-        }
-        String str6 = str;
-        if ((i & 2) != 0) {
-            str4 = "";
-        } else {
-            str4 = str2;
-        }
-        if ((i & 4) != 0) {
-            str5 = "";
-        } else {
-            str5 = str3;
-        }
-        if ((i & 32) != 0) {
-            xz4Var = null;
-        }
-        iterable.getClass();
-        StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str6, str4, str5, "...", xz4Var);
-        return sb.toString();
-    }
-
-    public static List g(Iterable iterable, int i) {
-        Object next;
-        iterable.getClass();
-        if (i >= 0) {
-            r84 r84Var = r84.a;
-            if (i == 0) {
-                return r84Var;
-            }
-            if (iterable instanceof Collection) {
-                if (i >= ((Collection) iterable).size()) {
-                    return k(iterable);
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        ip2 ip2Var;
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                yz2 yz2Var = (yz2) obj2;
+                str.getClass();
+                yz2Var.getClass();
+                if (str.length() == 0) {
+                    return yz2Var.toString();
                 }
-                if (i == 1) {
-                    if (iterable instanceof List) {
-                        List list = (List) iterable;
-                        if (!list.isEmpty()) {
-                            next = list.get(0);
-                        } else {
-                            throw new NoSuchElementException("List is empty.");
-                        }
+                return str + ", " + yz2Var;
+            case 1:
+                a03 a03Var = (a03) obj;
+                yz2 yz2Var2 = (yz2) obj2;
+                a03Var.getClass();
+                yz2Var2.getClass();
+                a03 minusKey = a03Var.minusKey(yz2Var2.getKey());
+                t54 t54Var = t54.a;
+                if (minusKey != t54Var) {
+                    bm2 bm2Var = bm2.b;
+                    d03 d03Var = (d03) minusKey.get(bm2Var);
+                    if (d03Var == null) {
+                        ip2Var = new ip2(yz2Var2, minusKey);
                     } else {
-                        Iterator it = iterable.iterator();
-                        if (it.hasNext()) {
-                            next = it.next();
-                        } else {
-                            throw new NoSuchElementException("Collection is empty.");
+                        a03 minusKey2 = minusKey.minusKey(bm2Var);
+                        if (minusKey2 == t54Var) {
+                            return new ip2(d03Var, yz2Var2);
                         }
+                        ip2Var = new ip2(d03Var, new ip2(yz2Var2, minusKey2));
                     }
-                    return ip2.a(next);
+                    return ip2Var;
                 }
-            }
-            ArrayList arrayList = new ArrayList(i);
-            int i2 = 0;
-            for (Object obj : iterable) {
-                arrayList.add(obj);
-                i2++;
-                if (i2 == i) {
-                    break;
+                return yz2Var2;
+            case 2:
+                yz2 yz2Var3 = (yz2) obj2;
+                return Boolean.valueOf(((Boolean) obj).booleanValue());
+            case 3:
+                return ((a03) obj).plus((yz2) obj2);
+            case 4:
+                return ((a03) obj).plus((yz2) obj2);
+            case 5:
+                yz2 yz2Var4 = (yz2) obj2;
+                return Integer.valueOf(((Integer) obj).intValue() + 1);
+            case 6:
+                yz2 yz2Var5 = (yz2) obj2;
+                return obj;
+            case 7:
+                if (obj == null) {
+                    yz2 yz2Var6 = (yz2) obj2;
+                    return null;
                 }
-            }
-            int size = arrayList.size();
-            if (size != 0) {
-                if (size != 1) {
-                    return arrayList;
-                }
-                return ip2.a(arrayList.get(0));
-            }
-            return r84Var;
+                gic.e();
+                return null;
+            default:
+                yz2 yz2Var7 = (yz2) obj2;
+                return (a4c) obj;
         }
-        ffa.l(nk4.p(i, "Requested element count ", " is less than zero."));
-        return null;
-    }
-
-    public static byte[] h(ArrayList arrayList) {
-        byte[] bArr = new byte[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            bArr[i] = ((Number) obj).byteValue();
-            i++;
-        }
-        return bArr;
-    }
-
-    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
-        iterable.getClass();
-        for (Object obj : iterable) {
-            abstractCollection.add(obj);
-        }
-    }
-
-    public static int[] j(ArrayList arrayList) {
-        int[] iArr = new int[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            iArr[i] = ((Number) obj).intValue();
-            i++;
-        }
-        return iArr;
-    }
-
-    public static List k(Iterable iterable) {
-        ArrayList arrayList;
-        Object next;
-        iterable.getClass();
-        boolean z = iterable instanceof Collection;
-        r84 r84Var = r84.a;
-        if (z) {
-            Collection collection = (Collection) iterable;
-            int size = collection.size();
-            if (size != 0) {
-                if (size != 1) {
-                    return new ArrayList(collection);
-                }
-                if (iterable instanceof List) {
-                    next = ((List) iterable).get(0);
-                } else {
-                    next = collection.iterator().next();
-                }
-                return ip2.a(next);
-            }
-            return r84Var;
-        }
-        if (z) {
-            arrayList = new ArrayList((Collection) iterable);
-        } else {
-            arrayList = new ArrayList();
-            i(iterable, arrayList);
-        }
-        int size2 = arrayList.size();
-        if (size2 != 0) {
-            if (size2 != 1) {
-                return arrayList;
-            }
-            return ip2.a(arrayList.get(0));
-        }
-        return r84Var;
-    }
-
-    public static long[] l(Collection collection) {
-        collection.getClass();
-        long[] jArr = new long[collection.size()];
-        Iterator it = collection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            jArr[i] = ((Number) it.next()).longValue();
-            i++;
-        }
-        return jArr;
-    }
-
-    public static Set m(Iterable iterable) {
-        Object next;
-        iterable.getClass();
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            int size = collection.size();
-            if (size != 0) {
-                if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(kx6.b(collection.size()));
-                    i(iterable, linkedHashSet);
-                    return linkedHashSet;
-                }
-                if (iterable instanceof List) {
-                    next = ((List) iterable).get(0);
-                } else {
-                    next = collection.iterator().next();
-                }
-                Set singleton = Collections.singleton(next);
-                singleton.getClass();
-                return singleton;
-            }
-        } else {
-            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
-            i(iterable, linkedHashSet2);
-            int size2 = linkedHashSet2.size();
-            if (size2 != 0) {
-                if (size2 != 1) {
-                    return linkedHashSet2;
-                }
-                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
-                singleton2.getClass();
-                return singleton2;
-            }
-        }
-        return u84.a;
     }
 }

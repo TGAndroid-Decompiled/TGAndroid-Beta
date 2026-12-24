@@ -1,51 +1,33 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 public final class zk4 implements Runnable {
     public final byte a;
-    public final dl4 b;
+    public final FiltersSetupActivity b;
 
-    public zk4(dl4 dl4Var, byte b) {
+    public zk4(FiltersSetupActivity filtersSetupActivity, byte b) {
         this.a = b;
-        this.b = dl4Var;
+        this.b = filtersSetupActivity;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = 0;
-        int i2 = 1;
-        dl4 dl4Var = this.b;
+        FiltersSetupActivity filtersSetupActivity = this.b;
         switch (b) {
             case 0:
-                dl4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
-                dl4Var.i = a.p();
-                if (g31.a) {
-                    pj4.b("start upload on slow network = " + dl4Var.i);
-                }
-                if (!dl4Var.i) {
-                    i2 = 8;
-                }
-                while (i < i2) {
-                    dl4Var.d();
-                    i++;
-                }
-                dl4Var.e();
+                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 return;
             case 1:
-                SparseIntArray sparseIntArray = dl4Var.p;
-                while (i < sparseIntArray.size()) {
-                    ConnectionsManager.getInstance(dl4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
-                    i++;
-                }
+                filtersSetupActivity.a.k1(new dx3(filtersSetupActivity, (byte) 21));
                 return;
             case 2:
-                dl4Var.q.clear();
+                filtersSetupActivity.showDialog(new lv8((e) filtersSetupActivity, 9, true));
                 return;
             default:
-                dl4Var.e();
+                filtersSetupActivity.getMessagesController().m3(true, null);
                 return;
         }
     }

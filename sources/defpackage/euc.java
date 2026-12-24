@@ -1,57 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class euc extends yqc {
-    public static final int b = 0;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
+import java.util.ArrayList;
+public final class euc extends AsyncTask {
+    public int a = 0;
+    public final Paint b = new Paint(3);
+    public final huc c;
 
-    static {
-        yqc.h(new yqc());
+    public euc(huc hucVar) {
+        this.c = hucVar;
     }
 
     @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        float f;
-        fuc fucVar = (fuc) view;
-        int i = zqcVar.k;
-        CharSequence charSequence = zqcVar.m;
-        CharSequence charSequence2 = zqcVar.n;
-        boolean z2 = zqcVar.r;
-        boolean z3 = zqcVar.s;
-        int i2 = zqcVar.A;
-        TextView textView = fucVar.e;
-        fucVar.h = z2;
-        fucVar.n = z3;
-        fucVar.b.setImageResource(i);
-        ImageView imageView = fucVar.f;
-        int i3 = 8;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        huc hucVar = this.c;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = hucVar.Q.getFrameAtTime(hucVar.U * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime != null) {
+                        Bitmap createBitmap = Bitmap.createBitmap(hucVar.V, hucVar.W, frameAtTime.getConfig());
+                        Canvas canvas = new Canvas(createBitmap);
+                        float max = Math.max(hucVar.V / frameAtTime.getWidth(), hucVar.W / frameAtTime.getHeight());
+                        int width = (int) (frameAtTime.getWidth() * max);
+                        int height = (int) (frameAtTime.getHeight() * max);
+                        Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
+                        int i = hucVar.V;
+                        int i2 = hucVar.W;
+                        canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
+                        frameAtTime.recycle();
+                        return createBitmap;
+                    }
+                    return frameAtTime;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                zf4.g(e, true);
+                return bitmap;
+            }
         }
-        fucVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        if (!TextUtils.isEmpty(charSequence2)) {
-            i3 = 0;
-        }
-        textView.setVisibility(i3);
-        if (TextUtils.isEmpty(charSequence2)) {
-            f = 15.0f;
-        } else {
-            f = 10.0f;
-        }
-        int M = cm.M(f);
-        fucVar.c.setPadding(0, M, 0, M);
-        fucVar.updateColors();
+        return null;
     }
 
     @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new fuc(context, f6cVar);
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (!isCancelled()) {
+            huc hucVar = this.c;
+            ArrayList arrayList = hucVar.S;
+            ?? obj2 = new Object();
+            obj2.a = bitmap;
+            arrayList.add(obj2);
+            hucVar.invalidate();
+            int i = this.a;
+            if (i < hucVar.a0) {
+                hucVar.i(i + 1);
+            }
+        }
     }
 }

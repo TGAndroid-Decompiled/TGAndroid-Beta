@@ -1,30 +1,26 @@
 package defpackage;
 
-import android.net.Uri;
-public final class s47 {
-    public static final String b;
-    public final Uri a;
-
-    static {
-        String str = ovc.a;
-        b = "0";
-    }
-
-    public s47(hn4 hn4Var) {
-        this.a = (Uri) hn4Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof s47) && this.a.equals(((s47) obj).a)) {
-                return true;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
+public class s47 extends o47 {
+    @Override
+    public final b67 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        ?? obj = new Object();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName != null) {
+            if (!TextUtils.isEmpty(packageName)) {
+                obj.a = new f67(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+                return obj;
             }
-            return false;
+            vi6.i("packageName should be nonempty");
+            return null;
         }
-        return true;
+        hed.f("package shouldn't be null");
+        return null;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    @Override
+    public final void e(b67 b67Var) {
     }
 }

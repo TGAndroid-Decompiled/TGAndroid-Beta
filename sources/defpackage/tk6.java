@@ -4,150 +4,416 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.os.Build;
+import android.graphics.drawable.Drawable;
 import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.widget.TextView;
 import org.telegram.messenger.ImageReceiver;
-public final class tk6 extends ViewGroup {
-    public int H;
-    public boolean I;
-    public final uk6 J;
-    public final long a;
-    public boolean b;
-    public long c;
-    public final ImageReceiver d;
-    public final TextView e;
-    public final vt3 f;
-    public final Paint h;
-    public final hn n;
-    public final hn r;
-    public final RectF s;
-    private final Path w;
-    public int x;
-    public int y;
+import org.telegram.tgnet.TLRPC;
+public class tk6 extends View {
+    public final float E;
+    public float F;
+    public StaticLayout G;
+    public float H;
+    public float I;
+    public final int J;
+    public final int K;
+    public boolean L;
+    public boolean M;
+    public float N;
+    public float O;
+    public final RectF P;
+    private final Path Q;
+    public final gn R;
+    public int a;
+    public String b;
+    public boolean c;
+    public final RectF d;
+    public final TextPaint e;
+    public final Paint f;
+    public final Drawable h;
+    public boolean n;
+    public final ImageReceiver r;
+    public final ImageReceiver s;
+    public TLRPC.Document w;
+    public TLRPC.Document x;
+    public boolean y;
 
-    public tk6(uk6 uk6Var, Context context, long j) {
+    public tk6(Context context, float f) {
         super(context);
-        this.J = uk6Var;
+        this.b = "";
+        this.d = new RectF(4.0f, 4.33f, 7.66f, 3.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        this.f = new Paint(1);
         ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        i83 i83Var = i83.h;
-        this.n = new hn(this, 0L, 320L, i83Var);
-        this.r = new hn(this, 0L, 320L, i83Var);
-        this.s = new RectF();
-        this.w = new Path();
-        this.a = j;
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setIncludeFontPadding(false);
-        addView(textView);
-        vt3 vt3Var = new vt3(textView);
-        this.f = vt3Var;
-        vt3Var.c(-9717249, -1, true);
-        imageReceiver.p0(cm.M(11.0f));
-        paint.setColor(-13946053);
-        setWillNotDraw(false);
+        this.r = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.s = imageReceiver2;
+        this.F = 1.0f;
+        this.P = new RectF();
+        this.Q = new Path();
+        this.R = new gn(350L, this, a73.h);
+        this.E = f;
+        imageReceiver.B0 = true;
+        imageReceiver.K0 = true;
+        imageReceiver2.B0 = true;
+        imageReceiver2.K0 = true;
+        int i = (int) (3.0f * f);
+        this.J = i;
+        int i2 = (int) (1.0f * f);
+        this.K = i2;
+        setPadding(i, i2, i, i2);
+        this.h = o40.e(context, 2131231657);
+        textPaint.setTextSize(f * 24.0f);
+        textPaint.setTypeface(bm.r1("fonts/rcondensedbold.ttf"));
+        xw7.i(this);
+    }
+
+    public static org.telegram.tgnet.TLRPC.Document b(org.telegram.tgnet.TLRPC.TL_messages_stickerSet r8, java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tk6.b(org.telegram.tgnet.TLRPC$TL_messages_stickerSet, java.lang.String):org.telegram.tgnet.TLRPC$Document");
+    }
+
+    public static hn5 c(String str) {
+        oy3 f = sy3.f(str);
+        if (f instanceof ry3) {
+            ((ry3) f).a = false;
+        }
+        if (f == null) {
+            return null;
+        }
+        return new hn5(f, (byte) 6);
+    }
+
+    public final void a(Canvas canvas) {
+        float f;
+        f();
+        if (this.G == null) {
+            return;
+        }
+        int i = this.J;
+        float f2 = i;
+        int i2 = this.K;
+        float f3 = i2;
+        RectF rectF = this.P;
+        rectF.set(f2, f3, this.N + f2, this.O + f3);
+        float f4 = this.O * 0.2f;
+        canvas.drawRoundRect(rectF, f4, f4, this.f);
+        boolean z = this.n;
+        float f5 = this.E;
+        RectF rectF2 = this.d;
+        if (z) {
+            float e = this.R.e(this.M);
+            if (e > 0.0f) {
+                float v = nu9.v(rectF2.left, 2.25f, f5, f2);
+                float f6 = f5 * 21.33f;
+                float y = xr1.y(this.O, f6, 2.0f, f3);
+                ImageReceiver imageReceiver = this.s;
+                imageReceiver.g0(v, y, f6, f6);
+                canvas.save();
+                canvas.scale(1.2f, 1.2f, imageReceiver.q(), imageReceiver.r());
+                imageReceiver.setAlpha(e);
+                imageReceiver.g(canvas);
+                canvas.restore();
+            }
+            if (e < 1.0f) {
+                float v2 = nu9.v(rectF2.left, 2.25f, f5, f2);
+                float f7 = f5 * 21.33f;
+                float y2 = xr1.y(this.O, f7, 2.0f, f3);
+                ImageReceiver imageReceiver2 = this.r;
+                imageReceiver2.g0(v2, y2, f7, f7);
+                canvas.save();
+                canvas.scale(1.2f, 1.2f, imageReceiver2.q(), imageReceiver2.r());
+                imageReceiver2.setAlpha(1.0f - e);
+                imageReceiver2.g(canvas);
+                canvas.restore();
+            }
+        } else if (!this.y) {
+            float f8 = rectF2.left;
+            float f9 = this.O;
+            float f10 = f5 * 21.33f;
+            Drawable drawable = this.h;
+            drawable.setBounds(((int) (f8 * f5)) + i, ((int) ((f9 - f10) / 2.0f)) + i2, i + ((int) ((f8 + 21.33f) * f5)), i2 + ((int) ((f10 + f9) / 2.0f)));
+            drawable.draw(canvas);
+        }
+        canvas.save();
+        float f11 = rectF2.left;
+        if (!this.n && !this.y) {
+            f = 0.0f;
+        } else {
+            f = 2.25f;
+        }
+        canvas.translate(((f11 + f + 21.33f + 3.25f) * f5) + f2, (this.O / 2.0f) + f3);
+        float f12 = this.F;
+        canvas.scale(f12, f12);
+        canvas.translate(-this.I, (-this.G.getHeight()) / 2.0f);
+        this.G.draw(canvas);
+        canvas.restore();
+    }
+
+    public final void d(int i, final String str) {
+        boolean isEmpty = TextUtils.isEmpty(str);
+        ImageReceiver imageReceiver = this.s;
+        ImageReceiver imageReceiver2 = this.r;
+        if (isEmpty) {
+            this.n = false;
+            this.w = null;
+            this.x = null;
+            imageReceiver2.f();
+            imageReceiver.f();
+        } else {
+            this.n = true;
+            this.w = null;
+            this.x = null;
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            tL_inputStickerSetShortName.short_name = "StaticEmoji";
+            uz6.e0(i).n0(tL_inputStickerSetShortName, 0, false, false, new cqc(this) {
+                public final tk6 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void a(Object obj) {
+                    byte b = r3;
+                    String str2 = str;
+                    tk6 tk6Var = this.b;
+                    switch (b) {
+                        case 0:
+                            tk6Var.getClass();
+                            TLRPC.Document b2 = tk6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            tk6Var.w = b2;
+                            tk6Var.r.b0(gu5.b(b2), "80_80", tk6.c(str2), null, null, 0);
+                            tk6Var.s.W(gu5.b(tk6Var.x), "80_80", gu5.b(tk6Var.w), "80_80", null, null, tk6.c(str2), 0L, null, null, 0);
+                            return;
+                        default:
+                            tk6Var.getClass();
+                            TLRPC.Document b3 = tk6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            tk6Var.x = b3;
+                            if (b3 != null) {
+                                tk6Var.s.W(gu5.b(b3), "80_80", gu5.b(tk6Var.w), "80_80", null, null, tk6.c(str2), 0L, null, null, 0);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            });
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
+            tL_inputStickerSetShortName2.short_name = "RestrictedEmoji";
+            uz6.e0(i).n0(tL_inputStickerSetShortName2, 0, false, false, new cqc(this) {
+                public final tk6 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void a(Object obj) {
+                    byte b = r3;
+                    String str2 = str;
+                    tk6 tk6Var = this.b;
+                    switch (b) {
+                        case 0:
+                            tk6Var.getClass();
+                            TLRPC.Document b2 = tk6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            tk6Var.w = b2;
+                            tk6Var.r.b0(gu5.b(b2), "80_80", tk6.c(str2), null, null, 0);
+                            tk6Var.s.W(gu5.b(tk6Var.x), "80_80", gu5.b(tk6Var.w), "80_80", null, null, tk6.c(str2), 0L, null, null, 0);
+                            return;
+                        default:
+                            tk6Var.getClass();
+                            TLRPC.Document b3 = tk6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            tk6Var.x = b3;
+                            if (b3 != null) {
+                                tk6Var.s.W(gu5.b(b3), "80_80", gu5.b(tk6Var.w), "80_80", null, null, tk6.c(str2), 0L, null, null, 0);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            });
+            imageReceiver2.b0(gu5.b(this.w), "80_80", c(str), null, null, 0);
+            imageReceiver.W(gu5.b(this.x), "80_80", gu5.b(this.w), "80_80", null, null, c(str), 0L, null, null, 0);
+        }
+        this.c = true;
+        requestLayout();
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        boolean z = false;
-        float e = this.n.e(false, this.y);
-        float e2 = this.r.e(false, this.H);
-        RectF rectF = this.s;
-        float f = 0.0f;
-        rectF.set(0.0f, 0.0f, e, e2);
-        this.w.rewind();
-        this.w.addRoundRect(rectF, cm.M(14.0f), cm.M(14.0f), Path.Direction.CW);
-        canvas.drawPath(this.w, this.h);
-        if (Build.VERSION.SDK_INT >= 29) {
-            uk6 uk6Var = this.J;
-            if (uk6Var.b != null && canvas.isHardwareAccelerated()) {
-                View view = this;
-                float f2 = 0.0f;
-                while (true) {
-                    if (view != uk6Var.d) {
-                        f += view.getX();
-                        f2 += view.getY();
-                        ViewParent parent = view.getParent();
-                        if (!(parent instanceof View)) {
-                            break;
-                        }
-                        view = (View) parent;
-                    } else {
-                        z = true;
-                        break;
-                    }
-                }
-                if (z) {
-                    canvas.save();
-                    canvas.clipPath(this.w);
-                    canvas.translate(-f, -f2);
-                    float f3 = uk6Var.c;
-                    canvas.scale(f3, f3);
-                    canvas.drawRenderNode(uk6Var.b);
-                    canvas.restore();
-                }
+        a(canvas);
+    }
+
+    public final void e(int i, int i2) {
+        int i3 = -16777216;
+        Paint paint = this.f;
+        Drawable drawable = this.h;
+        TextPaint textPaint = this.e;
+        if (i == 0) {
+            paint.setColor(-16777216);
+            textPaint.setColor(-1);
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        } else if (i == 1) {
+            paint.setColor(1275068416);
+            textPaint.setColor(-1);
+            drawable.setColorFilter(null);
+        } else if (i == 2) {
+            paint.setColor(-1);
+            textPaint.setColor(-16777216);
+            drawable.setColorFilter(null);
+        } else {
+            paint.setColor(i2);
+            if (bm.B(i2) < 0.721f) {
+                i3 = -1;
             }
+            textPaint.setColor(i3);
+            drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
         }
-        canvas.save();
-        canvas.clipPath(this.w);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        this.d.g(canvas);
+        invalidate();
+    }
+
+    public final void f() {
+        float f;
+        float f2;
+        float min;
+        if (!this.c) {
+            return;
+        }
+        String str = this.b;
+        TextPaint textPaint = this.e;
+        float measureText = textPaint.measureText(str);
+        int i = this.a;
+        int i2 = this.J;
+        float f3 = (i - i2) - i2;
+        RectF rectF = this.d;
+        float f4 = rectF.left;
+        float f5 = 2.25f;
+        if (!this.n && !this.y) {
+            f = 0.0f;
+        } else {
+            f = 2.25f;
+        }
+        float f6 = this.E;
+        float f7 = f3 - (((((f4 + f) + 21.33f) + 3.25f) + rectF.right) * f6);
+        float min2 = Math.min(1.0f, f7 / measureText);
+        this.F = min2;
+        if (min2 < 0.4f) {
+            f2 = 1.0f;
+            String str2 = this.b;
+            this.G = new StaticLayout(str2, textPaint, in5.a(str2, textPaint), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        } else {
+            f2 = 1.0f;
+            this.G = new StaticLayout(this.b, textPaint, (int) Math.ceil(measureText), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        this.H = 0.0f;
+        this.I = Float.MAX_VALUE;
+        for (int i3 = 0; i3 < this.G.getLineCount(); i3++) {
+            this.H = Math.max(this.H, this.G.getLineWidth(i3));
+            this.I = Math.min(this.I, this.G.getLineLeft(i3));
+        }
+        if (this.G.getLineCount() > 2) {
+            min = 0.3f;
+            this.F = 0.3f;
+        } else {
+            min = Math.min(f2, f7 / this.H);
+            this.F = min;
+        }
+        float f8 = rectF.left;
+        if (!this.n && !this.y) {
+            f5 = 0.0f;
+        }
+        this.N = (this.H * min) + ((f8 + f5 + 21.33f + 3.25f + rectF.right) * f6);
+        this.O = Math.max(f6 * 21.33f, this.G.getHeight() * this.F) + ((rectF.top + rectF.bottom) * f6);
+        this.c = false;
+    }
+
+    public TLRPC.Document getCodeEmojiDocument() {
+        TLRPC.Document document;
+        if (this.M && (document = this.x) != null) {
+            return document;
+        }
+        return this.w;
+    }
+
+    public int getHeightInternal() {
+        int round = Math.round(this.O);
+        int i = this.K;
+        return round + i + i;
+    }
+
+    public float getRadius() {
+        return this.O * 0.2f;
+    }
+
+    public String getText() {
+        return this.b;
+    }
+
+    public int getTypesCount() {
+        return 4;
+    }
+
+    public int getWidthInternal() {
+        int round = Math.round(this.N);
+        int i = this.J;
+        return round + i + i;
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.d.H();
+        this.L = true;
+        if (this.M) {
+            this.s.H();
+        } else {
+            this.r.H();
+        }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.d.J();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.e;
-        Layout layout = textView.getLayout();
-        int M = cm.M(19.0f);
-        int i5 = 0;
-        if (layout != null && layout.getLineCount() > 0) {
-            i5 = layout.getLineBaseline(0);
-        }
-        int i6 = M - i5;
-        textView.layout(cm.M(32.0f), i6, textView.getMeasuredWidth() + cm.M(32.0f), textView.getMeasuredHeight() + i6);
-        this.d.h0(cm.M(4.0f), cm.M(3.0f), cm.M(22.0f), cm.M(22.0f));
-        setPivotX(0.0f);
-        setPivotY(i4 - i2);
+        this.L = false;
+        this.r.J();
+        this.s.J();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size - cm.M(44.0f)), Integer.MIN_VALUE);
-        TextView textView = this.e;
-        textView.measure(makeMeasureSpec, 0);
-        this.y = cm.M(44.0f) + textView.getMeasuredWidth();
-        int c = ny6.c(8.0f, textView.getMeasuredHeight(), cm.M(28.0f));
-        this.H = c;
-        setMeasuredDimension(size, c);
-        if (!this.I) {
-            this.I = true;
-            this.n.e(true, this.y);
-            this.r.e(true, this.H);
+        f();
+        setMeasuredDimension(getWidthInternal(), getHeightInternal());
+    }
+
+    public void setIsVideo(boolean z) {
+        if (this.M != z && this.L) {
+            ImageReceiver imageReceiver = this.s;
+            ImageReceiver imageReceiver2 = this.r;
+            if (z) {
+                imageReceiver2.J();
+                imageReceiver.H();
+            } else {
+                imageReceiver2.H();
+                imageReceiver.J();
+            }
         }
+        this.M = z;
         invalidate();
+    }
+
+    public void setMaxWidth(int i) {
+        this.a = i;
+        this.c = true;
+    }
+
+    public void setText(String str) {
+        this.b = str;
+        this.c = true;
+        requestLayout();
     }
 }

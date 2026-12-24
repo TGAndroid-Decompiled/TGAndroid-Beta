@@ -1,28 +1,15 @@
 package defpackage;
+public final class jm4 implements Runnable {
+    public final byte a;
+    public final km4 b;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class jm4 extends FrameLayout {
-    public ImageView a;
-    public TextView b;
-    public int c;
-    public boolean d;
-    public Boolean e;
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        TextView textView = this.b;
-        super.onDraw(canvas);
-        if (this.d) {
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), j6c.h0);
-        }
+    public jm4(km4 km4Var, byte b) {
+        this.a = b;
+        this.b = km4Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(48.0f), 1073741824));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jm4.run():void");
     }
 }

@@ -1,189 +1,382 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.graphics.drawable.NinePatchDrawable;
 import android.os.Build;
-import android.util.Log;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-public final class yxb {
-    public CharSequence A;
-    public CharSequence B;
-    public final zxb E;
-    public final Menu a;
-    public boolean h;
-    public int i;
-    public int j;
-    public CharSequence k;
-    public CharSequence l;
-    public int m;
-    public char n;
-    public int o;
-    public char p;
-    public int q;
-    public int r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public String x;
-    public String y;
-    public ie7 z;
-    public ColorStateList C = null;
-    public PorterDuff.Mode D = null;
-    public int b = 0;
-    public int c = 0;
-    public int d = 0;
-    public int e = 0;
-    public boolean f = true;
-    public boolean g = true;
+import android.view.animation.LinearInterpolator;
+public final class yxb implements fb7 {
+    public final float A;
+    public final zv1 B;
+    public final LinearGradient C;
+    public final float D;
+    public final qo E;
+    public final cc7 F;
+    public final NinePatchDrawable G;
+    public final ps1 H;
+    public final xm I;
+    public float J;
+    public float K;
+    public final float L;
+    public final int M;
+    public final int N;
+    public final k0c O;
+    public final PointF P;
+    public final RectF Q;
+    public final RectF R;
+    private Path S;
+    public float[] T;
+    public final float U;
+    public float a;
+    public final Paint b;
+    public final boolean c;
+    public final ValueAnimator d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final int i;
+    public final float j;
+    public final fc7 k;
+    public final float l;
+    public final float m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final StaticLayout q;
+    public final StaticLayout r;
+    public final yd2 s;
+    public final bi9 t;
+    public final gb7 u;
+    public final Matrix v;
+    public final Paint w;
+    public final int x;
+    public final float y;
+    public final float z;
 
-    public yxb(zxb zxbVar, Menu menu) {
-        this.E = zxbVar;
-        this.a = menu;
-    }
-
-    public final Object a(String str, Class[] clsArr, Object[] objArr) {
-        try {
-            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
-            constructor.setAccessible(true);
-            return constructor.newInstance(objArr);
-        } catch (Exception e) {
-            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
-            return null;
-        }
-    }
-
-    public final void b(MenuItem menuItem) {
+    public yxb(yd2 yd2Var, zv1 zv1Var, bi9 bi9Var, gb7 gb7Var, k0c k0cVar) {
         boolean z;
-        zxb zxbVar = this.E;
-        Context context = zxbVar.c;
-        MenuItem enabled = menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u);
-        boolean z2 = false;
-        if (this.r >= 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        enabled.setCheckable(z).setTitleCondensed(this.l).setIcon(this.m);
-        int i = this.v;
-        if (i >= 0) {
-            menuItem.setShowAsAction(i);
-        }
-        if (this.y != null) {
-            if (!context.isRestricted()) {
-                Object obj = zxbVar.d;
-                if (obj == null) {
-                    obj = zxb.a(context);
-                    zxbVar.d = obj;
+        boolean z2;
+        int i;
+        StaticLayout staticLayout;
+        int i2;
+        int i3;
+        boolean z3;
+        eb7 Q1;
+        Object[] spans;
+        boolean z4;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.E = new qo((int[]) null);
+        PointF pointF = new PointF();
+        this.P = pointF;
+        this.Q = new RectF();
+        this.R = new RectF();
+        this.O = k0cVar;
+        if (yd2Var.getMessageObject().C2 != null && yd2Var.getMessageObject().C2.size() <= 1 && !yd2Var.getMessageObject().C2.isEmpty() && ((cc7) yd2Var.getMessageObject().C2.get(0)).e.getLineCount() <= 10) {
+            this.s = yd2Var;
+            this.t = bi9Var;
+            this.u = gb7Var;
+            this.B = zv1Var;
+            ps1 ps1Var = zv1Var.b0;
+            this.H = ps1Var;
+            if (ps1Var != null && ps1Var.getEditField() != null && ps1Var.getEditField().getLayout() != null) {
+                ps1Var.getRecordCircle();
+                paint.setFilterBitmap(true);
+                this.k = yd2Var.getMessageObject();
+                if (!yd2Var.getTransitionParams().w0) {
+                    yd2Var.draw(new Canvas());
                 }
-                String str = this.y;
-                xxb xxbVar = new xxb();
-                xxbVar.b = obj;
-                Class<?> cls = obj.getClass();
-                try {
-                    xxbVar.c = cls.getMethod(str, xxb.d);
-                    menuItem.setOnMenuItemClickListener(xxbVar);
-                } catch (Exception e) {
-                    StringBuilder p = wz8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
-                    p.append(cls.getName());
-                    InflateException inflateException = new InflateException(p.toString());
-                    inflateException.initCause(e);
-                    throw inflateException;
+                yd2Var.setEnterTransitionInProgress(true);
+                Editable editText = ps1Var.getEditText();
+                CharSequence charSequence = yd2Var.getMessageObject().v;
+                this.n = false;
+                if (ps1Var.D6 != 0 && SystemClock.uptimeMillis() - ps1Var.D6 < 1500) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-            } else {
-                wzb.b("The android:onClick attribute cannot be used within a restricted context");
-                return;
-            }
-        }
-        if (this.r >= 2) {
-            if (menuItem instanceof he7) {
-                he7 he7Var = (he7) menuItem;
-                he7Var.x = (he7Var.x & (-5)) | 4;
-            } else if (menuItem instanceof le7) {
-                le7 le7Var = (le7) menuItem;
-                ayb aybVar = le7Var.c;
-                try {
-                    Method method = le7Var.d;
-                    if (method == null) {
-                        method = aybVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
-                        le7Var.d = method;
+                this.o = z;
+                ps1Var.getEditField().getLayout().getHeight();
+                TextPaint textPaint = p0c.i2;
+                Typeface typeface = bm.a;
+                if (yd2Var.getMessageObject().P1 != 0) {
+                    if (yd2Var.getMessageObject().P1 == yd2Var.getMessageObject().Q1) {
+                        z4 = true;
+                    } else {
+                        z4 = false;
                     }
-                    method.invoke(aybVar, Boolean.TRUE);
-                } catch (Exception e2) {
-                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
+                    switch (Math.max(yd2Var.getMessageObject().P1, yd2Var.getMessageObject().Q1)) {
+                        case 0:
+                        case 1:
+                        case 2:
+                            if (z4) {
+                                textPaint = p0c.s2[0];
+                                break;
+                            } else {
+                                textPaint = p0c.s2[2];
+                                break;
+                            }
+                        case 3:
+                            if (z4) {
+                                textPaint = p0c.s2[1];
+                                break;
+                            } else {
+                                textPaint = p0c.s2[3];
+                                break;
+                            }
+                        case 4:
+                            if (z4) {
+                                textPaint = p0c.s2[2];
+                                break;
+                            } else {
+                                textPaint = p0c.s2[4];
+                                break;
+                            }
+                        case 5:
+                            if (z4) {
+                                textPaint = p0c.s2[3];
+                                break;
+                            } else {
+                                textPaint = p0c.s2[5];
+                                break;
+                            }
+                        case 6:
+                            if (z4) {
+                                textPaint = p0c.s2[4];
+                                break;
+                            } else {
+                                textPaint = p0c.s2[5];
+                                break;
+                            }
+                        default:
+                            textPaint = p0c.s2[5];
+                            break;
+                    }
+                    if (textPaint != null) {
+                        textPaint.getTextSize();
+                    }
+                }
+                if ((charSequence instanceof Spannable) && (spans = ((Spannable) charSequence).getSpans(0, charSequence.length(), Object.class)) != null && spans.length > 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (editText.length() == charSequence.length() && !z2) {
+                    i = 0;
+                } else {
+                    this.n = true;
+                    int[] iArr = new int[1];
+                    CharSequence N3 = bm.N3(editText, iArr);
+                    if (iArr[0] > 0) {
+                        i = ps1Var.getEditField().getLayout().getLineTop(ps1Var.getEditField().getLayout().getLineForOffset(iArr[0]));
+                        ps1Var.getEditField().getLayout().getLineBottom(ps1Var.getEditField().getLayout().getLineForOffset(N3.length() + iArr[0]));
+                    } else {
+                        i = 0;
+                    }
+                    bn.cloneSpans(charSequence);
+                    charSequence = sy3.m(editText, textPaint.getFontMetricsInt(), false, null, 0);
+                }
+                float textSize = ps1Var.getEditField().getTextSize() / textPaint.getTextSize();
+                this.D = textSize;
+                int lineCount = ps1Var.getEditField().getLayout().getLineCount();
+                int width = (int) (ps1Var.getEditField().getLayout().getWidth() / textSize);
+                if (Build.VERSION.SDK_INT >= 24) {
+                    staticLayout = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, width).setBreakStrategy(1).setHyphenationFrequency(0).setAlignment(Layout.Alignment.ALIGN_NORMAL).build();
+                    this.q = staticLayout;
+                } else {
+                    StaticLayout staticLayout2 = new StaticLayout(charSequence, textPaint, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    this.q = staticLayout2;
+                    staticLayout = staticLayout2;
+                }
+                this.I = bn.update(2, (View) null, this.I, staticLayout);
+                rwc.b(ps1Var.getEditField(), zv1Var.n1, pointF);
+                float f = pointF.y;
+                this.z = pointF.x;
+                this.A = ((bm.M(10.0f) + f) - ps1Var.getEditField().getScrollY()) + i;
+                this.l = 0.0f;
+                float f2 = Float.MAX_VALUE;
+                for (int i4 = 0; i4 < this.q.getLineCount(); i4++) {
+                    float lineLeft = this.q.getLineLeft(i4);
+                    if (lineLeft < f2) {
+                        f2 = lineLeft;
+                    }
+                }
+                if (f2 != Float.MAX_VALUE) {
+                    this.l = f2;
+                }
+                this.q.getHeight();
+                float M = bm.M(4.0f) + f;
+                this.j = M;
+                if (this.H.a1()) {
+                    this.j = M - bm.M(12.0f);
+                }
+                this.y = f + ps1Var.getEditField().getMeasuredHeight();
+                cc7 cc7Var = (cc7) yd2Var.getMessageObject().C2.get(0);
+                this.F = cc7Var;
+                StaticLayout staticLayout3 = cc7Var.e;
+                int i5 = p0c.Qc;
+                double h = fp2.h(p0c.u0(i5, this.O));
+                int i6 = p0c.Fe;
+                if (Math.abs(h - fp2.h(p0c.u0(i6, this.O))) > 0.20000000298023224d) {
+                    this.n = true;
+                    this.p = true;
+                }
+                this.M = p0c.u0(i6, this.O);
+                this.N = p0c.u0(i5, this.O);
+                if (staticLayout3.getLineCount() == this.q.getLineCount()) {
+                    lineCount = staticLayout3.getLineCount();
+                    int i7 = 0;
+                    int i8 = 0;
+                    i2 = 0;
+                    while (true) {
+                        if (i7 < lineCount) {
+                            StaticLayout staticLayout4 = this.q;
+                            int i9 = i8;
+                            if (staticLayout4.getLineRight(i7) == staticLayout4.getWidth() && staticLayout4.getLineLeft(i7) != 0.0f) {
+                                i2++;
+                                i8 = i9;
+                            } else {
+                                i8 = i9 + 1;
+                            }
+                            if (staticLayout3.getLineEnd(i7) != this.q.getLineEnd(i7)) {
+                                this.n = true;
+                            } else {
+                                i7++;
+                            }
+                        }
+                    }
+                    i3 = i8;
+                } else {
+                    this.n = true;
+                    i2 = 0;
+                    i3 = 0;
+                }
+                if (!this.n && i2 > 0 && i3 > 0) {
+                    SpannableString spannableString = new SpannableString(charSequence);
+                    SpannableString spannableString2 = new SpannableString(charSequence);
+                    float f3 = Float.MAX_VALUE;
+                    for (int i10 = 0; i10 < lineCount; i10++) {
+                        StaticLayout staticLayout5 = this.q;
+                        if (staticLayout5.getLineRight(i10) == staticLayout5.getWidth() && staticLayout5.getLineLeft(i10) != 0.0f) {
+                            spannableString.setSpan(new t03((byte) 1), this.q.getLineStart(i10), this.q.getLineEnd(i10), 0);
+                            float lineLeft2 = this.q.getLineLeft(i10);
+                            if (lineLeft2 < f3) {
+                                f3 = lineLeft2;
+                            }
+                        } else {
+                            spannableString2.setSpan(new t03((byte) 1), this.q.getLineStart(i10), this.q.getLineEnd(i10), 0);
+                        }
+                    }
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(spannableString, 0, spannableString.length(), textPaint, width).setBreakStrategy(1).setHyphenationFrequency(0);
+                        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                        this.q = hyphenationFrequency.setAlignment(alignment).build();
+                        this.r = StaticLayout.Builder.obtain(spannableString2, 0, spannableString2.length(), textPaint, width).setBreakStrategy(1).setHyphenationFrequency(0).setAlignment(alignment).build();
+                    } else {
+                        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
+                        TextPaint textPaint2 = textPaint;
+                        this.q = new StaticLayout(spannableString, textPaint2, width, alignment2, 1.0f, 0.0f, false);
+                        this.r = new StaticLayout(spannableString2, textPaint2, width, alignment2, 1.0f, 0.0f, false);
+                    }
+                }
+                this.m = this.q.getWidth() - ((cc7) yd2Var.getMessageObject().C2.get(0)).e.getWidth();
+                if (yd2Var.getMessageObject().R1() != 0 && yd2Var.V7 != null) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                this.c = z3;
+                if (z3) {
+                    xxa xxaVar = ((nf2[]) zv1Var.d0.b)[0].c;
+                    rwc.b(xxaVar, zv1Var.n1, this.P);
+                    PointF pointF2 = this.P;
+                    this.e = pointF2.x;
+                    this.g = pointF2.y;
+                    this.f = ((View) xxaVar.getParent()).getWidth();
+                    xxa xxaVar2 = ((nf2[]) zv1Var.d0.b)[0].d;
+                    rwc.b(xxaVar2, zv1Var.n1, this.P);
+                    float f4 = this.P.y;
+                    this.h = xxaVar.getTextColor();
+                    this.i = xxaVar2.getTextColor();
+                    this.j -= bm.M(46.0f);
+                }
+                this.U = bi9Var.getPaddingBottom() - (zv1Var.Dd - ps1Var.getRestingFieldHeight());
+                this.v = new Matrix();
+                Paint paint2 = new Paint(1);
+                this.w = paint2;
+                paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+                LinearGradient linearGradient = new LinearGradient(0.0f, bm.M(12.0f), 0.0f, 0.0f, 0, -16777216, Shader.TileMode.CLAMP);
+                this.C = linearGradient;
+                paint2.setShader(linearGradient);
+                this.x = yd2Var.getMessageObject().m1;
+                ps1Var.getEditField().setAlpha(0.0f);
+                ps1Var.setTextTransitionIsRunning(true);
+                StaticLayout staticLayout6 = yd2Var.V7;
+                if (staticLayout6 != null && staticLayout6.getText().length() > 1 && yd2Var.V7.getPrimaryHorizontal(0) != 0.0f) {
+                    this.L = yd2Var.V7.getWidth() - yd2Var.V7.getLineWidth(0);
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.d = ofFloat;
+                ofFloat.addUpdateListener(new hl(this, ps1Var, gb7Var, (byte) 6));
+                ofFloat.setInterpolator(new LinearInterpolator());
+                ofFloat.setDuration(250L);
+                gb7Var.a.add(this);
+                gb7Var.a();
+                gb7Var.c.invalidate();
+                this.E.d();
+                ofFloat.addListener(new kh5(this, gb7Var, yd2Var, ps1Var, zv1Var));
+                if (hqa.o() == 2 && (Q1 = yd2Var.Q1(true)) != null) {
+                    int u0 = p0c.u0(p0c.De, this.O);
+                    Rect rect = Q1.o;
+                    if (Q1.F == null) {
+                        Bitmap createBitmap = Bitmap.createBitmap(Q1.b(50.0f), Q1.b(40.0f), Bitmap.Config.ARGB_8888);
+                        Canvas canvas = new Canvas(createBitmap);
+                        rect.set(Q1.getBounds());
+                        Paint paint3 = new Paint(1);
+                        paint3.setColor(-1);
+                        Q1.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                        Q1.c(canvas, paint3);
+                        Q1.F = new NinePatchDrawable(createBitmap, e9f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, -1).array(), new Rect(), null);
+                        Q1.setBounds(rect);
+                    }
+                    if (Q1.G != u0) {
+                        Q1.G = u0;
+                        Q1.F.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+                    }
+                    this.G = Q1.F;
                 }
             }
         }
-        String str2 = this.x;
-        if (str2 != null) {
-            menuItem.setActionView((View) a(str2, zxb.e, zxbVar.a));
-            z2 = true;
-        }
-        int i2 = this.w;
-        if (i2 > 0) {
-            if (!z2) {
-                menuItem.setActionView(i2);
-            } else {
-                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
-            }
-        }
-        ie7 ie7Var = this.z;
-        if (ie7Var != null) {
-            if (menuItem instanceof ayb) {
-                ((ayb) menuItem).a(ie7Var);
-            } else {
-                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
-            }
-        }
-        CharSequence charSequence = this.A;
-        boolean z3 = menuItem instanceof ayb;
-        if (z3) {
-            ((ayb) menuItem).setContentDescription(charSequence);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            a20.l(menuItem, charSequence);
-        }
-        CharSequence charSequence2 = this.B;
-        if (z3) {
-            ((ayb) menuItem).setTooltipText(charSequence2);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            a20.p(menuItem, charSequence2);
-        }
-        char c = this.n;
-        int i3 = this.o;
-        if (z3) {
-            ((ayb) menuItem).setAlphabeticShortcut(c, i3);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            a20.k(menuItem, c, i3);
-        }
-        char c2 = this.p;
-        int i4 = this.q;
-        if (z3) {
-            ((ayb) menuItem).setNumericShortcut(c2, i4);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            a20.o(menuItem, c2, i4);
-        }
-        PorterDuff.Mode mode = this.D;
-        if (mode != null) {
-            if (z3) {
-                ((ayb) menuItem).setIconTintMode(mode);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                a20.n(menuItem, mode);
-            }
-        }
-        ColorStateList colorStateList = this.C;
-        if (colorStateList != null) {
-            if (z3) {
-                ((ayb) menuItem).setIconTintList(colorStateList);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                a20.m(menuItem, colorStateList);
-            }
-        }
+    }
+
+    @Override
+    public final void a(android.graphics.Canvas r63) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yxb.a(android.graphics.Canvas):void");
+    }
+
+    public final int b(int i) {
+        return p0c.u0(i, this.O);
     }
 }

@@ -1,37 +1,41 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class j61 implements DialogInterface.OnShowListener {
+import android.animation.ValueAnimator;
+public final class j61 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final KeyEvent.Callback b;
-    public final Object c;
+    public final l61 b;
 
-    public j61(KeyEvent.Callback callback, Object obj, byte b) {
+    public j61(l61 l61Var, byte b) {
         this.a = b;
-        this.b = callback;
-        this.c = obj;
+        this.b = l61Var;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
+        l61 l61Var = this.b;
         switch (b) {
             case 0:
-                View view = (View) callback;
-                k61 k61Var = (k61) obj;
-                if (view != null) {
-                    view.clearFocus();
-                }
-                k61Var.requestFocus();
-                cm.H3(k61Var);
+                l61Var.U = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                l61Var.invalidate();
+                return;
+            case 1:
+                l61Var.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l61Var.invalidate();
+                return;
+            case 2:
+                l61Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l61Var.invalidate();
+                return;
+            case 3:
+                l61Var.getClass();
+                l61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l61Var.invalidate();
                 return;
             default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((jz0) callback, (Integer) obj, dialogInterface);
+                l61Var.getClass();
+                l61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l61Var.invalidate();
                 return;
         }
     }

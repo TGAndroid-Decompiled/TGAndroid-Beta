@@ -1,46 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.ui.PhotoViewer;
-public final class vq8 extends h1d {
-    private final Path k0;
-    public final xn0 l0;
-    public final PhotoViewer m0;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
+public final class vq8 {
+    public static final vq8 c;
+    public final String a;
+    public final uq8 b;
 
-    public vq8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.m0 = photoViewer;
-        this.k0 = new Path();
-        this.l0 = new xn0(photoViewer.f0, this, 0, false);
+    static {
+        new vq8("");
+        c = new vq8("preload");
     }
 
-    @Override
-    public final void b(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        PhotoViewer photoViewer = this.m0;
-        canvas.translate((-getX()) - photoViewer.b8.getX(), (-getY()) - photoViewer.b8.getY());
-        photoViewer.P(canvas, this.l0, -14803426, 855638016, false, true, false);
-        canvas.restore();
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b;
-        if (hwa.Y && ((b = this.m0.p4) == 1 || b == 2 || b == 3)) {
-            return;
+    public vq8(String str) {
+        uq8 uq8Var;
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 31) {
+            uq8Var = new uq8();
+        } else {
+            uq8Var = null;
         }
-        super.invalidate();
+        this.b = uq8Var;
     }
 
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.m0.i0.invalidate();
-        }
+    public final synchronized LogSessionId a() {
+        uq8 uq8Var;
+        uq8Var = this.b;
+        uq8Var.getClass();
+        return uq8Var.a;
     }
 }

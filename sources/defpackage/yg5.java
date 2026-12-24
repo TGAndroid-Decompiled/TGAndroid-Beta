@@ -1,32 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public interface yg5 {
-    void E();
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+public final class yg5 implements Runnable {
+    public final byte a;
+    public final GroupCallMessage b;
 
-    void F();
+    public yg5(GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessage;
+    }
 
-    int K(Object obj);
-
-    void M(bh5 bh5Var);
-
-    float N();
-
-    int Q();
-
-    void R(int i, boolean z);
-
-    int c(View view);
-
-    boolean g();
-
-    Object k(int i);
-
-    void s();
-
-    void t();
-
-    void v(float f, float f2, int i, int i2);
-
-    boolean x(float f);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessage.notifyStateUpdate();
+                return;
+            default:
+                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                return;
+        }
+    }
 }

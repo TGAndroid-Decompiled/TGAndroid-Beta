@@ -1,85 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RadialGradient;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.media.session.MediaSession;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.style.LineHeightSpan;
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class bx1 {
-    public static void a(xwb xwbVar, View view) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            xwbVar.a(view.getUniqueDrawingId());
-        } else {
-            xwbVar.b = true;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class bx1 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final ChatActivityEnterView b;
+
+    public bx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+    }
+
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.V7;
+                chatActivityEnterView.M0 = null;
+                return;
+            default:
+                int i2 = ChatActivityEnterView.V7;
+                chatActivityEnterView.M0 = null;
+                return;
         }
-    }
-
-    public static RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
-        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
-    }
-
-    public static RenderNode c() {
-        return new RenderNode("WebViewSwipeContainer");
-    }
-
-    public static RenderNode d(String str) {
-        return new RenderNode(str);
-    }
-
-    public static MediaSession e(Context context, String str) {
-        return new MediaSession(context, str, null);
-    }
-
-    public static MediaSession f(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str, bundle);
-    }
-
-    public static LineHeightSpan.Standard g(int i) {
-        return new LineHeightSpan.Standard(i);
-    }
-
-    public static WindowInsets.Builder h() {
-        return new WindowInsets.Builder();
-    }
-
-    public static WindowInsets.Builder i(WindowInsets windowInsets) {
-        return new WindowInsets.Builder(windowInsets);
-    }
-
-    public static void j() {
-    }
-
-    public static RenderNode k() {
-        return new RenderNode(null);
-    }
-
-    public static void l() {
-    }
-
-    public static RenderNode m() {
-        return new RenderNode("debug");
-    }
-
-    public static void n() {
-    }
-
-    public static RenderNode o() {
-        return new RenderNode("glass-fade-overlay-only");
-    }
-
-    public static void p() {
-    }
-
-    public static RenderNode q() {
-        return new RenderNode("glass-fade-content");
-    }
-
-    public static RenderNode r() {
-        return new RenderNode("styleMorph");
     }
 }

@@ -1,31 +1,20 @@
 package defpackage;
+public final class tof {
+    public final dwf a;
+    public final rof b;
+    public final xnf c;
+    public final auf d;
+    public final ouf e;
+    public final luf f;
+    public final vbe g;
 
-import android.content.Context;
-public final class tof implements pnf {
-    public final ee6 a;
-    public final hmf b;
-
-    public tof(Context context, hmf hmfVar) {
-        this.b = hmfVar;
-        t71 t71Var = t71.e;
-        ioc.b(context);
-        goc c = ioc.a().c(t71Var);
-        if (t71.d.contains(new k94("json"))) {
-            new ee6(new kof(c, (byte) 0));
-        }
-        this.a = new ee6(new kof(c, (byte) 1));
-    }
-
-    @Override
-    public final void a(ty tyVar) {
-        jb0 jb0Var;
-        this.b.getClass();
-        hoc hocVar = (hoc) this.a.get();
-        if (tyVar.b) {
-            jb0Var = jb0.a(tyVar.l());
-        } else {
-            jb0Var = new jb0(null, tyVar.l(), i29.b, null);
-        }
-        hocVar.a(jb0Var, new nhc((byte) 7));
+    public tof(qac qacVar) {
+        this.a = (dwf) qacVar.b;
+        this.b = (rof) qacVar.c;
+        this.c = (xnf) qacVar.d;
+        this.d = (auf) qacVar.e;
+        this.e = (ouf) qacVar.f;
+        this.f = (luf) qacVar.g;
+        this.g = (vbe) qacVar.h;
     }
 }

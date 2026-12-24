@@ -1,5 +1,18 @@
 package defpackage;
-public final class z7f {
-    public static final z7f b = new z7f();
-    public final x4e a = new x4e(new Object());
+
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+import java.util.List;
+public abstract class z7f {
+    public static void a(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
+        }
+    }
+
+    public static void b(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(nu9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
+        }
+    }
 }

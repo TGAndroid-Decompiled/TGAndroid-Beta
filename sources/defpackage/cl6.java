@@ -1,9 +1,7 @@
 package defpackage;
-
-import android.view.View;
-public final class cl6 extends pg3 {
+public final class cl6 extends k79 implements yv4 {
     @Override
-    public final float A(View view) {
-        return 0.5f;
+    public final Object invoke() {
+        return this.receiver.getClass().getSimpleName();
     }
 }

@@ -1,17 +1,4 @@
 package defpackage;
-public final class gce implements j58 {
-    public static final gce a = new Object();
-
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class gce {
+    public static final ap a = new ap("AppDataSearch.LIGHTWEIGHT_API", new oy5((byte) 15), new Object());
 }

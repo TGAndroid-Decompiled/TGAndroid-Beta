@@ -1,7 +1,10 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.concurrent.Executor;
-public interface bzc {
-    dzc a(Context context, rp2 rp2Var, czc czcVar, Executor executor, long j, boolean z);
+import android.media.MediaPlayer;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+public final class bzc implements MediaPlayer.OnPreparedListener {
+    @Override
+    public final void onPrepared(MediaPlayer mediaPlayer) {
+        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
+    }
 }

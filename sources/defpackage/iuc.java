@@ -1,28 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class iuc implements Runnable {
-    public final juc a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
+public final class iuc extends AsyncTask {
+    public int a = 0;
+    public final luc b;
 
-    public iuc(juc jucVar) {
-        this.a = jucVar;
+    public iuc(luc lucVar) {
+        this.b = lucVar;
     }
 
     @Override
-    public final void run() {
-        juc jucVar = this.a;
-        int i = jucVar.a;
-        ArrayList arrayList = jucVar.d;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            arrayList.clear();
-            TL_stories.TL_stories_getPeerMaxIDs tL_stories_getPeerMaxIDs = new TL_stories.TL_stories_getPeerMaxIDs();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                tL_stories_getPeerMaxIDs.id.add(ep7.s1(i).j1(((Long) arrayList2.get(i2)).longValue()));
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        luc lucVar = this.b;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = lucVar.r.getFrameAtTime(lucVar.y * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
             }
-            ConnectionsManager.getInstance(i).sendRequestTyped(tL_stories_getPeerMaxIDs, new tc((byte) 0), new tm7(this, arrayList2, (byte) 18));
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime != null) {
+                        Bitmap createBitmap = Bitmap.createBitmap(lucVar.E, lucVar.F, frameAtTime.getConfig());
+                        Canvas canvas = new Canvas(createBitmap);
+                        float max = Math.max(lucVar.E / frameAtTime.getWidth(), lucVar.F / frameAtTime.getHeight());
+                        int width = (int) (frameAtTime.getWidth() * max);
+                        int height = (int) (frameAtTime.getHeight() * max);
+                        canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((lucVar.E - width) / 2, (lucVar.F - height) / 2, width, height), (Paint) null);
+                        frameAtTime.recycle();
+                        return createBitmap;
+                    }
+                    return frameAtTime;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                zf4.g(e, true);
+                return bitmap;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (!isCancelled()) {
+            luc lucVar = this.b;
+            lucVar.w.add(bitmap);
+            lucVar.invalidate();
+            int i = this.a;
+            if (i < lucVar.G) {
+                lucVar.b(i + 1);
+            } else {
+                lucVar.P = true;
+            }
         }
     }
 }

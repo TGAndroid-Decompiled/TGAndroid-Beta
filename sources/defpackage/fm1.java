@@ -1,46 +1,41 @@
 package defpackage;
-public final class fm1 {
-    public static final char[] a = new char[117];
-    public static final byte[] b = new byte[126];
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i < 33) {
-                bArr[i] = Byte.MAX_VALUE;
-                i++;
-            } else {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
-            }
-        }
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public interface fm1 {
+    void A(im1 im1Var);
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
-        }
-    }
+    void I(im1 im1Var);
+
+    void J(im1 im1Var);
+
+    void M(ub2 ub2Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+
+    void Q(im1 im1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
+
+    boolean R(im1 im1Var, float f, float f2);
+
+    long a();
+
+    long c();
+
+    boolean i();
+
+    void j(im1 im1Var);
+
+    void l(im1 im1Var, String str);
+
+    void m(im1 im1Var, int i, int i2);
+
+    void n(im1 im1Var);
+
+    e q();
+
+    void s(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+
+    void u(im1 im1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    void v(im1 im1Var, int i);
+
+    void y(long j);
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class zzd extends kpd implements m0e {
+public final class zzd extends b0e {
 }

@@ -1,32 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class hz6 implements lz6 {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hz6 implements RequestDelegate {
     public final byte a;
-    public final Context b;
-    public final ew4 c;
+    public final boolean b;
+    public final long c;
+    public final zg0 d;
 
-    public hz6(Context context, ew4 ew4Var, byte b) {
+    public hz6(zg0 zg0Var, boolean z, long j, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = ew4Var;
+        this.d = zg0Var;
+        this.b = z;
+        this.c = j;
     }
 
     @Override
-    public final int a(Object obj) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ew4 ew4Var = this.c;
-        Context context = this.b;
-        dz6 dz6Var = (dz6) obj;
+        zg0 zg0Var = this.d;
         switch (b) {
             case 0:
-                String str = dz6Var.b;
-                if ((!str.equals(ew4Var.t) && !str.equals(mz6.c(ew4Var))) || !dz6Var.c(context, ew4Var, false) || !dz6Var.d(ew4Var)) {
-                    return 0;
-                }
-                return 1;
+                bm.g3(new s71((uz6) zg0Var, tLObject, this.b, this.c, (byte) 4));
+                return;
             default:
-                return dz6Var.e(context, ew4Var) ? 1 : 0;
+                bm.g3(new s71((pk7) zg0Var, tLObject, this.b, this.c, (byte) 6));
+                return;
         }
     }
 }

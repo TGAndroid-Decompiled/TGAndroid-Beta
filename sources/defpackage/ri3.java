@@ -1,35 +1,40 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class ri3 implements oyc {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class ri3 implements im3, ax2 {
+    public final vi3 a;
 
-    public ri3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ri3(vi3 vi3Var) {
+        this.a = vi3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CountDownLatch) obj).countDown();
-                return;
-            case 1:
-                sw6 sw6Var = ((x2c) obj).d;
-                sw6Var.getClass();
-                sw6Var.x();
-                nd3.c();
-                return;
-            case 2:
-                ((sw6) obj).G();
-                return;
-            default:
-                ((pu2) obj).e();
-                return;
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final void b(TLRPC.User user) {
+        this.a.r0(user);
+    }
+
+    @Override
+    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, scc sccVar) {
+        if (!arrayList.isEmpty()) {
+            long j = ((dn7) arrayList.get(0)).a;
+            if (qi3.D(j)) {
+                vi3 vi3Var = this.a;
+                vi3Var.r0(vi3Var.getMessagesController().Z1(Long.valueOf(j)));
+                return true;
+            }
+            return true;
         }
+        return true;
+    }
+
+    @Override
+    public final boolean t(om3 om3Var) {
+        return false;
     }
 }

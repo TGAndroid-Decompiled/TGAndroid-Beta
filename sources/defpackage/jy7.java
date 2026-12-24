@@ -1,578 +1,291 @@
 package defpackage;
 
-import android.content.ContentProviderOperation;
-import android.content.Context;
-import android.content.OperationApplicationException;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.RemoteException;
-import android.provider.ContactsContract;
-import android.telephony.TelephonyManager;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import android.media.SoundPool;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.util.Pair;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.Calendar;
 import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
+import java.util.Map;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.LaunchActivity;
-public final class jy7 extends jz0 implements AdapterView.OnItemSelectedListener {
-    public String A1;
-    public boolean B1;
-    public String C1;
-    public String D1;
-    public final e E1;
-    public final int F1;
-    public final iy7 G1;
-    public final View H1;
-    public final iy7 I1;
-    public final ImageView J1;
-    public final ck2 K1;
-    public final TextView L1;
-    public final LinearLayout M1;
-    public int N1;
-    public final bz0 O1;
-    public final TextView P1;
-    public final RadialProgressView Q1;
-    public final FrameLayout R1;
-    public final TextView S1;
-    public String T1;
-    public int U1;
-    public int V1;
-    public boolean W1;
-    public final LinearLayout k1;
-    public final k98 l1;
-    public final k98 m1;
-    public final FrameLayout n1;
-    public final View o1;
-    public final f71 p1;
-    public final k98 q1;
-    public final l98 r1;
-    public final mi6 s1;
-    public final ArrayList t1;
-    public final HashMap u1;
-    public final HashMap v1;
-    public boolean w1;
-    public boolean x1;
-    public boolean y1;
-    public boolean z1;
+public final class jy7 implements Runnable {
+    public final byte a;
+    public final vy7 b;
 
-    public jy7(org.telegram.ui.ActionBar.e r26, android.content.Context r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jy7.<init>(org.telegram.ui.ActionBar.e, android.content.Context):void");
+    public jy7(vy7 vy7Var, byte b) {
+        this.a = b;
+        this.b = vy7Var;
     }
 
-    public static String y0(LaunchActivity launchActivity, TLRPC.User user, String str) {
-        HashMap hashMap = new HashMap();
-        try {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(launchActivity.getResources().getAssets().open("countries.txt")));
-            while (true) {
-                String readLine = bufferedReader.readLine();
-                if (readLine == null) {
-                    break;
-                }
-                String[] split = readLine.split(";");
-                hashMap.put(split[0], split[2]);
-            }
-            bufferedReader.close();
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
-        if (!str.startsWith("+")) {
-            if (user != null && !TextUtils.isEmpty(user.phone)) {
-                String str2 = user.phone;
-                for (int i = 4; i >= 1; i--) {
-                    String substring = str2.substring(0, i);
-                    if (((String) hashMap.get(substring)) != null) {
-                        return ny6.m("+", substring, str);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        vy7 vy7Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = vy7Var.a;
+                ArrayList arrayList2 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    fc7 fc7Var = (fc7) arrayList.get(i);
+                    long E0 = fc7.E0(fc7Var.k);
+                    TLRPC.Message message = fc7Var.k;
+                    if ((!message.mentioned || !(message.action instanceof TLRPC.TL_messageActionPinMessage)) && !qi3.B(E0) && (fc7Var.k.peer_id.channel_id == 0 || fc7Var.J4())) {
+                        arrayList2.add(0, fc7Var);
                     }
                 }
-            } else {
-                return "+".concat(str);
-            }
-        }
-        return str;
-    }
-
-    public final void A0(CharSequence charSequence) {
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        bz0 bz0Var = this.O1;
-        if (isEmpty) {
-            ViewPropertyAnimator animate = bz0Var.animate();
-            i83 i83Var = i83.f;
-            animate.setInterpolator(i83Var).translationY(cm.M(30.0f)).setDuration(150L);
-            this.S1.animate().setInterpolator(i83Var).translationX(-cm.M(30.0f)).setDuration(150L);
-            this.G1.animate().setInterpolator(i83Var).translationX(-cm.M(30.0f)).setDuration(150L);
-            return;
-        }
-        bz0Var.animate().setInterpolator(cm.H).translationY(0.0f).setDuration(350L).start();
-        ViewPropertyAnimator animate2 = this.S1.animate();
-        i83 i83Var2 = i83.f;
-        animate2.setInterpolator(i83Var2).translationX(0.0f).setDuration(150L);
-        this.G1.animate().setInterpolator(i83Var2).translationX(0.0f).setDuration(150L);
-        this.O1.setText(charSequence);
-    }
-
-    public final void B0(java.lang.String r13, defpackage.c23 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jy7.B0(java.lang.String, c23):void");
-    }
-
-    public final void C0(String str, boolean z) {
-        String country;
-        this.A1 = str;
-        this.B1 = z;
-        if (!TextUtils.isEmpty(str)) {
-            TLRPC.User f = ztc.h(this.a).f();
-            if (this.A1.startsWith("+")) {
-                this.G1.setText(this.A1.substring(1));
-            } else if (!this.B1 && f != null && !TextUtils.isEmpty(f.phone)) {
-                String str2 = f.phone;
-                int i = 4;
-                while (true) {
-                    if (i >= 1) {
-                        List list = (List) this.u1.get(str2.substring(0, i));
-                        if (list != null && list.size() > 0) {
-                            String str3 = ((c23) list.get(0)).c;
-                            this.G1.setText(str3);
-                            if (str3.endsWith("0") && this.A1.startsWith("0")) {
-                                this.A1 = this.A1.substring(1);
-                            }
-                        } else {
-                            i--;
-                        }
-                    } else {
-                        Context context = a.b;
-                        if (context != null) {
-                            country = ((TelephonyManager) context.getSystemService(TelephonyManager.class)).getSimCountryIso().toUpperCase(Locale.US);
-                        } else {
-                            country = Locale.getDefault().getCountry();
-                        }
-                        this.G1.setText(country);
-                        if (country.endsWith("0") && this.A1.startsWith("0")) {
-                            this.A1 = this.A1.substring(1);
-                        }
-                    }
+                if (!arrayList2.isEmpty() && !bm.r2(false) && !hqa.A) {
+                    bm.g3(new ly7(vy7Var, arrayList2, (byte) 0));
+                    return;
                 }
-                this.I1.setText(this.A1);
-            } else {
-                this.G1.setText(this.A1);
-            }
-            this.A1 = null;
-        }
-    }
-
-    public final void D0(boolean z) {
-        float f;
-        ViewPropertyAnimator animate = this.M1.animate();
-        float f2 = 0.0f;
-        if (z) {
-            f = -cm.M(21.33f);
-        } else {
-            f = 0.0f;
-        }
-        ViewPropertyAnimator translationY = animate.translationY(f);
-        i83 i83Var = i83.h;
-        wz8.u(translationY, i83Var, 420L);
-        ViewPropertyAnimator animate2 = this.n1.animate();
-        if (z) {
-            f2 = -cm.M(10.665f);
-        }
-        animate2.translationY(f2).setInterpolator(i83Var).setDuration(420L).start();
-    }
-
-    public final void E0(boolean z) {
-        int i;
-        float f;
-        int i2;
-        float f2;
-        float f3;
-        float f4;
-        boolean z2 = this.K1.a.q;
-        final boolean z3 = !z2;
-        float f5 = 0.0f;
-        int i3 = 0;
-        f71 f71Var = this.p1;
-        if (z) {
-            f71Var.setVisibility(0);
-            ViewPropertyAnimator animate = this.p1.animate();
-            if (!z2) {
-                f3 = 1.0f;
-            } else {
-                f3 = 0.0f;
-            }
-            ViewPropertyAnimator alpha = animate.alpha(f3);
-            i83 i83Var = i83.h;
-            alpha.setInterpolator(i83Var).setDuration(420L).withEndAction(new Runnable(this) {
-                public final jy7 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r3;
-                    boolean z4 = z3;
-                    jy7 jy7Var = this.b;
-                    switch (b) {
-                        case 0:
-                            if (!z4) {
-                                jy7Var.p1.setVisibility(4);
-                                return;
-                            }
-                            return;
-                        case 1:
-                            if (!z4) {
-                                jy7Var.o1.setVisibility(4);
-                                return;
-                            }
-                            return;
-                        default:
-                            if (z4) {
-                                jy7Var.q1.setVisibility(4);
-                                return;
-                            }
-                            return;
-                    }
-                }
-            }).start();
-            this.o1.setVisibility(0);
-            ViewPropertyAnimator animate2 = this.o1.animate();
-            if (!z2) {
-                f4 = 1.0f;
-            } else {
-                f4 = 0.0f;
-            }
-            animate2.alpha(f4).setInterpolator(i83Var).setDuration(420L).withEndAction(new Runnable(this) {
-                public final jy7 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r3;
-                    boolean z4 = z3;
-                    jy7 jy7Var = this.b;
-                    switch (b) {
-                        case 0:
-                            if (!z4) {
-                                jy7Var.p1.setVisibility(4);
-                                return;
-                            }
-                            return;
-                        case 1:
-                            if (!z4) {
-                                jy7Var.o1.setVisibility(4);
-                                return;
-                            }
-                            return;
-                        default:
-                            if (z4) {
-                                jy7Var.q1.setVisibility(4);
-                                return;
-                            }
-                            return;
-                    }
-                }
-            }).start();
-            this.q1.setVisibility(0);
-            ViewPropertyAnimator animate3 = this.q1.animate();
-            if (z2) {
-                f5 = 1.0f;
-            }
-            animate3.alpha(f5).setInterpolator(i83Var).setDuration(420L).withEndAction(new Runnable(this) {
-                public final jy7 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r3;
-                    boolean z4 = z3;
-                    jy7 jy7Var = this.b;
-                    switch (b) {
-                        case 0:
-                            if (!z4) {
-                                jy7Var.p1.setVisibility(4);
-                                return;
-                            }
-                            return;
-                        case 1:
-                            if (!z4) {
-                                jy7Var.o1.setVisibility(4);
-                                return;
-                            }
-                            return;
-                        default:
-                            if (z4) {
-                                jy7Var.q1.setVisibility(4);
-                                return;
-                            }
-                            return;
-                    }
-                }
-            }).start();
-            return;
-        }
-        f71Var.animate().cancel();
-        if (!z2) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        this.p1.setVisibility(i);
-        if (!z2) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.p1.setAlpha(f);
-        this.o1.animate().cancel();
-        if (!z2) {
-            i2 = 0;
-        } else {
-            i2 = 8;
-        }
-        this.o1.setVisibility(i2);
-        if (!z2) {
-            f2 = 1.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        this.o1.setAlpha(f2);
-        this.q1.animate().cancel();
-        if (!z2) {
-            i3 = 4;
-        }
-        this.q1.setVisibility(i3);
-        if (z2) {
-            f5 = 1.0f;
-        }
-        this.q1.setAlpha(f5);
-    }
-
-    public final void F0(String str) {
-        if (this.U1 >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.U1, true);
-            this.U1 = -1;
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        mi6 mi6Var = this.s1;
-        ImageView imageView = this.J1;
-        if (isEmpty) {
-            wz8.u(imageView.animate().scaleX(0.5f).scaleY(0.5f).alpha(0.0f), i83.h, 420L);
-            mi6Var.setText("");
-            D0(true);
-            return;
-        }
-        wz8.u(imageView.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f), i83.h, 420L);
-        imageView.setImageDrawable(new ql2(cm.M(30.0f), cm.M(3.0f), j6c.u0(j6c.g5, this.K0)));
-        mi6Var.setText("");
-        D0(true);
-        cd5 cd5Var = new cd5(this, str, (byte) 13);
-        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) gz2.r(this.a).o0.get(om8.i(str, false));
-        if (tL_contact != null) {
-            TLRPC.User X1 = ep7.s1(this.a).X1(Long.valueOf(tL_contact.user_id));
-            if (X1 != null) {
-                cd5Var.a(X1);
                 return;
-            } else {
-                sr7.a0(this.a).a.b(new ln7(this, tL_contact, cd5Var, (byte) 11));
+            case 1:
+                int i2 = Calendar.getInstance().get(11);
+                if (i2 >= 11 && i2 <= 22) {
+                    vy7.m0.b(vy7Var.e0, null);
+                    vy7Var.Z(true);
+                    return;
+                }
+                vy7Var.R();
                 return;
-            }
-        }
-        TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-        tL_contacts_resolvePhone.phone = om8.i(str, false);
-        this.U1 = ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolvePhone, new ym7(this, cd5Var, (byte) 1));
-    }
-
-    public final void G0() {
-        String replaceAll = (this.G1.getText().toString() + this.I1.getText().toString()).replaceAll("[^\\d]+", "");
-        boolean z = false;
-        for (int min = Math.min(3, replaceAll.length()); min >= 0; min--) {
-            String substring = replaceAll.substring(0, min);
-            List list = (List) this.u1.get(substring);
-            if (list != null && !list.isEmpty()) {
-                List list2 = (List) this.v1.get(substring);
-                if (list2 != null && !list2.isEmpty()) {
-                    Iterator it = list2.iterator();
-                    while (true) {
-                        if (!it.hasNext()) {
-                            break;
+            case 2:
+                vy7Var.z();
+                return;
+            case 3:
+                try {
+                    if (Math.abs(SystemClock.elapsedRealtime() - vy7Var.X) > 100) {
+                        vy7Var.X = SystemClock.elapsedRealtime();
+                        if (vy7Var.Y == null) {
+                            SoundPool soundPool = new SoundPool(3, 1, 0);
+                            vy7Var.Y = soundPool;
+                            soundPool.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() {
+                                @Override
+                                public final void onLoadComplete(SoundPool soundPool2, int i3, int i4) {
+                                    switch (r1) {
+                                        case 0:
+                                            if (i4 == 0) {
+                                                try {
+                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
+                                                    return;
+                                                } catch (Exception e) {
+                                                    zf4.g(e, true);
+                                                    return;
+                                                }
+                                            }
+                                            return;
+                                        default:
+                                            if (i4 == 0) {
+                                                try {
+                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
+                                                    return;
+                                                } catch (Exception e2) {
+                                                    zf4.g(e2, true);
+                                                    return;
+                                                }
+                                            }
+                                            return;
+                                    }
+                                }
+                            });
                         }
-                        if (replaceAll.length() - min >= ((String) it.next()).replace(" ", "").length()) {
-                            z = true;
-                            break;
+                        int i3 = vy7Var.a0;
+                        if (i3 == 0 && !vy7Var.c0) {
+                            vy7Var.c0 = true;
+                            i3 = vy7Var.Y.load(a.b, 2131624202, 1);
+                            vy7Var.a0 = i3;
                         }
+                        int i4 = i3;
+                        if (i4 != 0) {
+                            try {
+                                vy7Var.Y.play(i4, 1.0f, 1.0f, 1, 0, 1.0f);
+                                return;
+                            } catch (Exception e) {
+                                zf4.g(e, true);
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
+            case 4:
+                vy7Var.Z(false);
+                return;
+            case 5:
+                vy7Var.getClass();
+                if (Math.abs(SystemClock.elapsedRealtime()) > 500) {
+                    try {
+                        if (vy7Var.Y == null) {
+                            SoundPool soundPool2 = new SoundPool(3, 1, 0);
+                            vy7Var.Y = soundPool2;
+                            soundPool2.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() {
+                                @Override
+                                public final void onLoadComplete(SoundPool soundPool22, int i32, int i42) {
+                                    switch (r1) {
+                                        case 0:
+                                            if (i42 == 0) {
+                                                try {
+                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
+                                                    return;
+                                                } catch (Exception e3) {
+                                                    zf4.g(e3, true);
+                                                    return;
+                                                }
+                                            }
+                                            return;
+                                        default:
+                                            if (i42 == 0) {
+                                                try {
+                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
+                                                    return;
+                                                } catch (Exception e22) {
+                                                    zf4.g(e22, true);
+                                                    return;
+                                                }
+                                            }
+                                            return;
+                                    }
+                                }
+                            });
+                        }
+                        int i5 = vy7Var.Z;
+                        if (i5 == 0 && !vy7Var.b0) {
+                            vy7Var.b0 = true;
+                            i5 = vy7Var.Y.load(a.b, 2131624199, 1);
+                            vy7Var.Z = i5;
+                        }
+                        int i6 = i5;
+                        if (i6 != 0) {
+                            try {
+                                vy7Var.Y.play(i6, 1.0f, 1.0f, 1, 0, 1.0f);
+                                return;
+                            } catch (Exception e3) {
+                                zf4.g(e3, true);
+                                return;
+                            }
+                        }
+                        return;
+                    } catch (Exception e4) {
+                        zf4.g(e4, true);
+                        return;
                     }
                 }
-            }
-            if (z) {
-                break;
-            }
+                return;
+            case 6:
+                kp6 kp6Var = vy7Var.c;
+                ArrayList arrayList3 = vy7Var.a;
+                int i7 = 0;
+                boolean z = false;
+                while (i7 < arrayList3.size()) {
+                    fc7 fc7Var2 = (fc7) arrayList3.get(i7);
+                    if (fc7Var2 != null && fc7Var2.J) {
+                        arrayList3.remove(i7);
+                        i7--;
+                        SparseArray sparseArray = (SparseArray) kp6Var.f(fc7.E0(fc7Var2.k));
+                        if (sparseArray != null) {
+                            sparseArray.remove(fc7Var2.i1());
+                            if (sparseArray.size() <= 0) {
+                                kp6Var.l(fc7.E0(fc7Var2.k));
+                            }
+                        }
+                        z = true;
+                    }
+                    i7++;
+                }
+                en7 messagesStorage = vy7Var.getMessagesStorage();
+                messagesStorage.a.b(new bl7(messagesStorage, (byte) 18));
+                if (z) {
+                    vy7Var.Z(false);
+                    return;
+                }
+                return;
+            case 7:
+                vy7Var.A();
+                return;
+            case 8:
+                ArrayList arrayList4 = vy7Var.E;
+                boolean isEmpty = arrayList4.isEmpty();
+                arrayList4.clear();
+                vy7Var.F.b();
+                en7 messagesStorage2 = vy7Var.getMessagesStorage();
+                messagesStorage2.a.b(new bl7(messagesStorage2, (byte) 17));
+                if (!isEmpty) {
+                    vy7Var.Z(false);
+                    return;
+                }
+                return;
+            case 9:
+                kp6 kp6Var2 = vy7Var.h;
+                vy7.m0.b(vy7Var.e0, null);
+                vy7Var.n.b();
+                for (int i8 = 0; i8 < kp6Var2.m(); i8++) {
+                    vy7.m0.b(((Integer) kp6Var2.n(i8)).intValue(), null);
+                }
+                kp6Var2.b();
+                return;
+            case 10:
+                vy7Var.S(vy7Var.t());
+                return;
+            case 11:
+                ArrayList arrayList5 = vy7Var.E;
+                long currentTimeMillis = System.currentTimeMillis();
+                int i9 = 0;
+                boolean z2 = false;
+                while (i9 < arrayList5.size()) {
+                    uy7 uy7Var = (uy7) arrayList5.get(i9);
+                    Iterator it = uy7Var.c.entrySet().iterator();
+                    while (it.hasNext()) {
+                        if (currentTimeMillis >= ((Long) ((Pair) ((Map.Entry) it.next()).getValue()).second).longValue()) {
+                            it.remove();
+                            z2 = true;
+                        }
+                    }
+                    if (z2) {
+                        if (uy7Var.c.isEmpty()) {
+                            en7 messagesStorage3 = vy7Var.getMessagesStorage();
+                            messagesStorage3.a.b(new gm7(messagesStorage3, uy7Var.a, (byte) 1));
+                            arrayList5.remove(i9);
+                            i9--;
+                        } else {
+                            en7 messagesStorage4 = vy7Var.getMessagesStorage();
+                            messagesStorage4.a.b(new im7(messagesStorage4, uy7Var, (byte) 4));
+                        }
+                    }
+                    i9++;
+                }
+                if (z2) {
+                    vy7Var.Z(false);
+                }
+                vy7Var.d0();
+                return;
+            case 12:
+                PowerManager.WakeLock wakeLock = vy7Var.W;
+                ArrayList arrayList6 = vy7Var.b;
+                if (l21.a) {
+                    zf4.b("delay reached");
+                }
+                if (!arrayList6.isEmpty()) {
+                    vy7Var.Z(true);
+                    arrayList6.clear();
+                }
+                try {
+                    if (wakeLock.isHeld()) {
+                        wakeLock.release();
+                        return;
+                    }
+                    return;
+                } catch (Exception e5) {
+                    zf4.g(e5, true);
+                    return;
+                }
+            default:
+                vy7Var.getNotificationCenter().a(vy7Var, 145);
+                return;
         }
-        String str = this.T1;
-        if (!z) {
-            if (!TextUtils.isEmpty(str)) {
-                this.T1 = null;
-                F0(null);
-            }
-        } else if (!TextUtils.equals(str, replaceAll)) {
-            this.T1 = replaceAll;
-            F0(replaceAll);
-        }
-    }
-
-    @Override
-    public final ArrayList N() {
-        ArrayList arrayList = new ArrayList();
-        int i = j6c.A6;
-        arrayList.add(new o7c(this.l1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (n7c) null, i));
-        arrayList.add(new o7c(this.m1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (n7c) null, i));
-        int i2 = j6c.e6;
-        arrayList.add(new o7c(this.G1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (n7c) null, i2));
-        int i3 = j6c.f6;
-        arrayList.add(new o7c(this.G1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (n7c) null, i3));
-        arrayList.add(new o7c(this.I1, 8388608, (Class[]) null, (Paint) null, (Drawable[]) null, (n7c) null, j6c.B6));
-        arrayList.add(new o7c(this.I1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (n7c) null, i2));
-        arrayList.add(new o7c(this.I1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (n7c) null, i3));
-        return arrayList;
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        cm.g3(new ey7(this, (byte) 0), 50L);
-    }
-
-    @Override
-    public final void k0() {
-        int themedColor;
-        super.k0();
-        try {
-            RadialProgressView radialProgressView = this.Q1;
-            e eVar = this.E1;
-            if (radialProgressView != null && eVar != null) {
-                radialProgressView.setProgressColor(eVar.getThemedColor(j6c.Bi));
-            }
-            FrameLayout frameLayout = this.R1;
-            if (frameLayout != null && eVar != null && ((themedColor = eVar.getThemedColor(j6c.xi)) != this.V1 || this.W1 != j6c.I.o())) {
-                this.W1 = j6c.I.o();
-                this.V1 = themedColor;
-                j6c.F1(frameLayout.getBackground(), themedColor, false);
-                j6c.F1(frameLayout.getBackground(), b6c.b(themedColor), true);
-                frameLayout.invalidate();
-            }
-            ImageView imageView = this.J1;
-            if (imageView != null && (imageView.getDrawable() instanceof ql2)) {
-                ((ql2) imageView.getDrawable()).b(j6c.u0(j6c.g5, this.K0));
-                imageView.invalidate();
-            }
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        if (this.y1) {
-            this.y1 = false;
-            return;
-        }
-        this.w1 = true;
-        this.G1.setText(((c23) this.t1.get(i)).c);
-        this.w1 = false;
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        this.l1.getEditText().requestFocus();
-        this.l1.getEditText().setSelection(this.l1.getEditText().length());
-        cm.g3(new ey7(this, (byte) 1), 50L);
-    }
-
-    @Override
-    public final void x(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.y7));
-        hashSet.add(Integer.valueOf(j6c.x7));
-        hashSet.add(Integer.valueOf(j6c.f6));
-        hashSet.add(Integer.valueOf(j6c.B6));
-    }
-
-    public final void x0() {
-        String str;
-        this.z1 = true;
-        cm.W3(this.P1, false, 0.5f, true, true);
-        cm.W3(this.Q1, true, 0.5f, true, true);
-        String str2 = "+" + this.G1.getText().toString() + this.I1.getText().toString();
-        String obj = this.l1.getEditText().getText().toString();
-        String obj2 = this.m1.getEditText().getText().toString();
-        k98 k98Var = this.q1;
-        if (k98Var.getVisibility() == 0) {
-            str = k98Var.getEditText().getText().toString();
-        } else {
-            str = "";
-        }
-        TLRPC.TL_contacts_importContacts tL_contacts_importContacts = new TLRPC.TL_contacts_importContacts();
-        TLRPC.TL_inputPhoneContact tL_inputPhoneContact = new TLRPC.TL_inputPhoneContact();
-        tL_inputPhoneContact.first_name = obj;
-        tL_inputPhoneContact.last_name = obj2;
-        tL_inputPhoneContact.phone = str2;
-        if (!TextUtils.isEmpty(str)) {
-            tL_inputPhoneContact.flags |= 1;
-            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            tL_inputPhoneContact.note = tL_textWithEntities;
-            tL_textWithEntities.text = str;
-        }
-        tL_contacts_importContacts.contacts.add(tL_inputPhoneContact);
-        ConnectionsManager.getInstance(this.a).bindRequestToGuid(ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_importContacts, new sh5(this, tL_inputPhoneContact, tL_contacts_importContacts, (byte) 26), 2), this.F1);
-        if (this.K1.a.q) {
-            Context context = getContext();
-            ArrayList<ContentProviderOperation> arrayList = new ArrayList<>();
-            ContentProviderOperation.Builder newInsert = ContentProviderOperation.newInsert(ContactsContract.RawContacts.CONTENT_URI);
-            newInsert.withValue("account_type", null);
-            newInsert.withValue("account_name", null);
-            arrayList.add(newInsert.build());
-            Uri uri = ContactsContract.Data.CONTENT_URI;
-            ContentProviderOperation.Builder withValue = ContentProviderOperation.newInsert(uri).withValueBackReference("raw_contact_id", 0).withValue("mimetype", "vnd.android.cursor.item/name");
-            if (!TextUtils.isEmpty(obj)) {
-                withValue = withValue.withValue("data2", obj);
-            }
-            if (!TextUtils.isEmpty(obj2)) {
-                withValue = withValue.withValue("data2", obj2);
-            }
-            arrayList.add(withValue.build());
-            if (!str2.isEmpty()) {
-                arrayList.add(ContentProviderOperation.newInsert(uri).withValueBackReference("raw_contact_id", 0).withValue("mimetype", "vnd.android.cursor.item/phone_v2").withValue("data1", str2).withValue("data2", 2).build());
-            }
-            try {
-                context.getContentResolver().applyBatch("com.android.contacts", arrayList);
-            } catch (OperationApplicationException | RemoteException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    @Override
-    public final void onNothingSelected(AdapterView adapterView) {
     }
 }

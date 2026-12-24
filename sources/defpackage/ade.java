@@ -1,60 +1,9 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class ade extends o8e {
-    public final transient Object s;
-
-    public ade(Object obj) {
-        super((byte) 4);
-        this.s = obj;
-    }
-
-    @Override
-    public final z7e A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            f6e f6eVar = z7e.n;
-            if (objArr[i] == null) {
-                ild.c(le9.l(i, "at index "));
-                return null;
-            }
+public abstract class ade {
+    public static final Object a(Object obj) {
+        if (obj instanceof hs2) {
+            return icf.a(((hs2) obj).a);
         }
-        return z7e.A(1, objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new iae(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return ny6.m("[", this.s.toString(), "]");
-    }
-
-    @Override
-    public final xsc u() {
-        return new iae(this.s);
+        return obj;
     }
 }

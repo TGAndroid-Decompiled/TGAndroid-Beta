@@ -1,17 +1,22 @@
 package defpackage;
-public final class c6f implements j58 {
-    public static final c6f a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)));
+import android.os.Parcel;
+public abstract class c6f extends hid implements ibf {
+    public c6f() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        throw new ClassCastException();
+        wzd.b(parcel);
+        t((ape) wzd.a(parcel, ape.CREATOR));
+        return true;
     }
 }

@@ -1,22 +1,21 @@
 package defpackage;
-public final class mba {
-    public static final mba a;
-    public static final mba b;
-    public static final mba[] c;
 
-    static {
-        ?? r0 = new Enum("LINE", 0);
-        a = r0;
-        ?? r1 = new Enum("TAB", 1);
-        b = r1;
-        c = new mba[]{r0, r1};
-    }
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class mba extends FrameLayout {
+    public FrameLayout a;
+    public mj b;
+    public cv8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
-    public static mba valueOf(String str) {
-        return (mba) Enum.valueOf(mba.class, str);
-    }
-
-    public static mba[] values() {
-        return (mba[]) c.clone();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(5.0f), bm.M(8.0f), bm.M(5.0f), bm.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + bm.M(44.0f), 1073741824));
     }
 }

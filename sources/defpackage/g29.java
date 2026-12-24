@@ -1,8 +1,11 @@
 package defpackage;
-public final class g29 extends skf {
-    public static final g29 b = new skf();
-    public static final g29 c = new skf();
-    public static final g29 d = new skf();
-    public static final g29 e = new skf();
-    public static final g29 f = new skf();
+
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class g29 extends qxb {
+    @Override
+    public final int a(int i) {
+        RectF rectF = ProfileActivity.g7;
+        return i;
+    }
 }

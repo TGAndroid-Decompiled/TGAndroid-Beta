@@ -1,35 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gde extends c4 {
-    public static final Parcelable.Creator<gde> CREATOR = new rfe((byte) 15);
-    public final long a;
-    public final sp5[] b;
-    public final int c;
-    public final boolean d;
-
-    public gde(long j, sp5[] sp5VarArr, int i, boolean z) {
-        this.a = j;
-        this.b = sp5VarArr;
-        this.d = z;
-        if (z) {
-            this.c = i;
-        } else {
-            this.c = -1;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class gde {
+    public static yi6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new yi6(new bj6(ui0.j(configuration)));
         }
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        hkf.o(parcel, 3, this.b, i);
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        hkf.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        hkf.s(parcel, r);
+        return yi6.a(configuration.locale);
     }
 }

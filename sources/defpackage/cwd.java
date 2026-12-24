@@ -1,26 +1,18 @@
 package defpackage;
-public final class cwd extends j5g {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public cwd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import com.google.android.gms.common.api.Status;
+public final class cwd implements cp9 {
+    public final byte a;
+    public final Status b;
+
+    public cwd(Status status, byte b) {
+        this.a = b;
+        this.b = status;
     }
 
     @Override
-    public final Object get(int i) {
-        suf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

@@ -1,127 +1,77 @@
 package defpackage;
 
-import java.net.URI;
-import java.security.SecureRandom;
-import java.util.TreeMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
-public final class hkd {
-    public final bt7 a;
-    public short b;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import java.util.Set;
+public final class hkd implements tkd {
+    public final vkd a;
 
-    public hkd() {
-        ?? obj = new Object();
-        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
-        this.a = obj;
+    public hkd(vkd vkdVar) {
+        this.a = vkdVar;
     }
 
-    public final ekd a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        int i;
-        SocketFactory socketFactory;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str != null) {
-            if (s >= 0) {
-                URI create = URI.create(str);
-                if (create != null) {
-                    if (s >= 0) {
-                        String scheme = create.getScheme();
-                        String userInfo = create.getUserInfo();
-                        SecureRandom secureRandom = rs7.a;
-                        String host = create.getHost();
-                        if (host == null) {
-                            String rawAuthority = create.getRawAuthority();
-                            if (rawAuthority != null && (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) != null && matcher2.matches()) {
-                                host = matcher2.group(2);
-                            } else {
-                                host = null;
-                            }
-                            if (host == null) {
-                                String uri = create.toString();
-                                if (uri != null && (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) != null && matcher.matches()) {
-                                    host = matcher.group(2);
-                                } else {
-                                    str2 = null;
-                                    int port = create.getPort();
-                                    String rawPath = create.getRawPath();
-                                    String rawQuery = create.getRawQuery();
-                                    if (scheme == null && scheme.length() != 0) {
-                                        if (!"wss".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
-                                            if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                                                nn6.k("Bad scheme: ".concat(scheme));
-                                                return null;
-                                            }
-                                            z = false;
-                                        } else {
-                                            z = true;
-                                        }
-                                        if (str2 != null && str2.length() != 0) {
-                                            if (rawPath == null || rawPath.length() == 0) {
-                                                str3 = "/";
-                                            } else {
-                                                if (!rawPath.startsWith("/")) {
-                                                    rawPath = "/".concat(rawPath);
-                                                }
-                                                str3 = rawPath;
-                                            }
-                                            if (port >= 0) {
-                                                i = port;
-                                            } else if (z) {
-                                                i = 443;
-                                            } else {
-                                                i = 80;
-                                            }
-                                            this.a.getClass();
-                                            if (z) {
-                                                socketFactory = SSLSocketFactory.getDefault();
-                                            } else {
-                                                socketFactory = SocketFactory.getDefault();
-                                            }
-                                            m5b m5bVar = new m5b(socketFactory, new ua(str2, i), s, null, null);
-                                            m5bVar.d = 1;
-                                            m5bVar.e = (short) 250;
-                                            m5bVar.f = true;
-                                            if (port >= 0) {
-                                                str2 = str2 + ":" + port;
-                                            }
-                                            if (rawQuery != null) {
-                                                str3 = ny6.m(str3, "?", rawQuery);
-                                            }
-                                            return new ekd(z, userInfo, str2, str3, m5bVar);
-                                        }
-                                        nn6.k("The host part is empty.");
-                                        return null;
-                                    }
-                                    nn6.k("The scheme part is empty.");
-                                    return null;
-                                }
-                            }
-                        }
-                        str2 = host;
-                        int port2 = create.getPort();
-                        String rawPath2 = create.getRawPath();
-                        String rawQuery2 = create.getRawQuery();
-                        if (scheme == null) {
-                        }
-                        nn6.k("The scheme part is empty.");
-                        return null;
-                    }
-                    nn6.k("The given timeout value is negative.");
-                    return null;
-                }
-                nn6.k("The given URI is null.");
-                return null;
+    @Override
+    public final th0 b(th0 th0Var) {
+        vkd vkdVar = this.a;
+        try {
+            qkd qkdVar = vkdVar.o;
+            a57 a57Var = qkdVar.N;
+            ((Set) a57Var.b).add(th0Var);
+            th0Var.g.set((old) a57Var.c);
+            yo yoVar = th0Var.o;
+            k65 k65Var = (k65) qkdVar.F.get(yoVar);
+            raf.i(k65Var, "Appropriate Api was not requested.");
+            if (!k65Var.q() && vkdVar.i.containsKey(yoVar)) {
+                th0Var.o(new Status(17, null, null, null));
+                return th0Var;
             }
-            nn6.k("The given timeout value is negative.");
-            return null;
+            try {
+                th0Var.n(k65Var);
+            } catch (DeadObjectException e) {
+                th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return th0Var;
+        } catch (DeadObjectException unused) {
+            gkd gkdVar = new gkd(this, this);
+            okd okdVar = vkdVar.e;
+            okdVar.sendMessage(okdVar.obtainMessage(1, gkdVar));
+            return th0Var;
         }
-        nn6.k("The given URI is null.");
-        return null;
+    }
+
+    @Override
+    public final void i(int i) {
+        vkd vkdVar = this.a;
+        vkdVar.h();
+        vkdVar.p.n(i);
+    }
+
+    @Override
+    public final boolean p() {
+        vkd vkdVar = this.a;
+        vkdVar.o.getClass();
+        vkdVar.h();
+        return true;
+    }
+
+    @Override
+    public final void a() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void d(Bundle bundle) {
+    }
+
+    @Override
+    public final void q(kv2 kv2Var, ap apVar, boolean z) {
     }
 }

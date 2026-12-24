@@ -1,38 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import org.telegram.tgnet.TLRPC;
-public final class sga implements yvc {
+public final class sga implements Runnable {
     public final byte a;
-    public final LinkedHashSet b;
-    public final Runnable c;
+    public final pia b;
+    public final TLRPC.Message c;
+    public final boolean d;
 
-    public sga(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
+    public sga(pia piaVar, TLRPC.Message message, boolean z, byte b) {
         this.a = b;
-        this.b = linkedHashSet;
-        this.c = runnable;
+        this.b = piaVar;
+        this.c = message;
+        this.d = z;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        LinkedHashSet linkedHashSet = this.b;
+        boolean z = this.d;
+        TLRPC.Message message = this.c;
+        pia piaVar = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (arrayList != null) {
-                    linkedHashSet.addAll(arrayList);
-                }
-                runnable.run();
+                piaVar.c0(message.id);
+                piaVar.h0(message.id, z);
+                return;
+            case 1:
+                piaVar.c0(message.id);
+                piaVar.h0(message.id, z);
                 return;
             default:
-                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
-                if (tL_emojiList != null) {
-                    linkedHashSet.addAll(tL_emojiList.document_id);
-                }
-                runnable.run();
+                piaVar.f0(message, z);
                 return;
         }
     }

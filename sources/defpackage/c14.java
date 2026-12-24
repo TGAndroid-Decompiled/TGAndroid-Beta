@@ -1,271 +1,168 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.content.Intent;
-import android.util.Property;
-import android.view.TextureView;
+import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashMap;
-import org.telegram.messenger.BringAppForegroundService;
-import org.telegram.messenger.a;
-public final class c14 implements sjd {
-    public final f14 a;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
+public final class c14 extends ai9 {
+    public final l14 c;
 
-    public c14(f14 f14Var) {
-        this.a = f14Var;
+    public c14(l14 l14Var) {
+        this.c = l14Var;
     }
 
     @Override
-    public final void a(boolean z, ojd ojdVar, float f, boolean z2) {
-        if (z) {
-            f14 f14Var = this.a;
-            if (f14Var.r1 != null) {
-                try {
-                    f14Var.b.setSystemUiVisibility(0);
-                    f14 f14Var2 = this.a;
-                    int i = f14Var2.E1;
-                    if (i != -2) {
-                        f14Var2.r1.setRequestedOrientation(i);
-                    }
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                }
-            }
-            if (this.a.n1.getVisibility() == 0) {
-                ViewGroup viewGroup = this.a.b;
-                viewGroup.setTranslationY(cm.M(10.0f) + viewGroup.getMeasuredHeight());
-                this.a.b0.setAlpha(0);
-            }
-            this.a.setOnShowListener(null);
-            f14 f14Var3 = this.a;
-            if (z2) {
-                TextureView textureView = f14Var3.l1.getTextureView();
-                View controlsView = this.a.l1.getControlsView();
-                ImageView textureImageView = this.a.l1.getTextureImageView();
-                yl9 B0 = this.a.B0(true, f);
-                float width = B0.c / textureView.getWidth();
-                AnimatorSet animatorSet = new AnimatorSet();
-                Property property = View.SCALE_X;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, property, width);
-                Property property2 = View.SCALE_Y;
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView, property2, width);
-                Property property3 = View.TRANSLATION_X;
-                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView, property3, B0.a);
-                Property property4 = View.TRANSLATION_Y;
-                ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(textureImageView, property4, B0.b);
-                ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(textureView, property, width);
-                ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(textureView, property2, width);
-                ObjectAnimator ofFloat7 = ObjectAnimator.ofFloat(textureView, property3, B0.a);
-                ObjectAnimator ofFloat8 = ObjectAnimator.ofFloat(textureView, property4, B0.b);
-                ViewGroup viewGroup2 = this.a.b;
-                ObjectAnimator ofFloat9 = ObjectAnimator.ofFloat(viewGroup2, property4, cm.M(10.0f) + viewGroup2.getMeasuredHeight());
-                ObjectAnimator ofInt = ObjectAnimator.ofInt(this.a.b0, uo.d, 0);
-                FrameLayout frameLayout = this.a.n1;
-                Property property5 = View.ALPHA;
-                animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ofFloat6, ofFloat7, ofFloat8, ofFloat9, ofInt, ObjectAnimator.ofFloat(frameLayout, property5, 0.0f), ObjectAnimator.ofFloat(controlsView, property5, 0.0f));
-                animatorSet.setInterpolator(new DecelerateInterpolator());
-                animatorSet.setDuration(250L);
-                animatorSet.addListener(new v5(this, ojdVar, (byte) 21));
-                animatorSet.start();
-                return;
-            }
-            if (f14Var3.n1.getVisibility() == 0) {
-                this.a.n1.setAlpha(1.0f);
-                this.a.n1.setVisibility(4);
-            }
-            ojdVar.run();
-            this.a.C();
-            return;
+    public final boolean D(cj9 cj9Var) {
+        if (cj9Var.f == 1) {
+            return true;
         }
-        if (a.x) {
-            try {
-                this.a.r1.startService(new Intent(a.b, BringAppForegroundService.class));
-            } catch (Throwable th) {
-                pj4.g(th, true);
-            }
-        }
-        f14 f14Var4 = this.a;
-        if (z2) {
-            f14Var4.setOnShowListener(f14Var4.K1);
-            yl9 B02 = this.a.B0(false, f);
-            TextureView textureView2 = this.a.l1.getTextureView();
-            ImageView textureImageView2 = this.a.l1.getTextureImageView();
-            float f2 = B02.c / textureView2.getLayoutParams().width;
-            textureImageView2.setScaleX(f2);
-            textureImageView2.setScaleY(f2);
-            textureImageView2.setTranslationX(B02.a);
-            textureImageView2.setTranslationY(B02.b);
-            textureView2.setScaleX(f2);
-            textureView2.setScaleY(f2);
-            textureView2.setTranslationX(B02.a);
-            textureView2.setTranslationY(B02.b);
+        return false;
+    }
+
+    public final int E(int i) {
+        int i2;
+        l14 l14Var = this.c;
+        y04 y04Var = l14Var.k1;
+        if (l14Var.y1) {
+            i2 = 2;
         } else {
-            f14Var4.x0();
+            i2 = 1;
         }
-        f14 f14Var5 = this.a;
-        f14Var5.g0 = true;
-        f14Var5.show();
-        if (z2) {
-            f14 f14Var6 = this.a;
-            f14Var6.I1 = 4;
-            f14Var6.b0.setAlpha(1);
-            ViewGroup viewGroup3 = this.a.b;
-            viewGroup3.setTranslationY(cm.M(10.0f) + viewGroup3.getMeasuredHeight());
-        }
-    }
-
-    @Override
-    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
-        f14 f14Var = this.a;
-        Activity activity = f14Var.r1;
-        FrameLayout frameLayout = f14Var.n1;
-        if (z) {
-            frameLayout.setVisibility(0);
-            frameLayout.setAlpha(1.0f);
-            frameLayout.addView(f14Var.l1.getAspectRatioView());
-            f14Var.G1 = false;
-            f14Var.F1 = z2;
-            if (activity != null) {
-                try {
-                    f14Var.E1 = activity.getRequestedOrientation();
-                    if (z2) {
-                        if (((WindowManager) activity.getSystemService("window")).getDefaultDisplay().getRotation() == 3) {
-                            activity.setRequestedOrientation(8);
-                        } else {
-                            activity.setRequestedOrientation(0);
-                        }
-                    }
-                    f14Var.b.setSystemUiVisibility(1028);
-                    return null;
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    return null;
-                }
+        int i3 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = y04Var.c;
+            if (i3 >= arrayListArr.length || i3 == i) {
+                break;
             }
-            return null;
-        }
-        frameLayout.setVisibility(4);
-        f14Var.F1 = false;
-        if (activity != null) {
-            try {
-                f14Var.b.setSystemUiVisibility(0);
-                activity.setRequestedOrientation(f14Var.E1);
-                return null;
-            } catch (Exception e2) {
-                pj4.g(e2, true);
-                return null;
+            int size = arrayListArr[i3].size();
+            if (y04Var.c.length > 1) {
+                size = Math.min(l14Var.t1.J << 1, size);
             }
+            i2 += size + 2;
+            i3++;
         }
-        return null;
+        return i2;
     }
 
     @Override
-    public final void c() {
-        f14 f14Var = this.a;
-        if (f14Var.l1.f()) {
-            f14Var.C();
-        }
-    }
-
-    @Override
-    public final void e() {
-        f14 f14Var = this.a;
-        b14 b14Var = f14Var.k1;
-        b14Var.setVisibility(0);
-        f14Var.s1.setVisibility(0);
-        f14Var.t1.setVisibility(4);
-        b14Var.setKeepScreenOn(true);
-        vjd vjdVar = f14Var.l1;
-        vjdVar.setVisibility(4);
-        vjdVar.getControlsView().setVisibility(4);
-        vjdVar.getTextureView().setVisibility(4);
-        if (vjdVar.getTextureImageView() != null) {
-            vjdVar.getTextureImageView().setVisibility(4);
-        }
-        f14Var.l1.g(null, null, null, null, false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Referer", "messenger.telegram.org");
-        try {
-            b14Var.loadUrl(f14Var.D1, hashMap);
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
-    }
-
-    @Override
-    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
-        f14 f14Var = this.a;
-        vjd vjdVar = f14Var.l1;
-        int[] iArr = f14Var.x1;
-        if (z) {
-            view.setTranslationY(0.0f);
-            TextureView textureView = new TextureView(f14Var.r1);
-            f14Var.E0(textureView, i, i2);
-            return textureView;
-        } else if (z2) {
-            f14Var.H1 = true;
-            vjdVar.getAspectRatioView().getLocationInWindow(iArr);
-            iArr[0] = iArr[0] - f14Var.K();
-            iArr[1] = (int) (iArr[1] - f14Var.b.getTranslationY());
-            TextureView textureView2 = vjdVar.getTextureView();
-            ImageView textureImageView = vjdVar.getTextureImageView();
-            AnimatorSet animatorSet = new AnimatorSet();
-            Property property = View.SCALE_X;
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, property, 1.0f);
-            Property property2 = View.SCALE_Y;
-            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView, property2, 1.0f);
-            Property property3 = View.TRANSLATION_X;
-            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView, property3, iArr[0]);
-            Property property4 = View.TRANSLATION_Y;
-            animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ObjectAnimator.ofFloat(textureImageView, property4, iArr[1]), ObjectAnimator.ofFloat(textureView2, property, 1.0f), ObjectAnimator.ofFloat(textureView2, property2, 1.0f), ObjectAnimator.ofFloat(textureView2, property3, iArr[0]), ObjectAnimator.ofFloat(textureView2, property4, iArr[1]), ObjectAnimator.ofFloat(f14Var.b, property4, 0.0f), ObjectAnimator.ofInt(f14Var.b0, uo.d, 51));
-            animatorSet.setInterpolator(new DecelerateInterpolator());
-            animatorSet.setDuration(250L);
-            animatorSet.addListener(new bk2(this, (byte) 18));
-            animatorSet.start();
-            return null;
+    public final int b() {
+        ?? r1;
+        int i;
+        int min;
+        ArrayList arrayList;
+        l14 l14Var = this.c;
+        y04 y04Var = l14Var.k1;
+        if (!znc.h(l14Var.a).p() && (arrayList = y04Var.b) != null && arrayList.size() == 1 && fc7.e4((TLRPC.TL_messages_stickerSet) y04Var.b.get(0))) {
+            r1 = 1;
         } else {
-            f14Var.b.setTranslationY(0.0f);
-            return null;
+            r1 = 0;
         }
-    }
-
-    @Override
-    public final void g(vjd vjdVar, boolean z) {
-        Activity activity = this.a.r1;
-        if (z) {
-            try {
-                activity.getWindow().addFlags(128);
-                return;
-            } catch (Exception e) {
-                pj4.g(e, true);
-                return;
+        l14Var.y1 = r1;
+        int i2 = r1 + 1;
+        if (y04Var.c == null) {
+            i = 0;
+        } else {
+            int i3 = 0;
+            i = 0;
+            while (true) {
+                ArrayList[] arrayListArr = y04Var.c;
+                if (i3 >= arrayListArr.length) {
+                    break;
+                }
+                ArrayList arrayList2 = arrayListArr[i3];
+                if (arrayList2 != null) {
+                    if (arrayListArr.length == 1) {
+                        min = arrayList2.size();
+                    } else {
+                        min = Math.min(y04Var.f.t1.J << 1, arrayList2.size());
+                    }
+                    i = min + i + 1;
+                }
+                i3++;
             }
         }
-        try {
-            activity.getWindow().clearFlags(128);
-        } catch (Exception e2) {
-            pj4.g(e2, true);
+        return Math.max(0, y04Var.c.length - 1) + i2 + i;
+    }
+
+    @Override
+    public final int d(int i) {
+        l14 l14Var = this.c;
+        y04 y04Var = l14Var.k1;
+        int i2 = 0;
+        if (i == 0) {
+            return 0;
+        }
+        int i3 = i - 1;
+        if (l14Var.y1) {
+            if (i3 == 1) {
+                return 3;
+            }
+            if (i3 > 0) {
+                i3 = i - 2;
+            }
+        }
+        int i4 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = y04Var.c;
+            if (i2 >= arrayListArr.length) {
+                return 1;
+            }
+            if (i3 == i4) {
+                return 2;
+            }
+            int size = arrayListArr[i2].size();
+            if (y04Var.c.length > 1) {
+                size = Math.min(l14Var.t1.J << 1, size);
+            }
+            int i5 = size + 1 + i4;
+            if (i3 == i5) {
+                return 4;
+            }
+            i4 = i5 + 1;
+            i2++;
         }
     }
 
     @Override
-    public final ViewGroup h() {
-        return this.a.c;
+    public final void t(defpackage.cj9 r17, int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c14.t(cj9, int):void");
     }
 
     @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final void d(float f) {
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2;
+        l14 l14Var = this.c;
+        if (i == 0) {
+            view = l14Var.j1;
+        } else {
+            boolean z = true;
+            if (i == 1) {
+                view2 = new View(l14Var.getContext());
+            } else if (i == 2) {
+                Context context = l14Var.getContext();
+                if (l14Var.k1.c.length > 1) {
+                    z = false;
+                }
+                view = new h14(l14Var, context, z);
+            } else if (i == 3) {
+                view2 = new TextView(l14Var.getContext());
+            } else if (i == 4) {
+                view2 = new View(l14Var.getContext());
+                int i2 = p0c.wf;
+                Pattern pattern = l14.L1;
+                r1c.h(i2, l14Var.H0, view2);
+                oi9 oi9Var = new oi9(-1, bm.i1());
+                ((ViewGroup.MarginLayoutParams) oi9Var).topMargin = bm.M(14.0f);
+                view2.setLayoutParams(oi9Var);
+            } else {
+                view = null;
+            }
+            view = view2;
+        }
+        return new cj9(view);
     }
 }

@@ -1,18 +1,48 @@
 package defpackage;
-public final class wnf implements j58 {
-    public static final wnf a = new Object();
-    public static final fi4 b = new fi4("width", y40.o(cyb.n(i8e.class, new d6e(1))));
-    public static final fi4 c = new fi4("height", y40.o(cyb.n(i8e.class, new d6e(2))));
-    public static final fi4 d = new fi4("startX", y40.o(cyb.n(i8e.class, new d6e(3))));
-    public static final fi4 e = new fi4("startY", y40.o(cyb.n(i8e.class, new d6e(4))));
+public final class wnf extends xxf {
+    private static final wnf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+
+    static {
+        ?? xxfVar = new xxf();
+        zzb = xxfVar;
+        xxf.e(wnf.class, xxfVar);
+    }
+
+    public static unf l() {
+        return (unf) zzb.j();
+    }
+
+    public static void m(wnf wnfVar, int i) {
+        wnfVar.zzd |= 2;
+        wnfVar.zzf = i;
+    }
+
+    public static void n(wnf wnfVar, int i) {
+        wnfVar.zze = i - 1;
+        wnfVar.zzd |= 1;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        l2g l2gVar = (l2g) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, l2gVar.a);
-        k58Var.a(c, l2gVar.b);
-        k58Var.a(d, l2gVar.c);
-        k58Var.a(e, l2gVar.d);
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new xxf();
+            }
+            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", qof.y, "zzf"});
+        }
+        return (byte) 1;
     }
 }

@@ -1,57 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class nj1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public boolean b = false;
-    public final r18 c;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class nj1 extends nx3 {
+    public final byte d0;
 
-    public nj1(r18 r18Var, byte b) {
-        this.a = b;
-        this.c = r18Var;
+    public nj1(Context context, oya oyaVar, e eVar, int i, boolean z, k0c k0cVar, byte b) {
+        super(context, oyaVar, eVar, i, z, k0cVar);
+        this.d0 = b;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r18 r18Var = this.c;
-        switch (b) {
+    public final void g() {
+        switch (this.d0) {
             case 0:
-                ck1 ck1Var = (ck1) r18Var;
-                ck1Var.r0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ck1Var.q0.invalidate();
-                if (!this.b && ck1Var.r0 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
-            case 1:
-                qj8 qj8Var = (qj8) r18Var;
-                qj8Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qj8Var.b0.invalidate();
-                if (!this.b && qj8Var.c0 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
-            case 2:
-                qtb qtbVar = (qtb) r18Var;
-                qtbVar.I2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                btb btbVar = qtbVar.H2;
-                if (btbVar != null) {
-                    btbVar.invalidate();
-                }
-                if (!this.b && qtbVar.I2 > 0.5f) {
-                    this.b = true;
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(bm.n);
                     return;
                 }
                 return;
             default:
-                f9c f9cVar = (f9c) r18Var;
-                f9cVar.n2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f9cVar.m2.invalidate();
-                if (!this.b && f9cVar.n2 > 0.5f) {
-                    this.b = true;
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(bm.n);
                     return;
                 }
                 return;

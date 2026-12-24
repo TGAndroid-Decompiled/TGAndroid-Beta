@@ -1,15 +1,8 @@
 package defpackage;
-public final class hq4 implements Runnable {
-    public final byte a;
-    public final iq4 b;
+public interface hq4 {
+    void a(int i, int i2, int i3);
 
-    public hq4(iq4 iq4Var, byte b) {
-        this.a = b;
-        this.b = iq4Var;
-    }
+    void b(int i, int i2, int i3);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hq4.run():void");
-    }
+    int c(int i, int i2);
 }

@@ -8,6 +8,6 @@ public final class ux extends TL_iv.PageBlock {
     public TL_iv.PageBlock d;
     public TL_iv.RichText e;
     public String f;
-    public ax i;
+    public yw i;
     public int j = Integer.MAX_VALUE;
 }

@@ -1,16 +1,14 @@
 package defpackage;
+
+import java.util.LinkedHashMap;
 public final class lvc {
-    public final byte a;
+    public final LinkedHashMap a = new LinkedHashMap();
 
-    public lvc(byte b) {
-        this.a = b;
-    }
-
-    public final java.lang.String a(int r10, int r11, byte[] r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lvc.a(int, int, byte[]):java.lang.String");
-    }
-
-    public final int b(java.lang.String r25, byte[] r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lvc.b(java.lang.String, byte[], int, int):int");
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        for (hvc hvcVar : linkedHashMap.values()) {
+            hvcVar.a();
+        }
+        linkedHashMap.clear();
     }
 }

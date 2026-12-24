@@ -1,15 +1,29 @@
 package defpackage;
-public final class pj3 implements rvc {
-    public final byte a;
-    public final wj3 b;
 
-    public pj3(wj3 wj3Var, byte b) {
+import android.animation.ValueAnimator;
+public final class pj3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final om3 b;
+
+    public pj3(om3 om3Var, byte b) {
         this.a = b;
-        this.b = wj3Var;
+        this.b = om3Var;
     }
 
     @Override
-    public final void a(java.lang.Object r13, java.lang.Object r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pj3.a(java.lang.Object, java.lang.Object):void");
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        om3 om3Var = this.b;
+        switch (b) {
+            case 0:
+                om3Var.U4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                om3Var.a5(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                om3Var.Y4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+        }
     }
 }

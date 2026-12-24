@@ -1,17 +1,10 @@
 package defpackage;
-public final class k1f implements j58 {
-    public static final k1f a = new Object();
-
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+public abstract class k1f {
+    public static final java.lang.Object a(defpackage.jq4 r5, defpackage.oz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k1f.a(jq4, oz2):java.lang.Object");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final java.lang.Object b(defpackage.jq4 r4, defpackage.oz2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k1f.b(jq4, oz2):java.lang.Object");
     }
 }

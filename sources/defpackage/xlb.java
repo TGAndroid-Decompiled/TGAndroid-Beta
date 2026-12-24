@@ -1,34 +1,65 @@
 package defpackage;
-public final class xlb implements Runnable {
-    public final byte a;
-    public final lmb b;
 
-    public xlb(lmb lmbVar, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
+public final class xlb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ArrayList b;
+    public final wda c;
+
+    public xlb(wda wdaVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = lmbVar;
+        this.c = wdaVar;
+        this.b = arrayList;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        lmb lmbVar = this.b;
+        wda wdaVar = this.c;
+        ArrayList arrayList = this.b;
         switch (b) {
             case 0:
-                lmbVar.m1.f();
-                return;
-            case 1:
-                lmbVar.m1.f();
-                return;
-            case 2:
-                lmbVar.dismiss();
-                l47.d0(lmbVar.a).i2(lmbVar.getContext(), lmbVar.L1, 1, lmbVar.E1, false, false);
-                return;
-            case 3:
-                ep7.s1(lmbVar.a).I3("stickers", lmbVar.E1, 1, null);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    wdaVar.removeView((View) arrayList.get(i));
+                }
+                wdaVar.getClass();
+                ylb ylbVar = (ylb) wdaVar.n;
+                wdaVar.h.clear();
+                wdaVar.b = null;
+                wdaVar.c = false;
+                ylbVar.b.setAllowDrawCursor(true);
+                mlb mlbVar = ylbVar.h;
+                if (mlbVar != null) {
+                    mlbVar.run();
+                }
+                if (ylbVar.M) {
+                    ylbVar.fullScroll(130);
+                    ylbVar.M = false;
+                    return;
+                }
                 return;
             default:
-                lmbVar.dismiss();
-                l47.d0(lmbVar.a).i2(lmbVar.getContext(), lmbVar.L1, 1, lmbVar.E1, false, false);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    wdaVar.removeView((View) arrayList.get(i2));
+                }
+                ArrayList arrayList2 = wdaVar.h;
+                ylb ylbVar2 = (ylb) wdaVar.n;
+                arrayList2.clear();
+                wdaVar.b = null;
+                wdaVar.c = false;
+                ylbVar2.b.setAllowDrawCursor(true);
+                mlb mlbVar2 = ylbVar2.h;
+                if (mlbVar2 != null) {
+                    mlbVar2.run();
+                }
+                if (ylbVar2.M) {
+                    ylbVar2.fullScroll(130);
+                    ylbVar2.M = false;
+                    return;
+                }
                 return;
         }
     }

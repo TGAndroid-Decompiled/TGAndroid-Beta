@@ -1,12 +1,25 @@
 package defpackage;
 
-import java.util.Date;
-public abstract class t3f {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
+import java.util.Collections;
+import java.util.Map;
+public final class t3f {
+    public static volatile t3f a;
+    public static volatile t3f b;
+    public static final t3f c;
+
+    static {
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
     }
 
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    public static void a() {
+        if (a == null) {
+            synchronized (t3f.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
+        }
     }
 }

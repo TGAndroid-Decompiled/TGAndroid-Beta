@@ -1,54 +1,92 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
+import android.text.SpannableString;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
+import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_stars;
-public final class rab extends ClickableSpan {
-    public final boolean[] a;
-    public final int b;
-    public final Context c;
-    public final f6c d;
-    public final long e;
-    public final String f;
-    public final String h;
+public final class rab extends xkc {
+    public static final int b = 0;
 
-    public rab(boolean[] zArr, int i, Context context, f6c f6cVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = f6cVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    static {
+        xkc.h(new xkc());
+    }
+
+    public static ykc i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
+        String e;
+        ykc M = ykc.M(rab.class);
+        M.d = i;
+        M.A = i2;
+        long j = tL_starsTopupOption.stars;
+        M.C = j;
+        M.m = wi6.H(' ', "StarsCount", (int) j);
+        if (tL_starsTopupOption.loadingStorePrice) {
+            e = null;
+        } else {
+            e = mj0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
+        }
+        M.n = e;
+        M.H = tL_starsTopupOption;
+        return M;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        float f;
+        sab sabVar = (sab) view;
+        int i = ykcVar.A;
+        CharSequence charSequence = ykcVar.m;
+        CharSequence charSequence2 = ykcVar.n;
+        jo joVar = sabVar.e;
+        TextView textView = sabVar.d;
+        boolean equals = TextUtils.equals(textView.getText(), charSequence);
+        sabVar.n = i;
+        if (!equals) {
+            sabVar.r.f(true, i);
         }
-        zArr[0] = true;
-        int i = this.b;
-        e eVar = new e(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        String str = this.f;
-        if (i2 != 0) {
-            eVar.a(Long.valueOf(j), str);
-            return;
+        textView.setText(charSequence);
+        if (charSequence2 == null) {
+            if (sabVar.f == null) {
+                SpannableString spannableString = new SpannableString("x");
+                sabVar.f = spannableString;
+                spannableString.setSpan(new fi6(bm.M(55.0f), joVar), 0, sabVar.f.length(), 33);
+            }
+            charSequence2 = sabVar.f;
         }
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new x9b(eVar, str, (byte) 1));
+        joVar.setText(charSequence2);
+        if (wi6.a0) {
+            f = -1.0f;
+        } else {
+            f = 1.0f;
+        }
+        if (equals) {
+            textView.animate().translationX(f * (i - 1) * bm.M(2.66f)).setDuration(320L).setInterpolator(a73.h).start();
+        } else {
+            textView.setTranslationX(f * (i - 1) * bm.M(2.66f));
+        }
+        sabVar.h = z;
+        sabVar.invalidate();
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
+    public final boolean c(ykc ykcVar, ykc ykcVar2) {
+        if (ykcVar.A == ykcVar2.A && ykcVar.d == ykcVar2.d && TextUtils.equals(ykcVar.n, ykcVar2.n)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new sab(context, k0cVar);
+    }
+
+    @Override
+    public final boolean e(ykc ykcVar, ykc ykcVar2) {
+        if (ykcVar.d == ykcVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

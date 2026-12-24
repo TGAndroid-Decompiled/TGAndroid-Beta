@@ -1,3 +1,3 @@
 package defpackage;
-public final class kud extends kpd {
+public final class kud extends b0e {
 }

@@ -1,37 +1,38 @@
 package defpackage;
-public final class dyc {
-    public static final dyc e = new dyc(-1, -1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
 
-    public dyc(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
+public final class dyc extends LinearLayout {
+    public final hyc a;
+
+    public dyc(hyc hycVar, Activity activity) {
+        super(activity);
+        this.a = hycVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof dyc) {
-                dyc dycVar = (dyc) obj;
-                if (this.a == dycVar.a && this.b == dycVar.b && this.c == dycVar.c && this.d == dycVar.d) {
-                    return true;
-                }
-                return false;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.F.getText();
+        if (sharedState != null && !TextUtils.isEmpty(text)) {
+            StringBuilder sb = new StringBuilder(text);
+            sb.append(", ");
+            if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
+                sb.append(wi6.M0(2131742770, null));
+            } else {
+                sb.append(wi6.M0(2131742773, null));
             }
-            return false;
+            long callDuration = sharedState.getCallDuration();
+            if (callDuration > 0) {
+                sb.append(", ");
+                sb.append(wi6.z((int) (callDuration / 1000)));
+            }
+            accessibilityNodeInfo.setText(sb);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((((((((((((((((217 + this.a) * 31) + 1) * 31) - 1) * 31) - 1) * 31) + 1065353216) * 31) - 1) * 31) - 1) * 961) + this.b) * 31) + this.c) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "VideoEncoderSettings{bitrate=" + this.a + ", bitrateMode=1, profile=-1, level=-1, iFrameIntervalSeconds=1.0, operatingRate=-1, priority=-1, repeatPreviousFrameIntervalUs=-1, maxBFrames=" + this.b + ", numNonBidirectionalTemporalLayers=" + this.c + ", numBidirectionalTemporalLayers=" + this.d + '}';
     }
 }

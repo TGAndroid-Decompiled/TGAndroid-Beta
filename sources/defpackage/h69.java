@@ -1,204 +1,512 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.a;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class h69 extends to {
-    public final byte b;
-    public final ProfileActivity c;
+public abstract class h69 extends FrameLayout implements tw7 {
+    public final bs0 a;
+    public final nwc b;
+    public final nhb c;
+    public final g69 d;
+    public int e;
+    public boolean f;
+    public ArrayList h;
+    public ValueAnimator n;
+    public float r;
+    public boolean s;
+    public final Rect w;
+    public final zm8 x;
 
-    public h69(ProfileActivity profileActivity, byte b) {
-        super("headerShadow", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = profileActivity;
-                super("avatarAnimationProgress", (byte) 0);
-                return;
-            default:
-                this.c = profileActivity;
-                return;
-        }
+    public h69(Context context, nhb nhbVar, final ora oraVar, k0c k0cVar) {
+        super(context);
+        this.w = new Rect();
+        this.c = nhbVar;
+        Objects.requireNonNull(nhbVar);
+        this.x = new zm8(nhbVar, (byte) 29);
+        final pra praVar = (pra) this;
+        bs0 bs0Var = new bs0(praVar, context, k0cVar, oraVar, (byte) 2);
+        this.a = bs0Var;
+        bs0Var.setAllowDisallowInterceptTouch(true);
+        g69 g69Var = new g69(praVar);
+        this.d = g69Var;
+        g69Var.a = nhbVar.a();
+        bs0Var.setAdapter(g69Var);
+        bs0Var.setTranslationY(bm.M(42.0f));
+        nwc n = bs0Var.n(10, true);
+        this.b = n;
+        n.i(p0c.pi, p0c.A6, p0c.ni, p0c.qi, p0c.m8);
+        n.r = 12;
+        n.setPreTabClick(new wpc() {
+            @Override
+            public final Object i(Integer num, Object obj) {
+                yhb storiesController;
+                byte b = r3;
+                final ora oraVar2 = oraVar;
+                pra praVar2 = praVar;
+                switch (b) {
+                    case 0:
+                        Integer num2 = (Integer) obj;
+                        if (praVar2.f) {
+                            return Boolean.TRUE;
+                        }
+                        if (num.intValue() == -1) {
+                            dk.P(oraVar2.a, oraVar2.b, oraVar2.c, new eea(oraVar2, (byte) 3));
+                            return Boolean.TRUE;
+                        }
+                        return Boolean.FALSE;
+                    default:
+                        View view = (View) obj;
+                        if (num.intValue() != -1 && num.intValue() != 0 && !praVar2.f) {
+                            final int intValue = num.intValue();
+                            kua kuaVar = oraVar2.d;
+                            e eVar = kuaVar.h1;
+                            storiesController = kuaVar.getStoriesController();
+                            if (storiesController.h(kuaVar.Z0)) {
+                                g16 K = g16.K(eVar, view);
+                                K.Z(new l49(oraVar2));
+                                K.b(2131231775, wi6.M0(2131744279, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        ora oraVar3 = oraVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                kua kuaVar2 = oraVar3.d;
+                                                kuaVar2.a1(i, kuaVar2.Z0, kuaVar2.h1);
+                                                return;
+                                            case 1:
+                                                kua kuaVar3 = oraVar3.d;
+                                                kuaVar3.c1(i, kuaVar3.Z0, kuaVar3.h1);
+                                                return;
+                                            case 2:
+                                                oraVar3.d.u1(i);
+                                                return;
+                                            default:
+                                                kua kuaVar4 = oraVar3.d;
+                                                kuaVar4.b1(i, kuaVar4.Z0, kuaVar4.h1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                kuaVar.h(new hm8(K, (byte) 18), eVar, kuaVar.Z0, intValue);
+                                K.b(2131232130, wi6.M0(2131744274, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        ora oraVar3 = oraVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                kua kuaVar2 = oraVar3.d;
+                                                kuaVar2.a1(i, kuaVar2.Z0, kuaVar2.h1);
+                                                return;
+                                            case 1:
+                                                kua kuaVar3 = oraVar3.d;
+                                                kuaVar3.c1(i, kuaVar3.Z0, kuaVar3.h1);
+                                                return;
+                                            case 2:
+                                                oraVar3.d.u1(i);
+                                                return;
+                                            default:
+                                                kua kuaVar4 = oraVar3.d;
+                                                kuaVar4.b1(i, kuaVar4.Z0, kuaVar4.h1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                K.b(2131232812, wi6.M0(2131744271, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        ora oraVar3 = oraVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                kua kuaVar2 = oraVar3.d;
+                                                kuaVar2.a1(i, kuaVar2.Z0, kuaVar2.h1);
+                                                return;
+                                            case 1:
+                                                kua kuaVar3 = oraVar3.d;
+                                                kuaVar3.c1(i, kuaVar3.Z0, kuaVar3.h1);
+                                                return;
+                                            case 2:
+                                                oraVar3.d.u1(i);
+                                                return;
+                                            default:
+                                                kua kuaVar4 = oraVar3.d;
+                                                kuaVar4.b1(i, kuaVar4.Z0, kuaVar4.h1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                K.b(2131232122, wi6.M0(2131744277, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        ora oraVar3 = oraVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                kua kuaVar2 = oraVar3.d;
+                                                kuaVar2.a1(i, kuaVar2.Z0, kuaVar2.h1);
+                                                return;
+                                            case 1:
+                                                kua kuaVar3 = oraVar3.d;
+                                                kuaVar3.c1(i, kuaVar3.Z0, kuaVar3.h1);
+                                                return;
+                                            case 2:
+                                                oraVar3.d.u1(i);
+                                                return;
+                                            default:
+                                                kua kuaVar4 = oraVar3.d;
+                                                kuaVar4.b1(i, kuaVar4.Z0, kuaVar4.h1);
+                                                return;
+                                        }
+                                    }
+                                }, true);
+                                K.c0();
+                            }
+                            return Boolean.TRUE;
+                        }
+                        return Boolean.FALSE;
+                }
+            }
+        });
+        n.setOnTabLongClick(new wpc() {
+            @Override
+            public final Object i(Integer num, Object obj) {
+                yhb storiesController;
+                byte b = r3;
+                final ora oraVar2 = oraVar;
+                pra praVar2 = praVar;
+                switch (b) {
+                    case 0:
+                        Integer num2 = (Integer) obj;
+                        if (praVar2.f) {
+                            return Boolean.TRUE;
+                        }
+                        if (num.intValue() == -1) {
+                            dk.P(oraVar2.a, oraVar2.b, oraVar2.c, new eea(oraVar2, (byte) 3));
+                            return Boolean.TRUE;
+                        }
+                        return Boolean.FALSE;
+                    default:
+                        View view = (View) obj;
+                        if (num.intValue() != -1 && num.intValue() != 0 && !praVar2.f) {
+                            final int intValue = num.intValue();
+                            kua kuaVar = oraVar2.d;
+                            e eVar = kuaVar.h1;
+                            storiesController = kuaVar.getStoriesController();
+                            if (storiesController.h(kuaVar.Z0)) {
+                                g16 K = g16.K(eVar, view);
+                                K.Z(new l49(oraVar2));
+                                K.b(2131231775, wi6.M0(2131744279, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        ora oraVar3 = oraVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                kua kuaVar2 = oraVar3.d;
+                                                kuaVar2.a1(i, kuaVar2.Z0, kuaVar2.h1);
+                                                return;
+                                            case 1:
+                                                kua kuaVar3 = oraVar3.d;
+                                                kuaVar3.c1(i, kuaVar3.Z0, kuaVar3.h1);
+                                                return;
+                                            case 2:
+                                                oraVar3.d.u1(i);
+                                                return;
+                                            default:
+                                                kua kuaVar4 = oraVar3.d;
+                                                kuaVar4.b1(i, kuaVar4.Z0, kuaVar4.h1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                kuaVar.h(new hm8(K, (byte) 18), eVar, kuaVar.Z0, intValue);
+                                K.b(2131232130, wi6.M0(2131744274, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        ora oraVar3 = oraVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                kua kuaVar2 = oraVar3.d;
+                                                kuaVar2.a1(i, kuaVar2.Z0, kuaVar2.h1);
+                                                return;
+                                            case 1:
+                                                kua kuaVar3 = oraVar3.d;
+                                                kuaVar3.c1(i, kuaVar3.Z0, kuaVar3.h1);
+                                                return;
+                                            case 2:
+                                                oraVar3.d.u1(i);
+                                                return;
+                                            default:
+                                                kua kuaVar4 = oraVar3.d;
+                                                kuaVar4.b1(i, kuaVar4.Z0, kuaVar4.h1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                K.b(2131232812, wi6.M0(2131744271, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        ora oraVar3 = oraVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                kua kuaVar2 = oraVar3.d;
+                                                kuaVar2.a1(i, kuaVar2.Z0, kuaVar2.h1);
+                                                return;
+                                            case 1:
+                                                kua kuaVar3 = oraVar3.d;
+                                                kuaVar3.c1(i, kuaVar3.Z0, kuaVar3.h1);
+                                                return;
+                                            case 2:
+                                                oraVar3.d.u1(i);
+                                                return;
+                                            default:
+                                                kua kuaVar4 = oraVar3.d;
+                                                kuaVar4.b1(i, kuaVar4.Z0, kuaVar4.h1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                K.b(2131232122, wi6.M0(2131744277, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        ora oraVar3 = oraVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                kua kuaVar2 = oraVar3.d;
+                                                kuaVar2.a1(i, kuaVar2.Z0, kuaVar2.h1);
+                                                return;
+                                            case 1:
+                                                kua kuaVar3 = oraVar3.d;
+                                                kuaVar3.c1(i, kuaVar3.Z0, kuaVar3.h1);
+                                                return;
+                                            case 2:
+                                                oraVar3.d.u1(i);
+                                                return;
+                                            default:
+                                                kua kuaVar4 = oraVar3.d;
+                                                kuaVar4.b1(i, kuaVar4.Z0, kuaVar4.h1);
+                                                return;
+                                        }
+                                    }
+                                }, true);
+                                K.c0();
+                            }
+                            return Boolean.TRUE;
+                        }
+                        return Boolean.FALSE;
+                }
+            }
+        });
+        addView(n, n6f.e(-1, 42, 48));
+        e(!nhbVar.h.isEmpty(), false, true);
     }
 
-    @Override
-    public final void b(Object obj, float f) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        b95 b95Var;
-        int u0;
-        int u02;
-        a aVar;
-        int u03;
-        a aVar2;
-        g3b g3bVar;
-        int u04;
+    private ArrayList<Integer> getAlbumIds() {
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        ArrayList arrayList2 = this.c.h;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(Integer.valueOf(((shb) obj).a));
+        }
+        return arrayList;
+    }
+
+    public final boolean a() {
+        ArrayList arrayList;
+        if (this.f && (arrayList = this.h) != null && !arrayList.equals(getAlbumIds())) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void b() {
         int i;
-        float f2;
-        int N1;
-        byte b = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity2 = (ProfileActivity) obj;
-                profileActivity.e1 = f;
-                return;
-            default:
-                a aVar3 = (a) obj;
-                if (profileActivity.q6 > 0.0f) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (f > 0.0f) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z != z2) {
-                    z3 = true;
-                } else {
+        nwc nwcVar = this.b;
+        if (nwcVar != null) {
+            i = nwcVar.getCurrentTabId();
+        } else {
+            i = 0;
+        }
+        nhb nhbVar = this.c;
+        boolean a = nhbVar.a();
+        g69 g69Var = this.d;
+        g69Var.a = a;
+        this.a.o(true);
+        e(!nhbVar.h.isEmpty(), true, false);
+        int i2 = this.e;
+        if (i2 > 0) {
+            if (g69Var.i(i2) != -1) {
+                bm.h3(new e69(this, this.e, (byte) 1), 500L);
+                this.e = 0;
+            }
+        } else if (nwcVar != null && i > 0 && nhbVar.b(i) == null) {
+            nwcVar.f(0, 0);
+        }
+    }
+
+    public abstract void c();
+
+    public final void d(boolean z, boolean z2) {
+        boolean z3;
+        if (this.f != z) {
+            this.f = z;
+            nwc nwcVar = this.b;
+            nwcVar.setReordering(z);
+            if (z) {
+                this.h = getAlbumIds();
+            }
+            boolean z4 = this.f;
+            kua kuaVar = ((pra) this).y;
+            kuaVar.setReorderSaveShown(z4);
+            boolean z5 = true;
+            kuaVar.L1(true);
+            kuaVar.W0();
+            if (!z) {
+                bm.r(this.x);
+                int currentPosition = nwcVar.getCurrentPosition();
+                g69 g69Var = this.d;
+                int f = g69Var.f(currentPosition);
+                ArrayList arrayList = this.h;
+                if (arrayList != null && arrayList.equals(getAlbumIds())) {
                     z3 = false;
-                }
-                profileActivity.q6 = f;
-                b95Var = ((e) profileActivity).glassEngine;
-                b95Var.g();
-                if (z3) {
-                    profileActivity.U1();
-                }
-                profileActivity.k4();
-                profileActivity.l4();
-                f69 f69Var = profileActivity.r;
-                if (f69Var != null && !profileActivity.t2) {
-                    Object tag = f69Var.getTag();
-                    if (tag instanceof Integer) {
-                        N1 = profileActivity.N1(j6c.u0(((Integer) tag).intValue(), profileActivity.D0), Boolean.valueOf(profileActivity.N0[0]));
-                    } else {
-                        N1 = profileActivity.N1(j6c.u0(j6c.v8, profileActivity.D0), Boolean.TRUE);
-                    }
-                    f69Var.setTextColor(lq2.f(f, N1, j6c.u0(j6c.yj, profileActivity.D0)));
-                }
-                profileActivity.n4();
-                g69 g69Var = profileActivity.y0;
-                if (g69Var != null) {
-                    g69Var.setActionBarActionMode(f);
-                }
-                ga9 ga9Var = profileActivity.z0;
-                if (ga9Var != null) {
-                    ga9Var.setActionBarActionMode(f);
-                }
-                profileActivity.g1.invalidate();
-                int i2 = -1;
-                if (profileActivity.I6 != null) {
-                    u0 = -1;
                 } else {
-                    u0 = j6c.u0(j6c.ei, profileActivity.D0);
+                    z3 = true;
                 }
-                int i3 = j6c.xj;
-                int u05 = j6c.u0(i3, profileActivity.D0);
-                int T0 = cm.T0(f, 1.0f, u0, u05);
-                profileActivity.f.setTextColor(T0);
-                Drawable drawable = profileActivity.x;
-                if (drawable != null) {
-                    if (profileActivity.I6 != null) {
-                        T0 = -1;
+                nhb nhbVar = this.c;
+                if (!z2) {
+                    if (z3) {
+                        nhbVar.e(this.h);
                     }
-                    drawable.setColorFilter(T0, PorterDuff.Mode.MULTIPLY);
+                } else if (z3) {
+                    nhbVar.f();
+                    nhbVar.g(false);
                 }
-                if (profileActivity.O != null) {
-                    profileActivity.O.b(cm.T0(f, 1.0f, j6c.u0(j6c.b8, profileActivity.D0), u05));
+                this.h = null;
+                if (!z2 && z3) {
+                    z5 = false;
                 }
-                if (profileActivity.I6 != null) {
-                    u02 = -1;
-                } else {
-                    u02 = j6c.u0(j6c.p8, profileActivity.D0);
-                }
-                int u06 = j6c.u0(j6c.s8, profileActivity.D0);
-                aVar = ((e) profileActivity).actionBar;
-                aVar.J(cm.T0(f, 1.0f, u02, u06), false);
-                uo7 uo7Var = profileActivity.I6;
-                if (uo7Var != null) {
-                    u03 = 1090519039;
-                } else if (uo7Var != null) {
-                    u03 = 553648127;
-                } else {
-                    u03 = j6c.u0(j6c.Z7, profileActivity.D0);
-                }
-                int u07 = j6c.u0(j6c.t8, profileActivity.D0);
-                aVar2 = ((e) profileActivity).actionBar;
-                aVar2.I(cm.T0(f, 1.0f, u03, u07), false);
-                profileActivity.g1.invalidate();
-                if (profileActivity.y != null) {
-                    uo7 uo7Var2 = profileActivity.I6;
-                    if (uo7Var2 != null) {
-                        int g = uo7Var2.g();
-                        boolean o = profileActivity.I6.o(j6c.I.o());
-                        uo7 uo7Var3 = profileActivity.I6;
-                        if (o) {
-                            i = uo7Var3.k();
-                        } else {
-                            i = uo7Var3.i();
-                        }
-                        int f3 = lq2.f(0.4f, g, i);
-                        if (j6c.I.o()) {
-                            f2 = -0.1f;
-                        } else {
-                            f2 = -0.08f;
-                        }
-                        u04 = j6c.a(0.1f, f2, f3);
-                    } else {
-                        u04 = j6c.u0(j6c.ii, profileActivity.D0);
-                    }
-                    profileActivity.y.setColorFilter(cm.T0(f, 1.0f, u04, j6c.u0(i3, profileActivity.D0)), PorterDuff.Mode.MULTIPLY);
-                }
-                if (profileActivity.L != null) {
-                    if (profileActivity.I6 == null) {
-                        i2 = j6c.u0(j6c.ji, profileActivity.D0);
-                    }
-                    profileActivity.L.setColorFilter(cm.T0(f, 1.0f, i2, j6c.u0(j6c.X5, profileActivity.D0)), PorterDuff.Mode.MULTIPLY);
-                }
-                if (profileActivity.H != null) {
-                    profileActivity.H.setColorFilter(cm.T0(f, 1.0f, j6c.u0(j6c.ii, profileActivity.D0), j6c.u0(i3, profileActivity.D0)), PorterDuff.Mode.MULTIPLY);
-                }
-                profileActivity.e4();
-                w79 w79Var = profileActivity.s0;
-                int i4 = w79.r;
-                ProfileActivity profileActivity3 = w79Var.n;
-                if (profileActivity3.P0) {
-                    g3bVar = profileActivity3.T0;
-                } else if (profileActivity3.R0) {
-                    g3bVar = profileActivity3.V0;
-                } else {
-                    g3bVar = profileActivity3.X0;
-                    if (g3bVar == null) {
-                        g3bVar = null;
-                    }
-                }
-                if (g3bVar != null) {
-                    if (profileActivity.Q0 || profileActivity.R0 || profileActivity.P0) {
-                        profileActivity.h3(0, profileActivity.Q1(), true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+                this.a.o(z5);
+                int i = g69Var.i(f);
+                nwcVar.g(0.0f, i, i);
+            }
         }
     }
 
     @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity2 = (ProfileActivity) obj;
-                return Float.valueOf(profileActivity.e1);
-            default:
-                a aVar = (a) obj;
-                return Float.valueOf(profileActivity.q6);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == xw7.p3 && ((Long) objArr[0]).longValue() == this.c.b) {
+            b();
         }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.s && super.dispatchTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void e(boolean z, boolean z2, boolean z3) {
+        if (this.s == z && !z3) {
+            return;
+        }
+        this.s = z;
+        setEnabled(z);
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
+        }
+        float f = 0.0f;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            this.r = f;
+            c();
+            return;
+        }
+        float f2 = this.r;
+        if (z) {
+            f = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.n = ofFloat;
+        ofFloat.setDuration(480L);
+        this.n.setInterpolator(a73.h);
+        this.n.addUpdateListener(new s39(this, (byte) 1));
+        this.n.start();
+    }
+
+    public int getCurrentAlbumId() {
+        return this.d.f(this.b.getCurrentPosition());
+    }
+
+    public float getVisibilityFactor() {
+        return this.r;
+    }
+
+    public float getVisualHeight() {
+        return getMeasuredHeight() * this.r;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nhb nhbVar = this.c;
+        xw7.f(nhbVar.a).b(this, xw7.p3);
+        if (this.s != nhbVar.h.isEmpty() && this.d.a == nhbVar.a()) {
+            return;
+        }
+        b();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        xw7.f(this.c.a).n(this, xw7.p3);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Rect rect = this.w;
+        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
+        setClipBounds(rect);
+    }
+
+    public void setInitialTabId(int i) {
+        if (this.d.i(i) != -1) {
+            bm.h3(new e69(this, i, (byte) 0), 500L);
+        } else {
+            this.e = i;
+        }
+    }
+
+    public void setReorderingAlbums(boolean z) {
+        d(z, true);
     }
 }

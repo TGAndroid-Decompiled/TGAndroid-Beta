@@ -1,30 +1,18 @@
 package defpackage;
-public final class n5c implements Runnable {
-    public final byte a;
-    public final p5c b;
-    public final o5c c;
+public final class n5c extends vs4 {
+    public final p07 f;
 
-    public n5c(p5c p5cVar, o5c o5cVar, byte b) {
-        this.a = b;
-        this.b = p5cVar;
-        this.c = o5cVar;
+    public n5c(y4c y4cVar, p07 p07Var) {
+        super(y4cVar);
+        this.f = p07Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        o5c o5cVar = this.c;
-        p5c p5cVar = this.b;
-        switch (b) {
-            case 0:
-                p5cVar.a(o5cVar);
-                return;
-            case 1:
-                p5cVar.a(o5cVar);
-                return;
-            default:
-                p5cVar.a(o5cVar);
-                return;
-        }
+    public final x4c m(int i, x4c x4cVar, long j) {
+        super.m(i, x4cVar, j);
+        p07 p07Var = this.f;
+        x4cVar.b = p07Var;
+        k07 k07Var = p07Var.b;
+        return x4cVar;
     }
 }

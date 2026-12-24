@@ -1,110 +1,66 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class p4f extends AbstractList implements lff {
-    public boolean a = true;
-
-    @Override
-    public boolean add(Object obj) {
-        f();
-        return super.add(obj);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        f();
-        return super.addAll(collection);
-    }
-
-    @Override
-    public void clear() {
-        f();
-        super.clear();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+public abstract class p4f {
+    public static int a(byte b) {
+        if (b < 0) {
+            return b + 256;
         }
-        if (!(obj instanceof List)) {
-            return false;
+        return b;
+    }
+
+    public static String b(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        try {
+            return new String(bArr, "ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            cub.c(e);
+            return null;
         }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
+    }
+
+    public static double c(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        return (((((bArr[0] << 24) & (-16777216)) | ((bArr[1] << 16) & 16711680)) | ((bArr[2] << 8) & 65280)) | (bArr[3] & 255)) / 1.073741824E9d;
+    }
+
+    public static double d(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        return (((((bArr[0] << 24) & (-16777216)) | ((bArr[1] << 16) & 16711680)) | ((bArr[2] << 8) & 65280)) | (bArr[3] & 255)) / 65536.0d;
+    }
+
+    public static float e(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[2];
+        byteBuffer.get(bArr);
+        return ((short) (((short) ((bArr[0] << 8) & 65280)) | (bArr[1] & 255))) / 256.0f;
+    }
+
+    public static int f(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get()) + (a(byteBuffer.get()) << 8);
+    }
+
+    public static long g(ByteBuffer byteBuffer) {
+        long j = byteBuffer.getInt();
+        if (j < 0) {
+            return j + 4294967296L;
         }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
+        return j;
+    }
+
+    public static long h(ByteBuffer byteBuffer) {
+        long g = g(byteBuffer) << 32;
+        if (g >= 0) {
+            return g(byteBuffer) + g;
         }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
+        nm4.j("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+        return 0L;
     }
 
-    public final void f() {
-        if (this.a) {
-            return;
-        }
-        hpd.a();
-    }
-
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        f();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        f();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        f();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public final boolean zza() {
-        return this.a;
-    }
-
-    @Override
-    public final void zzb() {
-        this.a = false;
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        f();
-        return super.addAll(i, collection);
+    public static int i(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get());
     }
 }

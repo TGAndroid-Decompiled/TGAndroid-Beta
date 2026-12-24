@@ -1,109 +1,152 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import sun.misc.Unsafe;
-public abstract class dj3 {
-    public static final cv3 a = new cv3("CLOSED", (byte) 3);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Collections;
+public final class dj3 extends bi9 {
+    public final byte f3;
+    public final cl3 g3;
 
-    public static void a(rd rdVar, rd rdVar2) {
-        boolean o0;
-        int[] iArr = {0};
-        do {
-            o0 = rdVar.o0(iArr[0]);
-            iArr[0] = iArr[0] + 1;
-            int u0 = rdVar.u0(iArr, 2);
-            if (u0 != 0) {
-                if (u0 != 1) {
-                    if (u0 == 2) {
-                        jr[] jrVarArr = new jr[2];
-                        ej3.d(rdVar, iArr, jrVarArr);
-                        c(rdVar, iArr, rdVar2, jrVarArr[0], jrVarArr[1]);
-                    } else {
-                        throw new Exception(String.format("[%s] Bad compression type '11' at the bit index '%d'.", dj3.class.getSimpleName(), Integer.valueOf(iArr[0])));
-                    }
-                } else {
-                    c(rdVar, iArr, rdVar2, rr4.e, mr4.e);
-                }
-            } else {
-                int i = ((iArr[0] + 7) & (-8)) / 8;
-                int l0 = (rdVar.l0(i) & 255) + ((rdVar.l0(i + 1) & 255) << 8);
-                int i2 = i + 4;
-                rdVar2.getClass();
-                byte[] array = ((ByteBuffer) rdVar.c).array();
-                int capacity = ((ByteBuffer) rdVar2.c).capacity();
-                int i3 = rdVar2.b + l0;
-                if (capacity < i3) {
-                    rdVar2.i0(i3 + 1024);
-                }
-                ((ByteBuffer) rdVar2.c).put(array, i2, l0);
-                rdVar2.b += l0;
-                iArr[0] = (i2 + l0) << 3;
-            }
-            if (rdVar.b <= iArr[0] / 8) {
-                o0 = true;
-                continue;
-            }
-        } while (!o0);
+    public dj3(cl3 cl3Var, Context context, byte b) {
+        super(context, null);
+        this.f3 = b;
+        this.g3 = cl3Var;
     }
 
-    public static final Object b(bga bgaVar, long j, l05 l05Var) {
-        while (true) {
-            bga bgaVar2 = bgaVar;
-            while (true) {
-                if (bgaVar2.d >= j && !bgaVar2.d()) {
-                    return bgaVar2;
-                }
-                Object objectVolatile = ey.a.getObjectVolatile(bgaVar2, jv2.a);
-                cv3 cv3Var = a;
-                if (objectVolatile == cv3Var) {
-                    return cv3Var;
-                }
-                bgaVar = (bga) ((jv2) objectVolatile);
-                if (bgaVar == null) {
-                    bga bgaVar3 = (bga) l05Var.invoke(Long.valueOf(bgaVar2.d + 1), bgaVar2);
-                    while (true) {
-                        Unsafe unsafe = ey.a;
-                        long j2 = jv2.a;
-                        if (unsafe.compareAndSwapObject(bgaVar2, j2, (Object) null, bgaVar3)) {
-                            if (bgaVar2.d()) {
-                                bgaVar2.e();
-                            }
-                            bgaVar2 = bgaVar3;
-                        } else if (unsafe.getObjectVolatile(bgaVar2, j2) != null) {
-                            break;
-                        }
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        boolean z;
+        switch (this.f3) {
+            case 1:
+                cl3 cl3Var = this.g3;
+                ArrayList arrayList = cl3Var.Q;
+                arrayList.clear();
+                int i = 0;
+                for (int i2 = 0; i2 < getChildCount(); i2++) {
+                    jj3 jj3Var = (jj3) getChildAt(i2);
+                    int U = RecyclerView.U(jj3Var);
+                    jj3Var.b = U;
+                    boolean z2 = true;
+                    jj3Var.a = true;
+                    if (U == 0) {
+                        z = true;
+                    } else {
+                        z = false;
                     }
+                    jj3Var.d = z;
+                    if (U != cl3Var.E.size() - 1) {
+                        z2 = false;
+                    }
+                    jj3Var.c = z2;
+                    arrayList.add(jj3Var);
                 }
-            }
+                Collections.sort(arrayList, cl3Var.x0);
+                while (i < arrayList.size()) {
+                    jj3 jj3Var2 = (jj3) arrayList.get(i);
+                    int save = canvas.save();
+                    canvas.translate(jj3Var2.getX(), jj3Var2.getY());
+                    if (jj3Var2.getAlpha() != 1.0f) {
+                        canvas2 = canvas;
+                        canvas2.saveLayerAlpha(-bm.M(4.0f), -bm.M(4.0f), bm.M(50.0f), bm.M(50.0f), (int) (jj3Var2.getAlpha() * 255.0f), 31);
+                    } else {
+                        canvas2 = canvas;
+                    }
+                    canvas2.scale(jj3Var2.getScaleX(), jj3Var2.getScaleY(), bm.M(14.0f), jj3Var2.getCy());
+                    jj3Var2.draw(canvas2);
+                    canvas2.restoreToCount(save);
+                    i++;
+                    canvas = canvas2;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
-    public static void c(rd rdVar, int[] iArr, rd rdVar2, jr jrVar, jr jrVar2) {
-        while (true) {
-            int q = jrVar.q(rdVar, iArr);
-            if (q == 256) {
-                return;
-            }
-            if (q >= 0 && q <= 255) {
-                rdVar2.s0(q);
-            } else {
-                int e = ej3.e(rdVar, iArr, q);
-                int c = ej3.c(rdVar, iArr, jrVar2);
-                int i = rdVar2.b;
-                byte[] bArr = new byte[e];
-                int i2 = i - c;
-                int i3 = 0;
-                int i4 = i2;
-                while (i3 < e) {
-                    if (i <= i4) {
-                        i4 = i2;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 0:
+                if (motionEvent.getAction() == 0) {
+                    cl3 cl3Var = this.g3;
+                    if (cl3Var.d0 > 0.2f || cl3Var.getAlpha() == 0.0f) {
+                        return false;
                     }
-                    bArr[i3] = rdVar2.l0(i4);
-                    i3++;
-                    i4++;
                 }
-                rdVar2.t0(bArr);
-            }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.f3) {
+            case 0:
+                if (this.g3.Q.contains(view)) {
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 1:
+                return false;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.f3) {
+            case 0:
+                ArrayList arrayList = this.g3.c0;
+                super.onLayout(z, i, i2, i3, i4);
+                for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                    ((Runnable) arrayList.get(i5)).run();
+                }
+                arrayList.clear();
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 1:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void q0(int i) {
+        switch (this.f3) {
+            case 1:
+                in5 in5Var = this.g3.K;
+                if (in5Var != null) {
+                    in5Var.f(true);
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 }

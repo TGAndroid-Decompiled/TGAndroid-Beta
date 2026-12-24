@@ -1,15 +1,14 @@
 package defpackage;
+public final class y1d {
+    public static final String b;
+    public final String a;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.view.View;
-public abstract class y1d {
-    public static View.AccessibilityDelegate a(View view) {
-        return view.getAccessibilityDelegate();
+    static {
+        String str = spc.a;
+        b = "0";
     }
 
-    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
+    public y1d(String str) {
+        this.a = str;
     }
 }

@@ -27,49 +27,49 @@ public final class y6 implements View.OnKeyListener {
                 t7Var.d.d(true);
                 return true;
             case 1:
-                zw1 zw1Var = (zw1) obj;
-                zw1Var.getClass();
+                zv1 zv1Var = (zv1) obj;
+                zv1Var.getClass();
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
                 if (i != 67 || keyEvent.getAction() != 0 || editTextBoldCursor.length() != 0) {
                     return false;
                 }
-                zw1Var.Na();
+                zv1Var.Ia();
                 return true;
             case 2:
-                v92 v92Var = (v92) obj;
+                n82 n82Var = (n82) obj;
                 EditTextBoldCursor editTextBoldCursor2 = (EditTextBoldCursor) view;
                 if (i != 67 || keyEvent.getAction() != 0 || editTextBoldCursor2.length() != 0) {
                     return false;
                 }
-                ImageView imageView = v92Var.f;
+                ImageView imageView = n82Var.f;
                 if (imageView != null) {
                     imageView.callOnClick();
                 }
                 return true;
             case 3:
-                x24 x24Var = (x24) obj;
-                if (i != 82 || keyEvent.getRepeatCount() != 0 || keyEvent.getAction() != 1 || !x24Var.isShowing()) {
+                d04 d04Var = (d04) obj;
+                if (i != 82 || keyEvent.getRepeatCount() != 0 || keyEvent.getAction() != 1 || !d04Var.isShowing()) {
                     return false;
                 }
-                x24Var.dismiss();
+                d04Var.dismiss();
                 return true;
             case 4:
-                lg8 lg8Var = (lg8) obj;
-                if (i != 67 || lg8Var.c0[2].length() != 0) {
+                jb8 jb8Var = (jb8) obj;
+                if (i != 67 || jb8Var.Z[2].length() != 0) {
                     return false;
                 }
-                lg8Var.c0[1].requestFocus();
-                EditTextBoldCursor editTextBoldCursor3 = lg8Var.c0[1];
+                jb8Var.Z[1].requestFocus();
+                EditTextBoldCursor editTextBoldCursor3 = jb8Var.Z[1];
                 editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                lg8Var.c0[1].dispatchKeyEvent(keyEvent);
+                jb8Var.Z[1].dispatchKeyEvent(keyEvent);
                 return true;
             default:
-                hx8 hx8Var = (hx8) obj;
+                gs8 gs8Var = (gs8) obj;
                 EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
                 if (i != 67 || keyEvent.getAction() != 0 || editTextBoldCursor4.length() != 0) {
                     return false;
                 }
-                ImageView imageView2 = hx8Var.f;
+                ImageView imageView2 = gs8Var.f;
                 if (imageView2 != null) {
                     imageView2.callOnClick();
                 }

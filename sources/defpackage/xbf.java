@@ -1,17 +1,32 @@
 package defpackage;
-public final class xbf implements j58 {
-    public static final xbf a = new Object();
+public final class xbf implements fdf {
+    public fdf[] a;
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (fdf fdfVar : this.a) {
+            if (fdfVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final uff zzb(Class cls) {
+        fdf[] fdfVarArr;
+        String str;
+        for (fdf fdfVar : this.a) {
+            if (fdfVar.zza(cls)) {
+                return fdfVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

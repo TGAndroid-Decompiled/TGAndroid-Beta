@@ -1,17 +1,23 @@
 package defpackage;
-public final class ree implements j58 {
-    public static final ree a = new Object();
 
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ree extends c4 {
+    public static final Parcelable.Creator<ree> CREATOR = new u8e((byte) 24);
+    public final int a;
+    public final n8e b;
+
+    public ree(int i, n8e n8eVar) {
+        this.a = i;
+        this.b = n8eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.k(parcel, 3, this.b, i);
+        ucf.s(parcel, r);
     }
 }

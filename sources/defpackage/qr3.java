@@ -1,37 +1,31 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class qr3 implements Runnable {
+import java.util.concurrent.Executor;
+public final class qr3 implements Executor {
+    public static final qr3 b = new qr3((byte) 0);
+    public static final qr3 c = new qr3((byte) 1);
+    public static final qr3 d = new qr3((byte) 2);
+    public static final qr3 e = new qr3((byte) 3);
     public final byte a;
-    public final boolean[] b;
-    public final llc c;
 
-    public qr3(boolean[] zArr, llc llcVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = llcVar;
+    public qr3(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void run() {
+    public final void execute(Runnable runnable) {
         switch (this.a) {
             case 0:
-                boolean[] zArr = this.b;
-                llc llcVar = this.c;
-                yr3[] yr3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    llcVar.a(null, null, true);
-                    return;
-                }
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
                 return;
             default:
-                boolean[] zArr2 = this.b;
-                llc llcVar2 = this.c;
-                yr3[] yr3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    llcVar2.a(null, null, true);
-                    return;
-                }
+                runnable.run();
                 return;
         }
     }

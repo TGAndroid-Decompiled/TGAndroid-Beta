@@ -1,111 +1,45 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-public final class k3b extends View {
-    public final ImageReceiver a;
-    public final ld0 b;
-    public final Paint c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+import org.telegram.tgnet.TLRPC;
+public final class k3b implements RequestDelegate {
+    public final byte a = 1;
+    public final o6b b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final Object f;
 
-    public k3b(Context context) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        this.b = new ld0((f6c) null);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        imageReceiver.p0(cm.M(28.0f));
-        paint.setStrokeWidth(cm.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator duration = ValueAnimator.ofFloat(this.d, f).setDuration(200L);
-            duration.setInterpolator(i83.f);
-            duration.addUpdateListener(new vha(this, (byte) 12));
-            duration.addListener(new t79(this, (byte) 25));
-            duration.start();
-            this.f = duration;
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.d = f;
-        invalidate();
+    public k3b(o6b o6bVar, long j, long j2, cqc cqcVar, long j3) {
+        this.b = o6bVar;
+        this.c = j;
+        this.d = j2;
+        this.f = cqcVar;
+        this.e = j3;
     }
 
     @Override
-    public final boolean isSelected() {
-        if (this.d == 1.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.H();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        float f = (this.d * 0.1f) + 0.9f;
-        canvas.scale(f, f);
-        int v0 = j6c.v0(null, j6c.g5, false);
-        Paint paint = this.c;
-        paint.setColor(v0);
-        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = cm.P;
-        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
-        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
-        canvas.restore();
-        if (!this.e) {
-            float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
-            float f2 = 2.0f * strokeWidth2;
-            ImageReceiver imageReceiver = this.a;
-            imageReceiver.h0(strokeWidth2, strokeWidth2, getWidth() - f2, getHeight() - f2);
-            imageReceiver.g(canvas);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                o6b o6bVar = this.b;
+                o6bVar.getClass();
+                bm.g3(new v3b(o6bVar, (de) obj, tLObject, this.c, this.d, this.e, tL_error));
+                return;
+            default:
+                bm.g3(new v3b(this.b, tLObject, this.c, this.d, (cqc) obj, tL_error, this.e));
+                return;
         }
     }
 
-    public void setAvatar(TLObject tLObject) {
-        ld0 ld0Var = this.b;
-        ld0Var.k(tLObject);
-        this.a.T(tLObject, ld0Var, null);
-    }
-
-    public void setHideAvatar(boolean z) {
-        this.e = z;
-        invalidate();
+    public k3b(o6b o6bVar, de deVar, long j, long j2, long j3) {
+        this.b = o6bVar;
+        this.f = deVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

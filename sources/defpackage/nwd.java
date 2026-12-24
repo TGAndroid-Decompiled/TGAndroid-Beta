@@ -1,98 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-public abstract class nwd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final e29 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile zvd e = null;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+public final class nwd {
+    public final std a;
+    public boolean b;
+    public long c;
+    public long d;
 
-    public nwd(e29 e29Var, String str, Object obj) {
-        String str2;
-        String str3;
-        if (((Uri) e29Var.b) != null) {
-            this.a = e29Var;
-            String valueOf = String.valueOf((String) e29Var.c);
-            if (str.length() != 0) {
-                str2 = valueOf.concat(str);
-            } else {
-                str2 = new String(valueOf);
-            }
-            this.c = str2;
-            String valueOf2 = String.valueOf((String) e29Var.d);
-            if (str.length() != 0) {
-                str3 = valueOf2.concat(str);
-            } else {
-                str3 = new String(valueOf2);
-            }
-            this.b = str3;
-            this.d = obj;
+    public nwd(std stdVar) {
+        if (stdVar != null) {
+            this.a = stdVar;
+        } else {
+            hed.f("ticker");
+            throw null;
+        }
+    }
+
+    public final void a() {
+        if (!this.b) {
+            this.b = true;
+            this.d = this.a.a();
             return;
         }
-        nn6.k("Must pass a valid SharedPreferences file name or ContentProvider URI");
-        throw null;
+        cub.b("This stopwatch is already running.");
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
-        }
-    }
-
-    public static Object c(nyd nydVar) {
-        try {
-            return nydVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return nydVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
-    }
-
-    public static boolean e() {
+    public final String toString() {
+        long j;
+        TimeUnit timeUnit;
         String str;
-        if (h == null) {
-            Context context = g;
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (Binder.getCallingPid() == Process.myPid()) {
-                str = context.getPackageName();
-            } else {
-                str = null;
-            }
-            if (thf.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
+        if (this.b) {
+            j = (this.a.a() - this.d) + this.c;
+        } else {
+            j = this.c;
         }
-        return h.booleanValue();
+        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        if (i > 0) {
+            timeUnit = TimeUnit.DAYS;
+        } else if (j / 3600000000000L > 0) {
+            timeUnit = TimeUnit.HOURS;
+        } else if (j / 60000000000L > 0) {
+            timeUnit = TimeUnit.MINUTES;
+        } else if (j / 1000000000 > 0) {
+            timeUnit = TimeUnit.SECONDS;
+        } else if (j / 1000000 > 0) {
+            timeUnit = TimeUnit.MILLISECONDS;
+        } else if (j / 1000 > 0) {
+            timeUnit = TimeUnit.MICROSECONDS;
+        } else {
+            timeUnit = timeUnit2;
+        }
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
+        switch (iwd.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                ad5.h();
+                return null;
+        }
+        return ho4.x(format, " ", str);
     }
-
-    public final java.lang.Object a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nwd.a():java.lang.Object");
-    }
-
-    public abstract Object d(String str);
 }

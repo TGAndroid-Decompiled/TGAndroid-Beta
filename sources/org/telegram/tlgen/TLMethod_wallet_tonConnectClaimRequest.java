@@ -1,0 +1,42 @@
+package org.telegram.tlgen;
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public class TLMethod_wallet_tonConnectClaimRequest extends TLMethod<TLRPC.Bool> {
+    public String app_request_id;
+    public byte[] challenge_answer;
+    public boolean declined;
+    private int flags;
+    public int msg_id;
+    public long session_id;
+
+    @Override
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1723169601);
+        int flag = TLObject.setFlag(this.flags, 2, this.declined);
+        this.flags = flag;
+        if (this.challenge_answer != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeString(this.app_request_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.challenge_answer);
+        }
+    }
+
+    @Override
+    public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+}

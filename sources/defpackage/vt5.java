@@ -1,70 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-public abstract class vt5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class vt5 implements Runnable {
+    public final byte a;
+    public final wt5 b;
+    public final long c;
+    public final long d;
 
-    public static void a() {
-        o03 o03Var = py5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) o03Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            o03Var.c = null;
-        }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+    public vt5(wt5 wt5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = wt5Var;
+        this.c = j;
+        this.d = j2;
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                wt5 wt5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = wt5Var.i.u;
+                String str = wt5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                bm.g3(new vt5(wt5Var, j, j2, (byte) 1));
+                return;
+            default:
+                wt5 wt5Var2 = this.b;
+                xw7.f(wt5Var2.h).k(144, wt5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
         }
-        return b;
-    }
-
-    public static boolean c(View... viewArr) {
-        boolean z;
-        Boolean bool = h;
-        if (bool == null) {
-            if (hwa.o() != 2) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
-    }
-
-    public static boolean d() {
-        if (!b && !e && !g) {
-            return false;
-        }
-        return true;
     }
 }

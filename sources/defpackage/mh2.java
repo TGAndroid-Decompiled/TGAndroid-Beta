@@ -1,31 +1,58 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class mh2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final l9c b;
-    public final float c;
-    public final boolean d;
-    public final yh2 e;
+import android.view.View;
+public final class mh2 implements ym7, vd, qh9, rh9 {
+    public final byte a;
+    public final ji2 b;
 
-    public mh2(yh2 yh2Var, l9c l9cVar, float f, boolean z) {
-        this.e = yh2Var;
-        this.b = l9cVar;
-        this.c = f;
-        this.d = z;
+    public mh2(ji2 ji2Var, byte b) {
+        this.a = b;
+        this.b = ji2Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        yh2 yh2Var = this.e;
-        yh2Var.K1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    public final boolean e(int i, View view) {
+        ji2 ji2Var = this.b;
+        if (ji2Var.getParentActivity() != null) {
+            gi9 adapter = ji2Var.c.getAdapter();
+            fi2 fi2Var = ji2Var.a;
+            if (adapter == fi2Var) {
+                return ji2Var.i0(fi2Var.E(i), false, view);
+            }
         }
-        this.b.setRadius(this.c * floatValue);
-        if (!this.a && yh2Var.K1 > 0.5f) {
-            this.a = true;
+        return false;
+    }
+
+    @Override
+    public final void f(float f, float f2, int i, View view) {
+        this.b.t0(i, view);
+    }
+
+    @Override
+    public final void run(long j) {
+        this.b.u0(j);
+    }
+
+    @Override
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        ji2 ji2Var = this.b;
+        switch (b) {
+            case 1:
+                ji2Var.z0();
+                return;
+            default:
+                ji2Var.finishFragment();
+                return;
         }
+    }
+
+    @Override
+    public final boolean v(View view) {
+        return false;
+    }
+
+    @Override
+    public final void s(View view, float f, float f2) {
     }
 }

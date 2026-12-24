@@ -1,67 +1,37 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class oj3 extends n3b implements pwb {
-    public final String r;
-    public final ywb s;
+import android.content.DialogInterface;
+public final class oj3 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final om3 b;
 
-    public oj3(String str, ywb ywbVar) {
-        super(new uwb[2], new vwb[2]);
-        this.r = str;
-        q(1024);
-        this.s = ywbVar;
+    public oj3(om3 om3Var, byte b) {
+        this.a = b;
+        this.b = om3Var;
     }
 
     @Override
-    public final xd3 f() {
-        return new uwb();
-    }
-
-    @Override
-    public final zd3 g() {
-        return new s3b(this);
-    }
-
-    @Override
-    public final String getName() {
-        return this.r;
-    }
-
-    @Override
-    public final vd3 h(Throwable th) {
-        return new Exception("Unexpected decode error", th);
-    }
-
-    @Override
-    public final vd3 i(xd3 xd3Var, zd3 zd3Var, boolean z) {
-        uwb uwbVar = (uwb) xd3Var;
-        vwb vwbVar = (vwb) zd3Var;
-        try {
-            ByteBuffer byteBuffer = uwbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            ywb ywbVar = this.s;
-            if (z) {
-                ywbVar.reset();
-            }
-            owb k = ywbVar.k(0, limit, array);
-            long j = uwbVar.e;
-            long j2 = uwbVar.r;
-            vwbVar.timeUs = j;
-            vwbVar.a = k;
-            if (j2 != Long.MAX_VALUE) {
-                j = j2;
-            }
-            vwbVar.b = j;
-            vwbVar.shouldBeSkipped = false;
-            return null;
-        } catch (qwb e) {
-            return e;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        om3 om3Var = this.b;
+        switch (b) {
+            case 0:
+                om3Var.Y3();
+                return;
+            case 1:
+                if (om3Var.Y3 != null) {
+                    om3Var.getMessagesController().y4(0L, om3Var.Y3);
+                    om3Var.Y3 = null;
+                    om3Var.h5();
+                    return;
+                }
+                return;
+            case 2:
+                om3Var.A3(true);
+                return;
+            default:
+                om3Var.A3(true);
+                return;
         }
-    }
-
-    @Override
-    public final void b(long j) {
     }
 }

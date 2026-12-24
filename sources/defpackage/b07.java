@@ -1,20 +1,30 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class b07 implements Runnable {
-    public final MediaController a;
+import android.net.Uri;
+public final class b07 {
+    public static final String b;
+    public final Uri a;
 
-    public b07(MediaController mediaController) {
-        this.a = mediaController;
+    static {
+        String str = spc.a;
+        b = "0";
     }
 
-    @Override
-    public final void run() {
-        MediaController mediaController = this.a;
-        ug7 ug7Var = mediaController.y0;
-        if (ug7Var == null) {
-            return;
+    public b07(gm3 gm3Var) {
+        this.a = (Uri) gm3Var.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if ((obj instanceof b07) && this.a.equals(((b07) obj).a)) {
+                return true;
+            }
+            return false;
         }
-        kj4.H(ug7Var.K1).d0(mediaController.y0.F0(), true, false);
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
     }
 }

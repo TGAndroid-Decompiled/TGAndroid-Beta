@@ -1,17 +1,17 @@
 package defpackage;
-public final class kqf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof kqf)) {
-            return true;
-        }
-        return false;
+
+import com.google.android.gms.common.api.Status;
+public final class kqf implements cp9 {
+    public final Status a;
+    public final xnd b;
+
+    public kqf(Status status, xnd xndVar) {
+        this.a = status;
+        this.b = xndVar;
     }
 
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+    @Override
+    public final Status a() {
+        return this.a;
     }
 }

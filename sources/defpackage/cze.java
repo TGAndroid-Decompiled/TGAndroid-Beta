@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class cze {
-    public static lt2 a() {
-        ?? n76Var = new n76(true);
-        n76Var.y(null);
-        return n76Var;
+public final class cze implements m08 {
+    public static final cze a = new Object();
+
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

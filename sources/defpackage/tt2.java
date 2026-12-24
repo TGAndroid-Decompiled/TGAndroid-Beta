@@ -1,16 +1,14 @@
 package defpackage;
-public final class tt2 implements ju2 {
-    public final byte a;
-    public final Object b;
+public final class tt2 {
+    public int a;
+    public final int b;
 
-    public tt2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public tt2(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final Object x(pp2 pp2Var) {
-        byte b = this.a;
-        return this.b;
+    public final String toString() {
+        return "Entry{count=" + this.a + ", offset=" + this.b + '}';
     }
 }

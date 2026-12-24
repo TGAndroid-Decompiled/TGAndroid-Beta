@@ -1,19 +1,28 @@
 package defpackage;
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-public interface gsd {
-    void a();
+import java.io.Serializable;
+public final class gsd extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
 
-    fi0 b(fi0 fi0Var);
+    public gsd(Object obj, m3 m3Var) {
+        super((byte) 2, false);
+        this.b = obj;
+        this.c = m3Var;
+    }
 
-    boolean c(fud fudVar);
+    @Override
+    public final Object getKey() {
+        return this.b;
+    }
 
-    void d();
+    @Override
+    public final Object getValue() {
+        return this.c;
+    }
 
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    @Override
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
+    }
 }

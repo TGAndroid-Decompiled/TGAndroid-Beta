@@ -1,29 +1,16 @@
 package defpackage;
-public final class mh6 implements Runnable {
-    public final byte a;
-    public final th6 b;
+public final class mh6 {
+    public final vq8 a;
+    public final y4c b;
+    public final f77 c;
+    public final long d;
+    public final float e;
 
-    public mh6(th6 th6Var, byte b) {
-        this.a = b;
-        this.b = th6Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        th6 th6Var = this.b;
-        switch (b) {
-            case 0:
-                l21.u(th6Var.getParentActivity(), on6.M0(2131745760, null));
-                return;
-            case 1:
-                th6Var.r.d.requestFocus();
-                cm.H3(th6Var.r.d);
-                return;
-            default:
-                th6Var.r.d.clearFocus();
-                cm.w1(th6Var.r.d);
-                return;
-        }
+    public mh6(vq8 vq8Var, y4c y4cVar, f77 f77Var, long j, float f, boolean z, long j2) {
+        this.a = vq8Var;
+        this.b = y4cVar;
+        this.c = f77Var;
+        this.d = j;
+        this.e = f;
     }
 }

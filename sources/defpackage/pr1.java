@@ -1,25 +1,27 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class pr1 extends js8 {
-    public final zw1 a;
+public final class pr1 implements vm7 {
+    public final boolean a;
+    public final qr1 b;
 
-    public pr1(zw1 zw1Var) {
-        this.a = zw1Var;
+    public pr1(qr1 qr1Var, boolean z) {
+        this.b = qr1Var;
+        this.a = z;
     }
 
     @Override
-    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            zw1 zw1Var = this.a;
-            if (i < zw1Var.ob.size()) {
-                zw1Var.Db((TLRPC.BotInlineResult) zw1Var.ob.get(i), z, i2, 0L);
+    public final void p(boolean z) {
+        zv1 zv1Var = this.b.b;
+        if (z) {
+            TLRPC.User user = zv1Var.f;
+            boolean z2 = this.a;
+            if (user != null || z2) {
+                en7 messagesStorage = zv1Var.getMessagesStorage();
+                messagesStorage.a.b(new fm7(messagesStorage, zv1Var.m6, new or1((byte) 1, this, z2), (byte) 0));
+                return;
             }
         }
-    }
-
-    @Override
-    public final defpackage.qs8 M(defpackage.ug7 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pr1.M(ug7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):qs8");
+        zv1Var.Ga(zv1Var.t4, z);
     }
 }

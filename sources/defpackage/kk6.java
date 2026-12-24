@@ -1,38 +1,29 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
-public final class kk6 extends AnimatorListenerAdapter {
+public final class kk6 implements Runnable {
     public final byte a;
-    public final float b;
-    public final lk6 c;
+    public final qk6 b;
+    public final Integer c;
 
-    public kk6(lk6 lk6Var, float f, byte b) {
+    public kk6(qk6 qk6Var, Integer num, byte b) {
         this.a = b;
-        this.c = lk6Var;
-        this.b = f;
+        this.b = qk6Var;
+        this.c = num;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        float f = this.b;
-        lk6 lk6Var = this.c;
+        Integer num = this.c;
+        qk6 qk6Var = this.b;
         switch (b) {
             case 0:
-                TextView textView = lk6Var.f;
-                int v0 = j6c.v0(null, j6c.s6, false);
-                int v02 = j6c.v0(null, j6c.h6, false);
-                lk6Var.s = f;
-                textView.setTextColor(lq2.f(f, v0, v02));
+                if (!qk6Var.b.isEmpty()) {
+                    bm.g3(new kk6(qk6Var, num, (byte) 1));
+                    return;
+                }
                 return;
             default:
-                TextView textView2 = lk6Var.d;
-                int v03 = j6c.v0(null, j6c.s6, false);
-                int v04 = j6c.v0(null, j6c.h6, false);
-                lk6Var.x = f;
-                textView2.setTextColor(lq2.f(f, v03, v04));
+                qk6Var.getNotificationCenter().k(79, num);
                 return;
         }
     }

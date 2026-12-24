@@ -1,355 +1,45 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import android.view.ActionProvider;
-import android.view.CollapsibleActionView;
-import android.view.ContextMenu;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
-import java.lang.reflect.Method;
-public final class le7 extends zp implements MenuItem {
-    public final ayb c;
-    public Method d;
+public final class le7 extends z92 {
+    public final pe7 B0;
 
-    public le7(Context context, ayb aybVar) {
-        super(context);
-        if (aybVar != null) {
-            this.c = aybVar;
-        } else {
-            nn6.k("Wrapped Object can not be null.");
-            throw null;
+    public le7(pe7 pe7Var, Context context) {
+        super(context, null, false, null);
+        this.B0 = pe7Var;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        pe7 pe7Var = this.B0;
+        pe7Var.X.g0(pe7Var.c0.getAvatarImageView().getX(), pe7Var.c0.getAvatarImageView().getY(), pe7Var.c0.getAvatarImageView().getWidth(), pe7Var.c0.getAvatarImageView().getHeight());
+        if (pe7Var.Z) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, pe7Var.X.q(), pe7Var.X.r());
+            pe7Var.X.g(canvas);
+            canvas.restore();
+        }
+        if (pe7Var.Y) {
+            int q = (int) (pe7Var.X.q() - (p0c.R0.getIntrinsicWidth() / 2));
+            int r = (int) (pe7Var.X.r() - (p0c.R0.getIntrinsicHeight() / 2));
+            Drawable drawable = p0c.R0;
+            drawable.setBounds(q, r, drawable.getIntrinsicWidth() + q, p0c.R0.getIntrinsicHeight() + r);
+            p0c.R0.draw(canvas);
         }
     }
 
     @Override
-    public final boolean collapseActionView() {
-        return this.c.collapseActionView();
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.X.H();
     }
 
     @Override
-    public final boolean expandActionView() {
-        return this.c.expandActionView();
-    }
-
-    @Override
-    public final ActionProvider getActionProvider() {
-        ie7 b = this.c.b();
-        if (b instanceof ie7) {
-            return b.a;
-        }
-        return null;
-    }
-
-    @Override
-    public final View getActionView() {
-        View actionView = this.c.getActionView();
-        if (actionView instanceof je7) {
-            return (View) ((je7) actionView).a;
-        }
-        return actionView;
-    }
-
-    @Override
-    public final int getAlphabeticModifiers() {
-        return this.c.getAlphabeticModifiers();
-    }
-
-    @Override
-    public final char getAlphabeticShortcut() {
-        return this.c.getAlphabeticShortcut();
-    }
-
-    @Override
-    public final CharSequence getContentDescription() {
-        return this.c.getContentDescription();
-    }
-
-    @Override
-    public final int getGroupId() {
-        return this.c.getGroupId();
-    }
-
-    @Override
-    public final Drawable getIcon() {
-        return this.c.getIcon();
-    }
-
-    @Override
-    public final ColorStateList getIconTintList() {
-        return this.c.getIconTintList();
-    }
-
-    @Override
-    public final PorterDuff.Mode getIconTintMode() {
-        return this.c.getIconTintMode();
-    }
-
-    @Override
-    public final Intent getIntent() {
-        return this.c.getIntent();
-    }
-
-    @Override
-    public final int getItemId() {
-        return this.c.getItemId();
-    }
-
-    @Override
-    public final ContextMenu.ContextMenuInfo getMenuInfo() {
-        return this.c.getMenuInfo();
-    }
-
-    @Override
-    public final int getNumericModifiers() {
-        return this.c.getNumericModifiers();
-    }
-
-    @Override
-    public final char getNumericShortcut() {
-        return this.c.getNumericShortcut();
-    }
-
-    @Override
-    public final int getOrder() {
-        return this.c.getOrder();
-    }
-
-    @Override
-    public final SubMenu getSubMenu() {
-        return this.c.getSubMenu();
-    }
-
-    @Override
-    public final CharSequence getTitle() {
-        return this.c.getTitle();
-    }
-
-    @Override
-    public final CharSequence getTitleCondensed() {
-        return this.c.getTitleCondensed();
-    }
-
-    @Override
-    public final CharSequence getTooltipText() {
-        return this.c.getTooltipText();
-    }
-
-    @Override
-    public final boolean hasSubMenu() {
-        return this.c.hasSubMenu();
-    }
-
-    @Override
-    public final boolean isActionViewExpanded() {
-        return this.c.isActionViewExpanded();
-    }
-
-    @Override
-    public final boolean isCheckable() {
-        return this.c.isCheckable();
-    }
-
-    @Override
-    public final boolean isChecked() {
-        return this.c.isChecked();
-    }
-
-    @Override
-    public final boolean isEnabled() {
-        return this.c.isEnabled();
-    }
-
-    @Override
-    public final boolean isVisible() {
-        return this.c.isVisible();
-    }
-
-    @Override
-    public final MenuItem setActionProvider(ActionProvider actionProvider) {
-        ie7 ie7Var = new ie7(this, actionProvider);
-        if (actionProvider == null) {
-            ie7Var = null;
-        }
-        this.c.a(ie7Var);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setActionView(int i) {
-        ayb aybVar = this.c;
-        aybVar.setActionView(i);
-        View actionView = aybVar.getActionView();
-        if (actionView instanceof CollapsibleActionView) {
-            aybVar.setActionView(new je7(actionView));
-        }
-        return this;
-    }
-
-    @Override
-    public final MenuItem setAlphabeticShortcut(char c) {
-        this.c.setAlphabeticShortcut(c);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setCheckable(boolean z) {
-        this.c.setCheckable(z);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setChecked(boolean z) {
-        this.c.setChecked(z);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setContentDescription(CharSequence charSequence) {
-        this.c.setContentDescription(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setEnabled(boolean z) {
-        this.c.setEnabled(z);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIcon(Drawable drawable) {
-        this.c.setIcon(drawable);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIconTintList(ColorStateList colorStateList) {
-        this.c.setIconTintList(colorStateList);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
-        this.c.setIconTintMode(mode);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIntent(Intent intent) {
-        this.c.setIntent(intent);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setNumericShortcut(char c) {
-        this.c.setNumericShortcut(c);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
-        ke7 ke7Var;
-        if (onActionExpandListener != null) {
-            ke7Var = new ke7(this, onActionExpandListener);
-        } else {
-            ke7Var = null;
-        }
-        this.c.setOnActionExpandListener(ke7Var);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        xxb xxbVar;
-        if (onMenuItemClickListener != null) {
-            xxbVar = new xxb(this, onMenuItemClickListener);
-        } else {
-            xxbVar = null;
-        }
-        this.c.setOnMenuItemClickListener(xxbVar);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setShortcut(char c, char c2) {
-        this.c.setShortcut(c, c2);
-        return this;
-    }
-
-    @Override
-    public final void setShowAsAction(int i) {
-        this.c.setShowAsAction(i);
-    }
-
-    @Override
-    public final MenuItem setShowAsActionFlags(int i) {
-        this.c.setShowAsActionFlags(i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTitle(CharSequence charSequence) {
-        this.c.setTitle(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTitleCondensed(CharSequence charSequence) {
-        this.c.setTitleCondensed(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTooltipText(CharSequence charSequence) {
-        this.c.setTooltipText(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setVisible(boolean z) {
-        return this.c.setVisible(z);
-    }
-
-    @Override
-    public final MenuItem setAlphabeticShortcut(char c, int i) {
-        this.c.setAlphabeticShortcut(c, i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIcon(int i) {
-        this.c.setIcon(i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setNumericShortcut(char c, int i) {
-        this.c.setNumericShortcut(c, i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
-        this.c.setShortcut(c, c2, i, i2);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTitle(int i) {
-        this.c.setTitle(i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setActionView(View view) {
-        if (view instanceof CollapsibleActionView) {
-            view = new je7(view);
-        }
-        this.c.setActionView(view);
-        return this;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.B0.X.J();
     }
 }

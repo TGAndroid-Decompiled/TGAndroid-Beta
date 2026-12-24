@@ -1,13 +1,14 @@
 package defpackage;
-public final class re2 extends pn {
-    public final bf2 p;
+public interface re2 {
+    void dismiss();
 
-    public re2(bf2 bf2Var) {
-        this.p = bf2Var;
-    }
+    void g();
 
-    @Override
-    public final void invalidateSelf() {
-        this.p.invalidate();
-    }
+    void l();
+
+    void n();
+
+    void o();
+
+    void t(int i);
 }

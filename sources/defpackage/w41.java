@@ -1,270 +1,309 @@
 package defpackage;
 
+import android.app.Notification;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.e;
-public class w41 {
-    public static w41 x;
-    public int a;
-    public int b;
-    public j31 c;
-    public j7b d;
-    public final a41 e;
-    public final m31 f;
-    public final e g;
-    public final FrameLayout h;
-    public final Runnable i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public s31 q;
-    public z31 r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public Runnable w;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.Locale;
+public final class w41 implements y97, tud {
+    public static final b31 f = new Object();
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
 
-    public w41(e eVar, FrameLayout frameLayout, a41 a41Var, int i) {
-        this.i = new l31(this, (byte) 2);
-        this.s = true;
-        this.v = true;
-        this.e = a41Var;
-        this.o = !(a41Var instanceof b41);
-        this.f = new m31(this, a41Var, frameLayout);
-        this.g = eVar;
-        this.h = frameLayout;
-        this.j = i;
+    public w41(defpackage.kx7 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w41.<init>(kx7):void");
     }
 
-    public static void a(FrameLayout frameLayout, s31 s31Var) {
-        if (frameLayout != null) {
-            frameLayout.setTag(2131296353, s31Var);
-        }
+    public static void m(Notification notification) {
+        notification.sound = null;
+        notification.vibrate = null;
+        notification.defaults &= -4;
     }
 
-    public static void d(FrameLayout frameLayout) {
-        w41 w41Var;
-        int childCount = frameLayout.getChildCount();
-        int i = 0;
-        while (true) {
-            if (i < childCount) {
-                View childAt = frameLayout.getChildAt(i);
-                if (childAt instanceof a41) {
-                    w41Var = ((a41) childAt).bulletin;
-                    break;
-                }
-                i++;
-            } else {
-                w41Var = null;
-                break;
-            }
-        }
-        if (w41Var != null) {
-            w41Var.c(0L, ep7.e1().getBoolean("view_animations", true));
-        }
+    @Override
+    public final boolean a() {
+        return true;
     }
 
-    public static void e() {
-        w41 w41Var = x;
-        if (w41Var != null) {
-            w41Var.b();
-        }
-    }
-
-    public static w41 f(FrameLayout frameLayout, a41 a41Var, int i) {
-        if (frameLayout == null) {
-            return new w41();
-        }
-        return new w41(null, frameLayout, a41Var, i);
-    }
-
-    public static w41 g(e eVar, a41 a41Var, int i) {
-        if (eVar == null) {
-            return new w41();
-        }
-        if (eVar instanceof zw1) {
-            ls4 ls4Var = a41.IN_OUT_OFFSET_Y;
-            a41Var.e(-2, 1);
-        } else if (eVar instanceof bp3) {
-            ls4 ls4Var2 = a41.IN_OUT_OFFSET_Y;
-            a41Var.e(-1, 0);
-        }
-        return new w41(eVar, eVar.getBulletinLayoutContainer(), a41Var, i);
-    }
-
-    public static void h(FrameLayout frameLayout) {
-        if (frameLayout != null) {
-            frameLayout.setTag(2131296353, null);
-        }
-    }
-
-    public final void b() {
-        c(0L, ep7.e1().getBoolean("view_animations", true));
-    }
-
-    public final void c(long j, boolean z) {
-        a41 a41Var = this.e;
-        if (a41Var != null && this.m) {
-            this.m = false;
-            if (x == this) {
-                x = null;
-            }
-            WeakHashMap weakHashMap = c2d.a;
-            if (a41Var.isLaidOut() || this.u) {
-                a41Var.removeCallbacks(this.i);
-                if (z) {
-                    a41Var.transitionRunningExit = true;
-                    a41Var.delegate = this.q;
-                    a41Var.invalidate();
-                    if (j >= 0 && !this.l) {
-                        ?? obj = new Object();
-                        obj.a = j;
-                        this.r = obj;
-                    } else if (a41Var != null && this.r == null) {
-                        this.r = a41Var.createTransition();
-                    }
-                    z31 z31Var = this.r;
-                    Objects.requireNonNull(a41Var);
-                    z31Var.C0(a41Var, new k31(a41Var, (byte) 0), new l31(this, (byte) 0), new fx(this, (byte) 2));
-                    return;
-                }
-            }
-            s31 s31Var = this.q;
-            if (s31Var != null && !a41Var.top) {
-                s31Var.b(0.0f);
-                this.q.c(this);
-            }
-            a41Var.onExitTransitionStart();
-            a41Var.onExitTransitionEnd();
-            a41Var.onHide();
-            if (this.h != null) {
-                cm.f3(new l31(this, (byte) 1));
-            }
-            a41Var.onDetach();
-            Runnable runnable = this.w;
-            if (runnable != null) {
-                runnable.run();
-            }
-        }
-    }
-
-    public final void i(boolean z) {
-        boolean z2;
-        a41 a41Var;
-        if (z && this.o) {
-            z2 = true;
+    @Override
+    public final void b(mxa mxaVar, t7 t7Var) {
+        boolean z;
+        if (mxaVar != null) {
+            z = true;
         } else {
-            z2 = false;
+            z = false;
         }
-        if (this.n != z2 && (a41Var = this.e) != null) {
-            this.n = z2;
-            Runnable runnable = this.i;
-            if (z2) {
-                int i = this.j;
-                if (i >= 0) {
-                    a41Var.postDelayed(runnable, i);
+        this.a = z;
+    }
+
+    @Override
+    public final boolean c(t7 t7Var, RectF rectF) {
+        LinearLayout linearLayout = (LinearLayout) this.b;
+        rectF.set(0.0f, 0.0f, linearLayout.getWidth(), linearLayout.getHeight());
+        return true;
+    }
+
+    @Override
+    public final ArrayList d(fx5 fx5Var) {
+        Bitmap createBitmap;
+        if (((h6e) this.e) == null) {
+            zzb();
+        }
+        if (((h6e) this.e) != null) {
+            Bitmap bitmap = fx5Var.a;
+            raf.h(bitmap);
+            int i = fx5Var.d;
+            int i2 = fx5Var.b;
+            int i3 = fx5Var.c;
+            if (i == 0) {
+                createBitmap = Bitmap.createBitmap(bitmap, 0, 0, i2, i3);
+            } else {
+                Matrix matrix = new Matrix();
+                matrix.postRotate(i);
+                createBitmap = Bitmap.createBitmap(bitmap, 0, 0, i2, i3, matrix, true);
+            }
+            try {
+                h6e h6eVar = (h6e) this.e;
+                raf.h(h6eVar);
+                o08 o08Var = new o08(createBitmap);
+                Parcel R = h6eVar.R();
+                int i4 = a0e.a;
+                R.writeStrongBinder(o08Var);
+                R.writeInt(1);
+                int r = ucf.r(R, 20293);
+                ucf.q(R, 2, 4);
+                R.writeInt(-1);
+                ucf.s(R, r);
+                Parcel T = h6eVar.T(R, 1);
+                fve[] fveVarArr = (fve[]) T.createTypedArray(fve.CREATOR);
+                T.recycle();
+                ArrayList arrayList = new ArrayList();
+                for (fve fveVar : fveVarArr) {
+                    arrayList.add(new ft5(fveVar.c, fveVar.d, fveVar.b, fveVar.a));
+                }
+                return arrayList;
+            } catch (RemoteException e) {
+                throw new fo7("Failed to run legacy image labeler.", e);
+            }
+        }
+        throw new fo7("Waiting for the image labeling module to be downloaded. Please wait.", 14);
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final boolean f(t7 t7Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
+    }
+
+    @Override
+    public final int getButtonsGlassBackgroundColor() {
+        vm0 vm0Var = (vm0) ((r15) this.d).b;
+        return vm0Var.a(vm0Var.e);
+    }
+
+    @Override
+    public final im0 getButtonsGlassColorProvider() {
+        return (r15) this.d;
+    }
+
+    @Override
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuDimAlpha() {
+        return -1;
+    }
+
+    @Override
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override
+    public final im0 getMenuGlassColorProvider() {
+        return (r15) this.d;
+    }
+
+    @Override
+    public final View getMenuHostView() {
+        return (LinearLayout) this.b;
+    }
+
+    @Override
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override
+    public final k0c getMenuResourcesProvider() {
+        return ((s15) this.e).d;
+    }
+
+    @Override
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuShiftY() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuView() {
+        return null;
+    }
+
+    @Override
+    public final mxa getOpenMenuOverlay() {
+        if (this.a) {
+            return (mxa) this.c;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final boolean j(t7 t7Var) {
+        return true;
+    }
+
+    @Override
+    public final qm0 k(mxa mxaVar) {
+        qm0 c = ((s15) this.e).c.e.c(mxaVar, null, false);
+        c.q((r15) this.d);
+        vu8.s(c, bm.M(14.0f), 6.0f);
+        return c;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final void setMenuGlassFrostedProgress(float f2) {
+        v55 v55Var = ((s15) this.e).c.f;
+        if (v55Var != null) {
+            v55Var.l(f2);
+        }
+        ((r15) this.d).a = f2;
+    }
+
+    @Override
+    public final void zzb() {
+        IInterface iidVar;
+        String str = (String) this.d;
+        Context context = (Context) this.b;
+        Log.d("LegacyLabelDelegate", "Try to load legacy label module.");
+        if (((h6e) this.e) == null) {
+            try {
+                IBinder b = xv3.c(context, xv3.b, str).b("com.google.android.gms.vision.label.ChimeraNativeImageLabelerCreator");
+                int i = she.b;
+                if (b == null) {
+                    iidVar = null;
+                } else {
+                    IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator");
+                    if (queryLocalInterface instanceof cpe) {
+                        iidVar = (cpe) queryLocalInterface;
+                    } else {
+                        iidVar = new iid(b, "com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator", (byte) 7);
+                    }
+                }
+                h6e Z = ((jce) iidVar).Z(new o08(context), (s5f) this.c);
+                this.e = Z;
+                if (Z == null && !this.a) {
+                    Log.d("LegacyLabelDelegate", "Request ICA optional module download.");
+                    c48.a(context);
+                    this.a = true;
+                }
+            } catch (RemoteException e) {
+                throw new fo7("Failed to create legacy image labeler.", e);
+            } catch (uv3 e2) {
+                if (!str.equals("com.google.android.gms.vision.dynamite")) {
+                    if (!this.a) {
+                        Log.d("LegacyLabelDelegate", "Request ICA optional module download.");
+                        c48.a(context);
+                        this.a = true;
+                        return;
+                    }
                     return;
                 }
-                return;
+                throw new fo7("Failed to load deprecated vision dynamite module.", e2);
             }
-            a41Var.removeCallbacks(runnable);
         }
     }
 
-    public w41 j() {
-        k(false);
-        return this;
-    }
-
-    public final void k(final boolean z) {
-        FrameLayout frameLayout;
-        if (!this.m && (frameLayout = this.h) != 0) {
-            this.m = true;
-            a41 a41Var = this.e;
-            a41Var.setTop(z);
-            CharSequence accessibilityText = a41Var.getAccessibilityText();
-            if (accessibilityText != null) {
-                cm.j2(accessibilityText);
+    @Override
+    public final void zzc() {
+        h6e h6eVar = (h6e) this.e;
+        if (h6eVar != null) {
+            try {
+                h6eVar.V(h6eVar.R(), 2);
+            } catch (RemoteException e) {
+                Log.e("LegacyLabelDelegate", "Failed to release legacy image labeler.", e);
             }
-            ViewParent parent = a41Var.getParent();
-            m31 m31Var = this.f;
-            if (parent == m31Var) {
-                w41 w41Var = x;
-                if (w41Var != null) {
-                    w41Var.b();
-                }
-                x = this;
-                a41Var.onAttach(this);
-                ?? r2 = new View.OnLayoutChangeListener() {
-                    @Override
-                    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                        int i9;
-                        w41 w41Var2 = w41.this;
-                        s31 s31Var = w41Var2.q;
-                        if ((s31Var == null || s31Var.a()) && !z) {
-                            s31 s31Var2 = w41Var2.q;
-                            if (s31Var2 != null) {
-                                i9 = s31Var2.e(w41Var2.a);
-                            } else {
-                                i9 = 0;
-                            }
-                            int i10 = w41Var2.p;
-                            if (i10 != i9) {
-                                j7b j7bVar = w41Var2.d;
-                                if (j7bVar != null && j7bVar.f) {
-                                    j7bVar.m.i = i9;
-                                } else {
-                                    j7b j7bVar2 = new j7b(new ns4(i10));
-                                    k7b k7bVar = new k7b();
-                                    k7bVar.i = i9;
-                                    k7bVar.b(900.0f);
-                                    k7bVar.a(1.0f);
-                                    j7bVar2.m = k7bVar;
-                                    w41Var2.d = j7bVar2;
-                                    j7bVar2.b(new z20(w41Var2, (byte) 1));
-                                    w41Var2.d.a(new ey0(w41Var2, (byte) 1));
-                                }
-                                w41Var2.d.h();
-                            }
-                        }
-                    }
-                };
-                this.c = r2;
-                frameLayout.addOnLayoutChangeListener(r2);
-                a41Var.addOnLayoutChangeListener(new n31(this, z));
-                if (!this.u) {
-                    a41Var.addOnAttachStateChangeListener(new jd(this, (byte) 4));
-                }
-                frameLayout.addView(m31Var);
-                return;
-            }
-            wzb.b("Layout has incorrect parent");
+            this.e = null;
         }
     }
 
-    public final void l() {
-        a41 a41Var = this.e;
-        if (a41Var != null) {
-            a41Var.updatePosition();
-        }
+    public w41(Context context, it5 it5Var) {
+        this.b = context;
+        Locale.getDefault().getLanguage().equals(Locale.ENGLISH.getLanguage());
+        this.c = new s5f(1, -1, it5Var.a, 1);
+        p65.b.getClass();
+        this.d = i75.a(context) >= 200400000 ? "com.google.android.gms.vision.ica" : "com.google.android.gms.vision.dynamite";
     }
 
-    public w41() {
-        this.i = new l31(this, (byte) 2);
-        this.o = true;
-        this.s = true;
-        this.v = true;
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        this.h = null;
+    public w41(za4 za4Var, is4 is4Var, w5c w5cVar, gxf gxfVar, boolean z) {
+        this.b = za4Var;
+        this.c = is4Var;
+        this.d = w5cVar;
+        this.e = gxfVar;
+        this.a = z;
+    }
+
+    public w41(s15 s15Var, LinearLayout linearLayout, mxa mxaVar) {
+        this.e = s15Var;
+        this.d = new r15(v7e.m(s15Var.d));
+        this.b = linearLayout;
+        this.c = mxaVar;
     }
 }

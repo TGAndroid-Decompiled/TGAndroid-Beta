@@ -1,19 +1,34 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public interface wv5 {
-    void a(float f);
+import j$.util.Objects;
+public final class wv5 extends dv5 {
+    @Override
+    public final ev5 a(Object obj) {
+        f(obj);
+        return this;
+    }
 
-    void b(ActionBarLayout actionBarLayout, boolean z);
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
+    }
 
-    void e(int[] iArr);
-
-    boolean h(e eVar, ActionBarLayout actionBarLayout);
-
-    boolean j();
-
-    boolean k(ActionBarLayout actionBarLayout);
-
-    boolean l(ActionBarLayout actionBarLayout, xv5 xv5Var);
+    public final xv5 g() {
+        int i = this.b;
+        if (i != 0) {
+            Object[] objArr = this.a;
+            if (i != 1) {
+                xv5 p = xv5.p(i, objArr);
+                this.b = p.size();
+                this.c = true;
+                return p;
+            }
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            int i2 = xv5.c;
+            return new hya(obj);
+        }
+        int i3 = xv5.c;
+        return nk9.s;
+    }
 }

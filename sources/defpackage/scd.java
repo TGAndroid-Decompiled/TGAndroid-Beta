@@ -1,14 +1,51 @@
 package defpackage;
-public final class scd {
-    public final float a;
-    public final float b;
-    public final boolean c;
-    public final boolean d;
 
-    public scd(float f, float f2, boolean z, boolean z2) {
-        this.a = f;
-        this.b = f2;
-        this.c = z;
-        this.d = z2;
+import android.os.AsyncTask;
+import java.util.concurrent.CountDownLatch;
+public final class scd extends AsyncTask {
+    public static final int f = 0;
+    public final String a;
+    public final CountDownLatch b = new CountDownLatch(1);
+    public final String[] c = new String[2];
+    public String d;
+    public final tcd e;
+
+    public scd(tcd tcdVar, String str) {
+        this.e = tcdVar;
+        this.a = str;
+    }
+
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.scd.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String[] strArr = (String[]) obj;
+        String str = strArr[0];
+        tcd tcdVar = this.e;
+        if (str != null) {
+            if (l21.a) {
+                StringBuilder sb = new StringBuilder("start play youtube video ");
+                sb.append(strArr[1]);
+                sb.append(" ");
+                nu9.s(strArr[0], sb);
+            }
+            tcdVar.x = true;
+            tcdVar.y = strArr[0];
+            String str2 = strArr[1];
+            tcdVar.E = str2;
+            if (str2.equals("hls")) {
+                tcdVar.I = true;
+            }
+            if (tcdVar.s) {
+                tcdVar.i();
+            }
+            tcdVar.j(false, true);
+            tcdVar.g0.d(true, true);
+        } else if (!isCancelled()) {
+            tcdVar.h();
+        }
     }
 }

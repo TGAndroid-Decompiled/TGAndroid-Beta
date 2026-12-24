@@ -1,15 +1,11 @@
 package defpackage;
-public final class fxd {
-    public static final fxd a;
-    public static final fxd[] b;
+public abstract class fxd {
+    public static final vb4 a;
+    public static final vb4[] b;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new fxd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static fxd[] values() {
-        return (fxd[]) b.clone();
+        vb4 vb4Var = new vb4("moduleinstall", 7L);
+        a = vb4Var;
+        b = new vb4[]{vb4Var};
     }
 }

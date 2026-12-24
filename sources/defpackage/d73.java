@@ -1,41 +1,24 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class d73 extends c4 {
-    public static final Parcelable.Creator<d73> CREATOR = new pzd((byte) 0);
-    public final String a;
-    public final String b;
+import java.util.List;
+public final class d73 {
+    public static final m61 c = new m61(new v41((byte) 2), is7.b);
+    public static final d73 d;
+    public static final String e;
+    public static final String f;
+    public final gk9 a;
+    public final long b;
 
-    public d73(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    static {
+        jv5 jv5Var = lv5.b;
+        d = new d73(0L, gk9.e);
+        String str = spc.a;
+        e = "0";
+        f = "1";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof d73)) {
-            return false;
-        }
-        d73 d73Var = (d73) obj;
-        if (ghf.a(this.a, d73Var.a) && ghf.a(this.b, d73Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.l(parcel, 2, this.b);
-        hkf.s(parcel, r);
+    public d73(long j, List list) {
+        this.a = lv5.w(c, list);
+        this.b = j;
     }
 }

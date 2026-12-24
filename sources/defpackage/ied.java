@@ -1,61 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class ied extends LinearLayout implements c6c {
-    public final f6c a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
+import android.graphics.BlendMode;
+import android.graphics.Paint;
+public abstract class ied {
+    public static final BlendMode[] a;
 
-    public ied(Context context, f6c f6cVar) {
-        super(context);
-        setOrientation(0);
-        this.a = f6cVar;
-        setPadding(cm.M(20.0f), 0, cm.M(13.0f), 0);
-        LinearLayout k = le9.k(context, 1);
-        k.setPadding(0, cm.M(10.0f), 0, cm.M(10.0f));
-        addView(k, zdf.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(cm.q1("fonts/rmono.ttf"));
-        TextView m = wz8.m(k, textView, zdf.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        k.addView(m, zdf.t(-1, -2, 55, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230878);
-        addView(imageView, zdf.t(21, 21, 21, 9, 0, 0, 0));
-        updateColors();
+    static {
+        BlendMode blendMode;
+        BlendMode blendMode2;
+        BlendMode blendMode3;
+        BlendMode blendMode4;
+        BlendMode blendMode5;
+        BlendMode blendMode6;
+        BlendMode blendMode7;
+        BlendMode blendMode8;
+        BlendMode blendMode9;
+        blendMode = BlendMode.SRC_OVER;
+        blendMode2 = BlendMode.SRC_IN;
+        blendMode3 = BlendMode.DST_IN;
+        blendMode4 = BlendMode.PLUS;
+        blendMode5 = BlendMode.SCREEN;
+        blendMode6 = BlendMode.OVERLAY;
+        blendMode7 = BlendMode.COLOR_DODGE;
+        blendMode8 = BlendMode.COLOR_BURN;
+        blendMode9 = BlendMode.SOFT_LIGHT;
+        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.A6));
-        hashSet.add(Integer.valueOf(j6c.t6));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = j6c.A6;
-        f6c f6cVar = this.a;
-        this.b.setTextColor(j6c.u0(i, f6cVar));
-        int i2 = j6c.t6;
-        this.c.setTextColor(j6c.u0(i2, f6cVar));
-        this.d.setColorFilter(new PorterDuffColorFilter(j6c.u0(i2, f6cVar), PorterDuff.Mode.SRC_IN));
+    public static void a(int i, Paint paint) {
+        BlendMode blendMode;
+        if (i > 0) {
+            BlendMode[] blendModeArr = a;
+            if (i < blendModeArr.length) {
+                blendMode = blendModeArr[i];
+                paint.setBlendMode(blendMode);
+            }
+        }
+        blendMode = null;
+        paint.setBlendMode(blendMode);
     }
 }

@@ -1,31 +1,28 @@
 package defpackage;
-public final class ts1 implements q7, jv1 {
-    public final zw1 a;
 
-    public ts1(zw1 zw1Var) {
-        this.a = zw1Var;
+import android.content.Context;
+public final class ts1 extends gw1 {
+    public final zv1 N;
+
+    public ts1(zv1 zv1Var, Context context, k0c k0cVar, mr1 mr1Var, sm0 sm0Var) {
+        super(context, k0cVar, mr1Var, sm0Var);
+        this.N = zv1Var;
     }
 
     @Override
-    public final void U() {
-        cba.d(new tn1(this.a, (byte) 0));
-    }
-
-    @Override
-    public final void u(String str) {
-        this.a.wa(str, false);
-    }
-
-    @Override
-    public final void z(int i) {
-        this.a.l(i, 0, true, 0, true, 0);
-    }
-
-    @Override
-    public final void w() {
-    }
-
-    @Override
-    public final void q(boolean z, boolean z2) {
+    public final void setVisibility(int i) {
+        boolean z;
+        super.setVisibility(i);
+        kzf kzfVar = this.N.Md;
+        boolean z2 = false;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (getMeasuredWidth() > 0) {
+            z2 = true;
+        }
+        kzfVar.s(3, z, z2);
     }
 }

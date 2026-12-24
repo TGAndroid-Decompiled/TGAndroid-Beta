@@ -1,17 +1,41 @@
 package defpackage;
-public final class zhe implements j58 {
-    public static final zhe a = new Object();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class zhe extends Binder implements IInterface {
+    public final byte a;
+    public final TaskCompletionSource b;
+
+    public zhe(TaskCompletionSource taskCompletionSource, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
+                return;
+            default:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
+                return;
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zhe.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
+    }
+
+    public zhe(ne4 ne4Var, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 1;
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
     }
 }

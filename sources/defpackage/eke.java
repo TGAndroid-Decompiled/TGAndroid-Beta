@@ -1,32 +1,51 @@
 package defpackage;
-public final class eke extends ale {
-    public final int d;
+public final class eke extends p6f {
+    private static final w7f zzd = new eod((byte) 2);
+    private static final eke zze;
+    private static volatile fff zzf;
+    private b8f zzc = p6f.i();
 
-    public eke(int i, byte[] bArr) {
-        super(bArr);
-        ale.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        eke ekeVar = new eke();
+        zze = ekeVar;
+        p6f.g(eke.class, ekeVar);
     }
 
     @Override
-    public final byte f(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(le9.l(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(y40.h(i, i2, "Index > length: ", ", "));
+    public final Object d(int i) {
+        fff fffVar;
+        switch (ple.a[i - 1]) {
+            case 1:
+                return new eke();
+            case 2:
+                return new l6f(zze);
+            case 3:
+                return new uff(zze, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001e", new Object[]{"zzc", fme.h});
+            case 4:
+                return zze;
+            case 5:
+                fff fffVar2 = zzf;
+                if (fffVar2 == null) {
+                    synchronized (eke.class) {
+                        fff fffVar3 = zzf;
+                        fffVar = fffVar3;
+                        if (fffVar3 == null) {
+                            ?? obj = new Object();
+                            zzf = obj;
+                            fffVar = obj;
+                        }
+                    }
+                    return fffVar;
+                }
+                return fffVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                hed.b();
+                break;
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte g(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
+        return null;
     }
 }

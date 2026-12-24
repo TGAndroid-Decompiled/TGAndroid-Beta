@@ -1,50 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-public final class ge implements i68, d2b {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.content.DialogInterface;
+public final class ge extends AnimatorListenerAdapter {
     public final byte a;
-    public final FrameLayout b;
+    public final je b;
 
-    public ge(FrameLayout frameLayout, byte b) {
+    public ge(je jeVar, byte b) {
         this.a = b;
-        this.b = frameLayout;
+        this.b = jeVar;
     }
 
     @Override
-    public final cod J0(View view, cod codVar) {
-        Rect rect = new Rect();
-        int i = Build.VERSION.SDK_INT;
-        znd zndVar = codVar.a;
-        if (i >= 30) {
-            u16 f = zndVar.f(527);
-            rect.set(f.a, f.b, f.c, f.d);
-        } else {
-            rect.set(zndVar.i().a, zndVar.i().b, zndVar.i().c, zndVar.i().d);
-        }
-        FrameLayout frameLayout = this.b;
-        frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + cm.n);
-        frameLayout.requestLayout();
-        return codVar;
-    }
-
-    @Override
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        FrameLayout frameLayout = this.b;
+        je jeVar = this.b;
         switch (b) {
-            case 1:
-                bn9 bn9Var = (bn9) recyclerView;
-                um0.a(bn9Var, canvas, rectF, bn9Var, frameLayout);
+            case 0:
+                DialogInterface.OnShowListener onShowListener = jeVar.q1;
+                if (onShowListener != null) {
+                    onShowListener.onShow(jeVar);
+                    return;
+                }
                 return;
             default:
-                bn9 bn9Var2 = (bn9) recyclerView;
-                um0.a(bn9Var2, canvas, rectF, bn9Var2, frameLayout);
+                jeVar.u().removeView(jeVar.n1);
+                DialogInterface.OnDismissListener onDismissListener = jeVar.r1;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(jeVar);
+                    return;
+                }
                 return;
         }
     }

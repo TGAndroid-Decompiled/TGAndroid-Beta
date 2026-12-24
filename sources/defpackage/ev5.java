@@ -1,10 +1,22 @@
 package defpackage;
-public final class ev5 {
-    public final double a;
-    public final double b;
-
-    public ev5(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+public abstract class ev5 {
+    public static int b(int i, int i2) {
+        if (i2 >= 0) {
+            if (i2 <= i) {
+                return i;
+            }
+            int i3 = i + (i >> 1) + 1;
+            if (i3 < i2) {
+                i3 = Integer.highestOneBit(i2 - 1) << 1;
+            }
+            if (i3 < 0) {
+                return Integer.MAX_VALUE;
+            }
+            return i3;
+        }
+        vi6.i("cannot store more than MAX_VALUE elements");
+        return 0;
     }
+
+    public abstract ev5 a(Object obj);
 }

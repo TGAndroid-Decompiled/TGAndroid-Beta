@@ -1,30 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.UUID;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
 public final class r0b {
-    public static final vt2 b;
-    public final Context a;
-
-    static {
-        ut2 b2 = vt2.b(r0b.class);
-        b2.a(ak3.b(ts7.class));
-        b2.a(ak3.b(Context.class));
-        b2.f = new wld((byte) 5);
-        b = b2.b();
-    }
-
-    public r0b(Context context) {
-        this.a = context;
-    }
-
-    public final synchronized String a() {
-        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
-        if (string != null) {
-            return string;
-        }
-        String uuid = UUID.randomUUID().toString();
-        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
-        return uuid;
-    }
+    public int g;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final Paint c = new Paint();
+    public final ArrayList e = new ArrayList();
+    public float f = 1.0f;
+    public final float h = 1000.0f / bm.r;
+    public final float[] d = new float[800];
 }

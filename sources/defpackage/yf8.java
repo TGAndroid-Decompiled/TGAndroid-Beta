@@ -1,61 +1,65 @@
 package defpackage;
 
-import android.util.Log;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yf8 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+public final class yf8 implements vx5 {
+    public final vg8 a;
 
-    public yf8(fm8 fm8Var, TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
-        this.a = (byte) 8;
-        this.b = fm8Var;
-        this.c = tL_error;
-        this.d = tLObject;
-    }
-
-    private final void a() {
-        boolean z;
-        we6 we6Var = (we6) this.b;
-        bq9 bq9Var = (bq9) this.c;
-        String str = (String) this.d;
-        if (we6Var != null) {
-            try {
-                if (((gf6) we6Var).b.compareTo(ve6.c) >= 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    bq9Var.a();
-                    return;
-                }
-            } catch (u51 e) {
-                Log.e("CarApp.Dispatch", "Serialization failure in ".concat(str), e);
-                return;
-            }
-        }
-        Log.w("CarApp.Dispatch", "Lifecycle is not at least created when dispatching " + bq9Var);
+    public yf8(vg8 vg8Var) {
+        this.a = vg8Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yf8.run():void");
+    public final void G(xv6 xv6Var, fsc fscVar, boolean z, int i, boolean z2, long j) {
+        k5 accountInstance;
+        k5 accountInstance2;
+        boolean z3;
+        k5 accountInstance3;
+        vg8 vg8Var = this.a;
+        TL_stories.StoryItem storyItem = vg8Var.p1.a;
+        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            storyItem.dialogId = vg8Var.c1;
+            if (xv6Var.b) {
+                accountInstance3 = vg8Var.getAccountInstance();
+                String str = xv6Var.I;
+                long j2 = vg8Var.c1;
+                ArrayList arrayList = xv6Var.n;
+                pia.a0(xv6Var.x, i, j2, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, fscVar, xv6Var.a, str, null, arrayList, null, storyItem, z, false, xv6Var.M);
+            } else if (xv6Var.h != null) {
+                accountInstance2 = vg8Var.getAccountInstance();
+                pia.Y(accountInstance2, xv6Var.h, xv6Var.c, null, vg8Var.c1, null, null, null, xv6Var.n, xv6Var.r, null, xv6Var.x, null, fscVar, z, i, false, xv6Var.a, null, 0L, j, 0L, null);
+            } else if (xv6Var.I != null) {
+                accountInstance = vg8Var.getAccountInstance();
+                pia.Y(accountInstance, xv6Var.I, xv6Var.c, null, vg8Var.c1, null, null, null, xv6Var.n, xv6Var.r, null, xv6Var.x, null, fscVar, z, i, false, xv6Var.a, null, 0L, j, 0L, null);
+            }
+            if (j <= 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            vg8Var.U(z3);
+        }
     }
 
-    public yf8(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    @Override
+    public final int getClassGuid() {
+        return this.a.a2;
     }
 
-    public yf8(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = obj3;
+    @Override
+    public final View getFragmentView() {
+        return this.a;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        return bm.X(this.a.getContext());
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
     }
 }

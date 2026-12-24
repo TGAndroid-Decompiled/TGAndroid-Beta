@@ -1,17 +1,80 @@
 package defpackage;
 
-import android.app.Activity;
-public final class ej2 extends x75 {
-    public final mj2 l1;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class ej2 extends ReplacementSpan {
+    public final byte a;
+    public final Object b;
 
-    public ej2(mj2 mj2Var, Activity activity, mj2 mj2Var2) {
-        super(activity, mj2Var2);
-        this.l1 = mj2Var;
+    public ej2(cd9 cd9Var) {
+        this.a = (byte) 0;
+        this.b = cd9Var;
     }
 
     @Override
-    public final void y0() {
-        mj2 mj2Var = this.l1;
-        mj2Var.getMessagesController().Q(mj2Var.getParentActivity(), mj2Var.n, mj2Var, new wf1(this, (byte) 25));
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        switch (this.a) {
+            case 0:
+                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+                int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
+                cd9 cd9Var = (cd9) this.b;
+                int i7 = (int) f;
+                cd9Var.setBounds(i7, i6 - bm.M(12.0f), bm.M(24.0f) + i7, bm.M(12.0f) + i6);
+                cd9Var.setAlpha(paint.getAlpha());
+                cd9Var.draw(canvas);
+                return;
+            case 1:
+            case 2:
+            case 3:
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (fontMetricsInt != null) {
+                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
+                    int i3 = fontMetricsInt2.ascent;
+                    int i4 = (fontMetricsInt2.descent + i3) / 2;
+                    int z = o40.z(12.0f, i4, i3);
+                    fontMetricsInt.top = z;
+                    fontMetricsInt.ascent = z;
+                    int e = j47.e(12.0f, i4, fontMetricsInt2.descent);
+                    fontMetricsInt.bottom = e;
+                    fontMetricsInt.descent = e;
+                }
+                return bm.M(32.0f);
+            case 1:
+                return ((ab7) obj).y;
+            case 2:
+                return (int) ((gq7) obj).e2;
+            case 3:
+                return ((py3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
+            default:
+                return (int) ((toc) obj).j2;
+        }
+    }
+
+    public ej2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

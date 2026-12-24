@@ -1,12 +1,12 @@
 package defpackage;
+public final class q77 {
+    public final bi0 a;
+    public final l77 b;
+    public final p77 c;
 
-import android.view.View;
-import android.widget.TextView;
-public final class q77 extends co9 {
-    public final TextView v;
-
-    public q77(View view) {
-        super(view);
-        this.v = (TextView) view.findViewById(2131296525);
+    public q77(bi0 bi0Var, l77 l77Var, p77 p77Var) {
+        this.a = bi0Var;
+        this.b = l77Var;
+        this.c = p77Var;
     }
 }

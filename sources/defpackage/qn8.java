@@ -1,49 +1,118 @@
 package defpackage;
-public final class qn8 extends to {
-    public final byte b;
-    public final tn8 c;
 
-    public qn8(tn8 tn8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = tn8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                return;
-            default:
-                this.c = tn8Var;
-                return;
-        }
-    }
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public interface qn8 {
+    void A(int i);
 
-    @Override
-    public final void b(Object obj, float f) {
-        byte b = this.b;
-        tn8 tn8Var = this.c;
-        switch (b) {
-            case 0:
-                tn8Var.r = f;
-                ((tn8) obj).invalidate();
-                return;
-            default:
-                tn8Var.n = f;
-                ((tn8) obj).invalidate();
-                return;
-        }
-    }
+    CharSequence B(int i);
 
-    @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        tn8 tn8Var = this.c;
-        switch (b) {
-            case 0:
-                tn8 tn8Var2 = (tn8) obj;
-                return Float.valueOf(tn8Var.r);
-            default:
-                tn8 tn8Var3 = (tn8) obj;
-                return Float.valueOf(tn8Var.n);
-        }
-    }
+    void C();
+
+    int D(int i, fsc fscVar);
+
+    void E(boolean z);
+
+    void F();
+
+    int G();
+
+    boolean H();
+
+    void I();
+
+    boolean J();
+
+    boolean K();
+
+    void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2);
+
+    rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
+
+    boolean N();
+
+    boolean O();
+
+    boolean P();
+
+    boolean Q();
+
+    int R(Object obj);
+
+    int S(int i);
+
+    boolean T();
+
+    boolean U();
+
+    fc7 V();
+
+    void W();
+
+    void X(int i);
+
+    void Y(zv1 zv1Var);
+
+    void Z(int i);
+
+    long a();
+
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(fsc fscVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
+
+    void j();
+
+    iu5 k(int i);
+
+    boolean l();
+
+    void m();
+
+    void n();
+
+    boolean o();
+
+    boolean p();
+
+    boolean q();
+
+    void r();
+
+    boolean s();
+
+    boolean t();
+
+    HashMap u();
+
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

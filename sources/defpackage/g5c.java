@@ -1,52 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
-public abstract class g5c extends TextView {
-    public boolean a;
-    public final hn b;
-    public final ql2 c;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public final class g5c {
+    public int a;
+    public boolean b;
+    public k5c c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final gn k;
+    public final m5c l;
 
-    public g5c(Context context) {
-        super(context);
-        this.a = false;
-        this.b = new hn(320L, this, i83.h);
-        this.c = new ql2(-1);
+    public g5c(m5c m5cVar) {
+        this.l = m5cVar;
+        this.k = new gn(360L, m5cVar, a73.h);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d < 1.0f) {
-            if (d <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+    public final void a(boolean z) {
+        m5c m5cVar = this.l;
+        if (m5cVar.getMeasuredWidth() > 0) {
+            k5c k5cVar = this.c;
+            if (k5cVar != null) {
+                if (z) {
+                    k5cVar.a();
+                    this.c = null;
+                } else {
+                    return;
+                }
             }
-            canvas2.translate(0.0f, cm.M(6.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (d > 0.0f) {
-            int height = getHeight() / 2;
-            int width = (getWidth() / 2) - ((int) ((1.0f - d) * cm.M(6.0f)));
-            ql2 ql2Var = this.c;
-            ql2Var.setAlpha((int) (d * 255.0f));
-            ql2Var.setBounds(width - (ql2Var.getIntrinsicWidth() / 2), height - (ql2Var.getIntrinsicWidth() / 2), (ql2Var.getIntrinsicWidth() / 2) + width, (ql2Var.getIntrinsicHeight() / 2) + height);
-            ql2Var.draw(canvas2);
-            invalidate();
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = m5cVar.E1;
+            int i2 = m5cVar.H1;
+            int i3 = (i - i2) - i2;
+            int M = bm.M(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
+            }
+            this.c = new k5c(m5cVar, z2, str, i3, M, l, m5cVar.getMaxScrollDuration(), m5cVar.a1, m5cVar.b1, new eyb(this, (byte) 11));
         }
     }
 
-    @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+    public final void b() {
+        m5c m5cVar = this.l;
+        ArrayList arrayList = m5cVar.r;
+        int i = this.a;
+        if (i >= 0 && i < arrayList.size()) {
+            e5c e5cVar = (e5c) arrayList.get(this.a);
+            if (m5cVar.getMeasuredWidth() <= 0 || e5cVar != null) {
+                return;
+            }
+            arrayList.set(this.a, new e5c(m5cVar, this.d, (m5cVar.getMeasuredWidth() - m5cVar.getPaddingLeft()) - m5cVar.getPaddingRight()));
+        }
     }
 }

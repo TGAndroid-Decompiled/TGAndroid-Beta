@@ -1,53 +1,42 @@
 package defpackage;
-public class mg9 {
-    public static final mg9 d = new mg9(0, 0, (byte) 0);
-    public final byte a;
-    public int b;
-    public int c;
 
-    public mg9(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public final class mg9 extends xkc {
+    public static final int b = 0;
+
+    static {
+        xkc.h(new xkc());
     }
 
-    public final int a() {
-        int i = this.c;
-        if (i != 2) {
-            if (i != 5) {
-                if (i != 29) {
-                    if (i != 42) {
-                        if (i != 22) {
-                            if (i != 23) {
-                                return 0;
-                            }
-                            return 15;
-                        }
-                        return 1073741824;
-                    }
-                    return 16;
-                }
-                return 12;
-            }
-            return 11;
+    @Override
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        od7 od7Var = (od7) view;
+        od7Var.a((TLObject) ykcVar.H, ykcVar.A, true);
+        od7Var.setOnClickListener(ykcVar.E);
+    }
+
+    @Override
+    public final boolean c(ykc ykcVar, ykc ykcVar2) {
+        if (ykcVar.C == ykcVar2.C) {
+            return true;
         }
-        return 10;
+        return false;
     }
 
-    public final int b() {
-        return this.b | this.c;
+    @Override
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        od7 od7Var = new od7(context);
+        od7Var.setBackground(p0c.L0(false));
+        return od7Var;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(mg9.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return cyb.h(sb, this.c, "]");
-            default:
-                return super.toString();
+    @Override
+    public final boolean e(ykc ykcVar, ykc ykcVar2) {
+        if (ykcVar.C == ykcVar2.C) {
+            return true;
         }
+        return false;
     }
 }

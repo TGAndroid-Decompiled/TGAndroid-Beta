@@ -1,36 +1,39 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class cy8 implements Comparator {
-    public final jy8 a;
+import org.telegram.ui.PrivacySettingsActivity;
+public final class cy8 implements Runnable {
+    public final byte a;
+    public final PrivacySettingsActivity b;
 
-    public cy8(jy8 jy8Var) {
-        this.a = jy8Var;
-    }
-
-    public final int a(iy8 iy8Var) {
-        TLRPC.Poll poll = this.a.r1;
-        int size = poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            if (Arrays.equals(poll.answers.get(i).option, iy8Var.d)) {
-                return i;
-            }
-        }
-        return 0;
+    public cy8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int a = a((iy8) obj);
-        int a2 = a((iy8) obj2);
-        if (a > a2) {
-            return 1;
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.S = true;
+                return;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                return;
+            default:
+                privacySettingsActivity.getClass();
+                i31 i31Var = new i31(privacySettingsActivity.getParentActivity(), null);
+                i31Var.h(2131624009, new String[0]);
+                i31Var.b.setText(wi6.M0(2131742185, null));
+                b41.g(privacySettingsActivity, i31Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                privacySettingsActivity.F0();
+                return;
         }
-        if (a < a2) {
-            return -1;
-        }
-        return 0;
     }
 }

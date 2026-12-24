@@ -1,20 +1,25 @@
 package defpackage;
-public final class ibc extends zaa implements Runnable {
+
+import java.util.ArrayList;
+public final class ibc implements Runnable {
+    public final byte a;
+    public final sbc b;
+    public final long c;
+    public final ArrayList d;
+    public final boolean e;
     public final long f;
 
-    public ibc(long j, v03 v03Var) {
-        super(v03Var, v03Var.getContext());
-        this.f = j;
-    }
-
-    @Override
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
+    public ibc(sbc sbcVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
+        this.a = b;
+        this.b = sbcVar;
+        this.c = j;
+        this.d = arrayList;
+        this.e = z;
+        this.f = j2;
     }
 
     @Override
     public final void run() {
-        g4f.b(this.d);
-        i(new hbc("Timed out waiting for " + this.f + " ms", this));
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ibc.run():void");
     }
 }

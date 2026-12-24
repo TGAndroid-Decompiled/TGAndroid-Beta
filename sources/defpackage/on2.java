@@ -1,156 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-public abstract class on2 extends LinearLayout {
-    public final Paint a;
-    public final Paint b;
-    public float c;
-    public boolean d;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class on2 extends FrameLayout {
+    public final ex a;
+    public kn2 b;
+    public cqc c;
+    public float d;
     public boolean e;
-    public co2[] f;
+    public ValueAnimator f;
 
-    public on2(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        paint.setStyle(Paint.Style.STROKE);
-        setOrientation(0);
+    public on2(Activity activity, no4 no4Var) {
+        super(activity);
+        ex exVar = new ex(this, activity);
+        this.a = exVar;
+        exVar.setAdapter(new mn2(this, activity, no4Var, (byte) 0));
+        exVar.setLayoutManager(new cc6(0, false));
+        exVar.setClipToPadding(false);
+        exVar.setVisibility(8);
+        exVar.setWillNotDraw(false);
+        exVar.setOnItemClickListener(new u(this, (byte) 14));
+        addView(exVar, n6f.c(56.0f, -1));
     }
 
-    public abstract void a();
-
-    public final void b(int r13, int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.on2.b(int, int):void");
-    }
-
-    public final void c(String str, boolean z) {
-        if (this.f != null) {
-            int i = 0;
-            if (z) {
-                int i2 = 0;
-                while (true) {
-                    co2[] co2VarArr = this.f;
-                    if (i2 >= co2VarArr.length) {
-                        break;
-                    } else if (co2VarArr[i2].isFocused()) {
-                        i = i2;
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-            }
-            for (int i3 = i; i3 < Math.min(this.f.length, str.length() + i); i3++) {
-                this.f[i3].setText(Character.toString(str.charAt(i3 - i)));
-            }
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof co2) {
-                co2 co2Var = (co2) childAt;
-                if (!this.e) {
-                    if (childAt.isFocused()) {
-                        co2Var.C(1.0f);
-                    } else if (!childAt.isFocused()) {
-                        co2Var.C(0.0f);
-                    }
-                }
-                float successProgress = co2Var.getSuccessProgress();
-                int f = lq2.f(successProgress, lq2.f(co2Var.getErrorProgress(), lq2.f(co2Var.getFocusedProgress(), j6c.v0(null, j6c.e6, false), j6c.v0(null, j6c.f6, false)), j6c.v0(null, j6c.k7, false)), j6c.v0(null, j6c.c7, false));
-                Paint paint = this.a;
-                paint.setColor(f);
-                RectF rectF = cm.P;
-                rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
-                float f2 = this.c;
-                rectF.inset(f2, f2);
-                if (successProgress != 0.0f) {
-                    float f3 = -Math.max(0.0f, (co2Var.getSuccessScaleProgress() - 1.0f) * this.c);
-                    rectF.inset(f3, f3);
-                }
-                canvas.drawRoundRect(rectF, cm.M(4.0f), cm.M(4.0f), paint);
-            }
+        if (this.e == z) {
+            return;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view instanceof co2) {
-            co2 co2Var = (co2) view;
-            canvas.save();
-            float f = co2Var.Z1;
-            RectF rectF = cm.P;
-            rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
-            float f2 = this.c;
-            rectF.inset(f2, f2);
-            canvas.clipRect(rectF);
-            if (co2Var.b2) {
-                float f3 = (f * 0.5f) + 0.5f;
-                view.setAlpha(f);
-                canvas.scale(f3, f3, (co2Var.getMeasuredWidth() / 2.0f) + co2Var.getX(), (co2Var.getMeasuredHeight() / 2.0f) + co2Var.getY());
-            } else {
-                view.setAlpha(1.0f);
-                canvas.translate(0.0f, (1.0f - f) * view.getMeasuredHeight());
-            }
-            super.drawChild(canvas, view, j);
-            canvas.restore();
-            float f4 = co2Var.a2;
-            if (f4 < 1.0f) {
-                canvas.save();
-                float f5 = 1.0f - f4;
-                float f6 = (f5 * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (co2Var.getMeasuredWidth() / 2.0f) + co2Var.getX(), (co2Var.getMeasuredHeight() / 2.0f) + co2Var.getY());
-                Paint paint = this.b;
-                paint.setAlpha((int) (f5 * 255.0f));
-                canvas.drawBitmap(co2Var.c2, co2Var.getX(), co2Var.getY(), paint);
-                canvas.restore();
-                return true;
-            }
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public String getCode() {
-        if (this.f == null) {
-            return "";
-        }
-        StringBuilder sb = new StringBuilder();
+        this.e = z;
+        float f = 0.0f;
         int i = 0;
-        while (true) {
-            co2[] co2VarArr = this.f;
-            if (i < co2VarArr.length) {
-                sb.append(om8.i(co2VarArr[i].getText().toString(), false));
-                i++;
-            } else {
-                return sb.toString();
+        ex exVar = this.a;
+        if (z2) {
+            exVar.setVisibility(0);
+            float f2 = this.d;
+            if (z) {
+                f = 1.0f;
             }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new a02(this, (byte) 15));
+            this.f.addListener(new a8((byte) 20, this, z));
+            this.f.setInterpolator(a73.h);
+            this.f.setDuration(340L);
+            this.f.start();
+            return;
         }
+        if (z) {
+            f = 1.0f;
+        }
+        this.d = f;
+        exVar.invalidate();
+        if (!z) {
+            i = 8;
+        }
+        exVar.setVisibility(i);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float M = cm.M(1.5f);
-        this.c = M;
-        this.a.setStrokeWidth(M);
+    public void setOnLayoutClick(cqc cqcVar) {
+        this.c = cqcVar;
     }
 
-    public void setCode(String str) {
-        this.f[0].setText(str);
-    }
-
-    public void setText(String str) {
-        c(str, false);
+    public void setSelected(kn2 kn2Var) {
+        this.b = kn2Var;
+        bm.Z3(this.a);
     }
 }

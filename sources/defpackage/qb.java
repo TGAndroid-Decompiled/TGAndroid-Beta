@@ -10,22 +10,22 @@ import javax.crypto.CipherInputStream;
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
-public final class qb implements ib3 {
-    public final ib3 a;
+public final class qb implements x93 {
+    public final x93 a;
     public final byte[] b;
     public final byte[] c;
     public CipherInputStream d;
 
-    public qb(ib3 ib3Var, byte[] bArr, byte[] bArr2) {
-        this.a = ib3Var;
+    public qb(x93 x93Var, byte[] bArr, byte[] bArr2) {
+        this.a = x93Var;
         this.b = bArr;
         this.c = bArr2;
     }
 
     @Override
-    public final void addTransferListener(olc olcVar) {
-        olcVar.getClass();
-        this.a.addTransferListener(olcVar);
+    public final void addTransferListener(ufc ufcVar) {
+        ufcVar.getClass();
+        this.a.addTransferListener(ufcVar);
     }
 
     @Override
@@ -47,25 +47,25 @@ public final class qb implements ib3 {
     }
 
     @Override
-    public final long open(ob3 ob3Var) {
+    public final long open(da3 da3Var) {
         try {
             Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
             try {
                 cipher.init(2, new SecretKeySpec(this.b, "AES"), new IvParameterSpec(this.c));
-                mb3 mb3Var = new mb3(this.a, ob3Var);
-                this.d = new CipherInputStream(mb3Var, cipher);
-                if (!mb3Var.d) {
-                    mb3Var.a.open(mb3Var.b);
-                    mb3Var.d = true;
+                ba3 ba3Var = new ba3(this.a, da3Var);
+                this.d = new CipherInputStream(ba3Var, cipher);
+                if (!ba3Var.d) {
+                    ba3Var.a.open(ba3Var.b);
+                    ba3Var.d = true;
                     return -1L;
                 }
                 return -1L;
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                nhc.n(e);
+                cub.c(e);
                 return 0L;
             }
         } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            nhc.n(e2);
+            cub.c(e2);
             return 0L;
         }
     }

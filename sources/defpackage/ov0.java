@@ -1,33 +1,40 @@
 package defpackage;
-
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ov0 implements View.OnFocusChangeListener {
+public final class ov0 implements Runnable {
     public final byte a;
-    public final l98 b;
-    public final EditTextBoldCursor c;
+    public final vw0 b;
+    public final String c;
 
-    public ov0(l98 l98Var, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public ov0(vw0 vw0Var, String str, byte b) {
         this.a = b;
-        this.b = l98Var;
-        this.c = editTextBoldCursor;
+        this.b = vw0Var;
+        this.c = str;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
+    public final void run() {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        l98 l98Var = this.b;
+        String str = this.c;
+        vw0 vw0Var = this.b;
         switch (b) {
             case 0:
-                l98Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-                return;
-            case 1:
-                l98Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                qw0 qw0Var = vw0Var.a;
+                if (qw0Var != null) {
+                    qw0Var.c(str);
+                    return;
+                }
                 return;
             default:
-                l98Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                vw0Var.O = false;
+                vw0Var.Q = 0L;
+                vw0Var.U = false;
+                vw0Var.b = str;
+                vw0Var.a();
+                qw0 qw0Var2 = vw0Var.a;
+                if (qw0Var2 != null) {
+                    qw0Var2.onResume();
+                    vw0Var.a.loadUrl(str);
+                    return;
+                }
                 return;
         }
     }

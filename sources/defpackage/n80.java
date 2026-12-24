@@ -1,23 +1,10 @@
 package defpackage;
+public final class n80 implements m08 {
+    public static final n80 a = new Object();
+    public static final pe4 b = new pe4("storageMetrics", o40.o(o40.n(p79.class, new ty(1))));
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
-public abstract class n80 {
-    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
-
-    public static void a(File file, ArrayList arrayList) {
-        File[] listFiles;
-        if (file != null && (listFiles = file.listFiles()) != null) {
-            for (File file2 : listFiles) {
-                if (file2.isDirectory()) {
-                    a(file2, arrayList);
-                } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
-                    arrayList.add(new m80(file2));
-                }
-            }
-        }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ((n08) obj2).a(b, ((i65) obj).a);
     }
 }

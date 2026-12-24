@@ -1,18 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class w75 extends FrameLayout {
-    public View a;
-    public TextView b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class w75 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final TwoStepVerificationActivity c;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(80.0f), 1073741824));
+    public w75(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = twoStepVerificationActivity;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(twoStepVerificationActivity);
+                return;
+            default:
+                ?? obj = new Object();
+                obj.a = true;
+                eVar.showAsSheet(twoStepVerificationActivity, obj);
+                return;
+        }
     }
 }

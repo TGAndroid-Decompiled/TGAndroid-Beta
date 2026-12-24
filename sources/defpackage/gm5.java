@@ -1,20 +1,12 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class gm5 implements RendererCommon.RendererEvents {
-    public final hm5 a;
-
-    public gm5(hm5 hm5Var) {
-        this.a = hm5Var;
-    }
-
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class gm5 extends ViewOutlineProvider {
     @Override
-    public final void onFirstFrameRendered() {
-        cm.f3(new ff5(this.a, (byte) 9));
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        cm.f3(new ff5(this.a, (byte) 9));
+    public final void getOutline(View view, Outline outline) {
+        float M = bm.M(12.0f);
+        outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
     }
 }

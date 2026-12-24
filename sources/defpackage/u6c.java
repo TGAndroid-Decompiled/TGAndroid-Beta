@@ -1,15 +1,21 @@
 package defpackage;
+public final class u6c extends j16 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
 
-import org.telegram.ui.ThemeActivity;
-public final class u6c extends d6 {
-    public final ThemeActivity a;
-
-    public u6c(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    public u6c() {
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
     @Override
-    public final void b(int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u6c.b(int):void");
+    public final j16 s() {
+        j16.t(this.e);
+        j16.t(this.f);
+        j16.t(this.g);
+        return this;
     }
 }

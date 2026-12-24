@@ -1,69 +1,41 @@
 package defpackage;
-public final class okc {
-    public static final okc d = new okc(new nkc[0]);
-    public static final String e;
-    public final int a;
-    public final hp9 b;
-    public int c;
+
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class okc {
+    public static final ogf a;
+    public static final up6 b;
 
     static {
-        String str = ovc.a;
-        e = "0";
-    }
-
-    public okc(nkc... nkcVarArr) {
-        hp9 r = uz5.r(nkcVarArr);
-        this.b = r;
-        this.a = nkcVarArr.length;
-        int i = 0;
-        while (i < r.d) {
-            int i2 = i + 1;
-            for (int i3 = i2; i3 < r.d; i3++) {
-                if (((nkc) r.get(i)).equals(r.get(i3))) {
-                    v0e.e("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+        cgf.a("TypefaceCompat static init");
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            a = new ogf();
+        } else if (i >= 28) {
+            a = new rkc();
+        } else if (i >= 26) {
+            a = new rkc();
+        } else {
+            if (i >= 24) {
+                if (qkc.c == null) {
+                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+                } else {
+                    a = new ogf();
                 }
             }
-            i = i2;
+            a = new ogf();
         }
+        b = new up6(16);
+        Trace.endSection();
     }
 
-    public final nkc a(int i) {
-        return (nkc) this.b.get(i);
+    public static android.graphics.Typeface a(android.content.Context r14, defpackage.zr4 r15, android.content.res.Resources r16, int r17, java.lang.String r18, int r19, int r20, defpackage.ir r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.okc.a(android.content.Context, zr4, android.content.res.Resources, int, java.lang.String, int, int, ir):android.graphics.Typeface");
     }
 
-    public final int b(nkc nkcVar) {
-        int indexOf = this.b.indexOf(nkcVar);
-        if (indexOf >= 0) {
-            return indexOf;
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && okc.class == obj.getClass()) {
-                okc okcVar = (okc) obj;
-                if (this.a == okcVar.a && this.b.equals(okcVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = this.c;
-        if (i == 0) {
-            int hashCode = this.b.hashCode();
-            this.c = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return this.b.toString();
+    public static String b(Resources resources, int i, String str, int i2, int i3) {
+        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

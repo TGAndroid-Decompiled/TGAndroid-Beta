@@ -1,44 +1,30 @@
 package defpackage;
+
+import android.content.Context;
+import android.util.Log;
 public abstract class wye {
-    public static Object a(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            if (i <= 256) {
-                return new byte[i];
+    public static String a(Context context, int i) {
+        if (context == null) {
+            return "";
+        }
+        if (i != 1) {
+            if (i != 7) {
+                switch (i) {
+                    case 9:
+                        break;
+                    case 10:
+                        return context.getString(2131689613);
+                    case 11:
+                        return context.getString(2131689612);
+                    case 12:
+                        return context.getString(2131689610);
+                    default:
+                        Log.e("BiometricUtils", "Unknown error code: " + i);
+                        return context.getString(2131689578);
+                }
             }
-            if (i <= 65536) {
-                return new short[i];
-            }
-            return new int[i];
+            return context.getString(2131689611);
         }
-        nn6.k(le9.l(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
-    }
-
-    public static int b(int i, int i2, int i3) {
-        return (i & (~i3)) | (i2 & i3);
-    }
-
-    public static int c(java.lang.Object r9, java.lang.Object r10, int r11, java.lang.Object r12, int[] r13, java.lang.Object[] r14, java.lang.Object[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wye.c(java.lang.Object, java.lang.Object, int, java.lang.Object, int[], java.lang.Object[], java.lang.Object[]):int");
-    }
-
-    public static int d(int i, Object obj) {
-        if (obj instanceof byte[]) {
-            return ((byte[]) obj)[i] & 255;
-        }
-        if (obj instanceof short[]) {
-            return ((short[]) obj)[i] & 65535;
-        }
-        return ((int[]) obj)[i];
-    }
-
-    public static void e(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
-        }
+        return context.getString(2131689609);
     }
 }

@@ -1,90 +1,43 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class nd9 implements TextWatcher {
-    public final byte a;
-    public final od9 b;
+import java.io.InputStream;
+public final class nd9 extends r61 {
+    public final long d;
 
-    public nd9(od9 od9Var, byte b) {
-        this.a = b;
-        this.b = od9Var;
+    public nd9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long f() {
+        return this.d - this.b;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        od9 od9Var = this.b;
-        switch (b) {
-            case 0:
-                od9Var.g0(true);
-                return;
-            case 1:
-                if (!od9Var.O) {
-                    EditTextBoldCursor editTextBoldCursor = od9Var.a[1];
-                    int selectionStart = editTextBoldCursor.getSelectionStart();
-                    String obj = editTextBoldCursor.getText().toString();
-                    StringBuilder sb = new StringBuilder(obj.length());
-                    int i = 0;
-                    while (i < obj.length()) {
-                        int i2 = i + 1;
-                        String substring = obj.substring(i, i2);
-                        if ("0123456789".contains(substring)) {
-                            sb.append(substring);
-                        }
-                        i = i2;
-                    }
-                    od9Var.O = true;
-                    int intValue = Utilities.z(sb.toString()).intValue();
-                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
-                        if (selectionStart >= 0) {
-                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                        }
-                    } else if (intValue < 0) {
-                        editTextBoldCursor.setText("0");
-                    } else if (intValue > 65535) {
-                        editTextBoldCursor.setText("65535");
-                    } else {
-                        editTextBoldCursor.setText(sb.toString());
-                    }
-                    od9Var.O = false;
-                    od9Var.g0(true);
-                    return;
-                }
-                return;
-            default:
-                od9Var.g0(true);
-                return;
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
         }
+        return super.read(bArr, i, i2);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
+        }
+        return super.skip(j);
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

@@ -1,48 +1,69 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class g99 implements Runnable {
-    public final byte a;
-    public final mxa b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+public final class g99 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
 
-    public g99(mxa mxaVar, byte b) {
-        this.a = b;
-        this.b = mxaVar;
+    public g99() {
+        a();
+    }
+
+    public final void a() {
+        int M = bm.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, bm.O(4.98f));
+        this.a.lineTo(bm.O(4.95f), bm.O(9.0f));
+        this.a.lineTo(M - bm.O(4.95f), bm.O(9.0f));
+        this.a.lineTo(f, bm.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.O(1.0f));
+        this.c = bm.p;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mxa mxaVar = this.b;
-        switch (b) {
-            case 0:
-                qeb qebVar = mxaVar.e;
-                qebVar.getClass();
-                TL_stars.reorderStarGiftCollections reorderstargiftcollections = new TL_stars.reorderStarGiftCollections();
-                int i = qebVar.a;
-                reorderstargiftcollections.peer = ep7.s1(i).j1(qebVar.b);
-                ArrayList arrayList = qebVar.e;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    reorderstargiftcollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
-                }
-                ConnectionsManager.getInstance(i).sendRequest(reorderstargiftcollections, null);
-                qebVar.j();
-                return;
-            case 1:
-                mxaVar.setReorderingCollections(true);
-                return;
-            case 2:
-                mxaVar.a();
-                return;
-            default:
-                mxaVar.s();
-                return;
+    public final void draw(Canvas canvas) {
+        if (this.c != bm.p) {
+            a();
         }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(bm.O(7.56f), bm.O(8.0f), bm.M(18.0f) - bm.O(7.56f), bm.O(11.1f), paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

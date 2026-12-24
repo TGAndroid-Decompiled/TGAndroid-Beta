@@ -1,6 +1,3 @@
 package defpackage;
-public interface cw4 {
-    void a();
-
-    void b();
+public interface cw4 extends pw4 {
 }

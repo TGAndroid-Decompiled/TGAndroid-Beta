@@ -1,35 +1,44 @@
 package defpackage;
-public final class uzf extends v4g {
-    private static final uzf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public final class uzf {
+    public final lwf a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    static {
-        ?? v4gVar = new v4g();
-        zzb = v4gVar;
-        v4g.e(uzf.class, v4gVar);
+    public uzf(lwf lwfVar, String str, Object[] objArr) {
+        this.a = lwfVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
+            } else {
+                this.d = i | (charAt2 << i3);
+                return;
+            }
+        }
     }
 
-    @Override
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new u4g(zzb);
-                }
-                return new v4g();
-            }
-            ewe eweVar = ewe.s;
-            return new s6g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", eweVar, "zzf", eweVar});
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
-        return (byte) 1;
+        if ((i & 4) == 4) {
+            return 3;
+        }
+        return 2;
     }
 }

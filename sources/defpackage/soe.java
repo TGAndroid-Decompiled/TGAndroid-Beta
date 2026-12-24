@@ -1,19 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class soe extends c4 {
-    public static final Parcelable.Creator<soe> CREATOR = new roe((byte) 8);
-    public final String a;
+import java.util.AbstractMap;
+public final class soe extends yme {
+    public final yoe r;
 
-    public soe(String str) {
-        this.a = str;
+    public soe(yoe yoeVar) {
+        super((byte) 5);
+        this.r = yoeVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.s(parcel, r);
+    public final Object get(int i) {
+        yoe yoeVar = this.r;
+        ykf.a(i, yoeVar.x);
+        Object[] objArr = yoeVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.x;
     }
 }

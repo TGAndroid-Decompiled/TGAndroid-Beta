@@ -1,43 +1,25 @@
 package defpackage;
+public final class tn6 implements vd {
+    public final byte a;
+    public final fo6 b;
 
-import android.os.LocaleList;
-import java.util.Locale;
-public final class tn6 implements sn6 {
-    public final LocaleList a;
-
-    public tn6(Object obj) {
-        this.a = (LocaleList) obj;
+    public tn6(fo6 fo6Var, byte b) {
+        this.a = b;
+        this.b = fo6Var;
     }
 
     @Override
-    public final String a() {
-        return this.a.toLanguageTags();
-    }
-
-    @Override
-    public final Object b() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        return this.a.equals(((sn6) obj).b());
-    }
-
-    @Override
-    public final Locale get(int i) {
-        return this.a.get(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        fo6 fo6Var = this.b;
+        switch (b) {
+            case 0:
+                fo6Var.c(true);
+                fo6Var.v0.T1(0, true, null, true);
+                return;
+            default:
+                fo6Var.v0.T1(0, true, null, true);
+                return;
+        }
     }
 }

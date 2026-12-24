@@ -1,39 +1,21 @@
 package defpackage;
-public final class wl0 implements oyc {
-    public final byte a;
-    public final yl0 b;
 
-    public wl0(yl0 yl0Var, byte b) {
-        this.a = b;
-        this.b = yl0Var;
+import android.view.View;
+import java.util.ArrayList;
+public final class wl0 {
+    public boolean a;
+    public int b;
+    public int c;
+    public final Object d;
+
+    public wl0(View view, ArrayList arrayList, h1b h1bVar) {
+        this.d = new pr4(view.getContext(), new g1b(this, view, arrayList, h1bVar));
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        yl0 yl0Var = this.b;
-        switch (b) {
-            case 0:
-                if (yl0Var.d.isEmpty()) {
-                    lh3 lh3Var = yl0Var.h;
-                    lh3Var.getClass();
-                    lh3Var.b();
-                    nd3.c();
-                    return;
-                }
-                yl0Var.s = true;
-                return;
-            case 1:
-                yl0Var.r++;
-                yl0Var.u();
-                return;
-            default:
-                l85 l85Var = yl0Var.n;
-                if (l85Var != null) {
-                    l85Var.a();
-                }
-                yl0Var.d.clear();
-                return;
-        }
+    public wl0(y1... y1VarArr) {
+        this.b = -1;
+        this.c = -1;
+        this.a = false;
+        this.d = y1VarArr;
     }
 }

@@ -1,26 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class p69 extends ah2 {
-    public final boolean[] g1;
-    public final TLRPC.User h1;
-    public final ProfileActivity i1;
+import android.animation.ValueAnimator;
+public final class p69 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final u69 b;
 
-    public p69(ProfileActivity profileActivity, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, TLRPC.User user) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.i1 = profileActivity;
-        this.g1 = zArr;
-        this.h1 = user;
+    public p69(u69 u69Var, byte b) {
+        this.a = b;
+        this.b = u69Var;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            ProfileActivity profileActivity = this.i1;
-            if (d51.a(profileActivity)) {
-                d51.C(this.h1.first_name, profileActivity).j();
-            }
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        u69 u69Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u69Var.R = floatValue;
+                u69Var.r.setUseGyroscope(floatValue);
+                return;
+            default:
+                u69Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u69Var.e();
+                return;
         }
     }
 }

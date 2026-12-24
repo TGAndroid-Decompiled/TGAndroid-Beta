@@ -1,34 +1,39 @@
 package defpackage;
+public final class xg1 extends bd2 {
+    public int W;
+    public ys0 X;
+    public final fh1 Y;
 
-import android.animation.ValueAnimator;
-public final class xg1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final yg1 b;
-
-    public xg1(yg1 yg1Var, byte b) {
-        this.a = b;
-        this.b = yg1Var;
+    public xg1(fh1 fh1Var, bi9 bi9Var, k0c k0cVar) {
+        super(null, bi9Var, k0cVar);
+        this.Y = fh1Var;
+        this.W = -1;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yg1 yg1Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yg1Var.n = floatValue;
-                yg1Var.f.setTranslationX(floatValue * cm.M(16.0f));
-                yg1Var.d.setAlpha(yg1Var.n);
-                return;
-            default:
-                yg1Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = j6c.t6;
-                f6c f6cVar = yg1Var.b;
-                int f = lq2.f(yg1Var.I, j6c.u0(i, f6cVar), j6c.u0(j6c.h6, f6cVar));
-                yg1Var.e.b(f);
-                yg1Var.f.setTextColor(f);
-                return;
+    public final void N() {
+        super.N();
+        ys0 ys0Var = this.X;
+        if (ys0Var != null) {
+            bm.r(ys0Var);
+        }
+        ys0 ys0Var2 = new ys0(this, (byte) 26);
+        this.X = ys0Var2;
+        bm.g3(ys0Var2);
+    }
+
+    @Override
+    public final void V() {
+        if (this.W == -1) {
+            this.W = this.Y.getNotificationCenter().p(fh1.S0, this.W, false);
+        }
+        ys0 ys0Var = this.X;
+        if (ys0Var != null) {
+            bm.r(ys0Var);
+            this.X = null;
+        }
+        if (l21.a) {
+            zf4.b("admin logs chatItemAnimator disable notifications");
         }
     }
 }

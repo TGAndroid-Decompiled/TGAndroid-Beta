@@ -1,10 +1,4 @@
 package defpackage;
-public final class nsd {
-    public final osd a;
-    public final hsa b;
-
-    public nsd(osd osdVar, hsa hsaVar) {
-        this.a = osdVar;
-        this.b = hsaVar;
-    }
+public abstract class nsd {
+    public static final eyf a = new eyf((byte) 19);
 }

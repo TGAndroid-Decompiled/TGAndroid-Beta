@@ -1,4 +1,3 @@
 package defpackage;
-public interface cmd {
-    Object run();
+public final class cmd extends iid {
 }

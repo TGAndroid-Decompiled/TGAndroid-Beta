@@ -1,39 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
-public final class dr6 extends on2 {
-    public final byte h;
-    public final Object n;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class dr6 implements Runnable {
+    public final byte a;
+    public final or6 b;
+    public final TLRPC.TL_chatInviteExported c;
+    public final TLRPC.TL_error d;
+    public final TLObject e;
+    public final boolean f;
 
-    public dr6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public dr6(or6 or6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject, boolean z, byte b) {
+        this.a = b;
+        this.b = or6Var;
+        this.c = tL_chatInviteExported;
+        this.d = tL_error;
+        this.e = tLObject;
+        this.f = z;
     }
 
     @Override
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                ((fr6) obj).h(null);
+                or6 or6Var = this.b;
+                or6Var.getNotificationCenter().d(new dr6(or6Var, this.c, this.d, this.e, this.f, (byte) 1));
                 return;
-            case 1:
-                ((yr6) obj).h(null);
-                return;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.I) {
-                    postDelayed(new p88(this, (byte) 5), 260L);
-                    return;
-                } else {
-                    passcodeActivity.C0();
-                    return;
-                }
             default:
-                ((mqc) obj).K0();
+                this.b.h0(this.c, this.d, this.e, this.f);
                 return;
         }
     }

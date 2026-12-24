@@ -1,9 +1,8 @@
 package defpackage;
 
-import java.util.concurrent.LinkedBlockingDeque;
-public final class y58 extends LinkedBlockingDeque {
-    @Override
-    public final boolean offer(Object obj) {
-        return offerFirst((Runnable) obj);
-    }
+import android.graphics.fonts.Font;
+public final class y58 {
+    public Font a;
+    public String b;
+    public String c;
 }

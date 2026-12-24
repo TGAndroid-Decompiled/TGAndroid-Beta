@@ -1,97 +1,170 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class bf9 extends View {
-    public final rm a;
-    public final Drawable b;
-    public float c;
-    public boolean d;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
+public final class bf9 extends si9 {
+    public boolean a;
+    public boolean b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final hf9 e;
 
-    public bf9(rf9 rf9Var, Context context, int i, TLRPC.Document document) {
-        super(context);
-        int i2;
-        if (document != null) {
-            this.a = rm.l(rf9Var.a, 5, document);
-            this.b = null;
-            return;
-        }
-        this.a = null;
-        if (i == 0) {
-            i2 = 2131231069;
-        } else {
-            i2 = 2131232139;
-        }
-        Drawable mutate = context.getDrawable(i2).mutate();
-        this.b = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    public bf9(hf9 hf9Var) {
+        this.e = hf9Var;
+    }
+
+    public static ValueAnimator c(float f, float f2, dw2 dw2Var, Runnable runnable) {
+        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration(Math.abs(f2 - f) * 150.0f);
+        duration.addUpdateListener(new s39(dw2Var, (byte) 10));
+        duration.addListener(new o29(runnable, (byte) 5));
+        duration.start();
+        return duration;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        rm rmVar = this.a;
-        if (rmVar != null) {
-            rmVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rm rmVar = this.a;
-        if (rmVar != null) {
-            rmVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
         float f;
-        if (this.d) {
-            f = 1.0f;
+        hf9 hf9Var = this.e;
+        wh2 wh2Var = hf9Var.a0;
+        boolean z2 = false;
+        if (wh2Var.K0() != 0) {
+            z = true;
         } else {
-            f = 0.0f;
+            z = false;
         }
-        float f2 = this.c;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.c;
-                f = nk4.z(f, f3, 0.35f, f3);
+        float f2 = 0.0f;
+        if (z != this.a) {
+            ValueAnimator valueAnimator = this.c;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            this.c = f;
-            invalidate();
-        }
-        float interpolation = (1.0f - (i83.g.getInterpolation(this.c) * 0.15f)) * cm.M(26.0f);
-        float f4 = interpolation / 2.0f;
-        int width = (int) ((getWidth() / 2.0f) - f4);
-        int height = (int) ((getHeight() / 2.0f) - f4);
-        Drawable drawable = this.a;
-        if (drawable == null) {
-            drawable = this.b;
-        }
-        if (drawable != null) {
-            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
-            df9.b(canvas, drawable);
-        }
-    }
+            float f3 = hf9Var.r;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.c = c(f3, f, new dw2(this) {
+                public final bf9 b;
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.d = true;
-            invalidate();
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.d = false;
-            invalidate();
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void accept(Object obj) {
+                    byte b = r2;
+                    bf9 bf9Var = this.b;
+                    Float f4 = (Float) obj;
+                    switch (b) {
+                        case 0:
+                            hf9 hf9Var2 = bf9Var.e;
+                            Paint paint = hf9Var2.h;
+                            float floatValue = f4.floatValue();
+                            hf9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            hf9Var2.invalidate();
+                            return;
+                        default:
+                            hf9 hf9Var3 = bf9Var.e;
+                            Paint paint2 = hf9Var3.n;
+                            float floatValue2 = f4.floatValue();
+                            hf9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            hf9Var3.invalidate();
+                            return;
+                    }
+                }
+            }, new Runnable(this) {
+                public final bf9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    bf9 bf9Var = this.b;
+                    switch (b) {
+                        case 0:
+                            bf9Var.c = null;
+                            return;
+                        default:
+                            bf9Var.d = null;
+                            return;
+                    }
+                }
+            });
+            this.a = z;
         }
-        return super.onTouchEvent(motionEvent);
+        if (wh2Var.M0() != hf9Var.b0.b() - 1) {
+            z2 = true;
+        }
+        if (z2 != this.b) {
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            float f4 = hf9Var.s;
+            if (z2) {
+                f2 = 1.0f;
+            }
+            this.d = c(f4, f2, new dw2(this) {
+                public final bf9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void accept(Object obj) {
+                    byte b = r2;
+                    bf9 bf9Var = this.b;
+                    Float f42 = (Float) obj;
+                    switch (b) {
+                        case 0:
+                            hf9 hf9Var2 = bf9Var.e;
+                            Paint paint = hf9Var2.h;
+                            float floatValue = f42.floatValue();
+                            hf9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            hf9Var2.invalidate();
+                            return;
+                        default:
+                            hf9 hf9Var3 = bf9Var.e;
+                            Paint paint2 = hf9Var3.n;
+                            float floatValue2 = f42.floatValue();
+                            hf9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            hf9Var3.invalidate();
+                            return;
+                    }
+                }
+            }, new Runnable(this) {
+                public final bf9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    bf9 bf9Var = this.b;
+                    switch (b) {
+                        case 0:
+                            bf9Var.c = null;
+                            return;
+                        default:
+                            bf9Var.d = null;
+                            return;
+                    }
+                }
+            });
+            this.b = z2;
+        }
     }
 }

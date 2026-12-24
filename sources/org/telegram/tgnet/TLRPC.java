@@ -28,11 +28,10 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tgnet.tl.TL_videomessage;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.tgnet.tl.legacy.TL_legacy_message;
 public class TLRPC {
-    public static final int LAYER = 240;
+    public static final int LAYER = 239;
     public static final int MESSAGE_FLAG_EDITED = 32768;
     public static final int MESSAGE_FLAG_FWD = 4;
     public static final int MESSAGE_FLAG_HAS_BOT_ID = 2048;
@@ -1566,7 +1565,7 @@ public class TLRPC {
             }
             Document document = (Document) TLObject.TLdeserialize(Document.class, tL_document_layer82, inputSerializedData, i, z);
             if (document != null) {
-                document.file_name_fixed = kj4.C(document);
+                document.file_name_fixed = uf4.D(document);
             }
             return document;
         }
@@ -1632,14 +1631,11 @@ public class TLRPC {
                 case 389652397:
                     tL_documentAttributeHasStickers = new TL_documentAttributeVideo_layer187();
                     break;
-                case 884090137:
-                    tL_documentAttributeHasStickers = new TL_documentAttributeVideo();
-                    break;
                 case 978674434:
                     tL_documentAttributeHasStickers = new TL_documentAttributeSticker_layer55();
                     break;
                 case 1137015880:
-                    tL_documentAttributeHasStickers = new TL_documentAttributeVideo_layer238();
+                    tL_documentAttributeHasStickers = new TL_documentAttributeVideo();
                     break;
                 case 1494273227:
                     tL_documentAttributeHasStickers = new TL_documentAttributeVideo_layer65();
@@ -2668,6 +2664,27 @@ public class TLRPC {
         }
     }
 
+    public static abstract class InputMessage extends TLObject {
+        public static InputMessage TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+            return (InputMessage) TLObject.TLdeserialize(InputMessage.class, fromConstructor(i), inputSerializedData, i, z);
+        }
+
+        private static InputMessage fromConstructor(int i) {
+            switch (i) {
+                case -2037963464:
+                    return new TL_inputMessagePinned();
+                case -1502174430:
+                    return new TL_inputMessageID();
+                case -1392895362:
+                    return new TL_inputMessageCallbackQuery();
+                case -1160215659:
+                    return new TL_inputMessageReplyTo();
+                default:
+                    return null;
+            }
+        }
+    }
+
     public static abstract class InputNotifyPeer extends TLObject {
         public static InputNotifyPeer TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (InputNotifyPeer) TLObject.TLdeserialize(InputNotifyPeer.class, fromConstructor(i), inputSerializedData, i, z);
@@ -3323,7 +3340,7 @@ public class TLRPC {
         public String summary_from_language;
         public boolean transcribed;
         public ArrayList<TL_transcriptionTimestamp> transcription_timestamps;
-        public ync translatedPoll;
+        public xhc translatedPoll;
         public TL_iv.RichMessage translatedRichMessage;
         public String translatedSummaryLanguage;
         public TL_textWithEntities translatedSummaryText;
@@ -3496,8 +3513,8 @@ public class TLRPC {
                         hashMap3 = new HashMap<>();
                         this.params = hashMap3;
                     }
-                    this.layer = 240;
-                    hashMap3.put("legacy_layer", "240");
+                    this.layer = 239;
+                    hashMap3.put("legacy_layer", "239");
                 }
                 SparseArray<String> sparseArray = this.pollMediaAttachPaths;
                 if (sparseArray != null && sparseArray.size() > 0 && (this.media instanceof TL_messageMediaPoll)) {
@@ -3517,12 +3534,12 @@ public class TLRPC {
                         StringBuilder sb = new StringBuilder();
                         sb.append(entry.getKey());
                         sb.append("|=|");
-                        str = ny6.o(entry.getValue(), "||", str, sb);
+                        str = j47.o(entry.getValue(), "||", str, sb);
                     }
-                    str = y40.i("||", str);
+                    str = o40.j("||", str);
                 }
                 if (z) {
-                    str = y40.i("poll_with_media=", str);
+                    str = o40.j("poll_with_media=", str);
                 }
                 outputSerializedData.writeString(str);
                 if ((this.flags & 4) != 0 && this.id < 0) {
@@ -3540,7 +3557,7 @@ public class TLRPC {
                     StringBuilder sb2 = new StringBuilder();
                     sb2.append(entry2.getKey());
                     sb2.append("|=|");
-                    str2 = ny6.o(entry2.getValue(), "||", str2, sb2);
+                    str2 = j47.o(entry2.getValue(), "||", str2, sb2);
                 }
                 str2 = "||".concat(str2);
             }
@@ -3849,7 +3866,7 @@ public class TLRPC {
                     fromJsonConstructor.deserializeFromJson(tLJsonParser);
                     return fromJsonConstructor;
                 } catch (Exception e) {
-                    pj4.g(e, true);
+                    zf4.g(e, true);
                     return null;
                 }
             }
@@ -5760,47 +5777,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_account_saveMusic extends TLObject {
-        public static final int constructor = -1301859671;
-        public InputDocument after_id;
-        public int flags;
-        public InputDocument id;
-        public boolean unsave;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1301859671);
-            int flag = TLObject.setFlag(this.flags, 1, this.unsave);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.id.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.after_id.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_account_setMainProfileTab extends TLObject {
-        public static final int constructor = 1575909552;
-        public ProfileTab tab;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1575909552);
-            this.tab.serializeToStream(outputSerializedData);
-        }
-    }
-
     public static class TL_appWebViewResultUrl extends TLObject {
         public static final int constructor = 1008422669;
         public String url;
@@ -5854,9 +5830,9 @@ public class TLRPC {
             this.bot_id = inputSerializedData.readInt64(z);
             this.short_name = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.peer_types = Vector.deserialize(inputSerializedData, new gzb((byte) 1), z);
+                this.peer_types = Vector.deserialize(inputSerializedData, new stb((byte) 12), z);
             }
-            this.icons = Vector.deserialize(inputSerializedData, new gzb((byte) 2), z);
+            this.icons = Vector.deserialize(inputSerializedData, new stb((byte) 13), z);
         }
 
         @Override
@@ -5907,7 +5883,7 @@ public class TLRPC {
             this.name = inputSerializedData.readString(z);
             this.icon = Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.colors = Vector.deserialize(inputSerializedData, new gzb((byte) 3), z);
+                this.colors = Vector.deserialize(inputSerializedData, new stb((byte) 14), z);
             }
         }
 
@@ -5972,7 +5948,7 @@ public class TLRPC {
             this.inactive = TLObject.hasFlag(readInt32, 1);
             this.bot_id = inputSerializedData.readInt64(z);
             this.short_name = inputSerializedData.readString(z);
-            this.icons = Vector.deserialize(inputSerializedData, new gzb((byte) 2), z);
+            this.icons = Vector.deserialize(inputSerializedData, new stb((byte) 13), z);
         }
 
         @Override
@@ -5999,8 +5975,8 @@ public class TLRPC {
             this.request_write_access = TLObject.hasFlag(this.flags, 4);
             this.bot_id = inputSerializedData.readInt64(z);
             this.short_name = inputSerializedData.readString(z);
-            this.peer_types = Vector.deserialize(inputSerializedData, new gzb((byte) 1), z);
-            this.icons = Vector.deserialize(inputSerializedData, new gzb((byte) 2), z);
+            this.peer_types = Vector.deserialize(inputSerializedData, new stb((byte) 12), z);
+            this.icons = Vector.deserialize(inputSerializedData, new stb((byte) 13), z);
         }
 
         @Override
@@ -6029,8 +6005,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.bots = Vector.deserialize(inputSerializedData, new gzb((byte) 4), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.bots = Vector.deserialize(inputSerializedData, new stb((byte) 15), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -6060,7 +6036,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.bot = AttachMenuBot.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -6254,22 +6230,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_auth_acceptLoginToken extends TLObject {
-        public static final int constructor = -392909491;
-        public byte[] token;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_authorization.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-392909491);
-            outputSerializedData.writeByteArray(this.token);
-        }
-    }
-
     public static class TL_auth_authorization extends auth_Authorization {
         public static final int constructor = 782418132;
         public int flags;
@@ -6318,13 +6278,15 @@ public class TLRPC {
     public static class TL_auth_authorizationSignUpRequired extends auth_Authorization {
         public static final int constructor = 1148485274;
         public int flags;
+        public boolean sim_check_required;
         public TL_help_termsOfService terms_of_service;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
-            if (TLObject.hasFlag(readInt32, 1)) {
+            this.sim_check_required = TLObject.hasFlag(readInt32, 2);
+            if (TLObject.hasFlag(this.flags, 1)) {
                 this.terms_of_service = TL_help_termsOfService.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
@@ -6332,60 +6294,12 @@ public class TLRPC {
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(1148485274);
-            outputSerializedData.writeInt32(this.flags);
+            int flag = TLObject.setFlag(this.flags, 2, this.sim_check_required);
+            this.flags = flag;
+            outputSerializedData.writeInt32(flag);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.terms_of_service.serializeToStream(outputSerializedData);
             }
-        }
-    }
-
-    public static class TL_auth_cancelCode extends TLObject {
-        public static final int constructor = 520357240;
-        public String phone_code_hash;
-        public String phone_number;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(520357240);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeString(this.phone_code_hash);
-        }
-    }
-
-    public static class TL_auth_checkPassword extends TLObject {
-        public static final int constructor = -779399914;
-        public InputCheckPasswordSRP password;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-779399914);
-            this.password.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_auth_checkRecoveryPassword extends TLObject {
-        public static final int constructor = 221691769;
-        public String code;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(221691769);
-            outputSerializedData.writeString(this.code);
         }
     }
 
@@ -6431,42 +6345,6 @@ public class TLRPC {
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(1923290508);
-        }
-    }
-
-    public static class TL_auth_exportAuthorization extends TLObject {
-        public static final int constructor = -440401971;
-        public int dc_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_auth_exportedAuthorization.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-440401971);
-            outputSerializedData.writeInt32(this.dc_id);
-        }
-    }
-
-    public static class TL_auth_exportLoginToken extends TLObject {
-        public static final int constructor = -1210022402;
-        public String api_hash;
-        public int api_id;
-        public ArrayList<Long> except_ids = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_LoginToken.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1210022402);
-            outputSerializedData.writeInt32(this.api_id);
-            outputSerializedData.writeString(this.api_hash);
-            Vector.serializeLong(outputSerializedData, this.except_ids);
         }
     }
 
@@ -6525,54 +6403,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(-547700724);
             outputSerializedData.writeString(this.nonce);
             outputSerializedData.writeString(this.digital_credential_payload);
-        }
-    }
-
-    public static class TL_auth_importAuthorization extends TLObject {
-        public static final int constructor = -1518699091;
-        public byte[] bytes;
-        public long id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1518699091);
-            outputSerializedData.writeInt64(this.id);
-            outputSerializedData.writeByteArray(this.bytes);
-        }
-    }
-
-    public static class TL_auth_importLoginToken extends TLObject {
-        public static final int constructor = -1783866140;
-        public byte[] token;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_LoginToken.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1783866140);
-            outputSerializedData.writeByteArray(this.token);
-        }
-    }
-
-    public static class TL_auth_logOut extends TLObject {
-        public static final int constructor = 1047706137;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_auth_loggedOut.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1047706137);
         }
     }
 
@@ -6687,172 +6517,6 @@ public class TLRPC {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(326715557);
             outputSerializedData.writeString(this.email_pattern);
-        }
-    }
-
-    public static class TL_auth_recoverPassword extends TLObject {
-        public static final int constructor = 923364464;
-        public String code;
-        public int flags;
-        public TL_account.passwordInputSettings new_settings;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(923364464);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeString(this.code);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.new_settings.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_auth_reportMissingCode extends TLObject {
-        public static final int constructor = -878841866;
-        public String mnc;
-        public String phone_code_hash;
-        public String phone_number;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-878841866);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeString(this.phone_code_hash);
-            outputSerializedData.writeString(this.mnc);
-        }
-    }
-
-    public static class TL_auth_requestFirebaseSms extends TLObject {
-        public static final int constructor = -1908857314;
-        public int flags;
-        public String ios_push_secret;
-        public String phone_code_hash;
-        public String phone_number;
-        public String play_integrity_token;
-        public String safety_net_token;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1908857314);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeString(this.phone_code_hash);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.safety_net_token);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.play_integrity_token);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.ios_push_secret);
-            }
-        }
-    }
-
-    public static class TL_auth_requestPasswordRecovery extends TLObject {
-        public static final int constructor = -661144474;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_auth_passwordRecovery.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-661144474);
-        }
-    }
-
-    public static class TL_auth_resendCode extends TLObject {
-        public static final int constructor = -890997469;
-        public int flags;
-        public String phone_code_hash;
-        public String phone_number;
-        public String reason;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_SentCode.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-890997469);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeString(this.phone_code_hash);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.reason);
-            }
-        }
-    }
-
-    public static class TL_auth_resetAuthorizations extends TLObject {
-        public static final int constructor = -1616179942;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1616179942);
-        }
-    }
-
-    public static class TL_auth_resetLoginEmail extends TLObject {
-        public static final int constructor = 2123760019;
-        public String phone_code_hash;
-        public String phone_number;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_SentCode.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2123760019);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeString(this.phone_code_hash);
-        }
-    }
-
-    public static class TL_auth_sendCode extends TLObject {
-        public static final int constructor = -1502141361;
-        public String api_hash;
-        public int api_id;
-        public String phone_number;
-        public TL_codeSettings settings;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_SentCode.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1502141361);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeInt32(this.api_id);
-            outputSerializedData.writeString(this.api_hash);
-            this.settings.serializeToStream(outputSerializedData);
         }
     }
 
@@ -7175,54 +6839,6 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 1)) {
                 outputSerializedData.writeString(this.beginning);
             }
-        }
-    }
-
-    public static class TL_auth_signIn extends TLObject {
-        public static final int constructor = -1923962543;
-        public EmailVerification email_verification;
-        public int flags;
-        public String phone_code;
-        public String phone_code_hash;
-        public String phone_number;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1923962543);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeString(this.phone_code_hash);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.phone_code);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.email_verification.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_auth_signInOld extends TLObject {
-        public static final int constructor = -1126886015;
-        public String phone_code;
-        public String phone_code_hash;
-        public String phone_number;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1126886015);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeString(this.phone_code_hash);
-            outputSerializedData.writeString(this.phone_code);
         }
     }
 
@@ -7693,7 +7309,7 @@ public class TLRPC {
                 this.description = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.transcription_timestamps = Vector.deserialize(inputSerializedData, new gzb((byte) 6), z);
+                this.transcription_timestamps = Vector.deserialize(inputSerializedData, new stb((byte) 17), z);
             }
             this.send_message = BotInlineMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
@@ -7788,7 +7404,7 @@ public class TLRPC {
             this.flags = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -8103,7 +7719,7 @@ public class TLRPC {
             this.safe = TLObject.hasFlag(this.flags, 256);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             this.url = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 4)) {
@@ -8170,7 +7786,7 @@ public class TLRPC {
             this.no_webpage = TLObject.hasFlag(readInt32, 1);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -8226,7 +7842,7 @@ public class TLRPC {
             }
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -8473,7 +8089,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -8488,7 +8104,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 this.stories_max_id = TL_recentStory.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -10071,7 +9687,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -10398,7 +10014,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -10525,7 +10141,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -10661,7 +10277,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -10812,7 +10428,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -10971,7 +10587,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -11140,7 +10756,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -11306,7 +10922,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -11484,7 +11100,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -11668,7 +11284,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -11858,7 +11474,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -12048,7 +11664,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -12250,7 +11866,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -12458,7 +12074,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -12675,7 +12291,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -12898,7 +12514,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -13129,7 +12745,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -13370,7 +12986,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -13617,7 +13233,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -13885,7 +13501,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -14161,7 +13777,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -14447,7 +14063,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -14741,7 +14357,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -15045,7 +14661,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -15355,7 +14971,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -15680,7 +15296,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8388608)) {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt64(z);
             }
@@ -15985,7 +15601,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -16056,7 +15672,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -16135,7 +15751,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -16217,7 +15833,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -16303,7 +15919,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -16398,7 +16014,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -16501,7 +16117,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -16614,7 +16230,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -16726,7 +16342,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.migrated_from_chat_id = inputSerializedData.readInt32(z);
             }
@@ -16900,7 +16516,7 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.exclude_new_messages = TLObject.hasFlag(readInt32, 2);
-            this.ranges = Vector.deserialize(inputSerializedData, new gzb((byte) 10), z);
+            this.ranges = Vector.deserialize(inputSerializedData, new stb((byte) 21), z);
         }
 
         @Override
@@ -17929,7 +17545,7 @@ public class TLRPC {
             this.date = inputSerializedData.readInt32(z);
             this.version = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -18048,7 +17664,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -18179,7 +17795,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -18194,7 +17810,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 TL_recentStory tL_recentStory = new TL_recentStory();
@@ -18339,7 +17955,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -18354,7 +17970,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 TL_recentStory tL_recentStory = new TL_recentStory();
@@ -18533,7 +18149,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -18548,7 +18164,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 TL_recentStory tL_recentStory = new TL_recentStory();
@@ -18699,7 +18315,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -18714,7 +18330,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 TL_recentStory tL_recentStory = new TL_recentStory();
@@ -18884,7 +18500,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -18899,7 +18515,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 TL_recentStory tL_recentStory = new TL_recentStory();
@@ -19077,7 +18693,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -19092,7 +18708,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 TL_recentStory tL_recentStory = new TL_recentStory();
@@ -19277,7 +18893,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -19292,7 +18908,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 TL_recentStory tL_recentStory = new TL_recentStory();
@@ -19488,7 +19104,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -19503,7 +19119,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 TL_recentStory tL_recentStory = new TL_recentStory();
@@ -19711,7 +19327,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -19726,7 +19342,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 this.stories_max_id = TL_recentStory.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -19925,7 +19541,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -19940,7 +19556,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             if (TLObject.hasFlag(this.flags2, 16)) {
                 this.stories_max_id = TL_recentStory.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -20581,9 +20197,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.events = Vector.deserialize(inputSerializedData, new gzb((byte) 11), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.events = Vector.deserialize(inputSerializedData, new stb((byte) 22), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -20614,8 +20230,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.participant = ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -20633,9 +20249,9 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.participants = Vector.deserialize(inputSerializedData, new gzb((byte) 13), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.participants = Vector.deserialize(inputSerializedData, new stb((byte) 24), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -20657,679 +20273,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_channels_checkSearchPostsFlood extends TLObject {
-        public static final int constructor = 576090389;
-        public int flags;
-        public String query;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return SearchPostsFlood.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(576090389);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.query);
-            }
-        }
-    }
-
-    public static class TL_channels_checkUsername extends TLObject {
-        public static final int constructor = 283557164;
-        public InputChannel channel;
-        public String username;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(283557164);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.username);
-        }
-    }
-
-    public static class TL_channels_convertToGigagroup extends TLObject {
-        public static final int constructor = 187239529;
-        public InputChannel channel;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(187239529);
-            this.channel.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_createChannel extends TLObject {
-        public static final int constructor = -1862244601;
-        public String about;
-        public String address;
-        public boolean broadcast;
-        public int flags;
-        public boolean for_import;
-        public boolean forum;
-        public InputGeoPoint geo_point;
-        public boolean megagroup;
-        public String title;
-        public int ttl_period;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1862244601);
-            int flag = TLObject.setFlag(this.flags, 1, this.broadcast);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.megagroup);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 8, this.for_import);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 32, this.forum);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            outputSerializedData.writeString(this.title);
-            outputSerializedData.writeString(this.about);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.geo_point.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.address);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeInt32(this.ttl_period);
-            }
-        }
-    }
-
-    public static class TL_channels_deactivateAllUsernames extends TLObject {
-        public static final int constructor = 170155475;
-        public InputChannel channel;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(170155475);
-            this.channel.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_deleteChannel extends TLObject {
-        public static final int constructor = -1072619549;
-        public InputChannel channel;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1072619549);
-            this.channel.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_deleteHistory extends TLObject {
-        public static final int constructor = -1683319225;
-        public InputChannel channel;
-        public int flags;
-        public boolean for_everyone;
-        public int max_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1683319225);
-            int flag = TLObject.setFlag(this.flags, 1, this.for_everyone);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.max_id);
-        }
-    }
-
-    public static class TL_channels_deleteParticipantHistory extends TLObject {
-        public static final int constructor = 913655003;
-        public InputChannel channel;
-        public InputPeer participant;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(913655003);
-            this.channel.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_editAdmin extends TLObject {
-        public static final int constructor = -1701270168;
-        public TL_chatAdminRights admin_rights;
-        public InputChannel channel;
-        public int flags;
-        public String rank;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1701270168);
-            outputSerializedData.writeInt32(this.flags);
-            this.channel.serializeToStream(outputSerializedData);
-            this.user_id.serializeToStream(outputSerializedData);
-            this.admin_rights.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.rank);
-            }
-        }
-    }
-
-    public static class TL_channels_editBanned extends TLObject {
-        public static final int constructor = -1763259007;
-        public TL_chatBannedRights banned_rights;
-        public InputChannel channel;
-        public InputPeer participant;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1763259007);
-            this.channel.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-            this.banned_rights.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_editCreator extends TLObject {
-        public static final int constructor = -1892102881;
-        public InputChannel channel;
-        public InputCheckPasswordSRP password;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1892102881);
-            this.channel.serializeToStream(outputSerializedData);
-            this.user_id.serializeToStream(outputSerializedData);
-            this.password.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_editLocation extends TLObject {
-        public static final int constructor = 1491484525;
-        public String address;
-        public InputChannel channel;
-        public InputGeoPoint geo_point;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1491484525);
-            this.channel.serializeToStream(outputSerializedData);
-            this.geo_point.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.address);
-        }
-    }
-
-    public static class TL_channels_editPhoto extends TLObject {
-        public static final int constructor = -248621111;
-        public InputChannel channel;
-        public InputChatPhoto photo;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-248621111);
-            this.channel.serializeToStream(outputSerializedData);
-            this.photo.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_editTitle extends TLObject {
-        public static final int constructor = 1450044624;
-        public InputChannel channel;
-        public String title;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1450044624);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.title);
-        }
-    }
-
-    public static class TL_channels_exportMessageLink extends TLObject {
-        public static final int constructor = -432034325;
-        public InputChannel channel;
-        public int flags;
-        public boolean grouped;
-        public int id;
-        public boolean thread;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_exportedMessageLink.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-432034325);
-            int flag = TLObject.setFlag(this.flags, 1, this.grouped);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.thread);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-        }
-    }
-
-    public static class TL_channels_getAdminLog extends TLObject {
-        public static final int constructor = 870184064;
-        public ArrayList<InputUser> admins = new ArrayList<>();
-        public InputChannel channel;
-        public TL_channelAdminLogEventsFilter events_filter;
-        public int flags;
-        public int limit;
-        public long max_id;
-        public long min_id;
-        public String q;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_channels_adminLogResults.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(870184064);
-            outputSerializedData.writeInt32(this.flags);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.q);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.events_filter.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                Vector.serialize(outputSerializedData, this.admins);
-            }
-            outputSerializedData.writeInt64(this.max_id);
-            outputSerializedData.writeInt64(this.min_id);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_channels_getChannelRecommendations extends TLObject {
-        public static final int constructor = 631707458;
-        public InputChannel channel;
-        public int flags;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Chats.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(631707458);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.channel.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_channels_getChannels extends TLObject {
-        public static final int constructor = 176122811;
-        public ArrayList<InputChannel> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Chats.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(176122811);
-            Vector.serialize(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_channels_getFullChannel extends TLObject {
-        public static final int constructor = 141781513;
-        public InputChannel channel;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_chatFull.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(141781513);
-            this.channel.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_getGroupsForDiscussion extends TLObject {
-        public static final int constructor = -170208392;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Chats.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-170208392);
-        }
-    }
-
-    public static class TL_channels_getInactiveChannels extends TLObject {
-        public static final int constructor = 300429806;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_inactiveChats.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(300429806);
-        }
-    }
-
-    public static class TL_channels_getMessageAuthor extends TLObject {
-        public static final int constructor = -320691994;
-        public InputChannel channel;
-        public int id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return User.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-320691994);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-        }
-    }
-
-    public static class TL_channels_getMessages extends TLObject {
-        public static final int constructor = -1814580409;
-        public InputChannel channel;
-        public ArrayList<Integer> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1814580409);
-            this.channel.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_channels_getSendAs extends TLObject {
-        public static final int constructor = -410672065;
-        public int flags;
-        public boolean for_live_stories;
-        public boolean for_paid_reactions;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_channels_sendAsPeers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-410672065);
-            int flag = TLObject.setFlag(this.flags, 1, this.for_paid_reactions);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.for_live_stories);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_inviteToChannel extends TLObject {
-        public static final int constructor = 429865580;
-        public InputChannel channel;
-        public ArrayList<InputUser> users = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_invitedUsers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(429865580);
-            this.channel.serializeToStream(outputSerializedData);
-            Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_channels_leaveChannel extends TLObject {
-        public static final int constructor = -130635115;
-        public InputChannel channel;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-130635115);
-            this.channel.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_readHistory extends TLObject {
-        public static final int constructor = -871347913;
-        public InputChannel channel;
-        public int max_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-871347913);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.max_id);
-        }
-    }
-
-    public static class TL_channels_readMessageContents extends TLObject {
-        public static final int constructor = -357180360;
-        public InputChannel channel;
-        public ArrayList<Integer> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-357180360);
-            this.channel.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_channels_reorderUsernames extends TLObject {
-        public static final int constructor = -1268978403;
-        public InputChannel channel;
-        public ArrayList<String> order = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1268978403);
-            this.channel.serializeToStream(outputSerializedData);
-            Vector.serializeString(outputSerializedData, this.order);
-        }
-    }
-
-    public static class TL_channels_reportAntiSpamFalsePositive extends TLObject {
-        public static final int constructor = -1471109485;
-        public InputChannel channel;
-        public int msg_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1471109485);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
-    public static class TL_channels_reportSpam extends TLObject {
-        public static final int constructor = -196443371;
-        public InputChannel channel;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public InputPeer participant;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-196443371);
-            this.channel.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_channels_restrictSponsoredMessages extends TLObject {
-        public static final int constructor = -1696000743;
-        public InputChannel channel;
-        public boolean restricted;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1696000743);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.restricted);
-        }
-    }
-
-    public static class TL_channels_searchPosts extends TLObject {
-        public static final int constructor = -221973939;
-        public long allow_paid_stars;
-        public int flags;
-        public String hashtag;
-        public int limit;
-        public int offset_id;
-        public InputPeer offset_peer;
-        public int offset_rate;
-        public String query;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-221973939);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.hashtag);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.query);
-            }
-            outputSerializedData.writeInt32(this.offset_rate);
-            this.offset_peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.limit);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt64(this.allow_paid_stars);
-            }
-        }
-    }
-
     public static class TL_channels_sendAsPeers extends TLObject {
         public static final int constructor = -191450938;
         public ArrayList<TL_sendAsPeer> peers = new ArrayList<>();
@@ -21348,9 +20291,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.peers = Vector.deserialize(inputSerializedData, new gzb((byte) 14), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.peers = Vector.deserialize(inputSerializedData, new stb((byte) 25), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -21359,96 +20302,6 @@ public class TLRPC {
             Vector.serialize(outputSerializedData, this.peers);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_channels_setBoostsToUnblockRestrictions extends TLObject {
-        public static final int constructor = -1388733202;
-        public int boosts;
-        public InputChannel channel;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1388733202);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.boosts);
-        }
-    }
-
-    public static class TL_channels_setDiscussionGroup extends TLObject {
-        public static final int constructor = 1079520178;
-        public InputChannel broadcast;
-        public InputChannel group;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1079520178);
-            this.broadcast.serializeToStream(outputSerializedData);
-            this.group.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_setEmojiStickers extends TLObject {
-        public static final int constructor = 1020866743;
-        public InputChannel channel;
-        public InputStickerSet stickerset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1020866743);
-            this.channel.serializeToStream(outputSerializedData);
-            this.stickerset.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_setMainProfileTab extends TLObject {
-        public static final int constructor = 897842353;
-        public InputChannel channel;
-        public ProfileTab tab;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(897842353);
-            this.channel.serializeToStream(outputSerializedData);
-            this.tab.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_setStickers extends TLObject {
-        public static final int constructor = -359881479;
-        public InputChannel channel;
-        public InputStickerSet stickerset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-359881479);
-            this.channel.serializeToStream(outputSerializedData);
-            this.stickerset.serializeToStream(outputSerializedData);
         }
     }
 
@@ -21469,7 +20322,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.title = inputSerializedData.readString(z);
-            this.options = Vector.deserialize(inputSerializedData, new gzb((byte) 15), z);
+            this.options = Vector.deserialize(inputSerializedData, new stb((byte) 26), z);
         }
 
         @Override
@@ -21486,263 +20339,6 @@ public class TLRPC {
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(-1384544183);
-        }
-    }
-
-    public static class TL_channels_toggleAntiSpam extends TLObject {
-        public static final int constructor = 1760814315;
-        public InputChannel channel;
-        public boolean enabled;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1760814315);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
-    public static class TL_channels_toggleAutotranslation extends TLObject {
-        public static final int constructor = 377471137;
-        public InputChannel channel;
-        public boolean enabled;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(377471137);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
-    public static class TL_channels_toggleForum extends TLObject {
-        public static final int constructor = -1567282348;
-        public InputChannel channel;
-        public boolean enabled;
-        public boolean sidebar;
-        public boolean tabs;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1567282348);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-            outputSerializedData.writeBool(this.tabs);
-            outputSerializedData.writeBool(this.sidebar);
-        }
-    }
-
-    public static class TL_channels_toggleJoinToSend extends TLObject {
-        public static final int constructor = -456419968;
-        public InputChannel channel;
-        public boolean enabled;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-456419968);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
-    public static class TL_channels_toggleParticipantsHidden extends TLObject {
-        public static final int constructor = 1785624660;
-        public InputChannel channel;
-        public boolean enabled;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1785624660);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
-    public static class TL_channels_togglePreHistoryHidden extends TLObject {
-        public static final int constructor = -356796084;
-        public InputChannel channel;
-        public boolean enabled;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-356796084);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
-    public static class TL_channels_toggleSignatures extends TLObject {
-        public static final int constructor = 1099781276;
-        public InputChannel channel;
-        public int flags;
-        public boolean profiles_enabled;
-        public boolean signatures_enabled;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1099781276);
-            int flag = TLObject.setFlag(this.flags, 1, this.signatures_enabled);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.profiles_enabled);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.channel.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_toggleSlowMode extends TLObject {
-        public static final int constructor = -304832784;
-        public InputChannel channel;
-        public int seconds;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-304832784);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.seconds);
-        }
-    }
-
-    public static class TL_channels_toggleUsername extends TLObject {
-        public static final int constructor = 1358053637;
-        public boolean active;
-        public InputChannel channel;
-        public String username;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1358053637);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.username);
-            outputSerializedData.writeBool(this.active);
-        }
-    }
-
-    public static class TL_channels_toggleViewForumAsMessages extends TLObject {
-        public static final int constructor = -1757889771;
-        public InputChannel channel_id;
-        public boolean enabled;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1757889771);
-            this.channel_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
-    public static class TL_channels_updateColor extends TLObject {
-        public static final int constructor = -659933583;
-        public long background_emoji_id;
-        public InputChannel channel;
-        public int color;
-        public int flags;
-        public boolean for_profile;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-659933583);
-            int flag = TLObject.setFlag(this.flags, 2, this.for_profile);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.channel.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt32(this.color);
-            }
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt64(this.background_emoji_id);
-            }
-        }
-    }
-
-    public static class TL_channels_updateEmojiStatus extends TLObject {
-        public static final int constructor = -254548312;
-        public InputChannel channel;
-        public EmojiStatus emoji_status;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-254548312);
-            this.channel.serializeToStream(outputSerializedData);
-            this.emoji_status.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_channels_updateUsername extends TLObject {
-        public static final int constructor = 890549214;
-        public InputChannel channel;
-        public String username;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(890549214);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.username);
         }
     }
 
@@ -22169,7 +20765,7 @@ public class TLRPC {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22288,7 +20884,7 @@ public class TLRPC {
                 this.exported_invite = TLdeserialize;
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22347,7 +20943,7 @@ public class TLRPC {
                 this.exported_invite = TLdeserialize;
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22411,7 +21007,7 @@ public class TLRPC {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22477,7 +21073,7 @@ public class TLRPC {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22549,7 +21145,7 @@ public class TLRPC {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22627,7 +21223,7 @@ public class TLRPC {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22711,7 +21307,7 @@ public class TLRPC {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22795,7 +21391,7 @@ public class TLRPC {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22891,7 +21487,7 @@ public class TLRPC {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -22993,7 +21589,7 @@ public class TLRPC {
                 this.exported_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -23088,7 +21684,7 @@ public class TLRPC {
             if (TLdeserialize != null) {
                 this.exported_invite = TLdeserialize;
             }
-            this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+            this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
         }
 
         @Override
@@ -23120,7 +21716,7 @@ public class TLRPC {
                 this.exported_invite = TLdeserialize;
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -23167,7 +21763,7 @@ public class TLRPC {
                 this.exported_invite = TLdeserialize;
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.bot_info = Vector.deserialize(inputSerializedData, new gzb((byte) 9), z);
+                this.bot_info = Vector.deserialize(inputSerializedData, new stb((byte) 20), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.pinned_msg_id = inputSerializedData.readInt32(z);
@@ -23220,7 +21816,7 @@ public class TLRPC {
             this.photo = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.participants_count = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.participants = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+                this.participants = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             }
             this.color = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1024)) {
@@ -23663,7 +22259,7 @@ public class TLRPC {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.bot_id = inputSerializedData.readInt64(z);
             this.query_id = inputSerializedData.readInt64(z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -23714,7 +22310,7 @@ public class TLRPC {
             this.photo = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.participants_count = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.participants = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+                this.participants = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.color = inputSerializedData.readInt32(z);
@@ -23785,7 +22381,7 @@ public class TLRPC {
             this.photo = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.participants_count = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.participants = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+                this.participants = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             }
             this.color = inputSerializedData.readInt32(z);
         }
@@ -23853,7 +22449,7 @@ public class TLRPC {
             this.photo = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.participants_count = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.participants = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+                this.participants = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             }
             this.color = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1024)) {
@@ -24154,7 +22750,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.chat_id = inputSerializedData.readInt64(z);
-            this.participants = Vector.deserialize(inputSerializedData, new gzb((byte) 16), z);
+            this.participants = Vector.deserialize(inputSerializedData, new stb((byte) 27), z);
             this.version = inputSerializedData.readInt32(z);
         }
 
@@ -24234,7 +22830,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.chat_id = inputSerializedData.readInt32(z);
-            this.participants = Vector.deserialize(inputSerializedData, new gzb((byte) 16), z);
+            this.participants = Vector.deserialize(inputSerializedData, new stb((byte) 27), z);
             this.version = inputSerializedData.readInt32(z);
         }
 
@@ -24254,7 +22850,7 @@ public class TLRPC {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.chat_id = inputSerializedData.readInt32(z);
             this.admin_id = inputSerializedData.readInt32(z);
-            this.participants = Vector.deserialize(inputSerializedData, new gzb((byte) 16), z);
+            this.participants = Vector.deserialize(inputSerializedData, new stb((byte) 27), z);
             this.version = inputSerializedData.readInt32(z);
         }
 
@@ -24334,9 +22930,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.stripped_thumb = inputSerializedData.readByteArray(z);
                 try {
-                    this.strippedBitmap = new BitmapDrawable(py5.B("b", this.stripped_thumb));
+                    this.strippedBitmap = new BitmapDrawable(fu5.B("b", this.stripped_thumb));
                 } catch (Throwable th) {
-                    pj4.g(th, true);
+                    zf4.g(th, true);
                 }
             }
             this.dc_id = inputSerializedData.readInt32(z);
@@ -24410,7 +23006,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.reactions = Vector.deserialize(inputSerializedData, new gzb((byte) 17), z);
+            this.reactions = Vector.deserialize(inputSerializedData, new stb((byte) 28), z);
         }
 
         @Override
@@ -24444,7 +23040,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.theme_settings = Vector.deserialize(inputSerializedData, new gzb((byte) 18), z);
+            this.theme_settings = Vector.deserialize(inputSerializedData, new stb((byte) 29), z);
         }
 
         @Override
@@ -24632,28 +23228,8 @@ public class TLRPC {
         }
     }
 
-    public static class TL_checkPaidAuth extends TLObject {
-        public static final int constructor = 1457889180;
-        public long form_id;
-        public String phone_code_hash;
-        public String phone_number;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_SentCode.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1457889180);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeString(this.phone_code_hash);
-            outputSerializedData.writeInt64(this.form_id);
-        }
-    }
-
     public static class TL_codeSettings extends TLObject {
-        public static final int constructor = -1390068360;
+        public static final int constructor = -248432887;
         public boolean allow_app_hash;
         public boolean allow_firebase;
         public boolean allow_flashcall;
@@ -24662,12 +23238,13 @@ public class TLRPC {
         public boolean current_number;
         public int flags;
         public ArrayList<byte[]> logout_tokens = new ArrayList<>();
+        public TL_account.inputSimStatus sim_status;
         public String token;
         public boolean unknown_number;
 
         public static TL_codeSettings TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             TL_codeSettings tL_codeSettings;
-            if (-1390068360 != i) {
+            if (-248432887 != i) {
                 tL_codeSettings = null;
             } else {
                 tL_codeSettings = new TL_codeSettings();
@@ -24692,11 +23269,15 @@ public class TLRPC {
                 this.token = inputSerializedData.readString(z);
                 this.app_sandbox = inputSerializedData.readBool(z);
             }
+            if (TLObject.hasFlag(this.flags, 1024)) {
+                this.sim_status = TL_account.inputSimStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            }
         }
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1390068360);
+            outputSerializedData.writeInt32(-248432887);
+            boolean z = true;
             int flag = TLObject.setFlag(this.flags, 1, this.allow_flashcall);
             this.flags = flag;
             int flag2 = TLObject.setFlag(flag, 2, this.current_number);
@@ -24709,13 +23290,21 @@ public class TLRPC {
             this.flags = flag5;
             int flag6 = TLObject.setFlag(flag5, 512, this.unknown_number);
             this.flags = flag6;
-            outputSerializedData.writeInt32(flag6);
+            if (this.sim_status == null) {
+                z = false;
+            }
+            int flag7 = TLObject.setFlag(flag6, 1024, z);
+            this.flags = flag7;
+            outputSerializedData.writeInt32(flag7);
             if (TLObject.hasFlag(this.flags, 64)) {
                 Vector.serializeByteArray(outputSerializedData, this.logout_tokens);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
                 outputSerializedData.writeString(this.token);
                 outputSerializedData.writeBool(this.app_sandbox);
+            }
+            if (TLObject.hasFlag(this.flags, 1024)) {
+                this.sim_status.serializeToStream(outputSerializedData);
             }
         }
     }
@@ -24823,7 +23412,7 @@ public class TLRPC {
             this.id = inputSerializedData.readInt64(z);
             this.about = inputSerializedData.readString(z);
             this.chat_photo = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.linked_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 19), z);
+            this.linked_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 0), z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.notify_settings = PeerNotifySettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
@@ -24879,7 +23468,7 @@ public class TLRPC {
             this.id = inputSerializedData.readInt64(z);
             this.about = inputSerializedData.readString(z);
             this.chat_photo = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.linked_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 19), z);
+            this.linked_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 0), z);
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.admins_count = inputSerializedData.readInt32(z);
             }
@@ -25049,7 +23638,7 @@ public class TLRPC {
             this.expires = inputSerializedData.readInt32(z);
             this.test_mode = inputSerializedData.readBool(z);
             this.this_dc = inputSerializedData.readInt32(z);
-            this.dc_options = Vector.deserialize(inputSerializedData, new gzb((byte) 20), z);
+            this.dc_options = Vector.deserialize(inputSerializedData, new ttb((byte) 1), z);
             this.dc_txt_domain_name = inputSerializedData.readString(z);
             this.chat_size_max = inputSerializedData.readInt32(z);
             this.megagroup_size_max = inputSerializedData.readInt32(z);
@@ -25279,113 +23868,14 @@ public class TLRPC {
         }
     }
 
-    public static class TL_contacts_acceptContact extends TLObject {
-        public static final int constructor = -130964977;
-        public InputUser id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-130964977);
-            this.id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_contacts_addContact extends TLObject {
-        public static final int constructor = -642109868;
-        public boolean add_phone_privacy_exception;
-        public String first_name;
-        public int flags;
-        public InputUser id;
-        public String last_name;
-        public TL_textWithEntities note;
-        public String phone;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-642109868);
-            int flag = TLObject.setFlag(this.flags, 1, this.add_phone_privacy_exception);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.first_name);
-            outputSerializedData.writeString(this.last_name);
-            outputSerializedData.writeString(this.phone);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.note.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_contacts_block extends TLObject {
-        public static final int constructor = 1959740670;
-        public int flags;
-        public InputPeer id;
-        public boolean my_stories_from;
-        public int until_date;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1959740670);
-            int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.until_date);
-            }
-            this.id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_contacts_blockFromReplies extends TLObject {
-        public static final int constructor = 698914348;
-        public boolean delete_history;
-        public boolean delete_message;
-        public int flags;
-        public int msg_id;
-        public boolean report_spam;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(698914348);
-            int flag = TLObject.setFlag(this.flags, 1, this.delete_message);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.delete_history);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.report_spam);
-            this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
     public static class TL_contacts_blocked extends contacts_Blocked {
         public static final int constructor = 182326673;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.blocked = Vector.deserialize(inputSerializedData, new gzb((byte) 21), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.blocked = Vector.deserialize(inputSerializedData, new ttb((byte) 2), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -25403,9 +23893,9 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.blocked = Vector.deserialize(inputSerializedData, new gzb((byte) 21), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.blocked = Vector.deserialize(inputSerializedData, new ttb((byte) 2), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -25423,9 +23913,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.contacts = Vector.deserialize(inputSerializedData, new gzb((byte) 22), z);
+            this.contacts = Vector.deserialize(inputSerializedData, new ttb((byte) 3), z);
             this.saved_count = inputSerializedData.readInt32(z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -25443,52 +23933,6 @@ public class TLRPC {
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(-1219778094);
-        }
-    }
-
-    public static class TL_contacts_deleteByPhones extends TLObject {
-        public static final int constructor = 269745566;
-        public ArrayList<String> phones = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(269745566);
-            Vector.serializeString(outputSerializedData, this.phones);
-        }
-    }
-
-    public static class TL_contacts_deleteContacts extends TLObject {
-        public static final int constructor = 157945344;
-        public ArrayList<InputUser> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(157945344);
-            Vector.serialize(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_contacts_exportContactToken extends TLObject {
-        public static final int constructor = -127582169;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_exportedContactToken.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-127582169);
         }
     }
 
@@ -25511,10 +23955,10 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.my_results = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
-            this.results = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.my_results = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.results = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -25524,123 +23968,6 @@ public class TLRPC {
             Vector.serialize(outputSerializedData, this.results);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_contacts_getBlocked extends TLObject {
-        public static final int constructor = -1702457472;
-        public int flags;
-        public int limit;
-        public boolean my_stories_from;
-        public int offset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return contacts_Blocked.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1702457472);
-            int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt32(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_contacts_getContacts extends TLObject {
-        public static final int constructor = 1574346258;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return contacts_Contacts.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1574346258);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_contacts_getSponsoredPeers extends TLObject {
-        public static final int constructor = -1228356717;
-        public String q;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return contacts_SponsoredPeers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1228356717);
-            outputSerializedData.writeString(this.q);
-        }
-    }
-
-    public static class TL_contacts_getStatuses extends TLObject {
-        public static final int constructor = -995929106;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new gzb((byte) 23));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-995929106);
-        }
-    }
-
-    public static class TL_contacts_importCard extends TLObject {
-        public static final int constructor = 1340184318;
-        public ArrayList<Integer> export_card = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return User.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1340184318);
-            Vector.serializeInt(outputSerializedData, this.export_card);
-        }
-    }
-
-    public static class TL_contacts_importContactToken extends TLObject {
-        public static final int constructor = 318789512;
-        public String token;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return User.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(318789512);
-            outputSerializedData.writeString(this.token);
-        }
-    }
-
-    public static class TL_contacts_importContacts extends TLObject {
-        public static final int constructor = 746589157;
-        public ArrayList<TL_inputPhoneContact> contacts = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_contacts_importedContacts.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(746589157);
-            Vector.serialize(outputSerializedData, this.contacts);
         }
     }
 
@@ -25663,10 +23990,10 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.imported = Vector.deserialize(inputSerializedData, new gzb((byte) 24), z);
-            this.popular_invites = Vector.deserialize(inputSerializedData, new gzb((byte) 25), z);
+            this.imported = Vector.deserialize(inputSerializedData, new ttb((byte) 4), z);
+            this.popular_invites = Vector.deserialize(inputSerializedData, new ttb((byte) 5), z);
             this.retry_contacts = Vector.deserializeLong(inputSerializedData, z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -25711,76 +24038,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_contacts_resetSaved extends TLObject {
-        public static final int constructor = -2020263951;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2020263951);
-        }
-    }
-
-    public static class TL_contacts_resetTopPeerRating extends TLObject {
-        public static final int constructor = 451113900;
-        public TopPeerCategory category;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(451113900);
-            this.category.serializeToStream(outputSerializedData);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_contacts_resolvePhone extends TLObject {
-        public static final int constructor = -1963375804;
-        public String phone;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_contacts_resolvedPeer.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1963375804);
-            outputSerializedData.writeString(this.phone);
-        }
-    }
-
-    public static class TL_contacts_resolveUsername extends TLObject {
-        public static final int constructor = 1918565308;
-        public int flags;
-        public String referer;
-        public String username;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_contacts_resolvedPeer.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1918565308);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeString(this.username);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.referer);
-            }
-        }
-    }
-
     public static class TL_contacts_resolvedPeer extends TLObject {
         public static final int constructor = 2131196633;
         public Peer peer;
@@ -25800,8 +24057,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.peer = Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -25813,29 +24070,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_contacts_setBlocked extends TLObject {
-        public static final int constructor = -1798939530;
-        public int flags;
-        public ArrayList<InputPeer> id = new ArrayList<>();
-        public int limit;
-        public boolean my_stories_from;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1798939530);
-            int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            Vector.serialize(outputSerializedData, this.id);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
     public static class TL_contacts_sponsoredPeers extends contacts_SponsoredPeers {
         public static final int constructor = -352114556;
         public ArrayList<TL_sponsoredPeer> peers = new ArrayList<>();
@@ -25844,9 +24078,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.peers = Vector.deserialize(inputSerializedData, new gzb((byte) 26), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.peers = Vector.deserialize(inputSerializedData, new ttb((byte) 6), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -25867,22 +24101,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_contacts_toggleTopPeers extends TLObject {
-        public static final int constructor = -2062238246;
-        public boolean enabled;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2062238246);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
     public static class TL_contacts_topPeers extends contacts_TopPeers {
         public static final int constructor = 1891070632;
         public ArrayList<TL_topPeerCategoryPeers> categories = new ArrayList<>();
@@ -25891,9 +24109,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.categories = Vector.deserialize(inputSerializedData, new gzb((byte) 27), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.categories = Vector.deserialize(inputSerializedData, new ttb((byte) 7), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -25920,27 +24138,6 @@ public class TLRPC {
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(-567906571);
-        }
-    }
-
-    public static class TL_contacts_unblock extends TLObject {
-        public static final int constructor = -1252994264;
-        public int flags;
-        public InputPeer id;
-        public boolean my_stories_from;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1252994264);
-            int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.id.serializeToStream(outputSerializedData);
         }
     }
 
@@ -26048,7 +24245,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 512)) {
                 int readInt322 = inputSerializedData.readInt32(z);
                 if (!z) {
-                    boolean z3 = g31.a;
+                    boolean z3 = l21.a;
                     z2 = false;
                 } else {
                     z2 = true;
@@ -26056,7 +24253,7 @@ public class TLRPC {
                 this.media = DecryptedMessageMedia.TLdeserialize(inputSerializedData, readInt322, z2);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.via_bot_name = inputSerializedData.readString(z);
@@ -26067,7 +24264,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 131072)) {
                 this.grouped_id = inputSerializedData.readInt64(z);
             }
-            vbc.i(this.message, this.entities);
+            c6c.i(this.message, this.entities);
         }
 
         @Override
@@ -26406,7 +24603,7 @@ public class TLRPC {
             this.size = inputSerializedData.readInt64(z);
             this.key = inputSerializedData.readByteArray(z);
             this.iv = inputSerializedData.readByteArray(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
             this.caption = inputSerializedData.readString(z);
         }
 
@@ -26438,7 +24635,7 @@ public class TLRPC {
             this.size = inputSerializedData.readInt32(z);
             this.key = inputSerializedData.readByteArray(z);
             this.iv = inputSerializedData.readByteArray(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
             this.caption = inputSerializedData.readString(z);
         }
 
@@ -26509,7 +24706,7 @@ public class TLRPC {
             this.size = inputSerializedData.readInt32(z);
             this.thumb = PhotoSize.TLdeserialize(0L, this.id, 0L, inputSerializedData, inputSerializedData.readInt32(z), z);
             this.dc_id = inputSerializedData.readInt32(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -26817,7 +25014,7 @@ public class TLRPC {
                 this.media = DecryptedMessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.via_bot_name = inputSerializedData.readString(z);
@@ -26825,7 +25022,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.reply_to_random_id = inputSerializedData.readInt64(z);
             }
-            vbc.i(this.message, this.entities);
+            c6c.i(this.message, this.entities);
         }
 
         @Override
@@ -26894,24 +25091,6 @@ public class TLRPC {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(1135897376);
             outputSerializedData.writeInt32(this.period);
-        }
-    }
-
-    public static class TL_deleteFactCheck extends TLObject {
-        public static final int constructor = -774204404;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-774204404);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
         }
     }
 
@@ -27032,9 +25211,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 134217728)) {
                 this.color = inputSerializedData.readInt32(z);
             }
-            this.pinned_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
-            this.include_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
-            this.exclude_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
+            this.pinned_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
+            this.include_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
+            this.exclude_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
         }
 
         @Override
@@ -27090,8 +25269,8 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 134217728)) {
                 this.color = inputSerializedData.readInt32(z);
             }
-            this.pinned_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
-            this.include_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
+            this.pinned_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
+            this.include_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
         }
 
         @Override
@@ -27130,8 +25309,8 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 33554432)) {
                 this.emoticon = inputSerializedData.readString(z);
             }
-            this.pinned_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
-            this.include_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
+            this.pinned_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
+            this.include_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
         }
 
         @Override
@@ -27175,8 +25354,8 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 134217728)) {
                 this.color = inputSerializedData.readInt32(z);
             }
-            this.pinned_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
-            this.include_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
+            this.pinned_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
+            this.include_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
         }
 
         @Override
@@ -27265,9 +25444,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 33554432)) {
                 this.emoticon = inputSerializedData.readString(z);
             }
-            this.pinned_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
-            this.include_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
-            this.exclude_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
+            this.pinned_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
+            this.include_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
+            this.exclude_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
         }
 
         @Override
@@ -27333,9 +25512,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 134217728)) {
                 this.color = inputSerializedData.readInt32(z);
             }
-            this.pinned_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
-            this.include_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
-            this.exclude_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
+            this.pinned_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
+            this.include_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
+            this.exclude_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
         }
 
         @Override
@@ -27663,7 +25842,7 @@ public class TLRPC {
                 }, z);
             }
             this.dc_id = inputSerializedData.readInt32(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -27900,8 +26079,7 @@ public class TLRPC {
     }
 
     public static class TL_documentAttributeVideo extends DocumentAttribute {
-        public static final int constructor = 884090137;
-        public TL_videomessage.TL_videoMessageDisplayMetadata display_metadata;
+        public static final int constructor = 1137015880;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
@@ -27922,27 +26100,18 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.video_codec = inputSerializedData.readString(z);
             }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.display_metadata = TL_videomessage.TL_videoMessageDisplayMetadata.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
         }
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(884090137);
-            boolean z = true;
+            outputSerializedData.writeInt32(1137015880);
             int flag = TLObject.setFlag(this.flags, 1, this.round_message);
             this.flags = flag;
             int flag2 = TLObject.setFlag(flag, 2, this.supports_streaming);
             this.flags = flag2;
             int flag3 = TLObject.setFlag(flag2, 8, this.nosound);
             this.flags = flag3;
-            if (this.display_metadata == null) {
-                z = false;
-            }
-            int flag4 = TLObject.setFlag(flag3, 64, z);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
+            outputSerializedData.writeInt32(flag3);
             outputSerializedData.writeDouble(this.duration);
             outputSerializedData.writeInt32(this.w);
             outputSerializedData.writeInt32(this.h);
@@ -27954,9 +26123,6 @@ public class TLRPC {
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 outputSerializedData.writeString(this.video_codec);
-            }
-            if (TLObject.hasFlag(this.flags, 64)) {
-                this.display_metadata.serializeToStream(outputSerializedData);
             }
         }
     }
@@ -28069,55 +26235,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_documentAttributeVideo_layer238 extends TL_documentAttributeVideo {
-        public static final int constructor = 1137015880;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.round_message = TLObject.hasFlag(readInt32, 1);
-            this.supports_streaming = TLObject.hasFlag(this.flags, 2);
-            this.nosound = TLObject.hasFlag(this.flags, 8);
-            this.duration = inputSerializedData.readDouble(z);
-            this.w = inputSerializedData.readInt32(z);
-            this.h = inputSerializedData.readInt32(z);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.preload_prefix_size = inputSerializedData.readInt32(z);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.video_start_ts = inputSerializedData.readDouble(z);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.video_codec = inputSerializedData.readString(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1137015880);
-            int flag = TLObject.setFlag(this.flags, 1, this.round_message);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.supports_streaming);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 8, this.nosound);
-            this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            outputSerializedData.writeDouble(this.duration);
-            outputSerializedData.writeInt32(this.w);
-            outputSerializedData.writeInt32(this.h);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt32(this.preload_prefix_size);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeDouble(this.video_start_ts);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                outputSerializedData.writeString(this.video_codec);
-            }
-        }
-    }
-
     public static class TL_documentAttributeVideo_layer65 extends TL_documentAttributeVideo {
         public static final int constructor = 1494273227;
 
@@ -28164,7 +26281,7 @@ public class TLRPC {
             this.size = inputSerializedData.readInt32(z);
             this.thumbs.add(PhotoSize.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
             this.dc_id = inputSerializedData.readInt32(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
             this.key = inputSerializedData.readByteArray(z);
             this.iv = inputSerializedData.readByteArray(z);
         }
@@ -28233,10 +26350,10 @@ public class TLRPC {
             this.mime_type = inputSerializedData.readString(z);
             this.size = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.thumbs = Vector.deserialize(inputSerializedData, new pzb((byte) 0), z);
+                this.thumbs = Vector.deserialize(inputSerializedData, new ttb((byte) 10), z);
             }
             this.dc_id = inputSerializedData.readInt32(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -28328,7 +26445,7 @@ public class TLRPC {
                 }, z);
             }
             this.dc_id = inputSerializedData.readInt32(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -28364,7 +26481,7 @@ public class TLRPC {
             this.size = inputSerializedData.readInt32(z);
             this.thumbs.add(PhotoSize.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
             this.dc_id = inputSerializedData.readInt32(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -28394,7 +26511,7 @@ public class TLRPC {
             this.thumbs.add(PhotoSize.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
             this.dc_id = inputSerializedData.readInt32(z);
             inputSerializedData.readInt32(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -28425,7 +26542,7 @@ public class TLRPC {
             this.size = inputSerializedData.readInt32(z);
             this.thumbs.add(PhotoSize.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
             this.dc_id = inputSerializedData.readInt32(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -28488,7 +26605,7 @@ public class TLRPC {
             }
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.media = InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -28648,7 +26765,7 @@ public class TLRPC {
             }
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             this.date = inputSerializedData.readInt32(z);
         }
@@ -28691,7 +26808,7 @@ public class TLRPC {
             }
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.media = InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -28735,7 +26852,7 @@ public class TLRPC {
             }
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.media = InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -28785,7 +26902,7 @@ public class TLRPC {
             }
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.media = InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -28849,7 +26966,7 @@ public class TLRPC {
             }
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.media = InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -28908,42 +27025,6 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 512)) {
                 this.rich_message.serializeToStream(outputSerializedData);
             }
-        }
-    }
-
-    public static class TL_editCloseFriends extends TLObject {
-        public static final int constructor = -1167653392;
-        public ArrayList<Long> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1167653392);
-            Vector.serializeLong(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_editFactCheck extends TLObject {
-        public static final int constructor = 92925557;
-        public int msg_id;
-        public InputPeer peer;
-        public TL_textWithEntities text;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(92925557);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            this.text.serializeToStream(outputSerializedData);
         }
     }
 
@@ -29191,7 +27272,7 @@ public class TLRPC {
             this.lang_code = inputSerializedData.readString(z);
             this.from_version = inputSerializedData.readInt32(z);
             this.version = inputSerializedData.readInt32(z);
-            this.keywords = Vector.deserialize(inputSerializedData, new pzb((byte) 1), z);
+            this.keywords = Vector.deserialize(inputSerializedData, new ttb((byte) 11), z);
         }
 
         @Override
@@ -30237,38 +28318,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_folders_deleteFolder extends TLObject {
-        public static final int constructor = 472471681;
-        public int folder_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(472471681);
-            outputSerializedData.writeInt32(this.folder_id);
-        }
-    }
-
-    public static class TL_folders_editPeerFolders extends TLObject {
-        public static final int constructor = 1749536939;
-        public ArrayList<TL_inputFolderPeer> folder_peers = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1749536939);
-            Vector.serialize(outputSerializedData, this.folder_peers);
-        }
-    }
-
     public static class TL_forumTopic extends ForumTopic {
         public static final int constructor = -52766699;
         public boolean closed;
@@ -30276,7 +28325,7 @@ public class TLRPC {
         public DraftMessage draft;
         public int flags;
         public Peer from_id;
-        public ArrayList<ug7> groupedMessages;
+        public ArrayList<fc7> groupedMessages;
         public boolean hidden;
         public int icon_color;
         public long icon_emoji_id;
@@ -30719,46 +28768,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_getFactCheck extends TLObject {
-        public static final int constructor = -1177696786;
-        public ArrayList<Integer> msg_id = new ArrayList<>();
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new pzb((byte) 2));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1177696786);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.msg_id);
-        }
-    }
-
-    public static class TL_getSavedMusic extends TLObject {
-        public static final int constructor = 2022539235;
-        public long hash;
-        public InputUser id;
-        public int limit;
-        public int offset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return SavedMusic.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2022539235);
-            this.id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
     public static class TL_globalPrivacySettings extends GlobalPrivacySettings {
         public static final int constructor = -29248689;
 
@@ -30986,7 +28995,7 @@ public class TLRPC {
                     tL_groupCallMessage.deserializeFromJson(tLJsonParser);
                     return tL_groupCallMessage;
                 } catch (Exception e) {
-                    pj4.g(e, true);
+                    zf4.g(e, true);
                     return null;
                 }
             }
@@ -31127,7 +29136,7 @@ public class TLRPC {
             this.flags = readInt32;
             this.paused = TLObject.hasFlag(readInt32, 1);
             this.endpoint = inputSerializedData.readString(z);
-            this.source_groups = Vector.deserialize(inputSerializedData, new pzb((byte) 3), z);
+            this.source_groups = Vector.deserialize(inputSerializedData, new ttb((byte) 12), z);
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.audio_source = inputSerializedData.readInt32(z);
             }
@@ -31546,22 +29555,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_help_acceptTermsOfService extends TLObject {
-        public static final int constructor = -294455398;
-        public TL_dataJSON id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-294455398);
-            this.id.serializeToStream(outputSerializedData);
-        }
-    }
-
     public static class TL_help_appConfig extends help_AppConfig {
         public static final int constructor = -585598930;
         public JSONValue config;
@@ -31610,7 +29603,7 @@ public class TLRPC {
             this.id = inputSerializedData.readInt32(z);
             this.version = inputSerializedData.readString(z);
             this.text = inputSerializedData.readString(z);
-            this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+            this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.document = Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
@@ -31651,7 +29644,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.countries = Vector.deserialize(inputSerializedData, new pzb((byte) 4), z);
+            this.countries = Vector.deserialize(inputSerializedData, new ttb((byte) 13), z);
             this.hash = inputSerializedData.readInt32(z);
         }
 
@@ -31701,7 +29694,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.name = inputSerializedData.readString(z);
             }
-            this.country_codes = Vector.deserialize(inputSerializedData, new pzb((byte) 5), z);
+            this.country_codes = Vector.deserialize(inputSerializedData, new ttb((byte) 14), z);
         }
 
         @Override
@@ -31776,7 +29769,7 @@ public class TLRPC {
             this.update_app = TLObject.hasFlag(readInt32, 1);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -31799,332 +29792,6 @@ public class TLRPC {
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(1722786150);
-        }
-    }
-
-    public static class TL_help_dismissSuggestion extends TLObject {
-        public static final int constructor = -183649631;
-        public InputPeer peer;
-        public String suggestion;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-183649631);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.suggestion);
-        }
-    }
-
-    public static class TL_help_editUserInfo extends TLObject {
-        public static final int constructor = 1723407216;
-        public ArrayList<MessageEntity> entities = new ArrayList<>();
-        public String message;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_UserInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1723407216);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.message);
-            Vector.serialize(outputSerializedData, this.entities);
-        }
-    }
-
-    public static class TL_help_getAppChangelog extends TLObject {
-        public static final int constructor = -1877938321;
-        public String prev_app_version;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1877938321);
-            outputSerializedData.writeString(this.prev_app_version);
-        }
-    }
-
-    public static class TL_help_getAppConfig extends TLObject {
-        public static final int constructor = 1642330196;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_AppConfig.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1642330196);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_help_getAppUpdate extends TLObject {
-        public static final int constructor = 1378703997;
-        public String source;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_AppUpdate.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1378703997);
-            outputSerializedData.writeString(this.source);
-        }
-    }
-
-    public static class TL_help_getConfig extends TLObject {
-        public static final int constructor = -990308245;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_config.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-990308245);
-        }
-    }
-
-    public static class TL_help_getDeepLinkInfo extends TLObject {
-        public static final int constructor = 1072547679;
-        public String path;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_DeepLinkInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1072547679);
-            outputSerializedData.writeString(this.path);
-        }
-    }
-
-    public static class TL_help_getInviteText extends TLObject {
-        public static final int constructor = 1295590211;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_help_inviteText.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1295590211);
-        }
-    }
-
-    public static class TL_help_getNearestDc extends TLObject {
-        public static final int constructor = 531836966;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_nearestDc.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(531836966);
-        }
-    }
-
-    public static class TL_help_getPassportConfig extends TLObject {
-        public static final int constructor = -966677240;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_PassportConfig.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-966677240);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_help_getPeerColors extends TLObject {
-        public static final int constructor = -629083089;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_PeerColors.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-629083089);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_help_getPeerProfileColors extends TLObject {
-        public static final int constructor = -1412453891;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_PeerColors.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1412453891);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_help_getPremiumPromo extends TLObject {
-        public static final int constructor = -1206152236;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_help_premiumPromo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1206152236);
-        }
-    }
-
-    public static class TL_help_getPromoData extends TLObject {
-        public static final int constructor = -1063816159;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_PromoData.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1063816159);
-        }
-    }
-
-    public static class TL_help_getRecentMeUrls extends TLObject {
-        public static final int constructor = 1036054804;
-        public String referer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_help_recentMeUrls.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1036054804);
-            outputSerializedData.writeString(this.referer);
-        }
-    }
-
-    public static class TL_help_getSupport extends TLObject {
-        public static final int constructor = -1663104819;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_help_support.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1663104819);
-        }
-    }
-
-    public static class TL_help_getSupportName extends TLObject {
-        public static final int constructor = -748624084;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_help_supportName.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-748624084);
-        }
-    }
-
-    public static class TL_help_getTermsOfServiceUpdate extends TLObject {
-        public static final int constructor = 749019089;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_TermsOfServiceUpdate.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(749019089);
-        }
-    }
-
-    public static class TL_help_getTimezonesList extends TLObject {
-        public static final int constructor = 1236468288;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_timezonesList.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1236468288);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_help_getUserInfo extends TLObject {
-        public static final int constructor = 59377875;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_UserInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(59377875);
-            this.user_id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_help_hidePromoData extends TLObject {
-        public static final int constructor = 505748629;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(505748629);
-            this.peer.serializeToStream(outputSerializedData);
         }
     }
 
@@ -32299,7 +29966,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt32(z);
-            this.colors = Vector.deserialize(inputSerializedData, new pzb((byte) 6), z);
+            this.colors = Vector.deserialize(inputSerializedData, new ttb((byte) 15), z);
         }
 
         @Override
@@ -32353,11 +30020,11 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.status_text = inputSerializedData.readString(z);
-            this.status_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+            this.status_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             this.video_sections = Vector.deserializeString(inputSerializedData, z);
-            this.videos = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
-            this.period_options = Vector.deserialize(inputSerializedData, new pzb((byte) 8), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.videos = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
+            this.period_options = Vector.deserialize(inputSerializedData, new ttb((byte) 17), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -32378,9 +30045,9 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.status_text = inputSerializedData.readString(z);
-            this.status_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+            this.status_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             this.video_sections = Vector.deserializeString(inputSerializedData, z);
-            this.videos = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.videos = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
             this.currency = inputSerializedData.readString(z);
             this.monthly_amount = inputSerializedData.readInt64(z);
         }
@@ -32403,12 +30070,12 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.status_text = inputSerializedData.readString(z);
-            this.status_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+            this.status_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             this.video_sections = Vector.deserializeString(inputSerializedData, z);
-            this.videos = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.videos = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
             this.currency = inputSerializedData.readString(z);
             this.monthly_amount = inputSerializedData.readInt64(z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -32458,8 +30125,8 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.custom_pending_suggestion = TL_pendingSuggestion.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -32514,8 +30181,8 @@ public class TLRPC {
             this.proxy = TLObject.hasFlag(readInt32, 1);
             this.expires = inputSerializedData.readInt32(z);
             this.peer = Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.psa_type = inputSerializedData.readString(z);
             }
@@ -32561,9 +30228,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.urls = Vector.deserialize(inputSerializedData, new pzb((byte) 9), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.urls = Vector.deserialize(inputSerializedData, new ttb((byte) 18), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -32572,40 +30239,6 @@ public class TLRPC {
             Vector.serialize(outputSerializedData, this.urls);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_help_saveAppLog extends TLObject {
-        public static final int constructor = 1862465352;
-        public ArrayList<TL_inputAppEvent> events = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1862465352);
-            Vector.serialize(outputSerializedData, this.events);
-        }
-    }
-
-    public static class TL_help_setBotUpdatesStatus extends TLObject {
-        public static final int constructor = -333262899;
-        public String message;
-        public int pending_updates_count;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-333262899);
-            outputSerializedData.writeInt32(this.pending_updates_count);
-            outputSerializedData.writeString(this.message);
         }
     }
 
@@ -32690,7 +30323,7 @@ public class TLRPC {
             this.popup = TLObject.hasFlag(readInt32, 1);
             this.id = TL_dataJSON.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.text = inputSerializedData.readString(z);
-            this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+            this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.min_age_confirm = inputSerializedData.readInt32(z);
             }
@@ -32751,7 +30384,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.timezones = Vector.deserialize(inputSerializedData, new pzb((byte) 10), z);
+            this.timezones = Vector.deserialize(inputSerializedData, new ttb((byte) 19), z);
             this.hash = inputSerializedData.readInt32(z);
         }
 
@@ -32782,7 +30415,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.message = inputSerializedData.readString(z);
-            this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+            this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             this.author = inputSerializedData.readString(z);
             this.date = inputSerializedData.readInt32(z);
         }
@@ -34473,7 +32106,7 @@ public class TLRPC {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.stars_amount = inputSerializedData.readInt64(z);
-            this.extended_media = Vector.deserialize(inputSerializedData, new pzb((byte) 11), z);
+            this.extended_media = Vector.deserialize(inputSerializedData, new ttb((byte) 20), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.payload = inputSerializedData.readString(z);
             }
@@ -34499,7 +32132,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.stars_amount = inputSerializedData.readInt64(z);
-            this.extended_media = Vector.deserialize(inputSerializedData, new pzb((byte) 11), z);
+            this.extended_media = Vector.deserialize(inputSerializedData, new ttb((byte) 20), z);
         }
 
         @Override
@@ -34654,7 +32287,7 @@ public class TLRPC {
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.solution = inputSerializedData.readString(z);
-                this.solution_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.solution_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.solution_media = InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -34711,7 +32344,7 @@ public class TLRPC {
                 this.solution = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.solution_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.solution_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -34805,9 +32438,9 @@ public class TLRPC {
                 this.thumb = InputFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.mime_type = inputSerializedData.readString(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new pzb((byte) 12), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new ttb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.video_cover = InputPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -34864,7 +32497,7 @@ public class TLRPC {
             this.live_photo = TLObject.hasFlag(this.flags, 8);
             this.file = InputFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new pzb((byte) 12), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new ttb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.ttl_seconds = inputSerializedData.readInt32(z);
@@ -35046,6 +32679,25 @@ public class TLRPC {
         }
     }
 
+    public static class TL_inputMessageCallbackQuery extends InputMessage {
+        public static final int constructor = -1392895362;
+        public int id;
+        public long query_id;
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            this.id = inputSerializedData.readInt32(z);
+            this.query_id = inputSerializedData.readInt64(z);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(-1392895362);
+            outputSerializedData.writeInt32(this.id);
+            outputSerializedData.writeInt64(this.query_id);
+        }
+    }
+
     public static class TL_inputMessageEntityMentionName extends MessageEntity {
         public static final int constructor = 546203849;
         public static final String constructorName = "inputMessageEntityMentionName";
@@ -35074,6 +32726,31 @@ public class TLRPC {
             outputSerializedData.writeInt32(this.offset);
             outputSerializedData.writeInt32(this.length);
             this.user_id.serializeToStream(outputSerializedData);
+        }
+    }
+
+    public static class TL_inputMessageID extends InputMessage {
+        public static final int constructor = -1502174430;
+        public int id;
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            this.id = inputSerializedData.readInt32(z);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(-1502174430);
+            outputSerializedData.writeInt32(this.id);
+        }
+    }
+
+    public static class TL_inputMessagePinned extends InputMessage {
+        public static final int constructor = -2037963464;
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(-2037963464);
         }
     }
 
@@ -35154,6 +32831,22 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 16)) {
                 outputSerializedData.writeInt32(this.event_time);
             }
+        }
+    }
+
+    public static class TL_inputMessageReplyTo extends InputMessage {
+        public static final int constructor = -1160215659;
+        public int id;
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            this.id = inputSerializedData.readInt32(z);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(-1160215659);
+            outputSerializedData.writeInt32(this.id);
         }
     }
 
@@ -36126,7 +33819,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.users = Vector.deserialize(inputSerializedData, new pzb((byte) 13), z);
+            this.users = Vector.deserialize(inputSerializedData, new ttb((byte) 22), z);
         }
 
         @Override
@@ -36185,7 +33878,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.users = Vector.deserialize(inputSerializedData, new pzb((byte) 13), z);
+            this.users = Vector.deserialize(inputSerializedData, new ttb((byte) 22), z);
         }
 
         @Override
@@ -36260,7 +33953,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.quote_offset = inputSerializedData.readInt32(z);
@@ -36275,7 +33968,7 @@ public class TLRPC {
                 this.poll_option = inputSerializedData.readByteArray(z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
-                this.quote_rich = Vector.deserialize(inputSerializedData, new xt9((byte) 1), z);
+                this.quote_rich = Vector.deserialize(inputSerializedData, new ze8((byte) 26), z);
             }
         }
 
@@ -36354,7 +34047,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -36395,7 +34088,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.quote_offset = inputSerializedData.readInt32(z);
@@ -36442,7 +34135,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.quote_offset = inputSerializedData.readInt32(z);
@@ -36504,7 +34197,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.quote_offset = inputSerializedData.readInt32(z);
@@ -36572,7 +34265,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.quote_offset = inputSerializedData.readInt32(z);
@@ -36885,10 +34578,10 @@ public class TLRPC {
                 this.selfie = InputSecureFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.translation = Vector.deserialize(inputSerializedData, new pzb((byte) 14), z);
+                this.translation = Vector.deserialize(inputSerializedData, new ttb((byte) 23), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.files = Vector.deserialize(inputSerializedData, new pzb((byte) 14), z);
+                this.files = Vector.deserialize(inputSerializedData, new ttb((byte) 23), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.plain_data = SecurePlainData.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -36965,7 +34658,7 @@ public class TLRPC {
             this.random_id = inputSerializedData.readInt64(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -37262,7 +34955,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.users = Vector.deserialize(inputSerializedData, new pzb((byte) 13), z);
+            this.users = Vector.deserialize(inputSerializedData, new ttb((byte) 22), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.boost_peer = InputPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
@@ -37311,7 +35004,7 @@ public class TLRPC {
             this.winners_are_visible = TLObject.hasFlag(this.flags, 8);
             this.boost_peer = InputPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.additional_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
+                this.additional_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.countries_iso2 = Vector.deserializeString(inputSerializedData, z);
@@ -37425,7 +35118,7 @@ public class TLRPC {
             this.stars = inputSerializedData.readInt64(z);
             this.boost_peer = InputPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.additional_peers = Vector.deserialize(inputSerializedData, new gzb((byte) 29), z);
+                this.additional_peers = Vector.deserialize(inputSerializedData, new ttb((byte) 9), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.countries_iso2 = Vector.deserializeString(inputSerializedData, z);
@@ -37791,7 +35484,7 @@ public class TLRPC {
             this.url = inputSerializedData.readString(z);
             this.size = inputSerializedData.readInt32(z);
             this.mime_type = inputSerializedData.readString(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -37905,7 +35598,7 @@ public class TLRPC {
             this.email_to_provider = TLObject.hasFlag(this.flags, 128);
             this.recurring = TLObject.hasFlag(this.flags, 512);
             this.currency = inputSerializedData.readString(z);
-            this.prices = Vector.deserialize(inputSerializedData, new pzb((byte) 15), z);
+            this.prices = Vector.deserialize(inputSerializedData, new ttb((byte) 24), z);
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.max_tip_amount = inputSerializedData.readInt64(z);
             }
@@ -37976,7 +35669,7 @@ public class TLRPC {
             this.email_to_provider = TLObject.hasFlag(this.flags, 128);
             this.recurring = TLObject.hasFlag(this.flags, 512);
             this.currency = inputSerializedData.readString(z);
-            this.prices = Vector.deserialize(inputSerializedData, new pzb((byte) 15), z);
+            this.prices = Vector.deserialize(inputSerializedData, new ttb((byte) 24), z);
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.max_tip_amount = inputSerializedData.readInt64(z);
             }
@@ -38041,7 +35734,7 @@ public class TLRPC {
             this.email_to_provider = TLObject.hasFlag(this.flags, 128);
             this.recurring = TLObject.hasFlag(this.flags, 512);
             this.currency = inputSerializedData.readString(z);
-            this.prices = Vector.deserialize(inputSerializedData, new pzb((byte) 15), z);
+            this.prices = Vector.deserialize(inputSerializedData, new ttb((byte) 24), z);
             if (TLObject.hasFlag(this.flags, 256)) {
                 this.max_tip_amount = inputSerializedData.readInt64(z);
             }
@@ -38111,7 +35804,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.value = Vector.deserialize(inputSerializedData, new pzb((byte) 16), z);
+            this.value = Vector.deserialize(inputSerializedData, new ttb((byte) 25), z);
         }
 
         @Override
@@ -38168,7 +35861,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.value = Vector.deserialize(inputSerializedData, new pzb((byte) 17), z);
+            this.value = Vector.deserialize(inputSerializedData, new ttb((byte) 26), z);
         }
 
         @Override
@@ -38274,7 +35967,7 @@ public class TLRPC {
             this.lang_code = inputSerializedData.readString(z);
             this.from_version = inputSerializedData.readInt32(z);
             this.version = inputSerializedData.readInt32(z);
-            this.strings = Vector.deserialize(inputSerializedData, new pzb((byte) 18), z);
+            this.strings = Vector.deserialize(inputSerializedData, new ttb((byte) 27), z);
         }
 
         @Override
@@ -38431,92 +36124,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_langpack_getDifference extends TLObject {
-        public static final int constructor = -845657435;
-        public int from_version;
-        public String lang_code;
-        public String lang_pack;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_langPackDifference.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-845657435);
-            outputSerializedData.writeString(this.lang_pack);
-            outputSerializedData.writeString(this.lang_code);
-            outputSerializedData.writeInt32(this.from_version);
-        }
-    }
-
-    public static class TL_langpack_getLangPack extends TLObject {
-        public static final int constructor = -1699363442;
-        public String lang_code;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_langPackDifference.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1699363442);
-            outputSerializedData.writeString(this.lang_code);
-        }
-    }
-
-    public static class TL_langpack_getLanguage extends TLObject {
-        public static final int constructor = 1784243458;
-        public String lang_code;
-        public String lang_pack;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_langPackLanguage.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1784243458);
-            outputSerializedData.writeString(this.lang_pack);
-            outputSerializedData.writeString(this.lang_code);
-        }
-    }
-
-    public static class TL_langpack_getLanguages extends TLObject {
-        public static final int constructor = -2146445955;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new pzb((byte) 19));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2146445955);
-        }
-    }
-
-    public static class TL_langpack_getStrings extends TLObject {
-        public static final int constructor = 773776152;
-        public ArrayList<String> keys = new ArrayList<>();
-        public String lang_code;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new pzb((byte) 18));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(773776152);
-            outputSerializedData.writeString(this.lang_code);
-            Vector.serializeString(outputSerializedData, this.keys);
-        }
-    }
-
     public static class TL_maskCoords extends TLObject {
         public static final int constructor = -1361650766;
         public int n;
@@ -38609,7 +36216,7 @@ public class TLRPC {
             this.date = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags2, 32768)) {
-                this.transcription_timestamps = Vector.deserialize(inputSerializedData, new gzb((byte) 6), z);
+                this.transcription_timestamps = Vector.deserialize(inputSerializedData, new stb((byte) 17), z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
                 MessageMedia TLdeserialize = MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -38625,7 +36232,7 @@ public class TLRPC {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.views = inputSerializedData.readInt32(z);
@@ -38649,7 +36256,7 @@ public class TLRPC {
                 this.reactions = MessageReactions.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4194304)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 33554432)) {
                 this.ttl_period = inputSerializedData.readInt32(z);
@@ -39287,7 +36894,7 @@ public class TLRPC {
                 this.duration = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.other_participants = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
+                this.other_participants = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
             }
         }
 
@@ -40498,7 +38105,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.button_id = inputSerializedData.readInt32(z);
-            this.peers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
+            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
         }
 
         @Override
@@ -40547,7 +38154,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.types = Vector.deserialize(inputSerializedData, new pzb((byte) 20), z);
+            this.types = Vector.deserialize(inputSerializedData, new ttb((byte) 28), z);
         }
 
         @Override
@@ -42135,7 +39742,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.list = Vector.deserialize(inputSerializedData, new pzb((byte) 21), z);
+            this.list = Vector.deserialize(inputSerializedData, new ttb((byte) 29), z);
         }
 
         @Override
@@ -44092,7 +41699,7 @@ public class TLRPC {
                 this.document = Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.alt_documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+                this.alt_documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
                 this.video_cover = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -44256,7 +41863,7 @@ public class TLRPC {
                 this.document = Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.alt_documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+                this.alt_documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.ttl_seconds = inputSerializedData.readInt32(z);
@@ -44305,7 +41912,7 @@ public class TLRPC {
                 this.document = Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.alt_documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+                this.alt_documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
             }
             if (TLObject.hasFlag(this.flags, 512)) {
                 this.video_cover = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -44856,7 +42463,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.stars_amount = inputSerializedData.readInt64(z);
-            this.extended_media = Vector.deserialize(inputSerializedData, new pzb((byte) 22), z);
+            this.extended_media = Vector.deserialize(inputSerializedData, new wtb((byte) 0), z);
         }
 
         @Override
@@ -45113,15 +42720,13 @@ public class TLRPC {
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
-            int i;
             TL_stories.StoryItem storyItem = this.storyItem;
-            int i2 = this.flags;
+            int i = this.flags;
             if (storyItem != null) {
-                i = i2 | 1;
+                this.flags = i | 1;
             } else {
-                i = i2 & (-2);
+                this.flags = i & (-2);
             }
-            this.flags = i;
             outputSerializedData.writeInt32(-877523576);
             int flag = TLObject.setFlag(this.flags, 2, this.via_mention);
             this.flags = flag;
@@ -45144,7 +42749,7 @@ public class TLRPC {
             this.flags = inputSerializedData.readInt32(z);
             this.todo = TodoList.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.completions = Vector.deserialize(inputSerializedData, new pzb((byte) 23), z);
+                this.completions = Vector.deserialize(inputSerializedData, new wtb((byte) 1), z);
             }
         }
 
@@ -45675,12 +43280,12 @@ public class TLRPC {
             this.min = TLObject.hasFlag(readInt32, 1);
             this.can_see_list = TLObject.hasFlag(this.flags, 4);
             this.reactions_as_tags = TLObject.hasFlag(this.flags, 8);
-            this.results = Vector.deserialize(inputSerializedData, new pzb((byte) 24), z);
+            this.results = Vector.deserialize(inputSerializedData, new wtb((byte) 2), z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.recent_reactions = Vector.deserialize(inputSerializedData, new pzb((byte) 25), z);
+                this.recent_reactions = Vector.deserialize(inputSerializedData, new wtb((byte) 3), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.top_reactors = Vector.deserialize(inputSerializedData, new pzb((byte) 26), z);
+                this.top_reactors = Vector.deserialize(inputSerializedData, new wtb((byte) 4), z);
             }
         }
 
@@ -45713,9 +43318,9 @@ public class TLRPC {
             this.flags = readInt32;
             this.min = TLObject.hasFlag(readInt32, 1);
             this.can_see_list = TLObject.hasFlag(this.flags, 4);
-            this.results = Vector.deserialize(inputSerializedData, new pzb((byte) 24), z);
+            this.results = Vector.deserialize(inputSerializedData, new wtb((byte) 2), z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.recent_reactions = Vector.deserialize(inputSerializedData, new pzb((byte) 25), z);
+                this.recent_reactions = Vector.deserialize(inputSerializedData, new wtb((byte) 3), z);
             }
         }
 
@@ -45742,7 +43347,7 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.min = TLObject.hasFlag(readInt32, 1);
-            this.results = Vector.deserialize(inputSerializedData, new pzb((byte) 24), z);
+            this.results = Vector.deserialize(inputSerializedData, new wtb((byte) 2), z);
         }
 
         @Override
@@ -45765,9 +43370,9 @@ public class TLRPC {
             this.min = TLObject.hasFlag(readInt32, 1);
             this.can_see_list = TLObject.hasFlag(this.flags, 4);
             this.reactions_as_tags = TLObject.hasFlag(this.flags, 8);
-            this.results = Vector.deserialize(inputSerializedData, new pzb((byte) 24), z);
+            this.results = Vector.deserialize(inputSerializedData, new wtb((byte) 2), z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.recent_reactions = Vector.deserialize(inputSerializedData, new pzb((byte) 25), z);
+                this.recent_reactions = Vector.deserialize(inputSerializedData, new wtb((byte) 3), z);
             }
         }
 
@@ -45858,7 +43463,7 @@ public class TLRPC {
             this.replies = inputSerializedData.readInt32(z);
             this.replies_pts = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.recent_repliers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
+                this.recent_repliers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
             }
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.channel_id = inputSerializedData.readInt64(z);
@@ -45905,7 +43510,7 @@ public class TLRPC {
             this.replies = inputSerializedData.readInt32(z);
             this.replies_pts = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.recent_repliers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
+                this.recent_repliers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
             }
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.channel_id = inputSerializedData.readInt32(z);
@@ -45971,7 +43576,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.quote_offset = inputSerializedData.readInt32(z);
@@ -45983,12 +43588,12 @@ public class TLRPC {
                 this.poll_option = inputSerializedData.readByteArray(z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
-                ArrayList<TL_iv.RichText> deserialize = Vector.deserialize(inputSerializedData, new xt9((byte) 1), z);
+                ArrayList<TL_iv.RichText> deserialize = Vector.deserialize(inputSerializedData, new ze8((byte) 26), z);
                 this.quote_rich = deserialize;
                 if (deserialize != null && this.quote_text == null) {
                     org.telegram.messenger.a.l();
                     ArrayList<MessageEntity> arrayList = new ArrayList<>();
-                    this.quote_text = h1a.h(this.quote_rich, arrayList);
+                    this.quote_text = ew9.h(this.quote_rich, arrayList);
                     this.flags |= 64;
                     this.quote_entities = arrayList;
                     if (!arrayList.isEmpty()) {
@@ -46121,7 +43726,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -46183,7 +43788,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -46250,7 +43855,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.quote_offset = inputSerializedData.readInt32(z);
@@ -46323,7 +43928,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.quote_offset = inputSerializedData.readInt32(z);
@@ -46403,7 +44008,7 @@ public class TLRPC {
                 this.quote_text = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.quote_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.quote_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.quote_offset = inputSerializedData.readInt32(z);
@@ -47085,7 +44690,7 @@ public class TLRPC {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.views = inputSerializedData.readInt32(z);
@@ -47210,7 +44815,7 @@ public class TLRPC {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.views = inputSerializedData.readInt32(z);
@@ -47225,7 +44830,7 @@ public class TLRPC {
                 this.grouped_id = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 4194304)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
         }
 
@@ -47349,7 +44954,7 @@ public class TLRPC {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.views = inputSerializedData.readInt32(z);
@@ -47456,7 +45061,7 @@ public class TLRPC {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.views = inputSerializedData.readInt32(z);
@@ -47566,7 +45171,7 @@ public class TLRPC {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.views = inputSerializedData.readInt32(z);
@@ -47901,7 +45506,7 @@ public class TLRPC {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -47986,7 +45591,7 @@ public class TLRPC {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -48080,7 +45685,7 @@ public class TLRPC {
                 this.reply_markup = ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 this.views = inputSerializedData.readInt32(z);
@@ -48156,7 +45761,7 @@ public class TLRPC {
             if (TLdeserialize != null && !TextUtils.isEmpty(TLdeserialize.captionLegacy)) {
                 this.message = this.media.captionLegacy;
             }
-            this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+            this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.via_bot_name = inputSerializedData.readString(z);
             }
@@ -48168,7 +45773,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 131072)) {
                 this.grouped_id = inputSerializedData.readInt64(z);
             }
-            vbc.i(this.message, this.entities);
+            c6c.i(this.message, this.entities);
         }
 
         @Override
@@ -48228,7 +45833,7 @@ public class TLRPC {
             if (TLdeserialize != null && !TextUtils.isEmpty(TLdeserialize.captionLegacy)) {
                 this.message = this.media.captionLegacy;
             }
-            this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+            this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             if (TLObject.hasFlag(this.flags, 2048)) {
                 this.via_bot_name = inputSerializedData.readString(z);
             }
@@ -48237,7 +45842,7 @@ public class TLRPC {
                 this.reply_to = tL_messageReplyHeader;
                 tL_messageReplyHeader.reply_to_random_id = inputSerializedData.readInt64(z);
             }
-            vbc.i(this.message, this.entities);
+            c6c.i(this.message, this.entities);
         }
 
         @Override
@@ -48294,7 +45899,7 @@ public class TLRPC {
             if (TLdeserialize != null && !TextUtils.isEmpty(TLdeserialize.captionLegacy)) {
                 this.message = this.media.captionLegacy;
             }
-            vbc.i(this.message, this.entities);
+            c6c.i(this.message, this.entities);
         }
 
         @Override
@@ -48317,46 +45922,6 @@ public class TLRPC {
             outputSerializedData.writeString(this.message);
             this.media.serializeToStream(outputSerializedData);
             writeAttachPath(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_acceptEncryption extends TLObject {
-        public static final int constructor = 1035731989;
-        public byte[] g_b;
-        public long key_fingerprint;
-        public TL_inputEncryptedChat peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return EncryptedChat.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1035731989);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeByteArray(this.g_b);
-            outputSerializedData.writeInt64(this.key_fingerprint);
-        }
-    }
-
-    public static class TL_messages_addChatUser extends TLObject {
-        public static final int constructor = -230206493;
-        public long chat_id;
-        public int fwd_limit;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_invitedUsers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-230206493);
-            outputSerializedData.writeInt64(this.chat_id);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.fwd_limit);
         }
     }
 
@@ -48463,7 +46028,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash2 = inputSerializedData.readInt64(z);
-            this.sets = Vector.deserialize(inputSerializedData, new pzb((byte) 27), z);
+            this.sets = Vector.deserialize(inputSerializedData, new wtb((byte) 5), z);
         }
 
         @Override
@@ -48480,26 +46045,6 @@ public class TLRPC {
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(-395967805);
-        }
-    }
-
-    public static class TL_messages_appendTodoList extends TLObject {
-        public static final int constructor = 564531287;
-        public ArrayList<TodoItem> list = new ArrayList<>();
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(564531287);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            Vector.serialize(outputSerializedData, this.list);
         }
     }
 
@@ -48521,7 +46066,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.sets = Vector.deserialize(inputSerializedData, new pzb((byte) 28), z);
+            this.sets = Vector.deserialize(inputSerializedData, new wtb((byte) 6), z);
         }
 
         @Override
@@ -48538,8 +46083,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt32(z);
-            this.effects = Vector.deserialize(inputSerializedData, new pzb((byte) 29), z);
-            this.documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.effects = Vector.deserialize(inputSerializedData, new wtb((byte) 7), z);
+            this.documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -48559,7 +46104,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt32(z);
-            this.reactions = Vector.deserialize(inputSerializedData, new rzb((byte) 0), z);
+            this.reactions = Vector.deserialize(inputSerializedData, new wtb((byte) 8), z);
         }
 
         @Override
@@ -48701,9 +46246,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.switch_webview = TL_inlineBotWebView.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.results = Vector.deserialize(inputSerializedData, new rzb((byte) 1), z);
+            this.results = Vector.deserialize(inputSerializedData, new wtb((byte) 9), z);
             this.cache_time = inputSerializedData.readInt32(z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -48743,9 +46288,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.switch_pm = TL_inlineBotSwitchPM.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.results = Vector.deserialize(inputSerializedData, new rzb((byte) 1), z);
+            this.results = Vector.deserialize(inputSerializedData, new wtb((byte) 9), z);
             this.cache_time = inputSerializedData.readInt32(z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -48782,7 +46327,7 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.switch_pm = TL_inlineBotSwitchPM.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.results = Vector.deserialize(inputSerializedData, new rzb((byte) 1), z);
+            this.results = Vector.deserialize(inputSerializedData, new wtb((byte) 9), z);
             this.cache_time = inputSerializedData.readInt32(z);
         }
 
@@ -48860,10 +46405,10 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.offset_id_offset = inputSerializedData.readInt32(z);
             }
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 3), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 11), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -48901,8 +46446,8 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.admins = Vector.deserialize(inputSerializedData, new rzb((byte) 4), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.admins = Vector.deserialize(inputSerializedData, new wtb((byte) 12), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -48932,8 +46477,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.full_chat = ChatFull.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -48964,8 +46509,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.importers = Vector.deserialize(inputSerializedData, new rzb((byte) 5), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.importers = Vector.deserialize(inputSerializedData, new wtb((byte) 13), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -48982,7 +46527,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
         }
 
         @Override
@@ -48998,7 +46543,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
         }
 
         @Override
@@ -49006,70 +46551,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(-1663561404);
             outputSerializedData.writeInt32(this.count);
             Vector.serialize(outputSerializedData, this.chats);
-        }
-    }
-
-    public static class TL_messages_checkChatInvite extends TLObject {
-        public static final int constructor = 1051570619;
-        public String hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return ChatInvite.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1051570619);
-            outputSerializedData.writeString(this.hash);
-        }
-    }
-
-    public static class TL_messages_checkHistoryImport extends TLObject {
-        public static final int constructor = 1140726259;
-        public String import_head;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_historyImportParsed.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1140726259);
-            outputSerializedData.writeString(this.import_head);
-        }
-    }
-
-    public static class TL_messages_checkHistoryImportPeer extends TLObject {
-        public static final int constructor = 1573261059;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_checkedHistoryImportPeer.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1573261059);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_checkQuickReplyShortcut extends TLObject {
-        public static final int constructor = -237962285;
-        public String shortcut;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-237962285);
-            outputSerializedData.writeString(this.shortcut);
         }
     }
 
@@ -49096,338 +46577,6 @@ public class TLRPC {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(-1571952873);
             outputSerializedData.writeString(this.confirm_text);
-        }
-    }
-
-    public static class TL_messages_clearAllDrafts extends TLObject {
-        public static final int constructor = 2119757468;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2119757468);
-        }
-    }
-
-    public static class TL_messages_clearRecentReactions extends TLObject {
-        public static final int constructor = -1644236876;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1644236876);
-        }
-    }
-
-    public static class TL_messages_clearRecentStickers extends TLObject {
-        public static final int constructor = -1986437075;
-        public boolean attached;
-        public int flags;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1986437075);
-            int flag = TLObject.setFlag(this.flags, 1, this.attached);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-        }
-    }
-
-    public static class TL_messages_clickSponsoredMessage extends TLObject {
-        public static final int constructor = -2110454402;
-        public int flags;
-        public boolean fullscreen;
-        public boolean media;
-        public byte[] random_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2110454402);
-            int flag = TLObject.setFlag(this.flags, 1, this.media);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.fullscreen);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            outputSerializedData.writeByteArray(this.random_id);
-        }
-    }
-
-    public static class TL_messages_createChat extends TLObject {
-        public static final int constructor = 3450904;
-        public int flags;
-        public String title;
-        public int ttl_period;
-        public ArrayList<InputUser> users = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_invitedUsers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(3450904);
-            outputSerializedData.writeInt32(this.flags);
-            Vector.serialize(outputSerializedData, this.users);
-            outputSerializedData.writeString(this.title);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.ttl_period);
-            }
-        }
-    }
-
-    public static class TL_messages_deleteChat extends TLObject {
-        public static final int constructor = 1540419152;
-        public long chat_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1540419152);
-            outputSerializedData.writeInt64(this.chat_id);
-        }
-    }
-
-    public static class TL_messages_deleteChatUser extends TLObject {
-        public static final int constructor = -1575461717;
-        public long chat_id;
-        public int flags;
-        public boolean revoke_history;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1575461717);
-            int flag = TLObject.setFlag(this.flags, 1, this.revoke_history);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.chat_id);
-            this.user_id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_deleteExportedChatInvite extends TLObject {
-        public static final int constructor = -731601877;
-        public String link;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-731601877);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.link);
-        }
-    }
-
-    public static class TL_messages_deleteHistory extends TLObject {
-        public static final int constructor = -1332768214;
-        public int flags;
-        public boolean just_clear;
-        public int max_date;
-        public int max_id;
-        public int min_date;
-        public InputPeer peer;
-        public boolean revoke;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1332768214);
-            int flag = TLObject.setFlag(this.flags, 1, this.just_clear);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.revoke);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.max_id);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt32(this.min_date);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeInt32(this.max_date);
-            }
-        }
-    }
-
-    public static class TL_messages_deletePhoneCallHistory extends TLObject {
-        public static final int constructor = -104078327;
-        public int flags;
-        public boolean revoke;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedFoundMessages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-104078327);
-            int flag = TLObject.setFlag(this.flags, 1, this.revoke);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-        }
-    }
-
-    public static class TL_messages_deleteQuickReplyMessages extends TLObject {
-        public static final int constructor = -519706352;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public int shortcut_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-519706352);
-            outputSerializedData.writeInt32(this.shortcut_id);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_messages_deleteQuickReplyShortcut extends TLObject {
-        public static final int constructor = 1019234112;
-        public int shortcut_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1019234112);
-            outputSerializedData.writeInt32(this.shortcut_id);
-        }
-    }
-
-    public static class TL_messages_deleteRevokedExportedChatInvites extends TLObject {
-        public static final int constructor = 1452833749;
-        public InputUser admin_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1452833749);
-            this.peer.serializeToStream(outputSerializedData);
-            this.admin_id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_deleteSavedHistory extends TLObject {
-        public static final int constructor = 1304758367;
-        public int flags;
-        public int max_date;
-        public int max_id;
-        public int min_date;
-        public InputPeer parent_peer;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1304758367);
-            int i = this.flags;
-            if (this.parent_peer != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.parent_peer.serializeToStream(outputSerializedData);
-            }
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.max_id);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt32(this.min_date);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeInt32(this.max_date);
-            }
-        }
-    }
-
-    public static class TL_messages_deleteScheduledMessages extends TLObject {
-        public static final int constructor = 1504586518;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public InputPeer peer;
-
-        public static TL_messages_deleteScheduledMessages TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TL_messages_deleteScheduledMessages tL_messages_deleteScheduledMessages;
-            if (1504586518 != i) {
-                tL_messages_deleteScheduledMessages = null;
-            } else {
-                tL_messages_deleteScheduledMessages = new TL_messages_deleteScheduledMessages();
-            }
-            return (TL_messages_deleteScheduledMessages) TLObject.TLdeserialize(TL_messages_deleteScheduledMessages.class, tL_messages_deleteScheduledMessages, inputSerializedData, i, z);
-        }
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.peer = InputPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.id = Vector.deserializeInt(inputSerializedData, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1504586518);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
         }
     }
 
@@ -49488,7 +46637,7 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.tags_enabled = TLObject.hasFlag(readInt32, 1);
-            this.filters = Vector.deserialize(inputSerializedData, new rzb((byte) 6), z);
+            this.filters = Vector.deserialize(inputSerializedData, new wtb((byte) 14), z);
         }
 
         @Override
@@ -49516,12 +46665,12 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 7), z);
+                this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 15), z);
             }
-            this.dialogs = Vector.deserialize(inputSerializedData, new rzb((byte) 8), z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.dialogs = Vector.deserialize(inputSerializedData, new wtb((byte) 16), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -49570,12 +46719,12 @@ public class TLRPC {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 7), z);
+                this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 15), z);
             }
-            this.dialogs = Vector.deserialize(inputSerializedData, new rzb((byte) 8), z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.dialogs = Vector.deserialize(inputSerializedData, new wtb((byte) 16), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -49599,27 +46748,6 @@ public class TLRPC {
             Vector.serialize(outputSerializedData, this.messages);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_messages_discardEncryption extends TLObject {
-        public static final int constructor = -208425312;
-        public int chat_id;
-        public boolean delete_history;
-        public int flags;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-208425312);
-            int flag = TLObject.setFlag(this.flags, 1, this.delete_history);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt32(this.chat_id);
         }
     }
 
@@ -49647,7 +46775,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.max_id = inputSerializedData.readInt32(z);
             }
@@ -49658,8 +46786,8 @@ public class TLRPC {
                 this.read_outbox_max_id = inputSerializedData.readInt32(z);
             }
             this.unread_count = inputSerializedData.readInt32(z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -49679,239 +46807,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(this.unread_count);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_messages_editChatAbout extends TLObject {
-        public static final int constructor = -554301545;
-        public String about;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-554301545);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.about);
-        }
-    }
-
-    public static class TL_messages_editChatAdmin extends TLObject {
-        public static final int constructor = -1470377534;
-        public long chat_id;
-        public boolean is_admin;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1470377534);
-            outputSerializedData.writeInt64(this.chat_id);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.is_admin);
-        }
-    }
-
-    public static class TL_messages_editChatPhoto extends TLObject {
-        public static final int constructor = 903730804;
-        public long chat_id;
-        public InputChatPhoto photo;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(903730804);
-            outputSerializedData.writeInt64(this.chat_id);
-            this.photo.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_editChatTitle extends TLObject {
-        public static final int constructor = 1937260541;
-        public long chat_id;
-        public String title;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1937260541);
-            outputSerializedData.writeInt64(this.chat_id);
-            outputSerializedData.writeString(this.title);
-        }
-    }
-
-    public static class TL_messages_editExportedChatInvite extends TLObject {
-        public static final int constructor = -1110823051;
-        public int expire_date;
-        public int flags;
-        public String link;
-        public InputPeer peer;
-        public boolean request_needed;
-        public boolean revoked;
-        public String title;
-        public int usage_limit;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_ExportedChatInvite.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1110823051);
-            int flag = TLObject.setFlag(this.flags, 4, this.revoked);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.link);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.expire_date);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.usage_limit);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeBool(this.request_needed);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeString(this.title);
-            }
-        }
-    }
-
-    public static class TL_messages_editInlineBotMessage extends TLObject {
-        public static final int constructor = 865110846;
-        public ArrayList<MessageEntity> entities = new ArrayList<>();
-        public int flags;
-        public TL_inputBotInlineMessageID id;
-        public boolean invert_media;
-        public InputMedia media;
-        public String message;
-        public boolean no_webpage;
-        public ReplyMarkup reply_markup;
-        public TL_iv.TL_inputRichMessage rich_message;
-        public boolean transcribed;
-        public ArrayList<TL_transcriptionTimestamp> transcription_timestamps;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(865110846);
-            int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 65536, this.invert_media);
-            this.flags = flag2;
-            boolean z2 = false;
-            if (this.rich_message != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 8388608, z);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 16777216, this.transcribed);
-            this.flags = flag4;
-            if (this.transcription_timestamps != null) {
-                z2 = true;
-            }
-            int flag5 = TLObject.setFlag(flag4, 33554432, z2);
-            this.flags = flag5;
-            outputSerializedData.writeInt32(flag5);
-            this.id.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                outputSerializedData.writeString(this.message);
-            }
-            if (TLObject.hasFlag(this.flags, 33554432)) {
-                Vector.serialize(outputSerializedData, this.transcription_timestamps);
-            }
-            if (TLObject.hasFlag(this.flags, 16384)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 8388608)) {
-                this.rich_message.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_editMessage_layer226 extends TL_messages_editMessage {
-        public static final int constructor = 1374175969;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1374175969);
-            int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 65536, this.invert_media);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                outputSerializedData.writeString(this.message);
-            }
-            if (TLObject.hasFlag(this.flags, 16384)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 32768)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-            if (TLObject.hasFlag(this.flags, 262144)) {
-                outputSerializedData.writeInt32(this.schedule_repeat_period);
-            }
-            if (TLObject.hasFlag(this.flags, 131072)) {
-                outputSerializedData.writeInt32(this.quick_reply_shortcut_id);
-            }
-        }
-    }
-
-    public static class TL_messages_editQuickReplyShortcut extends TLObject {
-        public static final int constructor = 1543519471;
-        public String shortcut;
-        public int shortcut_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1543519471);
-            outputSerializedData.writeInt32(this.shortcut_id);
-            outputSerializedData.writeString(this.shortcut);
         }
     }
 
@@ -49955,7 +46850,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt32(z);
-            this.groups = Vector.deserialize(inputSerializedData, new rzb((byte) 9), z);
+            this.groups = Vector.deserialize(inputSerializedData, new wtb((byte) 17), z);
         }
 
         @Override
@@ -49975,53 +46870,13 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_exportChatInvite extends TLObject {
-        public static final int constructor = -1537876336;
-        public int expire_date;
-        public int flags;
-        public boolean legacy_revoke_permanent;
-        public InputPeer peer;
-        public boolean request_needed;
-        public TL_stars.TL_starsSubscriptionPricing subscription_pricing;
-        public String title;
-        public int usage_limit;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return ExportedChatInvite.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1537876336);
-            int flag = TLObject.setFlag(this.flags, 4, this.legacy_revoke_permanent);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 8, this.request_needed);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.expire_date);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.usage_limit);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeString(this.title);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.subscription_pricing.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
     public static class TL_messages_exportedChatInvite extends messages_ExportedChatInvite {
         public static final int constructor = 410107472;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -50040,7 +46895,7 @@ public class TLRPC {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.new_invite = ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -50071,8 +46926,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.invites = Vector.deserialize(inputSerializedData, new rzb((byte) 10), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.invites = Vector.deserialize(inputSerializedData, new wtb((byte) 18), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -50084,32 +46939,14 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_faveSticker extends TLObject {
-        public static final int constructor = -1174420133;
-        public InputDocument id;
-        public boolean unfave;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1174420133);
-            this.id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.unfave);
-        }
-    }
-
     public static class TL_messages_favedStickers extends messages_FavedStickers {
         public static final int constructor = 750063767;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.packs = Vector.deserialize(inputSerializedData, new rzb((byte) 11), z);
-            this.stickers = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.packs = Vector.deserialize(inputSerializedData, new wtb((byte) 19), z);
+            this.stickers = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -50146,7 +46983,7 @@ public class TLRPC {
             this.premium = TLObject.hasFlag(readInt32, 1);
             this.hash = inputSerializedData.readInt64(z);
             this.count = inputSerializedData.readInt32(z);
-            this.sets = Vector.deserialize(inputSerializedData, new pzb((byte) 28), z);
+            this.sets = Vector.deserialize(inputSerializedData, new wtb((byte) 6), z);
             this.unread = Vector.deserializeLong(inputSerializedData, z);
         }
 
@@ -50210,10 +47047,10 @@ public class TLRPC {
                 this.top_icons = Vector.deserializeLong(inputSerializedData, z);
             }
             this.count = inputSerializedData.readInt32(z);
-            this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 3), z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 11), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             this.pts = inputSerializedData.readInt32(z);
         }
 
@@ -50241,26 +47078,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_forwardMessage extends TLObject {
-        public static final int constructor = 865483769;
-        public int id;
-        public InputPeer peer;
-        public long random_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(865483769);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            outputSerializedData.writeInt64(this.random_id);
-        }
-    }
-
     public static class TL_messages_foundStickerSets extends messages_FoundStickerSets {
         public static final int constructor = -1963942446;
         public long hash;
@@ -50269,7 +47086,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.sets = Vector.deserialize(inputSerializedData, new pzb((byte) 28), z);
+            this.sets = Vector.deserialize(inputSerializedData, new wtb((byte) 6), z);
         }
 
         @Override
@@ -50302,7 +47119,7 @@ public class TLRPC {
                 this.next_offset = inputSerializedData.readInt32(z);
             }
             this.hash = inputSerializedData.readInt64(z);
-            this.stickers = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.stickers = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -50339,1814 +47156,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_getAdminsWithInvites extends TLObject {
-        public static final int constructor = 958457583;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_chatAdminsWithInvites.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(958457583);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_getAllChats extends TLObject {
-        public static final int constructor = -2023787330;
-        public ArrayList<Long> except_ids = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Chats.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2023787330);
-            Vector.serializeLong(outputSerializedData, this.except_ids);
-        }
-    }
-
-    public static class TL_messages_getAllDrafts extends TLObject {
-        public static final int constructor = 1782549861;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1782549861);
-        }
-    }
-
-    public static class TL_messages_getAllStickers extends TLObject {
-        public static final int constructor = -1197432408;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_AllStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1197432408);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getArchivedStickers extends TLObject {
-        public static final int constructor = 1475442322;
-        public boolean emojis;
-        public int flags;
-        public int limit;
-        public boolean masks;
-        public long offset_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_archivedStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1475442322);
-            int flag = TLObject.setFlag(this.flags, 1, this.masks);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.emojis);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            outputSerializedData.writeInt64(this.offset_id);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_messages_getAttachMenuBot extends TLObject {
-        public static final int constructor = 1998676370;
-        public InputUser bot;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_attachMenuBotsBot.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1998676370);
-            this.bot.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_getAttachMenuBots extends TLObject {
-        public static final int constructor = 385663691;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return AttachMenuBots.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(385663691);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getAttachedStickers extends TLObject {
-        public static final int constructor = -866424884;
-        public InputStickeredMedia media;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new pzb((byte) 28));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-866424884);
-            this.media.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_getAvailableEffects extends TLObject {
-        public static final int constructor = -559805895;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_AvailableEffects.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-559805895);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_messages_getAvailableReactions extends TLObject {
-        public static final int constructor = 417243308;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_AvailableReactions.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(417243308);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_messages_getBotApp extends TLObject {
-        public static final int constructor = 889046467;
-        public InputBotApp app;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_botApp.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(889046467);
-            this.app.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getBotWidgetQueryAnswer_layer233 extends TL_messages_getBotWidgetQueryAnswer {
-        public static final int constructor = -678577638;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-678577638);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeByteArray(this.data);
-        }
-    }
-
-    public static class TL_messages_getChatInviteImporters extends TLObject {
-        public static final int constructor = -553329330;
-        public int flags;
-        public int limit;
-        public String link;
-        public int offset_date;
-        public InputUser offset_user;
-        public InputPeer peer;
-        public String q;
-        public boolean requested;
-        public boolean subscription_expired;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_chatInviteImporters.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-553329330);
-            int flag = TLObject.setFlag(this.flags, 1, this.requested);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 8, this.subscription_expired);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.link);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.q);
-            }
-            outputSerializedData.writeInt32(this.offset_date);
-            this.offset_user.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_messages_getChats extends TLObject {
-        public static final int constructor = 1240027791;
-        public ArrayList<Long> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Chats.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1240027791);
-            Vector.serializeLong(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_messages_getCommonChats extends TLObject {
-        public static final int constructor = -468934396;
-        public int limit;
-        public long max_id;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Chats.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-468934396);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.max_id);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_messages_getCustomEmojiDocuments extends TLObject {
-        public static final int constructor = -643100844;
-        public ArrayList<Long> document_id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new pzb((byte) 7));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-643100844);
-            Vector.serializeLong(outputSerializedData, this.document_id);
-        }
-    }
-
-    public static class TL_messages_getDefaultHistoryTTL extends TLObject {
-        public static final int constructor = 1703637384;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_defaultHistoryTTL.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1703637384);
-        }
-    }
-
-    public static class TL_messages_getDefaultTagReactions extends TLObject {
-        public static final int constructor = -1107741656;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Reactions.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1107741656);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getDhConfig extends TLObject {
-        public static final int constructor = 651135312;
-        public int random_length;
-        public int version;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_DhConfig.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(651135312);
-            outputSerializedData.writeInt32(this.version);
-            outputSerializedData.writeInt32(this.random_length);
-        }
-    }
-
-    public static class TL_messages_getDialogFilters extends TLObject {
-        public static final int constructor = -271283063;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_dialogFilters.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-271283063);
-        }
-    }
-
-    public static class TL_messages_getDialogUnreadMarks extends TLObject {
-        public static final int constructor = 555754018;
-        public int flags;
-        public InputPeer parentPeer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new rzb((byte) 12));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(555754018);
-            int i = this.flags;
-            if (this.parentPeer != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.parentPeer.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_getDialogs extends TLObject {
-        public static final int constructor = -1594569905;
-        public boolean exclude_pinned;
-        public int flags;
-        public int folder_id;
-        public long hash;
-        public int limit;
-        public int offset_date;
-        public int offset_id;
-        public InputPeer offset_peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Dialogs.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1594569905);
-            int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.folder_id);
-            }
-            outputSerializedData.writeInt32(this.offset_date);
-            outputSerializedData.writeInt32(this.offset_id);
-            this.offset_peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getDiscussionMessage extends TLObject {
-        public static final int constructor = 1147761405;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_discussionMessage.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1147761405);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
-    public static class TL_messages_getDocumentByHash extends TLObject {
-        public static final int constructor = 864953444;
-        public String mime_type;
-        public byte[] sha256;
-        public int size;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Document.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(864953444);
-            outputSerializedData.writeByteArray(this.sha256);
-            outputSerializedData.writeInt32(this.size);
-            outputSerializedData.writeString(this.mime_type);
-        }
-    }
-
-    public static class TL_messages_getEmojiGroups extends TLObject {
-        public static final int constructor = 1955122779;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_EmojiGroups.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1955122779);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_messages_getEmojiKeywords extends TLObject {
-        public static final int constructor = 899735650;
-        public String lang_code;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_emojiKeywordsDifference.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(899735650);
-            outputSerializedData.writeString(this.lang_code);
-        }
-    }
-
-    public static class TL_messages_getEmojiKeywordsDifference extends TLObject {
-        public static final int constructor = 352892591;
-        public int from_version;
-        public String lang_code;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_emojiKeywordsDifference.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(352892591);
-            outputSerializedData.writeString(this.lang_code);
-            outputSerializedData.writeInt32(this.from_version);
-        }
-    }
-
-    public static class TL_messages_getEmojiKeywordsLanguages extends TLObject {
-        public static final int constructor = 1318675378;
-        public ArrayList<String> lang_codes = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new rzb((byte) 13));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1318675378);
-            Vector.serializeString(outputSerializedData, this.lang_codes);
-        }
-    }
-
-    public static class TL_messages_getEmojiProfilePhotoGroups extends TLObject {
-        public static final int constructor = 564480243;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_EmojiGroups.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(564480243);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_messages_getEmojiStatusGroups extends TLObject {
-        public static final int constructor = 785209037;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_EmojiGroups.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(785209037);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_messages_getEmojiStickerGroups extends TLObject {
-        public static final int constructor = 500711669;
-        public int hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_EmojiGroups.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(500711669);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_messages_getEmojiStickers extends TLObject {
-        public static final int constructor = -67329649;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_AllStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-67329649);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getEmojiURL extends TLObject {
-        public static final int constructor = -709817306;
-        public String lang_code;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_emojiURL.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-709817306);
-            outputSerializedData.writeString(this.lang_code);
-        }
-    }
-
-    public static class TL_messages_getExportedChatInvite extends TLObject {
-        public static final int constructor = 1937010524;
-        public String link;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_ExportedChatInvite.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1937010524);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.link);
-        }
-    }
-
-    public static class TL_messages_getExportedChatInvites extends TLObject {
-        public static final int constructor = -1565154314;
-        public InputUser admin_id;
-        public int flags;
-        public int limit;
-        public int offset_date;
-        public String offset_link;
-        public InputPeer peer;
-        public boolean revoked;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_exportedChatInvites.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1565154314);
-            int flag = TLObject.setFlag(this.flags, 8, this.revoked);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            this.admin_id.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt32(this.offset_date);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.offset_link);
-            }
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_messages_getExtendedMedia extends TLObject {
-        public static final int constructor = -2064119788;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2064119788);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_messages_getFavedStickers extends TLObject {
-        public static final int constructor = 82946729;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_FavedStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(82946729);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getFeaturedEmojiStickers extends TLObject {
-        public static final int constructor = 248473398;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_FeaturedStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(248473398);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getFeaturedStickers extends TLObject {
-        public static final int constructor = 1685588756;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_FeaturedStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1685588756);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getFullChat extends TLObject {
-        public static final int constructor = -1364194508;
-        public long chat_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_chatFull.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1364194508);
-            outputSerializedData.writeInt64(this.chat_id);
-        }
-    }
-
-    public static class TL_messages_getGameHighScores extends TLObject {
-        public static final int constructor = -400399203;
-        public int id;
-        public InputPeer peer;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_highScores.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-400399203);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            this.user_id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_getHistory extends TLObject {
-        public static final int constructor = 1143203525;
-        public int add_offset;
-        public long hash;
-        public int limit;
-        public int max_id;
-        public int min_id;
-        public int offset_date;
-        public int offset_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1143203525);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.offset_date);
-            outputSerializedData.writeInt32(this.add_offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt32(this.max_id);
-            outputSerializedData.writeInt32(this.min_id);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getInlineGameHighScores extends TLObject {
-        public static final int constructor = 258170395;
-        public TL_inputBotInlineMessageID id;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_highScores.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(258170395);
-            this.id.serializeToStream(outputSerializedData);
-            this.user_id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_getMaskStickers extends TLObject {
-        public static final int constructor = 1678738104;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_AllStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1678738104);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getMessageEditData extends TLObject {
-        public static final int constructor = -39416522;
-        public int id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_messageEditData.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-39416522);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-        }
-    }
-
-    public static class TL_messages_getMessageReactionsList extends TLObject {
-        public static final int constructor = 1176190792;
-        public int flags;
-        public int id;
-        public int limit;
-        public String offset;
-        public InputPeer peer;
-        public Reaction reaction;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_messageReactionsList.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1176190792);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.reaction.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.offset);
-            }
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_messages_getMessageReadParticipants extends TLObject {
-        public static final int constructor = 834782287;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new rzb((byte) 14));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(834782287);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
-    public static class TL_messages_getMessages extends TLObject {
-        public static final int constructor = 1109588596;
-        public ArrayList<Integer> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1109588596);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_messages_getMessagesReactions extends TLObject {
-        public static final int constructor = -1950707482;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1950707482);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_messages_getMessagesViews extends TLObject {
-        public static final int constructor = 1468322785;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public boolean increment;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_messageViews.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1468322785);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-            outputSerializedData.writeBool(this.increment);
-        }
-    }
-
-    public static class TL_messages_getMyStickers extends TLObject {
-        public static final int constructor = -793386500;
-        public int limit;
-        public long offset_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_myStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-793386500);
-            outputSerializedData.writeInt64(this.offset_id);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_messages_getOldFeaturedStickers extends TLObject {
-        public static final int constructor = 2127598753;
-        public long hash;
-        public int limit;
-        public int offset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_FeaturedStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2127598753);
-            outputSerializedData.writeInt32(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getOnlines extends TLObject {
-        public static final int constructor = 1848369232;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_chatOnlines.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1848369232);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_getOutboxReadDate extends TLObject {
-        public static final int constructor = -1941176739;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_outboxReadDate.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1941176739);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
-    public static class TL_messages_getPaidReactionPrivacy extends TLObject {
-        public static final int constructor = 1193563562;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1193563562);
-        }
-    }
-
-    public static class TL_messages_getPeerDialogs extends TLObject {
-        public static final int constructor = -462373635;
-        public ArrayList<InputDialogPeer> peers = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_peerDialogs.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-462373635);
-            Vector.serialize(outputSerializedData, this.peers);
-        }
-    }
-
-    public static class TL_messages_getPeerSettings extends TLObject {
-        public static final int constructor = -270948702;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_peerSettings.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-270948702);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_getPinnedDialogs extends TLObject {
-        public static final int constructor = -692498958;
-        public int folder_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_peerDialogs.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-692498958);
-            outputSerializedData.writeInt32(this.folder_id);
-        }
-    }
-
-    public static class TL_messages_getPinnedSavedDialogs extends TLObject {
-        public static final int constructor = -700607264;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SavedDialogs.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-700607264);
-        }
-    }
-
-    public static class TL_messages_getPreparedInlineMessage extends TLObject {
-        public static final int constructor = -2055291464;
-        public InputUser bot;
-        public String id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_preparedInlineMessage.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2055291464);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.id);
-        }
-    }
-
-    public static class TL_messages_getQuickReplies extends TLObject {
-        public static final int constructor = -729550168;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_quickReplies.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-729550168);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getQuickReplyMessages extends TLObject {
-        public static final int constructor = -1801153085;
-        public int flags;
-        public long hash;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public int shortcut_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1801153085);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeInt32(this.shortcut_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                Vector.serializeInt(outputSerializedData, this.id);
-            }
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getRecentLocations extends TLObject {
-        public static final int constructor = 1881817312;
-        public long hash;
-        public int limit;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1881817312);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getRecentReactions extends TLObject {
-        public static final int constructor = 960896434;
-        public long hash;
-        public int limit;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Reactions.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(960896434);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getRecentStickers extends TLObject {
-        public static final int constructor = -1649852357;
-        public boolean attached;
-        public int flags;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_RecentStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1649852357);
-            int flag = TLObject.setFlag(this.flags, 1, this.attached);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getReplies extends TLObject {
-        public static final int constructor = 584962828;
-        public int add_offset;
-        public long hash;
-        public int limit;
-        public int max_id;
-        public int min_id;
-        public int msg_id;
-        public int offset_date;
-        public int offset_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(584962828);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.offset_date);
-            outputSerializedData.writeInt32(this.add_offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt32(this.max_id);
-            outputSerializedData.writeInt32(this.min_id);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getSavedDialogs extends TLObject {
-        public static final int constructor = 512883865;
-        public boolean exclude_pinned;
-        public int flags;
-        public long hash;
-        public int limit;
-        public int offset_date;
-        public int offset_id;
-        public InputPeer offset_peer;
-        public InputPeer parent_peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SavedDialogs.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(512883865);
-            boolean z = true;
-            int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
-            this.flags = flag;
-            if (this.parent_peer == null) {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.parent_peer.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt32(this.offset_date);
-            outputSerializedData.writeInt32(this.offset_id);
-            this.offset_peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getSavedDialogsByID extends TLObject {
-        public static final int constructor = 1869585558;
-        public ArrayList<InputPeer> ids = new ArrayList<>();
-        public InputPeer parent_peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SavedDialogs.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1869585558);
-            if (this.parent_peer != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 2, z);
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(flag, 2)) {
-                this.parent_peer.serializeToStream(outputSerializedData);
-            }
-            Vector.serialize(outputSerializedData, this.ids);
-        }
-    }
-
-    public static class TL_messages_getSavedGifs extends TLObject {
-        public static final int constructor = 1559270965;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SavedGifs.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1559270965);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getSavedHistory extends TLObject {
-        public static final int constructor = -1718964215;
-        public int add_offset;
-        public int flags;
-        public long hash;
-        public int limit;
-        public int max_id;
-        public int min_id;
-        public int offset_date;
-        public int offset_id;
-        public InputPeer parent_peer;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-1718964215);
-            int i = this.flags;
-            if (this.parent_peer != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.parent_peer.serializeToStream(outputSerializedData);
-            }
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.offset_date);
-            outputSerializedData.writeInt32(this.add_offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt32(this.max_id);
-            outputSerializedData.writeInt32(this.min_id);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getSavedReactionTags extends TLObject {
-        public static final int constructor = 909631579;
-        public int flags;
-        public long hash;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SavedReactionTags.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(909631579);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.peer.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getScheduledHistory extends TLObject {
-        public static final int constructor = -183077365;
-        public long hash;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-183077365);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getScheduledMessages extends TLObject {
-        public static final int constructor = -1111817116;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1111817116);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_messages_getSearchCounters extends TLObject {
-        public static final int constructor = 465367808;
-        public ArrayList<MessagesFilter> filters = new ArrayList<>();
-        public int flags;
-        public InputPeer peer;
-        public InputPeer saved_peer_id;
-        public int top_msg_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new rzb((byte) 15));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(465367808);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.saved_peer_id.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            Vector.serialize(outputSerializedData, this.filters);
-        }
-    }
-
-    public static class TL_messages_getSearchResultsCalendar extends TLObject {
-        public static final int constructor = 1789130429;
-        public MessagesFilter filter;
-        public int flags;
-        public int offset_date;
-        public int offset_id;
-        public InputPeer peer;
-        public InputPeer saved_peer_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_searchResultsCalendar.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1789130429);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            this.filter.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.saved_peer_id.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.offset_date);
-        }
-    }
-
-    public static class TL_messages_getSearchResultsPositions extends TLObject {
-        public static final int constructor = -1669386480;
-        public MessagesFilter filter;
-        public int flags;
-        public int limit;
-        public int offset_id;
-        public InputPeer peer;
-        public InputPeer saved_peer_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_searchResultsPositions.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1669386480);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.saved_peer_id.serializeToStream(outputSerializedData);
-            }
-            this.filter.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_messages_getSponsoredMessages extends TLObject {
-        public static final int constructor = 1030547536;
-        public int flags;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SponsoredMessages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1030547536);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.msg_id);
-            }
-        }
-    }
-
-    public static class TL_messages_getStatsURL extends TLObject {
-        public static final int constructor = -2127811866;
-        public boolean dark;
-        public int flags;
-        public String params;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_statsURL.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2127811866);
-            int flag = TLObject.setFlag(this.flags, 1, this.dark);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.params);
-        }
-    }
-
-    public static class TL_messages_getStickerSet extends TLObject {
-        public static final int constructor = -928977804;
-        public int hash;
-        public InputStickerSet stickerset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-928977804);
-            this.stickerset.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_messages_getStickers extends TLObject {
-        public static final int constructor = -710552671;
-        public String emoticon;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Stickers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-710552671);
-            outputSerializedData.writeString(this.emoticon);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getSuggestedDialogFilters extends TLObject {
-        public static final int constructor = -1566780372;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new rzb((byte) 16));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1566780372);
-        }
-    }
-
-    public static class TL_messages_getTopReactions extends TLObject {
-        public static final int constructor = -1149164102;
-        public long hash;
-        public int limit;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Reactions.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1149164102);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
-    public static class TL_messages_getTranscriptionLangs extends TLObject {
-        public static final int constructor = -1167271510;
-        public int flags;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserializeString(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            int i;
-            outputSerializedData.writeInt32(-1167271510);
-            InputPeer inputPeer = this.peer;
-            int i2 = this.flags;
-            if (inputPeer != null) {
-                i = i2 | 1;
-            } else {
-                i = i2 & (-2);
-            }
-            this.flags = i;
-            outputSerializedData.writeInt32(i);
-            if ((this.flags & 1) != 0) {
-                this.peer.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_getTranscriptionModels extends TLObject {
-        public static final int constructor = 136274721;
-        public int version;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new rzb((byte) 17));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(136274721);
-            outputSerializedData.writeInt32(this.version);
-        }
-    }
-
-    public static class TL_messages_getUnreadMentions extends TLObject {
-        public static final int constructor = -251140208;
-        public int add_offset;
-        public int flags;
-        public int limit;
-        public int max_id;
-        public int min_id;
-        public int offset_id;
-        public InputPeer peer;
-        public int top_msg_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-251140208);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.add_offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt32(this.max_id);
-            outputSerializedData.writeInt32(this.min_id);
-        }
-    }
-
-    public static class TL_messages_getVoipModels extends TLObject {
-        public static final int constructor = 546169867;
-        public int version;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new rzb((byte) 18));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(546169867);
-            outputSerializedData.writeInt32(this.version);
-        }
-    }
-
-    public static class TL_messages_getWebPage extends TLObject {
-        public static final int constructor = -1919511901;
-        public int hash;
-        public String url;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_webPage.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1919511901);
-            outputSerializedData.writeString(this.url);
-            outputSerializedData.writeInt32(this.hash);
-        }
-    }
-
-    public static class TL_messages_getWebViewResult extends TLObject {
-        public static final int constructor = 582402580;
-        public InputUser bot;
-        public InputPeer peer;
-        public long query_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_webViewResult.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(582402580);
-            this.peer.serializeToStream(outputSerializedData);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.query_id);
-        }
-    }
-
-    public static class TL_messages_hideAllChatJoinRequests extends TLObject {
-        public static final int constructor = -528091926;
-        public boolean approved;
-        public int flags;
-        public String link;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-528091926);
-            int flag = TLObject.setFlag(this.flags, 1, this.approved);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.link);
-            }
-        }
-    }
-
-    public static class TL_messages_hideChatJoinRequest extends TLObject {
-        public static final int constructor = 2145904661;
-        public boolean approved;
-        public int flags;
-        public InputPeer peer;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2145904661);
-            int flag = TLObject.setFlag(this.flags, 1, this.approved);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            this.user_id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_hidePeerSettingsBar extends TLObject {
-        public static final int constructor = 1336717624;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1336717624);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
     public static class TL_messages_highScores extends TLObject {
         public static final int constructor = -1707344487;
         public ArrayList<TL_highScore> scores = new ArrayList<>();
@@ -52164,8 +47173,8 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.scores = Vector.deserialize(inputSerializedData, new rzb((byte) 19), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.scores = Vector.deserialize(inputSerializedData, new wtb((byte) 20), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52263,8 +47272,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.dates = Vector.deserializeInt(inputSerializedData, z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52272,44 +47281,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(-1456996667);
             Vector.serializeInt(outputSerializedData, this.dates);
             Vector.serialize(outputSerializedData, this.chats);
-            Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_messages_initHistoryImport extends TLObject {
-        public static final int constructor = 873008187;
-        public InputFile file;
-        public int media_count;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_historyImport.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(873008187);
-            this.peer.serializeToStream(outputSerializedData);
-            this.file.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.media_count);
-        }
-    }
-
-    public static class TL_messages_inviteUsersToBot extends TLObject {
-        public static final int constructor = 498593787;
-        public InputUser bot;
-        public ArrayList<InputUser> users = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(498593787);
-            this.bot.serializeToStream(outputSerializedData);
             Vector.serialize(outputSerializedData, this.users);
         }
     }
@@ -52332,7 +47303,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.updates = Updates.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.missing_invitees = Vector.deserialize(inputSerializedData, new rzb((byte) 20), z);
+            this.missing_invitees = Vector.deserialize(inputSerializedData, new wtb((byte) 21), z);
         }
 
         @Override
@@ -52340,37 +47311,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(2136862630);
             this.updates.serializeToStream(outputSerializedData);
             Vector.serialize(outputSerializedData, this.missing_invitees);
-        }
-    }
-
-    public static class TL_messages_markDialogUnread extends TLObject {
-        public static final int constructor = -1940912392;
-        public int flags;
-        public InputPeer parentPeer;
-        public InputDialogPeer peer;
-        public boolean unread;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1940912392);
-            boolean z = true;
-            int flag = TLObject.setFlag(this.flags, 1, this.unread);
-            this.flags = flag;
-            if (this.parentPeer == null) {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.parentPeer.serializeToStream(outputSerializedData);
-            }
-            this.peer.serializeToStream(outputSerializedData);
         }
     }
 
@@ -52447,9 +47387,9 @@ public class TLRPC {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
-            this.reactions = Vector.deserialize(inputSerializedData, new pzb((byte) 25), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.reactions = Vector.deserialize(inputSerializedData, new wtb((byte) 3), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
@@ -52487,9 +47427,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.views = Vector.deserialize(inputSerializedData, new rzb((byte) 21), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.views = Vector.deserialize(inputSerializedData, new wtb((byte) 22), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52506,10 +47446,10 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 3), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 11), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52555,10 +47495,10 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.search_flood = SearchPostsFlood.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 3), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 11), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52599,9 +47539,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.offset_id_offset = inputSerializedData.readInt32(z);
             }
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52641,9 +47581,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.search_flood = SearchPostsFlood.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52673,9 +47613,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52684,22 +47624,6 @@ public class TLRPC {
             Vector.serialize(outputSerializedData, this.messages);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_messages_migrateChat extends TLObject {
-        public static final int constructor = -1568189671;
-        public long chat_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1568189671);
-            outputSerializedData.writeInt64(this.chat_id);
         }
     }
 
@@ -52721,7 +47645,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.sets = Vector.deserialize(inputSerializedData, new pzb((byte) 28), z);
+            this.sets = Vector.deserialize(inputSerializedData, new wtb((byte) 6), z);
         }
 
         @Override
@@ -52757,12 +47681,12 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 7), z);
+                this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 15), z);
             }
-            this.dialogs = Vector.deserialize(inputSerializedData, new rzb((byte) 8), z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.dialogs = Vector.deserialize(inputSerializedData, new wtb((byte) 16), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             this.state = TL_updates_state.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -52809,8 +47733,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.settings = PeerSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52844,9 +47768,9 @@ public class TLRPC {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.query_id = inputSerializedData.readInt64(z);
             this.result = BotInlineResult.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.peer_types = Vector.deserialize(inputSerializedData, new rzb((byte) 22), z);
+            this.peer_types = Vector.deserialize(inputSerializedData, new wtb((byte) 23), z);
             this.cache_time = inputSerializedData.readInt32(z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52860,39 +47784,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_prolongWebView extends TLObject {
-        public static final int constructor = -1328014717;
-        public InputUser bot;
-        public int flags;
-        public InputPeer peer;
-        public long query_id;
-        public InputReplyTo reply_to;
-        public InputPeer send_as;
-        public boolean silent;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1328014717);
-            int flag = TLObject.setFlag(this.flags, 32, this.silent);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.query_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 8192)) {
-                this.send_as.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
     public static class TL_messages_quickReplies extends messages_quickReplies {
         public static final int constructor = -963811691;
         public ArrayList<TL_quickReply> quick_replies = new ArrayList<>();
@@ -52902,10 +47793,10 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.quick_replies = Vector.deserialize(inputSerializedData, new rzb((byte) 23), z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.quick_replies = Vector.deserialize(inputSerializedData, new wtb((byte) 24), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -52927,28 +47818,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_rateTranscribedAudio extends TLObject {
-        public static final int constructor = 2132608815;
-        public boolean good;
-        public int msg_id;
-        public InputPeer peer;
-        public long transcription_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2132608815);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeInt64(this.transcription_id);
-            outputSerializedData.writeBool(this.good);
-        }
-    }
-
     public static class TL_messages_reactions extends messages_Reactions {
         public static final int constructor = -352454890;
         public long hash;
@@ -52957,7 +47826,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.reactions = Vector.deserialize(inputSerializedData, new gzb((byte) 17), z);
+            this.reactions = Vector.deserialize(inputSerializedData, new stb((byte) 28), z);
         }
 
         @Override
@@ -52977,152 +47846,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_readDiscussion extends TLObject {
-        public static final int constructor = -147740172;
-        public int msg_id;
-        public InputPeer peer;
-        public int read_max_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-147740172);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeInt32(this.read_max_id);
-        }
-    }
-
-    public static class TL_messages_readEncryptedHistory extends TLObject {
-        public static final int constructor = 2135648522;
-        public int max_date;
-        public TL_inputEncryptedChat peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2135648522);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.max_date);
-        }
-    }
-
-    public static class TL_messages_readFeaturedStickers extends TLObject {
-        public static final int constructor = 1527873830;
-        public ArrayList<Long> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1527873830);
-            Vector.serializeLong(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_messages_readHistory extends TLObject {
-        public static final int constructor = 238054714;
-        public int max_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedMessages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(238054714);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.max_id);
-        }
-    }
-
-    public static class TL_messages_readMentions extends TLObject {
-        public static final int constructor = 921026381;
-        public int flags;
-        public InputPeer peer;
-        public int top_msg_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(921026381);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-        }
-    }
-
-    public static class TL_messages_readMessageContents extends TLObject {
-        public static final int constructor = 916930423;
-        public ArrayList<Integer> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedMessages.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(916930423);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_messages_readSavedHistory extends TLObject {
-        public static final int constructor = -1169540261;
-        public int max_id;
-        public InputPeer parent_peer;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1169540261);
-            this.parent_peer.serializeToStream(outputSerializedData);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.max_id);
-        }
-    }
-
-    public static class TL_messages_receivedQueue extends TLObject {
-        public static final int constructor = 1436924774;
-        public int max_qts;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserializeLong(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1436924774);
-            outputSerializedData.writeInt32(this.max_qts);
-        }
-    }
-
     public static class TL_messages_recentStickers extends messages_RecentStickers {
         public static final int constructor = -1999405994;
         public long hash;
@@ -53133,8 +47856,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.packs = Vector.deserialize(inputSerializedData, new rzb((byte) 11), z);
-            this.stickers = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.packs = Vector.deserialize(inputSerializedData, new wtb((byte) 19), z);
+            this.stickers = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
             this.dates = Vector.deserializeInt(inputSerializedData, z);
         }
 
@@ -53157,486 +47880,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_reorderPinnedSavedDialogs extends TLObject {
-        public static final int constructor = -1955502713;
-        public int flags;
-        public boolean force;
-        public ArrayList<InputDialogPeer> order = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1955502713);
-            int flag = TLObject.setFlag(this.flags, 1, this.force);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            Vector.serialize(outputSerializedData, this.order);
-        }
-    }
-
-    public static class TL_messages_reorderQuickReplies extends TLObject {
-        public static final int constructor = 1613961479;
-        public ArrayList<Integer> order = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1613961479);
-            Vector.serializeInt(outputSerializedData, this.order);
-        }
-    }
-
-    public static class TL_messages_reorderStickerSets extends TLObject {
-        public static final int constructor = 2016638777;
-        public boolean emojis;
-        public int flags;
-        public boolean masks;
-        public ArrayList<Long> order = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2016638777);
-            int flag = TLObject.setFlag(this.flags, 1, this.masks);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.emojis);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            Vector.serializeLong(outputSerializedData, this.order);
-        }
-    }
-
-    public static class TL_messages_reportEncryptedSpam extends TLObject {
-        public static final int constructor = 1259113487;
-        public TL_inputEncryptedChat peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1259113487);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_reportNotSpam extends TLObject {
-        public static final int constructor = -876570693;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-876570693);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_reportReaction extends TLObject {
-        public static final int constructor = 1631726152;
-        public int id;
-        public InputPeer peer;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1631726152);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            this.user_id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_reportSpam extends TLObject {
-        public static final int constructor = -820669733;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-820669733);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_reportSponsoredMessage extends TLObject {
-        public static final int constructor = 315355332;
-        public byte[] option;
-        public byte[] random_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return channels_SponsoredMessageReportResult.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(315355332);
-            outputSerializedData.writeByteArray(this.random_id);
-            outputSerializedData.writeByteArray(this.option);
-        }
-    }
-
-    public static class TL_messages_requestAppWebView extends TLObject {
-        public static final int constructor = 1398901710;
-        public InputBotApp app;
-        public boolean compact;
-        public int flags;
-        public boolean fullscreen;
-        public InputPeer peer;
-        public String platform;
-        public String start_param;
-        public TL_dataJSON theme_params;
-        public boolean write_allowed;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_webViewResultUrl.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1398901710);
-            int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 128, this.compact);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 256, this.fullscreen);
-            this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            this.peer.serializeToStream(outputSerializedData);
-            this.app.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.start_param);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.theme_params.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.platform);
-        }
-    }
-
-    public static class TL_messages_requestEncryption extends TLObject {
-        public static final int constructor = -162681021;
-        public byte[] g_a;
-        public int random_id;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return EncryptedChat.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-162681021);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.random_id);
-            outputSerializedData.writeByteArray(this.g_a);
-        }
-    }
-
-    public static class TL_messages_requestMainWebView extends TLObject {
-        public static final int constructor = -908059013;
-        public InputUser bot;
-        public boolean compact;
-        public int flags;
-        public boolean fullscreen;
-        public InputPeer peer;
-        public String platform;
-        public String start_param;
-        public TL_dataJSON theme_params;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_webViewResultUrl.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-908059013);
-            int flag = TLObject.setFlag(this.flags, 128, this.compact);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 256, this.fullscreen);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            this.bot.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.start_param);
-            }
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.theme_params.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.platform);
-        }
-    }
-
-    public static class TL_messages_requestSimpleWebView extends TLObject {
-        public static final int constructor = 1094336115;
-        public InputUser bot;
-        public boolean compact;
-        public int flags;
-        public boolean from_side_menu;
-        public boolean from_switch_webview;
-        public boolean fullscreen;
-        public String platform;
-        public String start_param;
-        public TL_dataJSON theme_params;
-        public String url;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_webViewResultUrl.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1094336115);
-            int flag = TLObject.setFlag(this.flags, 2, this.from_switch_webview);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 4, this.from_side_menu);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 128, this.compact);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 256, this.fullscreen);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            this.bot.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.url);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeString(this.start_param);
-            }
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.theme_params.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.platform);
-        }
-    }
-
-    public static class TL_messages_requestWebView extends TLObject {
-        public static final int constructor = 647873217;
-        public InputUser bot;
-        public boolean compact;
-        public int flags;
-        public boolean from_bot_menu;
-        public boolean fullscreen;
-        public InputPeer peer;
-        public String platform;
-        public InputReplyTo reply_to;
-        public InputPeer send_as;
-        public boolean silent;
-        public String start_param;
-        public TL_dataJSON theme_params;
-        public String url;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_webViewResultUrl.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(647873217);
-            int flag = TLObject.setFlag(this.flags, 16, this.from_bot_menu);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 32, this.silent);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 128, this.compact);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 256, this.fullscreen);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            this.peer.serializeToStream(outputSerializedData);
-            this.bot.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.url);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.start_param);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.theme_params.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.platform);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 8192)) {
-                this.send_as.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_saveDefaultSendAs extends TLObject {
-        public static final int constructor = -855777386;
-        public InputPeer peer;
-        public InputPeer send_as;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-855777386);
-            this.peer.serializeToStream(outputSerializedData);
-            this.send_as.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_saveDraft extends TLObject {
-        public static final int constructor = -1391484580;
-        public long effect;
-        public ArrayList<MessageEntity> entities = new ArrayList<>();
-        public int flags;
-        public boolean invert_media;
-        public InputMedia media;
-        public String message;
-        public boolean no_webpage;
-        public InputPeer peer;
-        public InputReplyTo reply_to;
-        public TL_iv.TL_inputRichMessage rich_message;
-        public SuggestedPost suggested_post;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            boolean z2;
-            boolean z3;
-            outputSerializedData.writeInt32(-1391484580);
-            int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
-            this.flags = flag;
-            ArrayList<MessageEntity> arrayList = this.entities;
-            boolean z4 = false;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 8, z);
-            this.flags = flag2;
-            if (this.reply_to != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 16, z2);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 64, this.invert_media);
-            this.flags = flag4;
-            if (this.suggested_post != null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            int flag5 = TLObject.setFlag(flag4, 256, z3);
-            this.flags = flag5;
-            if (this.rich_message != null) {
-                z4 = true;
-            }
-            int flag6 = TLObject.setFlag(flag5, 512, z4);
-            this.flags = flag6;
-            outputSerializedData.writeInt32(flag6);
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.message);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 128)) {
-                outputSerializedData.writeInt64(this.effect);
-            }
-            if (TLObject.hasFlag(this.flags, 256)) {
-                this.suggested_post.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 512)) {
-                this.rich_message.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_saveGif extends TLObject {
-        public static final int constructor = 846868683;
-        public InputDocument id;
-        public boolean unsave;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(846868683);
-            this.id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.unsave);
-        }
-    }
-
-    public static class TL_messages_saveRecentSticker extends TLObject {
-        public static final int constructor = 958863608;
-        public boolean attached;
-        public int flags;
-        public InputDocument id;
-        public boolean unsave;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(958863608);
-            int flag = TLObject.setFlag(this.flags, 1, this.attached);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.unsave);
-        }
-    }
-
     public static class TL_messages_savedDialogs extends messages_SavedDialogs {
         public static final int constructor = -130358751;
         public ArrayList<savedDialog> dialogs = new ArrayList<>();
@@ -53646,10 +47889,10 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.dialogs = Vector.deserialize(inputSerializedData, new rzb((byte) 24), z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.dialogs = Vector.deserialize(inputSerializedData, new wtb((byte) 25), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -53689,10 +47932,10 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.dialogs = Vector.deserialize(inputSerializedData, new rzb((byte) 24), z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.dialogs = Vector.deserialize(inputSerializedData, new wtb((byte) 25), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -53712,7 +47955,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.gifs = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.gifs = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -53737,7 +47980,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.tags = Vector.deserialize(inputSerializedData, new rzb((byte) 25), z);
+            this.tags = Vector.deserialize(inputSerializedData, new wtb((byte) 26), z);
             this.hash = inputSerializedData.readInt64(z);
         }
 
@@ -53786,24 +48029,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_searchCustomEmoji extends TLObject {
-        public static final int constructor = 739360983;
-        public String emoticon;
-        public long hash;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return EmojiList.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(739360983);
-            outputSerializedData.writeString(this.emoticon);
-            outputSerializedData.writeInt64(this.hash);
-        }
-    }
-
     public static class TL_messages_searchResultsCalendar extends TLObject {
         public static final int constructor = 343859772;
         public int count;
@@ -53838,10 +48063,10 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.offset_id_offset = inputSerializedData.readInt32(z);
             }
-            this.periods = Vector.deserialize(inputSerializedData, new rzb((byte) 26), z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.periods = Vector.deserialize(inputSerializedData, new wtb((byte) 27), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -53881,7 +48106,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.positions = Vector.deserialize(inputSerializedData, new rzb((byte) 27), z);
+            this.positions = Vector.deserialize(inputSerializedData, new wtb((byte) 28), z);
         }
 
         @Override
@@ -53889,711 +48114,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(1404185519);
             outputSerializedData.writeInt32(this.count);
             Vector.serialize(outputSerializedData, this.positions);
-        }
-    }
-
-    public static class TL_messages_sendEncrypted extends TLObject {
-        public static final int constructor = 1157265941;
-        public NativeByteBuffer data;
-        public int flags;
-        public TL_inputEncryptedChat peer;
-        public long random_id;
-        public boolean silent;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SentEncryptedMessage.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void freeResources() {
-            NativeByteBuffer nativeByteBuffer = this.data;
-            if (nativeByteBuffer != null) {
-                nativeByteBuffer.reuse();
-                this.data = null;
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1157265941);
-            int flag = TLObject.setFlag(this.flags, 1, this.silent);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.random_id);
-            outputSerializedData.writeByteBuffer(this.data);
-        }
-    }
-
-    public static class TL_messages_sendEncryptedFile extends TLObject {
-        public static final int constructor = 1431914525;
-        public NativeByteBuffer data;
-        public InputEncryptedFile file;
-        public int flags;
-        public TL_inputEncryptedChat peer;
-        public long random_id;
-        public boolean silent;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SentEncryptedMessage.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void freeResources() {
-            NativeByteBuffer nativeByteBuffer = this.data;
-            if (nativeByteBuffer != null) {
-                nativeByteBuffer.reuse();
-                this.data = null;
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1431914525);
-            int flag = TLObject.setFlag(this.flags, 1, this.silent);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.random_id);
-            outputSerializedData.writeByteBuffer(this.data);
-            this.file.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_sendEncryptedService extends TLObject {
-        public static final int constructor = 852769188;
-        public NativeByteBuffer data;
-        public TL_inputEncryptedChat peer;
-        public long random_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SentEncryptedMessage.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void freeResources() {
-            NativeByteBuffer nativeByteBuffer = this.data;
-            if (nativeByteBuffer != null) {
-                nativeByteBuffer.reuse();
-                this.data = null;
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(852769188);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.random_id);
-            outputSerializedData.writeByteBuffer(this.data);
-        }
-    }
-
-    public static class TL_messages_sendInlineBotResult extends TLObject {
-        public static final int constructor = -1060145594;
-        public long allow_paid_stars;
-        public boolean background;
-        public boolean clear_draft;
-        public int flags;
-        public boolean hide_via;
-        public String id;
-        public InputPeer peer;
-        public long query_id;
-        public InputQuickReplyShortcut quick_reply_shortcut;
-        public long random_id;
-        public InputReplyTo reply_to;
-        public int schedule_date;
-        public InputPeer send_as;
-        public boolean silent;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1060145594);
-            int flag = TLObject.setFlag(this.flags, 32, this.silent);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 64, this.background);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 2048, this.hide_via);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt64(this.random_id);
-            outputSerializedData.writeInt64(this.query_id);
-            outputSerializedData.writeString(this.id);
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-            if (TLObject.hasFlag(this.flags, 8192)) {
-                this.send_as.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 131072)) {
-                this.quick_reply_shortcut.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2097152)) {
-                outputSerializedData.writeInt64(this.allow_paid_stars);
-            }
-        }
-    }
-
-    public static class TL_messages_sendInlineBotResult_layer199 extends TL_messages_sendInlineBotResult {
-        public static final int constructor = 1052698730;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1052698730);
-            int flag = TLObject.setFlag(this.flags, 32, this.silent);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 64, this.background);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 2048, this.hide_via);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt64(this.random_id);
-            outputSerializedData.writeInt64(this.query_id);
-            outputSerializedData.writeString(this.id);
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-            if (TLObject.hasFlag(this.flags, 8192)) {
-                this.send_as.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 131072)) {
-                this.quick_reply_shortcut.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_sendMedia extends TLObject {
-        public static final int constructor = 1471117002;
-        public long allow_paid_stars;
-        public boolean background;
-        public boolean clear_draft;
-        public long effect;
-        public ArrayList<MessageEntity> entities = new ArrayList<>();
-        public long ephemeralReceiverBotId;
-        public int flags;
-        public boolean invert_media;
-        public InputMedia media;
-        public String message;
-        public boolean noforwards;
-        public InputPeer peer;
-        public InputQuickReplyShortcut quick_reply_shortcut;
-        public long random_id;
-        public ReplyMarkup reply_markup;
-        public InputReplyTo reply_to;
-        public int schedule_date;
-        public int schedule_repeat_period;
-        public InputPeer send_as;
-        public boolean silent;
-        public SuggestedPost suggested_post;
-        public boolean transcribed;
-        public ArrayList<TL_transcriptionTimestamp> transcription_timestamps;
-        public boolean update_stickersets_order;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            if (this.ephemeralReceiverBotId != 0) {
-                this.peer = new TL_inputPeerEmpty();
-            }
-            outputSerializedData.writeInt32(1471117002);
-            int flag = TLObject.setFlag(this.flags, 32, this.silent);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 64, this.background);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 16384, this.noforwards);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 32768, this.update_stickersets_order);
-            this.flags = flag5;
-            int flag6 = TLObject.setFlag(flag5, 65536, this.invert_media);
-            this.flags = flag6;
-            boolean z2 = false;
-            if (this.suggested_post != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag7 = TLObject.setFlag(flag6, 4194304, z);
-            this.flags = flag7;
-            int flag8 = TLObject.setFlag(flag7, 33554432, this.transcribed);
-            this.flags = flag8;
-            if (this.transcription_timestamps != null) {
-                z2 = true;
-            }
-            int flag9 = TLObject.setFlag(flag8, 67108864, z2);
-            this.flags = flag9;
-            outputSerializedData.writeInt32(flag9);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            this.media.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.message);
-            if (TLObject.hasFlag(this.flags, 67108864)) {
-                Vector.serialize(outputSerializedData, this.transcription_timestamps);
-            }
-            outputSerializedData.writeInt64(this.random_id);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-            if (TLObject.hasFlag(this.flags, 16777216)) {
-                outputSerializedData.writeInt32(this.schedule_repeat_period);
-            }
-            if (TLObject.hasFlag(this.flags, 8192)) {
-                this.send_as.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 131072)) {
-                this.quick_reply_shortcut.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 262144)) {
-                outputSerializedData.writeInt64(this.effect);
-            }
-            if (TLObject.hasFlag(this.flags, 2097152)) {
-                outputSerializedData.writeInt64(this.allow_paid_stars);
-            }
-            if (TLObject.hasFlag(this.flags, 4194304)) {
-                this.suggested_post.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_sendMessage extends TLObject {
-        public static final int constructor = -17526942;
-        public boolean allow_paid_floodskip;
-        public long allow_paid_stars;
-        public boolean background;
-        public boolean clear_draft;
-        public long effect;
-        public ArrayList<MessageEntity> entities = new ArrayList<>();
-        public long ephemeralReceiverBotId;
-        public int flags;
-        public boolean invert_media;
-        public String message;
-        public boolean no_webpage;
-        public boolean noforwards;
-        public InputPeer peer;
-        public InputQuickReplyShortcut quick_reply_shortcut;
-        public long random_id;
-        public ReplyMarkup reply_markup;
-        public InputReplyTo reply_to;
-        public TL_iv.TL_inputRichMessage rich_message;
-        public int schedule_date;
-        public int schedule_repeat_period;
-        public InputPeer send_as;
-        public boolean silent;
-        public SuggestedPost suggested_post;
-        public boolean update_stickersets_order;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            if (this.ephemeralReceiverBotId != 0) {
-                this.peer = new TL_inputPeerEmpty();
-            }
-            outputSerializedData.writeInt32(-17526942);
-            int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 32, this.silent);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 64, this.background);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 128, this.clear_draft);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 16384, this.noforwards);
-            this.flags = flag5;
-            int flag6 = TLObject.setFlag(flag5, 32768, this.update_stickersets_order);
-            this.flags = flag6;
-            int flag7 = TLObject.setFlag(flag6, 65536, this.invert_media);
-            this.flags = flag7;
-            int flag8 = TLObject.setFlag(flag7, 524288, this.allow_paid_floodskip);
-            this.flags = flag8;
-            boolean z2 = false;
-            if (this.suggested_post != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag9 = TLObject.setFlag(flag8, 4194304, z);
-            this.flags = flag9;
-            if (this.rich_message != null) {
-                z2 = true;
-            }
-            int flag10 = TLObject.setFlag(flag9, 8388608, z2);
-            this.flags = flag10;
-            outputSerializedData.writeInt32(flag10);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.message);
-            outputSerializedData.writeInt64(this.random_id);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-            if (TLObject.hasFlag(this.flags, 16777216)) {
-                outputSerializedData.writeInt32(this.schedule_repeat_period);
-            }
-            if (TLObject.hasFlag(this.flags, 8192)) {
-                this.send_as.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 131072)) {
-                this.quick_reply_shortcut.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 262144)) {
-                outputSerializedData.writeInt64(this.effect);
-            }
-            if (TLObject.hasFlag(this.flags, 2097152)) {
-                outputSerializedData.writeInt64(this.allow_paid_stars);
-            }
-            if (TLObject.hasFlag(this.flags, 4194304)) {
-                this.suggested_post.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 8388608)) {
-                this.rich_message.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_sendMultiMedia extends TLObject {
-        public static final int constructor = 469278068;
-        public long allow_paid_stars;
-        public boolean background;
-        public boolean clear_draft;
-        public long effect;
-        public int flags;
-        public boolean invert_media;
-        public ArrayList<TL_inputSingleMedia> multi_media = new ArrayList<>();
-        public boolean noforwards;
-        public InputPeer peer;
-        public InputQuickReplyShortcut quick_reply_shortcut;
-        public InputReplyTo reply_to;
-        public int schedule_date;
-        public InputPeer send_as;
-        public boolean silent;
-        public boolean update_stickersets_order;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(469278068);
-            int flag = TLObject.setFlag(this.flags, 32, this.silent);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 64, this.background);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 16384, this.noforwards);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 32768, this.update_stickersets_order);
-            this.flags = flag5;
-            int flag6 = TLObject.setFlag(flag5, 65536, this.invert_media);
-            this.flags = flag6;
-            outputSerializedData.writeInt32(flag6);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            Vector.serialize(outputSerializedData, this.multi_media);
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-            if (TLObject.hasFlag(this.flags, 8192)) {
-                this.send_as.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 131072)) {
-                this.quick_reply_shortcut.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 262144)) {
-                outputSerializedData.writeInt64(this.effect);
-            }
-            if (TLObject.hasFlag(this.flags, 2097152)) {
-                outputSerializedData.writeInt64(this.allow_paid_stars);
-            }
-        }
-    }
-
-    public static class TL_messages_sendMultiMedia_layer199 extends TL_messages_sendMultiMedia {
-        public static final int constructor = 934757205;
-        public boolean background;
-        public boolean clear_draft;
-        public long effect;
-        public int flags;
-        public boolean invert_media;
-        public ArrayList<TL_inputSingleMedia> multi_media = new ArrayList<>();
-        public boolean noforwards;
-        public InputPeer peer;
-        public InputQuickReplyShortcut quick_reply_shortcut;
-        public InputReplyTo reply_to;
-        public int schedule_date;
-        public InputPeer send_as;
-        public boolean silent;
-        public boolean update_stickersets_order;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(934757205);
-            int flag = TLObject.setFlag(this.flags, 32, this.silent);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 64, this.background);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 16384, this.noforwards);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 32768, this.update_stickersets_order);
-            this.flags = flag5;
-            int flag6 = TLObject.setFlag(flag5, 65536, this.invert_media);
-            this.flags = flag6;
-            outputSerializedData.writeInt32(flag6);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.reply_to.serializeToStream(outputSerializedData);
-            }
-            Vector.serialize(outputSerializedData, this.multi_media);
-            if (TLObject.hasFlag(this.flags, 1024)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-            if (TLObject.hasFlag(this.flags, 8192)) {
-                this.send_as.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 131072)) {
-                this.quick_reply_shortcut.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 262144)) {
-                outputSerializedData.writeInt64(this.effect);
-            }
-        }
-    }
-
-    public static class TL_messages_sendPaidReaction extends TLObject {
-        public static final int constructor = 1488702288;
-        public int count;
-        public int flags;
-        public int msg_id;
-        public InputPeer peer;
-        public TL_stars.PaidReactionPrivacy privacy;
-        public long random_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1488702288);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeInt32(this.count);
-            outputSerializedData.writeInt64(this.random_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.privacy.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_sendQuickReplyMessages extends TLObject {
-        public static final int constructor = 1819610593;
-        public InputPeer peer;
-        public int shortcut_id;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public ArrayList<Long> random_id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1819610593);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.shortcut_id);
-            Vector.serializeInt(outputSerializedData, this.id);
-            Vector.serializeLong(outputSerializedData, this.random_id);
-        }
-    }
-
-    public static class TL_messages_sendReaction extends TLObject {
-        public static final int constructor = -754091820;
-        public boolean add_to_recent;
-        public boolean big;
-        public int flags;
-        public int msg_id;
-        public InputPeer peer;
-        public ArrayList<Reaction> reaction = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-754091820);
-            int flag = TLObject.setFlag(this.flags, 2, this.big);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 4, this.add_to_recent);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                Vector.serialize(outputSerializedData, this.reaction);
-            }
-        }
-    }
-
-    public static class TL_messages_sendScheduledMessages extends TLObject {
-        public static final int constructor = -1120369398;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1120369398);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_messages_sendScreenshotNotification extends TLObject {
-        public static final int constructor = -1589618665;
-        public InputPeer peer;
-        public long random_id;
-        public InputReplyTo reply_to;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1589618665);
-            this.peer.serializeToStream(outputSerializedData);
-            this.reply_to.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.random_id);
-        }
-    }
-
-    public static class TL_messages_sendVote extends TLObject {
-        public static final int constructor = 283795844;
-        public int msg_id;
-        public ArrayList<byte[]> options = new ArrayList<>();
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(283795844);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            Vector.serializeByteArray(outputSerializedData, this.options);
-        }
-    }
-
-    public static class TL_messages_sendWebViewData extends TLObject {
-        public static final int constructor = -603831608;
-        public InputUser bot;
-        public String button_text;
-        public String data;
-        public long random_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-603831608);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.random_id);
-            outputSerializedData.writeString(this.button_text);
-            outputSerializedData.writeString(this.data);
-        }
-    }
-
-    public static class TL_messages_sendWebViewResultMessage extends TLObject {
-        public static final int constructor = -573615893;
-        public long query_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_webViewMessageSent.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-573615893);
-            outputSerializedData.writeInt64(this.query_id);
         }
     }
 
@@ -54629,243 +48149,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_setBotCallbackAnswer extends TLObject {
-        public static final int constructor = -712043766;
-        public boolean alert;
-        public int cache_time;
-        public int flags;
-        public String message;
-        public long query_id;
-        public String url;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-712043766);
-            int flag = TLObject.setFlag(this.flags, 2, this.alert);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.query_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.message);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.url);
-            }
-            outputSerializedData.writeInt32(this.cache_time);
-        }
-    }
-
-    public static class TL_messages_setChatAvailableReactions extends TLObject {
-        public static final int constructor = -2041895551;
-        public ChatReactions available_reactions;
-        public int flags;
-        public boolean paid_enabled;
-        public InputPeer peer;
-        public int reactions_limit;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2041895551);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            this.available_reactions.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.reactions_limit);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeBool(this.paid_enabled);
-            }
-        }
-    }
-
-    public static class TL_messages_setChatWallPaper extends TLObject {
-        public static final int constructor = -1879389471;
-        public int flags;
-        public boolean for_both;
-        public int id;
-        public InputPeer peer;
-        public boolean revert;
-        public WallPaperSettings settings;
-        public InputWallPaper wallpaper;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1879389471);
-            int flag = TLObject.setFlag(this.flags, 8, this.for_both);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 16, this.revert);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.wallpaper.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.settings.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.id);
-            }
-        }
-    }
-
-    public static class TL_messages_setDefaultHistoryTTL extends TLObject {
-        public static final int constructor = -1632299963;
-        public int period;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1632299963);
-            outputSerializedData.writeInt32(this.period);
-        }
-    }
-
-    public static class TL_messages_setDefaultReaction extends TLObject {
-        public static final int constructor = 1330094102;
-        public Reaction reaction;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1330094102);
-            this.reaction.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_setEncryptedTyping extends TLObject {
-        public static final int constructor = 2031374829;
-        public TL_inputEncryptedChat peer;
-        public boolean typing;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2031374829);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.typing);
-        }
-    }
-
-    public static class TL_messages_setGameScore extends TLObject {
-        public static final int constructor = -1896289088;
-        public boolean edit_message;
-        public int flags;
-        public boolean force;
-        public int id;
-        public InputPeer peer;
-        public int score;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1896289088);
-            int flag = TLObject.setFlag(this.flags, 1, this.edit_message);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.force);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.score);
-        }
-    }
-
-    public static class TL_messages_setHistoryTTL extends TLObject {
-        public static final int constructor = -1207017500;
-        public InputPeer peer;
-        public int period;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1207017500);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.period);
-        }
-    }
-
-    public static class TL_messages_setInlineGameScore extends TLObject {
-        public static final int constructor = 363700068;
-        public boolean edit_message;
-        public int flags;
-        public boolean force;
-        public TL_inputBotInlineMessageID id;
-        public int score;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(363700068);
-            int flag = TLObject.setFlag(this.flags, 1, this.edit_message);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.force);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.id.serializeToStream(outputSerializedData);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.score);
-        }
-    }
-
-    public static class TL_messages_setWebViewResult extends TLObject {
-        public static final int constructor = -467873507;
-        public long query_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-467873507);
-            outputSerializedData.writeInt64(this.query_id);
-        }
-    }
-
     public static class TL_messages_sponsoredMessages extends messages_SponsoredMessages {
         public static final int constructor = -1700475233;
 
@@ -54885,9 +48168,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.first_after_posts = inputSerializedData.readInt32(z);
             }
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 28), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 29), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -54937,9 +48220,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.between_delay = inputSerializedData.readInt32(z);
             }
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 28), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 29), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -54961,55 +48244,15 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_startBot extends TLObject {
-        public static final int constructor = -421563528;
-        public InputUser bot;
-        public InputPeer peer;
-        public long random_id;
-        public String start_param;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-421563528);
-            this.bot.serializeToStream(outputSerializedData);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.random_id);
-            outputSerializedData.writeString(this.start_param);
-        }
-    }
-
-    public static class TL_messages_startHistoryImport extends TLObject {
-        public static final int constructor = -1271008444;
-        public long import_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1271008444);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.import_id);
-        }
-    }
-
     public static class TL_messages_stickerSet extends messages_StickerSet {
         public static final int constructor = 1846886166;
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.set = StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.packs = Vector.deserialize(inputSerializedData, new rzb((byte) 11), z);
-            this.keywords = Vector.deserialize(inputSerializedData, new rzb((byte) 29), z);
-            this.documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.packs = Vector.deserialize(inputSerializedData, new wtb((byte) 19), z);
+            this.keywords = Vector.deserialize(inputSerializedData, new xtb((byte) 0), z);
+            this.documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -55027,7 +48270,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.sets = Vector.deserialize(inputSerializedData, new pzb((byte) 28), z);
+            this.sets = Vector.deserialize(inputSerializedData, new wtb((byte) 6), z);
         }
 
         @Override
@@ -55052,8 +48295,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.set = StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.packs = Vector.deserialize(inputSerializedData, new rzb((byte) 11), z);
-            this.documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.packs = Vector.deserialize(inputSerializedData, new wtb((byte) 19), z);
+            this.documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -55073,7 +48316,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.stickers = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.stickers = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -55093,234 +48336,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_toggleBotInAttachMenu extends TLObject {
-        public static final int constructor = 1777704297;
-        public InputUser bot;
-        public boolean enabled;
-        public int flags;
-        public boolean write_allowed;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1777704297);
-            int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
-    public static class TL_messages_toggleDialogFilterTags extends TLObject {
-        public static final int constructor = -47326647;
-        public boolean enabled;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-47326647);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
-    public static class TL_messages_toggleDialogPin extends TLObject {
-        public static final int constructor = -1489903017;
-        public int flags;
-        public InputDialogPeer peer;
-        public boolean pinned;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1489903017);
-            int flag = TLObject.setFlag(this.flags, 1, this.pinned);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_togglePaidReactionPrivacy extends TLObject {
-        public static final int constructor = 1129874869;
-        public int msg_id;
-        public InputPeer peer;
-        public TL_stars.PaidReactionPrivacy privacy;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1129874869);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            this.privacy.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_togglePeerTranslations extends TLObject {
-        public static final int constructor = -461589127;
-        public boolean disabled;
-        public int flags;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-461589127);
-            int flag = TLObject.setFlag(this.flags, 1, this.disabled);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_toggleSavedDialogPin extends TLObject {
-        public static final int constructor = -1400783906;
-        public int flags;
-        public InputDialogPeer peer;
-        public boolean pinned;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1400783906);
-            int flag = TLObject.setFlag(this.flags, 1, this.pinned);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_toggleStickerSets extends TLObject {
-        public static final int constructor = -1257951254;
-        public boolean archive;
-        public int flags;
-        public ArrayList<InputStickerSet> stickersets = new ArrayList<>();
-        public boolean unarchive;
-        public boolean uninstall;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1257951254);
-            int flag = TLObject.setFlag(this.flags, 1, this.uninstall);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.archive);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.unarchive);
-            this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            Vector.serialize(outputSerializedData, this.stickersets);
-        }
-    }
-
-    public static class TL_messages_toggleSuggestedPostApproval extends TLObject {
-        public static final int constructor = -2130229924;
-        public int flags;
-        public int msg_id;
-        public InputPeer peer;
-        public boolean reject;
-        public String reject_comment;
-        public int schedule_date;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-2130229924);
-            int flag = TLObject.setFlag(this.flags, 2, this.reject);
-            this.flags = flag;
-            if (this.reject_comment != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 4, z);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.reject_comment);
-            }
-        }
-    }
-
-    public static class TL_messages_toggleTodoCompleted extends TLObject {
-        public static final int constructor = -740282076;
-        public ArrayList<Integer> completed = new ArrayList<>();
-        public ArrayList<Integer> incompleted = new ArrayList<>();
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-740282076);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            Vector.serializeInt(outputSerializedData, this.completed);
-            Vector.serializeInt(outputSerializedData, this.incompleted);
-        }
-    }
-
-    public static class TL_messages_transcribeAudio extends TLObject {
-        public static final int constructor = 647928393;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_transcribedAudio.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(647928393);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
     public static class TL_messages_transcribedAudio extends TLObject {
         public static final int constructor = 523819625;
         public int flags;
@@ -55332,17 +48347,13 @@ public class TLRPC {
         public int trial_remains_until_date;
 
         public static TL_messages_transcribedAudio TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TLObject tL_messages_transcribedAudio_layer237;
-            if (i != -809903785) {
-                if (i != 523819625) {
-                    tL_messages_transcribedAudio_layer237 = null;
-                } else {
-                    tL_messages_transcribedAudio_layer237 = new TL_messages_transcribedAudio();
-                }
+            TL_messages_transcribedAudio tL_messages_transcribedAudio;
+            if (523819625 != i) {
+                tL_messages_transcribedAudio = null;
             } else {
-                tL_messages_transcribedAudio_layer237 = new TL_messages_transcribedAudio_layer237();
+                tL_messages_transcribedAudio = new TL_messages_transcribedAudio();
             }
-            return (TL_messages_transcribedAudio) TLObject.TLdeserialize(TL_messages_transcribedAudio.class, tL_messages_transcribedAudio_layer237, inputSerializedData, i, z);
+            return (TL_messages_transcribedAudio) TLObject.TLdeserialize(TL_messages_transcribedAudio.class, tL_messages_transcribedAudio, inputSerializedData, i, z);
         }
 
         @Override
@@ -55357,7 +48368,7 @@ public class TLRPC {
                 this.trial_remains_until_date = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.timestamps = Vector.deserialize(inputSerializedData, new gzb((byte) 6), z);
+                this.timestamps = Vector.deserialize(inputSerializedData, new stb((byte) 17), z);
             }
         }
 
@@ -55385,37 +48396,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_transcribedAudio_layer237 extends TL_messages_transcribedAudio {
-        public static final int constructor = -809903785;
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.pending = TLObject.hasFlag(readInt32, 1);
-            this.transcription_id = inputSerializedData.readInt64(z);
-            this.text = inputSerializedData.readString(z);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.trial_remains_num = inputSerializedData.readInt32(z);
-                this.trial_remains_until_date = inputSerializedData.readInt32(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-809903785);
-            int flag = TLObject.setFlag(this.flags, 1, this.pending);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.transcription_id);
-            outputSerializedData.writeString(this.text);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.trial_remains_num);
-                outputSerializedData.writeInt32(this.trial_remains_until_date);
-            }
-        }
-    }
-
     public static class TL_messages_translateResult extends TLObject {
         public static final int constructor = 870003448;
         public ArrayList<TL_textWithEntities> result = new ArrayList<>();
@@ -55432,7 +48412,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.result = Vector.deserialize(inputSerializedData, new szb((byte) 0), z);
+            this.result = Vector.deserialize(inputSerializedData, new xtb((byte) 1), z);
         }
 
         @Override
@@ -55458,192 +48438,13 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.result = Vector.deserialize(inputSerializedData, new szb((byte) 1), z);
+            this.result = Vector.deserialize(inputSerializedData, new xtb((byte) 2), z);
         }
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(1107532175);
             Vector.serialize(outputSerializedData, this.result);
-        }
-    }
-
-    public static class TL_messages_uninstallStickerSet extends TLObject {
-        public static final int constructor = -110209570;
-        public InputStickerSet stickerset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-110209570);
-            this.stickerset.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_updateDialogFilter extends TLObject {
-        public static final int constructor = 450142282;
-        public TL_dialogFilter filter;
-        public int flags;
-        public int id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(450142282);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeInt32(this.id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.filter.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_messages_updateDialogFiltersOrder extends TLObject {
-        public static final int constructor = -983318044;
-        public ArrayList<Integer> order = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-983318044);
-            Vector.serializeInt(outputSerializedData, this.order);
-        }
-    }
-
-    public static class TL_messages_updatePinnedMessage extends TLObject {
-        public static final int constructor = -760547348;
-        public int flags;
-        public int id;
-        public InputPeer peer;
-        public boolean pm_oneside;
-        public boolean silent;
-        public boolean unpin;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-760547348);
-            int flag = TLObject.setFlag(this.flags, 1, this.silent);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.unpin);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.pm_oneside);
-            this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-        }
-    }
-
-    public static class TL_messages_updateSavedReactionTag extends TLObject {
-        public static final int constructor = 1613331948;
-        public int flags;
-        public Reaction reaction;
-        public String title;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1613331948);
-            outputSerializedData.writeInt32(this.flags);
-            this.reaction.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.title);
-            }
-        }
-    }
-
-    public static class TL_messages_uploadEncryptedFile extends TLObject {
-        public static final int constructor = 1347929239;
-        public InputEncryptedFile file;
-        public TL_inputEncryptedChat peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return EncryptedFile.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1347929239);
-            this.peer.serializeToStream(outputSerializedData);
-            this.file.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_uploadImportedMedia extends TLObject {
-        public static final int constructor = 713433234;
-        public String file_name;
-        public long import_id;
-        public InputMedia media;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return MessageMedia.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(713433234);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.import_id);
-            outputSerializedData.writeString(this.file_name);
-            this.media.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_uploadMedia extends TLObject {
-        public static final int constructor = 1369162417;
-        public InputMedia media;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return MessageMedia.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1369162417);
-            this.peer.serializeToStream(outputSerializedData);
-            this.media.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_messages_viewSponsoredMessage extends TLObject {
-        public static final int constructor = 647902787;
-        public byte[] random_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(647902787);
-            outputSerializedData.writeByteArray(this.random_id);
         }
     }
 
@@ -55670,9 +48471,9 @@ public class TLRPC {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.count = inputSerializedData.readInt32(z);
-            this.votes = Vector.deserialize(inputSerializedData, new szb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.votes = Vector.deserialize(inputSerializedData, new xtb((byte) 3), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
@@ -55711,8 +48512,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.webpage = WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -55742,7 +48543,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.result = BotInlineResult.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -56260,40 +49061,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_payments_applyGiftCode extends TLObject {
-        public static final int constructor = -152934316;
-        public String slug;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-152934316);
-            outputSerializedData.writeString(this.slug);
-        }
-    }
-
-    public static class TL_payments_assignPlayMarketTransaction extends TLObject {
-        public static final int constructor = -537046829;
-        public InputStorePaymentPurpose purpose;
-        public TL_dataJSON receipt;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-537046829);
-            this.receipt.serializeToStream(outputSerializedData);
-            this.purpose.serializeToStream(outputSerializedData);
-        }
-    }
-
     public static class TL_payments_bankCardData extends TLObject {
         public static final int constructor = 1042605427;
         public ArrayList<TL_bankCardOpenUrl> open_urls = new ArrayList<>();
@@ -56312,7 +49079,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.title = inputSerializedData.readString(z);
-            this.open_urls = Vector.deserialize(inputSerializedData, new szb((byte) 3), z);
+            this.open_urls = Vector.deserialize(inputSerializedData, new xtb((byte) 4), z);
         }
 
         @Override
@@ -56320,38 +49087,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(1042605427);
             outputSerializedData.writeString(this.title);
             Vector.serialize(outputSerializedData, this.open_urls);
-        }
-    }
-
-    public static class TL_payments_canPurchaseStore extends TLObject {
-        public static final int constructor = 1339842215;
-        public InputStorePaymentPurpose purpose;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1339842215);
-            this.purpose.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_payments_checkGiftCode extends TLObject {
-        public static final int constructor = -1907247935;
-        public String slug;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_payments_checkedGiftCode.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1907247935);
-            outputSerializedData.writeString(this.slug);
         }
     }
 
@@ -56402,8 +49137,8 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.used_date = inputSerializedData.readInt32(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -56438,44 +49173,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_payments_clearSavedInfo extends TLObject {
-        public static final int constructor = -667062079;
-        public boolean credentials;
-        public int flags;
-        public boolean info;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-667062079);
-            int flag = TLObject.setFlag(this.flags, 1, this.credentials);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.info);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-        }
-    }
-
-    public static class TL_payments_exportInvoice extends TLObject {
-        public static final int constructor = 261206117;
-        public InputMedia invoice_media;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_payments_exportedInvoice.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(261206117);
-            this.invoice_media.serializeToStream(outputSerializedData);
-        }
-    }
-
     public static class TL_payments_exportedInvoice extends TLObject {
         public static final int constructor = -1362048039;
         public String url;
@@ -56499,159 +49196,6 @@ public class TLRPC {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(-1362048039);
             outputSerializedData.writeString(this.url);
-        }
-    }
-
-    public static class TL_payments_getBankCardData extends TLObject {
-        public static final int constructor = 779736953;
-        public String number;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_payments_bankCardData.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(779736953);
-            outputSerializedData.writeString(this.number);
-        }
-    }
-
-    public static class TL_payments_getGiveawayInfo extends TLObject {
-        public static final int constructor = -198994907;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return payments_GiveawayInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-198994907);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
-    public static class TL_payments_getPaymentReceipt extends TLObject {
-        public static final int constructor = 611897804;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return PaymentReceipt.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(611897804);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
-    public static class TL_payments_getPremiumGiftCodeOptions extends TLObject {
-        public static final int constructor = 660060756;
-        public InputPeer boost_peer;
-        public int flags;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new szb((byte) 4));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(660060756);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.boost_peer.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_payments_getSavedInfo extends TLObject {
-        public static final int constructor = 578650699;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_payments_savedInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(578650699);
-        }
-    }
-
-    public static class TL_payments_getStarsRevenueAdsAccountUrl extends TLObject {
-        public static final int constructor = -774377531;
-        public InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_payments_starsRevenueAdsAccountUrl.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-774377531);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_payments_getStarsRevenueStats extends TLObject {
-        public static final int constructor = -652215594;
-        public boolean dark;
-        public int flags;
-        public InputPeer peer;
-        public boolean ton;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_payments_starsRevenueStats.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-652215594);
-            int flag = TLObject.setFlag(this.flags, 1, this.dark);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.ton);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_payments_getStarsRevenueWithdrawalUrl extends TLObject {
-        public static final int constructor = 607378578;
-        public long amount;
-        public int flags;
-        public InputCheckPasswordSRP password;
-        public InputPeer peer;
-        public boolean ton;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_payments_starsRevenueWithdrawalUrl.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(607378578);
-            int flag = TLObject.setFlag(this.flags, 1, this.ton);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt64(this.amount);
-            }
-            this.password.serializeToStream(outputSerializedData);
         }
     }
 
@@ -56795,26 +49339,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_payments_launchPrepaidGiveaway extends TLObject {
-        public static final int constructor = 1609928480;
-        public long giveaway_id;
-        public InputPeer peer;
-        public InputStorePaymentPurpose purpose;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1609928480);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.giveaway_id);
-            this.purpose.serializeToStream(outputSerializedData);
-        }
-    }
-
     public static class TL_payments_paymentForm extends PaymentForm {
         public static final int constructor = -1610250415;
 
@@ -56841,15 +49365,15 @@ public class TLRPC {
                 this.native_params = TL_dataJSON.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.additional_methods = Vector.deserialize(inputSerializedData, new szb((byte) 5), z);
+                this.additional_methods = Vector.deserialize(inputSerializedData, new xtb((byte) 5), z);
             }
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.saved_info = TL_paymentRequestedInfo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.saved_credentials = Vector.deserialize(inputSerializedData, new szb((byte) 6), z);
+                this.saved_credentials = Vector.deserialize(inputSerializedData, new xtb((byte) 6), z);
             }
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -56920,7 +49444,7 @@ public class TLRPC {
                 this.photo = WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.invoice = TL_invoice.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -56970,7 +49494,7 @@ public class TLRPC {
             this.currency = inputSerializedData.readString(z);
             this.total_amount = inputSerializedData.readInt64(z);
             this.credentials_title = inputSerializedData.readString(z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -57019,7 +49543,7 @@ public class TLRPC {
             this.currency = inputSerializedData.readString(z);
             this.total_amount = inputSerializedData.readInt64(z);
             this.transaction_id = inputSerializedData.readString(z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -57073,26 +49597,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_payments_requestRecurringPayment extends TLObject {
-        public static final int constructor = 342791565;
-        public InputMedia invoice_media;
-        public String recurring_init_charge;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(342791565);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.recurring_init_charge);
-            this.invoice_media.serializeToStream(outputSerializedData);
-        }
-    }
-
     public static class TL_payments_savedInfo extends TLObject {
         public static final int constructor = -74456004;
         public int flags;
@@ -57127,40 +49631,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(flag);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.saved_info.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_payments_sendPaymentForm extends TLObject {
-        public static final int constructor = 755192367;
-        public InputPaymentCredentials credentials;
-        public int flags;
-        public long form_id;
-        public InputInvoice invoice;
-        public String requested_info_id;
-        public String shipping_option_id;
-        public long tip_amount;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return payments_PaymentResult.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(755192367);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeInt64(this.form_id);
-            this.invoice.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.requested_info_id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.shipping_option_id);
-            }
-            this.credentials.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeInt64(this.tip_amount);
             }
         }
     }
@@ -57269,29 +49739,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_payments_validateRequestedInfo extends TLObject {
-        public static final int constructor = -1228345045;
-        public int flags;
-        public TL_paymentRequestedInfo info;
-        public InputInvoice invoice;
-        public boolean save;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_payments_validatedRequestedInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1228345045);
-            int flag = TLObject.setFlag(this.flags, 1, this.save);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.invoice.serializeToStream(outputSerializedData);
-            this.info.serializeToStream(outputSerializedData);
-        }
-    }
-
     public static class TL_payments_validatedRequestedInfo extends TLObject {
         public static final int constructor = -784000893;
         public int flags;
@@ -57316,7 +49763,7 @@ public class TLRPC {
                 this.id = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.shipping_options = Vector.deserialize(inputSerializedData, new szb((byte) 7), z);
+                this.shipping_options = Vector.deserialize(inputSerializedData, new xtb((byte) 7), z);
             }
         }
 
@@ -57330,33 +49777,6 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 2)) {
                 Vector.serialize(outputSerializedData, this.shipping_options);
             }
-        }
-    }
-
-    public static class TL_payments_withdrawStarsRevenueToWallet extends TLObject {
-        public static final int constructor = 1461184265;
-        public long amount;
-        public int flags;
-        public InputPeer peer;
-        public byte[] tmp_password;
-        public boolean ton;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1461184265);
-            int flag = TLObject.setFlag(this.flags, 1, this.ton);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt64(this.amount);
-            }
-            outputSerializedData.writeByteArray(this.tmp_password);
         }
     }
 
@@ -58497,7 +50917,7 @@ public class TLRPC {
             this.bytes = readByteArray;
             this.h = 512;
             this.w = 512;
-            this.svgPath = pyb.b(pyb.a(readByteArray));
+            this.svgPath = usb.b(usb.a(readByteArray));
         }
 
         @Override
@@ -58556,7 +50976,7 @@ public class TLRPC {
             ArrayList<Integer> deserializeInt = Vector.deserializeInt(inputSerializedData, z);
             this.sizes = deserializeInt;
             if (!deserializeInt.isEmpty()) {
-                this.size = ((Integer) y40.g(1, this.sizes)).intValue();
+                this.size = ((Integer) o40.h(1, this.sizes)).intValue();
             }
         }
 
@@ -58582,7 +51002,7 @@ public class TLRPC {
             ArrayList<Integer> deserializeInt = Vector.deserializeInt(inputSerializedData, z);
             this.sizes = deserializeInt;
             if (!deserializeInt.isEmpty()) {
-                this.size = ((Integer) y40.g(1, this.sizes)).intValue();
+                this.size = ((Integer) o40.h(1, this.sizes)).intValue();
             }
         }
 
@@ -58651,7 +51071,7 @@ public class TLRPC {
             this.access_hash = inputSerializedData.readInt64(z);
             this.file_reference = inputSerializedData.readByteArray(z);
             this.date = inputSerializedData.readInt32(z);
-            this.sizes = Vector.deserialize(inputSerializedData, new pzb((byte) 0), z);
+            this.sizes = Vector.deserialize(inputSerializedData, new ttb((byte) 10), z);
             this.dc_id = inputSerializedData.readInt32(z);
         }
 
@@ -58678,7 +51098,7 @@ public class TLRPC {
             this.id = inputSerializedData.readInt64(z);
             this.access_hash = inputSerializedData.readInt64(z);
             this.date = inputSerializedData.readInt32(z);
-            this.sizes = Vector.deserialize(inputSerializedData, new pzb((byte) 0), z);
+            this.sizes = Vector.deserialize(inputSerializedData, new ttb((byte) 10), z);
         }
 
         @Override
@@ -58702,7 +51122,7 @@ public class TLRPC {
             this.id = inputSerializedData.readInt64(z);
             this.access_hash = inputSerializedData.readInt64(z);
             this.date = inputSerializedData.readInt32(z);
-            this.sizes = Vector.deserialize(inputSerializedData, new pzb((byte) 0), z);
+            this.sizes = Vector.deserialize(inputSerializedData, new ttb((byte) 10), z);
         }
 
         @Override
@@ -58730,7 +51150,7 @@ public class TLRPC {
             this.access_hash = inputSerializedData.readInt64(z);
             this.file_reference = inputSerializedData.readByteArray(z);
             this.date = inputSerializedData.readInt32(z);
-            this.sizes = Vector.deserialize(inputSerializedData, new pzb((byte) 0), z);
+            this.sizes = Vector.deserialize(inputSerializedData, new ttb((byte) 10), z);
         }
 
         @Override
@@ -58758,7 +51178,7 @@ public class TLRPC {
             this.date = inputSerializedData.readInt32(z);
             this.caption = inputSerializedData.readString(z);
             this.geo = GeoPoint.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.sizes = Vector.deserialize(inputSerializedData, new pzb((byte) 0), z);
+            this.sizes = Vector.deserialize(inputSerializedData, new ttb((byte) 10), z);
         }
 
         @Override
@@ -58784,7 +51204,7 @@ public class TLRPC {
             this.user_id = inputSerializedData.readInt32(z);
             this.date = inputSerializedData.readInt32(z);
             this.geo = GeoPoint.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.sizes = Vector.deserialize(inputSerializedData, new pzb((byte) 0), z);
+            this.sizes = Vector.deserialize(inputSerializedData, new ttb((byte) 10), z);
         }
 
         @Override
@@ -58796,44 +51216,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(this.date);
             this.geo.serializeToStream(outputSerializedData);
             Vector.serialize(outputSerializedData, this.sizes);
-        }
-    }
-
-    public static class TL_photos_deletePhotos extends TLObject {
-        public static final int constructor = -2016444625;
-        public ArrayList<InputPhoto> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserializeLong(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2016444625);
-            Vector.serialize(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_photos_getUserPhotos extends TLObject {
-        public static final int constructor = -1848823128;
-        public int limit;
-        public long max_id;
-        public int offset;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return photos_Photos.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1848823128);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset);
-            outputSerializedData.writeInt64(this.max_id);
-            outputSerializedData.writeInt32(this.limit);
         }
     }
 
@@ -58855,7 +51237,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.photo = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -58871,8 +51253,8 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.photos = Vector.deserialize(inputSerializedData, new szb((byte) 8), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.photos = Vector.deserialize(inputSerializedData, new xtb((byte) 8), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -58889,8 +51271,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.photos = Vector.deserialize(inputSerializedData, new szb((byte) 8), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.photos = Vector.deserialize(inputSerializedData, new xtb((byte) 8), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -58899,110 +51281,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(this.count);
             Vector.serialize(outputSerializedData, this.photos);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_photos_updateProfilePhoto extends TLObject {
-        public static final int constructor = 166207545;
-        public InputUser bot;
-        public boolean fallback;
-        public int flags;
-        public InputPhoto id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_photos_photo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(166207545);
-            int flag = TLObject.setFlag(this.flags, 1, this.fallback);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.bot.serializeToStream(outputSerializedData);
-            }
-            this.id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_photos_uploadContactProfilePhoto extends TLObject {
-        public static final int constructor = -515093903;
-        public InputFile file;
-        public int flags;
-        public boolean save;
-        public boolean suggest;
-        public InputUser user_id;
-        public InputFile video;
-        public VideoSize video_emoji_markup;
-        public double video_start_ts;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_photos_photo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-515093903);
-            int flag = TLObject.setFlag(this.flags, 8, this.suggest);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 16, this.save);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.user_id.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.file.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.video.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeDouble(this.video_start_ts);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.video_emoji_markup.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class TL_photos_uploadProfilePhoto extends TLObject {
-        public static final int constructor = 59286453;
-        public InputUser bot;
-        public boolean fallback;
-        public InputFile file;
-        public int flags;
-        public InputFile video;
-        public VideoSize video_emoji_markup;
-        public double video_start_ts;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_photos_photo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(59286453);
-            int flag = TLObject.setFlag(this.flags, 8, this.fallback);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.bot.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.file.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.video.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeDouble(this.video_start_ts);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.video_emoji_markup.serializeToStream(outputSerializedData);
-            }
         }
     }
 
@@ -59025,7 +51303,7 @@ public class TLRPC {
             this.subscribers_only = TLObject.hasFlag(this.flags, 2048);
             this.quiz = TLObject.hasFlag(this.flags, 8);
             this.question = TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.answers = Vector.deserialize(inputSerializedData, new nhc((byte) 6), z);
+            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_period = inputSerializedData.readInt32(z);
             }
@@ -59138,7 +51416,7 @@ public class TLRPC {
             this.option = inputSerializedData.readByteArray(z);
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.voters = inputSerializedData.readInt32(z);
-                this.recent_voters = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
+                this.recent_voters = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
             }
         }
 
@@ -59238,19 +51516,19 @@ public class TLRPC {
             this.has_unread_votes = TLObject.hasFlag(this.flags, 64);
             this.can_view_stats = TLObject.hasFlag(this.flags, 128);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.results = Vector.deserialize(inputSerializedData, new szb((byte) 9), z);
+                this.results = Vector.deserialize(inputSerializedData, new xtb((byte) 9), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.total_voters = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.recent_voters = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
+                this.recent_voters = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.solution = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.solution_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.solution_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.solution_media = MessageMedia.TLdeserialize(inputSerializedData, z);
@@ -59303,7 +51581,7 @@ public class TLRPC {
             this.flags = readInt32;
             this.min = TLObject.hasFlag(readInt32, 1);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.results = Vector.deserialize(inputSerializedData, new szb((byte) 9), z);
+                this.results = Vector.deserialize(inputSerializedData, new xtb((byte) 9), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.total_voters = inputSerializedData.readInt32(z);
@@ -59334,7 +51612,7 @@ public class TLRPC {
             this.flags = readInt32;
             this.min = TLObject.hasFlag(readInt32, 1);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.results = Vector.deserialize(inputSerializedData, new szb((byte) 9), z);
+                this.results = Vector.deserialize(inputSerializedData, new xtb((byte) 9), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.total_voters = inputSerializedData.readInt32(z);
@@ -59371,7 +51649,7 @@ public class TLRPC {
             this.flags = readInt32;
             this.min = TLObject.hasFlag(readInt32, 1);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.results = Vector.deserialize(inputSerializedData, new szb((byte) 9), z);
+                this.results = Vector.deserialize(inputSerializedData, new xtb((byte) 9), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.total_voters = inputSerializedData.readInt32(z);
@@ -59381,7 +51659,7 @@ public class TLRPC {
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.solution = inputSerializedData.readString(z);
-                this.solution_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.solution_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -59416,7 +51694,7 @@ public class TLRPC {
             this.flags = readInt32;
             this.min = TLObject.hasFlag(readInt32, 1);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.results = Vector.deserialize(inputSerializedData, new szb((byte) 9), z);
+                this.results = Vector.deserialize(inputSerializedData, new xtb((byte) 9), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.total_voters = inputSerializedData.readInt32(z);
@@ -59426,7 +51704,7 @@ public class TLRPC {
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.solution = inputSerializedData.readString(z);
-                this.solution_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.solution_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -59461,19 +51739,19 @@ public class TLRPC {
             this.flags = readInt32;
             this.min = TLObject.hasFlag(readInt32, 1);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.results = Vector.deserialize(inputSerializedData, new szb((byte) 9), z);
+                this.results = Vector.deserialize(inputSerializedData, new xtb((byte) 9), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.total_voters = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.recent_voters = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
+                this.recent_voters = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.solution = inputSerializedData.readString(z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.solution_entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.solution_entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
         }
 
@@ -59516,7 +51794,7 @@ public class TLRPC {
             TL_textWithEntities tL_textWithEntities = new TL_textWithEntities();
             this.question = tL_textWithEntities;
             tL_textWithEntities.text = inputSerializedData.readString(z);
-            this.answers = Vector.deserialize(inputSerializedData, new nhc((byte) 6), z);
+            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
         }
 
         @Override
@@ -59559,7 +51837,7 @@ public class TLRPC {
             TL_textWithEntities tL_textWithEntities = new TL_textWithEntities();
             this.question = tL_textWithEntities;
             tL_textWithEntities.text = inputSerializedData.readString(z);
-            this.answers = Vector.deserialize(inputSerializedData, new nhc((byte) 6), z);
+            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_period = inputSerializedData.readInt32(z);
             }
@@ -59616,7 +51894,7 @@ public class TLRPC {
             this.hide_results_until_close = TLObject.hasFlag(this.flags, 512);
             this.quiz = TLObject.hasFlag(this.flags, 8);
             this.question = TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.answers = Vector.deserialize(inputSerializedData, new nhc((byte) 6), z);
+            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_period = inputSerializedData.readInt32(z);
             }
@@ -59675,7 +51953,7 @@ public class TLRPC {
             this.creator = TLObject.hasFlag(this.flags, 1024);
             this.quiz = TLObject.hasFlag(this.flags, 8);
             this.question = TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.answers = Vector.deserialize(inputSerializedData, new nhc((byte) 6), z);
+            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_period = inputSerializedData.readInt32(z);
             }
@@ -59735,7 +52013,7 @@ public class TLRPC {
             TL_textWithEntities tL_textWithEntities = new TL_textWithEntities();
             this.question = tL_textWithEntities;
             tL_textWithEntities.text = inputSerializedData.readString(z);
-            this.answers = Vector.deserialize(inputSerializedData, new nhc((byte) 6), z);
+            this.answers = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.close_date = inputSerializedData.readInt32(z);
             }
@@ -60740,7 +53018,7 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.force_reply = TLObject.hasFlag(readInt32, 32);
-            this.rows = Vector.deserialize(inputSerializedData, new szb((byte) 10), z);
+            this.rows = Vector.deserialize(inputSerializedData, new xtb((byte) 10), z);
         }
 
         @Override
@@ -60758,7 +53036,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.rows = Vector.deserialize(inputSerializedData, new szb((byte) 10), z);
+            this.rows = Vector.deserialize(inputSerializedData, new xtb((byte) 10), z);
         }
 
         @Override
@@ -60776,7 +53054,7 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.force_reply = TLObject.hasFlag(readInt32, 32);
-            this.rows = Vector.deserialize(inputSerializedData, new szb((byte) 10), z);
+            this.rows = Vector.deserialize(inputSerializedData, new xtb((byte) 10), z);
         }
 
         @Override
@@ -60871,7 +53149,7 @@ public class TLRPC {
             this.selective = TLObject.hasFlag(this.flags, 4);
             this.is_persistent = TLObject.hasFlag(this.flags, 16);
             this.force_reply = TLObject.hasFlag(this.flags, 32);
-            this.rows = Vector.deserialize(inputSerializedData, new szb((byte) 11), z);
+            this.rows = Vector.deserialize(inputSerializedData, new xtb((byte) 11), z);
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.placeholder = inputSerializedData.readString(z);
             }
@@ -60908,7 +53186,7 @@ public class TLRPC {
             this.resize = TLObject.hasFlag(readInt32, 1);
             this.single_use = TLObject.hasFlag(this.flags, 2);
             this.selective = TLObject.hasFlag(this.flags, 4);
-            this.rows = Vector.deserialize(inputSerializedData, new szb((byte) 11), z);
+            this.rows = Vector.deserialize(inputSerializedData, new xtb((byte) 11), z);
         }
 
         @Override
@@ -60922,36 +53200,6 @@ public class TLRPC {
             this.flags = flag3;
             outputSerializedData.writeInt32(flag3);
             Vector.serialize(outputSerializedData, this.rows);
-        }
-    }
-
-    public static class TL_reportMessagesDelivery extends TLObject {
-        public static final int constructor = 1517122453;
-        public int flags;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public InputPeer peer;
-        public boolean push;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            int i;
-            outputSerializedData.writeInt32(1517122453);
-            boolean z = this.push;
-            int i2 = this.flags;
-            if (z) {
-                i = i2 | 1;
-            } else {
-                i = i2 & (-2);
-            }
-            this.flags = i;
-            outputSerializedData.writeInt32(i);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
         }
     }
 
@@ -60987,7 +53235,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.title = inputSerializedData.readString(z);
-            this.options = Vector.deserialize(inputSerializedData, new szb((byte) 12), z);
+            this.options = Vector.deserialize(inputSerializedData, new xtb((byte) 12), z);
         }
 
         @Override
@@ -61287,7 +53535,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -61665,7 +53913,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.types = Vector.deserialize(inputSerializedData, new szb((byte) 13), z);
+            this.types = Vector.deserialize(inputSerializedData, new xtb((byte) 13), z);
         }
 
         @Override
@@ -61747,10 +53995,10 @@ public class TLRPC {
                 this.selfie = SecureFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.translation = Vector.deserialize(inputSerializedData, new szb((byte) 14), z);
+                this.translation = Vector.deserialize(inputSerializedData, new xtb((byte) 14), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.files = Vector.deserialize(inputSerializedData, new szb((byte) 14), z);
+                this.files = Vector.deserialize(inputSerializedData, new xtb((byte) 14), z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
                 this.plain_data = SecurePlainData.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -62506,7 +54754,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt32(z);
-            this.backdrops = Vector.deserialize(inputSerializedData, new szb((byte) 15), z);
+            this.backdrops = Vector.deserialize(inputSerializedData, new xtb((byte) 15), z);
         }
 
         @Override
@@ -62549,7 +54797,7 @@ public class TLRPC {
                 this.backdrop_id = inputSerializedData.readInt32(z);
             }
             if ((this.flags & 2) != 0) {
-                this.emojis = Vector.deserialize(inputSerializedData, new gzb((byte) 17), z);
+                this.emojis = Vector.deserialize(inputSerializedData, new stb((byte) 28), z);
             }
         }
 
@@ -62602,7 +54850,7 @@ public class TLRPC {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.id = inputSerializedData.readString(z);
             this.title = inputSerializedData.readString(z);
-            this.prices = Vector.deserialize(inputSerializedData, new pzb((byte) 15), z);
+            this.prices = Vector.deserialize(inputSerializedData, new ttb((byte) 24), z);
         }
 
         @Override
@@ -62689,7 +54937,7 @@ public class TLRPC {
             this.title = inputSerializedData.readString(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 2)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.photo = Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -62983,7 +55231,7 @@ public class TLRPC {
             this.title = inputSerializedData.readString(z);
             this.short_name = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.thumbs = Vector.deserialize(inputSerializedData, new uva(this, (byte) 27), z);
+                this.thumbs = Vector.deserialize(inputSerializedData, new eea(this, (byte) 29), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.thumb_dc_id = inputSerializedData.readInt32(z);
@@ -63066,9 +55314,9 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.set = StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.packs = Vector.deserialize(inputSerializedData, new rzb((byte) 11), z);
-            this.keywords = Vector.deserialize(inputSerializedData, new rzb((byte) 29), z);
-            this.documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.packs = Vector.deserialize(inputSerializedData, new wtb((byte) 19), z);
+            this.keywords = Vector.deserialize(inputSerializedData, new xtb((byte) 0), z);
+            this.documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -63087,8 +55335,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.set = StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.packs = Vector.deserialize(inputSerializedData, new rzb((byte) 11), z);
-            this.documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.packs = Vector.deserialize(inputSerializedData, new wtb((byte) 19), z);
+            this.documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -63106,7 +55354,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.set = StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.covers = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.covers = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -63206,7 +55454,7 @@ public class TLRPC {
             this.title = inputSerializedData.readString(z);
             this.short_name = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.thumbs = Vector.deserialize(inputSerializedData, new pzb((byte) 0), z);
+                this.thumbs = Vector.deserialize(inputSerializedData, new ttb((byte) 10), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.thumb_dc_id = inputSerializedData.readInt32(z);
@@ -63266,7 +55514,7 @@ public class TLRPC {
             this.title = inputSerializedData.readString(z);
             this.short_name = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.thumbs = Vector.deserialize(inputSerializedData, new uva(this, (byte) 28), z);
+                this.thumbs = Vector.deserialize(inputSerializedData, new ztb(this, (byte) 0), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.thumb_dc_id = inputSerializedData.readInt32(z);
@@ -63471,236 +55719,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_stickers_addStickerToSet extends TLObject {
-        public static final int constructor = -2041315650;
-        public TL_inputStickerSetItem sticker;
-        public InputStickerSet stickerset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2041315650);
-            this.stickerset.serializeToStream(outputSerializedData);
-            this.sticker.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_stickers_changeSticker extends TLObject {
-        public static final int constructor = -179077444;
-        public String emoji;
-        public int flags;
-        public String keywords;
-        public TL_maskCoords mask_coords;
-        public InputDocument sticker;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-179077444);
-            outputSerializedData.writeInt32(this.flags);
-            this.sticker.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.emoji);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.mask_coords.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.keywords);
-            }
-        }
-    }
-
-    public static class TL_stickers_changeStickerPosition extends TLObject {
-        public static final int constructor = -4795190;
-        public int position;
-        public InputDocument sticker;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-4795190);
-            this.sticker.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.position);
-        }
-    }
-
-    public static class TL_stickers_checkShortName extends TLObject {
-        public static final int constructor = 676017721;
-        public String short_name;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(676017721);
-            outputSerializedData.writeString(this.short_name);
-        }
-    }
-
-    public static class TL_stickers_createStickerSet extends TLObject {
-        public static final int constructor = -1876841625;
-        public boolean emojis;
-        public int flags;
-        public boolean masks;
-        public String short_name;
-        public String software;
-        public ArrayList<TL_inputStickerSetItem> stickers = new ArrayList<>();
-        public InputDocument thumb;
-        public String title;
-        public InputUser user_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1876841625);
-            int flag = TLObject.setFlag(this.flags, 1, this.masks);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 32, this.emojis);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.title);
-            outputSerializedData.writeString(this.short_name);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.thumb.serializeToStream(outputSerializedData);
-            }
-            Vector.serialize(outputSerializedData, this.stickers);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.software);
-            }
-        }
-    }
-
-    public static class TL_stickers_deleteStickerSet extends TLObject {
-        public static final int constructor = -2022685804;
-        public InputStickerSet stickerset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2022685804);
-            this.stickerset.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_stickers_removeStickerFromSet extends TLObject {
-        public static final int constructor = -143257775;
-        public InputDocument sticker;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-143257775);
-            this.sticker.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_stickers_renameStickerSet extends TLObject {
-        public static final int constructor = 306912256;
-        public InputStickerSet stickerset;
-        public String title;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(306912256);
-            this.stickerset.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.title);
-        }
-    }
-
-    public static class TL_stickers_replaceSticker extends TLObject {
-        public static final int constructor = 1184253338;
-        public TL_inputStickerSetItem new_sticker;
-        public InputDocument sticker;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1184253338);
-            this.sticker.serializeToStream(outputSerializedData);
-            this.new_sticker.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_stickers_setStickerSetThumb extends TLObject {
-        public static final int constructor = -1486204014;
-        public int flags;
-        public InputStickerSet stickerset;
-        public InputDocument thumb;
-        public long thumb_document_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1486204014);
-            outputSerializedData.writeInt32(this.flags);
-            this.stickerset.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.thumb.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt64(this.thumb_document_id);
-            }
-        }
-    }
-
-    public static class TL_stickers_suggestShortName extends TLObject {
-        public static final int constructor = 1303364867;
-        public String title;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_stickers_suggestedShortName.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1303364867);
-            outputSerializedData.writeString(this.title);
-        }
-    }
-
     public static class TL_stickers_suggestedShortName extends TLObject {
         public static final int constructor = -2046910401;
         public String short_name;
@@ -63830,7 +55848,7 @@ public class TLRPC {
                     tL_textWithEntities.deserializeFromJson(tLJsonParser);
                     return tL_textWithEntities;
                 } catch (Exception e) {
-                    pj4.g(e, true);
+                    zf4.g(e, true);
                     return null;
                 }
             }
@@ -63852,7 +55870,7 @@ public class TLRPC {
             this.text = tLJsonParser.readString("text");
             ArrayList<MessageEntity> readVector = tLJsonParser.readVector("entities", new vb((byte) 12));
             this.entities = readVector;
-            vbc.i(this.text, readVector);
+            c6c.i(this.text, readVector);
         }
 
         public boolean equals(Object obj) {
@@ -63861,7 +55879,7 @@ public class TLRPC {
             }
             if (obj instanceof TL_textWithEntities) {
                 TL_textWithEntities tL_textWithEntities = (TL_textWithEntities) obj;
-                if (TextUtils.equals(this.text, tL_textWithEntities.text) && l47.M(this.entities, tL_textWithEntities.entities)) {
+                if (TextUtils.equals(this.text, tL_textWithEntities.text) && uz6.N(this.entities, tL_textWithEntities.entities)) {
                     return true;
                 }
                 return false;
@@ -63875,9 +55893,9 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.text = inputSerializedData.readString(z);
-            ArrayList<MessageEntity> deserialize = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+            ArrayList<MessageEntity> deserialize = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             this.entities = deserialize;
-            vbc.i(this.text, deserialize);
+            c6c.i(this.text, deserialize);
         }
 
         @Override
@@ -63925,7 +55943,7 @@ public class TLRPC {
                 this.document = Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.settings = Vector.deserialize(inputSerializedData, new szb((byte) 16), z);
+                this.settings = Vector.deserialize(inputSerializedData, new xtb((byte) 16), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
                 this.emoticon = inputSerializedData.readString(z);
@@ -64308,7 +56326,7 @@ public class TLRPC {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(1287725239);
             outputSerializedData.writeInt32(this.id);
-            outputSerializedData.writeInt64(gl3.n(this.completed_by));
+            outputSerializedData.writeInt64(qi3.n(this.completed_by));
             outputSerializedData.writeInt32(this.date);
         }
     }
@@ -64443,7 +56461,7 @@ public class TLRPC {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.category = TopPeerCategory.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.count = inputSerializedData.readInt32(z);
-            this.peers = Vector.deserialize(inputSerializedData, new szb((byte) 17), z);
+            this.peers = Vector.deserialize(inputSerializedData, new xtb((byte) 17), z);
         }
 
         @Override
@@ -64525,24 +56543,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_updateContactNote extends TLObject {
-        public static final int constructor = 329212923;
-        public InputUser id;
-        public TL_textWithEntities note;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(329212923);
-            this.id.serializeToStream(outputSerializedData);
-            this.note.serializeToStream(outputSerializedData);
-        }
-    }
-
     public static class TL_updateShort extends Updates {
         public static final int constructor = 2027216577;
 
@@ -64588,7 +56588,7 @@ public class TLRPC {
                 this.reply_to = MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 33554432)) {
                 this.ttl_period = inputSerializedData.readInt32(z);
@@ -64651,7 +56651,7 @@ public class TLRPC {
                 this.reply_to = MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 33554432)) {
                 this.ttl_period = inputSerializedData.readInt32(z);
@@ -64702,7 +56702,7 @@ public class TLRPC {
                 this.media = MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 128)) {
-                this.entities = Vector.deserialize(inputSerializedData, new bb7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new o67((byte) 24), z);
             }
             if (TLObject.hasFlag(this.flags, 33554432)) {
                 this.ttl_period = inputSerializedData.readInt32(z);
@@ -64734,9 +56734,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.updates = Vector.deserialize(inputSerializedData, new szb((byte) 18), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
+            this.updates = Vector.deserialize(inputSerializedData, new xtb((byte) 18), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
             this.date = inputSerializedData.readInt32(z);
             this.seq = inputSerializedData.readInt32(z);
         }
@@ -64757,9 +56757,9 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.updates = Vector.deserialize(inputSerializedData, new szb((byte) 18), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
+            this.updates = Vector.deserialize(inputSerializedData, new xtb((byte) 18), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
             this.date = inputSerializedData.readInt32(z);
             this.seq_start = inputSerializedData.readInt32(z);
             this.seq = inputSerializedData.readInt32(z);
@@ -64799,12 +56799,12 @@ public class TLRPC {
                 this.timeout = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 7), z);
+                this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 15), z);
             }
-            this.new_messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.other_updates = Vector.deserialize(inputSerializedData, new szb((byte) 18), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.new_messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.other_updates = Vector.deserialize(inputSerializedData, new xtb((byte) 18), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -64872,12 +56872,12 @@ public class TLRPC {
                 this.timeout = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 7), z);
+                this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 15), z);
             }
             this.dialog = Dialog.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -64913,13 +56913,13 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 7), z);
+                this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 15), z);
             }
-            this.new_messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.new_encrypted_messages = Vector.deserialize(inputSerializedData, new szb((byte) 19), z);
-            this.other_updates = Vector.deserialize(inputSerializedData, new szb((byte) 18), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.new_messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.new_encrypted_messages = Vector.deserialize(inputSerializedData, new xtb((byte) 19), z);
+            this.other_updates = Vector.deserialize(inputSerializedData, new xtb((byte) 18), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             this.state = TL_updates_state.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -64973,13 +56973,13 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.topics = Vector.deserialize(inputSerializedData, new rzb((byte) 7), z);
+                this.topics = Vector.deserialize(inputSerializedData, new wtb((byte) 15), z);
             }
-            this.new_messages = Vector.deserialize(inputSerializedData, new rzb((byte) 2), z);
-            this.new_encrypted_messages = Vector.deserialize(inputSerializedData, new szb((byte) 19), z);
-            this.other_updates = Vector.deserialize(inputSerializedData, new szb((byte) 18), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.new_messages = Vector.deserialize(inputSerializedData, new wtb((byte) 10), z);
+            this.new_encrypted_messages = Vector.deserialize(inputSerializedData, new xtb((byte) 19), z);
+            this.other_updates = Vector.deserialize(inputSerializedData, new xtb((byte) 18), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             this.intermediate_state = TL_updates_state.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -65020,73 +57020,6 @@ public class TLRPC {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(1258196845);
             outputSerializedData.writeInt32(this.pts);
-        }
-    }
-
-    public static class TL_updates_getChannelDifference extends TLObject {
-        public static final int constructor = 51854712;
-        public InputChannel channel;
-        public ChannelMessagesFilter filter;
-        public int flags;
-        public boolean force;
-        public int limit;
-        public int pts;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return updates_ChannelDifference.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(51854712);
-            int flag = TLObject.setFlag(this.flags, 1, this.force);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.channel.serializeToStream(outputSerializedData);
-            this.filter.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.pts);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_updates_getDifference extends TLObject {
-        public static final int constructor = 630429265;
-        public int date;
-        public int flags;
-        public int pts;
-        public int pts_total_limit;
-        public int qts;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return updates_Difference.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(630429265);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeInt32(this.pts);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.pts_total_limit);
-            }
-            outputSerializedData.writeInt32(this.date);
-            outputSerializedData.writeInt32(this.qts);
-        }
-    }
-
-    public static class TL_updates_getState extends TLObject {
-        public static final int constructor = -304838614;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_updates_state.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-304838614);
         }
     }
 
@@ -65204,7 +57137,7 @@ public class TLRPC {
             this.file_token = inputSerializedData.readByteArray(z);
             this.encryption_key = inputSerializedData.readByteArray(z);
             this.encryption_iv = inputSerializedData.readByteArray(z);
-            this.file_hashes = Vector.deserialize(inputSerializedData, new szb((byte) 20), z);
+            this.file_hashes = Vector.deserialize(inputSerializedData, new xtb((byte) 20), z);
         }
 
         @Override
@@ -65215,188 +57148,6 @@ public class TLRPC {
             outputSerializedData.writeByteArray(this.encryption_key);
             outputSerializedData.writeByteArray(this.encryption_iv);
             Vector.serialize(outputSerializedData, this.file_hashes);
-        }
-    }
-
-    public static class TL_upload_getCdnFile extends TLObject {
-        public static final int constructor = 962554330;
-        public byte[] file_token;
-        public int limit;
-        public long offset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return upload_CdnFile.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(962554330);
-            outputSerializedData.writeByteArray(this.file_token);
-            outputSerializedData.writeInt64(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_upload_getCdnFileHashes extends TLObject {
-        public static final int constructor = -1847836879;
-        public byte[] file_token;
-        public long offset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new szb((byte) 20));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1847836879);
-            outputSerializedData.writeByteArray(this.file_token);
-            outputSerializedData.writeInt64(this.offset);
-        }
-    }
-
-    public static class TL_upload_getFile extends TLObject {
-        public static final int constructor = -1101843010;
-        public boolean cdn_supported;
-        public int flags;
-        public int limit;
-        public InputFileLocation location;
-        public long offset;
-        public boolean precise;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return upload_File.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1101843010);
-            int flag = TLObject.setFlag(this.flags, 1, this.precise);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.cdn_supported);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.location.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_upload_getFileHashes extends TLObject {
-        public static final int constructor = -956147407;
-        public InputFileLocation location;
-        public int offset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new szb((byte) 20));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-956147407);
-            this.location.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset);
-        }
-    }
-
-    public static class TL_upload_getWebFile extends TLObject {
-        public static final int constructor = 619086221;
-        public int limit;
-        public InputWebFileLocation location;
-        public int offset;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_upload_webFile.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(619086221);
-            this.location.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class TL_upload_reuploadCdnFile extends TLObject {
-        public static final int constructor = -1691921240;
-        public byte[] file_token;
-        public byte[] request_token;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new szb((byte) 20));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1691921240);
-            outputSerializedData.writeByteArray(this.file_token);
-            outputSerializedData.writeByteArray(this.request_token);
-        }
-    }
-
-    public static class TL_upload_saveBigFilePart extends TLObject {
-        public static final int constructor = -562337987;
-        public NativeByteBuffer bytes;
-        public long file_id;
-        public int file_part;
-        public int file_total_parts;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void freeResources() {
-            NativeByteBuffer nativeByteBuffer;
-            if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
-                nativeByteBuffer.reuse();
-                this.bytes = null;
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-562337987);
-            outputSerializedData.writeInt64(this.file_id);
-            outputSerializedData.writeInt32(this.file_part);
-            outputSerializedData.writeInt32(this.file_total_parts);
-            outputSerializedData.writeByteBuffer(this.bytes);
-        }
-    }
-
-    public static class TL_upload_saveFilePart extends TLObject {
-        public static final int constructor = -1291540959;
-        public NativeByteBuffer bytes;
-        public long file_id;
-        public int file_part;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void freeResources() {
-            NativeByteBuffer nativeByteBuffer;
-            if (!this.disableFree && (nativeByteBuffer = this.bytes) != null) {
-                nativeByteBuffer.reuse();
-                this.bytes = null;
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1291540959);
-            outputSerializedData.writeInt64(this.file_id);
-            outputSerializedData.writeInt32(this.file_part);
-            outputSerializedData.writeByteBuffer(this.bytes);
         }
     }
 
@@ -65640,7 +57391,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -65652,14 +57403,14 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             try {
                 if (TLObject.hasFlag(this.flags2, 32)) {
                     this.stories_max_id = TL_recentStory.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
             if (TLObject.hasFlag(this.flags2, 256)) {
                 this.color = PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -66924,7 +58675,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
         }
 
@@ -67049,7 +58800,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
         }
 
@@ -67182,7 +58933,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 16777216)) {
                 this.wallpaper = WallPaper.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -67323,7 +59074,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 16777216)) {
                 this.wallpaper = WallPaper.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -67477,7 +59228,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 16777216)) {
                 this.wallpaper = WallPaper.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -67638,7 +59389,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 16777216)) {
                 this.wallpaper = WallPaper.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -67828,7 +59579,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 16777216)) {
                 this.wallpaper = WallPaper.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -68042,7 +59793,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 16777216)) {
                 this.wallpaper = WallPaper.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -68266,7 +60017,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 16777216)) {
                 this.wallpaper = WallPaper.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -68496,7 +60247,7 @@ public class TLRPC {
                 this.bot_broadcast_admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
-                this.premium_gifts = Vector.deserialize(inputSerializedData, new szb((byte) 21), z);
+                this.premium_gifts = Vector.deserialize(inputSerializedData, new xtb((byte) 21), z);
             }
             if (TLObject.hasFlag(this.flags, 16777216)) {
                 this.wallpaper = WallPaper.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -71302,9 +63053,9 @@ public class TLRPC {
             tL_fileLocationToBeDeprecated2.local_id = 99;
             if (this.stripped_thumb != null) {
                 try {
-                    this.strippedBitmap = new BitmapDrawable(py5.B("b", this.stripped_thumb));
+                    this.strippedBitmap = new BitmapDrawable(fu5.B("b", this.stripped_thumb));
                 } catch (Throwable th) {
-                    pj4.g(th, true);
+                    zf4.g(th, true);
                 }
             }
         }
@@ -71396,9 +63147,9 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.stripped_thumb = inputSerializedData.readByteArray(z);
                 try {
-                    this.strippedBitmap = new BitmapDrawable(py5.B("b", this.stripped_thumb));
+                    this.strippedBitmap = new BitmapDrawable(fu5.B("b", this.stripped_thumb));
                 } catch (Throwable th) {
-                    pj4.g(th, true);
+                    zf4.g(th, true);
                 }
             }
             this.dc_id = inputSerializedData.readInt32(z);
@@ -71913,7 +63664,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -72044,7 +63795,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -72180,7 +63931,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -72329,7 +64080,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -72341,7 +64092,7 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
         }
 
@@ -72493,7 +64244,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -72505,7 +64256,7 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             try {
                 if (TLObject.hasFlag(this.flags2, 32)) {
@@ -72515,7 +64266,7 @@ public class TLRPC {
                     tL_recentStory.max_id = inputSerializedData.readInt32(z);
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
         }
 
@@ -72681,7 +64432,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -72693,7 +64444,7 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             try {
                 if (TLObject.hasFlag(this.flags2, 32)) {
@@ -72703,7 +64454,7 @@ public class TLRPC {
                     tL_recentStory.max_id = inputSerializedData.readInt32(z);
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
             if (TLObject.hasFlag(this.flags2, 128)) {
                 TL_peerColor tL_peerColor = new TL_peerColor();
@@ -72891,7 +64642,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -72903,7 +64654,7 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             try {
                 if (TLObject.hasFlag(this.flags2, 32)) {
@@ -72913,7 +64664,7 @@ public class TLRPC {
                     tL_recentStory.max_id = inputSerializedData.readInt32(z);
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
             if (TLObject.hasFlag(this.flags2, 256)) {
                 this.color = PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -73107,7 +64858,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -73119,7 +64870,7 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             try {
                 if (TLObject.hasFlag(this.flags2, 32)) {
@@ -73129,7 +64880,7 @@ public class TLRPC {
                     tL_recentStory.max_id = inputSerializedData.readInt32(z);
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
             if (TLObject.hasFlag(this.flags2, 256)) {
                 this.color = PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -73330,7 +65081,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -73342,7 +65093,7 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             try {
                 if (TLObject.hasFlag(this.flags2, 32)) {
@@ -73352,7 +65103,7 @@ public class TLRPC {
                     tL_recentStory.max_id = inputSerializedData.readInt32(z);
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
             if (TLObject.hasFlag(this.flags2, 256)) {
                 this.color = PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -73555,7 +65306,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -73567,7 +65318,7 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             try {
                 if (TLObject.hasFlag(this.flags2, 32)) {
@@ -73577,7 +65328,7 @@ public class TLRPC {
                     tL_recentStory.max_id = inputSerializedData.readInt32(z);
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
             if (TLObject.hasFlag(this.flags2, 256)) {
                 this.color = PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -73787,7 +65538,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -73799,7 +65550,7 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             try {
                 if (TLObject.hasFlag(this.flags2, 32)) {
@@ -73809,7 +65560,7 @@ public class TLRPC {
                     tL_recentStory.max_id = inputSerializedData.readInt32(z);
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
             if (TLObject.hasFlag(this.flags2, 256)) {
                 this.color = PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -74031,7 +65782,7 @@ public class TLRPC {
                 this.bot_info_version = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 262144)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 524288)) {
                 this.bot_inline_placeholder = inputSerializedData.readString(z);
@@ -74043,14 +65794,14 @@ public class TLRPC {
                 this.emoji_status = EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
             try {
                 if (TLObject.hasFlag(this.flags2, 32)) {
                     this.stories_max_id = TL_recentStory.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
                 }
             } catch (Throwable th) {
-                pj4.g(th, true);
+                zf4.g(th, true);
             }
             if (TLObject.hasFlag(this.flags2, 256)) {
                 this.color = PeerColor.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -74463,7 +66214,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -74479,7 +66230,7 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -74487,56 +66238,6 @@ public class TLRPC {
             outputSerializedData.writeInt32(828000628);
             outputSerializedData.writeInt32(this.count);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_users_getFullUser extends TLObject {
-        public static final int constructor = -1240508136;
-        public InputUser id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_users_userFull.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1240508136);
-            this.id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_users_getUsers extends TLObject {
-        public static final int constructor = 227648840;
-        public ArrayList<InputUser> id = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new gzb((byte) 5));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(227648840);
-            Vector.serialize(outputSerializedData, this.id);
-        }
-    }
-
-    public static class TL_users_suggestBirthday extends TLObject {
-        public static final int constructor = -61656206;
-        public TL_account.TL_birthday birthday;
-        public InputUser id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-61656206);
-            this.id.serializeToStream(outputSerializedData);
-            this.birthday.serializeToStream(outputSerializedData);
         }
     }
 
@@ -74559,8 +66260,8 @@ public class TLRPC {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.full_user = UserFull.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -75306,7 +67007,7 @@ public class TLRPC {
             this.access_hash = inputSerializedData.readInt64(z);
             this.size = inputSerializedData.readInt32(z);
             this.mime_type = inputSerializedData.readString(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -75328,7 +67029,7 @@ public class TLRPC {
             this.url = inputSerializedData.readString(z);
             this.size = inputSerializedData.readInt32(z);
             this.mime_type = inputSerializedData.readString(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
         }
 
         @Override
@@ -75350,7 +67051,7 @@ public class TLRPC {
             this.access_hash = inputSerializedData.readInt64(z);
             this.size = inputSerializedData.readInt32(z);
             this.mime_type = inputSerializedData.readString(z);
-            this.attributes = Vector.deserialize(inputSerializedData, new gzb((byte) 28), z);
+            this.attributes = Vector.deserialize(inputSerializedData, new ttb((byte) 8), z);
             inputSerializedData.readInt32(z);
         }
 
@@ -75419,7 +67120,7 @@ public class TLRPC {
                 this.cached_page = TL_iv.Page.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4096)) {
-                this.attributes = Vector.deserialize(inputSerializedData, new szb((byte) 22), z);
+                this.attributes = Vector.deserialize(inputSerializedData, new xtb((byte) 22), z);
             }
         }
 
@@ -75557,7 +67258,7 @@ public class TLRPC {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.icons = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.icons = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -75580,7 +67281,7 @@ public class TLRPC {
             this.flags = readInt32;
             this.emojis = TLObject.hasFlag(readInt32, 1);
             this.text_color = TLObject.hasFlag(this.flags, 2);
-            this.stickers = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+            this.stickers = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
         }
 
         @Override
@@ -75668,7 +67369,7 @@ public class TLRPC {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.documents = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+                this.documents = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.settings = ThemeSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -75970,7 +67671,7 @@ public class TLRPC {
                 this.document = Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 2048)) {
-                ArrayList deserialize = Vector.deserialize(inputSerializedData, new pzb((byte) 7), z);
+                ArrayList deserialize = Vector.deserialize(inputSerializedData, new ttb((byte) 16), z);
                 TL_webPageAttributeTheme tL_webPageAttributeTheme = new TL_webPageAttributeTheme();
                 tL_webPageAttributeTheme.documents.addAll(deserialize);
                 this.attributes.add(tL_webPageAttributeTheme);
@@ -76516,7 +68217,7 @@ public class TLRPC {
             this.others_can_append = TLObject.hasFlag(readInt32, 1);
             this.others_can_complete = TLObject.hasFlag(this.flags, 2);
             this.title = TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.list = Vector.deserialize(inputSerializedData, new pzb((byte) 21), z);
+            this.list = Vector.deserialize(inputSerializedData, new ttb((byte) 29), z);
         }
 
         @Override
@@ -78884,522 +70585,41 @@ public class TLRPC {
         return t;
     }
 
-    public static class TL_auth_finishFirebasePnvLogin extends TLMethod<auth_Authorization> {
-        public static final int constructor = 746916172;
-        public String google_token;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(746916172);
-            outputSerializedData.writeString(this.google_token);
-        }
-
-        @Override
-        public auth_Authorization deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_auth_firebasePnvSignUp extends TLMethod<auth_Authorization> {
-        public static final int constructor = 2017422166;
-        public String first_name;
+    public static class TL_messages_getStatsURL extends TLMethod<TL_statsURL> {
+        public static final int constructor = -2127811866;
+        public boolean dark;
         public int flags;
-        public String last_name;
-        public boolean no_joined_notifications;
+        public String params;
+        public InputPeer peer;
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2017422166);
-            int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+            outputSerializedData.writeInt32(-2127811866);
+            int flag = TLObject.setFlag(this.flags, 1, this.dark);
             this.flags = flag;
             outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.first_name);
-            outputSerializedData.writeString(this.last_name);
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.params);
         }
 
         @Override
-        public auth_Authorization deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_Authorization.TLdeserialize(inputSerializedData, i, z);
+        public TL_statsURL deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return TL_statsURL.TLdeserialize(inputSerializedData, i, z);
         }
     }
 
-    public static class TL_auth_initFirebasePnvLogin extends TLMethod<TL_auth_firebasePnvIntent> {
-        public static final int constructor = 1682904512;
-        public String api_hash;
-        public int api_id;
-        public ArrayList<Long> except_ids;
-        public int flags;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1682904512);
-            int i = this.flags;
-            if (this.except_ids != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                Vector.serializeLong(outputSerializedData, this.except_ids);
-            }
-            outputSerializedData.writeInt32(this.api_id);
-            outputSerializedData.writeString(this.api_hash);
-        }
-
-        @Override
-        public TL_auth_firebasePnvIntent deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_auth_firebasePnvIntent.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_auth_signUp extends TLMethod<auth_Authorization> {
-        public static final int constructor = -1429752041;
-        public String first_name;
-        public int flags;
-        public String last_name;
-        public boolean no_joined_notifications;
-        public String phone_code_hash;
-        public String phone_number;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1429752041);
-            int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.phone_number);
-            outputSerializedData.writeString(this.phone_code_hash);
-            outputSerializedData.writeString(this.first_name);
-            outputSerializedData.writeString(this.last_name);
-        }
-
-        @Override
-        public auth_Authorization deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return auth_Authorization.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_channels_deleteMessages extends TLMethod<TL_messages_affectedMessages> {
-        public static final int constructor = -2067661490;
-        public InputChannel channel;
-        public ArrayList<Integer> id = new ArrayList<>();
-
-        public static TL_channels_deleteMessages TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TL_channels_deleteMessages tL_channels_deleteMessages;
-            if (-2067661490 != i) {
-                tL_channels_deleteMessages = null;
-            } else {
-                tL_channels_deleteMessages = new TL_channels_deleteMessages();
-            }
-            return (TL_channels_deleteMessages) TLObject.TLdeserialize(TL_channels_deleteMessages.class, tL_channels_deleteMessages, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.channel = InputChannel.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.id = Vector.deserializeInt(inputSerializedData, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2067661490);
-            this.channel.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-
-        @Override
-        public TL_messages_affectedMessages deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedMessages.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_channels_editChannelNews extends TLMethod<Updates> {
-        public static final int constructor = -687539835;
-        public InputChannel channel;
-        public boolean news;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-687539835);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.news);
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_channels_getAdminedPublicChannels extends TLMethod<messages_Chats> {
-        public static final int constructor = -122669393;
-        public boolean by_location;
-        public boolean check_limit;
-        public int flags;
-        public boolean for_community_peer;
-        public boolean for_personal;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-122669393);
-            int flag = TLObject.setFlag(this.flags, 1, this.by_location);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.check_limit);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.for_personal);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 8, this.for_community_peer);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-        }
-
-        @Override
-        public messages_Chats deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Chats.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_channels_getFutureCreatorAfterLeave extends TLMethod<User> {
-        public static final int constructor = -1610016593;
-        public InputChannel channel;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1610016593);
-            this.channel.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public User deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return User.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_channels_getParticipant extends TLMethod<TL_channels_channelParticipant> {
-        public static final int constructor = -1599378234;
-        public InputChannel channel;
-        public InputPeer participant;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1599378234);
-            this.channel.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TL_channels_channelParticipant deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_channels_channelParticipant.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_channels_getParticipants extends TLMethod<channels_ChannelParticipants> {
-        public static final int constructor = 2010044880;
-        public InputChannel channel;
-        public ChannelParticipantsFilter filter;
-        public long hash;
-        public int limit;
-        public int offset;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2010044880);
-            this.channel.serializeToStream(outputSerializedData);
-            this.filter.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-
-        @Override
-        public channels_ChannelParticipants deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return channels_ChannelParticipants.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_channels_joinChannel extends TLMethod<ChatInviteJoinResult> {
-        public static final int constructor = 1097643276;
-        public InputChannel channel;
-        public int flags;
-        public boolean for_news;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1097643276);
-            int flag = TLObject.setFlag(this.flags, 1, this.for_news);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.channel.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public ChatInviteJoinResult deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return ChatInviteJoinResult.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_channels_toggleJoinRequest extends TLMethod<Updates> {
-        public static final int constructor = 248260120;
-        public boolean apply_to_invites;
-        public InputChannel channel;
-        public boolean enabled;
-        private int flags;
-        public InputUser guard_bot;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(248260120);
-            int i = this.flags;
-            if (this.guard_bot != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.apply_to_invites);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.channel.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.guard_bot.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_contacts_exportNoPaidMessagesToken extends TLMethod<TL_exportedNoPaidMessagesToken> {
-        public static final int constructor = -2084206930;
-        public int flags;
-        public boolean revoke;
-        public boolean temporary;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2084206930);
-            int flag = TLObject.setFlag(this.flags, 1, this.revoke);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.temporary);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-        }
-
-        @Override
-        public TL_exportedNoPaidMessagesToken deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_exportedNoPaidMessagesToken.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_contacts_getTopPeers extends TLMethod<contacts_TopPeers> {
-        public static final int constructor = -1758168906;
-        public boolean bots_app;
-        public boolean bots_guestchat;
-        public boolean bots_inline;
-        public boolean bots_pm;
-        public boolean channels;
-        public boolean correspondents;
-        public int flags;
-        public boolean forward_chats;
-        public boolean forward_users;
-        public boolean groups;
-        public long hash;
-        public int limit;
-        public int offset;
-        public boolean phone_calls;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1758168906);
-            int flag = TLObject.setFlag(this.flags, 1, this.correspondents);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.bots_pm);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.bots_inline);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 8, this.phone_calls);
-            this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 16, this.forward_users);
-            this.flags = flag5;
-            int flag6 = TLObject.setFlag(flag5, 32, this.forward_chats);
-            this.flags = flag6;
-            int flag7 = TLObject.setFlag(flag6, 1024, this.groups);
-            this.flags = flag7;
-            int flag8 = TLObject.setFlag(flag7, 32768, this.channels);
-            this.flags = flag8;
-            int flag9 = TLObject.setFlag(flag8, 65536, this.bots_app);
-            this.flags = flag9;
-            int flag10 = TLObject.setFlag(flag9, 131072, this.bots_guestchat);
-            this.flags = flag10;
-            outputSerializedData.writeInt32(flag10);
-            outputSerializedData.writeInt32(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-
-        @Override
-        public contacts_TopPeers deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return contacts_TopPeers.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_contacts_importNoPaidMessagesToken extends TLMethod<User> {
-        public static final int constructor = 900187850;
-        public String token;
+    public static class TL_messages_reportReaction extends TLMethod<Bool> {
+        public static final int constructor = 1631726152;
+        public int id;
+        public InputPeer peer;
         public InputUser user_id;
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(900187850);
+            outputSerializedData.writeInt32(1631726152);
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.id);
             this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.token);
-        }
-
-        @Override
-        public User deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return User.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_contacts_search extends TLMethod<TL_contacts_found> {
-        public static final int constructor = 99978511;
-        public boolean bots;
-        public boolean broadcasts;
-        public int flags;
-        public int limit;
-        public String q;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(99978511);
-            int flag = TLObject.setFlag(this.flags, 1, this.broadcasts);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.bots);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            outputSerializedData.writeString(this.q);
-            outputSerializedData.writeInt32(this.limit);
-        }
-
-        @Override
-        public TL_contacts_found deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_contacts_found.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_help_getCountriesList extends TLMethod<help_CountriesList> {
-        public static final int constructor = 1935116200;
-        public int hash;
-        public String lang_code;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1935116200);
-            outputSerializedData.writeString(this.lang_code);
-            outputSerializedData.writeInt32(this.hash);
-        }
-
-        @Override
-        public help_CountriesList deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return help_CountriesList.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_acceptUrlAuth extends TLMethod<UrlAuthResult> {
-        public static final int constructor = 417156754;
-        public int button_id;
-        public int flags;
-        public String match_code;
-        public int msg_id;
-        public InputPeer peer;
-        public boolean share_phone_number;
-        public TL_wallet.inputTonConnectOauthSession tonconnect_session;
-        public String url;
-        public boolean write_allowed;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(417156754);
-            boolean z2 = true;
-            int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 8, this.share_phone_number);
-            this.flags = flag2;
-            if (this.match_code != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 16, z);
-            this.flags = flag3;
-            if (this.tonconnect_session == null) {
-                z2 = false;
-            }
-            int flag4 = TLObject.setFlag(flag3, 32, z2);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.peer.serializeToStream(outputSerializedData);
-                outputSerializedData.writeInt32(this.msg_id);
-                outputSerializedData.writeInt32(this.button_id);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.url);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeString(this.match_code);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.tonconnect_session.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public UrlAuthResult deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return UrlAuthResult.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_addPollAnswer extends TLMethod<Updates> {
-        public static final int constructor = 431770477;
-        public PollAnswer answer;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(431770477);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            this.answer.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_checkUrlAuthMatchCode extends TLMethod<Bool> {
-        public static final int constructor = -911967477;
-        public String match_code;
-        public String url;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-911967477);
-            outputSerializedData.writeString(this.url);
-            outputSerializedData.writeString(this.match_code);
         }
 
         @Override
@@ -79408,519 +70628,102 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_composeMessageWithAI extends TLMethod<TL_composedMessageWithAI> {
-        public static final int constructor = -622017143;
-        public boolean emojify;
-        public boolean proofread;
-        public TL_textWithEntities text;
-        public TL_aicompose.InputAiComposeTone tone;
-        public String translate_to_lang;
+    public static class TL_messages_sendEncryptedMultiMedia extends TLMethod<messages_SentEncryptedMessage> {
+        public static final int constructor = -892679478;
+        public ArrayList<TL_decryptedMessage> messages = new ArrayList<>();
+        public ArrayList<InputEncryptedFile> files = new ArrayList<>();
 
         @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-622017143);
-            boolean z2 = false;
-            int flag = TLObject.setFlag(0, 1, this.proofread);
-            if (this.translate_to_lang != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z);
-            if (this.tone != null) {
-                z2 = true;
-            }
-            int flag3 = TLObject.setFlag(TLObject.setFlag(flag2, 4, z2), 8, this.emojify);
-            outputSerializedData.writeInt32(flag3);
-            this.text.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(flag3, 2)) {
-                outputSerializedData.writeString(this.translate_to_lang);
-            }
-            if (TLObject.hasFlag(flag3, 4)) {
-                this.tone.serializeToStream(outputSerializedData);
-            }
+        public messages_SentEncryptedMessage deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return messages_SentEncryptedMessage.TLdeserialize(inputSerializedData, i, z);
         }
 
         @Override
-        public TL_composedMessageWithAI deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_composedMessageWithAI.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_composeRichMessageWithAI extends TLMethod<TL_composedRichMessageWithAI> {
-        public static final int constructor = -1921325393;
-        public boolean emojify;
-        public int flags;
-        public boolean proofread;
-        public TL_iv.TL_inputRichMessage text;
-        public TL_aicompose.InputAiComposeTone tone;
-        public String translate_to_lang;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            boolean z2;
-            outputSerializedData.writeInt32(-1921325393);
-            boolean z3 = false;
-            int flag = TLObject.setFlag(0, 1, this.proofread);
-            if (this.translate_to_lang != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z);
-            if (this.tone != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int flag3 = TLObject.setFlag(TLObject.setFlag(flag2, 4, z2), 8, this.emojify);
-            if (this.text != null) {
-                z3 = true;
-            }
-            int flag4 = TLObject.setFlag(flag3, 16, z3);
-            outputSerializedData.writeInt32(flag4);
-            if (TLObject.hasFlag(flag4, 16)) {
-                this.text.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(flag4, 2)) {
-                outputSerializedData.writeString(this.translate_to_lang);
-            }
-            if (TLObject.hasFlag(flag4, 4)) {
-                this.tone.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public TL_composedRichMessageWithAI deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_composedRichMessageWithAI.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_declineUrlAuth extends TLMethod<Bool> {
-        public static final int constructor = 893610940;
-        public String url;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(893610940);
-            outputSerializedData.writeString(this.url);
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_deleteMessages extends TLMethod<TL_messages_affectedMessages> {
-        public static final int constructor = -443640366;
-        public int flags;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public boolean revoke;
-
-        public static TL_messages_deleteMessages TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            TL_messages_deleteMessages tL_messages_deleteMessages;
-            if (-443640366 != i) {
-                tL_messages_deleteMessages = null;
-            } else {
-                tL_messages_deleteMessages = new TL_messages_deleteMessages();
-            }
-            return (TL_messages_deleteMessages) TLObject.TLdeserialize(TL_messages_deleteMessages.class, tL_messages_deleteMessages, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.revoke = TLObject.hasFlag(readInt32, 1);
-            this.id = Vector.deserializeInt(inputSerializedData, z);
+        public void freeResources() {
         }
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-443640366);
-            int flag = TLObject.setFlag(this.flags, 1, this.revoke);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            Vector.serializeInt(outputSerializedData, this.id);
-        }
-
-        @Override
-        public TL_messages_affectedMessages deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedMessages.TLdeserialize(inputSerializedData, i, z);
         }
     }
 
-    public static class TL_messages_deleteParticipantReaction extends TLMethod<Updates> {
-        public static final int constructor = -474482644;
-        public int msg_id;
-        public InputPeer participant;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-474482644);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            this.participant.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_deleteParticipantReactions extends TLMethod<Bool> {
-        public static final int constructor = -1598550792;
-        public InputPeer participant;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1598550792);
-            this.peer.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_deletePollAnswer extends TLMethod<Updates> {
-        public static final int constructor = -1400568411;
-        public int msg_id;
-        public byte[] option;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1400568411);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeByteArray(this.option);
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_editChatDefaultBannedRights extends TLMethod<Updates> {
-        public static final int constructor = -1517917375;
-        public TL_chatBannedRights banned_rights;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1517917375);
-            this.peer.serializeToStream(outputSerializedData);
-            this.banned_rights.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_editChatParticipantRank extends TLMethod<Updates> {
-        public static final int constructor = -1609616720;
-        public InputPeer participant;
-        public InputPeer peer;
-        public String rank;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1609616720);
-            this.peer.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.rank);
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_editInlineBotMessageWidgetData extends TLMethod<Bool> {
-        public static final int constructor = 1670827563;
-        public String chat_data;
-        public int flags;
-        public TL_inputBotInlineMessageID id;
-        public String public_data;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1670827563);
-            int i = this.flags;
-            boolean z2 = false;
-            if (this.public_data != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            if (this.chat_data != null) {
-                z2 = true;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z2);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.id.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.public_data);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.chat_data);
-            }
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_editMessage extends TLMethod<Updates> {
-        public static final int constructor = 1453575101;
+    public static class TL_messages_sendMedia extends TLMethod<Updates> {
+        public static final int constructor = 1471117002;
+        public long allow_paid_stars;
+        public boolean background;
+        public boolean clear_draft;
+        public long effect;
         public ArrayList<MessageEntity> entities = new ArrayList<>();
+        public long ephemeralReceiverBotId;
         public int flags;
-        public int id;
         public boolean invert_media;
         public InputMedia media;
         public String message;
-        public boolean no_webpage;
-        public InputPeer peer;
-        public int quick_reply_shortcut_id;
-        public ReplyMarkup reply_markup;
-        public TL_iv.TL_inputRichMessage rich_message;
-        public int schedule_date;
-        public int schedule_repeat_period;
-        public boolean transcribed;
-        public ArrayList<TL_transcriptionTimestamp> transcription_timestamps;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1453575101);
-            int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 65536, this.invert_media);
-            this.flags = flag2;
-            boolean z2 = false;
-            if (this.rich_message != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag3 = TLObject.setFlag(flag2, 8388608, z);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 16777216, this.transcribed);
-            this.flags = flag4;
-            if (this.transcription_timestamps != null) {
-                z2 = true;
-            }
-            int flag5 = TLObject.setFlag(flag4, 33554432, z2);
-            this.flags = flag5;
-            outputSerializedData.writeInt32(flag5);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            if (TLObject.hasFlag(this.flags, 2048)) {
-                outputSerializedData.writeString(this.message);
-            }
-            if (TLObject.hasFlag(this.flags, 33554432)) {
-                Vector.serialize(outputSerializedData, this.transcription_timestamps);
-            }
-            if (TLObject.hasFlag(this.flags, 16384)) {
-                this.media.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.reply_markup.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                Vector.serialize(outputSerializedData, this.entities);
-            }
-            if (TLObject.hasFlag(this.flags, 32768)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-            if (TLObject.hasFlag(this.flags, 262144)) {
-                outputSerializedData.writeInt32(this.schedule_repeat_period);
-            }
-            if (TLObject.hasFlag(this.flags, 131072)) {
-                outputSerializedData.writeInt32(this.quick_reply_shortcut_id);
-            }
-            if (TLObject.hasFlag(this.flags, 8388608)) {
-                this.rich_message.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_editMessageWidgetData extends TLMethod<Updates> {
-        public static final int constructor = -165364706;
-        public String chat_data;
-        public int flags;
-        public int id;
-        public InputPeer peer;
-        public String public_data;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-165364706);
-            int i = this.flags;
-            boolean z2 = false;
-            if (this.public_data != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            if (this.chat_data != null) {
-                z2 = true;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z2);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.public_data);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.chat_data);
-            }
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_editWidgetData extends TLMethod<Bool> {
-        public static final int constructor = -356301888;
-        public int cache_time;
-        public int flags;
-        public String public_data;
-        public long widget_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-356301888);
-            outputSerializedData.writeInt32(this.flags);
-            outputSerializedData.writeInt64(this.widget_id);
-            outputSerializedData.writeString(this.public_data);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.cache_time);
-            }
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_forwardMessages extends TLMethod<Updates> {
-        public static final int constructor = 326126204;
-        public boolean allow_paid_floodskip;
-        public long allow_paid_stars;
-        public boolean background;
-        public boolean drop_author;
-        public boolean drop_media_captions;
-        public long effect;
-        public int flags;
-        public boolean from_ephemeral;
-        public InputPeer from_peer;
         public boolean noforwards;
+        public InputPeer peer;
         public InputQuickReplyShortcut quick_reply_shortcut;
+        public long random_id;
+        public ReplyMarkup reply_markup;
         public InputReplyTo reply_to;
         public int schedule_date;
         public int schedule_repeat_period;
         public InputPeer send_as;
         public boolean silent;
         public SuggestedPost suggested_post;
-        public InputPeer to_peer;
-        public int top_msg_id;
-        public int video_timestamp;
-        public boolean with_my_score;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public ArrayList<Long> random_id = new ArrayList<>();
+        public boolean transcribed;
+        public ArrayList<TL_transcriptionTimestamp> transcription_timestamps;
+        public boolean update_stickersets_order;
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             boolean z;
-            boolean z2;
-            boolean z3;
-            outputSerializedData.writeInt32(326126204);
+            if (this.ephemeralReceiverBotId != 0) {
+                this.peer = new TL_inputPeerEmpty();
+            }
+            outputSerializedData.writeInt32(1471117002);
             int flag = TLObject.setFlag(this.flags, 32, this.silent);
             this.flags = flag;
             int flag2 = TLObject.setFlag(flag, 64, this.background);
             this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 256, this.with_my_score);
+            int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
             this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 2048, this.drop_author);
+            int flag4 = TLObject.setFlag(flag3, 16384, this.noforwards);
             this.flags = flag4;
-            int flag5 = TLObject.setFlag(flag4, 4096, this.drop_media_captions);
+            int flag5 = TLObject.setFlag(flag4, 32768, this.update_stickersets_order);
             this.flags = flag5;
-            boolean z4 = false;
-            if (this.send_as != null) {
+            int flag6 = TLObject.setFlag(flag5, 65536, this.invert_media);
+            this.flags = flag6;
+            boolean z2 = false;
+            if (this.suggested_post != null) {
                 z = true;
             } else {
                 z = false;
             }
-            int flag6 = TLObject.setFlag(flag5, 8192, z);
-            this.flags = flag6;
-            int flag7 = TLObject.setFlag(flag6, 16384, this.noforwards);
+            int flag7 = TLObject.setFlag(flag6, 4194304, z);
             this.flags = flag7;
-            if (this.quick_reply_shortcut != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int flag8 = TLObject.setFlag(flag7, 131072, z2);
+            int flag8 = TLObject.setFlag(flag7, 33554432, this.transcribed);
             this.flags = flag8;
-            int flag9 = TLObject.setFlag(flag8, 524288, this.allow_paid_floodskip);
+            if (this.transcription_timestamps != null) {
+                z2 = true;
+            }
+            int flag9 = TLObject.setFlag(flag8, 67108864, z2);
             this.flags = flag9;
-            if (this.reply_to != null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            int flag10 = TLObject.setFlag(flag9, 4194304, z3);
-            this.flags = flag10;
-            if (this.suggested_post != null) {
-                z4 = true;
-            }
-            int flag11 = TLObject.setFlag(flag10, 8388608, z4);
-            this.flags = flag11;
-            int flag12 = TLObject.setFlag(flag11, 33554432, this.from_ephemeral);
-            this.flags = flag12;
-            outputSerializedData.writeInt32(flag12);
-            this.from_peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-            Vector.serializeLong(outputSerializedData, this.random_id);
-            this.to_peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 512)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            if (TLObject.hasFlag(this.flags, 4194304)) {
+            outputSerializedData.writeInt32(flag9);
+            this.peer.serializeToStream(outputSerializedData);
+            if (TLObject.hasFlag(this.flags, 1)) {
                 this.reply_to.serializeToStream(outputSerializedData);
+            }
+            this.media.serializeToStream(outputSerializedData);
+            outputSerializedData.writeString(this.message);
+            if (TLObject.hasFlag(this.flags, 67108864)) {
+                Vector.serialize(outputSerializedData, this.transcription_timestamps);
+            }
+            outputSerializedData.writeInt64(this.random_id);
+            if (TLObject.hasFlag(this.flags, 4)) {
+                this.reply_markup.serializeToStream(outputSerializedData);
+            }
+            if (TLObject.hasFlag(this.flags, 8)) {
+                Vector.serialize(outputSerializedData, this.entities);
             }
             if (TLObject.hasFlag(this.flags, 1024)) {
                 outputSerializedData.writeInt32(this.schedule_date);
@@ -79937,13 +70740,10 @@ public class TLRPC {
             if (TLObject.hasFlag(this.flags, 262144)) {
                 outputSerializedData.writeInt64(this.effect);
             }
-            if (TLObject.hasFlag(this.flags, 1048576)) {
-                outputSerializedData.writeInt32(this.video_timestamp);
-            }
             if (TLObject.hasFlag(this.flags, 2097152)) {
                 outputSerializedData.writeInt64(this.allow_paid_stars);
             }
-            if (TLObject.hasFlag(this.flags, 8388608)) {
+            if (TLObject.hasFlag(this.flags, 4194304)) {
                 this.suggested_post.serializeToStream(outputSerializedData);
             }
         }
@@ -79954,1058 +70754,111 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_getBotCallbackAnswer extends TLMethod<TL_messages_botCallbackAnswer> {
-        public static final int constructor = -1824339449;
-        public byte[] data;
+    public static class TL_messages_sendMessage extends TLMethod<Updates> {
+        public static final int constructor = -17526942;
+        public boolean allow_paid_floodskip;
+        public long allow_paid_stars;
+        public boolean background;
+        public boolean clear_draft;
+        public long effect;
+        public ArrayList<MessageEntity> entities = new ArrayList<>();
+        public long ephemeralReceiverBotId;
         public int flags;
-        public boolean game;
-        public int msg_id;
-        public InputCheckPasswordSRP password;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1824339449);
-            int flag = TLObject.setFlag(this.flags, 2, this.game);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeByteArray(this.data);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.password.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public TL_messages_botCallbackAnswer deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_botCallbackAnswer.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getBotWidgetQueryAnswer extends TLMethod<TL_messages_botWidgetQueryAnswer> {
-        public static final int constructor = 1549075833;
-        public byte[] data;
-        public int msg_id;
-        public InputPeer peer;
-        public WidgetQueryType query_type;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1549075833);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            this.query_type.serializeToStream(outputSerializedData);
-            outputSerializedData.writeByteArray(this.data);
-        }
-
-        @Override
-        public TL_messages_botWidgetQueryAnswer deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_botWidgetQueryAnswer.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getEmojiGameInfo extends TLMethod<EmojiGameInfo> {
-        public static final int constructor = -75592537;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-75592537);
-        }
-
-        @Override
-        public EmojiGameInfo deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return EmojiGameInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getInlineBotResults extends TLMethod<messages_BotResults> {
-        public static final int constructor = 1364105629;
-        public InputUser bot;
-        public int flags;
-        public InputGeoPoint geo_point;
-        public String offset;
-        public InputPeer peer;
-        public String query;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1364105629);
-            outputSerializedData.writeInt32(this.flags);
-            this.bot.serializeToStream(outputSerializedData);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.geo_point.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.query);
-            outputSerializedData.writeString(this.offset);
-        }
-
-        @Override
-        public messages_BotResults deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_BotResults.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getPollResults extends TLMethod<Updates> {
-        public static final int constructor = -308026565;
-        public int msg_id;
-        public InputPeer peer;
-        public long poll_hash;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-308026565);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeInt64(this.poll_hash);
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getPollVotes extends TLMethod<TL_messages_votesList> {
-        public static final int constructor = -1200736242;
-        public int flags;
-        public int id;
-        public int limit;
-        public String offset;
-        public byte[] option;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-1200736242);
-            int i = this.flags;
-            boolean z2 = false;
-            if (this.option != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            if (this.offset != null) {
-                z2 = true;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z2);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeByteArray(this.option);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.offset);
-            }
-            outputSerializedData.writeInt32(this.limit);
-        }
-
-        @Override
-        public TL_messages_votesList deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_votesList.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getShareTheme extends TLMethod<ShareTheme> {
-        public static final int constructor = 1981488243;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1981488243);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public ShareTheme deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return ShareTheme.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getShareThemeBackdrops extends TLMethod<ShareThemeBackdrops> {
-        public static final int constructor = -195453198;
-        public int hash;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-195453198);
-            outputSerializedData.writeInt32(this.hash);
-        }
-
-        @Override
-        public ShareThemeBackdrops deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return ShareThemeBackdrops.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getUnreadPollVotes extends TLMethod<messages_Messages> {
-        public static final int constructor = 1126722802;
-        public int add_offset;
-        public int flags;
-        public int limit;
-        public int max_id;
-        public int min_id;
-        public int offset_id;
-        public InputPeer peer;
-        public int top_msg_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1126722802);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.add_offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt32(this.max_id);
-            outputSerializedData.writeInt32(this.min_id);
-        }
-
-        @Override
-        public messages_Messages deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getUnreadReactions extends TLMethod<messages_Messages> {
-        public static final int constructor = -1115713364;
-        public int add_offset;
-        public int flags;
-        public int limit;
-        public int max_id;
-        public int min_id;
-        public int offset_id;
-        public InputPeer peer;
-        public InputPeer saved_peer_id;
-        public int top_msg_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1115713364);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.saved_peer_id.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.add_offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt32(this.max_id);
-            outputSerializedData.writeInt32(this.min_id);
-        }
-
-        @Override
-        public messages_Messages deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_getWidgetPublicData extends TLMethod<messages_WidgetPublicData> {
-        public static final int constructor = 1875194241;
-        public long hash;
-        public int msg_id;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1875194241);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeInt64(this.hash);
-        }
-
-        @Override
-        public messages_WidgetPublicData deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_WidgetPublicData.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_importChatInvite extends TLMethod<ChatInviteJoinResult> {
-        public static final int constructor = 1817183516;
-        public String hash;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1817183516);
-            outputSerializedData.writeString(this.hash);
-        }
-
-        @Override
-        public ChatInviteJoinResult deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return ChatInviteJoinResult.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_installStickerSet extends TLMethod<messages_StickerSetInstallResult> {
-        public static final int constructor = -946871200;
-        public boolean archived;
-        public InputStickerSet stickerset;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-946871200);
-            this.stickerset.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.archived);
-        }
-
-        @Override
-        public messages_StickerSetInstallResult deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_StickerSetInstallResult.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_readPollVotes extends TLMethod<TL_messages_affectedHistory> {
-        public static final int constructor = 388019416;
-        public int flags;
-        public InputPeer peer;
-        public int top_msg_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(388019416);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-        }
-
-        @Override
-        public TL_messages_affectedHistory deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_readReactions extends TLMethod<TL_messages_affectedHistory> {
-        public static final int constructor = -1631301741;
-        public int flags;
-        public InputPeer peer;
-        public InputPeer saved_peer_id;
-        public int top_msg_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1631301741);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.saved_peer_id.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public TL_messages_affectedHistory deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_reorderPinnedDialogs extends TLMethod<Bool> {
-        public static final int constructor = 991616823;
-        public int flags;
-        public int folder_id;
-        public boolean force;
-        public ArrayList<InputDialogPeer> order = new ArrayList<>();
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(991616823);
-            int flag = TLObject.setFlag(this.flags, 1, this.force);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt32(this.folder_id);
-            Vector.serialize(outputSerializedData, this.order);
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_report extends TLMethod<ReportResult> {
-        public static final int constructor = -59199589;
-        public ArrayList<Integer> id = new ArrayList<>();
+        public boolean invert_media;
         public String message;
-        public byte[] option;
+        public boolean no_webpage;
+        public boolean noforwards;
         public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-59199589);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.id);
-            outputSerializedData.writeByteArray(this.option);
-            outputSerializedData.writeString(this.message);
-        }
-
-        @Override
-        public ReportResult deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return ReportResult.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_reportFeedEvents extends TLMethod<Bool> {
-        public static final int constructor = -459090480;
-        public ArrayList<TL_inputFeedEvent> events = new ArrayList<>();
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-459090480);
-            Vector.serialize(outputSerializedData, this.events);
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_reportMusicListen extends TLMethod<Bool> {
-        public static final int constructor = -574826471;
-        public InputDocument id;
-        public int listened_duration;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-574826471);
-            this.id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.listened_duration);
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_reportReadMetrics extends TLMethod<Bool> {
-        public static final int constructor = 1080542694;
-        public ArrayList<TL_inputMessageReadMetric> metrics;
-        public InputPeer peer;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1080542694);
-            this.peer.serializeToStream(outputSerializedData);
-            Vector.serialize(outputSerializedData, this.metrics);
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_requestChatJoinWebView extends TLMethod<TL_webViewResultUrl> {
-        public static final int constructor = -1163991431;
-        public int flags;
-        public String platform;
-        public long query_id;
-        public TL_dataJSON theme_params;
+        public InputQuickReplyShortcut quick_reply_shortcut;
+        public long random_id;
+        public ReplyMarkup reply_markup;
+        public InputReplyTo reply_to;
+        public TL_iv.TL_inputRichMessage rich_message;
+        public int schedule_date;
+        public int schedule_repeat_period;
+        public InputPeer send_as;
+        public boolean silent;
+        public SuggestedPost suggested_post;
+        public boolean update_stickersets_order;
 
         @Override
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             boolean z;
-            outputSerializedData.writeInt32(-1163991431);
-            int i = this.flags;
-            if (this.theme_params != null) {
-                z = true;
-            } else {
-                z = false;
+            if (this.ephemeralReceiverBotId != 0) {
+                this.peer = new TL_inputPeerEmpty();
             }
-            int flag = TLObject.setFlag(i, 1, z);
+            outputSerializedData.writeInt32(-17526942);
+            int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
             this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.query_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.theme_params.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.platform);
-        }
-
-        @Override
-        public TL_webViewResultUrl deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_webViewResultUrl.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_requestUrlAuth extends TLMethod<UrlAuthResult> {
-        public static final int constructor = -1991456356;
-        public int button_id;
-        public int flags;
-        public String in_app_origin;
-        public int msg_id;
-        public InputPeer peer;
-        public String url;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-1991456356);
-            int i = this.flags;
-            if (this.in_app_origin != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 8, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.peer.serializeToStream(outputSerializedData);
-                outputSerializedData.writeInt32(this.msg_id);
-                outputSerializedData.writeInt32(this.button_id);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.url);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.in_app_origin);
-            }
-        }
-
-        @Override
-        public UrlAuthResult deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return UrlAuthResult.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_search extends TLMethod<messages_Messages> {
-        public static final int constructor = 703497338;
-        public int add_offset;
-        public MessagesFilter filter;
-        public int flags;
-        public InputPeer from_id;
-        public long hash;
-        public int limit;
-        public int max_date;
-        public int max_id;
-        public int min_date;
-        public int min_id;
-        public int offset_id;
-        public InputPeer peer;
-        public String q;
-        public InputPeer saved_peer_id;
-        public ArrayList<Reaction> saved_reaction = new ArrayList<>();
-        public int top_msg_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            boolean z2;
-            outputSerializedData.writeInt32(703497338);
-            int i = this.flags;
-            boolean z3 = false;
-            if (this.from_id != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            if (this.saved_peer_id != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 4, z2);
+            int flag2 = TLObject.setFlag(flag, 32, this.silent);
             this.flags = flag2;
-            if (this.saved_reaction != null) {
-                z3 = true;
-            }
-            int flag3 = TLObject.setFlag(flag2, 8, z3);
+            int flag3 = TLObject.setFlag(flag2, 64, this.background);
             this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.q);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.from_id.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.saved_peer_id.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                Vector.serialize(outputSerializedData, this.saved_reaction);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            this.filter.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.min_date);
-            outputSerializedData.writeInt32(this.max_date);
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.add_offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt32(this.max_id);
-            outputSerializedData.writeInt32(this.min_id);
-            outputSerializedData.writeInt64(this.hash);
-        }
-
-        @Override
-        public messages_Messages deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_searchEmojiStickerSets extends TLMethod<messages_FoundStickerSets> {
-        public static final int constructor = -1833678516;
-        public boolean exclude_featured;
-        public int flags;
-        public long hash;
-        public String q;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1833678516);
-            int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.q);
-            outputSerializedData.writeInt64(this.hash);
-        }
-
-        @Override
-        public messages_FoundStickerSets deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_FoundStickerSets.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_searchGlobal extends TLMethod<messages_Messages> {
-        public static final int constructor = 1629922364;
-        public boolean broadcasts_only;
-        public InputChannel community;
-        public MessagesFilter filter;
-        public int flags;
-        public int folder_id;
-        public boolean groups_only;
-        public int limit;
-        public int max_date;
-        public int min_date;
-        public int offset_id;
-        public InputPeer offset_peer;
-        public int offset_rate;
-        public String q;
-        public boolean users_only;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1629922364);
-            int flag = TLObject.setFlag(this.flags, 2, this.broadcasts_only);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 4, this.groups_only);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 8, this.users_only);
-            this.flags = flag3;
-            if (this.community != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag4 = TLObject.setFlag(flag3, 16, z);
+            int flag4 = TLObject.setFlag(flag3, 128, this.clear_draft);
             this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.folder_id);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.community.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.q);
-            this.filter.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.min_date);
-            outputSerializedData.writeInt32(this.max_date);
-            outputSerializedData.writeInt32(this.offset_rate);
-            this.offset_peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.offset_id);
-            outputSerializedData.writeInt32(this.limit);
-        }
-
-        @Override
-        public messages_Messages deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_Messages.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_searchStickerSets extends TLMethod<messages_FoundStickerSets> {
-        public static final int constructor = 896555914;
-        public boolean exclude_featured;
-        public int flags;
-        public long hash;
-        public String q;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(896555914);
-            int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.q);
-            outputSerializedData.writeInt64(this.hash);
-        }
-
-        @Override
-        public messages_FoundStickerSets deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_FoundStickerSets.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_searchStickers extends TLMethod<messages_FoundStickers> {
-        public static final int constructor = 699516522;
-        public boolean emojis;
-        public String emoticon;
-        public int flags;
-        public long hash;
-        public ArrayList<String> lang_code = new ArrayList<>();
-        public int limit;
-        public int offset;
-        public String q;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(699516522);
-            int flag = TLObject.setFlag(this.flags, 1, this.emojis);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.q);
-            outputSerializedData.writeString(this.emoticon);
-            Vector.serializeString(outputSerializedData, this.lang_code);
-            outputSerializedData.writeInt32(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-            outputSerializedData.writeInt64(this.hash);
-        }
-
-        @Override
-        public messages_FoundStickers deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_FoundStickers.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_sendBotRequestedPeer extends TLMethod<Updates> {
-        public static final int constructor = 1818030759;
-        public int button_id;
-        public int flags;
-        public int msg_id;
-        public InputPeer peer;
-        public ArrayList<InputPeer> requested_peers = new ArrayList<>();
-        public String webapp_req_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1818030759);
-            int i = this.flags;
-            if (this.webapp_req_id != null) {
+            int flag5 = TLObject.setFlag(flag4, 16384, this.noforwards);
+            this.flags = flag5;
+            int flag6 = TLObject.setFlag(flag5, 32768, this.update_stickersets_order);
+            this.flags = flag6;
+            int flag7 = TLObject.setFlag(flag6, 65536, this.invert_media);
+            this.flags = flag7;
+            int flag8 = TLObject.setFlag(flag7, 524288, this.allow_paid_floodskip);
+            this.flags = flag8;
+            boolean z2 = false;
+            if (this.suggested_post != null) {
                 z = true;
             } else {
                 z = false;
             }
-            int flag = TLObject.setFlag(i, 2, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
+            int flag9 = TLObject.setFlag(flag8, 4194304, z);
+            this.flags = flag9;
+            if (this.rich_message != null) {
+                z2 = true;
+            }
+            int flag10 = TLObject.setFlag(flag9, 8388608, z2);
+            this.flags = flag10;
+            outputSerializedData.writeInt32(flag10);
             this.peer.serializeToStream(outputSerializedData);
             if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.msg_id);
+                this.reply_to.serializeToStream(outputSerializedData);
             }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.webapp_req_id);
-            }
-            outputSerializedData.writeInt32(this.button_id);
-            Vector.serialize(outputSerializedData, this.requested_peers);
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_setBotWidgetQueryAnswer extends TLMethod<Bool> {
-        public static final int constructor = -120722326;
-        public int flags;
-        public long query_id;
-        public String result;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-120722326);
-            int i = this.flags;
-            if (this.result != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.query_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.result);
-            }
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_setChatTheme extends TLMethod<Updates> {
-        public static final int constructor = 135398089;
-        public InputPeer peer;
-        public InputChatTheme theme;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(135398089);
-            this.peer.serializeToStream(outputSerializedData);
-            this.theme.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_setShareTheme extends TLMethod<Bool> {
-        public static final int constructor = 1770691354;
-        public InputPeer peer;
-        public ShareTheme theme;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1770691354);
-            this.peer.serializeToStream(outputSerializedData);
-            this.theme.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_setTyping extends TLMethod<Bool> {
-        public static final int constructor = 1486110434;
-        public SendMessageAction action;
-        public int flags;
-        public InputPeer peer;
-        public int top_msg_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1486110434);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            this.action.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_summarizeText extends TLMethod<TL_textWithEntities> {
-        public static final int constructor = -1413754042;
-        public int flags;
-        public int id;
-        public InputPeer peer;
-        public String to_lang;
-        public String tone;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1413754042);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.to_lang);
-            }
+            outputSerializedData.writeString(this.message);
+            outputSerializedData.writeInt64(this.random_id);
             if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.tone);
-            }
-        }
-
-        @Override
-        public TL_textWithEntities deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_textWithEntities.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_toggleNoForwards extends TLMethod<Updates> {
-        public static final int constructor = -1308091851;
-        public boolean enabled;
-        public int flags;
-        public InputPeer peer;
-        public int request_msg_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1308091851);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.request_msg_id);
-            }
-        }
-
-        @Override
-        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_translateRichMessage extends TLMethod<TL_messages_translatedRichMessage> {
-        public static final int constructor = 262611257;
-        public int flags;
-        public InputPeer peer;
-        public String ref;
-        public String to_lang;
-        public String tone;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public ArrayList<TL_iv.TL_inputRichMessage> text = new ArrayList<>();
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(262611257);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.peer.serializeToStream(outputSerializedData);
-                Vector.serializeInt(outputSerializedData, this.id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                Vector.serialize(outputSerializedData, this.text);
-            }
-            outputSerializedData.writeString(this.to_lang);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.tone);
+                this.reply_markup.serializeToStream(outputSerializedData);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.ref);
+                Vector.serialize(outputSerializedData, this.entities);
+            }
+            if (TLObject.hasFlag(this.flags, 1024)) {
+                outputSerializedData.writeInt32(this.schedule_date);
+            }
+            if (TLObject.hasFlag(this.flags, 16777216)) {
+                outputSerializedData.writeInt32(this.schedule_repeat_period);
+            }
+            if (TLObject.hasFlag(this.flags, 8192)) {
+                this.send_as.serializeToStream(outputSerializedData);
+            }
+            if (TLObject.hasFlag(this.flags, 131072)) {
+                this.quick_reply_shortcut.serializeToStream(outputSerializedData);
+            }
+            if (TLObject.hasFlag(this.flags, 262144)) {
+                outputSerializedData.writeInt64(this.effect);
+            }
+            if (TLObject.hasFlag(this.flags, 2097152)) {
+                outputSerializedData.writeInt64(this.allow_paid_stars);
+            }
+            if (TLObject.hasFlag(this.flags, 4194304)) {
+                this.suggested_post.serializeToStream(outputSerializedData);
+            }
+            if (TLObject.hasFlag(this.flags, 8388608)) {
+                this.rich_message.serializeToStream(outputSerializedData);
             }
         }
 
         @Override
-        public TL_messages_translatedRichMessage deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_translatedRichMessage.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_translateText extends TLMethod<TL_messages_translateResult> {
-        public static final int constructor = -164244753;
-        public int flags;
-        public InputPeer peer;
-        public String ref;
-        public String to_lang;
-        public String tone;
-        public ArrayList<Integer> id = new ArrayList<>();
-        public ArrayList<TL_textWithEntities> text = new ArrayList<>();
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-164244753);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.peer.serializeToStream(outputSerializedData);
-                Vector.serializeInt(outputSerializedData, this.id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                Vector.serialize(outputSerializedData, this.text);
-            }
-            outputSerializedData.writeString(this.to_lang);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.tone);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.ref);
-            }
-        }
-
-        @Override
-        public TL_messages_translateResult deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_translateResult.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_messages_unpinAllMessages extends TLMethod<TL_messages_affectedHistory> {
-        public static final int constructor = 103667527;
-        public int flags;
-        public InputPeer peer;
-        public InputPeer saved_peer_id;
-        public int top_msg_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(103667527);
-            int i = this.flags;
-            if (this.saved_peer_id != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 2, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.top_msg_id);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.saved_peer_id.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public TL_messages_affectedHistory deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class TL_payments_getPaymentForm extends TLMethod<PaymentForm> {
-        public static final int constructor = 924093883;
-        public int flags;
-        public InputInvoice invoice;
-        public TL_dataJSON theme_params;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(924093883);
-            outputSerializedData.writeInt32(this.flags);
-            this.invoice.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.theme_params.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public PaymentForm deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return PaymentForm.TLdeserialize(inputSerializedData, i, z);
+        public Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return Updates.TLdeserialize(inputSerializedData, i, z);
         }
     }
 
@@ -81494,25 +71347,6 @@ public class TLRPC {
         }
     }
 
-    public static class TL_messages_sendEncryptedMultiMedia extends TLObject {
-        public static final int constructor = -892679478;
-        public ArrayList<TL_decryptedMessage> messages = new ArrayList<>();
-        public ArrayList<InputEncryptedFile> files = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return messages_SentEncryptedMessage.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void freeResources() {
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-        }
-    }
-
     public static class TL_botAppNotModified extends BotApp {
         public static final int constructor = 1571189943;
 
@@ -81929,9 +71763,9 @@ public class TLRPC {
             tL_fileLocationToBeDeprecated2.local_id = 99;
             if (z2 && this.stripped_thumb != null) {
                 try {
-                    this.strippedBitmap = new BitmapDrawable(py5.B("b", this.stripped_thumb));
+                    this.strippedBitmap = new BitmapDrawable(fu5.B("b", this.stripped_thumb));
                 } catch (Throwable th) {
-                    pj4.g(th, true);
+                    zf4.g(th, true);
                 }
             }
         }
@@ -82199,7 +72033,7 @@ public class TLRPC {
             this.photo = ChatPhoto.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z, z2);
             this.date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 512)) {
-                this.restriction_reason = Vector.deserialize(inputSerializedData, new gzb((byte) 7), z);
+                this.restriction_reason = Vector.deserialize(inputSerializedData, new stb((byte) 18), z);
             }
             if (TLObject.hasFlag(this.flags, 16384)) {
                 this.admin_rights = TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -82214,7 +72048,7 @@ public class TLRPC {
                 this.participants_count = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags2, 1)) {
-                this.usernames = Vector.deserialize(inputSerializedData, new gzb((byte) 8), z);
+                this.usernames = Vector.deserialize(inputSerializedData, new stb((byte) 19), z);
             }
         }
 
@@ -82606,8 +72440,8 @@ public class TLRPC {
 
         public Document getDocument() {
             if (!this.alt_documents.isEmpty()) {
-                ep7 s1 = ep7.s1(ztc.w0);
-                if (!s1.getUserConfig().p() || !s1.W3) {
+                pk7 u1 = pk7.u1(znc.t0);
+                if (!u1.getUserConfig().p() || !u1.T3) {
                     return this.alt_documents.get(0);
                 }
             }

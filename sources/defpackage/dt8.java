@@ -1,8 +1,11 @@
 package defpackage;
-public final class dt8 {
-    public final boolean a;
 
-    public dt8(boolean z) {
-        this.a = z;
+import android.content.Context;
+public final class dt8 extends gt8 {
+    public final et8 e;
+
+    public dt8(et8 et8Var, Context context) {
+        super(et8Var.s, context);
+        this.e = et8Var;
     }
 }

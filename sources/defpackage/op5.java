@@ -1,38 +1,70 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class op5 implements tu3 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.view.View;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.CountDownLatch;
+public abstract class op5 {
+    public static Runnable c;
+    public static Boolean h;
+    public static final HashSet a = new HashSet();
+    public static volatile boolean b = false;
+    public static boolean d = true;
+    public static boolean e = false;
+    public static boolean f = false;
+    public static boolean g = false;
 
-    public op5(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public static void a() {
+        gz2 gz2Var = fu5.z().p;
+        CountDownLatch countDownLatch = (CountDownLatch) gz2Var.c;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            gz2Var.c = null;
+        }
+        b = false;
+        e = false;
+        g = false;
+        c = null;
+        Iterator it = a.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        a.clear();
     }
 
-    @Override
-    public final void dispose() {
-        switch (this.a) {
-            case 0:
-                ((pp5) this.b).c.removeCallbacks((ibc) this.c);
-                return;
-            default:
-                String str = (String) this.b;
-                mv7 mv7Var = (mv7) this.c;
-                synchronized (nv7.b) {
-                    LinkedHashMap linkedHashMap = nv7.c;
-                    nv7 nv7Var = (nv7) linkedHashMap.get(str);
-                    if (nv7Var != null) {
-                        nv7Var.a.remove(mv7Var);
-                        if (nv7Var.a.isEmpty()) {
-                            linkedHashMap.remove(str);
-                            nv7Var.stopWatching();
-                        }
-                    }
-                }
-                return;
+    public static boolean b(View view) {
+        if (b) {
+            a.add(view);
         }
+        return b;
+    }
+
+    public static boolean c(View... viewArr) {
+        boolean z;
+        Boolean bool = h;
+        if (bool == null) {
+            if (hqa.o() != 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            bool = Boolean.valueOf(z);
+            h = bool;
+        }
+        if (!bool.booleanValue()) {
+            return false;
+        }
+        if (b) {
+            a.addAll(Arrays.asList(viewArr));
+        }
+        return b;
+    }
+
+    public static boolean d() {
+        if (!b && !e && !g) {
+            return false;
+        }
+        return true;
     }
 }

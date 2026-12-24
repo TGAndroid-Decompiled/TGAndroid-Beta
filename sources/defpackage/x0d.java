@@ -1,14 +1,29 @@
 package defpackage;
-public interface x0d {
-    public static final e4g F = new e4g((byte) 29);
 
-    void b(b1d b1dVar);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class x0d extends AnimatorListenerAdapter {
+    public final byte a;
+    public final z0d b;
 
-    void c0();
+    public x0d(z0d z0dVar, byte b) {
+        this.a = b;
+        this.b = z0dVar;
+    }
 
-    void k0(z0d z0dVar);
-
-    void l0();
-
-    void onFirstFrameRendered();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z0d z0dVar = this.b;
+        switch (b) {
+            case 0:
+                z0dVar.r = 0;
+                z0dVar.invalidate();
+                return;
+            default:
+                z0dVar.s = 0;
+                z0dVar.invalidate();
+                return;
+        }
+    }
 }

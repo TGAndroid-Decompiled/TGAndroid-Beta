@@ -1,30 +1,42 @@
 package defpackage;
-
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
-public final class fc1 implements Runnable {
+public final class fc1 implements qw4 {
     public final byte a;
-    public final CameraController b;
-    public final CameraSession c;
+    public final Object b;
 
-    public fc1(CameraController cameraController, CameraSession cameraSession, byte b) {
-        this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
+    public fc1(or7 or7Var, nr7 nr7Var) {
+        this.a = (byte) 1;
+        this.b = or7Var;
     }
 
     @Override
-    public final void run() {
+    public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
+        emc emcVar = emc.a;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                CameraController.b(cameraController, cameraSession);
-                return;
+                a03 a03Var = (a03) obj3;
+                ((a2) obj4).invoke((Throwable) obj);
+                return emcVar;
+            case 1:
+                or7 or7Var = (or7) obj4;
+                Throwable th = (Throwable) obj;
+                emc emcVar2 = (emc) obj2;
+                a03 a03Var2 = (a03) obj3;
+                or7.h.set(or7Var, null);
+                or7Var.f(null);
+                return emcVar;
             default:
-                CameraController.o(cameraController, cameraSession);
-                return;
+                Throwable th2 = (Throwable) obj;
+                emc emcVar3 = (emc) obj2;
+                a03 a03Var3 = (a03) obj3;
+                ((hfa) obj4).b();
+                return emcVar;
         }
+    }
+
+    public fc1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,17 +1,11 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class dac {
-    public int a;
-    public float b;
-    public String[] c;
-    public float d;
-    public float e;
-    public float[] f;
-    public float g;
-    public final RectF h = new RectF();
-    public Paint i;
-    public Paint j;
-    public float k;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class dac extends FrameLayout {
+    public TextView a;
+
+    public void setMessageText(String str) {
+        this.a.setText(str);
+    }
 }

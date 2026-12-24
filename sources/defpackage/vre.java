@@ -1,52 +1,17 @@
 package defpackage;
-public final class vre extends odf {
-    private static final vre zzf;
-    private static volatile dmf zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
+public final class vre implements m08 {
+    public static final vre a = new Object();
 
     static {
-        ?? odfVar = new odf();
-        zzf = odfVar;
-        odf.g(vre.class, odfVar);
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Object d(int i) {
-        dmf dmfVar;
-        switch (mse.a[i - 1]) {
-            case 1:
-                return new odf();
-            case 2:
-                return new kdf(zzf);
-            case 3:
-                return new smf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                dmf dmfVar2 = zzg;
-                if (dmfVar2 == null) {
-                    synchronized (vre.class) {
-                        dmf dmfVar3 = zzg;
-                        dmfVar = dmfVar3;
-                        if (dmfVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            dmfVar = obj;
-                        }
-                    }
-                    return dmfVar;
-                }
-                return dmfVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                hpd.a();
-                break;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

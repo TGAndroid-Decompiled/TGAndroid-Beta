@@ -1,41 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.messenger.ImageReceiver;
-public final class pg2 extends xf0 {
-    Path K;
-    public final b7b L;
-    public final qg2 M;
+import org.telegram.tgnet.TLRPC;
+public final class pg2 implements c3c {
+    public final vg2 a;
 
-    public pg2(qg2 qg2Var, Context context, b7b b7bVar) {
-        super(context);
-        this.M = qg2Var;
-        this.L = b7bVar;
-        this.K = new Path();
+    public pg2(vg2 vg2Var) {
+        this.a = vg2Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.M.h) {
-            this.K.rewind();
-            RectF rectF = cm.P;
-            ImageReceiver imageReceiver = this.a;
-            rectF.set(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), this.a.w());
-            this.K.addRoundRect(rectF, cm.M(2.0f), cm.M(2.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.K);
-            int o = lq2.o(-1, 82);
-            b7b b7bVar = this.L;
-            b7bVar.h(o);
-            ImageReceiver imageReceiver2 = this.a;
-            b7bVar.setBounds((int) imageReceiver2.O0, (int) imageReceiver2.P0, (int) imageReceiver2.v(), (int) this.a.w());
-            b7bVar.draw(canvas);
-            invalidate();
-            canvas.restore();
+    public final boolean a() {
+        return this.a.C1;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final void n(boolean z) {
+        TLRPC.WallPaper wallPaper;
+        vg2 vg2Var = this.a;
+        zv1 zv1Var = vg2Var.q1;
+        vg2Var.C1 = !vg2Var.C1;
+        if (vg2Var.B1 != null) {
+            vg2Var.E1 = true;
+            zv1Var.x7 = true;
+            if (vg2Var.F0()) {
+                wallPaper = null;
+            } else {
+                wallPaper = vg2Var.n1.g;
+            }
+            TLRPC.WallPaper wallPaper2 = wallPaper;
+            e24 e24Var = vg2Var.B1.a;
+            boolean z2 = e24Var.a;
+            xv1 xv1Var = vg2Var.n1;
+            if (z2) {
+                xv1Var.q(null, wallPaper2, z, Boolean.valueOf(vg2Var.C1), false);
+            } else {
+                xv1Var.q(e24Var, wallPaper2, z, Boolean.valueOf(vg2Var.C1), false);
+            }
+            zv1Var.x7 = false;
         }
     }
 }

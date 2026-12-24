@@ -1,4 +1,8 @@
 package defpackage;
-public interface u48 {
-    int a();
+
+import android.content.pm.PackageManager;
+public abstract class u48 {
+    public static boolean a(PackageManager packageManager) {
+        return packageManager.hasSystemFeature("android.hardware.fingerprint");
+    }
 }

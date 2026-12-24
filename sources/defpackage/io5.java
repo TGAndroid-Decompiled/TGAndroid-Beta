@@ -1,5 +1,5 @@
 package defpackage;
-public final class io5 {
-    public int[] a;
-    public float[] b;
+
+import java.io.IOException;
+public final class io5 extends IOException {
 }

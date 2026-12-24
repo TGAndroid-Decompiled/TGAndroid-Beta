@@ -1,25 +1,156 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class wl3 extends na {
-    public final long c;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class wl3 {
+    public final om3 a;
 
-    public wl3(long j) {
-        super(0, false);
-        this.c = j;
+    public wl3(om3 om3Var) {
+        this.a = om3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final long a() {
+        om3 om3Var = this.a;
+        fl3 fl3Var = om3Var.H3;
+        if (fl3Var != null && (fl3Var.getFragment() instanceof scc)) {
+            return -((scc) om3Var.H3.getFragment()).a;
         }
-        if ((obj instanceof wl3) && this.c == ((wl3) obj).c) {
-            return true;
-        }
-        return false;
+        return 0L;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.c));
+    public final void b() {
+        ArrayList arrayList;
+        int i;
+        om3 om3Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(om3Var.getParentActivity());
+        b8a b8aVar = om3Var.D0.e0;
+        boolean z = b8aVar.O;
+        de deVar = alertDialog$Builder.a;
+        if (z && b8aVar.O()) {
+            deVar.S = wi6.M0(2131752015, null);
+            b8a b8aVar2 = om3Var.D0.e0;
+            if (b8aVar2.O) {
+                arrayList = b8aVar2.w0;
+            } else {
+                arrayList = b8aVar2.v0;
+            }
+            if (arrayList != null) {
+                i = arrayList.size();
+            } else {
+                i = 0;
+            }
+            deVar.U = wi6.G(i, "ClearSearchAlertPartial", new Object[0]);
+            alertDialog$Builder.j(wi6.M0(2131752057, null), new vd(this) {
+                public final wl3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void u(de deVar2, int i2) {
+                    byte b = r2;
+                    wl3 wl3Var = this.b;
+                    switch (b) {
+                        case 0:
+                            wl3Var.a.D0.e0.E();
+                            return;
+                        default:
+                            om3 om3Var2 = wl3Var.a;
+                            boolean O = om3Var2.D0.e0.O();
+                            ul3 ul3Var = om3Var2.D0;
+                            if (O) {
+                                ul3Var.e0.E();
+                                return;
+                            }
+                            b8a b8aVar3 = ul3Var.e0;
+                            b8aVar3.k0.c();
+                            b8aVar3.K.clear();
+                            b8aVar3.f();
+                            return;
+                    }
+                }
+            });
+        } else {
+            deVar.S = wi6.M0(2131752012, null);
+            deVar.U = wi6.M0(2131752017, null);
+            alertDialog$Builder.j(wi6.M0(2131752055, null), new vd(this) {
+                public final wl3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void u(de deVar2, int i2) {
+                    byte b = r2;
+                    wl3 wl3Var = this.b;
+                    switch (b) {
+                        case 0:
+                            wl3Var.a.D0.e0.E();
+                            return;
+                        default:
+                            om3 om3Var2 = wl3Var.a;
+                            boolean O = om3Var2.D0.e0.O();
+                            ul3 ul3Var = om3Var2.D0;
+                            if (O) {
+                                ul3Var.e0.E();
+                                return;
+                            }
+                            b8a b8aVar3 = ul3Var.e0;
+                            b8aVar3.k0.c();
+                            b8aVar3.K.clear();
+                            b8aVar3.f();
+                            return;
+                    }
+                }
+            });
+        }
+        alertDialog$Builder.g(wi6.M0(2131752564, null), null);
+        om3Var.showDialog(deVar);
+        TextView textView = (TextView) deVar.d(-1);
+        if (textView != null) {
+            r1c.X(textView, p0c.k7, om3Var.getResourceProvider());
+        }
+    }
+
+    public final void c() {
+        int i;
+        ul3 ul3Var = this.a.D0;
+        if (ul3Var != null) {
+            fh9 fh9Var = ul3Var.g0;
+            int i2 = ul3Var.U0;
+            if (i2 > 0) {
+                i = i2 + 1;
+            } else {
+                i = 0;
+            }
+            fh9Var.b(i);
+            ul3Var.U0 = ul3Var.e0.b();
+        }
+    }
+
+    public final void d(boolean z, boolean z2) {
+        om3 om3Var = this.a;
+        if (om3Var.D0.c0.getVisibility() == 0) {
+            z2 = true;
+        }
+        if (om3Var.l2 && om3Var.m2) {
+            ul3 ul3Var = om3Var.D0;
+            if (ul3Var.c0 != null) {
+                if (!z && ul3Var.e0.b() == 0) {
+                    om3Var.D0.c0.e(false, z2);
+                } else {
+                    om3Var.D0.c0.e(true, z2);
+                }
+            }
+        }
+        if (z && om3Var.D0.e0.b() == 0) {
+            ul3 ul3Var2 = om3Var.D0;
+            ul3Var2.g0.a();
+            ul3Var2.b0.invalidate();
+            ul3Var2.U0 = 0;
+        }
     }
 }

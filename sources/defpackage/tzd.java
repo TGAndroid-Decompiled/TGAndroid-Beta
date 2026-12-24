@@ -1,5 +1,8 @@
 package defpackage;
+public abstract class tzd {
+    public static final int a = 0;
 
-import android.os.IInterface;
-public interface tzd extends IInterface {
+    static {
+        tzd.class.getClassLoader();
+    }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class r5f implements j58 {
-    public static final r5f a = new Object();
+
+import java.util.logging.Logger;
+public abstract class r5f {
+    public static final int a = 0;
 
     static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(r5f.class.getName());
     }
 }

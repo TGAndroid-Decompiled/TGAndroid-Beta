@@ -1,38 +1,57 @@
 package defpackage;
 
-import java.util.List;
-import java.util.RandomAccess;
-public final class x2 extends y2 implements RandomAccess {
-    public final y2 a;
-    public final int b;
-    public final int c;
+import java.util.ListIterator;
+public final class x2 extends w2 implements ListIterator {
+    public final z2 d;
 
-    public x2(y2 y2Var, int i, int i2) {
-        this.a = y2Var;
-        this.b = i;
-        pbe.a(i, i2, y2Var.f());
-        this.c = i2 - i;
-    }
-
-    @Override
-    public final int f() {
-        return this.c;
-    }
-
-    @Override
-    public final Object get(int i) {
-        int i2 = this.c;
-        if (i >= 0 && i < i2) {
-            return this.a.get(this.b + i);
+    public x2(z2 z2Var, int i) {
+        super(z2Var);
+        this.d = z2Var;
+        int c = z2Var.c();
+        if (i >= 0 && i <= c) {
+            this.b = i;
+        } else {
+            xu3.e(o40.i(i, c, "index: ", ", size: "));
+            throw null;
         }
-        au3.e(y40.h(i, i2, "index: ", ", size: "));
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.b > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.b;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.b - 1;
+            this.b = i;
+            return this.d.get(i);
+        }
+        ad5.n();
         return null;
     }
 
     @Override
-    public final List subList(int i, int i2) {
-        pbe.a(i, i2, this.c);
-        int i3 = this.b;
-        return new x2(this.a, i + i3, i3 + i2);
+    public final int previousIndex() {
+        return this.b - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

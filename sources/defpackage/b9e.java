@@ -1,22 +1,25 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class b9e extends z7e {
-    public final h9e r;
-
-    public b9e(h9e h9eVar) {
-        super((byte) 4);
-        this.r = h9eVar;
-    }
-
-    @Override
-    public final Object get(int i) {
-        p9e p9eVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(p9eVar.c.x.get(i), p9eVar.d.get(i));
-    }
-
-    @Override
-    public final int size() {
-        return this.r.s.d.size();
+import java.util.LinkedHashMap;
+public final class b9e {
+    public static o8e a(Object obj, Object obj2) {
+        o8e o8eVar = (o8e) obj;
+        o8e o8eVar2 = (o8e) obj2;
+        if (!o8eVar2.isEmpty()) {
+            if (!o8eVar.a) {
+                if (o8eVar.isEmpty()) {
+                    o8eVar = new o8e();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(o8eVar);
+                    linkedHashMap.a = true;
+                    o8eVar = linkedHashMap;
+                }
+            }
+            o8eVar.b();
+            if (!o8eVar2.isEmpty()) {
+                o8eVar.putAll(o8eVar2);
+            }
+        }
+        return o8eVar;
     }
 }

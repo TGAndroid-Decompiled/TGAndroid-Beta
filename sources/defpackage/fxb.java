@@ -1,105 +1,22 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public final class fxb extends View {
-    public static final int h = 0;
-    public String a;
-    public Drawable b;
-    public boolean c;
-    public int d;
-    public final hn e;
-    public final gxb f;
-
-    public fxb(gxb gxbVar, Context context) {
-        super(context);
-        this.f = gxbVar;
-        this.d = 0;
-        this.e = new hn(350L, this, new OvershootInterpolator(5.0f));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (isPressed()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float e = ((1.0f - this.e.e(false, f)) * 0.2f) + 0.8f;
-        if (this.b != null) {
-            int height = getHeight() - getPaddingBottom();
-            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            canvas.scale(e, e, getWidth() / 2, (getPaddingTop() + height) / 2);
-            Drawable drawable = this.b;
-            if (drawable instanceof rm) {
-                ((rm) drawable).p(System.currentTimeMillis());
-            }
-            this.b.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof rm) {
-            ((rm) drawable).b(this);
-        }
-        this.c = true;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof rm) {
-            ((rm) drawable).o(this);
-        }
-        this.c = false;
-    }
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class fxb extends FrameLayout {
+    public TextView a;
 
     @Override
     public final void onMeasure(int i, int i2) {
-        float f;
-        int M = cm.M(3.0f);
-        float f2 = 6.66f;
-        if (this.d == 0) {
-            f = 0.0f;
-        } else {
-            f = 6.66f;
-        }
-        int M2 = cm.M(f + 3.0f);
-        int M3 = cm.M(3.0f);
-        if (this.d != 0) {
-            f2 = 0.0f;
-        }
-        setPadding(M, M2, M3, cm.M(f2 + 3.0f));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cm.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(52.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
-    public void setDirection(int i) {
-        this.d = i;
-        invalidate();
-    }
-
-    public void setImageDrawable(Drawable drawable) {
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof rm) {
-            ((rm) drawable2).o(this);
-        }
-        this.b = drawable;
-        if ((drawable instanceof rm) && this.c) {
-            ((rm) drawable).b(this);
-        }
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
     @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        invalidate();
+    public final void onDraw(Canvas canvas) {
     }
 }

@@ -40,37 +40,6 @@ public class TL_fragment {
         }
     }
 
-    public static class TL_assignUsername extends TLObject {
-        public static final int constructor = 1657372132;
-        public int flags;
-        public TLRPC.InputPeer peer;
-        public String username;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return AssignUsernameResult.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1657372132);
-            int i = this.flags;
-            if (this.peer != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.peer.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.username);
-        }
-    }
-
     public static class TL_assignUsernameResultAssigned extends AssignUsernameResult {
         public static final int constructor = 1352137268;
 
@@ -150,8 +119,8 @@ public class TL_fragment {
             this.crypto_currency = inputSerializedData.readString(z);
             this.crypto_amount = inputSerializedData.readInt64(z);
             this.url = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -201,22 +170,6 @@ public class TL_fragment {
             outputSerializedData.writeString(this.url);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_getCollectibleInfo extends TLObject {
-        public static final int constructor = -1105295942;
-        public InputCollectible collectible;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_collectibleInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1105295942);
-            this.collectible.serializeToStream(outputSerializedData);
         }
     }
 

@@ -1,28 +1,29 @@
 package defpackage;
 
-import com.google.android.gms.tasks.OnFailureListener;
-public final class vhd implements OnFailureListener {
-    public final byte a;
-    public final f71 b;
+import android.content.Context;
+public final class vhd {
+    public static final vhd b;
+    public fl0 a;
 
-    public vhd(f71 f71Var, byte b) {
-        this.a = b;
-        this.b = f71Var;
+    static {
+        ?? obj = new Object();
+        obj.a = null;
+        b = obj;
     }
 
-    @Override
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        f71 f71Var = this.b;
-        switch (b) {
-            case 0:
-                pj4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                f71Var.setLoading(false);
-                return;
-            default:
-                pj4.d("wear-auth: /token send failed: " + exc.getMessage());
-                f71Var.setLoading(false);
-                return;
+    public static fl0 a(Context context) {
+        fl0 fl0Var;
+        vhd vhdVar = b;
+        synchronized (vhdVar) {
+            fl0Var = vhdVar.a;
+            if (fl0Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                fl0Var = new fl0(context, (byte) 2);
+                vhdVar.a = fl0Var;
+            }
         }
+        return fl0Var;
     }
 }

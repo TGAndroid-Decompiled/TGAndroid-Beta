@@ -1,51 +1,28 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.PopupNotificationActivity;
-public final class a72 implements View.OnTouchListener {
-    public final byte a;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class a72 extends dc6 {
+    public final r32 r;
+
+    public a72(r32 r32Var, Context context) {
+        super(context);
+        this.r = r32Var;
+    }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-                return true;
-            case 17:
-                int i = PopupNotificationActivity.f0;
-                return true;
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
-                return true;
-            default:
-                int i2 = UndoView.m0;
-                return true;
-        }
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.Q.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

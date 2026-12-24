@@ -1,78 +1,135 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
-public final class wld implements Continuation, wj6, ju2, p7f {
-    public static final wld b = new wld((byte) 1);
-    public final byte a;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class wld extends gld {
+    public final TaskCompletionSource b;
+    public final byte c;
+    public final Object d;
 
-    public wld(byte b2) {
-        this.a = b2;
+    public wld(df6 df6Var, TaskCompletionSource taskCompletionSource) {
+        this(4, taskCompletionSource);
+        this.c = (byte) 1;
+        this.d = df6Var;
     }
 
-    public static void b(hmd hmdVar, boolean z) {
-        String str;
-        ot0 ot0Var;
-        j2a j2aVar;
-        xld g = amd.g(hmdVar);
-        StringBuilder sb = new StringBuilder("widget ");
-        sb.append(hmdVar.a);
-        sb.append(": engine process died");
-        if (z) {
-            str = ", restarting";
-        } else {
-            str = "";
-        }
-        le9.s(str, sb);
-        if (z && g != null && (j2aVar = g.y) != null) {
-            if (j2aVar.k0 && j2aVar.d0 != null) {
-                j2aVar.t0();
-                j2aVar.s0();
-            }
-        } else if (z && g != null && (ot0Var = g.p) != null && ot0Var.J) {
-            ot0Var.g();
-            ot0Var.f();
+    @Override
+    public final void a(Status status) {
+        this.b.trySetException(new bp(status));
+    }
+
+    @Override
+    public final void b(RuntimeException runtimeException) {
+        this.b.trySetException(runtimeException);
+    }
+
+    @Override
+    public final void c(zob zobVar, boolean z) {
+        byte b = this.c;
+    }
+
+    @Override
+    public final void d(ykd ykdVar) {
+        try {
+            k(ykdVar);
+        } catch (DeadObjectException e) {
+            a(bmd.e(e));
+            throw e;
+        } catch (RemoteException e2) {
+            a(bmd.e(e2));
+        } catch (RuntimeException e3) {
+            this.b.trySetException(e3);
         }
     }
 
     @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override
-    public final void f(Object obj) {
-        ((db5) obj).getClass();
-    }
-
-    @Override
-    public final Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
-        }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
-        }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
-    }
-
-    @Override
-    public final Object x(pp2 pp2Var) {
-        switch (this.a) {
-            case 3:
-                ts7 ts7Var = (ts7) pp2Var.b(ts7.class);
-                synchronized (z3g.class) {
-                    z3g.a(new Object());
-                }
-                return new Object();
+    public final vb4[] f(ykd ykdVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((kld) obj).a.b;
             default:
-                return new r0b((Context) pp2Var.b(Context.class));
+                kld kldVar = (kld) ykdVar.f.get((df6) obj);
+                if (kldVar == null) {
+                    return null;
+                }
+                return kldVar.a.b;
         }
+    }
+
+    @Override
+    public final boolean g(ykd ykdVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((kld) obj).a.c;
+            default:
+                kld kldVar = (kld) ykdVar.f.get((df6) obj);
+                if (kldVar != null && kldVar.a.c) {
+                    return true;
+                }
+                return false;
+        }
+    }
+
+    @Override
+    public final int h(ykd ykdVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((kld) obj).a.d;
+            default:
+                kld kldVar = (kld) ykdVar.f.get((df6) obj);
+                if (kldVar != null) {
+                    return kldVar.a.d;
+                }
+                return -1;
+        }
+    }
+
+    public final void k(ykd ykdVar) {
+        switch (this.c) {
+            case 0:
+                kld kldVar = (kld) this.d;
+                lld lldVar = kldVar.a;
+                lldVar.e.a.accept(ykdVar.b, this.b);
+                df6 df6Var = lldVar.a.b;
+                if (df6Var != null) {
+                    ykdVar.f.put(df6Var, kldVar);
+                    return;
+                }
+                return;
+            default:
+                kld kldVar2 = (kld) ykdVar.f.remove((df6) this.d);
+                if (kldVar2 != null) {
+                    ((dk9) kldVar2.b.c).b.accept(ykdVar.b, this.b);
+                    kldVar2.a.a.b = null;
+                    return;
+                }
+                this.b.trySetResult(Boolean.FALSE);
+                return;
+        }
+    }
+
+    public wld(int i, TaskCompletionSource taskCompletionSource) {
+        super(i);
+        this.b = taskCompletionSource;
+    }
+
+    public wld(kld kldVar, TaskCompletionSource taskCompletionSource) {
+        this(3, taskCompletionSource);
+        this.c = (byte) 0;
+        this.d = kldVar;
+    }
+
+    private final void i(zob zobVar, boolean z) {
+    }
+
+    private final void j(zob zobVar, boolean z) {
     }
 }

@@ -1,43 +1,56 @@
 package defpackage;
-public abstract class yub {
-    public static final String[] a;
-    public static final byte[] b;
+public final class yub {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public float[] f;
+    public boolean g;
 
-    static {
-        String[] strArr = new String[93];
-        for (int i = 0; i < 32; i++) {
-            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
+    public final int a(int i) {
+        float f;
+        if (i <= 0) {
+            return Integer.MAX_VALUE;
         }
-        strArr[34] = "\\\"";
-        strArr[92] = "\\\\";
-        strArr[9] = "\\t";
-        strArr[8] = "\\b";
-        strArr[10] = "\\n";
-        strArr[13] = "\\r";
-        strArr[12] = "\\f";
-        a = strArr;
-        byte[] bArr = new byte[93];
-        for (int i2 = 0; i2 < 32; i2++) {
-            bArr[i2] = 1;
+        int i2 = 0;
+        for (float f2 : this.f) {
+            if (f2 <= i) {
+                i2++;
+            } else {
+                i2 += (int) Math.ceil((f2 * 1.12f) / f);
+            }
         }
-        bArr[34] = 34;
-        bArr[92] = 92;
-        bArr[9] = 116;
-        bArr[8] = 98;
-        bArr[10] = 110;
-        bArr[13] = 114;
-        bArr[12] = 102;
-        b = bArr;
+        return Math.max(1, i2);
     }
 
-    public static final char a(int i) {
+    public final int b(int i) {
         int i2;
-        int i3 = i & 15;
-        if (i3 < 10) {
-            i2 = i3 + 48;
-        } else {
-            i2 = i3 + 87;
+        int i3;
+        if (!this.g && i > 1 && this.f != null) {
+            int i4 = this.d;
+            int i5 = this.e;
+            if (i4 < i5) {
+                if (a(i5) > i) {
+                    i2 = this.c;
+                    i3 = this.e;
+                    return i2 + i3;
+                }
+                int i6 = this.d;
+                int i7 = this.e;
+                while (i6 < i7) {
+                    int i8 = (i6 + i7) >>> 1;
+                    if (a(i8) <= i) {
+                        i7 = i8;
+                    } else {
+                        i6 = i8 + 1;
+                    }
+                }
+                return this.c + i6;
+            }
         }
-        return (char) i2;
+        i2 = this.c;
+        i3 = this.e;
+        return i2 + i3;
     }
 }

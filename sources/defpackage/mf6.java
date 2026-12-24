@@ -1,32 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class mf6 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final nf6 b;
-    public final of6 c;
+import java.io.Serializable;
+import java.util.AbstractSequentialList;
+import java.util.List;
+import java.util.ListIterator;
+public final class mf6 extends AbstractSequentialList implements Serializable {
+    public final List a;
+    public final kw4 b;
 
-    public mf6(of6 of6Var, nf6 nf6Var, byte b) {
-        this.a = b;
-        this.c = of6Var;
-        this.b = nf6Var;
+    public mf6(List list, kw4 kw4Var) {
+        list.getClass();
+        this.a = list;
+        this.b = kw4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        of6 of6Var = this.c;
-        nf6 nf6Var = this.b;
-        switch (b) {
-            case 0:
-                nf6Var.f = null;
-                of6Var.a();
-                return;
-            default:
-                nf6Var.f = null;
-                of6Var.a();
-                return;
-        }
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new kf6(this, this.a.listIterator(i), (byte) 1);
+    }
+
+    @Override
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
     }
 }

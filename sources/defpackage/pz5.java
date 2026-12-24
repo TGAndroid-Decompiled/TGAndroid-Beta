@@ -1,163 +1,52 @@
 package defpackage;
 
-import j$.lang.Iterable$CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
-public abstract class pz5 extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class pz5 implements View.OnClickListener {
+    public final byte a;
+    public final TLRPC.User b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final ai9 h;
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public pz5(ai9 ai9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = ai9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
     @Override
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public boolean contains(Object obj) {
-        if (((np9) this).e.b(obj) > 0) {
-            return true;
+    public final void onClick(View view) {
+        int i;
+        k0c k0cVar;
+        byte b = this.a;
+        ai9 ai9Var = this.h;
+        switch (b) {
+            case 0:
+                a06 a06Var = ((vz5) ai9Var).c;
+                gwb.b(a06Var.getContext(), a06Var.a, -a06Var.W1, this.b, this.c, this.d, this.e, this.f, a06Var.H0);
+                return;
+            case 1:
+                ProfileActivity profileActivity = ((n29) ai9Var).e;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                k0cVar = ((e) profileActivity).resourceProvider;
+                gwb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, k0cVar);
+                return;
+            default:
+                kua kuaVar = ((ysa) ai9Var).f;
+                gwb.b(kuaVar.getContext(), kuaVar.h1.getCurrentAccount(), kuaVar.Z0, this.b, this.c, this.d, this.e, this.f, kuaVar.r1);
+                return;
         }
-        return false;
-    }
-
-    public uz5 f() {
-        if (isEmpty()) {
-            xu4 xu4Var = uz5.b;
-            return hp9.e;
-        }
-        Object[] array = toArray(a);
-        xu4 xu4Var2 = uz5.b;
-        return uz5.o(array.length, array);
-    }
-
-    @Override
-    public final void forEach(Consumer consumer) {
-        Iterable$CC.$default$forEach(this, consumer);
-    }
-
-    public int g(int i, Object[] objArr) {
-        xsc n = n();
-        while (n.hasNext()) {
-            objArr[i] = n.next();
-            i++;
-        }
-        return i;
-    }
-
-    public Object[] j() {
-        return null;
-    }
-
-    public int k() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int l() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract boolean m();
-
-    public abstract xsc n();
-
-    @Override
-    public final Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeIf(Predicate predicate) {
-        return Collection.CC.$default$removeIf(this, predicate);
-    }
-
-    @Override
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override
-    public final java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        if (objArr.length < size) {
-            Object[] j = j();
-            if (j != null) {
-                return Arrays.copyOfRange(j, l(), k(), objArr.getClass());
-            }
-            if (objArr.length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (objArr.length > size) {
-            objArr[size] = null;
-        }
-        g(0, objArr);
-        return objArr;
-    }
-
-    @Override
-    public final j$.util.stream.Stream parallelStream() {
-        return Collection.CC.$default$parallelStream(this);
-    }
-
-    @Override
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override
-    public final j$.util.stream.Stream stream() {
-        return Collection.CC.$default$stream(this);
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override
-    public final Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
     }
 }

@@ -1,13 +1,35 @@
 package defpackage;
 
-import android.app.Notification;
-import android.net.Uri;
-public abstract class n28 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
+import android.content.DialogInterface;
+public final class n28 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final long c;
+
+    public n28(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
     }
 
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    t28.g(j);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    t28.g(j);
+                    return;
+                }
+                return;
+        }
     }
 }

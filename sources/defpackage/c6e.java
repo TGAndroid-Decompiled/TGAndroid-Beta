@@ -1,26 +1,45 @@
 package defpackage;
-public final class c6e extends q2e {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public c6e(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import android.os.Build;
+public abstract class c6e {
+    public static int a(rk0 rk0Var, qk0 qk0Var) {
+        byte b = rk0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (qk0Var != null) {
+            return 15;
+        }
+        return 255;
     }
 
-    @Override
-    public final Object get(int i) {
-        pwf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public static boolean b(int i) {
+        if ((i & 32768) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public static boolean c(int i) {
+        if (i != 15 && i != 255) {
+            if (i != 32768) {
+                if (i != 32783) {
+                    if (i != 33023 && i != 0) {
+                        return false;
+                    }
+                    return true;
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 <= 29) {
+                    return false;
+                }
+                return true;
+            } else if (Build.VERSION.SDK_INT < 30) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+        return true;
     }
 }

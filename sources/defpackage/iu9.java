@@ -1,29 +1,15 @@
 package defpackage;
+public final class iu9 implements Runnable {
+    public final byte a;
+    public final ku9 b;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public class iu9 implements Parcelable {
-    public static final Parcelable.Creator<iu9> CREATOR = new k97((byte) 18);
-    public gw5 a;
-
-    @Override
-    public final int describeContents() {
-        return 0;
+    public iu9(ku9 ku9Var, byte b) {
+        this.a = b;
+        this.b = ku9Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            gw5 gw5Var = this.a;
-            if (gw5Var == null) {
-                gw5Var = new hu9(this);
-                this.a = gw5Var;
-            }
-            parcel.writeStrongBinder(gw5Var.asBinder());
-        }
-    }
-
-    public void a(int i, Bundle bundle) {
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iu9.run():void");
     }
 }

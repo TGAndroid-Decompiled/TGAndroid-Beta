@@ -1,5 +1,16 @@
 package defpackage;
+public abstract class q7f {
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+    }
 
-import android.os.IInterface;
-public interface q7f extends IInterface {
+    public static void b(boolean z) {
+        if (z) {
+            return;
+        }
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+    }
 }

@@ -1,126 +1,14 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-public final class a81 {
-    public float A;
-    public float B;
-    public float C;
-    public float D;
-    public final c81 E;
-    public final Paint a;
-    public Bitmap b;
-    public float c;
-    public float d;
-    public final hn e;
-    public final hn f;
-    public float g;
-    public final hn h;
-    public float i;
-    public final hn j;
-    public final jo k;
-    public float l;
-    public final hn m;
-    public boolean n;
-    public final hn o;
-    Path p;
-    public final Paint q;
-    public final RectF r;
-    public final Paint s;
-    public final Paint t;
-    public final RectF u;
-    public RadialGradient v;
-    public Matrix w;
-    public float x;
-    public float y;
-    public float z;
+import android.content.Context;
+import android.view.ViewGroup;
+public final class a81 extends x71 {
+    public final i81 d;
 
-    public a81(c81 c81Var) {
-        this.E = c81Var;
-        Paint paint = new Paint(3);
-        this.a = paint;
-        paint.setColor(-1);
-        i83 i83Var = i83.h;
-        this.e = new hn(650L, c81Var, i83Var);
-        this.f = new hn(650L, c81Var, i83Var);
-        i83 i83Var2 = i83.g;
-        this.h = new hn(c81Var, 0L, 150L, i83Var2);
-        this.i = 1.0f;
-        this.j = new hn(c81Var, 0L, 150L, i83Var2);
-        jo joVar = new jo(false, true, true);
-        this.k = joVar;
-        this.m = new hn(c81Var, 0L, 150L, i83Var2);
-        this.o = new hn(c81Var, 0L, 200L, i83Var);
-        joVar.u(-1);
-        joVar.n(0.35f, 200L, i83Var);
-        joVar.x(cm.o());
-        joVar.w(cm.M(15.0f));
-        joVar.b = 17;
-        this.p = new Path();
-        Paint paint2 = new Paint(1);
-        this.q = paint2;
-        this.r = new RectF();
-        this.s = new Paint(1);
-        Paint paint3 = new Paint(1);
-        this.t = paint3;
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
-        this.u = new RectF();
-    }
-
-    public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
-        double d;
-        if (f10 > 0.0f && fk6.e(360928)) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = c81.f0;
-            if (j < 0) {
-                c81.f0 = currentTimeMillis;
-                j = currentTimeMillis;
-            }
-            float f11 = ((float) (currentTimeMillis - j)) / 10000.0f;
-            Bitmap bitmap = this.b;
-            if (bitmap != null) {
-                int width = bitmap.getWidth();
-                float f12 = width;
-                float O = cm.O(15.0f) / f12;
-                float f13 = 7.0f;
-                int floor = (int) Math.floor((f5 % 360.0f) / 7.0f);
-                int ceil = (int) Math.ceil((f6 % 360.0f) / 7.0f);
-                while (floor <= ceil) {
-                    float f14 = floor * f13;
-                    float sin = (float) (((((Math.sin(2000.0f * f14) + 1.0d) * 0.25d) + 1.0d) * (100.0f + f11)) % 1.0d);
-                    float f15 = 1.4142135f * f12;
-                    float f16 = f11;
-                    double U1 = cm.U1(f7 - f15, f8 + f15, sin);
-                    float d2 = (float) wz8.d(c81.f(f14), U1, f);
-                    float sin2 = (float) ((Math.sin(c81.f(f14)) * U1) + f2);
-                    float A = cyb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
-                    int i = width;
-                    float f17 = O;
-                    Paint paint = this.a;
-                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, cm.U1(1.0f, Math.min(cff.a(d2, sin2, f3, f4) / cm.O(64.0f), 1.0f), f9) * A)) * 255.0f));
-                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * cyb.A((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
-                    canvas.save();
-                    canvas.translate(d2, sin2);
-                    canvas.scale(sin3, sin3);
-                    float f18 = -(i >> 1);
-                    canvas.drawBitmap(this.b, f18, f18, paint);
-                    canvas.restore();
-                    floor++;
-                    O = f17;
-                    width = i;
-                    f11 = f16;
-                    f13 = 7.0f;
-                }
-            }
-        }
+    public a81(i81 i81Var, Context context) {
+        super(context);
+        this.d = i81Var;
+        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = bm.M(5.0f);
+        this.a.setOnClickListener(new k1(this, (byte) 28));
     }
 }

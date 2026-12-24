@@ -1,50 +1,60 @@
 package defpackage;
-public abstract class v8e implements Cloneable {
-    public final x8e a;
-    public x8e b;
-    public boolean c = false;
 
-    public v8e(x8e x8eVar) {
-        this.a = x8eVar;
-        this.b = (x8e) x8eVar.a(4);
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+public abstract class v8e {
+    public static final StringBuilder a;
+
+    static {
+        Locale locale = Locale.ROOT;
+        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
+        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
+        a = new StringBuilder(33);
     }
 
-    public final void a(x8e x8eVar) {
-        b();
-        x8e x8eVar2 = this.b;
-        uje ujeVar = uje.c;
-        ujeVar.getClass();
-        ujeVar.a(x8eVar2.getClass()).d(x8eVar2, x8eVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            x8e x8eVar = (x8e) this.b.a(4);
-            x8e x8eVar2 = this.b;
-            uje ujeVar = uje.c;
-            ujeVar.getClass();
-            ujeVar.a(x8eVar.getClass()).d(x8eVar, x8eVar2);
-            this.b = x8eVar;
-            this.c = false;
+    public static void a(long j, StringBuilder sb) {
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i == 0) {
+            sb.append("0s");
+            return;
         }
-    }
-
-    public final x8e c() {
-        boolean z = this.c;
-        x8e x8eVar = this.b;
-        if (z) {
-            return x8eVar;
+        sb.ensureCapacity(sb.length() + 27);
+        boolean z = false;
+        if (i < 0) {
+            sb.append("-");
+            if (j != Long.MIN_VALUE) {
+                j = -j;
+            } else {
+                j = Long.MAX_VALUE;
+                z = true;
+            }
         }
-        uje ujeVar = uje.c;
-        ujeVar.getClass();
-        ujeVar.a(x8eVar.getClass()).b(x8eVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final Object clone() {
-        v8e v8eVar = (v8e) this.a.a(5);
-        v8eVar.a(c());
-        return v8eVar;
+        if (j >= 86400000) {
+            sb.append(j / 86400000);
+            sb.append("d");
+            j %= 86400000;
+        }
+        if (true == z) {
+            j = 25975808;
+        }
+        if (j >= 3600000) {
+            sb.append(j / 3600000);
+            sb.append("h");
+            j %= 3600000;
+        }
+        if (j >= 60000) {
+            sb.append(j / 60000);
+            sb.append("m");
+            j %= 60000;
+        }
+        if (j >= 1000) {
+            sb.append(j / 1000);
+            sb.append("s");
+            j %= 1000;
+        }
+        if (j > 0) {
+            sb.append(j);
+            sb.append("ms");
+        }
     }
 }

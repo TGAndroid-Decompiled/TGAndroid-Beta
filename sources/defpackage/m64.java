@@ -1,18 +1,31 @@
 package defpackage;
-public final class m64 extends ojf {
-    public final i84 a;
+public final class m64 {
+    public final String a;
 
-    public m64(i84 i84Var) {
-        this.a = i84Var;
+    public m64(String str) {
+        if (str != null) {
+            this.a = str;
+        } else {
+            hed.f("name is null");
+            throw null;
+        }
     }
 
-    @Override
-    public final void a() {
-        this.a.j0 = false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof m64)) {
+            return false;
+        }
+        return this.a.equals(((m64) obj).a);
     }
 
-    @Override
-    public final void b() {
-        this.a.j0 = true;
+    public final int hashCode() {
+        return this.a.hashCode() ^ 1000003;
+    }
+
+    public final String toString() {
+        return o40.l(new StringBuilder("Encoding{name=\""), this.a, "\"}");
     }
 }

@@ -1,31 +1,16 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import com.google.android.gms.common.api.Scope;
 public abstract class rld {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public static final oy5 a;
+    public static final ap b;
 
-    public rld(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
-
-    public abstract Canvas a();
-
-    public abstract void b();
-
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
-        return true;
-    }
-
-    public void f() {
+    static {
+        ?? obj = new Object();
+        oy5 oy5Var = new oy5((byte) 2);
+        a = oy5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new ap("SignIn.API", oy5Var, obj);
     }
 }

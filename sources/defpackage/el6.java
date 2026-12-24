@@ -1,81 +1,85 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class el6 extends ReplacementSpan {
-    public final byte a;
-    public final Object b;
-    public final Paint c;
-    public final y2c d;
+import sun.misc.Unsafe;
+public class el6 {
+    public static final long a = cy.a.objectFieldOffset(el6.class.getDeclaredField("_cur$volatile"));
+    private volatile Object _cur$volatile = new gl6(8, false);
 
-    public el6(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new RectF();
-                this.c = new Paint(1);
-                this.d = new y2c(on6.M0(2131748507, null), 9.0f, cm.o());
-                return;
-            default:
-                this.b = new RectF();
-                this.c = new Paint(1);
-                this.d = new y2c(on6.M0(2131748507, null), 8.0f, cm.o());
-                return;
+    public final boolean a(Runnable runnable) {
+        el6 el6Var;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = a;
+            gl6 gl6Var = (gl6) unsafe.getObjectVolatile(this, j);
+            int a2 = gl6Var.a(runnable);
+            if (a2 == 0) {
+                return true;
+            }
+            if (a2 != 1) {
+                if (a2 != 2) {
+                    el6Var = this;
+                } else {
+                    return false;
+                }
+            } else {
+                gl6 c = gl6Var.c();
+                while (true) {
+                    Unsafe unsafe2 = cy.a;
+                    el6Var = this;
+                    if (!unsafe2.compareAndSwapObject(el6Var, a, gl6Var, c) && unsafe2.getObjectVolatile(el6Var, j) == gl6Var) {
+                        this = el6Var;
+                    }
+                }
+            }
+            this = el6Var;
         }
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        y2c y2cVar = this.d;
-        Object obj = this.b;
-        Paint paint2 = this.c;
-        switch (b) {
-            case 0:
-                float M = ((i3 + i5) / 2.0f) + cm.M(0.0f);
-                RectF rectF = (RectF) obj;
-                rectF.set(f, M - cm.M(6.0f), y2cVar.j() + f + cm.M(8.0f), cm.M(6.0f) + M);
-                paint2.setColor(-572850);
-                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
-                this.d.c(cm.M(4.0f) + f, M, 1.0f, -1, canvas);
+    public final void b() {
+        el6 el6Var;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = a;
+            gl6 gl6Var = (gl6) unsafe.getObjectVolatile(this, j);
+            if (gl6Var.b()) {
                 return;
-            case 1:
-                float M2 = ((i3 + i5) / 2.0f) + cm.M(1.33f);
-                RectF rectF2 = (RectF) obj;
-                rectF2.set(f, M2 - cm.M(7.0f), y2cVar.j() + f + cm.M(12.0f), cm.M(7.0f) + M2);
-                paint2.setColor(-572850);
-                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
-                this.d.c(cm.M(6.0f) + f, M2, 1.0f, -1, canvas);
-                return;
-            default:
-                float M3 = ((i3 + i5) / 2.0f) + cm.M(1.0f);
-                paint2.setColor(j6c.u0(j6c.xi, (f6c) obj));
-                RectF rectF3 = cm.P;
-                rectF3.set(f, M3 - cm.M(9.0f), cm.M(16.0f) + f + y2cVar.c, cm.M(9.0f) + M3);
-                canvas.drawRoundRect(rectF3, cm.M(9.0f), cm.M(9.0f), paint2);
-                this.d.c(f + cm.M(8.0f), M3, 1.0f, -1, canvas);
-                return;
+            }
+            gl6 c = gl6Var.c();
+            while (true) {
+                el6Var = this;
+                if (!cy.a.compareAndSwapObject(el6Var, a, gl6Var, c) && cy.a.getObjectVolatile(el6Var, j) == gl6Var) {
+                    this = el6Var;
+                }
+            }
+            this = el6Var;
         }
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return (int) (this.d.j() + cm.M(8.0f));
-            case 1:
-                return (int) (this.d.j() + cm.M(12.0f));
-            default:
-                return (int) (cm.M(16.0f) + this.d.c);
-        }
+    public final int c() {
+        gl6 gl6Var = (gl6) cy.a.getObjectVolatile(this, a);
+        gl6Var.getClass();
+        long longVolatile = cy.a.getLongVolatile(gl6Var, gl6.g);
+        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
     }
 
-    public el6(f6c f6cVar) {
-        this.a = (byte) 2;
-        this.b = f6cVar;
-        this.d = new y2c(on6.M0(2131744761, null), 12.0f, cm.o());
-        this.c = new Paint(1);
+    public final Object d() {
+        el6 el6Var;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = a;
+            gl6 gl6Var = (gl6) unsafe.getObjectVolatile(this, j);
+            Object d = gl6Var.d();
+            if (d != gl6.e) {
+                return d;
+            }
+            gl6 c = gl6Var.c();
+            while (true) {
+                el6Var = this;
+                if (!cy.a.compareAndSwapObject(el6Var, a, gl6Var, c) && cy.a.getObjectVolatile(el6Var, j) == gl6Var) {
+                    this = el6Var;
+                }
+            }
+            this = el6Var;
+        }
     }
 }

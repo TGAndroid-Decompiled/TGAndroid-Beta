@@ -1,168 +1,209 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class a7b {
-    public static HashMap n;
-    public final double a;
-    public final double b;
-    public final boolean c;
-    public final d79 d;
-    public final i26 e;
-    public z6b f;
-    public final int g;
-    public final int h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
-    public final HashMap k = new HashMap();
-    public int l = 0;
-    public final y6b m = new y6b(this, (byte) 0);
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_stars;
+public final class a7b extends View implements h0c {
+    public final of0 a;
+    public final y6b b;
+    public final gn c;
+    public boolean d;
+    public z6b e;
+    public boolean f;
+    public boolean h;
 
-    public a7b(int i, d79 d79Var, int i2, int i3) {
-        double d = 1.0d / ((int) cm.r);
-        this.a = d;
-        this.b = d * 4.0d;
-        this.c = i;
-        this.g = i2;
-        this.h = i3;
-        this.d = d79Var;
-        i26 i26Var = new i26((byte) 2, d79Var.getContext(), this);
-        this.e = i26Var;
-        i26Var.setSurfaceTextureListener(new m36(this, (byte) 3));
-        i26Var.setOpaque(false);
-        d79Var.addView(i26Var);
+    public a7b(Context context) {
+        super(context);
+        ?? obj = new Object();
+        obj.c = -16777216;
+        obj.d = -1;
+        this.b = obj;
+        gn gnVar = new gn(new x6b(this, (byte) 0), 380L, a73.h);
+        this.c = gnVar;
+        of0 of0Var = new of0(context);
+        this.a = of0Var;
+        of0Var.setCallback(this);
+        this.d = false;
+        gnVar.f(false, 0.0f);
+        a();
     }
 
-    public static a7b d(int i, View view, ViewGroup viewGroup) {
-        int min;
-        if (view != null) {
-            HashMap hashMap = n;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                n = hashMap;
-            }
-            a7b a7bVar = (a7b) hashMap.get(Integer.valueOf(i));
-            if (a7bVar == null) {
-                int o = hwa.o();
-                if (o != 1) {
-                    if (o != 2) {
-                        Point point = cm.q;
-                        min = Math.min(720, (int) (((point.x + point.y) / 2.0f) * 0.7f));
-                    } else {
-                        Point point2 = cm.q;
-                        min = Math.min(1280, (int) (((point2.x + point2.y) / 2.0f) * 1.0f));
-                    }
-                } else {
-                    Point point3 = cm.q;
-                    min = Math.min(900, (int) (((point3.x + point3.y) / 2.0f) * 0.8f));
-                }
-                if (viewGroup != null) {
-                    HashMap hashMap2 = n;
-                    Integer valueOf = Integer.valueOf(i);
-                    d79 d79Var = new d79(viewGroup.getContext(), (byte) 9);
-                    viewGroup.addView(d79Var);
-                    a7b a7bVar2 = new a7b(i, d79Var, min, min);
-                    hashMap2.put(valueOf, a7bVar2);
-                    a7bVar = a7bVar2;
-                } else {
-                    return null;
-                }
-            }
-            a7bVar.a(view);
-            return a7bVar;
+    public final void a() {
+        boolean z;
+        if (this.h && this.f) {
+            z = true;
+        } else {
+            z = false;
         }
-        return null;
+        this.d = z;
+        this.c.e(z);
+        setEnabled(this.d);
+        setClickable(this.d);
+        invalidate();
     }
 
-    public static a7b e(View view) {
-        Activity X = cm.X(view.getContext());
-        ViewGroup viewGroup = null;
-        if (X != null) {
-            View rootView = X.findViewById(16908290).getRootView();
-            if (rootView instanceof ViewGroup) {
-                viewGroup = (ViewGroup) rootView;
+    public float getVisibilityFactor() {
+        return this.c.c;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float e = this.c.e(this.d);
+        int E = vu8.E(24.0f, getMeasuredWidth(), 2);
+        canvas.save();
+        canvas.translate(E, (getMeasuredHeight() - bm.M(24.0f)) / 2);
+        canvas.scale(e, e, 0.0f, bm.M(12.0f));
+        int M = bm.M(24.0f);
+        int M2 = bm.M(24.0f);
+        of0 of0Var = this.a;
+        of0Var.setBounds(0, 0, M, M2);
+        y6b y6bVar = this.b;
+        int i = y6bVar.c;
+        if (of0Var.f != i) {
+            of0Var.f = i;
+            if (of0Var.c != null) {
+                of0Var.d.setColorFilter(i, PorterDuff.Mode.MULTIPLY);
+                of0Var.invalidateSelf();
             }
         }
-        return d(0, view, viewGroup);
-    }
-
-    public static void f(boolean z) {
-        z6b z6bVar;
-        HashMap hashMap = n;
-        if (hashMap != null) {
-            for (a7b a7bVar : hashMap.values()) {
-                if (!a7bVar.c && (z6bVar = a7bVar.f) != null) {
-                    z6bVar.b = z;
-                }
+        int i2 = y6bVar.d;
+        if (of0Var.e != i2) {
+            of0Var.e = i2;
+            Drawable drawable = of0Var.c;
+            if (drawable != null) {
+                drawable.setColorFilter(i2, PorterDuff.Mode.MULTIPLY);
+                of0Var.invalidateSelf();
             }
         }
-    }
-
-    public final void a(View view) {
-        if (!this.i) {
-            ArrayList arrayList = this.j;
-            if (!arrayList.contains(view)) {
-                arrayList.add(view);
-                int i = this.l;
-                this.l = i + 1;
-                this.k.put(view, Integer.valueOf(i));
-            }
+        int i3 = y6bVar.c | (-16777216);
+        if (of0Var.h != i3) {
+            of0Var.h = i3;
+            of0Var.b.v(i3, false);
+            of0Var.invalidateSelf();
         }
+        of0Var.draw(canvas);
+        canvas.restore();
     }
 
-    public final void b(View view) {
-        this.j.remove(view);
-        this.k.remove(view);
-        if (!this.i) {
-            y6b y6bVar = this.m;
-            cm.r(y6bVar);
-            cm.g3(y6bVar, 30L);
+    public void set(TL_stars.Tl_starsRating tl_starsRating) {
+        boolean z;
+        String str;
+        int i;
+        int b;
+        if (tl_starsRating != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public final void c(Canvas canvas, View view, int i, int i2, float f, boolean z) {
-        if (canvas != null && view != null) {
-            canvas.save();
-            Integer num = (Integer) this.k.get(view);
-            if (num == null) {
-                num = 0;
-            }
-            int i3 = this.g;
-            int i4 = this.h;
-            if (i > i3 || i2 > i4) {
-                float max = Math.max(i / i3, i2 / i4);
-                canvas.scale(max, max);
-            }
-            if (num.intValue() % 4 == 1) {
-                canvas.rotate(180.0f, i3 / 2.0f, i4 / 2.0f);
-            }
-            if (num.intValue() % 4 == 2) {
-                canvas.scale(-1.0f, 1.0f, i3 / 2.0f, i4 / 2.0f);
-            }
-            if (num.intValue() % 4 == 3) {
-                canvas.scale(1.0f, -1.0f, i3 / 2.0f, i4 / 2.0f);
-            }
-            i26 i26Var = this.e;
-            if (z) {
-                Bitmap bitmap = i26Var.getBitmap();
-                if (bitmap != null) {
-                    Paint paint = new Paint(7);
-                    paint.setColor(-1);
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    bitmap.recycle();
-                }
+        this.f = z;
+        a();
+        if (tl_starsRating == null) {
+            return;
+        }
+        int i2 = tl_starsRating.level;
+        of0 of0Var = this.a;
+        if (of0Var.r != i2 || of0Var.c == null || of0Var.d == null) {
+            io ioVar = of0Var.b;
+            if (i2 >= 0) {
+                str = Integer.toString(i2);
             } else {
-                i26Var.setAlpha(f);
-                i26Var.draw(canvas);
+                str = "!";
             }
-            canvas.restore();
+            ioVar.t(str, true, true);
+            of0Var.r = i2;
+            if (i2 < 0) {
+                b = 18;
+            } else {
+                if (i2 <= 10) {
+                    i = i2 - 1;
+                } else {
+                    i = (i2 / 10) + 8;
+                }
+                b = t7f.b(i, 0, 17);
+            }
+            Context context = of0Var.a;
+            if (of0Var.n != b || of0Var.c == null || of0Var.d == null) {
+                int i3 = b << 1;
+                Drawable mutate = context.getResources().getDrawable(of0.s[i3]).mutate();
+                of0Var.c = mutate;
+                int i4 = of0Var.e;
+                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+                mutate.setColorFilter(i4, mode);
+                Drawable mutate2 = context.getResources().getDrawable(of0.s[i3 + 1]).mutate();
+                of0Var.d = mutate2;
+                mutate2.setColorFilter(of0Var.f, mode);
+                of0Var.n = b;
+                Drawable drawable = of0Var.c;
+                if (drawable != null) {
+                    drawable.setBounds(of0Var.getBounds());
+                }
+                Drawable drawable2 = of0Var.d;
+                if (drawable2 != null) {
+                    drawable2.setBounds(of0Var.getBounds());
+                }
+            }
+            of0Var.invalidateSelf();
         }
+        setContentDescription(wi6.M0(2131754792, null) + " " + tl_starsRating.level);
+        invalidate();
+    }
+
+    public void setDelegate(z6b z6bVar) {
+        this.e = z6bVar;
+    }
+
+    public void setParentExpanded(float f) {
+        y6b y6bVar = this.b;
+        y6bVar.e = f;
+        y6bVar.a(y6bVar.a);
+        invalidate();
+    }
+
+    public void setResourcesProvider(k0c k0cVar) {
+        this.b.b = k0cVar;
+    }
+
+    public void setVisibility(boolean z) {
+        this.h = z;
+        a();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            y6b y6bVar = this.b;
+            y6bVar.a(y6bVar.a);
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && drawable != this.a) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

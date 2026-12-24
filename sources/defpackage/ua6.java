@@ -1,20 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ua6 extends c4 {
-    public static final Parcelable.Creator<ua6> CREATOR = new roe((byte) 3);
-    public String a;
-    public String b;
-    public ArrayList c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ua6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final va6 b;
+    public final wa6 c;
+
+    public ua6(wa6 wa6Var, va6 va6Var, byte b) {
+        this.a = b;
+        this.c = wa6Var;
+        this.b = va6Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.p(parcel, 4, this.c);
-        hkf.s(parcel, r);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wa6 wa6Var = this.c;
+        va6 va6Var = this.b;
+        switch (b) {
+            case 0:
+                va6Var.f = null;
+                wa6Var.a();
+                return;
+            default:
+                va6Var.f = null;
+                wa6Var.a();
+                return;
+        }
     }
 }

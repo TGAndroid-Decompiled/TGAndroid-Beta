@@ -1,11 +1,14 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface x56 {
-    void d(RectF rectF);
+import android.graphics.PointF;
+public final class x56 {
+    public final PointF a;
+    public final float b;
+    public final float c;
 
-    void f(Canvas canvas, float f);
-
-    void setScrimHidden(boolean z);
+    public x56(PointF pointF, float f, float f2) {
+        this.a = pointF;
+        this.b = f;
+        this.c = f2;
+    }
 }

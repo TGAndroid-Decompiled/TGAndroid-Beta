@@ -1,39 +1,15 @@
 package defpackage;
+public abstract class y3c {
+    public static final ThreadLocal a = new ThreadLocal();
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public class y3c extends MetricAffectingSpan {
-    public final TextPaint a;
-    public final String b;
-
-    public y3c(TextPaint textPaint, String str) {
-        this.a = textPaint;
-        this.b = str;
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
+    public static v74 a() {
+        ThreadLocal threadLocal = a;
+        v74 v74Var = (v74) threadLocal.get();
+        if (v74Var == null) {
+            zl0 zl0Var = new zl0(Thread.currentThread());
+            threadLocal.set(zl0Var);
+            return zl0Var;
         }
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+        return v74Var;
     }
 }

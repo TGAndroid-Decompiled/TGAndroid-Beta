@@ -1,47 +1,34 @@
 package defpackage;
-public final class iu7 implements cs7 {
-    public final int a;
 
-    public iu7(int i) {
-        boolean z;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        } else {
-            z = true;
-        }
-        nif.e("Unsupported orientation", z);
-        this.a = i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+public final class iu7 extends View implements e16 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final su7 d;
+
+    public iu7(su7 su7Var, Context context) {
+        super(context);
+        this.d = su7Var;
+        this.a = new Paint();
     }
 
     @Override
-    public final ew4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(p0c.X5);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, o40.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{fp2.p(themedColor, (alpha * 232) / 285), fp2.p(themedColor, (alpha * 176) / 285), fp2.p(themedColor, (alpha * 96) / 285), fp2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
-        if ((obj instanceof iu7) && this.a == ((iu7) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 527 + this.a;
-    }
-
-    public final String toString() {
-        return "Orientation= " + this.a;
-    }
-
-    @Override
-    public final void b(m57 m57Var) {
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

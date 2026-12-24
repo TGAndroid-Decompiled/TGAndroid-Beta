@@ -1,21 +1,17 @@
 package defpackage;
-public enum ky3 implements fk {
-    ED256(-260),
-    ED512(-261),
-    ED25519(-8),
-    ES256(-7),
-    ECDH_HKDF_256(-25),
-    ES384(-35),
-    ES512(-36);
-    
-    public final short a;
 
-    ky3(int i) {
-        this.a = i;
+import android.webkit.JavascriptInterface;
+public final class ky3 {
+    public final ly3 a;
+
+    public ky3(ly3 ly3Var) {
+        this.a = ly3Var;
     }
 
-    @Override
-    public final int a() {
-        return this.a;
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        if ("loaded".equals(str)) {
+            bm.g3(new uf3(this, (byte) 26));
+        }
     }
 }

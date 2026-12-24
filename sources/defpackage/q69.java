@@ -1,25 +1,44 @@
 package defpackage;
+public final class q69 implements Runnable {
+    public final byte a;
+    public final u69 b;
 
-import org.telegram.ui.ProfileActivity;
-public final class q69 extends js8 {
-    public final ProfileActivity a;
-
-    public q69(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public q69(u69 u69Var, byte b) {
+        this.a = b;
+        this.b = u69Var;
     }
 
     @Override
-    public final void F() {
-        this.a.i0.getImageReceiver().u0(true, true);
-    }
-
-    @Override
-    public final defpackage.qs8 M(defpackage.ug7 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q69.M(ug7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):qs8");
-    }
-
-    @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.u0.p(str, str2, z);
+    public final void run() {
+        byte b = this.a;
+        u69 u69Var = this.b;
+        switch (b) {
+            case 0:
+                if (!u69Var.T && !u69Var.S) {
+                    u69Var.a(1.0f);
+                    return;
+                }
+                return;
+            default:
+                if (!u69Var.T && !u69Var.S) {
+                    dm0.d(u69Var.F, u69Var.h);
+                    u69Var.G.d();
+                    f5d f5dVar = u69Var.r;
+                    q69 q69Var = new q69(u69Var, (byte) 0);
+                    y4d y4dVar = f5dVar.E;
+                    if (y4dVar != null) {
+                        if (y4dVar.b != null) {
+                            q69Var.run();
+                            return;
+                        } else {
+                            y4dVar.d = q69Var;
+                            return;
+                        }
+                    }
+                    q69Var.run();
+                    return;
+                }
+                return;
+        }
     }
 }

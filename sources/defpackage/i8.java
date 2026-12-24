@@ -39,7 +39,7 @@ public final class i8 extends AnimatorListenerAdapter {
                 }
                 int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
                 for (int i2 = 0; i2 < itemsCount; i2++) {
-                    View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i2);
+                    View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i2);
                     if (!(childAt instanceof l8)) {
                         if (childAt.isEnabled()) {
                             f = 1.0f;

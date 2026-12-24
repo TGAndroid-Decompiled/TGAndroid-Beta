@@ -1,30 +1,83 @@
 package defpackage;
-public abstract class l0e {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    public static String a(int i, byte[] bArr) {
-        int i2;
-        int length = bArr.length;
-        int i3 = length << 1;
-        if (i > 0) {
-            i2 = length / i;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class l0e extends c4 {
+    public static final Parcelable.Creator<l0e> CREATOR = new nzd((byte) 24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final qud e;
+    public final String f;
+    public final Bundle h;
+
+    public l0e(String str, String str2, String str3, String str4, qud qudVar, String str5, Bundle bundle) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = qudVar;
+        this.f = str5;
+        if (bundle != null) {
+            this.h = bundle;
         } else {
-            i2 = 0;
+            bundle = Bundle.EMPTY;
+            this.h = bundle;
         }
-        char[] cArr = new char[i3 + i2];
-        int i4 = 0;
-        for (int i5 = 0; i5 < length; i5++) {
-            if (i > 0 && i5 % i == 0 && i4 > 0) {
-                cArr[i4] = '-';
-                i4++;
-            }
-            int i6 = i4 + 1;
-            byte b = bArr[i5];
-            char[] cArr2 = a;
-            cArr[i4] = cArr2[(b & 240) >>> 4];
-            i4 += 2;
-            cArr[i6] = cArr2[b & 15];
+        ClassLoader classLoader = l0e.class.getClassLoader();
+        if (classLoader != null) {
+            bundle.setClassLoader(classLoader);
+            return;
         }
-        return new String(cArr);
+        StringBuilder sb = new StringBuilder(29);
+        sb.append((CharSequence) "expected a non-null reference", 0, 29);
+        throw new RuntimeException(sb.toString());
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ActionImpl { { actionType: '");
+        sb.append(this.a);
+        sb.append("' } { objectName: '");
+        sb.append(this.b);
+        sb.append("' } { objectUrl: '");
+        sb.append(this.c);
+        sb.append("' } ");
+        String str = this.d;
+        if (str != null) {
+            vu8.A("{ objectSameAs: '", str, "' } ", sb);
+        }
+        qud qudVar = this.e;
+        if (qudVar != null) {
+            sb.append("{ metadata: '");
+            sb.append(qudVar.toString());
+            sb.append("' } ");
+        }
+        String str2 = this.f;
+        if (str2 != null) {
+            vu8.A("{ actionStatus: '", str2, "' } ", sb);
+        }
+        Bundle bundle = this.h;
+        if (!bundle.isEmpty()) {
+            sb.append("{ ");
+            sb.append(bundle);
+            sb.append(" } ");
+        }
+        sb.append("}");
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 1, this.a);
+        ucf.l(parcel, 2, this.b);
+        ucf.l(parcel, 3, this.c);
+        ucf.l(parcel, 4, this.d);
+        ucf.k(parcel, 5, this.e, i);
+        ucf.l(parcel, 6, this.f);
+        ucf.b(parcel, 7, this.h);
+        ucf.s(parcel, r);
     }
 }

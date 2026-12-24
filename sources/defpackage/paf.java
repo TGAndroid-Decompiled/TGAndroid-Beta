@@ -1,20 +1,17 @@
 package defpackage;
-public enum paf implements dxd {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
 
-    paf(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+import java.util.ArrayList;
+public abstract class paf {
+    public static final void a(int i, int i2, nja njaVar) {
+        njaVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        int i3 = i2 & (~i);
+        for (int i4 = 0; i4 < 32; i4++) {
+            if ((i3 & 1) != 0) {
+                arrayList.add(njaVar.g(i4));
+            }
+            i3 >>>= 1;
+        }
+        throw new do7(njaVar.a(), arrayList);
     }
 }

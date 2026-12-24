@@ -1,26 +1,33 @@
 package defpackage;
+public final class otf extends xxf {
+    private static final otf zzb;
+    private int zzd;
+    private String zze = "";
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class otf implements ytf {
-    public final ArrayList a;
-
-    public otf(Context context, htf htfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        htfVar.getClass();
-        arrayList.add(new ruf(context, htfVar));
+    static {
+        otf otfVar = new otf();
+        zzb = otfVar;
+        xxf.e(otf.class, otfVar);
     }
 
     @Override
-    public final void a(ty tyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((ytf) obj).a(tyVar);
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new otf();
+            }
+            return new uzf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
         }
+        return (byte) 1;
     }
 }

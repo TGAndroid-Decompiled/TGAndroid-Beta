@@ -1,135 +1,188 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Path;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class wf7 extends FrameLayout {
-    public final Matrix a;
-    public final float[] b;
-    private final Path c;
-    public final zb8 d;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_importChatInvite;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class wf7 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    public wf7(zb8 zb8Var, Context context) {
-        super(context);
-        this.d = zb8Var;
-        this.a = new Matrix();
-        this.b = new float[8];
-        this.c = new Path();
+    public wf7(j36 j36Var, long j, boolean z, TLMethod_messages_importChatInvite tLMethod_messages_importChatInvite) {
+        this.a = (byte) 2;
+        this.d = j36Var;
+        this.c = j;
+        this.b = z;
+        this.e = tLMethod_messages_importChatInvite;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        bf2 cell;
-        ImageReceiver photoImage;
-        zb8 zb8Var = this.d;
-        xf7 xf7Var = zb8Var.w0;
-        if (view == zb8Var.B0) {
-            cell = zb8Var.getCell();
-            int i = 0;
-            if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
-                return false;
-            }
-            Matrix matrix = this.a;
-            matrix.reset();
-            float max = Math.max(photoImage.Q0 / zb8Var.D0, photoImage.R0 / zb8Var.E0);
-            matrix.postScale((zb8Var.D0 / zb8Var.B0.getWidth()) * max, (zb8Var.E0 / zb8Var.B0.getHeight()) * max);
-            matrix.postTranslate((photoImage.q() + (cell.getX() + xf7Var.getX())) - ((zb8Var.D0 * max) / 2.0f), (photoImage.r() + (cell.getY() + xf7Var.getY())) - ((zb8Var.E0 * max) / 2.0f));
-            zb8Var.B0.setTransform(matrix);
-            canvas.save();
-            this.c.rewind();
-            cm.P.set(cell.getX() + xf7Var.getX() + photoImage.O0, cell.getY() + xf7Var.getY() + photoImage.P0, photoImage.v() + cell.getX() + xf7Var.getX(), photoImage.w() + cell.getY() + xf7Var.getY());
-            while (true) {
-                int[] iArr = photoImage.a1;
-                int length = iArr.length;
-                float[] fArr = this.b;
-                if (i < length) {
-                    int i2 = i << 1;
-                    float f = iArr[i];
-                    fArr[i2] = f;
-                    fArr[i2 + 1] = f;
-                    i++;
-                } else {
-                    this.c.addRoundRect(cm.P, fArr, Path.Direction.CW);
-                    canvas.clipPath(this.c);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ArrayList arrayList;
+        TLRPC.MessageAction tL_messageActionChatAddUser;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                pk7 pk7Var = (pk7) obj2;
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) tLObject;
+                if (tL_channels_channelParticipant != null) {
+                    TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipant.participant;
+                    if (channelParticipant instanceof TLRPC.TL_channelParticipantSelf) {
+                        TLRPC.TL_channelParticipantSelf tL_channelParticipantSelf = (TLRPC.TL_channelParticipantSelf) channelParticipant;
+                        if (chat.megagroup) {
+                            en7 messagesStorage = pk7Var.getMessagesStorage();
+                            long j = chat.id;
+                            messagesStorage.getClass();
+                            CountDownLatch countDownLatch = new CountDownLatch(1);
+                            boolean[] zArr = new boolean[1];
+                            messagesStorage.a.b(new el7(messagesStorage, j, zArr, countDownLatch, (byte) 0));
+                            try {
+                                countDownLatch.await();
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
+                            }
+                            if (zArr[0]) {
+                                return;
+                            }
+                        }
+                        bm.g3(new uf7(pk7Var, tL_channels_channelParticipant, (byte) 1));
+                        pk7Var.getMessagesStorage().q1(tL_channels_channelParticipant.users, tL_channels_channelParticipant.chats, true, true);
+                        long j2 = this.c;
+                        if (z && Math.abs(pk7Var.getConnectionsManager().getCurrentTime() - tL_channels_channelParticipant.participant.date) < 86400) {
+                            en7 messagesStorage2 = pk7Var.getMessagesStorage();
+                            messagesStorage2.getClass();
+                            CountDownLatch countDownLatch2 = new CountDownLatch(1);
+                            boolean[] zArr2 = new boolean[1];
+                            messagesStorage2.a.b(new el7(messagesStorage2, j2, zArr2, countDownLatch2, (byte) 1));
+                            try {
+                                countDownLatch2.await();
+                            } catch (Exception e2) {
+                                messagesStorage2.p(e2, true);
+                            }
+                            if (!zArr2[0]) {
+                                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                                tL_messageService.flags = 256;
+                                int i = pk7Var.getUserConfig().i();
+                                tL_messageService.id = i;
+                                tL_messageService.local_id = i;
+                                tL_messageService.date = tL_channels_channelParticipant.participant.date;
+                                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                                tL_messageService.from_id = tL_peerUser;
+                                tL_peerUser.user_id = tL_channels_channelParticipant.participant.inviter_id;
+                                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                                tL_messageService.peer_id = tL_peerChannel;
+                                tL_peerChannel.channel_id = j2;
+                                tL_messageService.media_unread = true;
+                                tL_messageService.unread = true;
+                                tL_messageService.post = true;
+                                if (tL_channelParticipantSelf.via_invite && tL_channelParticipantSelf.inviter_id == pk7Var.getUserConfig().e()) {
+                                    tL_messageActionChatAddUser = new TLRPC.TL_messageActionChatJoinedByRequest();
+                                    tL_messageService.action = tL_messageActionChatAddUser;
+                                } else {
+                                    tL_messageActionChatAddUser = new TLRPC.TL_messageActionChatAddUser();
+                                    tL_messageService.action = tL_messageActionChatAddUser;
+                                }
+                                tL_messageActionChatAddUser.users.add(Long.valueOf(pk7Var.getUserConfig().e()));
+                                tL_messageService.dialog_id = -j2;
+                                pk7Var.getUserConfig().u(false);
+                                arrayList = new ArrayList();
+                                ArrayList arrayList2 = new ArrayList();
+                                ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
+                                for (int i2 = 0; i2 < tL_channels_channelParticipant.users.size(); i2++) {
+                                    TLRPC.User user = tL_channels_channelParticipant.users.get(i2);
+                                    concurrentHashMap.put(Long.valueOf(user.id), user);
+                                }
+                                arrayList2.add(tL_messageService);
+                                arrayList.add(new fc7(pk7Var.currentAccount, (TLRPC.Message) tL_messageService, (AbstractMap) concurrentHashMap, (AbstractMap) null, true, false));
+                                if (tL_messageService.from_id.user_id != pk7Var.getUserConfig().e()) {
+                                    pk7Var.getMessagesStorage().a.b(new df7(pk7Var, arrayList, (byte) 2));
+                                }
+                                pk7Var.getMessagesStorage().n1(arrayList2, true, true, false, 0, false, 0, 0L);
+                                ArrayList arrayList3 = arrayList;
+                                en7 messagesStorage3 = pk7Var.getMessagesStorage();
+                                messagesStorage3.a.b(new il7(messagesStorage3, tL_channels_channelParticipant.participant.inviter_id, j2, (byte) 1));
+                                bm.g3(new ph7(pk7Var, j2, arrayList3, tL_channels_channelParticipant, (byte) 15));
+                                return;
+                            }
+                        }
+                        arrayList = null;
+                        ArrayList arrayList32 = arrayList;
+                        en7 messagesStorage32 = pk7Var.getMessagesStorage();
+                        messagesStorage32.a.b(new il7(messagesStorage32, tL_channels_channelParticipant.participant.inviter_id, j2, (byte) 1));
+                        bm.g3(new ph7(pk7Var, j2, arrayList32, tL_channels_channelParticipant, (byte) 15));
+                        return;
+                    }
+                    return;
                 }
-            }
-        } else {
-            return super.drawChild(canvas, view, j);
+                return;
+            case 1:
+                fu0 fu0Var = (fu0) obj2;
+                fu0Var.getClass();
+                bm.g3(new zt0(fu0Var, tL_error, tLObject, (TwoStepVerificationActivity) obj, this.b, this.c));
+                return;
+            case 2:
+                j36 j36Var = (j36) obj2;
+                TLMethod_messages_importChatInvite tLMethod_messages_importChatInvite = (TLMethod_messages_importChatInvite) obj;
+                if (tLObject instanceof TLRPC.TL_chatInviteJoinResultOk) {
+                    pk7.u1(j36Var.a).b4(((TLRPC.TL_chatInviteJoinResultOk) tLObject).updates, false);
+                } else if (tLObject instanceof TLRPC.TL_chatInviteJoinResultWebView) {
+                    bm.g3(new e36(j36Var, (TLRPC.TL_chatInviteJoinResultWebView) tLObject, this.c, (byte) 0));
+                }
+                bm.g3(new fh(j36Var, tL_error, this.b, tLMethod_messages_importChatInvite, (byte) 22));
+                return;
+            case 3:
+                bm.g3(new zt0((jd6) obj2, tLObject, this.c, (String) obj, this.b, tL_error));
+                return;
+            default:
+                pk7 pk7Var2 = (pk7) obj2;
+                TLRPC.User user2 = (TLRPC.User) obj;
+                if (tL_error == null) {
+                    if (tLObject instanceof TLRPC.Updates) {
+                        pk7Var2.b4((TLRPC.Updates) tLObject, false);
+                    }
+                    if (z && !moc.D(user2)) {
+                        bm.h3(new mf7(pk7Var2, this.c, (byte) 14), 1000L);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        zb8 zb8Var = this.d;
-        xf7 xf7Var = zb8Var.w0;
-        int measuredWidth = xf7Var.getMeasuredWidth();
-        for (int i5 = 0; i5 < xf7Var.getChildCount(); i5++) {
-            View childAt = xf7Var.getChildAt(i5);
-            int left = childAt.getLeft();
-            childAt.getRight();
-            if (childAt instanceof bf2) {
-                bf2 bf2Var = (bf2) childAt;
-                left = childAt.getLeft() + bf2Var.getBoundsLeft();
-                childAt.getLeft();
-                bf2Var.getBoundsRight();
-            } else if (childAt instanceof hn1) {
-                hn1 hn1Var = (hn1) childAt;
-                left = childAt.getLeft() + hn1Var.getBoundsLeft();
-                childAt.getLeft();
-                hn1Var.getBoundsRight();
-            }
-            measuredWidth = Math.min(left, measuredWidth);
-        }
-        xf7Var.layout(-measuredWidth, 0, xf7Var.getMeasuredWidth() - measuredWidth, xf7Var.getMeasuredHeight());
-        TextureView textureView = zb8Var.B0;
-        if (textureView != null) {
-            textureView.layout(0, 0, getMeasuredWidth(), xf7Var.getMeasuredHeight());
-        }
+    public wf7(byte b, long j, tw7 tw7Var, Object obj, boolean z) {
+        this.a = b;
+        this.d = tw7Var;
+        this.e = obj;
+        this.b = z;
+        this.c = j;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int left;
-        int boundsRight;
-        zb8 zb8Var = this.d;
-        xf7 xf7Var = zb8Var.w0;
-        xf7Var.measure(i, 0);
-        TextureView textureView = zb8Var.B0;
-        if (textureView != null) {
-            textureView.measure(View.MeasureSpec.makeMeasureSpec(xf7Var.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(xf7Var.getMeasuredHeight(), 1073741824));
-        }
-        int measuredWidth = xf7Var.getMeasuredWidth();
-        int i3 = 0;
-        for (int i4 = 0; i4 < xf7Var.getChildCount(); i4++) {
-            View childAt = xf7Var.getChildAt(i4);
-            int left2 = childAt.getLeft();
-            int right = childAt.getRight();
-            if (childAt instanceof bf2) {
-                bf2 bf2Var = (bf2) childAt;
-                left2 = childAt.getLeft() + bf2Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = bf2Var.getBoundsRight();
-            } else if (childAt instanceof hn1) {
-                hn1 hn1Var = (hn1) childAt;
-                left2 = childAt.getLeft() + hn1Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = hn1Var.getBoundsRight();
-            } else {
-                measuredWidth = Math.min(left2, measuredWidth);
-                i3 = Math.max(right, i3);
-            }
-            right = boundsRight + left;
-            measuredWidth = Math.min(left2, measuredWidth);
-            i3 = Math.max(right, i3);
-        }
-        setMeasuredDimension(i3 - measuredWidth, xf7Var.getMeasuredHeight());
+    public wf7(jd6 jd6Var, long j, String str, boolean z) {
+        this.a = (byte) 3;
+        this.d = jd6Var;
+        this.c = j;
+        this.e = str;
+        this.b = z;
+    }
+
+    public wf7(pk7 pk7Var, boolean z, TLRPC.User user, long j) {
+        this.a = (byte) 4;
+        this.d = pk7Var;
+        this.b = z;
+        this.e = user;
+        this.c = j;
     }
 }

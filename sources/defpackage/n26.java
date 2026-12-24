@@ -1,31 +1,19 @@
 package defpackage;
+public final class n26 extends j26 {
+    public final t26 e;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.view.View;
-import java.util.ArrayList;
-public interface n26 {
-    boolean B();
+    public n26(t26 t26Var) {
+        this.e = t26Var;
+    }
 
-    boolean C(int[] iArr);
+    @Override
+    public final boolean k() {
+        return false;
+    }
 
-    void K(p07 p07Var, byc bycVar, boolean z, int i, boolean z2, long j);
-
-    boolean O();
-
-    boolean T(int[] iArr);
-
-    void Z(ArrayList arrayList);
-
-    float g();
-
-    int getClassGuid();
-
-    View getFragmentView();
-
-    Activity getParentActivity();
-
-    void u(Bitmap bitmap);
-
-    boolean z();
+    @Override
+    public final void l(Throwable th) {
+        this.e.v();
+        throw null;
+    }
 }

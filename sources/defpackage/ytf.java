@@ -1,4 +1,3 @@
 package defpackage;
-public interface ytf {
-    void a(ty tyVar);
+public abstract class ytf {
 }

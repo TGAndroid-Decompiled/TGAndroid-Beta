@@ -1,20 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class q35 extends o63 {
-    public final Context e;
-    public e63 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final n53 i;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class q35 extends om {
+    public final r35 N;
 
-    public q35(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new n53(this, new Handler(Looper.getMainLooper()), (byte) 4);
+    public q35(r35 r35Var, View view, int i) {
+        super(i, view);
+        this.N = r35Var;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.N;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
+        }
     }
 }

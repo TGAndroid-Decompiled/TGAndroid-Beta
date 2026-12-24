@@ -1,21 +1,42 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_account;
-public final class m61 {
-    public TL_account.TL_businessChatLink a;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class m61 extends h48 implements Serializable {
+    public final kw4 a;
+    public final h48 b;
 
+    public m61(kw4 kw4Var, h48 h48Var) {
+        this.a = kw4Var;
+        this.b = h48Var;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        kw4 kw4Var = this.a;
+        return this.b.compare(kw4Var.apply(obj), kw4Var.apply(obj2));
+    }
+
+    @Override
     public final boolean equals(Object obj) {
-        TL_account.TL_businessChatLink tL_businessChatLink = this.a;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && m61.class == obj.getClass()) {
-            TL_account.TL_businessChatLink tL_businessChatLink2 = ((m61) obj).a;
-            if (tL_businessChatLink.views == tL_businessChatLink2.views && TextUtils.equals(tL_businessChatLink.link, tL_businessChatLink2.link) && TextUtils.equals(tL_businessChatLink.title, tL_businessChatLink2.title) && TextUtils.equals(tL_businessChatLink.message, tL_businessChatLink2.message) && l47.M(tL_businessChatLink.entities, tL_businessChatLink2.entities)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof m61) {
+                m61 m61Var = (m61) obj;
+                if (this.a.equals(m61Var.a) && this.b.equals(m61Var.b)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

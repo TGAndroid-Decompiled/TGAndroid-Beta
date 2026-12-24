@@ -1,210 +1,150 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import java.util.Arrays;
-public final class hh0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProxyListActivity;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.WallpapersListActivity;
+public final class hh0 implements Runnable {
+    public final byte a;
+    public final e b;
 
-    public hh0(vu vuVar) {
-        this.h = vuVar;
-        jo joVar = new jo(true, true, true);
-        this.d = joVar;
-        jo joVar2 = new jo(true, true, true);
-        this.e = joVar2;
-        this.f = new hn(vuVar, 0L, 300L, i83.h);
-        this.b = false;
-        joVar.L = true;
-        joVar.w(cm.M(18.33f));
-        joVar.B = 0.6f;
-        joVar.x(cm.o());
-        joVar.q(false);
-        joVar.setCallback(vuVar);
-        joVar.N = 9999999;
-        joVar2.L = true;
-        joVar2.w(cm.M(14.0f));
-        joVar2.q(false);
-        joVar2.setCallback(vuVar);
-        joVar2.N = 9999999;
-        this.g = vuVar.getContext().getResources().getDrawable(2131232889).mutate();
+    public hh0(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public final void a(long j, long j2, float[] fArr) {
-        int i = this.a;
-        int i2 = this.c;
-        long[] jArr = (long[]) this.e;
-        if (i2 == jArr.length) {
-            int i3 = i2 << 1;
-            this.e = Arrays.copyOf(jArr, i3);
-            this.f = Arrays.copyOf((long[]) this.f, i3);
-            int i4 = i3 * i;
-            this.g = Arrays.copyOf((float[]) this.g, i4);
-            this.h = Arrays.copyOf((float[]) this.h, i4);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.closeOpenMenuOverlay(true);
+                return;
+            case 1:
+                int i = ChatActivityEnterView.V7;
+                if (eVar != 0) {
+                    new lv8(eVar, 11, false).show();
+                    return;
+                } else if (eVar.getContext() instanceof LaunchActivity) {
+                    ((LaunchActivity) eVar.getContext()).u0(new PremiumPreviewFragment(0, null));
+                    return;
+                } else {
+                    return;
+                }
+            case 2:
+                eVar.presentFragment(new StickersActivity(0, null));
+                return;
+            case 3:
+                eVar.presentFragment(new s4d());
+                return;
+            case 4:
+                ?? obj = new Object();
+                obj.a = true;
+                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), obj);
+                return;
+            case 5:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.Y0 = true;
+                eVar.presentFragment(themeActivity);
+                return;
+            case 6:
+                if (eVar instanceof PremiumPreviewFragment) {
+                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
+                    premiumPreviewFragment.q0 = true;
+                    premiumPreviewFragment.getMediaDataController().V0(false);
+                    premiumPreviewFragment.a.E0(0);
+                } else {
+                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
+                    premiumPreviewFragment2.q0 = true;
+                    if (eVar != 0) {
+                        eVar.presentFragment(premiumPreviewFragment2);
+                    } else {
+                        e T = LaunchActivity.T();
+                        if (T != null) {
+                            T.presentFragment(premiumPreviewFragment2);
+                        }
+                    }
+                }
+                if (eVar != 0 && (eVar.getParentActivity() instanceof LaunchActivity)) {
+                    try {
+                        eVar.getFragmentView().performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    ((LaunchActivity) eVar.getParentActivity()).w0.c(false);
+                    return;
+                }
+                return;
+            case 7:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 8:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 9:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 10:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 11:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(0, new ArrayList(), null, true));
+                return;
+            case 12:
+                eVar.presentFragment(new ProxyListActivity());
+                return;
+            case 13:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 14:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 15:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 16:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 17:
+                eVar.presentFragment(new FiltersSetupActivity());
+                return;
+            case 18:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 19:
+            case 20:
+            case 25:
+            default:
+                nu9.o(0, eVar);
+                return;
+            case 21:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                return;
+            case 22:
+                eVar.presentFragment(new WallpapersListActivity(1));
+                return;
+            case 23:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
+                return;
+            case 24:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                return;
+            case 26:
+            case 27:
+                nu9.o(3, eVar);
+                return;
+            case 28:
+                eVar.presentFragment(new NotificationsSettingsActivity());
+                return;
         }
-        float[] fArr2 = new float[Math.max(i, 1)];
-        e(j, fArr2);
-        System.arraycopy(fArr2, 0, (float[]) this.g, this.c * i, i);
-        System.arraycopy(fArr, 0, (float[]) this.h, this.c * i, i);
-        int i5 = this.c;
-        ((long[]) this.e)[i5] = j;
-        ((long[]) this.f)[i5] = j2;
-        this.c = i5 + 1;
-    }
-
-    public final void b(Canvas canvas, float f, float f2, float f3) {
-        Drawable drawable = (Drawable) this.g;
-        vu vuVar = (vu) this.h;
-        RectF rectF = vuVar.a;
-        rectF.set(0.0f, 0.0f, f, f2);
-        canvas.saveLayerAlpha(rectF, (int) (f3 * 255.0f), 31);
-        jo joVar = (jo) this.d;
-        float i = joVar.i();
-        jo joVar2 = (jo) this.e;
-        float i2 = joVar2.i();
-        TextPaint textPaint = joVar2.a;
-        float f4 = i2 * i;
-        canvas.save();
-        float f5 = 0.82f * f2;
-        canvas.translate(0.0f, nk4.z(1.0f, vuVar.K, f5, -cm.M(1.0f)));
-        canvas.translate(0.0f, (-cm.M(4.0f)) * f4);
-        float U1 = cm.U1(1.0f, 0.86f, f4) * vuVar.K;
-        canvas.scale(U1, U1, 0.0f, 0.0f);
-        joVar.o(0.0f, 0.0f, f, f2);
-        joVar.draw(canvas);
-        canvas.restore();
-        float d = ((hn) this.f).d(this.b);
-        canvas.save();
-        canvas.translate(0.0f, le9.e(1.0f, f4, cm.M(4.0f), (cm.M(14.0f) * f4) + ((1.0f - vuVar.K) * f5 * f4) + (-cm.M(1.0f))));
-        float U12 = cm.U1(1.15f, 0.9f, f4) * vuVar.K;
-        canvas.scale(U12, U12, 0.0f, 0.0f);
-        joVar2.u(lq2.f(d, this.a, j6c.v0(null, j6c.k7, false)));
-        if (d > 0.0f) {
-            if (this.c != textPaint.getColor()) {
-                int color = textPaint.getColor();
-                this.c = color;
-                drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
-            }
-            drawable.setAlpha((int) (d * 255.0f));
-            drawable.setBounds(0, ((int) (f2 - cm.M(16.0f))) / 2, cm.M(16.0f), ((int) (cm.M(16.0f) + f2)) / 2);
-            drawable.draw(canvas);
-        }
-        joVar2.o(cm.M(20.0f) * d, 0.0f, f, f2);
-        joVar2.draw(canvas);
-        canvas.restore();
-        rectF.set(f - cm.M(12.0f), 0.0f, f, f2);
-        vuVar.v0.n(canvas, rectF, 2, 1.0f);
-        canvas.restore();
-    }
-
-    public final Bitmap c(int i, int i2) {
-        Canvas canvas;
-        Paint paint = (Paint) this.g;
-        RectF rectF = (RectF) this.f;
-        int u0 = j6c.u0(j6c.X5, (f6c) this.h);
-        int i3 = (i + i2) << 10;
-        if (i3 == this.a && !this.b) {
-            if (u0 != this.c && (canvas = (Canvas) this.e) != null && ((Bitmap) this.d) != null) {
-                this.c = u0;
-                canvas.drawColor(u0, PorterDuff.Mode.SRC);
-                ((Canvas) this.e).drawRoundRect(rectF, cm.M(6.0f), cm.M(6.0f), paint);
-            }
-        } else {
-            this.b = false;
-            this.a = i3;
-            this.d = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-            this.e = new Canvas((Bitmap) this.d);
-            rectF.set(0.0f, 0.0f, i2, i);
-            this.c = u0;
-            ((Canvas) this.e).drawColor(u0);
-            ((Canvas) this.e).drawRoundRect(rectF, cm.M(6.0f), cm.M(6.0f), paint);
-        }
-        return (Bitmap) this.d;
-    }
-
-    public final void d(float[] fArr) {
-        int i = this.a;
-        int i2 = this.c;
-        if (i2 == 0) {
-            System.arraycopy((float[]) this.d, 0, fArr, 0, i);
-        } else {
-            System.arraycopy((float[]) this.h, (i2 - 1) * i, fArr, 0, i);
-        }
-    }
-
-    public final float[] e(long j, float[] fArr) {
-        float f;
-        float d;
-        int i = this.a;
-        int i2 = this.c - 1;
-        int i3 = -1;
-        int i4 = 0;
-        while (i4 <= i2) {
-            int i5 = (i4 + i2) >>> 1;
-            if (((long[]) this.e)[i5] <= j) {
-                i4 = i5 + 1;
-                i3 = i5;
-            } else {
-                i2 = i5 - 1;
-            }
-        }
-        if (i3 < 0) {
-            System.arraycopy((float[]) this.d, 0, fArr, 0, i);
-            return fArr;
-        }
-        long j2 = ((long[]) this.f)[i3];
-        if (j2 <= 0) {
-            f = 1.0f;
-        } else {
-            f = ((float) (j - ((long[]) this.e)[i3])) / ((float) j2);
-        }
-        if (this.b) {
-            d = z5a.d(f, 0.3f, 0.0f, 0.2f);
-        } else {
-            d = z5a.d(f, 0.25f, 0.1f, 0.25f);
-        }
-        int i6 = i3 * i;
-        for (int i7 = 0; i7 < i; i7++) {
-            int i8 = i6 + i7;
-            float f2 = ((float[]) this.g)[i8];
-            fArr[i7] = nk4.z(((float[]) this.h)[i8], f2, d, f2);
-        }
-        return fArr;
-    }
-
-    public hh0(boolean z, float[] fArr) {
-        this.e = new long[4];
-        this.f = new long[4];
-        int length = fArr.length;
-        this.a = length;
-        this.d = fArr;
-        this.b = z;
-        int i = length << 2;
-        this.g = new float[i];
-        this.h = new float[i];
-    }
-
-    public hh0(f6c f6cVar) {
-        this.f = new RectF();
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.a = 0;
-        this.b = true;
-        paint.setColor(0);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = f6cVar;
     }
 }

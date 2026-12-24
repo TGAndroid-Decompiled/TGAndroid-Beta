@@ -1,44 +1,42 @@
 package defpackage;
-public final class zw7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final float g;
-    public final int h;
-    public final int i;
-    public final boolean j;
-    public final boolean k;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final boolean o;
-    public final int p;
-    public final int q;
-    public final int r;
-    public final int s;
 
-    public zw7(int i, int i2, int i3, int i4, int i5, int i6, float f, int i7, int i8, boolean z, boolean z2, int i9, int i10, int i11, boolean z3, int i12, int i13, int i14, int i15) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = f;
-        this.h = i7;
-        this.i = i8;
-        this.j = z;
-        this.k = z2;
-        this.l = i9;
-        this.m = i10;
-        this.n = i11;
-        this.o = z3;
-        this.p = i12;
-        this.q = i13;
-        this.r = i14;
-        this.s = i15;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+public final class zw7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final qk9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
+
+    public zw7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, qk9[] qk9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
+        }
+        this.h = kx7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = qk9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
+    }
+
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat == null && (i = this.g) != 0) {
+            IconCompat e = IconCompat.e(null, "", i);
+            this.b = e;
+            return e;
+        }
+        return iconCompat;
     }
 }

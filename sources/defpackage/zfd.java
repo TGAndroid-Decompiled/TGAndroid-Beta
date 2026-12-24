@@ -1,18 +1,14 @@
 package defpackage;
-public abstract class zfd {
-    public static ju3 a;
-    public static final int[] b = new int[129];
 
-    static {
-        int i = 0;
-        while (true) {
-            int[] iArr = b;
-            if (i < 129) {
-                iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
-                i++;
-            } else {
-                return;
-            }
-        }
+import android.view.ActionMode;
+import android.view.SearchEvent;
+import android.view.Window;
+public abstract class zfd {
+    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
+        return callback.onSearchRequested(searchEvent);
+    }
+
+    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
+        return callback.onWindowStartingActionMode(callback2, i);
     }
 }

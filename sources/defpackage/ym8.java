@@ -1,75 +1,82 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.webkit.CookieManager;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public final class ym8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public Switch d;
-    public boolean e;
+import java.util.ArrayList;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class ym8 extends co8 {
+    public final Rect N;
+    public final PhotoViewer O;
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        Switch r0 = this.d;
-        if (r0 != null) {
-            r0.invalidate();
-        }
+    public ym8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
+        super(context);
+        this.O = photoViewer;
+        this.a = znc.t0;
+        this.w = new ArrayList();
+        this.M = new zm8(this, (byte) 6);
+        this.b = photoViewer2;
+        this.r = c8Var;
+        hy3 hy3Var = new hy3(this, context, context, (byte) 1);
+        this.f = hy3Var;
+        hy3Var.getSettings().setJavaScriptEnabled(true);
+        hy3Var.getSettings().setDomStorageEnabled(true);
+        hy3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        hy3Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(hy3Var, true);
+        hy3Var.setWebViewClient(new pv(this, (byte) 2));
+        addView(hy3Var, n6f.e(-1, -1, 51));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        linearLayout.setVisibility(8);
+        addView(linearLayout, n6f.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        r1c.X(textView, p0c.s6, null);
+        textView.setGravity(17);
+        linearLayout.addView(textView, n6f.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        int i = p0c.h6;
+        r1c.X(textView2, i, null);
+        textView2.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(12.0f), bm.M(8.0f));
+        int i2 = g0c.a;
+        textView2.setBackground(g0c.d(0, g0c.b(p0c.v0(null, i, false)), 12.0f));
+        textView2.setVisibility(8);
+        linearLayout.addView(textView2, n6f.t(-2, -2, 1, 0, 8, 0, 0));
+        wb wbVar = new wb((byte) 28, context, this);
+        this.h = wbVar;
+        wbVar.setBackgroundColor(-16777216);
+        wbVar.setVisibility(4);
+        addView(wbVar, n6f.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.n = radialProgressView;
+        radialProgressView.setVisibility(4);
+        addView(radialProgressView, n6f.e(-2, -2, 17));
+        this.N = new Rect();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.e) {
-            if (on6.a0) {
-                M = 0.0f;
-            } else {
-                M = cm.M(70.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (on6.a0) {
-                i = cm.M(70.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, j6c.h0);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = cm.M(13.0f) + this.a.getMeasuredHeight();
-        TextView textView = this.b;
-        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        TextView textView = this.a;
-        measureChildWithMargins(textView, i, 0, i2, 0);
-        TextView textView2 = this.b;
-        measureChildWithMargins(textView2, i, 0, i2, 0);
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        Switch r7 = this.d;
-        if (r7 != null) {
-            measureChildWithMargins(r7, i, 0, i2, 0);
-        }
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ny6.c(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), cm.M(64.0f)) + (this.e ? 1 : 0));
-    }
-
-    public void setChecked(boolean z) {
-        Switch r1 = this.d;
-        if (r1 != null) {
-            r1.c(z, true);
+    public final void j(Canvas canvas, int i, int i2) {
+        Bitmap m = this.O.B4.m();
+        if (m != null) {
+            float min = Math.min(i / m.getWidth(), i2 / m.getHeight());
+            int width = (int) (m.getWidth() * min);
+            int height = (int) (m.getHeight() * min);
+            int i3 = (i2 - height) / 2;
+            int i4 = (i - width) / 2;
+            Rect rect = this.N;
+            rect.set(i4, i3, width + i4, height + i3);
+            canvas.drawBitmap(m, (Rect) null, rect, (Paint) null);
         }
     }
 }

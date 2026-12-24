@@ -1,33 +1,17 @@
 package defpackage;
+public final class hwe implements m08 {
+    public static final hwe a = new Object();
 
-import android.content.Context;
-import java.util.UUID;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class hwe {
-    public static final jq6 i = new jq6("ClientCastAnalytics", null);
-    public static final boolean j = true;
-    public final gra a;
-    public final a4e b;
-    public final wwd c;
-    public Long e;
-    public hoc g;
-    public byte h = 1;
-    public final String d = UUID.randomUUID().toString();
-    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
-
-    public hwe(Context context, di4 di4Var, gra graVar, a4e a4eVar, wwd wwdVar) {
-        this.a = graVar;
-        this.b = a4eVar;
-        this.c = wwdVar;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
     }
 
-    public final void a(final ztf ztfVar, final int i2) {
-        this.f.execute(new Runnable() {
-            @Override
-            public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.yoe.run():void");
-            }
-        });
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

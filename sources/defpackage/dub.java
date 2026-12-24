@@ -1,40 +1,46 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class dub extends AnimatorListenerAdapter {
+public final class dub implements xva, nb4 {
     public final byte a;
-    public final ttb b;
+    public final hub b;
 
-    public dub(ttb ttbVar, byte b) {
+    public dub(hub hubVar, byte b) {
         this.a = b;
-        this.b = ttbVar;
+        this.b = hubVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final int b() {
+        return this.b.b0;
+    }
+
+    @Override
+    public final void o0(float f, int i) {
         byte b = this.a;
-        ttb ttbVar = this.b;
+    }
+
+    @Override
+    public final void y(int i, float f, float f2, ob4 ob4Var) {
+        byte b = this.a;
+        hub hubVar = this.b;
         switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                kub kubVar = ttbVar.b;
-                nu9 nu9Var = kubVar.x1;
-                if (nu9Var != null) {
-                    nu9Var.b();
-                    kubVar.w.removeView(kubVar.x1);
-                }
-                kubVar.x1 = null;
-                kubVar.U();
+            case 1:
+                hubVar.I0();
+                return;
+            case 2:
+                hubVar.I0();
                 return;
             default:
-                super.onAnimationEnd(animator);
-                nu9 nu9Var2 = ttbVar.b.x1;
-                if (nu9Var2 != null) {
-                    nu9Var2.a(true);
-                    return;
-                }
+                hubVar.X.setAlpha(f);
                 return;
         }
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

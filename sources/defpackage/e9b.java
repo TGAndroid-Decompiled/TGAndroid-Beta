@@ -1,45 +1,46 @@
 package defpackage;
+public final class e9b implements nb4, xva {
+    public final byte a;
+    public final fbb b;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class e9b implements RequestDelegate {
-    public final byte a = 1;
-    public final pcb b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final Object f;
-
-    public e9b(pcb pcbVar, long j, long j2, yvc yvcVar, long j3) {
-        this.b = pcbVar;
-        this.c = j;
-        this.d = j2;
-        this.f = yvcVar;
-        this.e = j3;
+    public e9b(fbb fbbVar, byte b) {
+        this.a = b;
+        this.b = fbbVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final int b() {
+        return this.b.b0;
+    }
+
+    @Override
+    public final void o0(float f, int i) {
         byte b = this.a;
-        Object obj = this.f;
+    }
+
+    @Override
+    public final void y(int i, float f, float f2, ob4 ob4Var) {
+        byte b = this.a;
+        fbb fbbVar = this.b;
         switch (b) {
             case 0:
-                pcb pcbVar = this.b;
-                pcbVar.getClass();
-                cm.f3(new t9b(pcbVar, (ee) obj, tLObject, this.c, this.d, this.e, tL_error));
+                fbbVar.t1();
+                return;
+            case 1:
+                fbbVar.t1();
                 return;
             default:
-                cm.f3(new t9b(this.b, tLObject, this.c, this.d, (yvc) obj, tL_error, this.e));
+                fbbVar.X.setAlpha(f);
                 return;
         }
     }
 
-    public e9b(pcb pcbVar, ee eeVar, long j, long j2, long j3) {
-        this.b = pcbVar;
-        this.f = eeVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

@@ -1,43 +1,134 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
 public final class ee4 {
-    public static volatile ee4 a;
-    public static final ee4 b;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final ce4 f;
+    public String g;
+    public String h;
+    public Integer i;
+    public final int j;
+    public long k;
+    public int l;
 
-    static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        b = obj;
+    public ee4(long j, long j2, int i, String str, String str2, String str3, ce4 ce4Var, int i2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.d = i;
+        this.g = str;
+        this.h = str2;
+        this.e = str3;
+        this.f = ce4Var;
+        this.j = i2;
+        this.c = j3;
     }
 
-    public static ee4 a() {
-        ee4 ee4Var;
-        oc9 oc9Var = oc9.c;
-        ee4 ee4Var2 = a;
-        if (ee4Var2 == null) {
-            synchronized (ee4.class) {
-                ee4Var = a;
-                if (ee4Var == null) {
-                    Class cls = de4.a;
-                    ee4 ee4Var3 = null;
-                    if (cls != null) {
-                        try {
-                            ee4Var3 = (ee4) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    if (ee4Var3 != null) {
-                        ee4Var = ee4Var3;
-                    } else {
-                        ee4Var = b;
-                    }
-                    a = ee4Var;
-                }
-            }
-            return ee4Var;
+    public static ee4 a(String str) {
+        Long valueOf;
+        String str2;
+        ce4 ce4Var;
+        String[] split = str.split("\t");
+        Integer num = null;
+        if (split[6].equals("null")) {
+            valueOf = null;
+        } else {
+            valueOf = Long.valueOf(split[6]);
         }
-        return ee4Var2;
+        long parseLong = Long.parseLong(split[0]);
+        long parseLong2 = Long.parseLong(split[1]);
+        int parseInt = Integer.parseInt(split[2]);
+        String str3 = split[3];
+        String str4 = split[4];
+        if (str4.equals("null")) {
+            str2 = null;
+        } else {
+            str2 = str4;
+        }
+        String str5 = split[5];
+        if (valueOf == null && split[8].equals("null")) {
+            ce4Var = null;
+        } else {
+            int parseInt2 = Integer.parseInt(split[7]);
+            String str6 = split[8];
+            if (str6.equals("null")) {
+                str6 = null;
+            }
+            ce4Var = new ce4(valueOf, parseInt2, str6);
+        }
+        ee4 ee4Var = new ee4(parseLong, parseLong2, parseInt, str3, str2, str5, ce4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
+        if (!split[9].equals("null")) {
+            num = Integer.valueOf(split[9]);
+        }
+        ee4Var.i = num;
+        ee4Var.k = Long.parseLong(split[12]);
+        ee4Var.l = Integer.parseInt(split[13]);
+        return ee4Var;
+    }
+
+    public final String b() {
+        ce4 ce4Var;
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append("\t");
+        sb.append(this.b);
+        sb.append("\t");
+        sb.append(this.d);
+        sb.append("\t");
+        sb.append(this.g);
+        sb.append("\t");
+        sb.append(this.h);
+        sb.append("\t");
+        sb.append(this.e);
+        sb.append("\t");
+        if (this.f == null) {
+            str = "null\t0\tnull";
+        } else {
+            str = ce4Var.a + "\t" + ce4Var.b + "\t" + ce4Var.c;
+        }
+        sb.append(str);
+        sb.append("\t");
+        sb.append(this.i);
+        sb.append("\t");
+        sb.append(this.j);
+        sb.append("\t");
+        sb.append(this.c);
+        sb.append("\t");
+        sb.append(this.k);
+        sb.append("\t");
+        sb.append(this.l);
+        return sb.toString();
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.g);
+        String str2 = "";
+        if (this.h == null) {
+            str = "";
+        } else {
+            str = o40.l(new StringBuilder("("), this.h, ")");
+        }
+        sb.append(str);
+        sb.append(" ");
+        sb.append(-this.a);
+        sb.append(":");
+        sb.append(this.d);
+        sb.append(" ");
+        sb.append(this.e);
+        sb.append(" ");
+        Object obj = this.f;
+        if (obj == null) {
+            obj = "-#0 -";
+        }
+        sb.append(obj);
+        if (this.i != null) {
+            str2 = " " + this.i + "ms";
+        }
+        sb.append(str2);
+        return sb.toString();
     }
 }

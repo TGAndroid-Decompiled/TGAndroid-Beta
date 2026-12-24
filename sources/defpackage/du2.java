@@ -1,66 +1,40 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.concurrent.Executor;
-public final class du2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
-    public Runnable b;
-    public final fu2 d;
-    public final long a = SystemClock.uptimeMillis() + 10000;
-    public boolean c = false;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class du2 implements Runnable {
+    public final byte a;
+    public final ConferenceCall b;
+    public final long c;
+    public final TLObject d;
+    public final TLRPC.TL_error e;
 
-    public du2(fu2 fu2Var) {
-        this.d = fu2Var;
-    }
-
-    public final void a(View view) {
-        if (!this.c) {
-            this.c = true;
-            view.getViewTreeObserver().addOnDrawListener(this);
-        }
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.b = runnable;
-        View decorView = this.d.getWindow().getDecorView();
-        if (this.c) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                decorView.invalidate();
-                return;
-            } else {
-                decorView.postInvalidate();
-                return;
-            }
-        }
-        decorView.postOnAnimation(new og2(this, (byte) 11));
-    }
-
-    @Override
-    public final void onDraw() {
-        boolean z;
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-            this.b = null;
-            ty tyVar = this.d.s;
-            synchronized (tyVar.c) {
-                z = tyVar.b;
-            }
-            if (z) {
-                this.c = false;
-                this.d.getWindow().getDecorView().post(this);
-            }
-        } else if (SystemClock.uptimeMillis() > this.a) {
-            this.c = false;
-            this.d.getWindow().getDecorView().post(this);
-        }
+    public du2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
+        this.d = tLObject;
+        this.e = tL_error;
     }
 
     @Override
     public final void run() {
-        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.d;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                return;
+            case 1:
+                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                return;
+            default:
+                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                return;
+        }
     }
 }

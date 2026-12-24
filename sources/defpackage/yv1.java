@@ -1,65 +1,28 @@
 package defpackage;
 
-import android.view.View;
-public final class yv1 implements vvc {
-    public final byte a;
-    public final qtb b;
-    public final View c;
-    public final jz0 d;
+import android.app.Activity;
+import org.telegram.ui.Components.NumberTextView;
+public final class yv1 extends xxa {
+    public boolean O0;
+    public final zv1 P0;
 
-    public yv1(jz0 jz0Var, qtb qtbVar, View view, byte b) {
-        this.a = b;
-        this.d = jz0Var;
-        this.b = qtbVar;
-        this.c = view;
+    public yv1(zv1 zv1Var, Activity activity) {
+        super(activity);
+        this.P0 = zv1Var;
+        this.O0 = true;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        ktb ktbVar = null;
-        View view = this.c;
-        qtb qtbVar = this.b;
-        jz0 jz0Var = this.d;
-        switch (b) {
-            case 0:
-                dw1 dw1Var = (dw1) jz0Var;
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Long l2 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    cm.f3(new bl1(dw1Var, l2, (byte) 23));
-                    dw1Var.dismiss();
-                    qtbVar.Y(null);
-                } else {
-                    if ((view instanceof xva) && view.isAttachedToWindow()) {
-                        ktbVar = mtb.b((xva) view);
-                    }
-                    qtbVar.Y(ktbVar);
-                }
-                cm.f3(runnable);
-                return;
-            default:
-                pcb pcbVar = (pcb) jz0Var;
-                Long l3 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Long l4 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    cm.f3(new gka(pcbVar, l4, (byte) 23));
-                    qtbVar.Y(null);
-                    pab pabVar = pcbVar.Y2;
-                    if (pabVar != null) {
-                        pabVar.dismiss();
-                        pcbVar.Y2 = null;
-                    }
-                } else {
-                    if ((view instanceof xva) && view.isAttachedToWindow()) {
-                        ktbVar = mtb.b((xva) view);
-                    }
-                    qtbVar.Y(ktbVar);
-                }
-                cm.f3(runnable2);
-                return;
+    public final void d(int i) {
+        super.d(i);
+        if (this.O0 && getVisibility() == 0) {
+            int M = bm.M(4.0f) + getTextWidth();
+            zv1 zv1Var = this.P0;
+            zv1Var.W2 = M;
+            NumberTextView numberTextView = zv1Var.V2;
+            if (numberTextView != null) {
+                numberTextView.setTranslationX(M);
+            }
         }
     }
 }

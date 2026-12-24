@@ -1,39 +1,28 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-public final class x61 {
-    public float a;
-    public float b;
-    public int c;
-    public StaticLayout d;
-    public TextPaint e;
-    public final ArrayList f = new ArrayList();
-    public final AtomicReference g = new AtomicReference();
-    public ym h;
-    public final y61 i;
+import android.os.Build;
+import android.os.IBinder;
+import java.util.UUID;
+public abstract class x61 {
+    public static final int a;
+    public static final UUID b;
+    public static final UUID c;
+    public static final UUID d;
+    public static final UUID e;
+    public static final UUID f;
 
-    public x61(y61 y61Var) {
-        this.i = y61Var;
-    }
-
-    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
-        this.e = textPaint;
-        this.c = i;
-        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
-        this.d = staticLayout;
-        y61 y61Var = this.i;
-        ug7 ug7Var = y61Var.i;
-        ArrayList arrayList = this.f;
-        if (ug7Var != null && ug7Var.N0) {
-            arrayList.clear();
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 30) {
+            i = IBinder.getSuggestedMaxIpcSizeBytes();
         } else {
-            b7b.b(y61Var.a, staticLayout, -1, i, null, arrayList);
+            i = 65536;
         }
-        this.h = cn.update(0, (View) y61Var.a, false, this.h, this.d);
+        a = i;
+        b = new UUID(0L, 0L);
+        c = new UUID(1186680826959645954L, -5988876978535335093L);
+        d = new UUID(-2129748144642739255L, 8654423357094679310L);
+        e = new UUID(-1301668207276963122L, -6645017420763422227L);
+        f = new UUID(-7348484286925749626L, -6083546864340672619L);
     }
 }

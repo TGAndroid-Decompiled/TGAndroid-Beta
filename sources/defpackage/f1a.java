@@ -1,68 +1,110 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.tgnet.tl.TL_iv;
-public final class f1a {
-    public final d1a a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final g1a e;
-    public int f;
-    public int g;
-    public g1a h;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class f1a implements Runnable {
+    public final byte a;
+    public final y1a b;
 
-    public f1a(d1a d1aVar, ArrayList arrayList, int i, int i2, g1a g1aVar, int i3, int i4, g1a g1aVar2) {
-        this.a = d1aVar;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = g1aVar;
-        this.f = i3;
-        this.g = i4;
-        this.h = g1aVar2;
+    public f1a(y1a y1aVar, byte b) {
+        this.a = b;
+        this.b = y1aVar;
     }
 
-    public final TL_iv.RichText a(int i) {
-        int i2;
-        int i3;
-        if (i == this.c) {
-            i2 = this.d;
-        } else {
-            i2 = 0;
+    @Override
+    public final void run() {
+        String str;
+        Bitmap bitmap;
+        byte b = this.a;
+        y1a y1aVar = this.b;
+        switch (b) {
+            case 0:
+                y1aVar.e();
+                return;
+            case 1:
+                LaunchActivity launchActivity = y1aVar.a;
+                Typeface typeface = bm.a;
+                if (Settings.canDrawOverlays(launchActivity) && !c2a.e()) {
+                    c2a.f(launchActivity);
+                    return;
+                }
+                return;
+            case 2:
+                TextView textView = y1aVar.x;
+                if (!y1aVar.u0 && !y1aVar.J0) {
+                    if (bf2.w(14, y1aVar.d)) {
+                        textView.setText(bm.W2(wi6.M0(2131747760, null)));
+                    } else {
+                        TLRPC.Chat chat = y1aVar.d;
+                        if (chat != null) {
+                            str = chat.title;
+                        } else {
+                            str = "";
+                        }
+                        textView.setText(wi6.a0(null, null, 2131747759, str));
+                    }
+                    y1aVar.w.setVisibility(8);
+                    textView.setAlpha(0.0f);
+                    textView.setVisibility(0);
+                    vu8.t(textView.animate(), 1.0f, 150L);
+                    return;
+                }
+                return;
+            case 3:
+                if (!y1aVar.J0) {
+                    bm.h3(y1aVar.N0, 2000L);
+                    if (y1aVar.u0 && !y1aVar.T && !y1aVar.I0 && y1aVar.s0 && nf6.e(512) && (bitmap = y1aVar.n.getBitmap(4, 4)) != null) {
+                        int b2 = y1a.b(0, bitmap);
+                        int b3 = y1a.b(2, bitmap);
+                        bitmap.recycle();
+                        int i = y1aVar.z0;
+                        int i2 = y1aVar.A0;
+                        if (i != b2 || i2 != b3) {
+                            if (i == 0) {
+                                i = b2 & 16777215;
+                            }
+                            y1aVar.B0 = i;
+                            if (i2 == 0) {
+                                i2 = b3 & 16777215;
+                            }
+                            y1aVar.C0 = i2;
+                            y1aVar.D0 = b2;
+                            y1aVar.E0 = b3;
+                            y1aVar.F0 = SystemClock.uptimeMillis();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                y1aVar.q();
+                return;
+            case 5:
+                y1aVar.dismiss();
+                return;
+            case 6:
+                y1aVar.a0 = false;
+                y1aVar.k(!y1aVar.n0, true);
+                return;
+            case 7:
+                if (y1aVar.K.I) {
+                    y1aVar.j();
+                    return;
+                } else {
+                    y1aVar.k(false, true);
+                    return;
+                }
+            default:
+                y1a y1aVar2 = y1a.Q0;
+                y1aVar.u();
+                return;
         }
-        if (i == this.f) {
-            i3 = this.g;
-        } else {
-            i3 = Integer.MAX_VALUE;
-        }
-        if (i2 == 0 && i3 == Integer.MAX_VALUE) {
-            return (TL_iv.RichText) this.b.get(i);
-        }
-        return b(i).b(i2, i3);
-    }
-
-    public final g1a b(int i) {
-        if (i == this.c) {
-            return this.e;
-        }
-        int i2 = this.f;
-        ArrayList arrayList = this.b;
-        d1a d1aVar = this.a;
-        if (i == i2) {
-            g1a g1aVar = this.h;
-            if (g1aVar == null) {
-                TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
-                IdentityHashMap identityHashMap = new IdentityHashMap();
-                g1a g1aVar2 = new g1a(richText, identityHashMap, d1aVar.o(richText, 0, identityHashMap).length(), 0);
-                this.h = g1aVar2;
-                return g1aVar2;
-            }
-            return g1aVar;
-        }
-        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
-        IdentityHashMap identityHashMap2 = new IdentityHashMap();
-        return new g1a(richText2, identityHashMap2, d1aVar.o(richText2, 0, identityHashMap2).length(), 0);
     }
 }

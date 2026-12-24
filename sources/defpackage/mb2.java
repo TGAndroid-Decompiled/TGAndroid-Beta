@@ -1,47 +1,33 @@
 package defpackage;
-public final class mb2 implements Runnable {
-    public final byte a;
-    public final ub2 b;
 
-    public mb2(ub2 ub2Var, byte b) {
-        this.a = b;
-        this.b = ub2Var;
+import android.content.Context;
+public final class mb2 implements nc6 {
+    public final Context a;
+    public final tb2 b;
+
+    public mb2(tb2 tb2Var, Context context) {
+        this.b = tb2Var;
+        this.a = context;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ub2 ub2Var = this.b;
-        switch (b) {
-            case 0:
-                ub2Var.h.requestFocus();
-                return;
-            case 1:
-                ub2Var.h.setFocusableInTouchMode(true);
-                return;
-            case 2:
-                ub2Var.finishFragment();
-                return;
-            case 3:
-                if (ub2Var.T && !ub2Var.S) {
-                    ub2Var.S = true;
-                    v18.e().k(101, 512);
-                    ub2Var.c.setVisibility(0);
-                    ub2Var.c.setLayerType(2, null);
-                    ub2Var.q0(ub2Var.U.e);
-                    ub2Var.U.a(true, true);
-                    return;
-                }
-                return;
-            case 4:
-                l21.u(ub2Var.getParentActivity(), "https://t.me/stickers");
-                return;
-            case 5:
-                l21.u(ub2Var.getParentActivity(), on6.M0(2131752375, null));
-                return;
-            default:
-                ub2Var.l0(false);
-                return;
-        }
+    public final void d() {
+        this.b.d0(true);
+    }
+
+    @Override
+    public final void f() {
+        tb2 tb2Var = this.b;
+        a06 a06Var = new a06(this.a, tb2Var.m0, tb2Var.Z, tb2Var.p0, tb2Var, tb2Var.a0, true, bf2.T(tb2Var.Y));
+        tb2Var.q0 = a06Var;
+        a06Var.show();
+    }
+
+    @Override
+    public final void a() {
+    }
+
+    @Override
+    public final void g() {
     }
 }

@@ -1,23 +1,22 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class wy2 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Serializable e;
+import android.view.ViewGroup;
+public final class wy2 extends o8 {
+    public final bz2 p;
 
-    public wy2(Object obj, Object obj2, int i, Serializable serializable, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = serializable;
+    public wy2(bz2 bz2Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.p = bz2Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wy2.run():void");
+    public final void dismiss() {
+        d(true);
+        fz2 fz2Var = this.p.a;
+        fz2Var.k = null;
+        fz2Var.K = false;
+        if (fz2Var.R) {
+            fz2Var.b();
+        }
     }
 }

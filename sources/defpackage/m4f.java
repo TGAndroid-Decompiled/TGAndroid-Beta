@@ -1,18 +1,17 @@
 package defpackage;
+public final class m4f implements m08 {
+    public static final m4f a = new Object();
 
-import android.os.Build;
-public abstract class m4f {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 && (i == 26 || i == 27)) {
-            return true;
-        }
-        if (i2 >= 33 && i == 30) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

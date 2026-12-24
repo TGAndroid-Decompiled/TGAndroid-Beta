@@ -1,79 +1,81 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_communities;
-public final class gzb implements Vector.TLDeserializer {
-    public final byte a;
+public final class gzb {
+    public int a;
+    public int b;
+    public int c;
+    public TLRPC.MessageEntity d;
+    public boolean e;
 
-    public gzb(byte b) {
-        this.a = b;
+    public gzb(gzb gzbVar) {
+        this.a = gzbVar.a;
+        this.b = gzbVar.b;
+        this.c = gzbVar.c;
+        this.d = gzbVar.d;
+        this.e = gzbVar.e;
     }
 
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 1:
-                return TLRPC.AttachMenuPeerType.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TLRPC.TL_attachMenuBotIcon.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TLRPC.TL_attachMenuBotIconColor.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TLRPC.AttachMenuBot.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TLRPC.User.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.TL_transcriptionTimestamp.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TLRPC.RestrictionReason.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.TL_username.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TL_bots.BotInfo.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TLRPC.TL_messageRange.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TLRPC.TL_channelAdminLogEvent.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TLRPC.Chat.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TLRPC.TL_sendAsPeer.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TLRPC.TL_sponsoredMessageReportOption.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TLRPC.ChatParticipant.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TLRPC.Reaction.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TLRPC.ThemeSettings.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TL_communities.CommunityPeer.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TLRPC.TL_dcOption.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TLRPC.TL_peerBlocked.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.TL_contact.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TLRPC.TL_contactStatus.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.TL_importedContact.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TLRPC.TL_popularContact.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TLRPC.TL_sponsoredPeer.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.TL_topPeerCategoryPeers.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.DocumentAttribute.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.InputPeer.TLdeserialize(inputSerializedData, i, z);
+    public final void a(TextPaint textPaint) {
+        Typeface b = b();
+        if (b != null) {
+            textPaint.setTypeface(b);
+        }
+        if ((this.a & 16) != 0) {
+            textPaint.setFlags(textPaint.getFlags() | 8);
+        } else {
+            textPaint.setFlags(textPaint.getFlags() & (-9));
+        }
+        int i = this.a;
+        if ((i & 8) == 0 && (i & 8192) == 0) {
+            textPaint.setFlags(textPaint.getFlags() & (-17));
+        } else {
+            textPaint.setFlags(textPaint.getFlags() | 16);
+        }
+        if ((this.a & 512) != 0) {
+            textPaint.bgColor = p0c.v0(null, p0c.L9, false);
+        }
+        int i2 = this.a;
+        if ((i2 & 8192) != 0) {
+            textPaint.setColor(p0c.v0(null, p0c.k7, false));
+        } else if ((i2 & 4096) != 0) {
+            textPaint.setColor(p0c.v0(null, p0c.xi, false));
+        }
+    }
+
+    public final Typeface b() {
+        boolean z = this.e;
+        int i = this.a;
+        if (z) {
+            if ((i & 2) != 0) {
+                return bm.r1("fonts/mw_bolditalic.ttf");
+            }
+            return bm.r1("fonts/mw_bold.ttf");
+        } else if ((i & 4) == 0 && (i & 2048) == 0) {
+            int i2 = i & 1;
+            int i3 = i & 2;
+            if (i2 != 0) {
+                if (i3 != 0) {
+                    return bm.r1("fonts/rmediumitalic.ttf");
+                }
+                return bm.o();
+            } else if (i3 != 0) {
+                return bm.r1("fonts/ritalic.ttf");
+            } else {
+                return null;
+            }
+        } else {
+            return Typeface.MONOSPACE;
+        }
+    }
+
+    public final void c(gzb gzbVar) {
+        TLRPC.MessageEntity messageEntity;
+        this.a |= gzbVar.a;
+        if (this.d == null && (messageEntity = gzbVar.d) != null) {
+            this.d = messageEntity;
         }
     }
 }

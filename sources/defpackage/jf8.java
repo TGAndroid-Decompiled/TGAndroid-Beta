@@ -1,85 +1,44 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class jf8 implements TextWatcher {
+import org.telegram.tgnet.tl.TL_stories;
+public final class jf8 implements cqc {
     public final byte a;
-    public final EditTextBoldCursor b;
-    public final String c;
-    public final lg8 d;
+    public final vg8 b;
 
-    public jf8(lg8 lg8Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
+    public jf8(vg8 vg8Var, byte b) {
         this.a = b;
-        this.d = lg8Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
+        this.b = vg8Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
+    public final void a(Object obj) {
         byte b = this.a;
-        String str = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        lg8 lg8Var = this.d;
+        vg8 vg8Var = this.b;
         switch (b) {
             case 0:
-                lg8Var.X0(editTextBoldCursor, str, editable, false);
-                return;
-            case 1:
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                int i = 0;
-                while (true) {
-                    if (i < editable.length()) {
-                        char charAt = editable.charAt(i);
-                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != ' ' && charAt != '\'' && charAt != ',' && charAt != '.' && charAt != '&' && charAt != '-' && charAt != '/'))) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    } else {
-                        z = false;
-                    }
+                vg8Var.getClass();
+                vg8Var.l3 = ((Long) obj).longValue();
+                pf8 pf8Var = vg8Var.C1;
+                if (pf8Var != null) {
+                    pf8Var.Q(true);
+                    vg8Var.C1.I2();
                 }
-                if (z && !lg8Var.y0) {
-                    editTextBoldCursor.setErrorText(on6.M0(2131747055, null));
-                    return;
-                }
-                lg8Var.x0[intValue] = z;
-                lg8Var.X0(editTextBoldCursor, str, editable, false);
+                vg8Var.b0(true);
                 return;
             default:
-                lg8Var.X0(editTextBoldCursor, str, editable, false);
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus == null) {
+                    qob qobVar = vg8Var.k0;
+                    if (qobVar != null) {
+                        qobVar.k1 = false;
+                        qobVar.U();
+                        return;
+                    }
+                    return;
+                }
+                vg8Var.j3 = tL_premium_boostsStatus;
+                pk7.u1(vg8Var.d2).G0().b(vg8Var.c1, tL_premium_boostsStatus, new w85(vg8Var, tL_premium_boostsStatus, (byte) 23));
                 return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

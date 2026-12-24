@@ -1,19 +1,17 @@
 package defpackage;
-public final class u11 {
-    public final String a;
-    public int b;
-    public int c;
-    public k11 d;
-    public k11 e;
-    public int f;
-    public long g;
-    public boolean h;
-    public byte[] i;
-    public int j;
+public final class u11 extends b21 {
+    @Override
+    public final int b() {
+        return -30208;
+    }
 
-    public u11(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    @Override
+    public final float c() {
+        return 0.25f;
+    }
+
+    @Override
+    public final float i() {
+        return 0.25f;
     }
 }

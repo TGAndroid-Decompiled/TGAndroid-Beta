@@ -1,24 +1,22 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class s26 extends c4 {
-    public static final Parcelable.Creator<s26> CREATOR = new cqf((byte) 8);
-    public String a;
-    public String b;
-    public int c;
+public final class s26 extends ax4 implements qw4 {
+    public static final s26 a = new ax4(3, t26.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        int i2 = this.c;
-        if (i2 != 1 && i2 != 2 && i2 != 3) {
-            i2 = 0;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        t26 t26Var = (t26) obj;
+        if (obj2 == null) {
+            int i = t26.c;
+            do {
+                v = t26Var.v();
+                if (!(v instanceof dw5)) {
+                    throw null;
+                }
+            } while (t26Var.K(v) < 0);
+            x4f.c(t26Var, true, new dl6());
+            throw null;
         }
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        hkf.s(parcel, r);
+        throw new ClassCastException();
     }
 }

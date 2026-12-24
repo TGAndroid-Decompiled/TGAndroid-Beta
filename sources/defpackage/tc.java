@@ -12,7 +12,7 @@ public final class tc implements Executor {
     public final void execute(Runnable runnable) {
         switch (this.a) {
             case 0:
-                cm.f3(runnable);
+                bm.g3(runnable);
                 return;
             case 1:
                 runnable.run();

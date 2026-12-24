@@ -1,26 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class oy7 implements View.OnClickListener {
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class oy7 implements Runnable {
     public final byte a;
-    public final pz7 b;
+    public final vy7 b;
+    public final LongSparseIntArray c;
+    public final ArrayList d;
 
-    public oy7(pz7 pz7Var, byte b) {
+    public oy7(vy7 vy7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = pz7Var;
+        this.b = vy7Var;
+        this.c = longSparseIntArray;
+        this.d = arrayList;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        pz7 pz7Var = this.b;
-        switch (b) {
-            case 0:
-                pz7Var.n1();
-                return;
-            default:
-                pz7Var.finishPreviewFragment();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oy7.run():void");
     }
 }

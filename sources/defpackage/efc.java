@@ -1,27 +1,18 @@
 package defpackage;
-public enum efc extends lfc {
-    public efc() {
-        super("AfterDoctypeSystemIdentifier", 64);
+
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+public final class efc extends ShapeDrawable.ShaderFactory {
+    public final ms5 a;
+
+    public efc(ms5 ms5Var) {
+        this.a = ms5Var;
     }
 
     @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        char d = qm1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            gdc gdcVar = lfc.a;
-            if (d != '>') {
-                if (d != 65535) {
-                    vccVar.m(this);
-                    vccVar.c = lfc.G0;
-                    return;
-                }
-                vccVar.l(this);
-                vccVar.j();
-                vccVar.c = gdcVar;
-                return;
-            }
-            vccVar.j();
-            vccVar.c = gdcVar;
-        }
+    public final Shader resize(int i, int i2) {
+        ms5 ms5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, ms5Var.a, ms5Var.b, Shader.TileMode.CLAMP);
     }
 }

@@ -1,46 +1,55 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class r88 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public final View a;
-    public ViewTreeObserver b;
-    public final Runnable c;
+import android.net.Uri;
+import java.io.IOException;
+public final class r88 implements vh6 {
+    public final long a;
+    public final da3 b;
+    public final byte c;
+    public final udb d;
+    public final q88 e;
+    public volatile Object f;
 
-    public r88(View view, Runnable runnable) {
-        this.a = view;
-        this.b = view.getViewTreeObserver();
-        this.c = runnable;
+    public r88(yja yjaVar) {
+        this.d = new udb((x93) yjaVar.c);
+        this.b = (da3) yjaVar.d;
+        this.c = (byte) 4;
+        this.e = (q88) yjaVar.e;
+        this.a = qh6.h.getAndIncrement();
     }
 
     @Override
-    public final boolean onPreDraw() {
-        boolean isAlive = this.b.isAlive();
-        View view = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
+    public final void a() {
+        this.d.b = 0L;
+        ba3 ba3Var = new ba3(this.d, this.b);
+        try {
+            ba3Var.a.open(ba3Var.b);
+            ba3Var.d = true;
+            Uri uri = this.d.a.getUri();
+            uri.getClass();
+            this.f = this.e.s(uri, ba3Var);
+            try {
+                ba3Var.close();
+            } catch (IOException unused) {
+            }
+        } finally {
+            String str = spc.a;
+            try {
+                ba3Var.close();
+            } catch (IOException unused2) {
+            }
         }
-        view.removeOnAttachStateChangeListener(this);
-        this.c.run();
-        return true;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.b = view.getViewTreeObserver();
+    public final void c() {
     }
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        boolean isAlive = this.b.isAlive();
-        View view2 = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view2.getViewTreeObserver().removeOnPreDrawListener(this);
-        }
-        view2.removeOnAttachStateChangeListener(this);
+    public r88(x93 x93Var, da3 da3Var, int i, q88 q88Var) {
+        this.d = new udb(x93Var);
+        this.b = da3Var;
+        this.c = i;
+        this.e = q88Var;
+        this.a = qh6.h.getAndIncrement();
     }
 }

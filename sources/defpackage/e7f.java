@@ -1,17 +1,23 @@
 package defpackage;
-public final class e7f implements j58 {
-    public static final e7f a = new Object();
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(3)), 4)), 5)));
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class e7f {
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        uae.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(o4f.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public static AbstractList b(List list, kw4 kw4Var) {
+        if (list instanceof RandomAccess) {
+            return new lf6(list, kw4Var);
         }
-        throw new ClassCastException();
+        return new mf6(list, kw4Var);
     }
 }

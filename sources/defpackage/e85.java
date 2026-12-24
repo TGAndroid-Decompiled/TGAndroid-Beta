@@ -1,16 +1,23 @@
 package defpackage;
 
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-public interface e85 {
-    void A(EGLDisplay eGLDisplay);
+import java.lang.ref.WeakReference;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+public final class e85 {
+    public final int a;
+    public final long c;
+    public final int d;
+    public final WeakReference f;
+    public String g;
+    public boolean h;
+    public final long e = System.currentTimeMillis();
+    public final String b = Long.toHexString(Utilities.b.nextLong());
 
-    EGLContext b(EGLDisplay eGLDisplay, int i, int[] iArr);
-
-    EGLSurface h(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
-
-    l85 w(int i, int i2, int i3);
-
-    EGLSurface z(EGLContext eGLContext, EGLDisplay eGLDisplay);
+    public e85(int i, long j, e eVar) {
+        this.a = i;
+        this.c = j;
+        this.d = ConnectionsManager.getInstance(i).getCurrentTime();
+        this.f = new WeakReference(eVar);
+    }
 }

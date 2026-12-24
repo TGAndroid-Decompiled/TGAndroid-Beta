@@ -1,185 +1,170 @@
 package defpackage;
 
-import java.util.Arrays;
+import android.os.SystemClock;
+import android.os.Trace;
 public final class ssc {
-    public static final ssc f = new ssc(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+    public final a57 a;
+    public final msc b;
+    public final wz0 c = new wz0();
+    public final ir d = new ir();
+    public final ir e = new ir();
+    public final qx4 f;
+    public final nsc g;
+    public final un4 h;
+    public long i;
+    public long j;
+    public long k;
+    public buc l;
+    public long m;
 
-    public ssc(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
+    public ssc(a57 a57Var, msc mscVar, nsc nscVar, un4 un4Var) {
+        this.a = a57Var;
+        this.b = mscVar;
+        this.g = nscVar;
+        this.h = un4Var;
+        ?? obj = new Object();
+        obj.a = 0;
+        obj.b = -1;
+        obj.c = 0;
+        obj.e = new long[16];
+        obj.d = 15;
+        this.f = obj;
+        this.i = -9223372036854775807L;
+        this.l = buc.d;
+        this.j = -9223372036854775807L;
+        this.k = -9223372036854775807L;
     }
 
-    public final void a(int i) {
-        int[] iArr = this.b;
-        if (i > iArr.length) {
-            int i2 = this.a;
-            int i3 = (i2 / 2) + i2;
-            if (i3 >= i) {
-                i = i3;
+    public final void a(long j, long j2) {
+        boolean z;
+        long j3;
+        is4 is4Var;
+        final a57 a57Var = this.a;
+        ig3 ig3Var = (ig3) a57Var.c;
+        while (true) {
+            qx4 qx4Var = this.f;
+            int i = qx4Var.c;
+            if (i == 0) {
+                return;
             }
-            if (i < 8) {
-                i = 8;
-            }
-            this.b = Arrays.copyOf(iArr, i);
-            this.c = Arrays.copyOf(this.c, i);
-        }
-    }
-
-    public final int b() {
-        int g;
-        int i;
-        int g2;
-        int i2 = this.d;
-        if (i2 != -1) {
-            return i2;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.a; i4++) {
-            int i5 = this.b[i4];
-            int i6 = i5 >>> 3;
-            int i7 = i5 & 7;
-            if (i7 != 0) {
-                if (i7 != 1) {
-                    if (i7 != 2) {
-                        if (i7 != 3) {
-                            if (i7 == 5) {
-                                ((Integer) this.c[i4]).getClass();
-                                g2 = mo2.g(i6) + 4;
-                            } else {
-                                ffa.o(r36.b());
-                                return 0;
-                            }
-                        } else {
-                            g = mo2.g(i6) << 1;
-                            i = ((ssc) this.c[i4]).b();
-                        }
-                    } else {
-                        int g3 = mo2.g(i6);
-                        int size = ((q71) this.c[i4]).size();
-                        i3 = ny6.d(size, size, g3, i3);
-                    }
-                } else {
-                    ((Long) this.c[i4]).getClass();
-                    g2 = mo2.g(i6) + 8;
+            if (i != 0) {
+                long j4 = ((long[]) qx4Var.e)[qx4Var.a];
+                Long l = (Long) this.e.m(j4);
+                msc mscVar = this.b;
+                if (l != null && l.longValue() != this.m) {
+                    this.m = l.longValue();
+                    mscVar.e(2);
                 }
-                i3 = g2 + i3;
-            } else {
-                long longValue = ((Long) this.c[i4]).longValue();
-                g = mo2.g(i6);
-                i = mo2.i(longValue);
-            }
-            i3 = i + g + i3;
-        }
-        this.d = i3;
-        return i3;
-    }
-
-    public final void c(int i, Object obj) {
-        if (this.e) {
-            a(this.a + 1);
-            int[] iArr = this.b;
-            int i2 = this.a;
-            iArr[i2] = i;
-            this.c[i2] = obj;
-            this.a = i2 + 1;
-            return;
-        }
-        hpd.a();
-    }
-
-    public final void d(sud sudVar) {
-        if (this.a != 0) {
-            sudVar.getClass();
-            mo2 mo2Var = (mo2) sudVar.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 != 0) {
-                    if (i4 != 1) {
-                        if (i4 != 2) {
-                            if (i4 != 3) {
-                                if (i4 == 5) {
-                                    mo2Var.q(i3, ((Integer) obj).intValue());
-                                } else {
-                                    nhc.n(r36.b());
-                                    return;
+                un4 un4Var = this.h;
+                un4Var.b(1000 * j4);
+                long j5 = this.m;
+                long a = un4Var.a();
+                long j6 = un4Var.h;
+                msc mscVar2 = this.b;
+                wz0 wz0Var = this.c;
+                int a2 = mscVar2.a(j4, j, j2, j5, false, false, a, j6, wz0Var);
+                if (a2 != 5 && a2 != 4) {
+                    this.g.a(j4, wz0Var.a);
+                }
+                boolean z2 = true;
+                if (a2 != 0 && a2 != 1) {
+                    if (a2 != 2 && a2 != 3) {
+                        if (a2 != 4) {
+                            if (a2 == 5) {
+                                return;
+                            }
+                            cub.b(String.valueOf(a2));
+                            return;
+                        }
+                        this.j = j4;
+                    } else {
+                        this.j = j4;
+                        qx4Var.i();
+                        ig3Var.j.execute(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b = r2;
+                                a57 a57Var2 = a57Var;
+                                switch (b) {
+                                    case 0:
+                                        ((ig3) a57Var2.c).i.onFirstFrameRendered();
+                                        return;
+                                    default:
+                                        ((ig3) a57Var2.c).i.r();
+                                        return;
                                 }
-                            } else {
-                                mo2Var.A(i3, 3);
-                                ((ssc) obj).d(sudVar);
-                                mo2Var.A(i3, 4);
                             }
-                        } else {
-                            mo2Var.o(i3, (q71) obj);
-                        }
+                        });
+                        uu6 uu6Var = (uu6) ig3Var.d.remove();
+                        xu6 xu6Var = uu6Var.c;
+                        gu6 gu6Var = uu6Var.a;
+                        int i2 = uu6Var.b;
+                        Trace.beginSection("dropVideoBuffer");
+                        gu6Var.g(i2);
+                        Trace.endSection();
+                        xu6Var.Y0(0, 1);
+                    }
+                } else {
+                    this.j = j4;
+                    if (a2 == 0) {
+                        z = true;
                     } else {
-                        mo2Var.s(i3, ((Long) obj).longValue());
+                        z = false;
                     }
-                } else {
-                    mo2Var.D(i3, ((Long) obj).longValue());
+                    long i3 = qx4Var.i();
+                    buc bucVar = (buc) this.d.m(i3);
+                    if (bucVar != null && !bucVar.equals(buc.d) && !bucVar.equals(this.l)) {
+                        this.l = bucVar;
+                        hs4 hs4Var = new hs4();
+                        hs4Var.z = bucVar.a;
+                        hs4Var.A = bucVar.b;
+                        hs4Var.s = yn7.n("video/raw");
+                        a57Var.b = new is4(hs4Var);
+                        ig3Var.j.execute(new qy2(a57Var, bucVar, (byte) 27));
+                    }
+                    if (z) {
+                        j3 = System.nanoTime();
+                    } else {
+                        j3 = wz0Var.b;
+                    }
+                    long j7 = j3;
+                    if (mscVar.e == 3) {
+                        z2 = false;
+                    }
+                    mscVar.e = 3;
+                    mscVar.k.getClass();
+                    mscVar.g = spc.T(SystemClock.elapsedRealtime());
+                    if (z2 && ig3Var.f != null) {
+                        ig3Var.j.execute(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b = r2;
+                                a57 a57Var2 = a57Var;
+                                switch (b) {
+                                    case 0:
+                                        ((ig3) a57Var2.c).i.onFirstFrameRendered();
+                                        return;
+                                    default:
+                                        ((ig3) a57Var2.c).i.r();
+                                        return;
+                                }
+                            }
+                        });
+                    }
+                    is4 is4Var2 = (is4) a57Var.b;
+                    if (is4Var2 == null) {
+                        is4Var = new is4(new hs4());
+                    } else {
+                        is4Var = is4Var2;
+                    }
+                    ig3Var.k.b(i3, j7, is4Var, null);
+                    uu6 uu6Var2 = (uu6) ig3Var.d.remove();
+                    uu6Var2.c.S0(uu6Var2.a, uu6Var2.b, j7);
                 }
+            } else {
+                ad5.n();
+                return;
             }
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof ssc)) {
-            return false;
-        }
-        ssc sscVar = (ssc) obj;
-        int i = this.a;
-        if (i == sscVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = sscVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    if (iArr[i2] != iArr2[i2]) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = sscVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (527 + i) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
     }
 }

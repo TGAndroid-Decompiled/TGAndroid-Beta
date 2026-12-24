@@ -1,45 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.view.View;
-public final class rh3 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import java.util.TreeMap;
+public final class rh3 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public long d = 0;
+    public int e;
+    public final int f;
+    public final int g;
+    public int[] h;
+    public final TreeMap i;
 
-    public rh3(dgc dgcVar) {
-        this.a = (byte) 2;
-        this.c = dgcVar;
-        Context context = dgcVar.a.getContext();
-        CharSequence charSequence = dgcVar.h;
-        ?? obj = new Object();
-        obj.e = 4096;
-        obj.g = 4096;
-        obj.l = null;
-        obj.m = null;
-        obj.n = false;
-        obj.o = false;
-        obj.p = 16;
-        obj.i = context;
-        obj.a = charSequence;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onClick(android.view.View r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rh3.onClick(android.view.View):void");
-    }
-
-    public rh3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    public rh3(Context context, Intent intent) {
-        this.a = (byte) 3;
-        this.b = context;
-        this.c = intent;
+    public rh3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.e = i;
+        this.f = i2;
+        this.g = i3;
+        this.h = iArr;
+        this.i = treeMap;
     }
 }

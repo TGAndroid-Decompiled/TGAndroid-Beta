@@ -1,73 +1,61 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class s22 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final c32 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class s22 extends View {
+    public final d55 a;
+    public final r22 b;
 
-    public s22(c32 c32Var, boolean z, byte b) {
-        this.a = b;
-        this.c = c32Var;
-        this.b = z;
+    public s22(Context context, u22 u22Var, r22 r22Var) {
+        super(context);
+        this.b = r22Var;
+        d55 a = oh0.a(u22Var.e, u22Var.I4, u22Var.J4, this);
+        this.a = a;
+        a.setCallback(this);
+        a.setAlpha(0);
+        u22Var.g1.add(a);
+        setVisibility(4);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int M;
-        byte b = this.a;
-        boolean z = this.b;
-        c32 c32Var = this.c;
-        switch (b) {
-            case 0:
-                d42 d42Var = c32Var.e;
-                if (!z) {
-                    d42Var.L2.setVisibility(8);
-                    M = 0;
-                } else {
-                    d42Var.E2.setVisibility(8);
-                    M = cm.M(36.0f);
-                }
-                for (int i = 0; i < d42Var.J1.size(); i++) {
-                    ((x42) d42Var.J1.valueAt(i)).setMeasureOffsetY(M);
-                }
-                if (c32Var.a == animator) {
-                    c32Var.a = null;
-                    return;
-                }
-                return;
-            default:
-                d42 d42Var2 = c32Var.e;
-                d42Var2.I2 = z;
-                if (!z) {
-                    d42Var2.J2.setVisibility(8);
-                    return;
-                }
-                return;
-        }
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                d42 d42Var = this.c.e;
-                if (this.b) {
-                    d42Var.L2.setAlpha(0.0f);
-                    d42Var.L2.setVisibility(0);
-                    int M = cm.M(36.0f);
-                    for (int i = 0; i < d42Var.J1.size(); i++) {
-                        ((x42) d42Var.J1.valueAt(i)).setMeasureOffsetY(M);
-                    }
-                    return;
-                }
-                d42Var.E2.setAlpha(0.0f);
-                d42Var.E2.setVisibility(0);
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final void onDraw(Canvas canvas) {
+        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + bm.M(5.33f)));
+        d55 d55Var = this.a;
+        Rect bounds = d55Var.getBounds();
+        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
+            d55Var.setBounds(0, 0, getWidth(), min);
         }
+        d55Var.draw(canvas);
+    }
+
+    public void setFadeAlpha(float f) {
+        int i;
+        int i2 = (int) (f * 255.0f);
+        d55 d55Var = this.a;
+        if (d55Var.c != i2) {
+            d55Var.setAlpha(i2);
+        }
+        if (i2 > 0) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        setVisibility(i);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

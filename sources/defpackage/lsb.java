@@ -1,25 +1,23 @@
 package defpackage;
-public final class lsb implements Runnable {
-    public final byte a;
-    public final qtb b;
+public abstract class lsb extends oz2 implements yw4 {
+    private final int arity;
 
-    public lsb(qtb qtbVar, byte b) {
-        this.a = b;
-        this.b = qtbVar;
+    public lsb(int i, nz2 nz2Var) {
+        super(nz2Var);
+        this.arity = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qtb qtbVar = this.b;
-        switch (b) {
-            case 0:
-                qtbVar.j0(false);
-                qtbVar.i2 = null;
-                return;
-            default:
-                qtbVar.T();
-                return;
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override
+    public String toString() {
+        if (getCompletion() == null) {
+            pj9.a.getClass();
+            return qj9.a(this);
         }
+        return super.toString();
     }
 }

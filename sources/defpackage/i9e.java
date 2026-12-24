@@ -1,15 +1,15 @@
 package defpackage;
-public final class i9e implements j58 {
+public final class i9e implements m08 {
     public static final i9e a = new Object();
 
     static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            k58 k58Var = (k58) obj2;
+            n08 n08Var = (n08) obj2;
             throw null;
         }
         throw new ClassCastException();

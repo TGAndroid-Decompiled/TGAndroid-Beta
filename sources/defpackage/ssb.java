@@ -1,20 +1,15 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ssb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final byte b;
-    public final qtb c;
+import java.util.HashMap;
+public final class ssb {
+    public final HashMap a = new HashMap();
 
-    public ssb(qtb qtbVar, int i, int i2) {
-        this.c = qtbVar;
-        this.a = i;
-        this.b = i2;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.M(this.a, this.b);
+    public ssb(String str) {
+        for (String str2 : str.split(";")) {
+            String[] split = str2.split(":");
+            if (split.length == 2) {
+                this.a.put(split[0].trim(), split[1].trim());
+            }
+        }
     }
 }

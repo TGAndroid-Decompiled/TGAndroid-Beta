@@ -1,27 +1,16 @@
 package defpackage;
-public final class db9 implements Runnable {
-    public final byte a;
-    public final gb9 b;
-    public final int c;
-
-    public db9(gb9 gb9Var, int i, byte b) {
-        this.a = b;
-        this.b = gb9Var;
-        this.c = i;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        gb9 gb9Var = this.b;
-        switch (b) {
-            case 0:
-                gb9Var.b.f(i, gb9Var.d.i(i));
-                return;
-            default:
-                gb9Var.b.f(i, gb9Var.d.i(i));
-                return;
-        }
-    }
+public final class db9 {
+    public final long[] a = new long[4096];
+    public final boolean[] b = new boolean[4096];
+    public final float[] c = new float[4096];
+    public final float[] d = new float[4096];
+    public final float[] e = new float[4096];
+    public final float[] f = new float[4096];
+    public final float[] g = new float[4096];
+    public final float[] h = new float[4096];
+    public final float[] i = new float[4096];
+    public final float[] j = new float[4096];
+    public final int[] k = new int[4096];
+    public final int[] l = new int[4096];
+    public int m;
 }

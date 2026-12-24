@@ -1,46 +1,47 @@
 package defpackage;
-public final class qf5 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final sf5 c;
-    public final mx7 d;
 
-    public qf5(boolean[] zArr, sf5 sf5Var, mx7 mx7Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = sf5Var;
-        this.d = mx7Var;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import org.telegram.ui.LaunchActivity;
+public final class qf5 extends xxa {
+    public LinearGradient O0;
+    public int P0;
+    public final Matrix Q0;
+    public float R0;
+    public float S0;
+    public float T0;
+    public float U0;
+    public float V0;
+    public long W0;
+    public final jg5 X0;
+
+    public qf5(jg5 jg5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.X0 = jg5Var;
+        this.Q0 = new Matrix();
+        this.R0 = -1.0f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mx7 mx7Var = this.d;
-        sf5 sf5Var = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    if (sf5Var.m) {
-                        cm.g3(this, 1000L);
-                        return;
-                    } else {
-                        mx7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    if (sf5Var.m) {
-                        cm.g3(this, 1000L);
-                        return;
-                    } else {
-                        mx7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.P0) {
+            float f = textWidth;
+            this.V0 = 1.3f * f;
+            float f2 = f * 2.0f;
+            int v0 = p0c.v0(null, p0c.Rh, false);
+            int v02 = p0c.v0(null, p0c.Th, false);
+            int i2 = p0c.Sh;
+            this.O0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{v0, v02, p0c.v0(null, i2, false), p0c.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.O0);
+            this.P0 = textWidth;
         }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qf5.onDraw(android.graphics.Canvas):void");
     }
 }

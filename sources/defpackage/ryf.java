@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class ryf {
+
+import android.os.IInterface;
+public interface ryf extends IInterface {
 }

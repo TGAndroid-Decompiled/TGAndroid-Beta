@@ -1,17 +1,13 @@
 package defpackage;
-public final class emf implements j58 {
-    public static final emf a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public abstract class emf {
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, aof aofVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(aofVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(aofVar) != obj && atomicReferenceFieldUpdater.get(aofVar) != obj) {
+                return false;
+            }
         }
-        throw new ClassCastException();
+        return true;
     }
 }

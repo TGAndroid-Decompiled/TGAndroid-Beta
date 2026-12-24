@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class w4e {
-    public static final Class a;
+public final class w4e implements m08 {
+    public static final w4e a = new Object();
 
     static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
-        } catch (ClassNotFoundException unused) {
-            cls = null;
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        a = cls;
+        throw new ClassCastException();
     }
 }

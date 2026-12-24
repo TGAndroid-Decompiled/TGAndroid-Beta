@@ -1,26 +1,97 @@
 package defpackage;
-public abstract class gza extends bn9 implements bob {
-    public int j3;
-    public int k3;
-    public int l3;
-    public int m3;
-    public boolean n3;
 
-    @Override
-    public final void b(int[] iArr) {
-        if (this.n3) {
-            iArr[0] = getPaddingTop() - cm.M(2.0f);
-            iArr[1] = getMeasuredHeight() - getPaddingBottom();
-            return;
-        }
-        iArr[0] = (getPaddingTop() - cm.M(2.0f)) - this.l3;
-        iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.m3;
+import java.util.Map;
+public final class gza implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final fza c;
+
+    public gza(fza fzaVar, Comparable comparable, Object obj) {
+        this.c = fzaVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
     @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.j3 = i2;
-        this.k3 = i4;
-        super.setPadding(i, i2, i3, i4);
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((gza) obj).a);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        boolean equals2;
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null) {
+                    if (key == null) {
+                        equals = true;
+                    } else {
+                        equals = false;
+                    }
+                } else {
+                    equals = comparable.equals(key);
+                }
+                if (equals) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null) {
+                        if (value == null) {
+                            equals2 = true;
+                        } else {
+                            equals2 = false;
+                        }
+                    } else {
+                        equals2 = obj2.equals(value);
+                    }
+                    if (equals2) {
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Comparable comparable = this.a;
+        if (comparable == null) {
+            hashCode = 0;
+        } else {
+            hashCode = comparable.hashCode();
+        }
+        Object obj = this.b;
+        if (obj != null) {
+            i = obj.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

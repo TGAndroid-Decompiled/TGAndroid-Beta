@@ -1,23 +1,36 @@
 package defpackage;
-
-import j$.util.function.BiFunction$CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class x11 implements BiFunction {
-    public final byte a;
-
-    public final BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$CC.$default$andThen(this, function);
+public final class x11 extends b21 {
+    @Override
+    public final float a() {
+        return 1.0f;
     }
 
     @Override
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624132;
+    }
+
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskEraser";
         }
+        return "blitWithMaskEraser";
     }
 }

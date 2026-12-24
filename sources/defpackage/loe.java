@@ -1,18 +1,46 @@
 package defpackage;
-public final class loe implements j58 {
-    public static final loe a = new Object();
-    public static final fi4 b = new fi4("inferenceCommonLogEvent", y40.o(cyb.m(pyd.class, new ixd(1))));
-    public static final fi4 c = new fi4("options", y40.o(cyb.m(pyd.class, new ixd(2))));
-    public static final fi4 d = new fi4("identifyLanguageResult", y40.o(cyb.m(pyd.class, new ixd(3))));
-    public static final fi4 e = new fi4("identifyPossibleLanguagesResult", y40.o(cyb.m(pyd.class, new ixd(4))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class loe extends c4 {
+    public static final Parcelable.Creator<loe> CREATOR = new uhe((byte) 5);
+    public final int a;
+    public final String b;
+    public final byte[] c;
+    public final String d;
+
+    public loe(int i, String str, String str2, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = bArr;
+        this.d = str2;
+    }
+
+    public final String toString() {
+        Object valueOf;
+        byte[] bArr = this.c;
+        if (bArr == null) {
+            valueOf = "null";
+        } else {
+            valueOf = Integer.valueOf(bArr.length);
+        }
+        String obj = valueOf.toString();
+        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
+        sb.append(this.a);
+        sb.append(",");
+        sb.append(this.b);
+        sb.append(", size=");
+        return o40.l(sb, obj, "]");
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ief iefVar = (ief) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, iefVar.a);
-        k58Var.a(c, iefVar.b);
-        k58Var.a(d, iefVar.c);
-        k58Var.a(e, null);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.c(parcel, 4, this.c);
+        ucf.l(parcel, 5, this.d);
+        ucf.s(parcel, r);
     }
 }

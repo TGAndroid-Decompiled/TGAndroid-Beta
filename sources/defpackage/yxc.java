@@ -1,33 +1,19 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class yxc extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public zxc b;
-    public byte c;
+import org.webrtc.RendererCommon;
+public final class yxc implements RendererCommon.RendererEvents {
+    public final hyc a;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
-        }
+    public yxc(hyc hycVar) {
+        this.a = hycVar;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (!TextUtils.isEmpty(this.a)) {
-            outputSerializedData.writeString(this.a);
-        }
+    public final void onFirstFrameRendered() {
+        bm.g3(new hsc(this, (byte) 11));
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

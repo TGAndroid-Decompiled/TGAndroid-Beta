@@ -1,40 +1,47 @@
 package defpackage;
 
-import org.telegram.ui.ProfileActivity;
-public final class a79 implements Runnable {
-    public final byte a;
-    public final b79 b;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class a79 extends ws4 {
+    public final r3a b;
+    public final sr3 c;
+    public final AtomicBoolean d;
 
-    public a79(b79 b79Var, byte b) {
-        this.a = b;
-        this.b = b79Var;
+    public a79(r3a r3aVar) {
+        super(r3aVar);
+        this.b = r3aVar;
+        this.c = new sr3();
+        this.d = new AtomicBoolean(false);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        b79 b79Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = b79Var.h0;
-                o69 o69Var = profileActivity.n6;
-                if (o69Var != null) {
-                    o69Var.dismiss();
-                    profileActivity.n6 = null;
-                    return;
-                }
-                return;
-            default:
-                try {
-                    bn9 currentListView = b79Var.b0.R.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        return;
-                    }
-                    return;
-                } catch (Throwable unused) {
-                    return;
-                }
+    public final void a(long j, int i, int i2, int i3, vec vecVar) {
+        h().a(j, i, i2, i3, vecVar);
+    }
+
+    @Override
+    public final void b(m88 m88Var, int i, int i2) {
+        h().b(m88Var, i, i2);
+    }
+
+    @Override
+    public final int c(p93 p93Var, int i, boolean z) {
+        return h().c(p93Var, i, z);
+    }
+
+    @Override
+    public final void e(int i, m88 m88Var) {
+        h().e(i, m88Var);
+    }
+
+    @Override
+    public final int f(p93 p93Var, int i, boolean z) {
+        return h().f(p93Var, i, z);
+    }
+
+    public final wec h() {
+        if (this.d.get()) {
+            return this.c;
         }
+        return this.b;
     }
 }

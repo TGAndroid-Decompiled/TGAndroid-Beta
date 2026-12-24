@@ -1,8 +1,17 @@
 package defpackage;
-public interface t80 {
-    void dismiss();
+public final class t80 implements m08 {
+    public static final t80 a = new Object();
 
-    void e(int i, int i2);
+    static {
+        pe4.c("clientMetrics");
+    }
 
-    void j();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

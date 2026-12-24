@@ -1,23 +1,23 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.tgnet.tl.TL_wallet;
 public final class mb5 {
-    public final byte a;
-    public final gfa b;
+    public final String a;
+    public final byte[] b;
+    public final byte[] c;
+    public TL_wallet.walletOwnershipProof d;
 
-    public mb5(gfa gfaVar, byte b) {
-        this.a = b;
-        this.b = gfaVar;
-    }
-
-    public final Boolean a(MotionEvent motionEvent) {
-        byte b = this.a;
-        gfa gfaVar = this.b;
-        switch (b) {
-            case 0:
-                return gfaVar.c(motionEvent);
-            default:
-                return gfaVar.d(motionEvent);
+    public mb5(JSONObject jSONObject) {
+        byte[] bArr;
+        this.a = jSONObject.getString("clientId");
+        if (jSONObject.has("challengeAnswer")) {
+            bArr = Base64.decode(jSONObject.getString("challengeAnswer"), 2);
+        } else {
+            bArr = null;
         }
+        this.b = bArr;
+        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
     }
 }

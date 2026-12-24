@@ -1,28 +1,46 @@
 package defpackage;
 
-import java.io.FilterOutputStream;
-public final class ex7 extends FilterOutputStream {
-    public final void a() {
-        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
-    }
+import android.app.Notification;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+public final class ex7 extends tx7 {
+    public IconCompat e;
+    public IconCompat f;
+    public boolean g;
 
     @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return;
+    public final void b(w41 w41Var) {
+        Context context = (Context) w41Var.b;
+        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) w41Var.c).setBigContentTitle(this.b);
+        IconCompat iconCompat = this.e;
+        if (iconCompat != null) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                dx7.a(bigContentTitle, d4f.a(iconCompat, context));
+            } else if (iconCompat.i() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            }
         }
-        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
-        ((FilterOutputStream) this).out.write(bArr, i, i2);
-        ((FilterOutputStream) this).out.write("\r\n".getBytes());
+        if (this.g) {
+            IconCompat iconCompat2 = this.f;
+            if (iconCompat2 == null) {
+                bigContentTitle.bigLargeIcon((Bitmap) null);
+            } else {
+                cx7.a(bigContentTitle, d4f.a(iconCompat2, context));
+            }
+        }
+        if (this.d) {
+            bigContentTitle.setSummaryText(this.c);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            dx7.c(bigContentTitle, false);
+            dx7.b(bigContentTitle, null);
+        }
     }
 
     @Override
-    public final void write(byte[] bArr) {
-        write(bArr, 0, bArr.length);
-    }
-
-    @Override
-    public final void write(int i) {
-        write(new byte[]{(byte) i}, 0, 1);
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$BigPictureStyle";
     }
 }

@@ -1,154 +1,220 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.CornerPathEffect;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.Path;
-import android.os.Build;
-import android.text.Layout;
-public class ci6 extends f13 {
-    public static CornerPathEffect w;
-    public static int x;
-    public Layout h;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public class ci6 extends Drawable {
+    public Rect A;
+    public final float[] B;
+    public final RectF C;
+    public boolean D;
+    public int E;
+    public Paint F;
+    public LinearGradient G;
+    public Matrix H;
+    public int I;
+    public Paint J;
+    public LinearGradient K;
+    public Matrix L;
+    public final k0c a;
+    public long b;
+    public long c;
+    public LinearGradient d;
+    public LinearGradient e;
+    public final Matrix f;
+    public final Matrix g;
+    public int h;
     public int i;
-    public float k;
-    public float l;
-    public final boolean m;
-    public int o;
-    public int p;
-    public float q;
-    public float r;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public boolean n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Integer r;
+    public int s;
     public float t;
-    public float v;
-    public float j = -1.0f;
-    public boolean n = true;
-    public float s = Float.MAX_VALUE;
-    public float u = Float.MAX_VALUE;
-
-    public ci6(boolean z) {
-        this.m = z;
-        this.c = false;
-    }
-
-    public static CornerPathEffect c() {
-        if (w == null || x != cm.M(5.0f)) {
-            int M = cm.M(5.0f);
-            x = M;
-            w = new CornerPathEffect(M);
-        }
-        return w;
-    }
-
-    @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        Layout layout = this.h;
-        if (layout == null) {
-            f(f, f2, f3, f4, direction);
-            return;
-        }
-        try {
-            float f5 = this.l;
-            float f6 = f2 + f5;
-            float f7 = f4 + f5;
-            float f8 = this.j;
-            if (f8 == -1.0f) {
-                this.j = f6;
-            } else if (f8 != f6) {
-                this.j = f6;
-                this.i++;
-            }
-            float lineRight = layout.getLineRight(this.i);
-            float lineLeft = this.h.getLineLeft(this.i);
-            if (f < lineRight) {
-                int i = (f > lineLeft ? 1 : (f == lineLeft ? 0 : -1));
-                if (i > 0 || f3 > lineLeft) {
-                    if (f3 > lineRight) {
-                        f3 = lineRight;
-                    }
-                    if (i < 0) {
-                        f = lineLeft;
-                    }
-                    float f9 = this.k;
-                    float f10 = f + f9;
-                    float f11 = f3 + f9;
-                    float f12 = 0.0f;
-                    if (Build.VERSION.SDK_INT >= 28) {
-                        if (f7 - f6 > this.p) {
-                            float f13 = this.l;
-                            if (f7 != this.h.getHeight()) {
-                                f12 = this.h.getLineBottom(this.i) - this.h.getSpacingAdd();
-                            }
-                            f7 = f13 + f12;
-                        }
-                    } else {
-                        if (f7 != this.h.getHeight()) {
-                            f12 = this.h.getSpacingAdd();
-                        }
-                        f7 -= f12;
-                    }
-                    int i2 = this.o;
-                    if (i2 < 0) {
-                        f7 += i2;
-                    } else if (i2 > 0) {
-                        f6 += i2;
-                    }
-                    if (this.m) {
-                        f(f10 - (cm.M(5.0f) / 2.0f), f6, f11 + (cm.M(5.0f) / 2.0f), f7, direction);
-                    } else {
-                        f(f10, f6, f11, f7, direction);
-                    }
-                }
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    public final void d(Layout layout, int i, float f) {
-        e(layout, i, 0.0f, f);
-    }
-
-    public final void e(Layout layout, int i, float f, float f2) {
-        int lineCount;
-        if (layout == null) {
-            this.h = null;
-            this.i = 0;
-            this.j = -1.0f;
-            this.k = f;
-            this.l = f2;
-            return;
-        }
-        this.h = layout;
-        this.i = layout.getLineForOffset(i);
-        this.j = -1.0f;
-        this.k = f;
-        this.l = f2;
-        if (Build.VERSION.SDK_INT >= 28 && (lineCount = layout.getLineCount()) > 0) {
-            int i2 = lineCount - 1;
-            this.p = layout.getLineBottom(i2) - layout.getLineTop(i2);
-        }
-    }
-
-    public final void f(float f, float f2, float f3, float f4, Path.Direction direction) {
-        float f5 = this.r;
-        float f6 = f - f5;
-        float f7 = this.q;
-        float f8 = f2 - f7;
-        float f9 = f3 + f5;
-        float f10 = f4 + f7;
-        this.s = Math.min(this.s, Math.min(f6, f9));
-        this.u = Math.min(this.u, Math.min(f8, f10));
-        this.t = Math.max(this.t, Math.max(f6, f9));
-        this.v = Math.max(this.v, Math.max(f8, f10));
-        super.addRect(f6, f8, f9, f10, direction);
-    }
-
-    @Override
-    public final void reset() {
-        if (!this.n) {
-            return;
-        }
-        super.reset();
-    }
+    public float u;
+    public long v;
+    public final Paint w;
+    public final Paint x;
+    private Path y;
+    private Path z;
 
     public ci6() {
-        this.c = false;
+        this.b = -1L;
+        this.c = -1L;
+        this.f = new Matrix();
+        this.g = new Matrix();
+        this.l = p0c.b5;
+        this.m = p0c.c5;
+        this.t = 1.0f;
+        this.u = 1.0f;
+        this.w = new Paint(1);
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.z = new Path();
+        this.B = new float[8];
+        this.C = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.p > 2.0f ? 2.0f : 1.0f);
+    }
+
+    public final void a() {
+        if (!c() && !d()) {
+            this.c = SystemClock.elapsedRealtime();
+        }
+    }
+
+    public void b(Canvas canvas, Path path) {
+        canvas.drawPath(path, this.w);
+        if (this.n) {
+            canvas.drawPath(path, this.x);
+        }
+    }
+
+    public final boolean c() {
+        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) >= 320.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) < 320.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ci6.draw(android.graphics.Canvas):void");
+    }
+
+    public final void e() {
+        this.c = -1L;
+    }
+
+    public final void f(RectF rectF) {
+        super.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        this.A = null;
+    }
+
+    public final void g(int i, int i2) {
+        this.o = Integer.valueOf(i);
+        this.p = Integer.valueOf(i2);
+        this.n = false;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    public final void h(int i, int i2, int i3, int i4) {
+        this.o = Integer.valueOf(i);
+        this.p = Integer.valueOf(i2);
+        this.n = true;
+        this.q = Integer.valueOf(i3);
+        this.r = Integer.valueOf(i4);
+    }
+
+    public final void i(float f) {
+        boolean z;
+        if (this.y != null) {
+            this.w.setPathEffect(new CornerPathEffect(f));
+            this.x.setPathEffect(new CornerPathEffect(f));
+            return;
+        }
+        float[] fArr = this.B;
+        if (fArr[0] == f && fArr[2] == f && fArr[4] == f && fArr[6] == f) {
+            z = false;
+        } else {
+            z = true;
+        }
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f;
+        fArr[2] = f;
+        fArr[5] = f;
+        fArr[4] = f;
+        fArr[7] = f;
+        fArr[6] = f;
+        if (this.A != null && z) {
+            this.z.rewind();
+            Rect rect = this.A;
+            RectF rectF = this.C;
+            rectF.set(rect);
+            this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
+        }
+    }
+
+    public final void j(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            boolean z = false;
+            for (int i = 0; i < 8; i++) {
+                float[] fArr2 = this.B;
+                float f = fArr2[i];
+                float f2 = fArr[i];
+                if (f != f2) {
+                    fArr2[i] = f2;
+                    z = true;
+                }
+            }
+            if (this.A != null && z) {
+                this.z.rewind();
+                Rect rect = this.A;
+                RectF rectF = this.C;
+                rectF.set(rect);
+                this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
+            }
+        }
+    }
+
+    public final void k(float f) {
+        i(bm.M(f));
+    }
+
+    public final void l() {
+        Path path = this.y;
+        if (path != null) {
+            RectF rectF = bm.P;
+            path.computeBounds(rectF, false);
+            f(rectF);
+        }
+    }
+
+    public final void m(Path path) {
+        this.y = path;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.w.setAlpha(i);
+        this.x.setAlpha(i);
+        if (i > 0) {
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.w.setColorFilter(colorFilter);
+    }
+
+    public ci6(k0c k0cVar) {
+        this();
+        this.a = k0cVar;
     }
 }

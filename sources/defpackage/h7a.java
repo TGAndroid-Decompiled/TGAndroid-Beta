@@ -1,17 +1,18 @@
 package defpackage;
+public final class h7a {
+    public vf9 a;
+    public int b;
+    public String c;
+    public int d;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class h7a extends ViewOutlineProvider {
-    public final r7a a;
-
-    public h7a(r7a r7aVar) {
-        this.a = r7aVar;
-    }
-
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.X) * cm.M(12.0f));
+    public final boolean equals(Object obj) {
+        if (obj instanceof h7a) {
+            h7a h7aVar = (h7a) obj;
+            if (this.b == h7aVar.b && this.a.h == h7aVar.a.h && this.d == h7aVar.d) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

@@ -1,27 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-public final class cm3 implements yvc {
-    public final byte a;
-    public final bp3 b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+public final class cm3 implements Runnable {
+    public final byte a = 1;
+    public final em3 b;
+    public final vj7 c;
+    public final boolean d;
 
-    public cm3(bp3 bp3Var, byte b) {
-        this.a = b;
-        this.b = bp3Var;
+    public cm3(em3 em3Var, vj7 vj7Var, boolean z) {
+        this.b = em3Var;
+        this.c = vj7Var;
+        this.d = z;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
+        e kj4Var;
         byte b = this.a;
-        bp3 bp3Var = this.b;
+        boolean z = this.d;
+        vj7 vj7Var = this.c;
+        em3 em3Var = this.b;
         switch (b) {
             case 0:
-                bp3Var.T1 = (Long) obj;
-                bp3Var.z5();
+                om3 om3Var = em3Var.b;
+                if (z) {
+                    kj4Var = new FiltersSetupActivity();
+                } else {
+                    kj4Var = new kj4(vj7Var, null);
+                }
+                om3Var.presentFragment(kj4Var);
                 return;
             default:
-                bp3Var.y4((TL_account.TL_birthday) obj);
+                em3Var.b.getMessagesController().Z4(vj7Var, !z);
                 return;
         }
+    }
+
+    public cm3(em3 em3Var, boolean z, vj7 vj7Var) {
+        this.b = em3Var;
+        this.d = z;
+        this.c = vj7Var;
     }
 }

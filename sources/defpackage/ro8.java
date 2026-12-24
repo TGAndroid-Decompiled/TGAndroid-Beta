@@ -1,6 +1,3 @@
 package defpackage;
-public interface ro8 {
-    void c();
-
-    void i(String str);
+public final class ro8 extends t43 {
 }

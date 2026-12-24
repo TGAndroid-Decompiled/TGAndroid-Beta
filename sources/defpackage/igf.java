@@ -1,17 +1,37 @@
 package defpackage;
-public final class igf implements j58 {
-    public static final igf a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import java.util.Map;
+public abstract class igf {
+    public static rjc a(rjc rjcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (rjcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (rjc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                rjc rjcVar2 = new rjc();
+                int length = strArr.length;
+                while (i < length) {
+                    rjcVar2.a((rjc) map.get(strArr[i]));
+                    i++;
+                }
+                return rjcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                rjcVar.a((rjc) map.get(strArr[0]));
+                return rjcVar;
+            } else if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    rjcVar.a((rjc) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
-        throw new ClassCastException();
+        return rjcVar;
     }
 }

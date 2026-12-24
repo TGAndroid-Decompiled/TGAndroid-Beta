@@ -1,36 +1,27 @@
 package defpackage;
-public final class isf extends v4g {
-    private static final z4g zzb = new Object();
-    private static final isf zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private y4g zzh = w4g.d;
 
-    static {
-        isf isfVar = new isf();
-        zzd = isfVar;
-        v4g.e(isf.class, isfVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class isf extends c4 {
+    public static final Parcelable.Creator<isf> CREATOR = new ejf((byte) 18);
+    public final int a;
+    public final ArrayList b;
+    public final b5f c;
+
+    public isf(int i, ArrayList arrayList, b5f b5fVar) {
+        this.a = i;
+        this.b = arrayList;
+        this.c = b5fVar;
     }
 
     @Override
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new u4g(zzd);
-                }
-                return new isf();
-            }
-            return new s6g(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", pvf.H});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        ucf.p(parcel, 2, this.b);
+        ucf.k(parcel, 3, this.c, i);
+        ucf.s(parcel, r);
     }
 }

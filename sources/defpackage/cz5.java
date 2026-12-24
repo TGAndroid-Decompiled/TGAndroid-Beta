@@ -1,37 +1,84 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class cz5 extends js8 {
-    public final ArrayList a;
-    public final fz5 b;
+import org.telegram.messenger.Utilities;
+public final class cz5 implements Runnable {
+    public final byte a;
+    public final w03 b;
+    public final String c;
 
-    public cz5(fz5 fz5Var, ArrayList arrayList) {
-        this.b = fz5Var;
-        this.a = arrayList;
+    public cz5(w03 w03Var, String str, byte b) {
+        this.a = b;
+        this.b = w03Var;
+        this.c = str;
     }
 
     @Override
-    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((p07) this.a.get(0));
-    }
-
-    @Override
-    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ez5 ez5Var = this.b.b;
-        if (ez5Var == null) {
-            return null;
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                Utilities.g.b(new cz5(this.b, this.c, (byte) 1));
+                return;
+            default:
+                w03 w03Var = this.b;
+                String str = this.c;
+                dz5 dz5Var = (dz5) w03Var.c;
+                String lowerCase = str.trim().toLowerCase();
+                if (lowerCase.isEmpty()) {
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    dz5Var.getClass();
+                    bm.g3(new ui4(dz5Var, arrayList, arrayList2, (byte) 28));
+                    return;
+                }
+                ?? r5 = 0;
+                String S0 = wi6.D0().S0(lowerCase, true, false);
+                if (lowerCase.equals(S0) || S0.isEmpty()) {
+                    S0 = null;
+                }
+                if (S0 != null) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                int i2 = i + 1;
+                String[] strArr = new String[i2];
+                strArr[0] = lowerCase;
+                if (S0 != null) {
+                    strArr[1] = S0;
+                }
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                int i3 = 0;
+                while (i3 < dz5Var.n.w.size()) {
+                    vx2 vx2Var = (vx2) dz5Var.n.w.get(i3);
+                    String lowerCase2 = yx2.m(r5, vx2Var.i, vx2Var.j).toLowerCase();
+                    String S02 = wi6.D0().S0(lowerCase2, true, r5);
+                    if (lowerCase2.equals(S02)) {
+                        S02 = null;
+                    }
+                    int i4 = r5;
+                    int i5 = i4;
+                    while (true) {
+                        if (i4 < i2) {
+                            String str2 = strArr[i4];
+                            if (lowerCase2.startsWith(str2) || nu9.t(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || nu9.t(" ", str2, S02)))) {
+                                i5 = 1;
+                            }
+                            if (i5 != 0) {
+                                arrayList4.add(bm.s0(vx2Var.i, vx2Var.j, str2));
+                                arrayList3.add(vx2Var);
+                            } else {
+                                i4++;
+                            }
+                        }
+                    }
+                    i3++;
+                    r5 = 0;
+                }
+                bm.g3(new ui4(dz5Var, arrayList3, arrayList4, (byte) 28));
+                return;
         }
-        return ez5Var.getCloseIntoObject();
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
     }
 }

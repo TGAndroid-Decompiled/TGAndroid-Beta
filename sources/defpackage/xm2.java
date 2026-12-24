@@ -1,85 +1,92 @@
 package defpackage;
-public final class xm2 implements o9a {
-    public final o9a a;
-    public final boolean b;
-    public boolean c;
-    public final ym2 d;
 
-    public xm2(ym2 ym2Var, o9a o9aVar, boolean z) {
-        this.d = ym2Var;
-        this.a = o9aVar;
-        this.b = z;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class xm2 implements ActionMode.Callback {
+    public final byte a;
+    public final EditTextBoldCursor b;
+
+    public xm2(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.s != Long.MIN_VALUE) {
-            a |= 1;
-        }
-        if (this.b) {
-            return (a & (-3)) | 4;
-        }
-        return a;
-    }
-
-    @Override
-    public final int b(bb4 bb4Var, xd3 xd3Var, int i) {
-        ym2 ym2Var = this.d;
-        if (ym2Var.a()) {
-            return -3;
-        }
-        boolean z = ym2Var.x;
-        o9a o9aVar = this.a;
-        if (z) {
-            int b = o9aVar.b(bb4Var, xd3Var, i);
-            if (b == -5) {
-                ym2.d(bb4Var, ym2Var.r, ym2Var.s);
-                return -5;
-            }
-            return b;
-        } else if (this.c) {
-            xd3Var.setFlags(4);
-            return -4;
-        } else {
-            long v = ym2Var.v();
-            int b2 = o9aVar.b(bb4Var, xd3Var, i);
-            if (ym2Var.n != -9223372036854775807L && b2 != -3) {
-                ym2Var.n = -9223372036854775807L;
-            }
-            if (b2 == -5) {
-                ym2.d(bb4Var, ym2Var.r, ym2Var.s);
-                return -5;
-            }
-            long j = ym2Var.s;
-            if (j != Long.MIN_VALUE && ((b2 == -4 && xd3Var.e >= j) || (b2 == -3 && v == Long.MIN_VALUE && !xd3Var.d))) {
-                xd3Var.clear();
-                xd3Var.setFlags(4);
-                this.c = true;
-                return -4;
-            }
-            return b2;
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        lm2 lm2Var;
+        ClipboardManager clipboardManager;
+        ClipData primaryClip;
+        int i;
+        switch (this.a) {
+            case 0:
+                ym2 ym2Var = (ym2) this.b;
+                if (menuItem.getItemId() == 16908322) {
+                    if (ym2Var.getParent() instanceof lm2) {
+                        lm2Var = (lm2) ym2Var.getParent();
+                    } else {
+                        lm2Var = null;
+                    }
+                    if (lm2Var != null && (clipboardManager = (ClipboardManager) ym2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
+                        String charSequence = primaryClip.getItemAt(0).getText().toString();
+                        try {
+                            i = Integer.parseInt(charSequence);
+                        } catch (Exception unused) {
+                            i = -1;
+                        }
+                        if (i > 0) {
+                            lm2Var.c(charSequence, true);
+                        }
+                    }
+                    ym2Var.m();
+                }
+                return true;
+            default:
+                return false;
         }
     }
 
     @Override
-    public final void g() {
-        this.a.g();
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                menu.add(0, 16908322, 0, 17039371);
+                return true;
+            default:
+                return true;
+        }
     }
 
     @Override
-    public final boolean k() {
-        if (!this.d.a() && this.a.k()) {
-            return true;
-        }
-        return false;
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
     }
 
     @Override
-    public final int p(long j) {
-        if (this.d.a()) {
-            return -3;
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                if (((wq9) this.b).length() != 0) {
+                    return false;
+                }
+                for (int size = menu.size() - 1; size >= 0; size--) {
+                    int itemId = menu.getItem(size).getItemId();
+                    if (itemId != 16908322 && itemId != 16908337) {
+                        menu.removeItem(itemId);
+                    }
+                }
+                return true;
         }
-        return this.a.p(j);
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
     }
 }

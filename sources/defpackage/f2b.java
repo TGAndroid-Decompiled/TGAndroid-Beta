@@ -1,98 +1,34 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class f2b extends oa5 {
-    public final boolean F;
-    public final wk4 G;
-    public final Bundle H;
-    public final Integer I;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class f2b implements TextWatcher {
+    public boolean a;
+    public final int b;
+    public final EditTextBoldCursor c;
+    public final n48 d;
+    public final int[] e;
+    public final TextView f;
 
-    public f2b(Context context, Looper looper, wk4 wk4Var, Bundle bundle, wa5 wa5Var, xa5 xa5Var) {
-        super(44, wk4Var, wa5Var, xa5Var, context, looper);
-        this.F = true;
-        this.G = wk4Var;
-        this.H = bundle;
-        this.I = (Integer) wk4Var.h;
-    }
-
-    public final void B(frd frdVar) {
-        GoogleSignInAccount googleSignInAccount;
-        try {
-            this.G.getClass();
-            Account account = new Account("<<default account>>", "com.google");
-            if ("<<default account>>".equals(account.name)) {
-                googleSignInAccount = tmb.a(this.h).b();
-            } else {
-                googleSignInAccount = null;
-            }
-            Integer num = this.I;
-            mif.h(num);
-            std stdVar = new std(2, account, num.intValue(), googleSignInAccount);
-            ysd ysdVar = (ysd) k();
-            dtd dtdVar = new dtd(1, stdVar);
-            Parcel c = ysdVar.c();
-            lsd.b(c, dtdVar);
-            lsd.c(c, frdVar);
-            ysdVar.d(c, 12);
-        } catch (RemoteException e) {
-            Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
-            try {
-                frdVar.U(new jtd(1, new sw2(8, null, null), null));
-            } catch (RemoteException unused) {
-                Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);
-            }
-        }
+    public f2b(int i, EditTextBoldCursor editTextBoldCursor, n48 n48Var, int[] iArr, TextView textView) {
+        this.b = i;
+        this.c = editTextBoldCursor;
+        this.d = n48Var;
+        this.e = iArr;
+        this.f = textView;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.signin.internal.ISignInService");
-        if (queryLocalInterface instanceof ysd) {
-            return (ysd) queryLocalInterface;
-        }
-        return new kpd(iBinder, "com.google.android.gms.signin.internal.ISignInService", (byte) 1);
+    public final void afterTextChanged(android.text.Editable r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f2b.afterTextChanged(android.text.Editable):void");
     }
 
     @Override
-    public final Bundle h() {
-        wk4 wk4Var = this.G;
-        boolean equals = this.h.getPackageName().equals((String) wk4Var.a);
-        Bundle bundle = this.H;
-        if (!equals) {
-            bundle.putString("com.google.android.gms.signin.internal.realClientPackageName", (String) wk4Var.a);
-        }
-        return bundle;
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
     @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.signin.internal.ISignInService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.signin.service.START";
-    }
-
-    @Override
-    public final boolean w() {
-        return this.F;
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

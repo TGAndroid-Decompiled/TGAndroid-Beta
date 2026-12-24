@@ -1,36 +1,28 @@
 package defpackage;
 
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class nh5 implements rvc {
-    public final byte a;
-    public final rk5 b;
+public final class nh5 implements Runnable {
+    public final oh5 a;
 
-    public nh5(rk5 rk5Var, byte b) {
-        this.a = b;
-        this.b = rk5Var;
+    public nh5(oh5 oh5Var) {
+        this.a = oh5Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        rk5 rk5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        switch (b) {
-            case 0:
-                if (updates != null) {
-                    ep7.s1(rk5Var.m1.a).Z3(updates, false);
-                } else {
-                    rk5Var.getClass();
+    public final void run() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.isMicMute()) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+            if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || bf2.w(14, sharedInstance.getChat())) {
+                oh5 oh5Var = this.a;
+                bm.h3(oh5Var.f, 90L);
+                try {
+                    oh5Var.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-                cm.f3(new gh5(rk5Var, (byte) 8));
-                return;
-            default:
-                if (updates != null) {
-                    ep7.s1(rk5Var.m1.a).Z3(updates, false);
-                    return;
-                }
-                return;
+                oh5Var.c = true;
+            }
         }
     }
 }

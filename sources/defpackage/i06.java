@@ -1,31 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class i06 extends FrameLayout {
-    public View a;
-    public TextView b;
-    public ei9 c;
-    public LinearLayout d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class i06 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final j06 b;
+
+    public i06(j06 j06Var, byte b) {
+        this.a = b;
+        this.b = j06Var;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(80.0f), 1073741824));
-    }
-
-    public void setGravity(int i) {
-        this.b.setGravity(i);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        m7c.q(textView);
-        textView.setTextColor(i);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        j06 j06Var = this.b;
+        switch (b) {
+            case 0:
+                j06Var.e.T1 = null;
+                j06Var.requestLayout();
+                return;
+            default:
+                j06Var.e.T1 = null;
+                j06Var.a = false;
+                return;
+        }
     }
 }

@@ -1,20 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class nub extends mp6 {
-    public final oub V;
+import java.nio.ByteBuffer;
+public abstract class nub {
+    public int a;
+    public ByteBuffer b;
+    public int c;
+    public int d;
 
-    public nub(oub oubVar, Context context, float f) {
-        super(context, f);
-        this.V = oubVar;
+    public nub() {
+        if (qof.F == null) {
+            qof.F = new qof((byte) 28);
+        }
     }
 
-    @Override
-    public final void invalidate() {
-        View view = this.V.c;
-        if (view != null) {
-            view.invalidate();
+    public final int a(int i) {
+        if (i < this.d) {
+            return this.b.getShort(this.c + i);
         }
+        return 0;
     }
 }

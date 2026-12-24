@@ -1,52 +1,59 @@
 package defpackage;
+public abstract class k79 extends db1 implements g46 {
+    public final boolean a;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
-import org.telegram.ui.ProfileActivity;
-public final class k79 extends ClickableSpan {
-    public final TLRPC.TL_username a;
-    public final String b;
-    public final s79 c;
-
-    public k79(s79 s79Var, TLRPC.TL_username tL_username, String str) {
-        this.c = s79Var;
-        this.a = tL_username;
-        this.b = str;
+    public k79(java.lang.Object r9, java.lang.Class r10, java.lang.String r11, java.lang.String r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k79.<init>(java.lang.Object, java.lang.Class, java.lang.String, java.lang.String, int):void");
     }
 
     @Override
-    public final void onClick(View view) {
-        TLRPC.TL_username tL_username = this.a;
-        boolean z = tL_username.editable;
-        ProfileActivity profileActivity = this.c.f;
-        if (!z) {
-            if (profileActivity.r5 != this) {
-                profileActivity.O3(this);
-                TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
-                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
-                tL_inputCollectibleUsername.username = tL_username.username;
-                tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tL_getCollectibleInfo, new ym7(this, tL_username, (byte) 16)), profileActivity.getClassGuid());
-                return;
+    public final g46 getReflected() {
+        if (!this.a) {
+            d46 compute = compute();
+            if (compute != this) {
+                return (g46) compute;
             }
-            return;
+            throw new Error("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
         }
-        profileActivity.O3(null);
-        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
-        TLRPC.Chat chat = profileActivity.I2;
-        if (chat != null && chat.noforwards) {
-            return;
-        }
-        cm.g(str);
-        profileActivity.P.j(56, 0L, null);
+        gic.g("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+        return null;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
+    public final d46 compute() {
+        if (this.a) {
+            return this;
+        }
+        return super.compute();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof k79) {
+            k79 k79Var = (k79) obj;
+            if (getOwner().equals(k79Var.getOwner()) && getName().equals(k79Var.getName()) && getSignature().equals(k79Var.getSignature()) && ry5.a(getBoundReceiver(), k79Var.getBoundReceiver())) {
+                return true;
+            }
+            return false;
+        } else if (!(obj instanceof g46)) {
+            return false;
+        } else {
+            return obj.equals(compute());
+        }
+    }
+
+    public final int hashCode() {
+        int hashCode = getName().hashCode();
+        return getSignature().hashCode() + ((hashCode + (getOwner().hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        d46 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        return "property " + getName() + " (Kotlin reflection is not available)";
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
-public final class od5 {
-    public final String a;
-    public int b;
-    public long c = -1;
-    public boolean d = true;
-    public boolean e = false;
-    public final ge5 f;
+public final class od5 extends qe3 {
+    public final jg5 F;
 
-    public od5(ge5 ge5Var) {
-        this.f = ge5Var;
-        this.a = ge5Var.c;
+    public od5(jg5 jg5Var) {
+        this.F = jg5Var;
+    }
+
+    @Override
+    public final void P(cj9 cj9Var) {
+        jg5 jg5Var = this.F;
+        jg5Var.F1.invalidate();
+        jg5Var.P3.invalidate();
+        jg5Var.b.invalidate();
+        jg5Var.B1();
     }
 }

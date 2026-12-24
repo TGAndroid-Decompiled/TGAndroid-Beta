@@ -1,8 +1,9 @@
 package defpackage;
-public interface us2 {
-    void close();
 
-    void r(long j);
-
-    void y();
+import android.app.Activity;
+import android.window.OnBackInvokedDispatcher;
+public abstract class us2 {
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
+    }
 }

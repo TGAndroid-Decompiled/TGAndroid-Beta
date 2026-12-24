@@ -1,43 +1,48 @@
 package defpackage;
+
+import java.util.List;
 public final class v90 {
     public String a;
     public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public ha0 j;
-    public ca0 k;
-    public z90 l;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public x90 g;
+    public wa0 h;
+    public va0 i;
+    public aa0 j;
+    public List k;
+    public int l;
     public byte m;
 
     public final w90 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new w90(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
+        String str;
+        String str2;
+        x90 x90Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (x90Var = this.g) != null) {
+            return new w90(str, str2, this.c, this.d, this.e, this.f, x90Var, this.h, this.i, this.j, this.k, this.l);
         }
         StringBuilder sb = new StringBuilder();
         if (this.a == null) {
-            sb.append(" sdkVersion");
+            sb.append(" generator");
         }
         if (this.b == null) {
-            sb.append(" gmpAppId");
+            sb.append(" identifier");
         }
         if ((this.m & 1) == 0) {
-            sb.append(" platform");
+            sb.append(" startedAt");
         }
-        if (this.d == null) {
-            sb.append(" installationUuid");
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
         }
-        if (this.h == null) {
-            sb.append(" buildVersion");
+        if (this.g == null) {
+            sb.append(" app");
         }
-        if (this.i == null) {
-            sb.append(" displayVersion");
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
         }
-        wzb.b(xv2.o("Missing required properties:", sb));
+        cub.b(xu2.m("Missing required properties:", sb));
         return null;
     }
 }

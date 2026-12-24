@@ -1,48 +1,44 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public final class i35 extends bx5 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class i35 implements cqc {
+    public final byte a;
+    public final e b;
 
-    public i35(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && i35.class == obj.getClass()) {
-                i35 i35Var = (i35) obj;
-                if (Objects.equals(this.b, i35Var.b) && this.c.equals(i35Var.c) && this.d.equals(i35Var.d) && Arrays.equals(this.e, i35Var.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return Arrays.hashCode(this.e) + xv2.k(xv2.k((527 + i) * 31, 31, this.c), 31, this.d);
+    public i35(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
+                return;
+            case 1:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.d3(l.longValue()), true);
+                        return;
+                    } else {
+                        bm.g3(new ft6((byte) 16));
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (((Integer) obj).intValue() == 1) {
+                    mwa.e0(eVar, new vc((byte) 10));
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,53 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class uy3 {
-    public final byte a;
-    public final Object b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class uy3 implements ku5 {
+    public final vy3 a;
+    public final boolean b;
+    public final fc7 c;
+    public final wy3 d;
 
-    public uy3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public uy3(wy3 wy3Var, vy3 vy3Var, boolean z, fc7 fc7Var) {
+        this.d = wy3Var;
+        this.a = vy3Var;
+        this.b = z;
+        this.c = fc7Var;
     }
 
-    public final void a(int i, boolean z) {
-        za zaVar;
-        byte b = this.a;
-        int i2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((wy3) obj).b;
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    ((uy3) obj2).a(i, z);
-                }
-                return;
-            case 1:
-                b95 b95Var = (b95) obj;
-                b95Var.h++;
-                int i4 = b95Var.j;
-                if (!z) {
-                    i2 = -1;
-                }
-                b95Var.j = i4 + i2;
-                return;
-            case 2:
-                ((Runnable) obj).run();
-                return;
-            default:
-                vbd vbdVar = (vbd) obj;
-                x1b x1bVar = vbdVar.w;
-                if ((i == 1 || i == 3) && (zaVar = vbdVar.a) != null) {
-                    vbdVar.s = z;
-                    zaVar.removeCallbacks(x1bVar);
-                    x1bVar.run();
-                    return;
-                }
-                return;
+    @Override
+    public final void o(ImageReceiver imageReceiver) {
+        fc7 fc7Var;
+        if (this.b && (fc7Var = this.c) != null && fc7Var.L2() && imageReceiver.x() != null && imageReceiver.x().y == null) {
+            try {
+                this.d.H.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
         }
+    }
+
+    @Override
+    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.x() != null) {
+            imageReceiver2.x().J(0, false, true);
+        }
+    }
+
+    @Override
+    public final void G(int i, Drawable drawable) {
     }
 }

@@ -1,194 +1,198 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
 import android.text.TextPaint;
-import android.view.View;
-import android.view.animation.AccelerateDecelerateInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-public final class nu9 extends FrameLayout {
-    public final byte a = 0;
-    public int b;
-    public int c;
-    public final Object d;
-    public Object e;
-    public final Object f;
-
-    public nu9(Context context, ytb ytbVar) {
-        super(context);
-        this.b = -1;
-        int i = 0;
-        this.c = 0;
-        this.f = new ibb(this, (byte) 16);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        addView(imageView, -1, -1);
-        View view = new View(context);
-        view.setBackgroundColor(1677721600);
-        addView(view, -1, -1);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, cm.M(48.0f), 0, cm.M(48.0f));
-        linearLayout.setGravity(1);
-        TextView textView = new TextView(context);
-        textView.setTextColor(-1);
-        textView.setTypeface(cm.o());
-        textView.setText(on6.M0(2131744287, null));
-        textView.setTextSize(1, 20.0f);
-        linearLayout.addView(textView, zdf.o(-2, -2));
-        TextView textView2 = new TextView(context);
-        textView2.setTextColor(-1761607681);
-        textView2.setText(on6.M0(2131744284, null));
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(1);
-        linearLayout.addView(textView2, zdf.k(68.0f, 8.0f, 68.0f, 36.0f, -2, -2));
-        ArrayList arrayList = new ArrayList(4);
-        this.d = arrayList;
-        arrayList.add(new ynb(context, 2131624243, on6.M0(2131744291, null), on6.M0(2131744290, null)));
-        arrayList.add(new ynb(context, 2131624245, on6.M0(2131744286, null), on6.M0(2131744285, null)));
-        arrayList.add(new ynb(context, 2131624242, on6.M0(2131744293, null), on6.M0(2131744292, null)));
-        arrayList.add(new ynb(context, 2131624244, on6.M0(2131744289, null), on6.M0(2131744288, null)));
-        int measuredWidth = ytbVar.getMeasuredWidth() - cm.M(100.0f);
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ynb ynbVar = (ynb) obj;
-            TextPaint textPaint = ynbVar.e;
-            String str = ynbVar.a;
-            int length = str.length();
-            Rect rect = ynbVar.r;
-            textPaint.getTextBounds(str, 0, length, rect);
-            int width = rect.width();
-            TextPaint textPaint2 = ynbVar.f;
-            String str2 = ynbVar.b;
-            textPaint2.getTextBounds(str2, 0, str2.length(), rect);
-            int max = Math.max(width, rect.width()) + cm.M(8.0f) + cm.M(88.0f);
-            if (max > measuredWidth) {
-                measuredWidth = max;
-            }
-        }
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(cm.M(8.0f) + measuredWidth > ytbVar.getMeasuredWidth() ? ytbVar.getMeasuredWidth() - cm.M(8.0f) : measuredWidth, cm.M(64.0f));
-        layoutParams.setMargins(0, cm.M(5.0f), 0, cm.M(5.0f));
-        ArrayList arrayList2 = (ArrayList) this.d;
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            linearLayout.addView((ynb) obj2, layoutParams);
-        }
-        TextView textView3 = new TextView(context);
-        textView3.setTextColor(-1);
-        textView3.setTypeface(cm.o());
-        textView3.setText(on6.M0(2131744294, null));
-        textView3.setTextSize(1, 14.0f);
-        linearLayout.addView(textView3, zdf.k(0.0f, 73.0f, 0.0f, 0.0f, -2, -2));
-        addView(linearLayout, zdf.e(-1, -2, 17));
-        BitmapDrawable bitmapDrawable = new BitmapDrawable(getContext().getResources(), cm.k2(12.0f, 10, ytbVar));
-        bitmapDrawable.setColorFilter(new PorterDuffColorFilter(-587202560, PorterDuff.Mode.DST_OVER));
-        imageView.setImageDrawable(bitmapDrawable);
-        getViewTreeObserver().addOnGlobalLayoutListener(new xnb(this, textView3, ytbVar, textView2));
-    }
-
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = (ValueAnimator) this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.e = ofFloat;
-        if (z) {
-            ofFloat.setStartDelay(50L);
-        }
-        ((ValueAnimator) this.e).setDuration(350L);
-        ((ValueAnimator) this.e).setInterpolator(new AccelerateDecelerateInterpolator());
-        ((ValueAnimator) this.e).getCurrentPlayTime();
-        ((ValueAnimator) this.e).addListener(new ckb(this, (byte) 4));
-        ((ValueAnimator) this.e).addUpdateListener(new vha(this, (byte) 26));
-        ((ValueAnimator) this.e).start();
-        cm.g3((ibb) this.f, (((ynb) ((ArrayList) this.d).get(this.c)).c.n() << 1) + 100);
-    }
-
-    public final void b() {
-        ArrayList arrayList = (ArrayList) this.d;
-        cm.r((ibb) this.f);
-        ValueAnimator valueAnimator = (ValueAnimator) this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.e = null;
-        }
-        int i = this.b;
-        if (i != -1) {
-            ynb ynbVar = (ynb) arrayList.get(i);
-            bi9 bi9Var = ynbVar.c;
-            bi9Var.I(0);
-            bi9Var.stop();
-            ynbVar.n = 0.0f;
-            ynbVar.invalidate();
-        }
-        ynb ynbVar2 = (ynb) arrayList.get(this.c);
-        bi9 bi9Var2 = ynbVar2.c;
-        bi9Var2.I(0);
-        bi9Var2.stop();
-        ynbVar2.n = 0.0f;
-        ynbVar2.invalidate();
-        c();
-    }
-
-    public final void c() {
-        int i = this.c + 1;
-        this.c = i;
-        ArrayList arrayList = (ArrayList) this.d;
-        if (i >= arrayList.size()) {
-            this.c = 0;
-        }
-        int i2 = this.b + 1;
-        this.b = i2;
-        if (i2 >= arrayList.size()) {
-            this.b = 0;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                int u0 = j6c.u0(j6c.b5, (f6c) this.e);
-                Paint paint = (Paint) this.d;
-                if (paint.getShader() == null || this.b != u0 || this.c != getHeight()) {
-                    this.b = u0;
-                    this.c = getHeight();
-                    int alpha = Color.alpha(u0);
-                    paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, cm.M(24.0f), new int[]{lq2.o(u0, 0), lq2.o(u0, (alpha * 153) / 255), lq2.o(u0, (alpha * 230) / 255), u0}, new float[]{0.0f, 0.45f, 0.8f, 1.0f}, Shader.TileMode.CLAMP));
-                }
-                paint.setAlpha((int) (((float[]) this.f)[0] * 255.0f));
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-                return;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
+public abstract class nu9 {
+    public static String A(int i) {
+        switch (i) {
+            case 1:
+                return "IDLE";
+            case 2:
+                return "STARTING";
+            case 3:
+                return "RECORDING";
+            case 4:
+                return "PAUSING";
+            case 5:
+                return "PREVIEWING";
+            case 6:
+                return "RESUMING";
+            case 7:
+                return "FINISHING";
+            case 8:
+                return "COMPLETED";
+            case 9:
+                return "ERROR";
+            case 10:
+                return "RELEASED";
             default:
-                super.onDraw(canvas);
-                return;
+                return "null";
         }
     }
 
-    public nu9(Context context, f6c f6cVar, float[] fArr) {
-        super(context);
-        this.e = f6cVar;
-        this.f = fArr;
-        this.d = new Paint();
-        setWillNotDraw(false);
+    public static byte[] a(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeCallback) {
+            return ((TL_keyboard.TL_inlineButtonTypeCallback) type).data;
+        }
+        return null;
+    }
+
+    public static String b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
+            return ((TL_keyboard.TL_inlineButtonTypeUrl) type).url;
+        }
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrlAuth) {
+            return ((TL_keyboard.TL_inlineButtonTypeUrlAuth) type).url;
+        }
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeWebView) {
+            return ((TL_keyboard.TL_inlineButtonTypeWebView) type).url;
+        }
+        if (type instanceof TL_keyboard.TL_buttonTypeSimpleWebView) {
+            return ((TL_keyboard.TL_buttonTypeSimpleWebView) type).url;
+        }
+        return null;
+    }
+
+    public static g73 c(frb frbVar, byte[] bArr, int i) {
+        iv5 p = lv5.p();
+        frbVar.n(bArr, 0, i, erb.c, new eea(p, (byte) 27));
+        return new g73(p.f());
+    }
+
+    public static void d(RecyclerView recyclerView) {
+        recyclerView.I0();
+        ni9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof cc6) {
+            ((cc6) layoutManager).g1(0, 0);
+        } else {
+            recyclerView.B0(0);
+        }
+    }
+
+    public static float e(float f, float f2, float f3, float f4) {
+        return (f3 - (f / f2)) * f4;
+    }
+
+    public static int f(float f, int i, int i2) {
+        return i2 - (i - bm.M(f));
+    }
+
+    public static ry0 g(int i, k0c k0cVar, Context context, boolean z) {
+        ry0 ry0Var = new ry0(i, k0cVar, context, z);
+        ry0Var.F();
+        return ry0Var;
+    }
+
+    public static TextPaint h(TextPaint textPaint, int i) {
+        textPaint.setTypeface(bm.o());
+        return new TextPaint(i);
+    }
+
+    public static LinearLayout i(Context context, int i) {
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static TextView j(LinearLayout linearLayout, TextView textView, LinearLayout.LayoutParams layoutParams, Context context) {
+        linearLayout.addView(textView, layoutParams);
+        return new TextView(context);
+    }
+
+    public static String k(int i, String str) {
+        return str + i;
+    }
+
+    public static String l(StringBuilder sb, int i, String str) {
+        sb.append(i);
+        sb.append(str);
+        return sb.toString();
+    }
+
+    public static StringBuilder m(int i, String str, String str2) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i);
+        sb.append(str2);
+        return sb;
+    }
+
+    public static void n(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.translate(f4, f3 - (f / f2));
+    }
+
+    public static void o(int i, e eVar) {
+        eVar.presentFragment(new ThemeActivity(i));
+    }
+
+    public static void p(TextPaint textPaint, float f) {
+        textPaint.setTextSize(f);
+        textPaint.setTypeface(bm.o());
+    }
+
+    public static void q(TextView textView, int i, String str, int i2) {
+        textView.setGravity(i);
+        textView.setText(wi6.M0(i2, str));
+    }
+
+    public static void r(String str, String str2, int i, Object[] objArr, TextView textView) {
+        textView.setText(bm.W2(wi6.a0(str, str2, i, objArr)));
+    }
+
+    public static void s(String str, StringBuilder sb) {
+        sb.append(str);
+        zf4.b(sb.toString());
+    }
+
+    public static boolean t(String str, String str2, String str3) {
+        return str3.contains(str + str2);
+    }
+
+    public static boolean u(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
+        if (tL_inputMediaUploadedDocument != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static float v(float f, float f2, float f3, float f4) {
+        return ((f + f2) * f3) + f4;
+    }
+
+    public static int w(float f, int i, int i2) {
+        return bm.M(f) + i + i2;
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return f4 - ((f / f2) * f3);
+    }
+
+    public static int y(float f, int i, int i2) {
+        return (bm.M(f) * i) + i2;
+    }
+
+    public static String z(int i) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        return "null";
+                    }
+                    return "ERROR";
+                }
+                return "CANCELLED";
+            }
+            return "AUDIO_REMOVED";
+        }
+        return "TRIMMED";
     }
 }

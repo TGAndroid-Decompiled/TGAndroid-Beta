@@ -1,67 +1,183 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.KeyEvent;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.WindowInsets;
-public final class oua implements x85, i68, m8, y85 {
-    public final byte a;
-    public final tva b;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class oua extends FrameLayout implements h0c {
+    public lua[] a;
+    public fc7[] b;
+    public int[] c;
+    public mua d;
+    public int e;
+    public boolean f;
+    public boolean h;
+    public Paint n;
+    public boolean r;
+    public int s;
 
-    public oua(tva tvaVar, byte b) {
-        this.a = b;
-        this.b = tvaVar;
-    }
-
-    @Override
-    public final cod J0(View view, cod codVar) {
-        WindowInsets g = codVar.g();
-        tva tvaVar = this.b;
-        tvaVar.l0(g);
-        u16 f = codVar.a.f(519);
-        if (!tvaVar.A2.equals(f)) {
-            tvaVar.A2 = f;
-            tvaVar.c.requestLayout();
+    public static int a(int i) {
+        if (bm.S1()) {
+            return (bm.M(490.0f) - (bm.M(2.0f) * (i - 1))) / i;
         }
-        return cod.b;
+        return (bm.q.x - (bm.M(2.0f) * (i - 1))) / i;
     }
 
-    @Override
-    public final int h() {
-        return j6c.u0(j6c.X5, this.b.K0);
-    }
-
-    @Override
-    public final void o(KeyEvent keyEvent) {
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        tva tvaVar = this.b;
-        switch (b) {
-            case 2:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = tvaVar.D2) != null && o8Var.isShowing()) {
-                    tvaVar.D2.d(true);
-                    return;
-                }
-                return;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = tvaVar.D2) != null && o8Var2.isShowing()) {
-                    tvaVar.D2.d(true);
-                    return;
-                }
-                return;
+    public final void b(int i, boolean z, boolean z2) {
+        float f;
+        lua luaVar = this.a[i];
+        FrameLayout frameLayout = luaVar.f;
+        yi2 yi2Var = luaVar.e;
+        if (yi2Var.getVisibility() != 0) {
+            yi2Var.setVisibility(0);
         }
+        yi2Var.a(z, true);
+        AnimatorSet animatorSet = luaVar.h;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            luaVar.h = null;
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        luaVar.h = animatorSet2;
+        float f2 = 0.81f;
+        if (z) {
+            f = 0.81f;
+        } else {
+            f = 1.0f;
+        }
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(frameLayout, View.SCALE_X, f);
+        if (!z) {
+            f2 = 1.0f;
+        }
+        animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(frameLayout, View.SCALE_Y, f2));
+        luaVar.h.setDuration(200L);
+        luaVar.h.addListener(new o29(luaVar, (byte) 23));
+        luaVar.h.start();
+    }
+
+    public final void c(int i, int i2, fc7 fc7Var) {
+        fc7[] fc7VarArr = this.b;
+        fc7VarArr[i] = fc7Var;
+        this.c[i] = i2;
+        lua[] luaVarArr = this.a;
+        if (fc7Var != null) {
+            luaVarArr[i].setVisibility(0);
+            luaVarArr[i].setMessageObject(fc7Var);
+            return;
+        }
+        luaVarArr[i].clearAnimation();
+        luaVarArr[i].setVisibility(4);
+        fc7VarArr[i] = null;
+    }
+
+    public mua getDelegate() {
+        return this.d;
     }
 
     @Override
-    public final void r(int i) {
-        tva tvaVar = this.b;
-        jw3 jw3Var = tvaVar.I2;
-        if (Build.VERSION.SDK_INT >= 31 && jw3Var != null) {
-            if (dfe.a(i, 4)) {
-                jw3Var.h(tvaVar.Y0.e());
+    public final void invalidate() {
+        for (int i = 0; i < 6; i++) {
+            this.a[i].invalidate();
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int a;
+        int M;
+        View[] viewArr = this.a;
+        if (this.r) {
+            a = (View.MeasureSpec.getSize(i) - (bm.M(2.0f) * (this.e - 1))) / this.e;
+        } else {
+            a = a(this.e);
+        }
+        this.h = true;
+        int i3 = 0;
+        for (int i4 = 0; i4 < this.e; i4++) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i4].getLayoutParams();
+            if (this.f) {
+                M = 0;
+            } else {
+                M = bm.M(2.0f);
             }
-            jw3Var.e(tvaVar.N2, tvaVar.b.getWidth(), tvaVar.b.getHeight());
+            layoutParams.topMargin = M;
+            layoutParams.leftMargin = (bm.M(2.0f) + a) * i4;
+            if (i4 == this.e - 1) {
+                if (bm.S1()) {
+                    layoutParams.width = bm.M(490.0f) - ((bm.M(2.0f) + a) * (this.e - 1));
+                } else {
+                    layoutParams.width = bm.q.x - ((bm.M(2.0f) + a) * (this.e - 1));
+                }
+            } else {
+                layoutParams.width = a;
+            }
+            layoutParams.height = a;
+            layoutParams.gravity = 51;
+            viewArr[i4].setLayoutParams(layoutParams);
         }
+        this.h = false;
+        if (!this.f) {
+            i3 = bm.M(2.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3 + a, 1073741824));
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.h) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setDelegate(mua muaVar) {
+        this.d = muaVar;
+    }
+
+    public void setIsFirst(boolean z) {
+        this.f = z;
+    }
+
+    public void setItemsCount(int i) {
+        int i2;
+        lua[] luaVarArr = this.a;
+        for (int i3 = 0; i3 < luaVarArr.length; i3++) {
+            luaVarArr[i3].clearAnimation();
+            lua luaVar = luaVarArr[i3];
+            if (i3 < i) {
+                i2 = 0;
+            } else {
+                i2 = 4;
+            }
+            luaVar.setVisibility(i2);
+        }
+        this.e = i;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.n.setColor(p0c.v0(null, p0c.ui, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

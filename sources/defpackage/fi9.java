@@ -1,22 +1,41 @@
 package defpackage;
-public enum fi9 implements fk {
-    RS256(-257),
-    RS384(-258),
-    RS512(-259),
-    LEGACY_RS1(-262),
-    PS256(-37),
-    PS384(-38),
-    PS512(-39),
-    RS1(-65535);
-    
-    public final int a;
 
-    fi9(int i) {
-        this.a = i;
+import androidx.recyclerview.widget.RecyclerView;
+public final class fi9 implements Runnable {
+    public final byte a;
+    public final RecyclerView b;
+
+    public fi9(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.J && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.H) {
+                        recyclerView.requestLayout();
+                        return;
+                    } else if (recyclerView.M) {
+                        recyclerView.L = true;
+                        return;
+                    } else {
+                        recyclerView.s();
+                        return;
+                    }
+                }
+                return;
+            default:
+                li9 li9Var = recyclerView.d0;
+                if (li9Var != null) {
+                    li9Var.m();
+                }
+                recyclerView.B0 = false;
+                return;
+        }
     }
 }

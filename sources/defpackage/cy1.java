@@ -1,70 +1,82 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import java.math.BigDecimal;
+import android.app.Activity;
+import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class cy1 implements InputFilter {
-    public final byte a;
+public final class cy1 extends b02 {
+    public final ChatActivityEnterView A0;
+    public final byte z0 = 0;
 
-    public cy1(byte b) {
-        this.a = b;
+    public cy1(ChatActivityEnterView chatActivityEnterView, Context context, k0c k0cVar) {
+        super(2131231510, k0cVar, context, true);
+        this.A0 = chatActivityEnterView;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        StringBuilder sb = null;
-        switch (this.a) {
+    public final boolean b() {
+        switch (this.z0) {
             case 0:
-                float f = ChatActivityEnterView.j9;
-                for (int i5 = i; i5 < i2; i5++) {
-                    char charAt = charSequence.charAt(i5);
-                    if (charAt == '\n' || charAt == '\r') {
-                        sb = new StringBuilder(i2 - i);
-                        while (i < i2) {
-                            char charAt2 = charSequence.charAt(i);
-                            if (charAt2 != '\n' && charAt2 != '\r') {
-                                sb.append(charAt2);
-                            }
-                            i++;
-                        }
-                        return sb;
-                    }
-                }
-                return sb;
+                return this.A0.c();
             default:
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(spanned.subSequence(0, i3).toString());
-                sb2.append((Object) charSequence.subSequence(i, i2));
-                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
-                String sb3 = sb2.toString();
-                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
-                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (vfd.s0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
-                boolean z = false;
-                for (int i6 = 0; i6 < sb3.length(); i6++) {
-                    char charAt3 = sb3.charAt(i6);
-                    if (charAt3 == '.' || charAt3 == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
-                        z = true;
-                    }
-                }
-                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
-                } else if (!sb3.startsWith("00")) {
-                    return null;
-                } else {
-                    return spanned.subSequence(i3, i4);
-                }
+                return super.b();
         }
+    }
+
+    @Override
+    public final boolean c() {
+        byte b = this.z0;
+        ChatActivityEnterView chatActivityEnterView = this.A0;
+        switch (b) {
+            case 0:
+                if (!chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE) {
+                    return true;
+                }
+                return false;
+            default:
+                return !chatActivityEnterView.f4;
+        }
+    }
+
+    @Override
+    public final boolean d() {
+        switch (this.z0) {
+            case 0:
+                fe7 fe7Var = this.A0.M0;
+                if ((fe7Var != null && !fe7Var.u0) || this.w > 0) {
+                    return true;
+                }
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean j() {
+        switch (this.z0) {
+            case 0:
+                return this.A0.i6;
+            default:
+                return super.j();
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.z0) {
+            case 0:
+                super.setAlpha(f);
+                int i = ChatActivityEnterView.V7;
+                this.A0.q2();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    public cy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, k0c k0cVar) {
+        super(i, k0cVar, activity, true);
+        this.A0 = chatActivityEnterView;
     }
 }

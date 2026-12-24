@@ -1,42 +1,20 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.view.View;
-public final class cl3 extends i9f {
-    public final byte a = 1;
-    public final ax4 b;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class cl3 extends kj3 {
+    public final om3 P0;
 
-    public cl3(dl3 dl3Var, cl3 cl3Var) {
-        this.b = dl3Var;
+    public cl3(om3 om3Var, Context context, om3 om3Var2, int i, int i2) {
+        super(context, om3Var2, i, i2);
+        this.P0 = om3Var;
     }
 
     @Override
-    public final View b(int i) {
-        byte b = this.a;
-        ax4 ax4Var = this.b;
-        switch (b) {
-            case 0:
-                Dialog dialog = ((dl3) ax4Var).z0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
-            default:
-                throw new IllegalStateException("Fragment " + ax4Var + " does not have a view");
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!om3.q2(this.P0).C() && super.dispatchTouchEvent(motionEvent)) {
+            return true;
         }
-    }
-
-    @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((dl3) this.b).D0;
-            default:
-                return false;
-        }
-    }
-
-    public cl3(ax4 ax4Var) {
-        this.b = ax4Var;
+        return false;
     }
 }

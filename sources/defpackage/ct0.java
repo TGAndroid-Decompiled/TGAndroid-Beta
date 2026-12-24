@@ -1,215 +1,143 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public abstract class ct0 extends jm9 {
-    public final Context c;
-    public inb e;
-    public nu2 f;
-    public boolean n;
-    public final dt0 r;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ct0 implements RequestDelegate {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public ct0(dt0 dt0Var, Context context) {
-        this.r = dt0Var;
-        this.c = context;
-        M();
+    public ct0(int i, de deVar, Context context, long j, k0c k0cVar, gv0 gv0Var, p pVar) {
+        this.b = i;
+        this.d = deVar;
+        this.e = context;
+        this.c = j;
+        this.f = k0cVar;
+        this.g = gv0Var;
+        this.h = pVar;
     }
 
     @Override
-    public final boolean D(co9 co9Var) {
-        return false;
-    }
-
-    @Override
-    public final String F(int i) {
-        ug7 ug7Var;
-        TL_stories.StoryItem storyItem;
-        inb inbVar = this.e;
-        if (inbVar != null && i >= 0 && i < inbVar.i.size() && (ug7Var = (ug7) this.e.i.get(i)) != null && (storyItem = ug7Var.l) != null) {
-            return on6.e0(storyItem.date, true);
-        }
-        return null;
-    }
-
-    @Override
-    public final void G(bn9 bn9Var, float f, int[] iArr) {
-        int measuredHeight = bn9Var.getChildAt(0).getMeasuredHeight();
-        dt0 dt0Var = this.r;
-        int i = measuredHeight + dt0Var.f.b;
-        int i2 = dt0Var.b;
-        int ceil = (int) (Math.ceil(b() / i2) * i);
-        int measuredHeight2 = bn9Var.getMeasuredHeight() - bn9Var.getPaddingTop();
-        if (i == 0) {
-            iArr[1] = 0;
-            iArr[0] = 0;
-            return;
-        }
-        float f2 = f * (ceil - measuredHeight2);
-        iArr[0] = ((int) (f2 / i)) * i2;
-        iArr[1] = ((int) f2) % i;
-    }
-
-    public final boolean L(int i) {
-        TLRPC.User X1;
-        lxa lxaVar = this.r.J;
-        if (this.e != null && (X1 = ep7.s1(lxaVar.b).X1(Long.valueOf(lxaVar.d))) != null && X1.bot && X1.bot_has_main_app && X1.bot_can_edit) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void M() {
-        if (this.e != null) {
-            dt0 dt0Var = this.r;
-            if ((!dt0Var.H || (dt0Var.y && b() > 1)) && b() > 0) {
-                boolean z = false;
-                if (b() < 5) {
-                    int max = Math.max(1, b());
-                    dt0Var.b = max;
-                    if (max == 1) {
-                        z = true;
-                    }
-                    dt0Var.y = z;
-                } else if (dt0Var.y || dt0Var.b == 1) {
-                    dt0Var.y = false;
-                    dt0Var.b = Utilities.j(hwa.q1, 6, 2);
-                }
-                zg5 zg5Var = dt0Var.h;
-                if (zg5Var != null) {
-                    zg5Var.c();
-                }
-                dt0Var.d.x1(dt0Var.b);
-                dt0Var.H = true;
-            }
-        }
-    }
-
-    @Override
-    public final int b() {
-        if (this.e == null) {
-            return 0;
-        }
-        return this.e.i.size() + this.d.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return 19;
-    }
-
-    @Override
-    public final int e() {
-        return b();
-    }
-
-    @Override
-    public void f() {
-        inb inbVar = this.e;
-        boolean B = wz8.B(inbVar);
-        dt0 dt0Var = this.r;
-        if (B) {
-            ArrayList arrayList = this.d;
-            arrayList.clear();
-            ArrayList E = ep7.s1(this.e.c).O1().E(dt0Var.J.d);
-            if (E != null) {
-                for (int i = 0; i < E.size(); i++) {
-                    unb unbVar = (unb) E.get(i);
-                    aqb aqbVar = unbVar.c;
-                    if (aqbVar != null && !aqbVar.g && TextUtils.equals(aqbVar.K0, inbVar.E)) {
-                        arrayList.add(unbVar);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.e;
+        Object obj4 = this.f;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                bm.g3(new ft0(tLObject, this.b, (de) obj5, (Context) obj3, this.c, (k0c) obj4, (gv0) obj2, (p) obj));
+                return;
+            case 1:
+                bm.g3(new ft0(this.b, tL_error, (vt0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (h00) obj2, (e) obj, this.c));
+                return;
+            case 2:
+                jg5 jg5Var = (jg5) obj5;
+                HashSet hashSet = (HashSet) obj3;
+                AtomicInteger atomicInteger = (AtomicInteger) obj4;
+                ze2 ze2Var = (ze2) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                long j = this.c;
+                if (z) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    pk7.u1(jg5Var.a).b4(updates, false);
+                    bm.g3(new bh2(jg5Var, updates, j, (byte) 24));
+                } else {
+                    jg5Var.getClass();
+                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
+                        hashSet.add(Long.valueOf(j));
                     }
                 }
-            }
-        }
-        super.f();
-        M();
-        int i2 = dt0.K;
-        dt0Var.c();
-    }
-
-    @Override
-    public final void t(co9 co9Var, int i) {
-        boolean z;
-        if (this.e != null) {
-            View view = co9Var.a;
-            if (!(view instanceof p0b)) {
-                return;
-            }
-            p0b p0bVar = (p0b) view;
-            p0bVar.h0 = true;
-            ArrayList arrayList = this.d;
-            dt0 dt0Var = this.r;
-            if (i >= 0 && i < arrayList.size()) {
-                unb unbVar = (unb) arrayList.get(i);
-                p0bVar.j0 = false;
-                ug7 ug7Var = unbVar.O;
-                if (ug7Var == null) {
-                    TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
-                    long j = unbVar.a;
-                    int i2 = (int) (j ^ (j >>> 32));
-                    tL_storyItem.messageId = i2;
-                    tL_storyItem.id = i2;
-                    tL_storyItem.attachPath = unbVar.f;
-                    ug7 ug7Var2 = new ug7(this.e.c, tL_storyItem);
-                    unbVar.O = ug7Var2;
-                    ug7Var2.m = unbVar;
-                    ug7Var = ug7Var2;
-                }
-                p0bVar.k(dt0Var.b, ug7Var, false);
-                p0bVar.h0 = true;
-                p0bVar.setReorder(false);
-                p0bVar.j(false, false);
-                return;
-            }
-            int size = i - arrayList.size();
-            if (size >= 0 && size < this.e.i.size()) {
-                ug7 ug7Var3 = (ug7) this.e.i.get(size);
-                if (ug7Var3 != null && this.e.m(ug7Var3.f1())) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                p0bVar.j0 = z;
-                p0bVar.setReorder(true);
-                p0bVar.k(dt0Var.b, ug7Var3, false);
-                lxa lxaVar = dt0Var.J;
-                if (lxaVar.L.p1 && ug7Var3 != null) {
-                    p0bVar.j(lxaVar.c(ug7Var3), true);
-                    return;
-                } else {
-                    p0bVar.j(false, false);
+                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
+                    bm.g3(new hd5(jg5Var, hashSet, ze2Var, str, (byte) 0));
                     return;
                 }
-            }
-            p0bVar.j0 = false;
-            p0bVar.k(dt0Var.b, null, false);
-            p0bVar.h0 = true;
+                return;
+            case 3:
+                String str2 = LaunchActivity.G1;
+                bm.g3(new ft0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
+                return;
+            default:
+                Activity activity = (Activity) obj5;
+                k0c k0cVar = (k0c) obj4;
+                byte[] bArr = (byte[]) obj3;
+                zv1 zv1Var = (zv1) obj2;
+                fc7 fc7Var = (fc7) obj;
+                if (tLObject != null) {
+                    if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
+                        bm.g3(new ax6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, k0cVar, this.c, bArr, zv1Var, fc7Var, (byte) 4));
+                        return;
+                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
+                        bm.h3(new cm9(zv1Var, activity, k0cVar, fc7Var, (byte) 0), 200L);
+                        return;
+                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+                        bm.h3(new ym1(zv1Var, i, fc7Var), 200L);
+                        return;
+                    } else {
+                        return;
+                    }
+                } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                    bm.h3(new cm9(zv1Var, activity, k0cVar, fc7Var, (byte) 1), 200L);
+                    return;
+                } else {
+                    return;
+                }
         }
     }
 
-    @Override
-    public final co9 x(ViewGroup viewGroup, int i) {
-        lxa lxaVar = this.r.J;
-        if (this.f == null) {
-            this.f = new nu2(viewGroup.getContext(), lxaVar.c);
-        }
-        p0b p0bVar = new p0b(this.c, this.f, lxaVar.b);
-        p0bVar.setSpaced(true);
-        p0bVar.A0 = true;
-        p0bVar.setGradientView(null);
-        p0bVar.h0 = true;
-        return new co9(p0bVar);
+    public ct0(int i, vt0 vt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, h00 h00Var, e eVar, long j) {
+        this.b = i;
+        this.d = vt0Var;
+        this.e = tL_inputCheckPasswordSRP;
+        this.f = twoStepVerificationActivity;
+        this.g = h00Var;
+        this.h = eVar;
+        this.c = j;
     }
 
-    @Override
-    public final void I() {
+    public ct0(jg5 jg5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ze2 ze2Var, String str) {
+        this.d = jg5Var;
+        this.c = j;
+        this.e = hashSet;
+        this.f = atomicInteger;
+        this.b = i;
+        this.g = ze2Var;
+        this.h = str;
+    }
+
+    public ct0(Activity activity, k0c k0cVar, long j, byte[] bArr, zv1 zv1Var, fc7 fc7Var, int i) {
+        this.d = activity;
+        this.f = k0cVar;
+        this.c = j;
+        this.e = bArr;
+        this.g = zv1Var;
+        this.h = fc7Var;
+        this.b = i;
+    }
+
+    public ct0(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+        this.d = launchActivity;
+        this.b = i;
+        this.e = str;
+        this.f = str2;
+        this.g = user;
+        this.h = str3;
+        this.c = j;
     }
 }

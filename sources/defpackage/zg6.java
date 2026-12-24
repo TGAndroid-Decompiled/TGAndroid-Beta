@@ -1,44 +1,72 @@
 package defpackage;
+public abstract class zg6 {
+    public final p08 a;
+    public boolean b;
+    public int c = -1;
+    public final hr7 d;
 
-import android.view.KeyEvent;
-public final class zg6 implements m8, wd {
-    public final byte a;
-    public final gh6 b;
-
-    public zg6(gh6 gh6Var, byte b) {
-        this.a = b;
-        this.b = gh6Var;
+    public zg6(hr7 hr7Var, p08 p08Var) {
+        this.d = hr7Var;
+        this.a = p08Var;
     }
 
-    @Override
-    public final void o(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            gh6 gh6Var = this.b;
-            if (gh6Var.s.isShowing()) {
-                gh6Var.s.d(true);
+    public final void a(boolean z) {
+        int i;
+        boolean z2;
+        boolean z3;
+        if (z != this.b) {
+            this.b = z;
+            if (z) {
+                i = 1;
+            } else {
+                i = -1;
+            }
+            hr7 hr7Var = this.d;
+            int i2 = hr7Var.c;
+            hr7Var.c = i + i2;
+            if (!hr7Var.d) {
+                hr7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = hr7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        if (i2 == 0 && i3 > 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        if (i2 > 0 && i3 == 0) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (z2) {
+                            hr7Var.e();
+                        } else if (z3) {
+                            hr7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        hr7Var.d = false;
+                    }
+                }
+            }
+            if (this.b) {
+                hr7Var.c(this);
             }
         }
     }
 
-    @Override
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        gh6 gh6Var = this.b;
-        switch (b) {
-            case 1:
-                fh6 fh6Var = gh6Var.r;
-                if (fh6Var != null) {
-                    fh6Var.e();
-                    return;
-                }
-                return;
-            default:
-                fh6 fh6Var2 = gh6Var.r;
-                if (fh6Var2 != null) {
-                    fh6Var2.g();
-                    return;
-                }
-                return;
-        }
+    public boolean d(ma6 ma6Var) {
+        return false;
+    }
+
+    public boolean e() {
+        return true;
+    }
+
+    public void c() {
     }
 }

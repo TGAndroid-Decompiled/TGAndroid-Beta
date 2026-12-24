@@ -1,17 +1,16 @@
 package defpackage;
-public final class yde implements j58 {
-    public static final yde a = new Object();
+public interface yde {
+    Object a();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, ytd ytdVar);
+
+    void d(b2e b2eVar, b2e b2eVar2);
+
+    int e(b2e b2eVar);
+
+    boolean f(b2e b2eVar, b2e b2eVar2);
+
+    boolean g(Object obj);
 }

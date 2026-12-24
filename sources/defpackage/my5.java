@@ -1,16 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class my5 extends TLRPC.PhotoSize {
-    public final TLRPC.Photo a;
-    public final TLRPC.TL_inputPhoto b;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class my5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    public my5(TLRPC.Photo photo) {
-        this.a = photo;
-        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-        tL_inputPhoto.id = photo.id;
-        tL_inputPhoto.file_reference = photo.file_reference;
-        tL_inputPhoto.access_hash = photo.access_hash;
-        this.b = tL_inputPhoto;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new dn2(bArr, 0, 0, false).e(0);
+        } catch (zy5 e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        hed.f(str);
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

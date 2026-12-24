@@ -4,18 +4,25 @@ import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
-public abstract class t3 extends AbstractList implements d36 {
+public abstract class t3 extends AbstractList implements ly5 {
     public boolean a;
 
     @Override
     public final boolean addAll(Collection collection) {
-        f();
+        c();
         return super.addAll(collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        hed.b();
     }
 
     @Override
     public final void clear() {
-        f();
+        c();
         super.clear();
     }
 
@@ -43,13 +50,6 @@ public abstract class t3 extends AbstractList implements d36 {
         return true;
     }
 
-    public final void f() {
-        if (this.a) {
-            return;
-        }
-        hpd.a();
-    }
-
     @Override
     public final int hashCode() {
         int size = size();
@@ -65,7 +65,7 @@ public abstract class t3 extends AbstractList implements d36 {
 
     @Override
     public final boolean remove(Object obj) {
-        f();
+        c();
         int indexOf = indexOf(obj);
         if (indexOf == -1) {
             return false;
@@ -76,19 +76,19 @@ public abstract class t3 extends AbstractList implements d36 {
 
     @Override
     public final boolean removeAll(Collection collection) {
-        f();
+        c();
         return super.removeAll(collection);
     }
 
     @Override
     public final boolean retainAll(Collection collection) {
-        f();
+        c();
         return super.retainAll(collection);
     }
 
     @Override
     public final boolean addAll(int i, Collection collection) {
-        f();
+        c();
         return super.addAll(i, collection);
     }
 }

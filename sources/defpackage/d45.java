@@ -1,42 +1,18 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class d45 implements rvc {
-    public final byte a;
-    public final yvc b;
-
-    public d45(yvc yvcVar, byte b) {
-        this.a = b;
-        this.b = yvcVar;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class d45 extends FrameLayout {
+    public View a;
+    public TextView b;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        yvc yvcVar = this.b;
-        switch (b) {
-            case 0:
-                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (stargiftupgradeattributes != null) {
-                    yvcVar.a(stargiftupgradeattributes.attributes);
-                    return;
-                } else {
-                    yvcVar.a(null);
-                    return;
-                }
-            default:
-                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets) {
-                    yvcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
-                    return;
-                } else {
-                    yvcVar.a(new ArrayList());
-                    return;
-                }
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

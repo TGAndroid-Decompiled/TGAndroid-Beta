@@ -1,204 +1,152 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
+import android.content.Context;
 import android.graphics.Rect;
-import android.graphics.Region;
 import android.graphics.drawable.Drawable;
-public final class hx3 extends Drawable implements Drawable.Callback {
-    public Drawable a;
-    public boolean b;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+public final class hx3 extends zw3 {
+    public Drawable f2;
+    public final int g2;
+    public final nx3 h2;
 
-    public final void a(Canvas canvas) {
-        this.a.draw(canvas);
+    public hx3(nx3 nx3Var, Context context, k0c k0cVar, int i) {
+        super(context, k0cVar);
+        this.h2 = nx3Var;
+        this.g2 = i;
+        this.f2 = null;
     }
 
-    public final void b(float f, float f2) {
-        this.a.setHotspot(f, f2);
+    @Override
+    public final void H(int i, int i2) {
+        this.h2.t(i, i2);
     }
 
-    public final void c(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
+    @Override
+    public final int e() {
+        return this.h2.i();
     }
 
-    public final boolean d(boolean z, boolean z2) {
-        if (!super.setVisible(z, z2) && !this.a.setVisible(z, z2)) {
+    @Override
+    public final int getActionModeStyle() {
+        int i = this.g2;
+        if (i == 2 || i == 3) {
+            return 2;
+        }
+        return super.getActionModeStyle();
+    }
+
+    @Override
+    public final void o(ActionMode actionMode, Menu menu) {
+        boolean z;
+        nx3 nx3Var = this.h2;
+        if (nx3Var.a()) {
+            if (nx3Var.L == 3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            zv1.D6(menu, null, z, true, true, true);
+            return;
+        }
+        nx3Var.j(actionMode, menu);
+    }
+
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        boolean z2;
+        super.onFocusChanged(z, i, rect);
+        nx3 nx3Var = this.h2;
+        mx3 mx3Var = nx3Var.Q;
+        if (mx3Var != null) {
+            if (z && ((u22) ((mnd) mx3Var).b).G) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            nx3Var.w = z2;
+            if (!z) {
+                nx3Var.e();
+            }
+        }
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        boolean z;
+        super.onSelectionChanged(i, i2);
+        nx3 nx3Var = this.h2;
+        vl9 vl9Var = nx3Var.c;
+        if (vl9Var != null) {
+            boolean z2 = false;
+            if (i2 != i) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (nx3Var.a() && z) {
+                aif.b();
+                z2 = true;
+            }
+            if (nx3Var.n != z2) {
+                nx3Var.n = z2;
+                if (z2) {
+                    this.f2 = vl9Var.d;
+                    vl9Var.a(2131232130, true);
+                    return;
+                }
+                vl9Var.b(this.f2, true);
+                this.f2 = null;
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i;
+        ix3 ix3Var;
+        nx3 nx3Var = this.h2;
+        if (nx3Var.e && motionEvent.getAction() == 0) {
+            nx3Var.x();
+            if (nx3Var.y && (ix3Var = nx3Var.d) != null) {
+                ix3Var.r(false);
+                nx3Var.y = false;
+                nx3Var.m(true);
+                bm.I3(this);
+            } else {
+                if (bm.D) {
+                    i = 0;
+                } else {
+                    i = 2;
+                }
+                nx3Var.B(i);
+            }
+            nx3Var.z();
+        }
+        if (motionEvent.getAction() == 0) {
+            boolean isFocused = isFocused();
+            requestFocus();
+            if (!bm.I3(this)) {
+                clearFocus();
+                requestFocus();
+            }
+            if (!isFocused) {
+                setSelection(getText().length());
+            }
+        }
+        try {
+            return super.onTouchEvent(motionEvent);
+        } catch (Exception e) {
+            zf4.g(e, true);
             return false;
         }
-        return true;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.b) {
-            a(canvas);
+    public final void scrollTo(int i, int i2) {
+        if (this.h2.w(i2)) {
+            super.scrollTo(i, i2);
         }
-    }
-
-    @Override
-    public final int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
-    }
-
-    @Override
-    public final Drawable getCurrent() {
-        return this.a.getCurrent();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getMinimumHeight() {
-        return this.a.getMinimumHeight();
-    }
-
-    @Override
-    public final int getMinimumWidth() {
-        return this.a.getMinimumWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return this.a.getOpacity();
-    }
-
-    @Override
-    public final boolean getPadding(Rect rect) {
-        return this.a.getPadding(rect);
-    }
-
-    @Override
-    public final int[] getState() {
-        return this.a.getState();
-    }
-
-    @Override
-    public final Region getTransparentRegion() {
-        return this.a.getTransparentRegion();
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final boolean isAutoMirrored() {
-        return this.a.isAutoMirrored();
-    }
-
-    @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-    }
-
-    @Override
-    public final boolean onLevelChange(int i) {
-        return this.a.setLevel(i);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setAutoMirrored(boolean z) {
-        this.a.setAutoMirrored(z);
-    }
-
-    @Override
-    public final void setChangingConfigurations(int i) {
-        this.a.setChangingConfigurations(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setDither(boolean z) {
-        this.a.setDither(z);
-    }
-
-    @Override
-    public final void setFilterBitmap(boolean z) {
-        this.a.setFilterBitmap(z);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        if (this.b) {
-            b(f, f2);
-        }
-    }
-
-    @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        if (this.b) {
-            c(i, i2, i3, i4);
-        }
-    }
-
-    @Override
-    public final boolean setState(int[] iArr) {
-        if (this.b) {
-            return this.a.setState(iArr);
-        }
-        return false;
-    }
-
-    @Override
-    public final void setTint(int i) {
-        this.a.setTint(i);
-    }
-
-    @Override
-    public final void setTintList(ColorStateList colorStateList) {
-        this.a.setTintList(colorStateList);
-    }
-
-    @Override
-    public final void setTintMode(PorterDuff.Mode mode) {
-        this.a.setTintMode(mode);
-    }
-
-    @Override
-    public final boolean setVisible(boolean z, boolean z2) {
-        if (this.b) {
-            return d(z, z2);
-        }
-        return false;
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
     }
 }

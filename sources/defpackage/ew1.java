@@ -1,24 +1,132 @@
 package defpackage;
-public final class ew1 implements to7 {
-    public final fs1 a;
-    public final zw1 b;
-    public final jw1 c;
 
-    public ew1(jw1 jw1Var, fs1 fs1Var, zw1 zw1Var) {
-        this.c = jw1Var;
-        this.a = fs1Var;
-        this.b = zw1Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class ew1 extends FrameLayout implements h0c {
+    private Path a;
+    public float b;
+    public int c;
+    public final boolean d;
+    public int e;
+    public int f;
+    public final View h;
+    public lq0 n;
+
+    public ew1(Context context) {
+        super(context);
+        this.a = new Path();
+        this.c = p0c.v0(null, p0c.xi, false);
+        this.d = true;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        textView.setAlpha(0.0f);
+        textView.setGravity(17);
+        textView.setTypeface(bm.o());
+        addView(textView, n6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(bm.M(18.0f));
+        radialProgressView.setAlpha(0.0f);
+        radialProgressView.setScaleX(0.0f);
+        radialProgressView.setScaleY(0.0f);
+        addView(radialProgressView, n6f.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        View view = new View(context);
+        this.h = view;
+        int i = p0c.zi;
+        Drawable d0 = p0c.d0(p0c.v0(null, i, false), 2, -1);
+        n1c M = r1c.M(i);
+        view.setBackground(d0);
+        r1c.j(view, d0, null, M, null);
+        addView(view, n6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void a() {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.Of));
+        hashSet.add(Integer.valueOf(p0c.xi));
     }
 
     @Override
-    public final void i(boolean z) {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float height = (getHeight() - bm.M(32.0f)) / 2.0f;
+        float max = Math.max((getWidth() - this.f) - bm.M(4.0f), getHeight()) * this.b;
+        float M = bm.M(16.0f) + max;
+        RectF rectF = bm.P;
+        rectF.set(bm.M(14.0f) - max, (bm.M(4.0f) + height) - max, bm.M(6.0f) + this.f + max, (getHeight() - bm.M(12.0f)) + max);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.drawColor(this.e);
+        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
+        canvas.translate(bm.M(10.0f), height);
+        lq0 lq0Var = this.n;
+        if (lq0Var != null) {
+            lq0Var.setDrawBackgroundDrawable(false);
+            this.n.draw(canvas);
+            this.n.setDrawBackgroundDrawable(true);
+        }
+        canvas.restore();
+        canvas.translate((1.0f - this.b) * (-bm.M(8.0f)), 0.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i2);
+        if (getParent() instanceof View) {
+            i3 = ((View) getParent()).getHeight();
+        } else {
+            i3 = 0;
+        }
+        if (i3 > 0) {
+            size = Math.min(size, i3);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
+    }
+
+    public void setBotMenuButton(lq0 lq0Var) {
+        this.n = lq0Var;
+        invalidate();
+    }
+
+    public void setMeasuredButtonWidth(int i) {
+        this.f = i;
+        invalidate();
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        this.e = fp2.f(f, p0c.v0(null, p0c.Of, false), this.c);
+        for (int i = 0; i < getChildCount(); i++) {
+            getChildAt(i).setAlpha(f);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.d) {
+                this.c = p0c.v0(null, p0c.xi, false);
+            }
+            if (this.e != 0) {
+                this.e = fp2.f(this.b, p0c.v0(null, p0c.Of, false), this.c);
+                invalidate();
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

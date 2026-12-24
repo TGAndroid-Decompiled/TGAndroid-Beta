@@ -1,8 +1,9 @@
 package defpackage;
-public abstract class mf1 {
-    public static final int a = 0;
+public final class mf1 extends crb {
+    public bf1 c;
 
-    static {
-        zo zoVar = cyd.a;
+    @Override
+    public final void release() {
+        this.c.b(this);
     }
 }

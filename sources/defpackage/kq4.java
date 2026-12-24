@@ -1,3 +1,4 @@
 package defpackage;
-public final class kq4 extends p50 {
+public interface kq4 {
+    Object c(Object obj, nz2 nz2Var);
 }

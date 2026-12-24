@@ -1,38 +1,53 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
-public final class auc implements Runnable {
-    public final byte a;
-    public final UserInfoActivity b;
+import android.view.Surface;
+import java.util.List;
+public interface auc {
+    boolean a();
 
-    public auc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
-    }
+    Surface b();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                return;
-            case 1:
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.k3.O(true);
-                    return;
-                }
-                return;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                return;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                return;
-        }
-    }
+    void c(Surface surface, kya kyaVar);
+
+    void d();
+
+    void e(float f);
+
+    void f(en4 en4Var);
+
+    void g();
+
+    void h(is4 is4Var, long j, int i, List list);
+
+    void i(long j);
+
+    void j();
+
+    void k(int i);
+
+    void l();
+
+    boolean m(long j, uu6 uu6Var);
+
+    boolean n(is4 is4Var);
+
+    void o(boolean z);
+
+    void p(List list);
+
+    void q(long j, long j2);
+
+    void r(boolean z);
+
+    void release();
+
+    boolean s(boolean z);
+
+    void t(ksc kscVar);
+
+    void u();
+
+    boolean v();
+
+    void w();
 }

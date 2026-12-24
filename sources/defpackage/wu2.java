@@ -1,12 +1,10 @@
 package defpackage;
-public final class wu2 {
-    public final ni0 a;
-    public final uu2 b;
-    public final vu2 c;
 
-    public wu2(ni0 ni0Var, uu2 uu2Var, vu2 vu2Var) {
-        this.a = ni0Var;
-        this.b = uu2Var;
-        this.c = vu2Var;
-    }
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class wu2 {
+    public final HashMap a = new HashMap();
+    public final HashSet b = new HashSet();
+    public final ArrayList c = new ArrayList();
 }

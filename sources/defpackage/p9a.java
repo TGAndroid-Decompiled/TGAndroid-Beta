@@ -1,3 +1,10 @@
 package defpackage;
-public final class p9a extends a2 {
+public interface p9a {
+    void A();
+
+    CharSequence getContentDescription();
+
+    void l(boolean z, float f);
+
+    int m0();
 }

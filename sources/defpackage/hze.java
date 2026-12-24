@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class hze {
-    public static final Object a(Object obj) {
-        if (obj instanceof ot2) {
-            return wjf.a(((ot2) obj).a);
+public final class hze implements m08 {
+    public static final hze a = new Object();
+
+    static {
+        m0c.y(m0c.q(q3e.class, new i2e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

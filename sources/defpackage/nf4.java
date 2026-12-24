@@ -1,25 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class nf4 extends yqc {
-    public static final int b = 0;
+import java.util.ArrayList;
+public final class nf4 implements Runnable {
+    public final byte a;
+    public final uf4 b;
 
-    static {
-        yqc.h(new yqc());
+    public nf4(uf4 uf4Var, byte b) {
+        this.a = b;
+        this.b = uf4Var;
     }
 
     @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        of4 of4Var = (of4) view;
-        of4Var.a((TLRPC.StickerSetCovered) zqcVar.H, z, zqcVar.u, false);
-        of4Var.f.a(zqcVar.u, false);
-        of4Var.setAddOnClickListener(zqcVar.E);
-    }
-
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new of4(context, f6cVar);
+    public final void run() {
+        byte b = this.a;
+        uf4 uf4Var = this.b;
+        switch (b) {
+            case 0:
+                wf4[] wf4VarArr = uf4Var.c;
+                wf4[] wf4VarArr2 = uf4Var.b;
+                for (int i = 0; i < wf4VarArr2.length; i++) {
+                    if (((ArrayList) wf4VarArr2[i].d).size() > 0 || ((ArrayList) wf4VarArr[i].d).size() > 0) {
+                        zf4.b("download queue: dc" + (i + 1) + " account=" + uf4Var.currentAccount + " small_operations=" + ((ArrayList) wf4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) wf4VarArr[i].d).size());
+                    }
+                }
+                if (l21.a) {
+                    uf4.K.a(uf4Var.I);
+                    uf4.K.c(uf4Var.I, 10000L);
+                    return;
+                }
+                return;
+            default:
+                uf4Var.getNotificationCenter().k(313, new Object[0]);
+                return;
+        }
     }
 }

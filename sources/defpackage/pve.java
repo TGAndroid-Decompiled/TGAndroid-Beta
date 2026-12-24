@@ -1,17 +1,13 @@
 package defpackage;
-public final class pve implements j58 {
-    public static final pve a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class pve {
+    public static void a(x93 x93Var) {
+        if (x93Var != null) {
+            try {
+                x93Var.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

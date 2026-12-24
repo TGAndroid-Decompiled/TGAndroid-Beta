@@ -1,19 +1,38 @@
 package defpackage;
+public final class aza implements Runnable {
+    public final byte a;
+    public final cza b;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public interface aza {
-    void N();
+    public aza(cza czaVar, byte b) {
+        this.a = b;
+        this.b = czaVar;
+    }
 
-    void c0();
-
-    bn9 d();
-
-    TLRPC.Chat e();
-
-    boolean e0();
-
-    boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
-
-    boolean w();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        cza czaVar = this.b;
+        switch (b) {
+            case 0:
+                czaVar.U0 = false;
+                if (!czaVar.X0 && czaVar.V0) {
+                    czaVar.y(true);
+                    return;
+                }
+                return;
+            case 1:
+                czaVar.U0 = false;
+                return;
+            case 2:
+                czaVar.X0 = false;
+                if (!czaVar.U0 && czaVar.V0) {
+                    czaVar.y(true);
+                    return;
+                }
+                return;
+            default:
+                czaVar.X0 = false;
+                return;
+        }
+    }
 }

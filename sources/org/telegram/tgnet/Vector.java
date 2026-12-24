@@ -38,7 +38,7 @@ public class Vector<T extends TLObject> extends TLObject {
         }
 
         public static Long TLDeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            return new Long(i, inputSerializedData.readInt32(z));
+            return new Long(inputSerializedData.readInt32(z), i);
         }
 
         @Override
@@ -93,17 +93,17 @@ public class Vector<T extends TLObject> extends TLObject {
             TLParseException.doThrowOrLog(inputSerializedData, "StarGift", i, z);
             return null;
         }
-        Vector<Int> vector = new Vector<>(new nhc((byte) 17));
+        Vector<Int> vector = new Vector<>(new gic((byte) 10));
         vector.readParams(inputSerializedData, z);
         return vector;
     }
 
-    public static Vector<Int> TLDeserializeLong(InputSerializedData inputSerializedData, int i, boolean z) {
+    public static Vector<Long> TLDeserializeLong(InputSerializedData inputSerializedData, int i, boolean z) {
         if (i != 481674261) {
             TLParseException.doThrowOrLog(inputSerializedData, "Vector", i, z);
             return null;
         }
-        Vector<Int> vector = new Vector<>(new nhc((byte) 17));
+        Vector<Long> vector = new Vector<>(new gic((byte) 11));
         vector.readParams(inputSerializedData, z);
         return vector;
     }
@@ -141,22 +141,22 @@ public class Vector<T extends TLObject> extends TLObject {
 
     public static ArrayList<byte[]> deserializeByteArray(InputSerializedData inputSerializedData, boolean z) {
         Objects.requireNonNull(inputSerializedData);
-        return deserialize(inputSerializedData, new owc(inputSerializedData, (byte) 3), z);
+        return deserialize(inputSerializedData, new sqc(inputSerializedData, (byte) 3), z);
     }
 
     public static ArrayList<Integer> deserializeInt(InputSerializedData inputSerializedData, boolean z) {
         Objects.requireNonNull(inputSerializedData);
-        return deserialize(inputSerializedData, new owc(inputSerializedData, (byte) 1), z);
+        return deserialize(inputSerializedData, new sqc(inputSerializedData, (byte) 1), z);
     }
 
     public static ArrayList<java.lang.Long> deserializeLong(InputSerializedData inputSerializedData, boolean z) {
         Objects.requireNonNull(inputSerializedData);
-        return deserialize(inputSerializedData, new owc(inputSerializedData, (byte) 0), z);
+        return deserialize(inputSerializedData, new sqc(inputSerializedData, (byte) 0), z);
     }
 
     public static ArrayList<String> deserializeString(InputSerializedData inputSerializedData, boolean z) {
         Objects.requireNonNull(inputSerializedData);
-        return deserialize(inputSerializedData, new owc(inputSerializedData, (byte) 2), z);
+        return deserialize(inputSerializedData, new sqc(inputSerializedData, (byte) 2), z);
     }
 
     public static <T extends TLObject> void serialize(OutputSerializedData outputSerializedData, ArrayList<T> arrayList) {
@@ -169,22 +169,22 @@ public class Vector<T extends TLObject> extends TLObject {
 
     public static void serializeByteArray(OutputSerializedData outputSerializedData, ArrayList<byte[]> arrayList) {
         Objects.requireNonNull(outputSerializedData);
-        serialize(outputSerializedData, new pwc(outputSerializedData, (byte) 2), arrayList);
+        serialize(outputSerializedData, new tqc(outputSerializedData, (byte) 2), arrayList);
     }
 
     public static void serializeInt(OutputSerializedData outputSerializedData, ArrayList<Integer> arrayList) {
         Objects.requireNonNull(outputSerializedData);
-        serialize(outputSerializedData, new pwc(outputSerializedData, (byte) 1), arrayList);
+        serialize(outputSerializedData, new tqc(outputSerializedData, (byte) 1), arrayList);
     }
 
     public static void serializeLong(OutputSerializedData outputSerializedData, ArrayList<java.lang.Long> arrayList) {
         Objects.requireNonNull(outputSerializedData);
-        serialize(outputSerializedData, new pwc(outputSerializedData, (byte) 0), arrayList);
+        serialize(outputSerializedData, new tqc(outputSerializedData, (byte) 0), arrayList);
     }
 
     public static void serializeString(OutputSerializedData outputSerializedData, ArrayList<String> arrayList) {
         Objects.requireNonNull(outputSerializedData);
-        serialize(outputSerializedData, new pwc(outputSerializedData, (byte) 3), arrayList);
+        serialize(outputSerializedData, new tqc(outputSerializedData, (byte) 3), arrayList);
     }
 
     private static boolean validateSize(int i, int i2, int i3) {
@@ -223,15 +223,15 @@ public class Vector<T extends TLObject> extends TLObject {
         return arrayList;
     }
 
-    public static <T> void serialize(OutputSerializedData outputSerializedData, yvc yvcVar, ArrayList<T> arrayList) {
+    public static <T> void serialize(OutputSerializedData outputSerializedData, cqc cqcVar, ArrayList<T> arrayList) {
         outputSerializedData.writeInt32(481674261);
         outputSerializedData.writeInt32(arrayList.size());
         for (int i = 0; i < arrayList.size(); i++) {
-            yvcVar.a(arrayList.get(i));
+            cqcVar.a(arrayList.get(i));
         }
     }
 
-    private static <T> ArrayList<T> deserialize(InputSerializedData inputSerializedData, zvc zvcVar, boolean z) {
+    private static <T> ArrayList<T> deserialize(InputSerializedData inputSerializedData, dqc dqcVar, boolean z) {
         int readInt32 = inputSerializedData.readInt32(z);
         if (readInt32 != 481674261) {
             TLParseException.doThrowOrLog(inputSerializedData, "Vector", readInt32, z);
@@ -244,7 +244,7 @@ public class Vector<T extends TLObject> extends TLObject {
         }
         ArrayList<T> arrayList = (ArrayList<T>) new ArrayList(readInt322);
         for (int i = 0; i < readInt322; i++) {
-            arrayList.add(zvcVar.a(Boolean.valueOf(z)));
+            arrayList.add(dqcVar.a(Boolean.valueOf(z)));
         }
         return arrayList;
     }

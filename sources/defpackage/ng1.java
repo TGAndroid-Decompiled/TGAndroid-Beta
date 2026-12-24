@@ -1,24 +1,28 @@
 package defpackage;
-public final class ng1 implements oyc {
-    public final byte a;
-    public final k85 b;
 
-    public ng1(k85 k85Var, byte b) {
-        this.a = b;
-        this.b = k85Var;
+import android.view.View;
+import java.util.ArrayList;
+public final class ng1 implements Runnable {
+    public final fh1 a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final View e;
+    public final float f;
+    public final float h;
+
+    public ng1(fh1 fh1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
+        this.a = fh1Var;
+        this.b = arrayList;
+        this.c = arrayList2;
+        this.d = arrayList3;
+        this.e = view;
+        this.f = f;
+        this.h = f2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        k85 k85Var = this.b;
-        switch (b) {
-            case 0:
-                k85Var.flush();
-                return;
-            default:
-                k85Var.b();
-                return;
-        }
+        this.a.U0(this.b, this.c, this.d, this.e, this.f, this.h);
     }
 }

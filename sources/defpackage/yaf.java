@@ -1,20 +1,17 @@
 package defpackage;
-public final class yaf {
-    public final Long a;
-    public final paf b;
-    public final o9f c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+public final class yaf implements m08 {
+    public static final yaf a = new Object();
 
-    public yaf(nu2 nu2Var) {
-        this.a = (Long) nu2Var.a;
-        this.b = (paf) nu2Var.b;
-        this.c = (o9f) nu2Var.c;
-        this.d = (Integer) nu2Var.d;
-        this.e = (Integer) nu2Var.e;
-        this.f = (Integer) nu2Var.f;
-        this.g = (Integer) nu2Var.h;
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

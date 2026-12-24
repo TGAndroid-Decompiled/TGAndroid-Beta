@@ -1,47 +1,31 @@
 package defpackage;
-
-import android.content.Context;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Callable;
-public final class rv4 implements Callable {
+public enum rv4 {
+    UNKNOWN_DELAY_DURATION(0, "unknown delay"),
+    INPUT_HANDLING_DURATION(1, "input"),
+    ANIMATION_DURATION(2, "animation"),
+    LAYOUT_MEASURE_DURATION(3, "layout"),
+    DRAW_DURATION(4, "draw"),
+    SYNC_DURATION(5, "sync"),
+    COMMAND_ISSUE_DURATION(6, "cmd issue"),
+    SWAP_BUFFERS_DURATION(7, "swap buffers"),
+    EF96(31, "GPU_DURATION", "gpu"),
+    TOTAL_DURATION(8, "total");
+    
     public final byte a;
     public final String b;
-    public final Context c;
-    public final int d;
-    public final Object e;
+    public final byte c;
+    public long d;
+    public double e;
 
-    public rv4(String str, Context context, Object obj, int i, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = context;
-        this.e = obj;
-        this.d = i;
+    rv4(int i, String str, String str2) {
+        this.d = Long.MIN_VALUE;
+        this.e = 0.0d;
+        this.a = r4;
+        this.b = str2;
+        this.c = i;
     }
 
-    @Override
-    public final Object call() {
-        byte b = this.a;
-        int i = this.d;
-        Object obj = this.e;
-        Context context = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Object[] objArr = {(ov4) obj};
-                ArrayList arrayList = new ArrayList(1);
-                Object obj2 = objArr[0];
-                Objects.requireNonNull(obj2);
-                arrayList.add(obj2);
-                return uv4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
-            default:
-                try {
-                    return uv4.b(str, context, (List) obj, i);
-                } catch (Throwable unused) {
-                    return new tv4(-3);
-                }
-        }
+    rv4(int i, String str) {
+        this(24, r7, str);
     }
 }

@@ -1,24 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-public final class kx1 extends LinearLayout {
-    public final lx1[] a;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class kx1 implements cqc {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public kx1(Context context) {
-        super(context);
-        this.a = new lx1[2];
+    public kx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    public final void a(qt1 qt1Var, LinearLayout.LayoutParams layoutParams) {
-        int childCount = getChildCount();
-        if (childCount < 2) {
-            this.a[childCount] = qt1Var;
-            addView(qt1Var, layoutParams);
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.V7;
+                chatActivityEnterView.x0((Canvas) obj, false);
+                return;
+            case 1:
+                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
+                return;
+            default:
+                CharSequence charSequence = (CharSequence) obj;
+                int i2 = ChatActivityEnterView.V7;
+                chatActivityEnterView.F0.setText(charSequence);
+                chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
+                return;
         }
-    }
-
-    public lx1[] getButtons() {
-        return this.a;
     }
 }

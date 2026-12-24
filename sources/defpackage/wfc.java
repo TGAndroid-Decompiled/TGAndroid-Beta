@@ -1,36 +1,31 @@
 package defpackage;
 
-import androidx.appcompat.widget.Toolbar;
-public final class wfc implements Runnable {
-    public final byte a;
-    public final Toolbar b;
+import java.util.Iterator;
+import java.util.Map;
+public abstract class wfc implements Iterator {
+    public final Iterator a;
 
-    public wfc(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+    public wfc(Iterator it) {
+        it.getClass();
+        this.a = it;
+    }
+
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
     }
 
     @Override
-    public final void run() {
-        he7 he7Var;
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                yfc yfcVar = toolbar.i0;
-                if (yfcVar == null) {
-                    he7Var = null;
-                } else {
-                    he7Var = yfcVar.b;
-                }
-                if (he7Var != null) {
-                    he7Var.collapseActionView();
-                    return;
-                }
-                return;
-            default:
-                toolbar.m();
-                return;
-        }
+    public final boolean hasNext() {
+        return this.a.hasNext();
+    }
+
+    @Override
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override
+    public final void remove() {
+        this.a.remove();
     }
 }

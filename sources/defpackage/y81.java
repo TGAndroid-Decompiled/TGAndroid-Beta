@@ -1,70 +1,110 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class y81 extends na {
-    public final int c;
-    public String d;
-    public String e;
-    public int f;
-    public long g;
-    public int h;
-    public boolean i;
-    public boolean j;
+import android.view.View;
+import android.view.ViewGroup;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+public final class y81 extends s81 {
+    public final ArrayList n;
+    public final g91 r;
 
-    public y81(int i, String str) {
-        super(i, true);
-        this.c = -1;
-        this.d = str;
+    public y81(g91 g91Var) {
+        super(g91Var, 2);
+        this.r = g91Var;
+        this.n = new ArrayList();
     }
 
-    public static y81 b(int i, long j, String str, int i2) {
-        y81 y81Var = new y81(11);
-        y81Var.f = i;
-        y81Var.d = str;
-        y81Var.g = j;
-        y81Var.h = i2;
-        y81Var.j = false;
-        return y81Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && y81.class == obj.getClass()) {
-                y81 y81Var = (y81) obj;
-                int i = this.a;
-                if (i == y81Var.a) {
-                    if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
-                        if (i == 3) {
-                            return Objects.equals(this.d, y81Var.d);
-                        }
-                        if (i == 1) {
-                            return Objects.equals(this.e, y81Var.e);
-                        }
-                        if (i == 11) {
-                            if (this.f != y81Var.f || this.g != y81Var.g) {
-                                return false;
-                            }
-                        } else if (i != 7 || this.c != y81Var.c) {
-                            return false;
-                        }
-                    }
+    @Override
+    public final void F() {
+        boolean z;
+        super.F();
+        ArrayList arrayList = this.n;
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i < arrayList2.size()) {
+                String path = ((z81) arrayList2.get(i)).d.a.getPath();
+                if (((z81) arrayList2.get(i)).d.d == 1) {
+                    z = true;
                 } else {
-                    return false;
+                    z = false;
                 }
+                arrayList.add(new xv6(0, path, 0, z, 0, 0));
+                i++;
             } else {
-                return false;
+                return;
             }
         }
-        return true;
     }
 
-    public y81(int i, int i2) {
-        super(7, true);
-        this.c = i;
+    @Override
+    public final void t(cj9 cj9Var, int i) {
+        boolean z;
+        boolean z2;
+        String name;
+        String str;
+        float f;
+        View view = cj9Var.a;
+        x81 x81Var = (x81) view;
+        jqa jqaVar = (jqa) x81Var.b.getChildAt(0);
+        ArrayList arrayList = this.e;
+        l81 l81Var = ((z81) arrayList.get(i)).d;
+        if (l81Var == view.getTag()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i != arrayList.size() - 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        view.setTag(l81Var);
+        File file = l81Var.a;
+        long lastModified = file.lastModified();
+        String str2 = null;
+        if (l81Var.h == 5) {
+            name = wi6.M0(2131753926, null);
+        } else {
+            name = file.getName();
+        }
+        String str3 = name;
+        String s = wi6.s(lastModified / 1000, true);
+        String name2 = file.getName();
+        Pattern pattern = Utilities.a;
+        int lastIndexOf = name2.lastIndexOf(46);
+        if (lastIndexOf != -1) {
+            str = name2.substring(lastIndexOf + 1);
+        } else {
+            str = null;
+        }
+        if (str != null) {
+            str2 = str.toUpperCase();
+        }
+        jqaVar.d(str3, s, str2, null, 0, z2);
+        if (!z) {
+            jqaVar.setPhoto(file.getPath());
+        }
+        mf0 imageView = jqaVar.getImageView();
+        if (l81Var.h == 5) {
+            f = 20.0f;
+        } else {
+            f = 4.0f;
+        }
+        imageView.setRoundRadius(bm.M(f));
+        x81Var.d = z2;
+        x81Var.c.setText(bm.j0(l81Var.c, false, false));
+        x81Var.a.a(this.r.h.j.contains(l81Var), z);
     }
 
-    public y81(int i) {
-        super(i, true);
-        this.c = -1;
+    @Override
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        x81 x81Var = new x81(this, viewGroup.getContext(), (byte) 0);
+        x81Var.e = (byte) 2;
+        x81Var.b.addView(new jqa(3, null, viewGroup.getContext()));
+        return new cj9(x81Var);
     }
 }

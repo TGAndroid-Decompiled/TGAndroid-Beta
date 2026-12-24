@@ -1,48 +1,78 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class k48 extends FrameLayout {
-    public TextView a;
-    public RadioButton b;
-    public ck2 c;
-    public boolean d;
-    public j48 e;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
+import java.io.File;
+public final class k48 extends o10 {
+    public final MediaMetadataRetriever r;
+    public final boolean s;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            float f2 = 60.0f;
-            if (on6.a0) {
-                f = 0.0f;
-            } else {
-                f = 60.0f;
+    public k48(File file) {
+        long j;
+        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+        this.r = mediaMetadataRetriever;
+        try {
+            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
+            this.a = "OTHER";
+            try {
+                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
+            } catch (Exception unused) {
+                j = 0;
             }
-            float M = cm.M(f);
-            float height = getHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (!on6.a0) {
-                f2 = 0.0f;
+            this.b = j;
+            this.c = c(7);
+            this.d = c(2);
+            this.e = c(13);
+            this.f = c(1);
+            this.g = b(8);
+            this.h = c(6);
+            this.j = b(0);
+            b(10);
+            this.k = b(14);
+            this.m = c(4);
+            byte[] embeddedPicture = this.r.getEmbeddedPicture();
+            if (embeddedPicture != null) {
+                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
             }
-            canvas.drawLine(M, height, measuredWidth - cm.M(f2), getHeight() - 1, j6c.h0);
+            Bitmap bitmap = this.o;
+            if (bitmap != null) {
+                float max = Math.max(bitmap.getWidth(), this.o.getHeight()) / 120.0f;
+                int i = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
+                Bitmap bitmap2 = this.o;
+                if (i > 0) {
+                    this.p = Bitmap.createScaledBitmap(bitmap2, (int) (bitmap2.getWidth() / max), (int) (this.o.getHeight() / max), true);
+                } else {
+                    this.p = bitmap2;
+                }
+            }
+        } catch (Exception e) {
+            this.s = true;
+            zf4.g(e, true);
+        }
+        try {
+            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
+            if (mediaMetadataRetriever2 != null) {
+                j47.r(mediaMetadataRetriever2);
+            }
+        } catch (Exception e2) {
+            zf4.g(e2, true);
         }
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
+    public final short b(int i) {
+        try {
+            return Short.parseShort(this.r.extractMetadata(i));
+        } catch (Exception unused) {
+            return (short) 0;
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(50.0f), 1073741824));
+    public final String c(int i) {
+        try {
+            return this.r.extractMetadata(i);
+        } catch (Exception unused) {
+            return null;
+        }
     }
 }

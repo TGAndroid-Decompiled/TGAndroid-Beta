@@ -1,11 +1,21 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class ejd extends TLRPC.Photo {
-    public fjd a;
-    public String b;
-    public final HashSet c = new HashSet();
-    public int d;
-    public int e;
+import android.util.Log;
+public final class ejd {
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
+                }
+                sb.append(str);
+            }
+            sb.append("] ");
+        }
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
+    }
 }

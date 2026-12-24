@@ -1,94 +1,185 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-public final class tld implements lmd {
-    public final r03 a;
-    public final String b;
-    public final hmd c;
-    public final f6c d;
-    public final Paint e = new Paint(1);
-    private final Path f = new Path();
-    public mmd h;
-    public int n;
-    public boolean r;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
+public abstract class tld {
+    public static final nxa a = new nxa(0);
+    public static Locale b;
 
-    public tld(r03 r03Var, int i, TLRPC.BotInlineResult botInlineResult, f6c f6cVar) {
-        this.a = r03Var;
-        this.d = f6cVar;
-        String w = amd.w(i, botInlineResult);
-        this.b = w;
-        this.c = amd.h(w);
-    }
-
-    public final void a(Canvas canvas, float f, float f2) {
-        int i;
-        hmd hmdVar = this.c;
-        if (hmdVar != null && (i = this.n) > 0) {
-            int min = Math.min(amd.c(this.b, hmdVar, i), cm.M(320.0f));
-            float M = cm.M(hwa.U0);
-            canvas.save();
-            canvas.translate(f, f2);
-            this.f.rewind();
-            RectF rectF = cm.P;
-            rectF.set(0.0f, 0.0f, this.n, min);
-            this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
-            canvas.clipPath(this.f);
-            Paint paint = this.e;
-            paint.setColor(j6c.u0(j6c.lb, this.d) | (-16777216));
-            canvas.drawRect(rectF, paint);
-            mmd mmdVar = this.h;
-            if (mmdVar != null && mmdVar.c(canvas, this.n)) {
-                this.a.postInvalidateOnAnimation();
-            }
-            canvas.restore();
+    public static String a(Context context, int i) {
+        Resources resources = context.getResources();
+        switch (i) {
+            case 1:
+                return resources.getString(2131689564);
+            case 2:
+                return resources.getString(2131689571);
+            case 3:
+                return resources.getString(2131689561);
+            case 4:
+            case 6:
+            case 18:
+                return null;
+            case 5:
+                Log.e("GoogleApiAvailability", "An invalid account was specified when connecting. Please provide a valid account.");
+                return f(context, "common_google_play_services_invalid_account_title");
+            case 7:
+                Log.e("GoogleApiAvailability", "Network error occurred. Please retry request later.");
+                return f(context, "common_google_play_services_network_error_title");
+            case 8:
+                Log.e("GoogleApiAvailability", "Internal error occurred. Please see logs for detailed information");
+                return null;
+            case 9:
+                Log.e("GoogleApiAvailability", "Google Play services is invalid. Cannot recover.");
+                return null;
+            case 10:
+                Log.e("GoogleApiAvailability", "Developer error occurred. Please see logs for detailed information");
+                return null;
+            case 11:
+                Log.e("GoogleApiAvailability", "The application is not licensed to the user.");
+                return null;
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 19:
+            default:
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 22);
+                sb.append("Unexpected error code ");
+                sb.append(i);
+                Log.e("GoogleApiAvailability", sb.toString());
+                return null;
+            case 16:
+                Log.e("GoogleApiAvailability", "One of the API components you attempted to connect to is not available.");
+                return null;
+            case 17:
+                Log.e("GoogleApiAvailability", "The specified account could not be signed in.");
+                return f(context, "common_google_play_services_sign_in_failed_title");
+            case 20:
+                Log.e("GoogleApiAvailability", "The current user profile is restricted and could not use authenticated features.");
+                return f(context, "common_google_play_services_restricted_profile_title");
         }
     }
 
-    public final void c(int i) {
-        hmd hmdVar = this.c;
-        if (hmdVar != null && i > 0) {
-            this.n = i;
-            hmdVar.m(i);
-            if (!this.r) {
-                this.r = true;
-                hmdVar.k(smd.a(this.d, true));
-                mmd mmdVar = this.h;
-                if (mmdVar == null) {
-                    mmdVar = new mmd(this, cm.p);
-                    this.h = mmdVar;
+    public static String b(Context context, int i) {
+        Resources resources = context.getResources();
+        String d = d(context);
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 5) {
+                        if (i != 7) {
+                            if (i != 9) {
+                                if (i != 20) {
+                                    switch (i) {
+                                        case 16:
+                                            return e(context, "common_google_play_services_api_unavailable_text", d);
+                                        case 17:
+                                            return e(context, "common_google_play_services_sign_in_failed_text", d);
+                                        case 18:
+                                            return resources.getString(2131689572, d);
+                                        default:
+                                            return resources.getString(2131689567, d);
+                                    }
+                                }
+                                return e(context, "common_google_play_services_restricted_profile_text", d);
+                            }
+                            return resources.getString(2131689568, d);
+                        }
+                        return e(context, "common_google_play_services_network_error_text", d);
+                    }
+                    return e(context, "common_google_play_services_invalid_account_text", d);
                 }
-                mmdVar.b(hmdVar);
-                this.h.q(true);
-                amd.u(hmdVar);
+                return resources.getString(2131689560, d);
+            } else if (twe.a(context)) {
+                return resources.getString(2131689573);
+            } else {
+                return resources.getString(2131689570, d);
             }
+        }
+        return resources.getString(2131689563, d);
+    }
+
+    public static String c(Context context, int i) {
+        Resources resources = context.getResources();
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    return resources.getString(17039370);
+                }
+                return resources.getString(2131689559);
+            }
+            return resources.getString(2131689569);
+        }
+        return resources.getString(2131689562);
+    }
+
+    public static String d(Context context) {
+        String packageName = context.getPackageName();
+        try {
+            Context context2 = vhd.a(context).a;
+            return context2.getPackageManager().getApplicationLabel(context2.getPackageManager().getApplicationInfo(packageName, 0)).toString();
+        } catch (PackageManager.NameNotFoundException | NullPointerException unused) {
+            String str = context.getApplicationInfo().name;
+            if (TextUtils.isEmpty(str)) {
+                return packageName;
+            }
+            return str;
         }
     }
 
-    @Override
-    public final void h() {
-        this.a.invalidate();
+    public static String e(Context context, String str, String str2) {
+        Resources resources = context.getResources();
+        String f = f(context, str);
+        if (f == null) {
+            f = resources.getString(2131689567);
+        }
+        return String.format(resources.getConfiguration().locale, f, str2);
     }
 
-    @Override
-    public final void j() {
-        r03 r03Var = this.a;
-        r03Var.requestLayout();
-        r03Var.invalidate();
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void b(boolean z) {
-    }
-
-    @Override
-    public final void setCursor(String str) {
+    public static String f(Context context, String str) {
+        Resources resources;
+        nxa nxaVar = a;
+        synchronized (nxaVar) {
+            Locale locale = gde.a(context.getResources().getConfiguration()).a.get(0);
+            if (!locale.equals(b)) {
+                nxaVar.clear();
+                b = locale;
+            }
+            String str2 = (String) nxaVar.get(str);
+            if (str2 != null) {
+                return str2;
+            }
+            int i = i75.e;
+            try {
+                resources = context.getPackageManager().getResourcesForApplication("com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException unused) {
+                resources = null;
+            }
+            if (resources != null) {
+                int identifier = resources.getIdentifier(str, "string", "com.google.android.gms");
+                if (identifier == 0) {
+                    StringBuilder sb = new StringBuilder(str.length() + 18);
+                    sb.append("Missing resource: ");
+                    sb.append(str);
+                    Log.w("GoogleApiAvailability", sb.toString());
+                } else {
+                    String string = resources.getString(identifier);
+                    if (TextUtils.isEmpty(string)) {
+                        StringBuilder sb2 = new StringBuilder(str.length() + 20);
+                        sb2.append("Got empty resource: ");
+                        sb2.append(str);
+                        Log.w("GoogleApiAvailability", sb2.toString());
+                    } else {
+                        nxaVar.put(str, string);
+                        return string;
+                    }
+                }
+            }
+            return null;
+        }
     }
 }

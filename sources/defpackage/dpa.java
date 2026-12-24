@@ -1,102 +1,76 @@
 package defpackage;
-public final class dpa implements ny {
-    public final long a;
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class dpa extends AnimatorListenerAdapter {
+    public final byte a;
     public final boolean b;
-    public final boolean c;
-    public final ew4 d;
-    public final ew4 e;
-    public boolean f;
-    public boolean g;
-    public final fpa h;
+    public final tpa c;
 
-    public dpa(fpa fpaVar, long j) {
-        boolean z;
-        boolean z2;
-        this.h = fpaVar;
-        this.a = j;
-        boolean z3 = false;
-        if (!fpaVar.y && !fpaVar.b.contains(1)) {
-            z = false;
-        } else {
-            z = true;
-        }
+    public dpa(tpa tpaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = tpaVar;
         this.b = z;
-        if (!fpaVar.z && !fpaVar.b.contains(2)) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        this.c = z2;
-        nif.q((z || z2) ? true : z3);
-        dw4 dw4Var = new dw4();
-        dw4Var.s = ns7.n("audio/raw");
-        this.d = new ew4(dw4Var);
-        dw4 dw4Var2 = new dw4();
-        dw4Var2.s = ns7.n("audio/raw");
-        dw4Var2.O = 44100;
-        dw4Var2.M = 2;
-        dw4Var2.P = 2;
-        this.e = new ew4(dw4Var2);
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dpa.a():void");
     }
 
     @Override
-    public final int b(z40 z40Var) {
-        boolean z;
-        boolean z2 = true;
-        if (this.b && !this.f) {
-            z = true;
-        } else {
-            z = false;
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        tpa tpaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = tpaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                if (animator.equals(tpaVar.u1)) {
+                    tpaVar.u1 = null;
+                    return;
+                }
+                return;
         }
-        if (!this.c || this.g) {
-            z2 = false;
-        }
-        if (z) {
-            if (z2) {
-                z40Var.a = 0;
-                return 2;
-            }
-        } else if (!z2) {
-            z40Var.a = 99;
-            return 2;
-        }
-        z40Var.a = 50;
-        return 2;
     }
 
     @Override
-    public final yz5 e() {
-        return mp9.h;
-    }
-
-    @Override
-    public final void start() {
-        int i;
-        long j = this.a;
-        fpa fpaVar = this.h;
-        fpaVar.f(j);
-        boolean z = this.c;
-        boolean z2 = this.b;
-        if (z2 && z) {
-            i = 2;
-        } else {
-            i = 1;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        tpa tpaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = tpaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        tpaVar.J1[0].setVisibility(4);
+                    }
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                FrameLayout frameLayout = tpaVar.m1;
+                if (animator.equals(tpaVar.u1)) {
+                    if (!z) {
+                        tpaVar.i1.setVisibility(4);
+                        FrameLayout frameLayout2 = tpaVar.T1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        tpaVar.l1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
+                    }
+                    tpaVar.u1 = null;
+                    return;
+                }
+                return;
         }
-        fpaVar.c(i);
-        if (z2) {
-            fpaVar.g(2, this.d);
-        }
-        if (z) {
-            fpaVar.g(2, fpa.B);
-        }
-        a();
-    }
-
-    @Override
-    public final void release() {
     }
 }

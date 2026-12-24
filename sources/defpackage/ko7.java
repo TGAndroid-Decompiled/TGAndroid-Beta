@@ -1,70 +1,34 @@
 package defpackage;
+public enum ko7 {
+    TERMINATOR(new int[]{0, 0, 0}, 0),
+    NUMERIC(new int[]{10, 12, 14}, 1),
+    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
+    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
+    BYTE(new int[]{8, 16, 16}, 4),
+    ECI(new int[]{0, 0, 0}, 7),
+    KANJI(new int[]{8, 10, 12}, 8),
+    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
+    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
+    HANZI(new int[]{8, 10, 12}, 13);
+    
+    public final int[] a;
+    public final byte b;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-public final class ko7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
-
-    public ko7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    ko7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) ep7.s1(k5Var.a).W.f(j);
-        if (dialog == null) {
-            return false;
+    public final int a(nrc nrcVar) {
+        char c;
+        byte b = nrcVar.a;
+        if (b <= 9) {
+            c = 0;
+        } else if (b <= 26) {
+            c = 1;
+        } else {
+            c = 2;
         }
-        return b(k5Var, j, dialog, false);
-    }
-
-    public final boolean b(defpackage.k5 r10, long r11, org.telegram.tgnet.TLRPC.Dialog r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ko7.b(k5, long, org.telegram.tgnet.TLRPC$Dialog, boolean):boolean");
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = ep7.z5;
-        if ((i & 512) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.a == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (c()) {
-            int i = this.g;
-            int i2 = ep7.z5;
-            if ((i & 1024) > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+        return this.a[c];
     }
 }

@@ -1,21 +1,43 @@
 package defpackage;
-public final class tm2 {
-    public static final tm2 a;
-    public static final tm2[] b;
-    tm2 EF0;
 
-    static {
-        Enum r0 = new Enum("UNKNOWN", 0);
-        ?? r1 = new Enum("ANDROID_FIREBASE", 1);
-        a = r1;
-        b = new tm2[]{r0, r1};
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class tm2 extends CharacterStyle {
+    public final String a;
+    public final String b;
+    public final float c;
+    public final boolean d;
+
+    public tm2(String str, String str2, boolean z) {
+        int length;
+        int i;
+        this.d = z;
+        this.a = str;
+        this.b = str2;
+        if (str2 == null) {
+            length = 0;
+        } else {
+            length = str2.length();
+        }
+        mx8 mx8Var = wm2.a;
+        if (length > 120) {
+            i = 5;
+        } else if (length > 50) {
+            i = 3;
+        } else {
+            i = 2;
+        }
+        this.c = i;
     }
 
-    public static tm2 valueOf(String str) {
-        return (tm2) Enum.valueOf(tm2.class, str);
-    }
-
-    public static tm2[] values() {
-        return (tm2[]) b.clone();
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        if (this.d) {
+            textPaint.setTextSize(bm.M(hqa.T0 - this.c));
+        }
+        textPaint.setColor(p0c.v0(null, p0c.Pc, false));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 }

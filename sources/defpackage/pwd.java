@@ -1,37 +1,31 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class pwd extends oa5 {
+import android.util.Log;
+public final class pwd implements Runnable {
+    public final byte a;
+    public final dxd b;
+
+    public pwd(dxd dxdVar, byte b) {
+        this.a = b;
+        this.b = dxdVar;
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void run() {
+        byte b = this.a;
+        dxd dxdVar = this.b;
+        switch (b) {
+            case 0:
+                ql6 ql6Var = dxd.i;
+                Log.i(ql6Var.a, ql6Var.d("transfer with type = %d has timed out", Integer.valueOf(dxdVar.e)));
+                dxdVar.b(101);
+                return;
+            default:
+                oq9 oq9Var = new oq9(dxdVar, (byte) 21);
+                fla flaVar = dxdVar.f;
+                raf.h(flaVar);
+                flaVar.a(oq9Var);
+                return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof rvd) {
-            return (rvd) queryLocalInterface;
-        }
-        return new rvd(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

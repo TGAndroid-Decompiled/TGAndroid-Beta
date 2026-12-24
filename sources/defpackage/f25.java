@@ -1,84 +1,63 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.RandomAccess;
-public final class f25 extends AbstractList implements List, RandomAccess {
-    public final Object[] a;
-    public final q15[] b;
-    public final br4 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class f25 extends oya {
+    public final k25 U;
 
-    public f25(List list, q15[] q15VarArr, br4 br4Var) {
-        this.a = list.toArray();
-        this.b = q15VarArr;
-        this.c = br4Var;
+    public f25(k25 k25Var, Context context) {
+        super(context, null);
+        this.U = k25Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
+    public final boolean H() {
         return false;
     }
 
     @Override
-    public final Object get(int i) {
-        Object[] objArr = this.a;
-        if (i < objArr.length) {
-            return objArr[i];
-        }
-        return this.c.A(this.b[i - objArr.length]);
+    public final boolean I() {
+        return false;
     }
 
     @Override
-    public final int indexOf(Object obj) {
-        int binarySearch;
-        int i = 0;
-        while (true) {
-            Object[] objArr = this.a;
-            if (i < objArr.length) {
-                if (objArr[i] == obj) {
-                    return i;
-                }
-                i++;
-            } else if (obj instanceof p07) {
-                q15 C = this.c.C((p07) obj);
-                q15[] q15VarArr = this.b;
-                if (C != null && (binarySearch = Arrays.binarySearch(q15VarArr, C, q15.k)) >= 0 && q15VarArr[binarySearch] == C) {
-                    return objArr.length + binarySearch;
-                }
-                if (C != null) {
-                    for (int i2 = 0; i2 < q15VarArr.length; i2++) {
-                        if (q15VarArr[i2].a == C.a) {
-                            return objArr.length + i2;
-                        }
-                    }
-                    return -1;
-                }
-                return -1;
-            } else {
-                return -1;
+    public final void N(Drawable drawable) {
+        k25 k25Var = this.U;
+        k25Var.j1.a = k25Var.i1.c(drawable);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            k25 k25Var = this.U;
+            p55 p55Var = k25Var.j1.a;
+            if (p55Var instanceof t55) {
+                t55 t55Var = (t55) p55Var;
+                int width = getWidth();
+                int height = getHeight();
+                t55Var.h = width;
+                t55Var.n = height;
             }
+            k25Var.j1.f(0.0f, 0.0f, getWidth(), getHeight(), canvas);
+            return false;
         }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
+    public final Drawable getNewDrawable() {
+        Drawable drawable = this.U.t1;
+        if (drawable != null) {
+            return drawable;
+        }
+        return super.getNewDrawable();
     }
 
     @Override
-    public final int size() {
-        return this.a.length + this.b.length;
-    }
-
-    @Override
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
-        sb.append(this.a.length);
-        sb.append(" + ");
-        return cyb.h(sb, this.b.length, "]");
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.U.z0();
     }
 }

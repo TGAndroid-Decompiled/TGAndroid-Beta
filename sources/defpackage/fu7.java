@@ -1,165 +1,91 @@
 package defpackage;
 
-import java.util.ArrayDeque;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
-public final class fu7 implements pe4 {
-    public boolean A;
-    public boolean B;
-    public int C;
-    public int D;
-    public long E;
-    public re4 F;
-    public eu7[] G;
-    public long[][] H;
-    public int I;
-    public final wwb a;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class fu7 extends kn8 {
+    public ImageReceiver a;
     public final int b;
-    public final boolean c;
-    public final jd8 d;
-    public final jd8 e;
-    public final jd8 f;
-    public final jd8 g;
-    public final ArrayDeque h;
-    public final zfa i;
-    public final ArrayList j;
-    public final ArrayList k;
-    public final ArrayList l;
-    public hp9 m;
-    public byte n;
-    public int o;
-    public long p;
-    public int q;
-    public jd8 r;
-    public int s;
-    public int t;
-    public int u;
-    public int v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public long z;
+    public final fc7 c;
+    public final su7 d;
 
-    public fu7(wwb wwbVar, int i) {
-        boolean z;
-        byte b;
-        this.a = wwbVar;
+    public fu7(su7 su7Var, int i, fc7 fc7Var) {
+        this.d = su7Var;
         this.b = i;
-        if ((i & 256) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-        xu4 xu4Var = uz5.b;
-        this.m = hp9.e;
-        if ((i & 4) != 0) {
-            b = 3;
-        } else {
-            b = 0;
-        }
-        this.n = b;
-        this.i = new zfa();
-        this.j = new ArrayList();
-        this.g = new jd8(16);
-        this.h = new ArrayDeque();
-        this.d = new jd8(h1e.c);
-        this.e = new jd8(6);
-        this.f = new jd8();
-        this.s = -1;
-        this.F = re4.v;
-        this.G = new eu7[0];
-        this.k = new ArrayList();
-        this.l = new ArrayList();
+        this.c = fc7Var;
     }
 
     @Override
-    public final int b(defpackage.qe4 r44, defpackage.w31 r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fu7.b(qe4, w31):int");
+    public final void C() {
+        ImageReceiver imageReceiver = this.a;
+        if (imageReceiver != null) {
+            imageReceiver.t0(true, true);
+        }
+        this.a = null;
     }
 
     @Override
-    public final boolean c(qe4 qe4Var) {
-        hp9 hp9Var;
-        j5b a = h3e.a(qe4Var, false);
-        if (a != null) {
-            hp9Var = uz5.u(a);
-        } else {
-            xu4 xu4Var = uz5.b;
-            hp9Var = hp9.e;
-        }
-        this.m = hp9Var;
-        if (a != null) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        eu7[] eu7VarArr;
-        this.h.clear();
-        this.q = 0;
-        this.s = -1;
-        this.t = 0;
-        this.u = 0;
-        this.v = 0;
-        this.w = false;
-        this.B = false;
-        this.C = 0;
-        this.D = 0;
-        this.k.clear();
-        this.l.clear();
-        if (j == 0) {
-            if (this.n != 3) {
-                this.n = (byte) 0;
-                this.q = 0;
-                return;
-            }
-            zfa zfaVar = this.i;
-            zfaVar.a.clear();
-            zfaVar.b = (byte) 0;
-            this.j.clear();
-            return;
-        }
-        for (eu7 eu7Var : this.G) {
-            skc skcVar = eu7Var.b;
-            int a = skcVar.a(j2);
-            if (a == -1) {
-                a = skcVar.b(j2);
-            }
-            eu7Var.g = a;
-            hpc hpcVar = eu7Var.d;
-            if (hpcVar != null) {
-                hpcVar.b = false;
-                hpcVar.c = 0;
+    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        mf0 mf0Var;
+        if (fc7Var != null) {
+            su7 su7Var = this.d;
+            ou7[] ou7VarArr = su7Var.b;
+            int length = ou7VarArr.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    break;
+                }
+                nu7 nu7Var = ou7VarArr[i2].h;
+                if (nu7Var != null && nu7Var.H) {
+                    for (int i3 = 0; i3 < nu7Var.getChildCount(); i3++) {
+                        View childAt = nu7Var.getChildAt(i3);
+                        if (childAt instanceof cd4) {
+                            cd4 cd4Var = (cd4) childAt;
+                            ArrayList<fc7> media = cd4Var.getMedia();
+                            for (int i4 = 0; i4 < media.size(); i4++) {
+                                fc7 fc7Var2 = media.get(i4);
+                                if (fc7Var2.i1() == fc7Var.i1() && fc7.E0(fc7Var2.k) == fc7.E0(fc7Var.k)) {
+                                    ArrayList arrayList = cd4Var.N;
+                                    if (i4 >= 0 && i4 < arrayList.size()) {
+                                        mf0Var = (mf0) arrayList.get(i4);
+                                    } else {
+                                        mf0Var = null;
+                                    }
+                                    if (mf0Var != null && mf0Var.isAttachedToWindow() && mf0Var.getAlpha() > 0.0f) {
+                                        int[] iArr = new int[2];
+                                        mf0Var.getLocationInWindow(iArr);
+                                        rn8 rn8Var = new rn8();
+                                        rn8Var.b = iArr[0];
+                                        rn8Var.c = iArr[1];
+                                        rn8Var.d = nu7Var;
+                                        nu7Var.getLocationInWindow(iArr);
+                                        rn8Var.n = -iArr[1];
+                                        ImageReceiver imageReceiver = mf0Var.getImageReceiver();
+                                        rn8Var.a = imageReceiver;
+                                        rn8Var.e = imageReceiver.o();
+                                        rn8Var.h = rn8Var.a.y();
+                                        rn8Var.f = fc7.E0(fc7Var.k);
+                                        rn8Var.j = su7Var.K0();
+                                        this.a = rn8Var.a;
+                                        return rn8Var;
+                                    }
+                                }
+                            }
+                            continue;
+                        }
+                    }
+                    continue;
+                }
+                i2++;
             }
         }
+        return null;
     }
 
     @Override
-    public final List e() {
-        return this.m;
-    }
-
-    @Override
-    public final void f(re4 re4Var) {
-        if ((this.b & 16) == 0) {
-            re4Var = new pp4(re4Var, this.a);
-        }
-        this.F = re4Var;
-    }
-
-    public final void g(long r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fu7.g(long):void");
-    }
-
-    @Override
-    public final pe4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+    public final void Y(zv1 zv1Var) {
+        this.d.D1(zv1Var, this.b, this.c);
     }
 }

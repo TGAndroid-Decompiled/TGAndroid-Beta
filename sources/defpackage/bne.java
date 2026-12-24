@@ -1,23 +1,17 @@
 package defpackage;
+public final class bne implements m08 {
+    public static final bne a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class bne extends c4 {
-    public static final Parcelable.Creator<bne> CREATOR = new rfe((byte) 28);
-    public final int a;
-    public final String b;
-
-    public bne(int i, String str) {
-        this.a = i;
-        this.b = str;
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

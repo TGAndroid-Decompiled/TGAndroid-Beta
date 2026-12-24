@@ -1,13 +1,10 @@
 package defpackage;
-
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
 public final class p3a {
-    public final ByteBuffer a;
-    public final MediaCodec.BufferInfo b;
+    public final is4 a;
+    public final pu3 b;
 
-    public p3a(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = byteBuffer;
-        this.b = bufferInfo;
+    public p3a(is4 is4Var, pu3 pu3Var) {
+        this.a = is4Var;
+        this.b = pu3Var;
     }
 }

@@ -1,184 +1,106 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public final class js7 extends qi0 implements Handler.Callback {
-    public final jsf N;
-    public final pc4 O;
-    public final Handler P;
-    public final gs7 Q;
-    public clf R;
-    public boolean S;
-    public boolean T;
-    public long U;
-    public es7 V;
-    public long W;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class js7 extends FrameLayout {
+    public final gn a;
+    public final Paint b;
+    private final Path c;
+    public float d;
+    public final ls7 e;
 
-    public js7(pc4 pc4Var, Looper looper) {
-        super(5);
-        Handler handler;
-        jsf jsfVar = jsf.d;
-        this.O = pc4Var;
-        if (looper == null) {
-            handler = null;
+    public js7(ls7 ls7Var, Context context) {
+        super(context);
+        this.e = ls7Var;
+        this.a = new gn(250L, this, a73.h);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(p0c.u0(p0c.b5, ls7Var.H0));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int u0;
+        float f;
+        ls7 ls7Var = this.e;
+        Integer num = ls7Var.l1;
+        if (num != null) {
+            u0 = num.intValue();
         } else {
-            String str = ovc.a;
-            handler = new Handler(looper, this);
+            u0 = p0c.u0(p0c.b5, ls7Var.H0);
         }
-        this.P = handler;
-        this.N = jsfVar;
-        this.Q = new gs7();
-        this.W = -9223372036854775807L;
-    }
-
-    @Override
-    public final void B(long r12, long r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.js7.B(long, long):void");
-    }
-
-    @Override
-    public final int G(ew4 ew4Var) {
-        int i;
-        if (this.N.s(ew4Var)) {
-            if (ew4Var.X == 0) {
-                i = 4;
-            } else {
-                i = 2;
-            }
-            return le9.c(i, 0, 0, 0);
-        }
-        return le9.c(0, 0, 0, 0);
-    }
-
-    public final void K(es7 es7Var, ArrayList arrayList) {
-        int i = 0;
-        while (true) {
-            cs7[] cs7VarArr = es7Var.a;
-            if (i < cs7VarArr.length) {
-                ew4 a = cs7VarArr[i].a();
-                if (a != null) {
-                    jsf jsfVar = this.N;
-                    if (jsfVar.s(a)) {
-                        clf x1 = jsfVar.x1(a);
-                        byte[] c = cs7VarArr[i].c();
-                        c.getClass();
-                        gs7 gs7Var = this.Q;
-                        gs7Var.clear();
-                        gs7Var.c(c.length);
-                        ByteBuffer byteBuffer = gs7Var.c;
-                        String str = ovc.a;
-                        byteBuffer.put(c);
-                        gs7Var.e();
-                        es7 a2 = x1.a(gs7Var);
-                        if (a2 != null) {
-                            K(a2, arrayList);
-                        }
-                        i++;
-                    }
+        Paint paint = this.b;
+        paint.setColor(u0);
+        View[] viewPages = ls7Var.h1.getViewPages();
+        float f2 = 0.0f;
+        this.d = 0.0f;
+        for (View view : viewPages) {
+            if (view != null) {
+                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
+                float f3 = this.d;
+                if (view instanceof ks7) {
+                    ks7 ks7Var = (ks7) view;
+                    f = Math.max(0.0f, ks7Var.getHeight() - ks7Var.a.getMeasuredHeight());
+                } else {
+                    f = 0.0f;
                 }
-                arrayList.add(cs7VarArr[i]);
-                i++;
-            } else {
-                return;
+                this.d = (f * i) + f3;
+                view.getVisibility();
             }
         }
-    }
-
-    public final long L(long j) {
-        boolean z;
-        boolean z2 = false;
-        if (j != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
+        if (this.d <= bm.m) {
+            f2 = 1.0f;
         }
-        nif.q(z);
-        if (this.W != -9223372036854775807L) {
-            z2 = true;
+        float f4 = this.a.f(false, f2);
+        float max = Math.max(bm.m, this.d) - (bm.m * f4);
+        this.d = max;
+        RectF rectF = bm.P;
+        rectF.set(ls7Var.s0, max, getWidth() - ls7Var.s0, bm.M(8.0f) + getHeight());
+        float Y1 = bm.Y1(f4, bm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, Y1, Y1, paint);
+        if (ls7Var.E != null) {
+            ls7Var.E.setTranslationY(Math.max((ls7Var.b.getY() + this.d) + ls7Var.r0, ls7Var.E.getHeight() + (bm.M(56.0f) + bm.m)) - ls7Var.E.getBottom());
         }
-        nif.q(z2);
-        return j - this.W;
-    }
-
-    public final void M(es7 es7Var) {
-        pc4 pc4Var = this.O;
-        vc4 vc4Var = pc4Var.a;
-        o57 o57Var = vc4Var.o0;
-        bk6 bk6Var = vc4Var.m;
-        m57 a = o57Var.a();
-        int i = 0;
-        while (true) {
-            cs7[] cs7VarArr = es7Var.a;
-            if (i >= cs7VarArr.length) {
-                break;
-            }
-            cs7VarArr[i].b(a);
-            i++;
-        }
-        vc4Var.o0 = new o57(a);
-        o57 S0 = vc4Var.S0();
-        if (!S0.equals(vc4Var.Q)) {
-            vc4Var.Q = S0;
-            bk6Var.c(14, new b04(pc4Var, (byte) 11));
-        }
-        bk6Var.c(28, new b04(es7Var, (byte) 12));
-        bk6Var.b();
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        if (message.what == 1) {
-            M((es7) message.obj);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.d) {
+            this.e.dismiss();
             return true;
         }
-        wzb.a();
-        return false;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final String i() {
-        return "MetadataRenderer";
-    }
-
-    @Override
-    public final boolean l() {
-        return this.T;
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final void o() {
-        this.V = null;
-        this.R = null;
-        this.W = -9223372036854775807L;
-    }
-
-    @Override
-    public final void s(long j, boolean z, boolean z2) {
-        this.V = null;
-        this.S = false;
-        this.T = false;
-    }
-
-    @Override
-    public final void y(ew4[] ew4VarArr, long j, long j2, sb7 sb7Var) {
-        this.R = this.N.x1(ew4VarArr[0]);
-        es7 es7Var = this.V;
-        if (es7Var != null) {
-            long j3 = es7Var.b;
-            long j4 = (this.W + j3) - j2;
-            if (j3 != j4) {
-                es7Var = new es7(j4, es7Var.a);
-            }
-            this.V = es7Var;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        ls7 ls7Var = this.e;
+        FrameLayout frameLayout = ls7Var.k1;
+        if (frameLayout != null) {
+            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0);
+            i3 = ls7Var.k1.getMeasuredHeight();
+        } else {
+            i3 = 0;
         }
-        this.W = j2;
+        ls7Var.h1.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), 1073741824));
+        setMeasuredDimension(size, size2);
     }
 }

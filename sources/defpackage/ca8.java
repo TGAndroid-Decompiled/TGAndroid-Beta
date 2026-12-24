@@ -1,64 +1,78 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-public final class ca8 {
-    public final long a;
-    public final float b;
-    public final float c;
-    public final bi9 d;
-    public final Paint e;
-    public final ImageReceiver f;
-    public final y2c g;
-    public boolean h;
-    public final hn i;
-    public final hn j;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ca8 implements vd, x03 {
+    public final byte a;
+    public final jb8 b;
 
-    public ca8(da8 da8Var, View view, int i, long j, int i2, boolean z) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.a = j;
-        dpd dpdVar = Utilities.c;
-        this.b = Utilities.l(dpdVar.nextFloat());
-        this.c = Utilities.l(dpdVar.nextFloat());
-        if (z) {
-            int[] iArr = da8Var.f;
-            bi9 bi9Var = new bi9(iArr[dpdVar.nextInt(iArr.length)], cm.M(70.0f), cm.M(70.0f));
-            this.d = bi9Var;
-            bi9Var.N(view);
-            bi9Var.F(true);
-            bi9Var.G(0);
-            bi9Var.start();
+    public ca8(jb8 jb8Var, byte b) {
+        this.a = b;
+        this.b = jb8Var;
+    }
+
+    @Override
+    public final void t(u03 u03Var) {
+        String str;
+        byte b = this.a;
+        jb8 jb8Var = this.b;
+        switch (b) {
+            case 2:
+                jb8Var.Z[5].setText(u03Var.a);
+                jb8Var.s = u03Var.d;
+                return;
+            default:
+                jb8Var.Z[0].setText(u03Var.a);
+                if (jb8Var.V0.indexOf(u03Var.a) != -1) {
+                    jb8Var.a1 = true;
+                    String str2 = (String) jb8Var.W0.get(u03Var.a);
+                    jb8Var.Z[1].setText(str2);
+                    String str3 = (String) jb8Var.Y0.get(str2);
+                    EditTextBoldCursor editTextBoldCursor = jb8Var.Z[2];
+                    if (str3 != null) {
+                        str = str3.replace('X', (char) 8211);
+                    } else {
+                        str = null;
+                    }
+                    editTextBoldCursor.setHintText(str);
+                    jb8Var.a1 = false;
+                }
+                bm.h3(new z98(jb8Var, (byte) 3), 300L);
+                jb8Var.Z[2].requestFocus();
+                EditTextBoldCursor editTextBoldCursor2 = jb8Var.Z[2];
+                editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
+                return;
         }
-        TLObject b2 = ep7.s1(i).b2(j);
-        ld0 ld0Var = new ld0((f6c) null);
-        ld0Var.k(b2);
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.f = imageReceiver;
-        imageReceiver.h0(cm.M(2.0f), cm.M(2.0f), cm.M(14.0f), cm.M(14.0f));
-        imageReceiver.p0(cm.M(7.0f));
-        imageReceiver.T(b2, ld0Var, null);
-        view.addOnAttachStateChangeListener(new jd(this, (byte) 12));
-        if (view.isAttachedToWindow()) {
-            imageReceiver.H();
+    }
+
+    @Override
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        jb8 jb8Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    jb8Var.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            case 1:
+                jb8Var.finishFragment();
+                return;
+            case 2:
+            case 3:
+            default:
+                jb8Var.r1();
+                return;
+            case 4:
+                jb8Var.s1();
+                return;
         }
-        paint.setColor(-1135603);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
-        mq2 mq2Var = new mq2(2131232786, 0);
-        mq2Var.K = 0.875f;
-        spannableStringBuilder.setSpan(mq2Var, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) on6.E(i2, ','));
-        this.g = new y2c(spannableStringBuilder, 10.0f, cm.q1("fonts/num.otf"));
-        hn hnVar = new hn(2000L, view, new LinearInterpolator());
-        this.i = hnVar;
-        hnVar.e(true, 0.0f);
-        hnVar.e(false, 1.0f);
-        this.j = new hn(view, 350L, 240L, i83.h);
     }
 }

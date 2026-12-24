@@ -1,30 +1,58 @@
 package defpackage;
-public final class dwb extends fwb {
-    public final fwb c;
-    public final fwb d;
-    public final double[] e;
-    public final fwb[] f;
 
-    public dwb(fwb fwbVar, fwb fwbVar2, double[] dArr, fwb[] fwbVarArr) {
-        this.c = fwbVar;
-        this.d = fwbVar2;
-        this.e = dArr;
-        this.f = fwbVarArr;
+import android.graphics.Canvas;
+public final class dwb extends yd2 {
+    @Override
+    public final void K3(fc7 fc7Var, ac7 ac7Var, boolean z, boolean z2, boolean z3) {
+        hqa.y();
+        try {
+            super.K3(fc7Var, ac7Var, z, z2, z3);
+        } finally {
+            hqa.x();
+        }
     }
 
     @Override
-    public final Object c(l55 l55Var) {
-        float f = fwb.f(this.c.c(l55Var), 0.0f);
-        fwb fwbVar = this.d;
-        int i = 0;
-        while (true) {
-            double[] dArr = this.e;
-            if (i >= dArr.length || f < dArr[i]) {
-                break;
-            }
-            fwbVar = this.f[i];
-            i++;
+    public final void draw(Canvas canvas) {
+        hqa.y();
+        try {
+            super.draw(canvas);
+        } finally {
+            hqa.x();
         }
-        return fwbVar.c(l55Var);
+    }
+
+    @Override
+    public final int getParentWidth() {
+        return vu8.E(128.0f, bm.q.x, 2);
+    }
+
+    @Override
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        hqa.y();
+        try {
+            super.onLayout(z, i, i2, i3, i4);
+        } finally {
+            hqa.x();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        hqa.y();
+        try {
+            super.onMeasure(i, i2);
+        } finally {
+            hqa.x();
+        }
+    }
+
+    @Override
+    public final void s4() {
     }
 }

@@ -1,35 +1,34 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class jy5 implements Runnable {
-    public final byte a;
-    public final ky5 b;
-    public final long c;
-    public final long d;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jy5 implements Parcelable {
+    public static final Parcelable.Creator<jy5> CREATOR = new m41((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    public jy5(ky5 ky5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = ky5Var;
-        this.c = j;
-        this.d = j2;
+    public jy5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ky5 ky5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = ky5Var.h.u;
-                String str = ky5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                cm.f3(new jy5(ky5Var, j, j2, (byte) 1));
-                return;
-            default:
-                dy5 dy5Var = this.b.a;
-                v18.f(dy5Var.o).k(144, dy5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
-                return;
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

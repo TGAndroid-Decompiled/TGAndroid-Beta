@@ -1,29 +1,18 @@
 package defpackage;
+public final class gma extends oz2 {
+    public Object a;
+    public final hma b;
+    public int c;
 
-import org.telegram.tgnet.TLRPC;
-public final class gma implements Runnable {
-    public final byte a;
-    public final noa b;
-    public final TLRPC.Updates c;
-
-    public gma(noa noaVar, TLRPC.Updates updates, byte b) {
-        this.a = b;
-        this.b = noaVar;
-        this.c = updates;
+    public gma(hma hmaVar, oz2 oz2Var) {
+        super(oz2Var);
+        this.b = hmaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Updates updates = this.c;
-        noa noaVar = this.b;
-        switch (b) {
-            case 0:
-                noaVar.getMessagesController().Z3(updates, false);
-                return;
-            default:
-                noaVar.getMessagesController().Z3(updates, false);
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.b(this);
     }
 }

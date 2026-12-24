@@ -1,20 +1,17 @@
 package defpackage;
+public final class u5e implements m08 {
+    public static final u5e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class u5e extends c4 {
-    public static final Parcelable.Creator<u5e> CREATOR = new pzd((byte) 27);
-    public final int a;
-
-    public u5e(int i) {
-        this.a = i;
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

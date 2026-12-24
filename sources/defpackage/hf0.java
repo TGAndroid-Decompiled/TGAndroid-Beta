@@ -1,97 +1,322 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class hf0 {
-    public static String[] a = {"Rosewood", "Carmine", "Fire Engine", "Seal Brown", "Chestnut", "Coral Red", "Strawberry", "Chocolate", "Mystic Pearl", "Burnt Sienna", "Tomato", "Cappuccino", "Copper", "Carrot Juice", "Persimmon", "Desert Sand", "Orange", "Caramel", "Old Gold", "Mustard", "Satin Gold", "Amber", "Pure Gold", "Light Olive", "Khaki Green", "Lemongrass", "Malachite", "Camo Green", "Pistachio", "Shamrock Green", "Dark Green", "Ranger Green", "Hunter Green", "Mint Green", "Emerald", "Pine Green", "Gunship Green", "Pacific Green", "Tactical Pine", "Jade Green", "Aquamarine", "Pacific Cyan", "Deep Cyan", "Turquoise", "Moonstone", "Sky Blue", "Azure Blue", "Gunmetal", "Celtic Blue", "Sapphire", "Silver Blue", "Indigo Dye", "French Blue", "Navy Blue", "Cobalt Blue", "Marine Blue", "Midnight Blue", "Neon Blue", "Cyberpunk", "Electric Indigo", "Lavender", "Grape", "French Violet", "English Violet", "Purple", "Electric Purple", "Dark Lilac", "Fandango", "Mexican Pink", "Burgundy", "Raspberry", "Black", "Onyx Black", "Rifle Green", "Battleship Grey", "Feldgrau", "Steel Grey", "Roman Silver", "Platinum", "Ivory White"};
-    public static int[] b = {-4752777, -2074806, -1024177, -10072763, -4296876, -2455189, -2257297, -6001064, -3110035, -2724036, -1672898, -5140354, -3111338, -2385817, -1595558, -5005438, -3040710, -3106510, -4879048, -2844659, -4220089, -2444475, -3364031, -4018332, -5394320, -5326758, -6966185, -9071539, -6836100, -7687837, -11443391, -10520503, -7360904, -8467582, -8862331, -9721476, -11171227, -9451629, -12287381, -11156324, -10440299, -10830170, -13519446, -10567496, -8474188, -10963768, -10636853, -11772573, -12207891, -10968120, -8346440, -11306607, -10708028, -9658659, -10450737, -11638628, -10720891, -9070855, -8024077, -5668621, -4748828, -6458175, -4038426, -5142853, -5346130, -3510074, -5145179, -1930570, -1874286, -6070682, -2065531, -13224136, -12170675, -10196644, -7566203, -7761272, -6839636, -6051659, -5067097, -4540751};
-    public static int[] c = {-8303534, -5752773, -3917495, -12110290, -6731720, -3906225, -4760992, -9157573, -5220496, -4895955, -2863553, -8625322, -6462159, -3707057, -3840161, -8490149, -4165817, -4754383, -7050971, -3901678, -7506119, -5144534, -6784206, -7831995, -9732780, -11168955, -12740779, -11242687, -10714804, -11168955, -13941457, -12824773, -11828645, -12214694, -12410511, -12682896, -12753321, -12870524, -13671575, -12871305, -12145740, -12741190, -15166055, -12742002, -10976368, -11301950, -12285013, -13681854, -13072679, -11306558, -10453871, -12491655, -13143142, -10719543, -11443528, -12891270, -13287337, -9936156, -7970861, -10788136, -7710020, -8827488, -7254311, -7906671, -8108156, -6921516, -7579782, -6006645, -3585668, -9617078, -4826752, -15855857, -14144466, -11840959, -9671578, -10589341, -10259844, -8617846, -7830402, -6185577};
-    public static int[] d = {-11199454, -11599616, -9895927, -16120315, -10480376, -7794176, -5698548, -12711422, -6617818, -9762558, -8385792, -1321784, -10475263, -7462656, -5435904, -11516887, -6473465, -8571392, -11586814, -8772352, -10667264, -8769280, -9421824, -10925052, -13021157, -12162553, -16487674, -15321343, -14137573, -15570176, -16775935, -15719927, -14923489, -16618718, -16751310, -16037837, -16308707, -16752311, -16767452, -16496335, -16556185, -16620403, -16756913, -15641780, -15317678, -16293733, -16625548, -16513014, -16761211, -15907402, -15386805, -16573655, -16303268, -15582814, -15522692, -16709599, -16578024, -14145348, -12379994, -13163861, -10809173, -12711317, -11927158, -11263393, -12121017, -10350668, -10147758, -7469746, -9108944, -13368569, -7797192, -9672600, -16777216, -15789557, -13948384, -14932449, -13417134, -12630704, -12765139, -10068142};
-    public static int[] e = {-1193267, -18515, -18522, -2835275, -80199, -9774, -11309, -1788244, -74272, -13136, -13123, -11914714, -730946, -10294, -6953, -858675, -7741, -9805, -8820, -8548, -72535, -4665, -6741, -660548, -2890053, -2559294, -4001858, -3151687, -2493751, -2753592, -4206167, -4733771, -2558498, -4325428, -4589095, -2558491, -4857644, -3735568, -4725037, -4260121, -3670530, -4788225, -3014659, -4327182, -2427395, -3282691, -4854529, -4799028, -4003841, -4071681, -3545868, -4006674, -4070407, -2891265, -4008971, -4469774, -4207392, -3154433, -2041345, -2565889, -1519105, -2048514, -1325057, -1652755, -799757, -1323265, -998174, -14357, -10522, -1590080, -10522, -7565423, -6381150, -3946563, -3158332, -2168351, -2104088, -2433054, -1447966, -658190};
-    public static final String[] f = {"Black", "Onyx Black", "Gunmetal", "Midnight Blue", "Steel Grey", "Roman Silver", "Raspberry", "Carmine", "Fire Engine", "Burnt Sienna", "Tomato", "Copper", "Persimmon", "Orange", "Caramel", "Mustard", "Old Gold", "Satin Gold", "Amber", "Pure Gold", "Lemongrass", "Malachite", "Shamrock Green", "Mint Green", "Emerald", "Pacific Green", "Jade Green", "Deep Cyan", "Celtic Blue", "Cobalt Blue", "Neon Blue", "Cyberpunk", "Electric Indigo", "Lavender", "Grape", "French Violet", "Purple", "Electric Purple", "Fandango", "Mexican Pink", "Burgundy", "Rosewood", "Chestnut", "Coral Red", "Strawberry", "Mystic Pearl", "Carrot Juice", "Light Olive", "Khaki Green", "Camo Green", "Pistachio", "Hunter Green", "Pine Green", "Gunship Green", "Tactical Pine", "Aquamarine", "Pacific Cyan", "Turquoise", "Moonstone", "Sky Blue", "Azure Blue", "Sapphire", "Silver Blue", "Indigo Dye", "French Blue", "Navy Blue", "English Violet", "Dark Lilac", "Seal Brown", "Chocolate", "Cappuccino", "Desert Sand", "Dark Green", "Ranger Green", "Marine Blue", "Ivory White", "Platinum", "Battleship Grey", "Rifle Green", "Feldgrau"};
-    public static int[] g;
-    public static int[] h;
+import org.telegram.messenger.Utilities;
+public final class hf0 extends GradientDrawable {
+    public final int[] a;
+    public final pt b;
+    public final pt c;
+    public final pt d;
+    public final ArrayList e;
+    public final Paint f;
+    public boolean g;
 
-    public static boolean a(ArrayList arrayList) {
-        if (arrayList != null && !arrayList.isEmpty()) {
-            int i = -1;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if ("Black".equals(((TLRPC.TL_shareThemeBackdropOption) arrayList.get(i2)).name)) {
-                    i = i2;
-                }
-            }
-            if (i >= 0) {
-                int size = arrayList.size();
-                a = new String[size];
-                b = new int[size];
-                c = new int[size];
-                d = new int[size];
-                e = new int[size];
-                h = new int[size];
-                for (int i3 = 0; i3 < size; i3++) {
-                    TLRPC.TL_shareThemeBackdropOption tL_shareThemeBackdropOption = (TLRPC.TL_shareThemeBackdropOption) arrayList.get(i3);
-                    a[i3] = tL_shareThemeBackdropOption.name;
-                    b[i3] = tL_shareThemeBackdropOption.center_color | (-16777216);
-                    c[i3] = tL_shareThemeBackdropOption.edge_color | (-16777216);
-                    d[i3] = tL_shareThemeBackdropOption.pattern_color | (-16777216);
-                    e[i3] = tL_shareThemeBackdropOption.text_color | (-16777216);
-                    h[i3] = tL_shareThemeBackdropOption.backdrop_id;
-                }
-                g = null;
-                int b2 = b("Neon Blue");
-                hg9.J9 = i;
-                hg9.K9 = b2;
-                hg9.I9 = null;
-                hg9.H9 = null;
-                hg9.G9 = null;
-                return true;
-            }
-        }
-        return false;
+    public hf0(GradientDrawable.Orientation orientation, int[] iArr) {
+        super(orientation, iArr);
+        this.b = new nxa(0);
+        this.c = new nxa(0);
+        this.d = new nxa(0);
+        this.e = new ArrayList();
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.g = false;
+        setDither(true);
+        this.a = iArr;
+        paint.setDither(true);
     }
 
-    public static int b(String str) {
-        int i = 0;
+    public static GradientDrawable.Orientation c(int i) {
+        if (i != 0) {
+            if (i != 90) {
+                if (i != 135) {
+                    if (i != 180) {
+                        if (i != 225) {
+                            if (i != 270) {
+                                if (i != 315) {
+                                    return GradientDrawable.Orientation.BL_TR;
+                                }
+                                return GradientDrawable.Orientation.BR_TL;
+                            }
+                            return GradientDrawable.Orientation.RIGHT_LEFT;
+                        }
+                        return GradientDrawable.Orientation.TR_BL;
+                    }
+                    return GradientDrawable.Orientation.TOP_BOTTOM;
+                }
+                return GradientDrawable.Orientation.TL_BR;
+            }
+            return GradientDrawable.Orientation.LEFT_RIGHT;
+        }
+        return GradientDrawable.Orientation.BOTTOM_TOP;
+    }
+
+    public static Rect d(GradientDrawable.Orientation orientation, int i, int i2) {
+        Rect rect = new Rect();
+        switch (ff0.a[orientation.ordinal()]) {
+            case 1:
+                int i3 = i / 2;
+                rect.left = i3;
+                rect.top = 0;
+                rect.right = i3;
+                rect.bottom = i2;
+                return rect;
+            case 2:
+                rect.left = i;
+                rect.top = 0;
+                rect.right = 0;
+                rect.bottom = i2;
+                return rect;
+            case 3:
+                rect.left = i;
+                int i4 = i2 / 2;
+                rect.top = i4;
+                rect.right = 0;
+                rect.bottom = i4;
+                return rect;
+            case 4:
+                rect.left = i;
+                rect.top = i2;
+                rect.right = 0;
+                rect.bottom = 0;
+                return rect;
+            case 5:
+                int i5 = i / 2;
+                rect.left = i5;
+                rect.top = i2;
+                rect.right = i5;
+                rect.bottom = 0;
+                return rect;
+            case 6:
+                rect.left = 0;
+                rect.top = i2;
+                rect.right = i;
+                rect.bottom = 0;
+                return rect;
+            case 7:
+                rect.left = 0;
+                int i6 = i2 / 2;
+                rect.top = i6;
+                rect.right = i;
+                rect.bottom = i6;
+                return rect;
+            default:
+                rect.left = 0;
+                rect.top = 0;
+                rect.right = i;
+                rect.bottom = i2;
+                return rect;
+        }
+    }
+
+    public final void a() {
+        if (!this.g) {
+            for (int size = this.e.size() - 1; size >= 0; size--) {
+                wr3 wr3Var = Utilities.e;
+                Runnable[] runnableArr = (Runnable[]) this.e.remove(size);
+                wr3Var.getClass();
+                for (Runnable runnable : runnableArr) {
+                    wr3Var.a(runnable);
+                }
+            }
+            for (int i = this.b.c - 1; i >= 0; i--) {
+                Bitmap bitmap = (Bitmap) this.b.g(i);
+                if (bitmap != null) {
+                    bitmap.recycle();
+                }
+            }
+            this.c.clear();
+            this.d.clear();
+            this.g = true;
+        }
+    }
+
+    public final gf0 b(Canvas canvas, final ViewGroup viewGroup) {
+        if (this.g) {
+            super.draw(canvas);
+            return null;
+        }
+        Rect bounds = getBounds();
+        int width = (int) (bounds.width() * 0.5f);
+        int height = (int) (bounds.height() * 0.5f);
+        pt ptVar = this.b;
+        int i = ptVar.c;
+        int i2 = 0;
         while (true) {
-            String[] strArr = a;
-            if (i < strArr.length) {
-                if (str.equals(strArr[i])) {
-                    return i;
+            pt ptVar2 = this.d;
+            if (i2 < i) {
+                iy5 iy5Var = (iy5) ptVar.f(i2);
+                if (iy5Var.a == width && iy5Var.b == height) {
+                    Bitmap bitmap = (Bitmap) ptVar.i(i2);
+                    if (bitmap != null) {
+                        canvas.drawBitmap(bitmap, (Rect) null, bounds, this.f);
+                    } else {
+                        super.draw(canvas);
+                    }
+                    return (gf0) ptVar2.get(viewGroup);
                 }
-                i++;
+                i2++;
             } else {
-                return -1;
+                gf0 gf0Var = (gf0) ptVar2.remove(viewGroup);
+                if (gf0Var != null) {
+                    gf0Var.dispose();
+                }
+                iy5 iy5Var2 = new iy5(width, height);
+                ptVar.put(iy5Var2, null);
+                this.c.put(iy5Var2, Boolean.TRUE);
+                final df0 g = g(new iy5[]{iy5Var2}, new ef0(this, viewGroup), 0L);
+                gf0 gf0Var2 = (gf0) ptVar2.put(viewGroup, new gf0() {
+                    @Override
+                    public final void dispose() {
+                        hf0.this.d.remove(viewGroup);
+                        g.dispose();
+                    }
+                });
+                super.draw(canvas);
+                return gf0Var2;
             }
         }
     }
 
-    public static int c(int i) {
-        if (h != null) {
-            return i;
+    @Override
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap;
+        Boolean bool;
+        if (this.g) {
+            super.draw(canvas);
+            return;
         }
-        int[] iArr = g;
-        if (iArr == null) {
-            int length = a.length;
-            int[] iArr2 = new int[length];
-            boolean[] zArr = new boolean[length];
-            int i2 = 0;
-            for (int i3 = 0; i3 < 80; i3++) {
-                int b2 = b(f[i3]);
-                if (b2 >= 0 && !zArr[b2]) {
-                    zArr[b2] = true;
-                    iArr2[i2] = b2;
-                    i2++;
+        Rect bounds = getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        pt ptVar = this.b;
+        int i = ptVar.c;
+        float f = Float.MAX_VALUE;
+        Bitmap bitmap2 = null;
+        for (int i2 = 0; i2 < i; i2++) {
+            iy5 iy5Var = (iy5) ptVar.f(i2);
+            float f2 = f;
+            float sqrt = (float) Math.sqrt(Math.pow(height - iy5Var.b, 2.0d) + Math.pow(width - iy5Var.a, 2.0d));
+            if (sqrt < f2 && (bitmap = (Bitmap) ptVar.i(i2)) != null && ((bool = (Boolean) this.c.get(iy5Var)) == null || !bool.booleanValue())) {
+                bitmap2 = bitmap;
+                f = sqrt;
+            } else {
+                f = f2;
+            }
+        }
+        if (bitmap2 != null) {
+            canvas.drawBitmap(bitmap2, (Rect) null, bounds, this.f);
+        } else {
+            super.draw(canvas);
+        }
+    }
+
+    public final void e(Runnable[] runnableArr, Bitmap bitmap, iy5 iy5Var, int i, z6e[] z6eVarArr) {
+        ArrayList arrayList = this.e;
+        if (!arrayList.contains(runnableArr)) {
+            if (bitmap != null) {
+                bitmap.recycle();
+                return;
+            }
+            return;
+        }
+        pt ptVar = this.b;
+        if (bitmap != null) {
+            ptVar.put(iy5Var, bitmap);
+        } else {
+            ptVar.remove(iy5Var);
+            this.c.remove(iy5Var);
+        }
+        runnableArr[i] = null;
+        boolean z = true;
+        if (runnableArr.length > 1) {
+            for (Runnable runnable : runnableArr) {
+                if (runnable != null) {
+                    break;
                 }
             }
-            for (int i4 = 0; i4 < length; i4++) {
-                if (!zArr[i4]) {
-                    iArr2[i2] = i4;
-                    i2++;
+        }
+        z = false;
+        if (!z) {
+            arrayList.remove(runnableArr);
+        }
+        z6e z6eVar = z6eVarArr[0];
+        if (z6eVar != null) {
+            z6eVar.b(iy5Var.a, iy5Var.b);
+            if (!z) {
+                z6eVarArr[0].a();
+                z6eVarArr[0] = null;
+            }
+        }
+    }
+
+    public final df0 f(mnd mndVar, z6e z6eVar, long j) {
+        iy5[] iy5VarArr = (iy5[]) mndVar.b;
+        if (!this.g) {
+            ArrayList arrayList = new ArrayList(iy5VarArr.length);
+            for (iy5 iy5Var : iy5VarArr) {
+                pt ptVar = this.b;
+                if (!ptVar.containsKey(iy5Var)) {
+                    ptVar.put(iy5Var, null);
+                    arrayList.add(iy5Var);
                 }
             }
-            g = iArr2;
-            iArr = iArr2;
+            if (!arrayList.isEmpty()) {
+                return g((iy5[]) arrayList.toArray(new iy5[0]), z6eVar, j);
+            }
         }
-        return iArr[i];
+        return null;
+    }
+
+    public final void finalize() {
+        try {
+            a();
+        } finally {
+            super.finalize();
+        }
+    }
+
+    public final df0 g(iy5[] iy5VarArr, z6e z6eVar, long j) {
+        hf0 hf0Var;
+        if (iy5VarArr.length == 0) {
+            return null;
+        }
+        z6e[] z6eVarArr = {z6eVar};
+        Runnable[] runnableArr = new Runnable[iy5VarArr.length];
+        this.e.add(runnableArr);
+        int i = 0;
+        while (i < iy5VarArr.length) {
+            iy5 iy5Var = iy5VarArr[i];
+            if (iy5Var.a != 0 && iy5Var.b != 0) {
+                wr3 wr3Var = Utilities.e;
+                hf0Var = this;
+                cf0 cf0Var = new cf0(hf0Var, iy5Var, runnableArr, i, z6eVarArr);
+                runnableArr[i] = cf0Var;
+                wr3Var.c(cf0Var, j);
+            } else {
+                hf0Var = this;
+            }
+            i++;
+            this = hf0Var;
+        }
+        return new df0(this, z6eVarArr, runnableArr, iy5VarArr);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        super.setAlpha(i);
+        this.f.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        super.setColorFilter(colorFilter);
+        this.f.setColorFilter(colorFilter);
     }
 }

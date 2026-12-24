@@ -1,52 +1,45 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class sx9 {
-    public final ky9 a;
+import java.io.File;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_uploadRingtone;
+public final class sx9 implements tw7 {
+    public final int a;
+    public final String b;
+    public boolean c;
 
-    public sx9(ky9 ky9Var) {
-        this.a = ky9Var;
+    public sx9(String str, int i) {
+        this.a = i;
+        this.b = str;
+        xw7.f(i).a(this, xw7.W1);
+        xw7.f(i).a(this, xw7.X1);
+        uf4.I(i).k0(false, 50331648, str, true);
     }
 
-    public final void a(mm0 mm0Var) {
-        mm0 mm0Var2;
-        ky9 ky9Var = this.a;
-        ArrayList arrayList = ky9Var.x3;
-        int indexOf = arrayList.indexOf(mm0Var);
-        if (indexOf >= 0 && ky9.A3(mm0Var)) {
-            int T3 = ky9Var.T3(indexOf);
-            if (T3 >= arrayList.size()) {
-                T3 = arrayList.size() - 1;
-            }
-            xw9 xw9Var = ky9Var.V3;
-            if (xw9Var != null) {
-                xw9Var.d();
-            }
-            while (T3 >= indexOf) {
-                arrayList.remove(T3);
-                T3--;
-            }
-            mm0 mm0Var3 = null;
-            if (indexOf > 0) {
-                mm0Var2 = (mm0) arrayList.get(indexOf - 1);
-            } else {
-                mm0Var2 = null;
-            }
-            if (mm0Var2 != null && !mm0Var2.i && !ky9.A3(mm0Var2) && !ky9.H3(mm0Var2.b)) {
-                mm0Var3 = mm0Var2;
-            }
-            if (arrayList.isEmpty()) {
-                mm0Var3 = new mm0(new TL_iv.pageBlockParagraph(), 0, 0);
-                arrayList.add(mm0Var3);
-            }
-            ky9Var.k3.O(false);
-            xw9 xw9Var2 = ky9Var.V3;
-            if (xw9Var2 != null) {
-                xw9Var2.h();
-            }
-            if (mm0Var3 != null) {
-                ky9Var.post(new ex9(ky9Var, mm0Var3, (byte) 23));
+    public final void a() {
+        int i = this.a;
+        xw7.f(i).n(this, xw7.W1);
+        xw7.f(i).n(this, xw7.X1);
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == xw7.W1) {
+            String str = (String) objArr[0];
+            if (!this.c && str.equals(this.b)) {
+                TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
+                TLMethod_account_uploadRingtone tLMethod_account_uploadRingtone = new TLMethod_account_uploadRingtone();
+                tLMethod_account_uploadRingtone.file = inputFile;
+                tLMethod_account_uploadRingtone.file_name = inputFile.name;
+                String F = uf4.F(new File(inputFile.name));
+                tLMethod_account_uploadRingtone.mime_type = F;
+                if ("ogg".equals(F)) {
+                    tLMethod_account_uploadRingtone.mime_type = "audio/ogg";
+                } else {
+                    tLMethod_account_uploadRingtone.mime_type = "audio/mpeg";
+                }
+                ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_account_uploadRingtone, new ef5(this, (byte) 28));
             }
         }
     }

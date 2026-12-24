@@ -1,160 +1,77 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class led extends FrameLayout {
-    public final ImageView a;
-    public final z9d b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public int h;
-    public float n;
-    public float r;
-    public boolean s;
-    public ValueAnimator w;
-    public j7b x;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class led {
+    public final ByteBuffer a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final String[] g;
 
-    public led(Context context) {
-        super(context);
-        this.e = 1.0f;
-        this.h = -1;
-        setClipChildren(false);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setImageResource(2131231970);
-        imageView.setScaleX(0.7407407f);
-        imageView.setScaleY(0.7407407f);
-        addView(imageView, zdf.c(-1.0f, -1));
-        z9d z9dVar = new z9d(this, context, new m6d(this, (byte) 13));
-        this.b = z9dVar;
-        addView(z9dVar, zdf.c(-1.0f, -1));
+    public led(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
+        this.a = byteBuffer;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = new String[iArr.length];
     }
 
-    public final void a(float f) {
-        if (this.x == null) {
-            j7b j7bVar = new j7b(new ns4(this.e));
-            this.x = j7bVar;
-            k7b k7bVar = new k7b(f);
-            k7bVar.a(0.55f);
-            k7bVar.b(280.0f);
-            j7bVar.m = k7bVar;
-            this.x.f(0.001f);
-            this.x.b(new z20(this, (byte) 19));
-        }
-        this.x.c(f);
+    public static IllegalArgumentException a() {
+        return new IllegalArgumentException("Display list");
     }
 
-    public final void b() {
-        this.h = -1;
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-        }
-        this.f = (float) Math.IEEEremainder((this.f + this.c) - c(), 6.283185307179586d);
-        this.s = true;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.w = ofFloat;
-        ofFloat.setDuration(350L);
-        this.w.setInterpolator(i83.h);
-        this.w.addUpdateListener(new to1(this, (float) Math.IEEEremainder(this.d, 6.283185307179586d), (byte) 10));
-        this.w.start();
-        a(1.0f);
-    }
-
-    public final float c() {
-        return ((float) (((SystemClock.uptimeMillis() / 1000.0d) * 0.5961171984672546d) % 6.283185307179586d)) + this.f;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.setPaused(false);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        this.b.setPaused(true);
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        j7b j7bVar = this.x;
-        if (j7bVar != null) {
-            j7bVar.d();
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        z9d z9dVar = this.b;
-        int i = 0;
-        if (z9dVar.n && z9dVar.getVisibility() == 0) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked != 0) {
-                if (actionMasked != 1) {
-                    if (actionMasked != 2) {
-                        if (actionMasked != 3) {
-                            if (actionMasked != 6) {
-                                if (this.h != -1) {
+    public static led b(byte[] bArr) {
+        boolean z;
+        if (bArr.length >= 24 && (bArr.length & 3) == 0) {
+            ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
+            if (order.getInt(0) == 1279547220 && order.getInt(4) == 1) {
+                int i = order.getInt(8);
+                int i2 = order.getInt(12);
+                long j = order.getInt(16) << 2;
+                if (i >= 0 && i <= 200000 && j >= 20 && 4 + j <= bArr.length) {
+                    int i3 = (int) j;
+                    int i4 = order.getInt(i3);
+                    int i5 = i3 + 4;
+                    if (i4 >= 0 && i4 <= i && i4 <= (bArr.length - i5) / 4) {
+                        int[] iArr = new int[i4];
+                        int i6 = i5;
+                        int[] iArr2 = new int[i4];
+                        for (int i7 = 0; i7 < i4; i7++) {
+                            int i8 = i6 + 4;
+                            if (i8 <= bArr.length) {
+                                int i9 = order.getInt(i6);
+                                if (i9 >= 0 && i9 <= (bArr.length - i6) - 4) {
+                                    iArr[i7] = i8;
+                                    iArr2[i7] = i9;
+                                    i6 += ((i9 + 3) & (-4)) + 4;
+                                } else {
+                                    throw a();
                                 }
-                            } else if (motionEvent.getPointerId(motionEvent.getActionIndex()) == this.h) {
-                                if (motionEvent.getActionIndex() == 0) {
-                                    i = 1;
-                                }
-                                this.h = motionEvent.getPointerId(i);
-                                this.n = motionEvent.getX(i);
-                                this.r = motionEvent.getY(i);
-                                return true;
+                            } else {
+                                throw a();
                             }
-                            return true;
                         }
-                    } else {
-                        int i2 = this.h;
-                        if (i2 != -1) {
-                            int findPointerIndex = motionEvent.findPointerIndex(i2);
-                            if (findPointerIndex < 0) {
-                                b();
-                                return true;
+                        if (i6 <= bArr.length) {
+                            if ((i2 & 1) != 0) {
+                                z = true;
+                            } else {
+                                z = false;
                             }
-                            float f = 0.013962634f / cm.p;
-                            this.c = nk4.z(motionEvent.getX(findPointerIndex), this.n, f, this.c);
-                            this.d = nk4.z(motionEvent.getY(findPointerIndex), this.r, f, this.d);
-                            this.n = motionEvent.getX(findPointerIndex);
-                            this.r = motionEvent.getY(findPointerIndex);
-                            return true;
+                            return new led(order, i, z, i3, iArr, iArr2);
                         }
+                        throw a();
                     }
+                    throw a();
                 }
-                if (this.h != -1) {
-                    b();
-                }
-                return true;
+                throw a();
             }
-            if (!this.s && this.e <= 1.001f) {
-                this.c = c();
-                this.d = 0.0f;
-            }
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
-            }
-            this.s = false;
-            this.h = motionEvent.getPointerId(0);
-            this.n = motionEvent.getX();
-            this.r = motionEvent.getY();
-            if (getParent() != null) {
-                getParent().requestDisallowInterceptTouchEvent(true);
-            }
-            a(3.0f);
-            return true;
+            throw a();
         }
-        return false;
+        throw a();
     }
 }

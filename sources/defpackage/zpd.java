@@ -1,30 +1,46 @@
 package defpackage;
+public final class zpd extends fqd {
+    public final transient int r;
+    public final transient int s;
+    public final fqd w;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public abstract class zpd extends Binder implements IInterface {
-    public zpd(String str) {
-        attachInterface(this, str);
-    }
-
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i > 16777215) {
-            if (super.onTransact(i, parcel, parcel2, i2)) {
-                return true;
-            }
-        } else {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        }
-        return a(i, parcel, parcel2, i2);
+    public zpd(fqd fqdVar, int i, int i2) {
+        super((byte) 3);
+        this.w = fqdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this;
+    public final Object get(int i) {
+        onf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final Object[] r() {
+        return this.w.r();
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final int t() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final fqd subList(int i, int i2) {
+        onf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

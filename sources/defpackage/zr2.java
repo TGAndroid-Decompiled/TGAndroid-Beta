@@ -1,22 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class zr2 extends yqc {
-    public static final int b = 0;
+import android.hardware.GeomagneticField;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.location.Location;
+public final class zr2 implements SensorEventListener {
+    public float E;
+    public boolean F;
+    public float G;
+    public boolean H;
+    public long I;
+    public final kj6 a;
+    public SensorManager b;
+    public Sensor c;
+    public Sensor d;
+    public Sensor e;
+    public boolean f;
+    public final float[] h = new float[9];
+    public final float[] n = new float[9];
+    public final float[] r = new float[4];
+    public final float[] s = new float[3];
+    public final float[] w = new float[3];
+    public boolean x;
+    public float y;
 
-    static {
-        yqc.h(new yqc());
+    public zr2(kj6 kj6Var) {
+        this.a = kj6Var;
+    }
+
+    public final void a(Location location) {
+        if (location == null) {
+            return;
+        }
+        try {
+            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 
     @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        long j = zqcVar.C;
-        ((as2) view).a((int) j, (int) (j >>> 32), zqcVar.k, zqcVar.m, zqcVar.o, zqcVar.r);
+    public final void onSensorChanged(android.hardware.SensorEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zr2.onSensorChanged(android.hardware.SensorEvent):void");
     }
 
     @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new as2(f6cVar, context, false);
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

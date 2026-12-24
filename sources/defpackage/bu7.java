@@ -1,45 +1,43 @@
 package defpackage;
+public final class bu7 implements Runnable {
+    public final byte a;
+    public final su7 b;
+    public final tu7 c;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class bu7 extends b66 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
-
-    public bu7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
+    public bu7(su7 su7Var, tu7 tu7Var, byte b) {
+        this.a = b;
+        this.b = su7Var;
+        this.c = tu7Var;
     }
 
     @Override
-    public final String toString() {
-        return b66.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
-    }
-
-    public final bu7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            bu7 bu7Var = (bu7) arrayList.get(i2);
-            if (bu7Var.b == i) {
-                return bu7Var;
-            }
+    public final void run() {
+        byte b = this.a;
+        tu7 tu7Var = this.c;
+        su7 su7Var = this.b;
+        switch (b) {
+            case 0:
+                su7Var.y0(tu7Var.g);
+                return;
+            case 1:
+                su7Var.y0(tu7Var.h);
+                return;
+            case 2:
+                su7Var.y0(tu7Var.d);
+                return;
+            default:
+                su7Var.getClass();
+                if (!tu7Var.j) {
+                    tu7Var.j = true;
+                    for (int i = 0; i < 2; i++) {
+                        nu7 nu7Var = su7Var.b[i].h;
+                        if (nu7Var != null) {
+                            nu7Var.g3.O(true);
+                        }
+                    }
+                    return;
+                }
+                return;
         }
-        return null;
-    }
-
-    public final cu7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            cu7 cu7Var = (cu7) arrayList.get(i2);
-            if (cu7Var.b == i) {
-                return cu7Var;
-            }
-        }
-        return null;
     }
 }

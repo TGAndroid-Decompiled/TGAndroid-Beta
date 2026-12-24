@@ -20,12 +20,12 @@ public final class oc {
     public float[] F;
     public int G;
     public long I;
-    public final gz1 a;
+    public final cy1 a;
     public boolean b;
     public boolean c;
     public boolean d;
-    public final hn e;
-    public final hn f;
+    public final gn e;
+    public final gn f;
     public long g;
     public LinearGradient r;
     public SweepGradient s;
@@ -59,19 +59,19 @@ public final class oc {
     public final float[] P = new float[5];
     public final ArrayList Q = new ArrayList();
 
-    public oc(gz1 gz1Var) {
-        this.a = gz1Var;
+    public oc(cy1 cy1Var) {
+        this.a = cy1Var;
         Random random = new Random(31249L);
         float[] fArr = {-1.0f, 1.0f, -0.6f, 0.7f, -0.85f};
         for (int i = 0; i < 5; i++) {
             this.L[i] = random.nextFloat() * 2.0f;
-            this.M[i] = wz8.e(random, 0.55f, 0.75f);
-            this.N[i] = fArr[i] * cm.M(random.nextInt(5) + 9);
-            this.O[i] = cm.M((random.nextFloat() * 1.4f) + 1.6f);
-            this.P[i] = cm.M(random.nextInt(6) + 6);
+            this.M[i] = vu8.f(random, 0.55f, 0.75f);
+            this.N[i] = fArr[i] * bm.M(random.nextInt(5) + 9);
+            this.O[i] = bm.M((random.nextFloat() * 1.4f) + 1.6f);
+            this.P[i] = bm.M(random.nextInt(6) + 6);
         }
-        this.e = new hn(gz1Var, 0L, 420L, i83.h);
-        this.f = new hn(gz1Var, 0L, 360L, i83.g);
+        this.e = new gn(cy1Var, 0L, 420L, a73.h);
+        this.f = new gn(cy1Var, 0L, 360L, a73.g);
         this.i.moveTo(0.0f, -1.0f);
         this.i.quadTo(0.2f, -0.2f, 1.0f, 0.0f);
         this.i.quadTo(0.2f, 0.2f, 0.0f, 1.0f);
@@ -100,8 +100,8 @@ public final class oc {
         SweepGradient sweepGradient = new SweepGradient(0.0f, 0.0f, new int[]{9497855, 9497855, -1935871745, -421988097, -1}, new float[]{0.0f, 0.55f, 0.8f, 0.95f, 1.0f});
         this.s = sweepGradient;
         this.k.setShader(sweepGradient);
-        int f2 = lq2.f(0.55f, i, -6297345) & 16777215;
-        this.n.setShader(new RadialGradient(0.0f, 0.0f, f + cm.M(4.0f), new int[]{f2, Integer.MIN_VALUE | f2, f2}, new float[]{(f - cm.M(1.0f)) / (cm.M(4.0f) + f), (cm.M(0.5f) + f) / (f + cm.M(4.0f)), 1.0f}, Shader.TileMode.CLAMP));
+        int f2 = fp2.f(0.55f, i, -6297345) & 16777215;
+        this.n.setShader(new RadialGradient(0.0f, 0.0f, f + bm.M(4.0f), new int[]{f2, Integer.MIN_VALUE | f2, f2}, new float[]{(f - bm.M(1.0f)) / (bm.M(4.0f) + f), (bm.M(0.5f) + f) / (f + bm.M(4.0f)), 1.0f}, Shader.TileMode.CLAMP));
     }
 
     public final void b(android.graphics.Canvas r56, android.graphics.RectF r57, int r58, int r59) {
@@ -112,8 +112,8 @@ public final class oc {
         float f;
         float f2;
         float f3;
-        float d = this.f.d(this.c);
-        if (d <= 0.003f) {
+        float e = this.f.e(this.c);
+        if (e <= 0.003f) {
             return;
         }
         float height = rectF.height() / 2.0f;
@@ -133,7 +133,7 @@ public final class oc {
         this.r.setLocalMatrix(matrix);
         float f7 = 255.0f;
         Paint paint = this.j;
-        paint.setAlpha((int) (d * 255.0f));
+        paint.setAlpha((int) (e * 255.0f));
         canvas.drawRect(f5, f5, height, height, paint);
         int i2 = 0;
         while (i2 < 5) {
@@ -141,17 +141,17 @@ public final class oc {
             int floor = (int) Math.floor(f8);
             float f9 = f8 - floor;
             float f10 = ((((104729 * i2) + (floor * 7919)) & 1023) / 1023.0f) - 0.5f;
-            float M = (cm.M(3.0f) * f10) + this.N[i2];
-            float y = y40.y(f9, height, 2.1f, 1.05f * f5);
+            float M = (bm.M(3.0f) * f10) + this.N[i2];
+            float y = o40.y(f9, height, 2.1f, 1.05f * f5);
             float f11 = (y * (-0.848f)) - (M * 0.53f);
             float f12 = (M * (-0.848f)) + (y * 0.53f);
-            float sin = ((float) Math.sin(f9 * 3.141592653589793d)) * d * 0.5f;
+            float sin = ((float) Math.sin(f9 * 3.141592653589793d)) * e * 0.5f;
             if (sin <= 0.01f) {
-                f = d;
+                f = e;
                 f2 = f6;
                 f3 = f7;
             } else {
-                float A = cyb.A(f10, 0.3f, f6, this.O[i2]);
+                float z = m0c.z(f10, 0.3f, f6, this.O[i2]);
                 float f13 = this.P[i2];
                 int i3 = 0;
                 while (i3 < 4) {
@@ -161,7 +161,7 @@ public final class oc {
                     float f16 = f6;
                     float f17 = f16 - f14;
                     float f18 = f7;
-                    float max = Math.max(cm.M(0.5f), A * 0.55f * f17);
+                    float max = Math.max(bm.M(0.5f), z * 0.55f * f17);
                     Paint paint2 = this.m;
                     paint2.setStrokeWidth(max);
                     paint2.setColor(Color.argb((int) (sin * f18 * 0.55f * f17 * f17), 255, 255, 255));
@@ -169,19 +169,19 @@ public final class oc {
                     float f20 = f13 * 0.53f;
                     float f21 = f12 - (f20 * f15);
                     canvas.drawLine(f11 - (f19 * f14), f12 - (f14 * f20), f11 - (f19 * f15), f21, paint2);
-                    A = A;
+                    z = z;
                     i3 = i4;
                     f11 = f11;
                     f12 = f12;
-                    d = d;
+                    e = e;
                     f6 = f16;
                     f7 = f18;
                 }
                 float f22 = f12;
-                f = d;
+                f = e;
                 f2 = f6;
                 f3 = f7;
-                float f23 = A;
+                float f23 = z;
                 Paint paint3 = this.h;
                 paint3.setColor(-1);
                 paint3.setAlpha((int) (sin * f3));
@@ -195,7 +195,7 @@ public final class oc {
             i2++;
             f6 = f2;
             f7 = f3;
-            d = f;
+            e = f;
         }
         canvas.restore();
     }

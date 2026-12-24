@@ -1,5 +1,17 @@
 package defpackage;
-public abstract class j4e {
-    public static final lf4 a = new lf4("is_user_verifying_platform_authenticator_available_for_credential", 1);
-    public static final lf4 b = new lf4("is_user_verifying_platform_authenticator_available", 1);
+public final class j4e implements m08 {
+    public static final j4e a = new Object();
+
+    static {
+        m0c.y(m0c.o(nrd.class, new gqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

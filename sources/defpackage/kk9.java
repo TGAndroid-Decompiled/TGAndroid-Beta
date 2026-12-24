@@ -1,15 +1,32 @@
 package defpackage;
-public final class kk9 extends zha {
-    public final mk9 e;
 
-    public kk9(mk9 mk9Var, jk9 jk9Var) {
-        super(jk9Var);
-        this.e = mk9Var;
+import j$.util.Objects;
+public final class kk9 extends lv5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public kk9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.e.n = null;
+    public final Object get(int i) {
+        uaf.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

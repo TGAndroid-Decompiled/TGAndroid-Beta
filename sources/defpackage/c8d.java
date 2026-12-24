@@ -1,82 +1,140 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class c8d extends FrameLayout {
-    public final e4d a;
-    public b8d b;
-    public int c;
-    public final TextView d;
-    public final TextView e;
-    public int f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+public final class c8d {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final long g;
+    public final d8d h;
 
-    public c8d(Activity activity, e4d e4dVar) {
-        super(activity);
-        this.a = e4dVar;
-        setWillNotDraw(true);
-        b8d b8dVar = new b8d(activity, e4dVar);
-        this.b = b8dVar;
-        addView(b8dVar, zdf.a(53.5f, 53.5f, 1));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setGravity(1);
-        textView.setTextSize(1, 11.0f);
-        textView.setTextColor(-1);
-        textView.setImportantForAccessibility(2);
-        addView(textView, zdf.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setGravity(1);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setTextColor(-1);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, zdf.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        textView.setVisibility(8);
-        textView2.setVisibility(8);
-    }
-
-    public final void a(int i) {
-        this.b.a = new bi9(2131623946, i, i, true, null);
-        this.b.b = new bi9(2131623946, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void b(int i, int i2, int i3, boolean z) {
-        b8d b8dVar = new b8d(getContext(), this.a);
-        if (i == 2131623963) {
-            bi9 bi9Var = new bi9(i, i2, i2, true, null);
-            b8dVar.c = bi9Var;
-            bi9Var.N(b8dVar);
+    public c8d(d8d d8dVar, c8d c8dVar, float f, boolean z) {
+        long uptimeMillis;
+        float f2;
+        float z2;
+        float f3;
+        this.h = d8dVar;
+        this.f = z;
+        this.b = f;
+        this.a = c8dVar != null ? c8dVar.a : f;
+        if (c8dVar != null && !z) {
+            uptimeMillis = c8dVar.g;
         } else {
-            b8dVar.a = new bi9(i, i2, i2, true, null);
-            bi9 bi9Var2 = new bi9(i, i2, i2, true, null);
-            b8dVar.b = bi9Var2;
-            bi9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+            uptimeMillis = SystemClock.uptimeMillis();
         }
-        b8dVar.a(i3, z, false);
-        b8dVar.setAlpha(0.0f);
-        b8dVar.setOnBtnClickedListener(this.b.y);
-        addView(b8dVar, zdf.a(53.5f, 53.5f, 1));
-        b8d b8dVar2 = this.b;
-        this.b = b8dVar;
-        b8dVar.animate().alpha(1.0f).setDuration(250L).start();
-        b8dVar2.animate().alpha(0.0f).setDuration(250L).setListener(new sf8((Object) this, (Object) b8dVar2, (byte) 26)).start();
+        this.g = uptimeMillis;
+        float f4 = 0.0f;
+        if (c8dVar != null && z) {
+            f2 = c8dVar.a();
+        } else {
+            f2 = 0.0f;
+        }
+        if (c8dVar != null) {
+            float f5 = c8dVar.c;
+            f4 = ho4.z(1.0f, f5, f2, f5);
+        }
+        this.c = f4;
+        if (c8dVar == null) {
+            z2 = d8dVar.P;
+        } else {
+            float f6 = c8dVar.d;
+            z2 = ho4.z(1.0f, f6, f2, f6);
+        }
+        this.d = z2;
+        if (c8dVar == null) {
+            f3 = (-bm.O(44.0f)) * 0.1f;
+        } else {
+            f3 = c8dVar.e * (1.0f - f2);
+        }
+        this.e = f3;
     }
 
-    public final void c(int i) {
-        this.b.a = new bi9(2131624216, i, i, true, null);
-        this.b.b = new bi9(2131624216, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    public final float a() {
+        if (this.h.J >= 1.0f) {
+            return 1.0f;
+        }
+        return d8d.T.getInterpolation(Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - this.g)) / 320.0f));
     }
 
-    public final void d(int r17, boolean r18, boolean r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c8d.d(int, boolean, boolean):void");
+    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
+        float f2;
+        float f3;
+        float a = a();
+        float f4 = 1.0f;
+        boolean z = this.f;
+        if (z) {
+            f2 = 0.0f;
+        } else {
+            f2 = 1.0f;
+        }
+        float f5 = this.c;
+        float z2 = ho4.z(f2, f5, a, f5);
+        if (z2 <= 0.0f) {
+            return;
+        }
+        int alpha = paint.getAlpha();
+        float measureText = paint.measureText(str);
+        canvas.save();
+        float d = d() + f;
+        float f6 = i;
+        float f7 = this.e;
+        float f8 = f6 + f7;
+        if (z) {
+            f3 = bm.O(44.0f) * 0.1f;
+        } else {
+            f3 = 0.0f;
+        }
+        canvas.translate(d, ho4.z(f3, f7, a, f8));
+        if (z) {
+            f4 = this.h.P;
+        }
+        float f9 = this.d;
+        float z3 = ho4.z(f4, f9, a, f9);
+        canvas.scale(z3, z3, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
+        paint.setAlpha(Math.round(alpha * z2));
+        canvas.drawText(str, 0.0f, 0.0f, paint);
+        paint.setAlpha(alpha);
+        canvas.restore();
     }
 
-    public void setOnBtnClickedListener(a8d a8dVar) {
-        this.b.setOnBtnClickedListener(a8dVar);
+    public final c8d c() {
+        d8d d8dVar = this.h;
+        if (d8dVar.J >= 1.0f) {
+            return new c8d(d8dVar, d());
+        }
+        return new c8d(d8dVar, d(), this);
+    }
+
+    public final float d() {
+        float f = this.b;
+        float f2 = this.a;
+        return (d8d.T.getInterpolation(this.h.J) * (f - f2)) + f2;
+    }
+
+    public c8d(d8d d8dVar, float f) {
+        this.h = d8dVar;
+        this.f = false;
+        this.b = f;
+        this.a = f;
+        this.c = 1.0f;
+        this.d = 1.0f;
+        this.e = 0.0f;
+        this.g = SystemClock.uptimeMillis();
+    }
+
+    public c8d(d8d d8dVar, float f, c8d c8dVar) {
+        this.h = d8dVar;
+        this.f = c8dVar.f;
+        this.b = f;
+        this.a = f;
+        this.c = c8dVar.c;
+        this.d = c8dVar.d;
+        this.e = c8dVar.e;
+        this.g = c8dVar.g;
     }
 }

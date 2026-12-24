@@ -1,17 +1,20 @@
 package defpackage;
-public final class zff implements j58 {
-    public static final zff a = new Object();
+public interface zff {
+    boolean a(Object obj);
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, ytd ytdVar);
+
+    void d(p6f p6fVar, p6f p6fVar2);
+
+    boolean e(p6f p6fVar, p6f p6fVar2);
+
+    int f(p6f p6fVar);
+
+    void g(Object obj, dgd dgdVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

@@ -1,10 +1,24 @@
 package defpackage;
-public interface ny {
-    int b(z40 z40Var);
 
-    yz5 e();
+import android.os.HandlerThread;
+public final class ny implements zrb {
+    public final byte a;
+    public final int b;
 
-    void release();
+    public ny(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
 
-    void start();
+    @Override
+    public final Object get() {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                return new HandlerThread(py.a(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
+            default:
+                return new HandlerThread(py.a(i, "ExoPlayer:MediaCodecQueueingThread:"));
+        }
+    }
 }

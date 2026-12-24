@@ -1,46 +1,72 @@
 package defpackage;
-public final class w14 extends ojf {
-    public final byte a;
-    public final Object b;
 
-    public w14(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class w14 extends w5a {
+    public int h;
+    public boolean n;
+    public float r;
+    public final x14 s;
+
+    public w14(x14 x14Var, Context context) {
+        super(context);
+        float f;
+        this.s = x14Var;
+        boolean z = x14Var.h;
+        this.n = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.r = f;
+        setSmoothScrollingEnabled(true);
+        setHorizontalScrollBarEnabled(false);
+        setVerticalScrollBarEnabled(false);
+        setNestedScrollingEnabled(true);
+        d1c d1cVar = new d1c((byte) 5, context, this);
+        this.b = d1cVar;
+        d1cVar.setOrientation(0);
+        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
+        for (int i = 0; i < 8; i++) {
+            int i2 = x14.e0[i];
+            v14 v14Var = new v14(this, context, x14.f0[i]);
+            v14Var.setContentDescription(x14.f(i));
+            this.b.addView(v14Var);
+        }
     }
 
-    @Override
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((z14) obj).n3 = false;
-                return;
-            case 1:
-                ((pz7) obj).m2();
-                return;
-            case 2:
-                ((rf9) obj).w = false;
-                return;
-            default:
-                ((iia) obj).B1 = false;
-                return;
+    public final void d(MotionEvent motionEvent) {
+        if (this.n && !this.d) {
+            int action = motionEvent.getAction();
+            if (action != 0) {
+                if (action != 1) {
+                    if (action != 2) {
+                        return;
+                    }
+                } else {
+                    this.a = false;
+                    return;
+                }
+            }
+            this.a = true;
+            if (!this.d) {
+                this.e = -1;
+            }
+            this.s.requestDisallowInterceptTouchEvent(true);
         }
     }
 
     @Override
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((z14) obj).n3 = true;
-                return;
-            case 3:
-                ((iia) obj).B1 = true;
-                return;
-            default:
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.Y1(this.r, bm.M(30.0f), bm.M(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

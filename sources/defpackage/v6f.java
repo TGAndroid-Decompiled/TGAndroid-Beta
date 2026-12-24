@@ -1,21 +1,24 @@
 package defpackage;
 
-import java.lang.reflect.Method;
+import java.util.List;
 public abstract class v6f {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = m66.a;
-            if (num != null && num.intValue() < 19) {
-                Method method = su8.a;
-                if (method != null) {
-                    method.invoke(th, th2);
+    public static void a(vqb vqbVar, int i, cw2 cw2Var) {
+        long e = vqbVar.e(i);
+        List f = vqbVar.f(e);
+        if (!f.isEmpty()) {
+            if (i != vqbVar.g() - 1) {
+                long e2 = vqbVar.e(i + 1) - vqbVar.e(i);
+                if (e2 > 0) {
+                    cw2Var.accept(new f73(e, e2, f));
                     return;
                 }
                 return;
             }
-            th.addSuppressed(th2);
+            cub.a();
         }
+    }
+
+    public static void b(defpackage.vqb r12, defpackage.erb r13, defpackage.cw2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v6f.b(vqb, erb, cw2):void");
     }
 }

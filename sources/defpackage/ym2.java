@@ -1,259 +1,211 @@
 package defpackage;
-public final class ym2 implements x57, w57 {
-    public final x57 a;
-    public final boolean b;
-    public w57 c;
-    public xm2[] d = new xm2[0];
-    public long e;
-    public boolean f;
-    public boolean h;
-    public long n;
-    public long r;
-    public long s;
-    public an2 w;
-    public boolean x;
 
-    public ym2(x57 x57Var, boolean z, long j, long j2, boolean z2) {
-        long j3;
-        this.a = x57Var;
-        if (z) {
-            j3 = j;
-        } else {
-            j3 = -9223372036854775807L;
-        }
-        this.e = j3;
-        this.n = -9223372036854775807L;
-        this.b = z2;
-        b(j, j2);
+import android.animation.ValueAnimator;
+import android.content.ClipData;
+import android.content.ClipDescription;
+import android.content.ClipboardManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class ym2 extends EditTextBoldCursor {
+    public static final uxa e2;
+    public static final uxa f2;
+    public static final uxa g2;
+    public static final uxa h2;
+    public float N1;
+    public float O1;
+    public float P1;
+    public float Q1;
+    public l1b R1;
+    public l1b S1;
+    public l1b T1;
+    public l1b U1;
+    public boolean V1;
+    public float W1;
+    public float X1;
+    public boolean Y1;
+    public Bitmap Z1;
+    public Canvas a2;
+    public ValueAnimator b2;
+    public ValueAnimator c2;
+    public boolean d2;
+
+    static {
+        uxa uxaVar = new uxa(new i32((byte) 17), new i32((byte) 18));
+        uxaVar.c = 100.0f;
+        e2 = uxaVar;
+        uxa uxaVar2 = new uxa(new i32((byte) 19), new i32((byte) 20));
+        uxaVar2.c = 100.0f;
+        f2 = uxaVar2;
+        uxa uxaVar3 = new uxa(new i32((byte) 21), new i32((byte) 22));
+        uxaVar3.c = 100.0f;
+        g2 = uxaVar3;
+        uxa uxaVar4 = new uxa(new i32((byte) 23), new i32((byte) 24));
+        uxaVar4.c = 100.0f;
+        h2 = uxaVar4;
     }
 
-    public static void d(bb4 bb4Var, long j, long j2) {
-        ew4 ew4Var = (ew4) bb4Var.c;
-        ew4Var.getClass();
-        int i = ew4Var.S;
-        int i2 = ew4Var.R;
-        if (i2 == 0 && i == 0) {
+    public static void D(l1b l1bVar, float f) {
+        m1b m1bVar = l1bVar.m;
+        if (m1bVar != null && f == ((float) m1bVar.i)) {
             return;
         }
-        if (j != 0) {
-            i2 = 0;
+        l1bVar.d();
+        m1b m1bVar2 = new m1b(f);
+        m1bVar2.b(400.0f);
+        m1bVar2.a(1.0f);
+        m1bVar2.i = f;
+        l1bVar.m = m1bVar2;
+        l1bVar.h();
+    }
+
+    public final void B(float f) {
+        D(this.S1, f * 100.0f);
+    }
+
+    public final void C(float f) {
+        D(this.R1, f * 100.0f);
+    }
+
+    public final void E(float f) {
+        D(this.T1, f * 100.0f);
+        l1b l1bVar = this.U1;
+        l1bVar.d();
+        if (f != 0.0f) {
+            m1b n = xr1.n(1.0f, 500.0f, 0.75f);
+            n.i = 100.0d;
+            l1bVar.m = n;
+            l1bVar.b = 100.0f;
+            l1bVar.c = true;
+            l1bVar.a = 4000.0f;
+            l1bVar.h();
+            return;
         }
-        if (j2 != Long.MIN_VALUE) {
-            i = 0;
+        this.Q1 = 1.0f;
+    }
+
+    public final void F() {
+        if (getMeasuredHeight() != 0 && getMeasuredWidth() != 0 && getLayout() != null) {
+            Bitmap bitmap = this.Z1;
+            if (bitmap == null || bitmap.getHeight() != getMeasuredHeight() || this.Z1.getWidth() != getMeasuredWidth()) {
+                Bitmap bitmap2 = this.Z1;
+                if (bitmap2 != null) {
+                    bitmap2.recycle();
+                }
+                this.Z1 = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                this.a2 = new Canvas(this.Z1);
+            }
+            this.Z1.eraseColor(0);
+            CharSequence transformation = getTransformationMethod().getTransformation(getText(), this);
+            StaticLayout staticLayout = new StaticLayout(transformation, getLayout().getPaint(), (int) Math.ceil(getLayout().getPaint().measureText(transformation, 0, transformation.length())), Layout.Alignment.ALIGN_NORMAL, getLineSpacingMultiplier(), getLineSpacingExtra(), getIncludeFontPadding());
+            this.a2.save();
+            this.a2.translate((getMeasuredWidth() - staticLayout.getWidth()) / 2.0f, (getMeasuredHeight() - staticLayout.getHeight()) / 2.0f);
+            staticLayout.draw(this.a2);
+            this.a2.restore();
+            this.X1 = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.c2 = ofFloat;
+            ofFloat.addUpdateListener(new a02(this, (byte) 13));
+            this.c2.setDuration(220L);
+            this.c2.start();
         }
-        dw4 a = ew4Var.a();
-        a.Q = i2;
-        a.R = i;
-        bb4Var.c = new ew4(a);
+    }
+
+    public float getErrorProgress() {
+        return this.O1;
+    }
+
+    public float getFocusedProgress() {
+        return this.N1;
+    }
+
+    public float getSuccessProgress() {
+        return this.P1;
+    }
+
+    public float getSuccessScaleProgress() {
+        return this.Q1;
     }
 
     @Override
-    public final void V(ipa ipaVar) {
-        x57 x57Var = (x57) ipaVar;
-        w57 w57Var = this.c;
-        w57Var.getClass();
-        w57Var.V(this);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.R1.d();
+        this.S1.d();
     }
 
-    public final boolean a() {
-        if (this.e != -9223372036854775807L && !this.f) {
-            return true;
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        super.onFocusChanged(z, i, rect);
+        if (!isFocused()) {
+            m();
         }
-        return false;
     }
 
-    public final void b(long j, long j2) {
-        boolean z;
-        this.r = j;
-        this.s = j2;
-        if (this.b) {
-            long c = this.a.c(j2);
-            boolean z2 = true;
-            if (c != Long.MIN_VALUE && c != j2) {
-                z = false;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        lm2 lm2Var;
+        ClipDescription primaryClipDescription;
+        String str;
+        int i;
+        if (motionEvent.getAction() == 0) {
+            this.d2 = true;
+            motionEvent.getX();
+            motionEvent.getY();
+        }
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (getParent() instanceof lm2) {
+                lm2Var = (lm2) getParent();
             } else {
-                z = true;
+                lm2Var = null;
             }
-            nif.r(z, "Period updating end positions not supported, %s!=%s", c, j2);
-            if (c != j2) {
-                z2 = false;
-            }
-            this.x = z2;
-        }
-    }
-
-    @Override
-    public final long c(long j) {
-        return Long.MIN_VALUE;
-    }
-
-    @Override
-    public final long e(defpackage.id4[] r18, boolean[] r19, defpackage.o9a[] r20, boolean[] r21, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ym2.e(id4[], boolean[], o9a[], boolean[], long):long");
-    }
-
-    @Override
-    public final boolean f() {
-        return this.a.f();
-    }
-
-    @Override
-    public final void h() {
-        this.h = true;
-        this.a.h();
-    }
-
-    @Override
-    public final long i() {
-        long i = this.a.i();
-        if (this.x) {
-            long j = this.s;
-            if (j != Long.MIN_VALUE && i != Long.MIN_VALUE) {
-                return Math.min(j, i);
-            }
-        } else {
-            if (i != Long.MIN_VALUE) {
-                long j2 = this.s;
-                if (j2 == Long.MIN_VALUE || i < j2) {
+            if (motionEvent.getAction() == 1 && this.d2) {
+                if (isFocused() && lm2Var != null) {
+                    ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(ClipboardManager.class);
+                    if (clipboardManager == null || clipboardManager.getPrimaryClipDescription() == null || (primaryClipDescription = clipboardManager.getPrimaryClipDescription()) == null) {
+                        return false;
+                    }
+                    primaryClipDescription.hasMimeType("text/plain");
+                    ClipData.Item itemAt = clipboardManager.getPrimaryClip().getItemAt(0);
+                    if (itemAt != null && itemAt.getText() != null) {
+                        str = itemAt.getText().toString();
+                    } else {
+                        str = "";
+                    }
+                    try {
+                        i = Integer.parseInt(str);
+                    } catch (Exception unused) {
+                        i = -1;
+                    }
+                    if (i > 0) {
+                        startActionMode(new xm2(this, (byte) 0));
+                    }
+                } else {
+                    requestFocus();
+                }
+                setSelection(0);
+                if (this.V1) {
+                    bm.I3(this);
                 }
             }
-            return Long.MIN_VALUE;
+            this.d2 = false;
         }
-        return i;
+        return this.d2;
     }
 
     @Override
-    public final long j(long j, tfa tfaVar) {
-        long j2;
-        long j3 = this.r;
-        if (j == j3) {
-            return j3;
-        }
-        long k = ovc.k(tfaVar.a, 0L, j - j3);
-        long j4 = tfaVar.b;
-        long j5 = this.s;
-        if (j5 == Long.MIN_VALUE) {
-            j2 = Long.MAX_VALUE;
-        } else {
-            j2 = j5 - j;
-        }
-        long k2 = ovc.k(j4, 0L, j2);
-        if (k != tfaVar.a || k2 != tfaVar.b) {
-            tfaVar = new tfa(k, k2);
-        }
-        return this.a.j(j, tfaVar);
+    public final boolean requestFocus(int i, Rect rect) {
+        ((ViewGroup) getParent()).invalidate();
+        return super.requestFocus(i, rect);
     }
 
-    @Override
-    public final void l() {
-        an2 an2Var = this.w;
-        if (an2Var == null) {
-            this.a.l();
-            return;
-        }
-        throw an2Var;
-    }
-
-    @Override
-    public final long m(long j) {
-        xm2[] xm2VarArr;
-        this.e = -9223372036854775807L;
-        for (xm2 xm2Var : this.d) {
-            if (xm2Var != null) {
-                xm2Var.c = false;
-            }
-        }
-        long m = this.a.m(j);
-        long j2 = this.r;
-        long j3 = this.s;
-        long max = Math.max(m, j2);
-        if (j3 != Long.MIN_VALUE) {
-            return Math.min(max, j3);
-        }
-        return max;
-    }
-
-    @Override
-    public final void n(long j) {
-        this.a.n(j);
-    }
-
-    @Override
-    public final long q() {
-        if (a()) {
-            this.f = true;
-            long j = this.e;
-            this.e = -9223372036854775807L;
-            this.n = j;
-            long q = q();
-            if (q != -9223372036854775807L) {
-                return q;
-            }
-            return j;
-        }
-        long q2 = this.a.q();
-        if (q2 != -9223372036854775807L) {
-            long j2 = this.r;
-            long j3 = this.s;
-            long max = Math.max(q2, j2);
-            if (j3 != Long.MIN_VALUE) {
-                max = Math.min(max, j3);
-            }
-            if (max != this.n) {
-                this.n = max;
-                return max;
-            }
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override
-    public final void r(x57 x57Var) {
-        if (this.w != null) {
-            return;
-        }
-        w57 w57Var = this.c;
-        w57Var.getClass();
-        w57Var.r(this);
-    }
-
-    @Override
-    public final void s(w57 w57Var, long j) {
-        this.c = w57Var;
-        this.a.s(this, j);
-    }
-
-    @Override
-    public final okc t() {
-        return this.a.t();
-    }
-
-    @Override
-    public final boolean u(wm6 wm6Var) {
-        return this.a.u(wm6Var);
-    }
-
-    @Override
-    public final long v() {
-        long v = this.a.v();
-        if (this.x) {
-            long j = this.s;
-            if (j != Long.MIN_VALUE && v != Long.MIN_VALUE) {
-                return Math.min(j, v);
-            }
-        } else {
-            if (v != Long.MIN_VALUE) {
-                long j2 = this.s;
-                if (j2 == Long.MIN_VALUE || v < j2) {
-                }
-            }
-            return Long.MIN_VALUE;
-        }
-        return v;
-    }
-
-    @Override
-    public final void w(long j) {
-        this.a.w(j);
+    public void setShowSoftInputOnFocusCompat(boolean z) {
+        this.V1 = z;
+        setShowSoftInputOnFocus(z);
     }
 }

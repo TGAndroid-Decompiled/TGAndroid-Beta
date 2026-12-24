@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class v5e {
-    public static final l5e a = new Object();
-    public static final l5e b;
+public final class v5e implements m08 {
+    public static final v5e a = new Object();
 
     static {
-        l5e l5eVar = null;
-        try {
-            l5eVar = (l5e) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        m0c.y(m0c.n(lqd.class, new ipd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        b = l5eVar;
+        throw new ClassCastException();
     }
 }

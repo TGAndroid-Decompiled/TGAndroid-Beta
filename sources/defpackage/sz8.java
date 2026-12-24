@@ -1,112 +1,72 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.util.Map;
-public final class sz8 extends d35 {
-    private static final sz8 DEFAULT_INSTANCE;
-    private static volatile ld8 PARSER = null;
-    public static final int PREFERENCES_FIELD_NUMBER = 1;
-    private kw6 preferences_ = kw6.b;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_getParticipants;
+import org.telegram.ui.ProfileActivity;
+public final class sz8 implements Runnable {
+    public final byte a;
+    public final ProfileActivity b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
+    public final TLMethod_channels_getParticipants e;
 
-    static {
-        sz8 sz8Var = new sz8();
-        DEFAULT_INSTANCE = sz8Var;
-        d35.j(sz8.class, sz8Var);
-    }
-
-    public static qz8 n() {
-        return (qz8) ((b35) DEFAULT_INSTANCE.c(5));
-    }
-
-    public static sz8 o(FileInputStream fileInputStream) {
-        sz8 sz8Var = DEFAULT_INSTANCE;
-        jo2 jo2Var = new jo2(fileInputStream);
-        ee4 a = ee4.a();
-        d35 i = sz8Var.i();
-        try {
-            oc9 oc9Var = oc9.c;
-            oc9Var.getClass();
-            vaa a2 = oc9Var.a(i.getClass());
-            wg0 wg0Var = jo2Var.b;
-            if (wg0Var == null) {
-                wg0Var = new wg0(jo2Var);
-            }
-            a2.i(i, wg0Var, a);
-            a2.c(i);
-            if (d35.f(i, true)) {
-                return (sz8) i;
-            }
-            throw new IOException(new esc().getMessage());
-        } catch (esc e) {
-            throw new IOException(e.getMessage());
-        } catch (RuntimeException e2) {
-            if (e2.getCause() instanceof r36) {
-                throw ((r36) e2.getCause());
-            }
-            throw e2;
-        } catch (r36 e3) {
-            if (e3.a) {
-                throw new IOException(e3.getMessage(), e3);
-            }
-            throw e3;
-        } catch (IOException e4) {
-            if (e4.getCause() instanceof r36) {
-                throw ((r36) e4.getCause());
-            }
-            throw new IOException(e4.getMessage(), e4);
-        }
+    public sz8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLMethod_channels_getParticipants tLMethod_channels_getParticipants, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = tLMethod_channels_getParticipants;
     }
 
     @Override
-    public final Object c(int i) {
-        ld8 ld8Var;
-        switch (wz8.F(i)) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new wi9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u00012", new Object[]{"preferences_", rz8.a});
-            case 3:
-                return new sz8();
-            case 4:
-                return new b35(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                ld8 ld8Var2 = PARSER;
-                if (ld8Var2 == null) {
-                    synchronized (sz8.class) {
-                        ld8 ld8Var3 = PARSER;
-                        ld8Var = ld8Var3;
-                        if (ld8Var3 == null) {
-                            ?? obj = new Object();
-                            PARSER = obj;
-                            ld8Var = obj;
+                RectF rectF = ProfileActivity.g7;
+                ProfileActivity profileActivity = this.b;
+                if (this.c == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
+                    profileActivity.getMessagesController().m4(tL_channels_channelParticipants.users, false);
+                    profileActivity.getMessagesController().f4(tL_channels_channelParticipants.chats, false);
+                    if (tL_channels_channelParticipants.users.size() < 200) {
+                        profileActivity.D1 = true;
+                    }
+                    if (this.e.offset == 0) {
+                        profileActivity.C1.b();
+                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
+                        profileActivity.getMessagesStorage().q1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
+                        en7 messagesStorage = profileActivity.getMessagesStorage();
+                        messagesStorage.a.b(new mm7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
+                    }
+                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+                        long F1 = fc7.F1(channelParticipant.peer);
+                        tL_chatChannelParticipant.user_id = F1;
+                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
+                        if (profileActivity.C1.h(F1) < 0) {
+                            TLRPC.ChatFull chatFull = profileActivity.v2;
+                            if (chatFull.participants == null) {
+                                chatFull.participants = new TLRPC.TL_chatParticipants();
+                            }
+                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
+                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
                         }
                     }
-                    return ld8Var;
                 }
-                return ld8Var2;
+                profileActivity.B1 = false;
+                profileActivity.w3();
+                profileActivity.m4(true, false);
+                return;
             default:
-                hpd.a();
-                return null;
+                RectF rectF2 = ProfileActivity.g7;
+                ProfileActivity profileActivity2 = this.b;
+                profileActivity2.getNotificationCenter().d(new sz8(profileActivity2, this.c, this.d, this.e, (byte) 0));
+                return;
         }
-    }
-
-    public final Map l() {
-        return DesugarCollections.unmodifiableMap(this.preferences_);
-    }
-
-    public final kw6 m() {
-        kw6 kw6Var = this.preferences_;
-        if (!kw6Var.a) {
-            kw6 c = kw6Var.c();
-            this.preferences_ = c;
-            return c;
-        }
-        return kw6Var;
     }
 }

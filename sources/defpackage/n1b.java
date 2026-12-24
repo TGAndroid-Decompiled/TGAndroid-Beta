@@ -1,136 +1,103 @@
 package defpackage;
 
-import android.app.Person;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-public final class n1b {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public km8[] i;
-    public Set j;
-    public aq6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class n1b extends CharacterStyle {
+    public final Paint a;
+    private final Path b;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new m1b(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
+    public n1b() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public final Intent b() {
-        Intent[] intentArr = this.c;
-        return intentArr[intentArr.length - 1];
-    }
-
-    public final ShortcutInfo c() {
-        String str;
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(kbf.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            km8[] km8VarArr = this.i;
-            if (km8VarArr != null && km8VarArr.length > 0) {
-                int length = km8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    km8 km8Var = this.i[i];
-                    km8Var.getClass();
-                    personArr[i] = hp.G(km8Var);
-                    i++;
-                }
-                intents.setPersons(personArr);
-            }
-            aq6 aq6Var = this.k;
-            if (aq6Var != null) {
-                intents.setLocusId(aq6Var.b);
-            }
-            intents.setLongLived(this.l);
-        } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
-            }
-            km8[] km8VarArr2 = this.i;
-            if (km8VarArr2 != null && km8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", km8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    km8 km8Var2 = this.i[i];
-                    km8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = km8Var2.a;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
-                    } else {
-                        str = null;
+    public static void a(Canvas canvas, Layout layout) {
+        CharSequence text;
+        int lineStart;
+        int lineEnd;
+        Layout layout2 = layout;
+        if (layout2 != null && (text = layout2.getText()) != null && (text instanceof Spanned)) {
+            Spanned spanned = (Spanned) text;
+            n1b[] n1bVarArr = (n1b[]) spanned.getSpans(0, spanned.length(), n1b.class);
+            if (n1bVarArr != null && n1bVarArr.length != 0) {
+                int i = 0;
+                while (i < n1bVarArr.length) {
+                    n1b n1bVar = n1bVarArr[i];
+                    int spanStart = spanned.getSpanStart(n1bVar);
+                    int spanEnd = spanned.getSpanEnd(n1bVar);
+                    int lineForOffset = layout2.getLineForOffset(spanStart);
+                    int lineForOffset2 = layout2.getLineForOffset(spanEnd);
+                    int i2 = lineForOffset;
+                    while (i2 <= lineForOffset2) {
+                        float lineBottom = layout2.getLineBottom(i2) - bm.M(1.0f);
+                        if (i2 == lineForOffset) {
+                            lineStart = spanStart;
+                        } else {
+                            lineStart = layout2.getLineStart(i2);
+                        }
+                        float primaryHorizontal = layout2.getPrimaryHorizontal(lineStart);
+                        if (i2 == lineForOffset2) {
+                            lineEnd = spanEnd;
+                        } else {
+                            lineEnd = layout2.getLineEnd(i2) - 1;
+                        }
+                        float primaryHorizontal2 = layout2.getPrimaryHorizontal(lineEnd);
+                        n1bVar.getClass();
+                        float M = bm.M(1.33f);
+                        float M2 = bm.M(10.0f);
+                        float M3 = bm.M(2.0f);
+                        Paint paint = n1bVar.a;
+                        Spanned spanned2 = spanned;
+                        n1b[] n1bVarArr2 = n1bVarArr;
+                        int i3 = i;
+                        paint.setColor(p0c.v0(null, p0c.xi, false));
+                        paint.setStrokeWidth(M);
+                        n1bVar.b.rewind();
+                        n1bVar.b.moveTo(primaryHorizontal, lineBottom);
+                        float f = primaryHorizontal;
+                        while (f < primaryHorizontal2) {
+                            n1bVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
+                            f += M2;
+                            n1bVar.b.quadTo(ho4.A(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
+                            spanStart = spanStart;
+                            spanEnd = spanEnd;
+                        }
+                        int i4 = spanStart;
+                        int i5 = spanEnd;
+                        if (f > primaryHorizontal2) {
+                            canvas.save();
+                            float f2 = M / 2.0f;
+                            canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
+                            canvas.drawPath(n1bVar.b, paint);
+                            canvas.restore();
+                        } else {
+                            canvas.drawPath(n1bVar.b, paint);
+                        }
+                        i2++;
+                        layout2 = layout;
+                        spanned = spanned2;
+                        n1bVarArr = n1bVarArr2;
+                        i = i3;
+                        spanStart = i4;
+                        spanEnd = i5;
                     }
-                    persistableBundle4.putString("name", str);
-                    persistableBundle4.putString("uri", km8Var2.c);
-                    persistableBundle4.putString("key", km8Var2.d);
-                    persistableBundle4.putBoolean("isBot", km8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", km8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
+                    i++;
+                    layout2 = layout;
                 }
             }
-            aq6 aq6Var2 = this.k;
-            if (aq6Var2 != null) {
-                this.n.putString("extraLocusId", aq6Var2.a);
-            }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.l(intents);
-        }
-        return intents.build();
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

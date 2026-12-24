@@ -1,35 +1,44 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-public final class fyc implements Runnable {
-    public final byte a;
-    public final VideoEncodingService b;
+import android.content.Intent;
+import org.telegram.messenger.voip.VoIPService;
+public final class fyc implements n4 {
+    public final hyc a;
 
-    public fyc(VideoEncodingService videoEncodingService, byte b) {
-        this.a = b;
-        this.b = videoEncodingService;
+    public fyc(hyc hycVar) {
+        this.a = hycVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
-                return;
-            default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                u07 u07Var = MediaController.x().e0;
-                if (u07Var != null) {
-                    videoEncodingService.a(u07Var);
-                    return;
-                } else {
-                    videoEncodingService.stopSelf();
-                    return;
-                }
+    public final void a() {
+        hyc hycVar = this.a;
+        if (hycVar.p0 == 17) {
+            Intent intent = new Intent(hycVar.b, VoIPService.class);
+            intent.putExtra("user_id", hycVar.d.id);
+            intent.putExtra("is_outgoing", true);
+            intent.putExtra("start_incall_activity", false);
+            intent.putExtra("video_call", hycVar.U0);
+            intent.putExtra("can_video_call", hycVar.U0);
+            intent.putExtra("account", hycVar.a);
+            try {
+                hycVar.b.startService(intent);
+            } catch (Throwable th) {
+                zf4.g(th, true);
+            }
+        } else if (hycVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
+            hycVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
+        } else if (VoIPService.getSharedState() != null) {
+            hycVar.i(new hsc(this, (byte) 14));
+        }
+    }
+
+    public final void b() {
+        hyc hycVar = this.a;
+        if (hycVar.p0 == 17) {
+            hycVar.u0.b();
+        } else if (VoIPService.getSharedState() != null) {
+            VoIPService.getSharedState().declineIncomingCall();
+        } else {
+            hycVar.u0.b();
         }
     }
 }

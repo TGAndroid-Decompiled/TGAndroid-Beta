@@ -1,14 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
 public final class mo5 {
-    public final boolean a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final ro5 c;
+    public final is4 a;
+    public final String b;
+    public final String c;
 
-    public mo5(ro5 ro5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        this.c = ro5Var;
-        this.a = z;
-        this.b = tL_messages_stickerSet;
+    public mo5(is4 is4Var, String str, String str2) {
+        hs4 a = is4Var.a();
+        a.a = null;
+        a.l = null;
+        this.a = new is4(a);
+        this.b = str;
+        this.c = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof mo5) {
+                mo5 mo5Var = (mo5) obj;
+                if (this.a.equals(mo5Var.a) && Objects.equals(this.b, mo5Var.b) && Objects.equals(this.c, mo5Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

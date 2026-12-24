@@ -1,83 +1,35 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.net.URL;
-public final class xf1 {
-    public int a;
-    public long b;
-    public Object c;
+import android.app.Activity;
+import android.content.Context;
+public final class xf1 extends bg1 {
+    public final byte L = 1;
+    public final ai9 M;
 
-    public xf1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
+    public xf1(yf1 yf1Var, Activity activity, k0c k0cVar) {
+        super(activity, k0cVar);
+        this.M = yf1Var;
+        this.a = true;
     }
 
-    public final void a(mm0 mm0Var, dp9 dp9Var) {
-        long j;
-        boolean z;
-        int i;
-        int b = xjf.b(mm0Var);
-        if (mm0Var != null) {
-            j = mm0Var.a;
-        } else {
-            j = Long.MIN_VALUE;
+    @Override
+    public final String getUsernameEditable() {
+        byte b = this.L;
+        ai9 ai9Var = this.M;
+        switch (b) {
+            case 0:
+                return ((yf1) ai9Var).c.r;
+            default:
+                n7 n7Var = ((rb2) ai9Var).c.i3.b;
+                if (n7Var == null) {
+                    return null;
+                }
+                return n7Var.getText().toString();
         }
-        if (j == this.b && this.a >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
-        }
-        if (z && (i = this.a) != b) {
-            ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-            ofInt.addUpdateListener(new gl(this, dp9Var, (byte) 28));
-            ofInt.setInterpolator(i83.f);
-            ofInt.setDuration(200L);
-            this.c = ofInt;
-            ofInt.start();
-            return;
-        }
-        this.a = b;
-        dp9Var.a(b);
     }
 
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
-        }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((cwc) this.c).a.getClass();
-            if (System.currentTimeMillis() <= this.b) {
-                z = false;
-            }
-        }
-        z = true;
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i < 200 || i >= 300) && i != 401 && i != 404) {
-            this.a++;
-            long b = b(i);
-            ((cwc) this.c).a.getClass();
-            this.b = System.currentTimeMillis() + b;
-            return;
-        }
-        d();
+    public xf1(rb2 rb2Var, Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        this.M = rb2Var;
     }
 }

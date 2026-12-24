@@ -1,85 +1,178 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class xy5 extends ReplacementSpan {
-    public final Paint a;
-    public final ImageReceiver b;
-    public final float c;
-    public float d;
-    public final View e;
-    public boolean f;
-    public float h;
-    public int n;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public final class xy5 extends AbstractList implements RandomAccess, Serializable {
+    public final int[] a;
+    public final int b;
+    public final int c;
 
-    public xy5(float f, int i, View view) {
-        jd jdVar = new jd(this, (byte) 11);
-        this.f = true;
-        this.n = 255;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.b = imageReceiver;
-        imageReceiver.d = i;
-        this.c = f;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setShadowLayer(cm.M(1.0f), 0.0f, cm.M(0.66f), 855638016);
-        View view2 = this.e;
-        if (view2 != view) {
-            if (view2 != null) {
-                view2.removeOnAttachStateChangeListener(jdVar);
-                if (this.e.isAttachedToWindow() && !view.isAttachedToWindow()) {
-                    imageReceiver.J();
+    public xy5(int i, int i2, int[] iArr) {
+        this.a = iArr;
+        this.b = i;
+        this.c = i2;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i = this.b;
+            while (true) {
+                if (i < this.c) {
+                    if (this.a[i] == intValue) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
                 }
             }
-            View view3 = this.e;
-            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
-                imageReceiver.H();
+            if (i != -1) {
+                return true;
             }
-            this.e = view;
-            imageReceiver.o0(view);
-            if (view != null) {
-                view.addOnAttachStateChangeListener(jdVar);
-            }
+            return false;
         }
-    }
-
-    public final void a(float f) {
-        float M = cm.M(f);
-        this.d = M;
-        this.b.p0((int) M);
+        return false;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z = this.f;
-        Paint paint2 = this.a;
-        if (z && this.n != paint.getAlpha()) {
-            int alpha = paint.getAlpha();
-            this.n = alpha;
-            paint2.setAlpha(alpha);
-            paint2.setShadowLayer(cm.M(1.0f), 0.0f, cm.M(0.66f), j6c.p1(this.n / 255.0f, 855638016));
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        float f2 = this.h + f;
-        float f3 = this.c;
-        float M = (((i3 + i5) / 2.0f) + 0.0f) - (cm.M(f3) / 2.0f);
-        if (this.f) {
-            RectF rectF = cm.P;
-            rectF.set(f2, M, cm.M(f3) + f2, cm.M(f3) + M);
-            float f4 = this.d;
-            canvas.drawRoundRect(rectF, f4, f4, paint2);
+        if (obj instanceof xy5) {
+            xy5 xy5Var = (xy5) obj;
+            int size = size();
+            if (xy5Var.size() != size) {
+                return false;
+            }
+            for (int i = 0; i < size; i++) {
+                if (this.a[this.b + i] != xy5Var.a[xy5Var.b + i]) {
+                    return false;
+                }
+            }
+            return true;
         }
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(f2, M, cm.M(f3), cm.M(f3));
-        imageReceiver.setAlpha(paint.getAlpha() / 255.0f);
-        imageReceiver.g(canvas);
+        return super.equals(obj);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return cm.M(this.c);
+    public final Object get(int i) {
+        uaf.j(i, size());
+        return Integer.valueOf(this.a[this.b + i]);
+    }
+
+    @Override
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = this.b; i2 < this.c; i2++) {
+            i = (i * 31) + this.a[i2];
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i = this.b;
+            int i2 = i;
+            while (true) {
+                if (i2 < this.c) {
+                    if (this.a[i2] == intValue) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return false;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        int i;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i2 = this.c;
+            while (true) {
+                i2--;
+                i = this.b;
+                if (i2 >= i) {
+                    if (this.a[i2] == intValue) {
+                        break;
+                    }
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        Integer num = (Integer) obj;
+        uaf.j(i, size());
+        int i2 = this.b + i;
+        int[] iArr = this.a;
+        int i3 = iArr[i2];
+        num.getClass();
+        iArr[i2] = num.intValue();
+        return Integer.valueOf(i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.c - this.b;
+    }
+
+    @Override
+    public final List subList(int i, int i2) {
+        uaf.n(i, i2, size());
+        if (i == i2) {
+            return Collections.EMPTY_LIST;
+        }
+        int i3 = this.b;
+        return new xy5(i + i3, i3 + i2, this.a);
+    }
+
+    @Override
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(size() * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        int i = this.b;
+        sb.append(iArr[i]);
+        while (true) {
+            i++;
+            if (i < this.c) {
+                sb.append(", ");
+                sb.append(iArr[i]);
+            } else {
+                sb.append(']');
+                return sb.toString();
+            }
+        }
     }
 }

@@ -1,94 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
+import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
-public final class jud extends oa5 {
-    public final GoogleSignInOptions F;
-
-    public jud(Context context, Looper looper, wk4 wk4Var, GoogleSignInOptions googleSignInOptions, wa5 wa5Var, xa5 xa5Var) {
-        super(91, wk4Var, wa5Var, xa5Var, context, looper);
-        pb5 pb5Var;
-        Set<Scope> set = (Set) wk4Var.c;
-        if (googleSignInOptions != null) {
-            ?? obj = new Object();
-            obj.a = new HashSet();
-            obj.h = new HashMap();
-            obj.a = new HashSet(googleSignInOptions.b);
-            obj.b = googleSignInOptions.e;
-            obj.c = googleSignInOptions.f;
-            obj.d = googleSignInOptions.d;
-            obj.e = googleSignInOptions.h;
-            obj.f = googleSignInOptions.c;
-            obj.g = googleSignInOptions.n;
-            obj.h = GoogleSignInOptions.c(googleSignInOptions.r);
-            obj.i = googleSignInOptions.s;
-            pb5Var = obj;
+import android.os.Parcel;
+public abstract class jud extends Binder implements IInterface {
+    @Override
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
         } else {
-            ?? obj2 = new Object();
-            obj2.a = new HashSet();
-            obj2.h = new HashMap();
-            pb5Var = obj2;
+            parcel.enforceInterface(getInterfaceDescriptor());
         }
-        pb5Var.i = cud.a();
-        if (!set.isEmpty()) {
-            for (Scope scope : set) {
-                HashSet hashSet = pb5Var.a;
-                hashSet.add(scope);
-                hashSet.addAll(Arrays.asList(new Scope[0]));
+        u6e u6eVar = (u6e) this;
+        if (i != 1) {
+            boolean z = false;
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            return false;
+                        }
+                        String stringFlagValue = u6eVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+                        parcel2.writeNoException();
+                        parcel2.writeString(stringFlagValue);
+                        return true;
+                    }
+                    long longFlagValue = u6eVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+                    parcel2.writeNoException();
+                    parcel2.writeLong(longFlagValue);
+                    return true;
+                }
+                int intFlagValue = u6eVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+                parcel2.writeNoException();
+                parcel2.writeInt(intFlagValue);
+                return true;
             }
-        }
-        HashSet hashSet2 = pb5Var.a;
-        if (hashSet2.contains(GoogleSignInOptions.I)) {
-            Scope scope2 = GoogleSignInOptions.H;
-            if (hashSet2.contains(scope2)) {
-                hashSet2.remove(scope2);
+            String readString = parcel.readString();
+            int i3 = tzd.a;
+            if (parcel.readInt() != 0) {
+                z = true;
             }
+            boolean booleanFlagValue = u6eVar.getBooleanFlagValue(readString, z, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
+            return true;
         }
-        if (pb5Var.d && (pb5Var.f == null || !hashSet2.isEmpty())) {
-            hashSet2.add(GoogleSignInOptions.y);
-        }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), pb5Var.f, pb5Var.d, pb5Var.b, pb5Var.c, pb5Var.e, pb5Var.g, pb5Var.h, pb5Var.i);
+        u6eVar.init(o08.T(parcel.readStrongBinder()));
+        parcel2.writeNoException();
+        return true;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
-        if (queryLocalInterface instanceof tud) {
-            return (tud) queryLocalInterface;
-        }
-        return new kpd(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
-    }
-
-    @Override
-    public final Intent m() {
-        return rud.a(this.h, this.F);
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.signin.service.START";
+    public IBinder asBinder() {
+        return this;
     }
 }

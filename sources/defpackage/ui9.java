@@ -1,48 +1,31 @@
 package defpackage;
 
-import android.media.Rating;
-public abstract class ui9 {
-    public static float a(Rating rating) {
-        return rating.getPercentRating();
+import android.util.SparseArray;
+public final class ui9 {
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
+
+    public final void a() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.a;
+            if (i < sparseArray.size()) {
+                ((ti9) sparseArray.valueAt(i)).a.clear();
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 
-    public static int b(Rating rating) {
-        return rating.getRatingStyle();
-    }
-
-    public static float c(Rating rating) {
-        return rating.getStarRating();
-    }
-
-    public static boolean d(Rating rating) {
-        return rating.hasHeart();
-    }
-
-    public static boolean e(Rating rating) {
-        return rating.isRated();
-    }
-
-    public static boolean f(Rating rating) {
-        return rating.isThumbUp();
-    }
-
-    public static Rating g(boolean z) {
-        return Rating.newHeartRating(z);
-    }
-
-    public static Rating h(float f) {
-        return Rating.newPercentageRating(f);
-    }
-
-    public static Rating i(int i, float f) {
-        return Rating.newStarRating(i, f);
-    }
-
-    public static Rating j(boolean z) {
-        return Rating.newThumbRating(z);
-    }
-
-    public static Rating k(int i) {
-        return Rating.newUnratedRating(i);
+    public final ti9 b(int i) {
+        SparseArray sparseArray = this.a;
+        ti9 ti9Var = (ti9) sparseArray.get(i);
+        if (ti9Var == null) {
+            ti9 ti9Var2 = new ti9();
+            sparseArray.put(i, ti9Var2);
+            return ti9Var2;
+        }
+        return ti9Var;
     }
 }

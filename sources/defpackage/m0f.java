@@ -1,17 +1,6 @@
 package defpackage;
-public final class m0f implements j58 {
-    public static final m0f a = new Object();
-
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class m0f {
+    public static final java.lang.Object a(defpackage.kq4 r8, defpackage.fz8 r9, boolean r10, defpackage.oz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0f.a(kq4, fz8, boolean, oz2):java.lang.Object");
     }
 }

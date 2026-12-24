@@ -1,10 +1,32 @@
 package defpackage;
-public final class y0g {
-    public final nvf a;
-    public final o2g b;
 
-    public y0g(hsa hsaVar) {
-        this.a = (nvf) hsaVar.b;
-        this.b = (o2g) hsaVar.c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class y0g extends c4 {
+    public static final Parcelable.Creator<y0g> CREATOR = new ynd((byte) 7);
+    public final boolean a;
+
+    public y0g(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof y0g) || this.a != ((y0g) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

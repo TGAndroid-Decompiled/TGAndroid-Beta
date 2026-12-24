@@ -1,24 +1,36 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public abstract class nw8 {
-    public final ImageReceiver a = new ImageReceiver(null);
+import java.util.HashSet;
+public final class nw8 extends View implements h0c {
+    public TextPaint a;
+    public int b;
 
-    public void a(View view) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.o0(view);
-        imageReceiver.H();
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        TextPaint textPaint = this.a;
+        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
+        pv8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(1.5f), pv8.d().e());
+        float descent = textPaint.descent();
+        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
     }
 
-    public void b() {
-        this.a.J();
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setColor(p0c.v0(null, p0c.U6, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 
-    public void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.h0(0.0f, 0.0f, i, i2);
-        imageReceiver.g(canvas);
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

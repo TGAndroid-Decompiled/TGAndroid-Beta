@@ -1,79 +1,82 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import org.telegram.messenger.a;
 public abstract class phf {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            switch (charAt) {
-                case '!':
-                case '\"':
-                case '#':
-                case '$':
-                case '%':
-                case '&':
-                case '\'':
-                case '(':
-                case ')':
-                case '*':
-                case '+':
-                case ',':
-                case '-':
-                case '.':
-                case '/':
-                    return true;
-                default:
-                    switch (charAt) {
-                        case ':':
-                        case ';':
-                        case '<':
-                        case '=':
-                        case '>':
-                        case '?':
-                        case '@':
-                            return true;
-                        default:
-                            switch (charAt) {
-                                case '[':
-                                case '\\':
-                                case ']':
-                                case '^':
-                                case '_':
-                                case '`':
-                                    return true;
-                                default:
-                                    switch (charAt) {
-                                        case '{':
-                                        case '|':
-                                        case '}':
-                                        case '~':
-                                            return true;
-                                        default:
-                                            return false;
-                                    }
-                            }
+    public static volatile File a;
+
+    public static File a(String str) {
+        File file = a;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/image");
+            a = file;
+        }
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return new File(file, str);
+    }
+
+    public static Bitmap b(String str) {
+        File a2 = a(str);
+        Bitmap bitmap = null;
+        if (!a2.exists()) {
+            return null;
+        }
+        try {
+            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
+        } catch (Throwable th) {
+            zf4.g(th, true);
+        }
+        if (bitmap == null) {
+            a2.delete();
+        }
+        return bitmap;
+    }
+
+    public static String c(long j) {
+        StringBuilder o = vu8.o(j, "photo_", "_w");
+        ConcurrentHashMap concurrentHashMap = w9d.a;
+        Point point = bm.q;
+        o.append(Math.min(1440, Math.min(point.x, point.y)));
+        return o.toString();
+    }
+
+    public static void d(String str, Bitmap bitmap) {
+        boolean compress;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            File a2 = a(str);
+            File parentFile = a2.getParentFile();
+            StringBuilder m = o40.m(str, ".");
+            m.append(Thread.currentThread().getId());
+            m.append(".tmp");
+            File file = new File(parentFile, m.toString());
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(file);
+                if (bitmap.hasAlpha()) {
+                    compress = bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
+                } else {
+                    compress = bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream);
+                }
+                if (!compress) {
+                    fileOutputStream.close();
+                } else {
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    if (file.renameTo(a2)) {
                     }
+                }
+            } finally {
+                try {
+                } finally {
+                }
             }
         }
-        return false;
-    }
-
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
-        }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
     }
 }

@@ -1,55 +1,63 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.voip.VoIPService;
-public final class i7a implements TextureView.SurfaceTextureListener {
-    public final r7a a;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class i7a extends tf9 {
+    public final j7a g0;
 
-    public i7a(r7a r7aVar) {
-        this.a = r7aVar;
+    public i7a(j7a j7aVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, k0c k0cVar) {
+        super(null, i, view, tL_reactionCount, true, k0cVar);
+        this.g0 = j7aVar;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        Surface surface = new Surface(surfaceTexture);
-        r7a r7aVar = this.a;
-        r7aVar.u0 = surface;
-        r7aVar.v();
+    public final boolean e() {
+        if (this.v <= 0 && !this.t && this.E.k == 1.0f) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        r7a r7aVar = this.a;
-        Surface surface = r7aVar.u0;
-        r7aVar.u0 = null;
-        bm6 bm6Var = new bm6(surface, surfaceTexture, (byte) 3);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (r7aVar.v0 && sharedInstance != null) {
-            r7aVar.v0 = false;
-            sharedInstance.setRtmpStreamVideoOutput(null, bm6Var);
+    public final boolean h() {
+        return !e();
+    }
+
+    @Override
+    public final int i() {
+        return 18;
+    }
+
+    @Override
+    public final void s(float f) {
+        int i;
+        int i2;
+        int u0;
+        int i3 = this.h;
+        j7a j7aVar = this.g0;
+        boolean z = j7aVar.e;
+        k7a k7aVar = j7aVar.s;
+        if (z) {
+            i = p0c.ok;
         } else {
-            r7aVar.v0 = false;
-            bm6Var.run();
+            i = p0c.gb;
         }
-        return false;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        r7a r7aVar = this.a;
-        if (!r7aVar.x0) {
-            r7aVar.x0 = true;
-            cm.r(r7aVar.P0);
-            r7aVar.w.setVisibility(8);
-            r7aVar.x.setVisibility(8);
-            r7aVar.p();
-            r7aVar.j();
+        this.M = fp2.f(f, i3, p0c.u0(i, k7aVar.c));
+        int i4 = this.f;
+        if (j7aVar.e) {
+            i2 = p0c.u0(p0c.lk, k7aVar.c);
+        } else {
+            i2 = 0;
         }
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int f2 = fp2.f(f, i4, i2);
+        this.N = f2;
+        this.M = p0c.s(f2, this.M);
+        int i5 = this.g;
+        if (j7aVar.e) {
+            u0 = 1526726655;
+        } else {
+            u0 = p0c.u0(p0c.hb, k7aVar.c);
+        }
+        this.O = fp2.f(f, i5, u0);
     }
 }

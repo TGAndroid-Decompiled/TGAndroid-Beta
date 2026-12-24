@@ -2,36 +2,20 @@ package org.telegram.ui.Components;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
 import org.telegram.ui.Components.ThemeEditorView;
 public final class y extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final ThemeEditorView.EditorAlert b;
+    public final ThemeEditorView.EditorAlert a;
 
-    public y(ThemeEditorView.EditorAlert editorAlert, boolean z) {
-        this.b = editorAlert;
-        this.a = z;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        AnimatorSet[] animatorSetArr = this.b.v1;
-        AnimatorSet animatorSet = animatorSetArr[0];
-        if (animatorSet != null && animatorSet.equals(animator)) {
-            animatorSetArr[0] = null;
-        }
+    public y(ThemeEditorView.EditorAlert editorAlert) {
+        this.a = editorAlert;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        ThemeEditorView.EditorAlert editorAlert = this.b;
-        AnimatorSet[] animatorSetArr = editorAlert.v1;
-        AnimatorSet animatorSet = animatorSetArr[0];
-        if (animatorSet != null && animatorSet.equals(animator)) {
-            if (!this.a) {
-                editorAlert.u1[0].setVisibility(4);
-            }
-            animatorSetArr[0] = null;
-        }
+        ThemeEditorView.EditorAlert editorAlert = this.a;
+        editorAlert.i1.setVisibility(4);
+        editorAlert.l1.setVisibility(4);
+        editorAlert.p1.setVisibility(4);
+        editorAlert.x1 = false;
     }
 }

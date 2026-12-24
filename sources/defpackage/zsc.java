@@ -1,112 +1,113 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
-public final class zsc implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+import java.util.ArrayList;
+public final class zsc {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final ArrayList d;
 
-    public zsc(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public zsc(btc btcVar) {
+        ArrayList arrayList = new ArrayList();
+        this.d = arrayList;
+        this.a = btcVar.b;
+        this.b = btcVar.i;
+        this.c = btcVar.j;
+        arrayList.add(btcVar);
     }
 
-    public final void a() {
-        ?? r1;
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT < 28) {
-                r1 = new Object();
-            } else {
-                r1 = new Object();
-            }
-            if (r1.k(spannable)) {
-                this.b = new SpannableString(spannable);
+    public final btc a() {
+        ArrayList arrayList = this.d;
+        btc btcVar = null;
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            btc btcVar2 = (btc) obj;
+            if (btcVar2.b()) {
+                return btcVar2;
             }
         }
-        this.a = true;
+        long j = Long.MAX_VALUE;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            btc btcVar3 = (btc) arrayList.get(i2);
+            if (btcVar3.k < j && ctc.C0(btcVar3.m)) {
+                j = btcVar3.k;
+                btcVar = btcVar3;
+            }
+        }
+        if (btcVar != null) {
+            return btcVar;
+        }
+        return (btc) arrayList.get(0);
     }
 
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
+    public final int b() {
+        int min = Math.min(this.b, this.c);
+        if (Math.abs(min - 2160) < 55) {
+            return 2160;
+        }
+        if (Math.abs(min - 1440) < 55) {
+            return 1440;
+        }
+        if (Math.abs(min - 1080) < 55) {
+            return 1080;
+        }
+        if (Math.abs(min - 720) < 55) {
+            return 720;
+        }
+        if (Math.abs(min - 480) < 55) {
+            return 480;
+        }
+        if (Math.abs(min - 360) < 55) {
+            return 360;
+        }
+        if (Math.abs(min - 240) < 55) {
+            return 240;
+        }
+        if (Math.abs(min - 144) < 55) {
+            return 144;
+        }
+        return min;
     }
 
-    @Override
-    public final IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override
-    public final java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override
     public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final j$.util.stream.IntStream chars() {
-        return gj0.b(this.b);
-    }
-
-    @Override
-    public final j$.util.stream.IntStream codePoints() {
-        return gj0.c(this.b);
-    }
-
-    public zsc(Spannable spannable) {
-        this.b = spannable;
+        String str;
+        boolean z = hqa.O0;
+        boolean z2 = this.a;
+        String str2 = "";
+        if (z) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(this.b);
+            sb.append("x");
+            sb.append(this.c);
+            if (!z2) {
+                str = "";
+            } else {
+                str = " (" + wi6.M0(2131746042, null) + ")";
+            }
+            sb.append(str);
+            sb.append("\n");
+            ArrayList arrayList = this.d;
+            sb.append(bm.j0((long) ((btc) arrayList.get(0)).l, false, false).replace(" ", ""));
+            sb.append("/s");
+            if (((btc) arrayList.get(0)).m != null) {
+                str2 = ", " + ((btc) arrayList.get(0)).m;
+            }
+            sb.append(str2);
+            return sb.toString();
+        }
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(b());
+        sb2.append("p");
+        if (z2) {
+            str2 = " (" + wi6.M0(2131746042, null) + ")";
+        }
+        sb2.append(str2);
+        return sb2.toString();
     }
 }

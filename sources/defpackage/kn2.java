@@ -1,78 +1,75 @@
 package defpackage;
 
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
-public final class kn2 implements apd {
-    static {
-        Pattern.compile("[0-9]+");
-    }
+public final class kn2 {
+    public static ArrayList f;
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int[] d;
+    public final ArrayList e = new ArrayList();
 
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        int length = charSequence.length();
-        if (i < length) {
-            char charAt2 = charSequence.charAt(i);
-            if (charAt2 == 241) {
-                return 4;
-            }
-            if (charAt2 >= '0' && charAt2 <= '9') {
-                int i2 = i + 1;
-                if (i2 < length && (charAt = charSequence.charAt(i2)) >= '0' && charAt <= '9') {
-                    return 3;
-                }
-                return 2;
+    public kn2(String str) {
+        str = str == null ? "." : str;
+        this.a = str;
+        String[] split = str.split("/");
+        int length = split.length;
+        this.c = length;
+        this.d = new int[length];
+        int i = 0;
+        for (int i2 = 0; i2 < split.length; i2++) {
+            this.d[i2] = split[i2].length();
+            i = Math.max(i, split[i2].length());
+        }
+        this.b = i;
+        for (int i3 = 0; i3 < split.length; i3++) {
+            for (int i4 = 0; i4 < split[i3].length(); i4++) {
+                this.e.add(new jn2(this, i4, i3));
             }
         }
-        return 1;
     }
 
-    public static boolean[] b(int i, ArrayList arrayList) {
-        int[] iArr;
-        int i2 = i % 103;
-        if (i2 >= 0) {
-            int[][] iArr2 = sa3.a;
-            arrayList.add(iArr2[i2]);
-            arrayList.add(iArr2[106]);
-            int size = arrayList.size();
-            int i3 = 0;
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                for (int i5 : (int[]) obj) {
-                    i3 += i5;
-                }
-            }
-            boolean[] zArr = new boolean[i3];
-            int size2 = arrayList.size();
-            int i6 = 0;
-            int i7 = 0;
-            while (i7 < size2) {
-                Object obj2 = arrayList.get(i7);
-                i7++;
-                boolean z = true;
-                int i8 = 0;
-                int i9 = i6;
-                for (int i10 : (int[]) obj2) {
-                    int i11 = 0;
-                    while (i11 < i10) {
-                        zArr[i9] = z;
-                        i11++;
-                        i9++;
-                    }
-                    i8 += i10;
-                    z = !z;
-                }
-                i6 += i8;
-            }
-            return zArr;
+    public static ArrayList a() {
+        if (f == null) {
+            ArrayList arrayList = new ArrayList();
+            f = arrayList;
+            arrayList.add(new kn2("./."));
+            f.add(new kn2(".."));
+            f.add(new kn2("../."));
+            f.add(new kn2("./.."));
+            f.add(new kn2("././."));
+            f.add(new kn2("..."));
+            f.add(new kn2("../.."));
+            f.add(new kn2("./../.."));
+            f.add(new kn2("../../."));
+            f.add(new kn2("../../.."));
+            boolean z = l21.a;
         }
-        nn6.k("Unable to compute a valid input checksum");
-        return null;
+        return f;
     }
 
-    @Override
-    public final defpackage.ml0 r0(java.lang.String r28, defpackage.vg0 r29, java.util.EnumMap r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kn2.r0(java.lang.String, vg0, java.util.EnumMap):ml0");
+    public static int b() {
+        ArrayList a = a();
+        int size = a.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = a.get(i2);
+            i2++;
+            i = Math.max(i, ((kn2) obj).e.size());
+        }
+        return i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof kn2) {
+            return TextUtils.equals(this.a, ((kn2) obj).a);
+        }
+        return false;
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

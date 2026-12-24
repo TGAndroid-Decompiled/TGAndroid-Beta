@@ -1,79 +1,63 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-public final class c57 {
-    public static final c57 d = new c57(new re3((byte) 21, false));
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final Uri a;
-    public final String b;
-    public final Bundle c;
+import android.os.RemoteException;
+public final class c57 implements Runnable {
+    public final byte a;
+    public final i57 b;
 
-    static {
-        String str = ovc.a;
-        e = "0";
-        f = "1";
-        g = "2";
+    public c57(i57 i57Var, byte b) {
+        this.a = b;
+        this.b = i57Var;
     }
 
-    public c57(re3 re3Var) {
-        this.a = (Uri) re3Var.b;
-        this.b = (String) re3Var.c;
-        this.c = (Bundle) re3Var.d;
-    }
-
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        i57 i57Var = this.b;
+        switch (b) {
+            case 0:
+                i57Var.getClass();
+                return;
+            case 1:
+                synchronized (i57Var.a) {
+                    if (!i57Var.v) {
+                        final hla R0 = i57Var.t.R0();
+                        if (!i57Var.c.hasMessages(1)) {
+                            hla hlaVar = i57Var.s.c;
+                            pq8 pq8Var = R0.a;
+                            int i = pq8Var.b;
+                            pq8 pq8Var2 = hlaVar.a;
+                            if (i == pq8Var2.b && pq8Var.e == pq8Var2.e && pq8Var.h == pq8Var2.h && pq8Var.i == pq8Var2.i) {
+                                b57 b57Var = i57Var.g.b;
+                                lv5 M = b57Var.M();
+                                for (int i2 = 0; i2 < M.size(); i2++) {
+                                    final g47 g47Var = (g47) M.get(i2);
+                                    b57Var.C0();
+                                    iv2 iv2Var = (iv2) ((pt) b57Var.c).get(g47Var);
+                                    final boolean b0 = b57Var.b0(g47Var, 16);
+                                    final boolean b02 = b57Var.b0(g47Var, 17);
+                                    i57Var.c(g47Var, new h57() {
+                                        @Override
+                                        public final void d(f47 f47Var, int i3) {
+                                            f47Var.i(i3, hla.this, b0, b02, g47Var.c);
+                                        }
+                                    });
+                                }
+                                try {
+                                    i57Var.h.l.i(0, R0, true, true, 0);
+                                } catch (RemoteException e) {
+                                    rtd.d("MediaSessionImpl", "Exception in using media1 API", e);
+                                }
+                            }
+                        }
+                        i57Var.r();
+                        return;
+                    }
+                    return;
+                }
+            default:
+                i57Var.r();
+                return;
         }
-        if (!(obj instanceof c57)) {
-            return false;
-        }
-        c57 c57Var = (c57) obj;
-        if (Objects.equals(this.a, c57Var.a) && Objects.equals(this.b, c57Var.b)) {
-            if (this.c == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (c57Var.c == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z == z2) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int i = 0;
-        Uri uri = this.a;
-        if (uri == null) {
-            hashCode = 0;
-        } else {
-            hashCode = uri.hashCode();
-        }
-        int i2 = hashCode * 31;
-        String str = this.b;
-        if (str == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        if (this.c != null) {
-            i = 1;
-        }
-        return i3 + i;
     }
 }

@@ -1,38 +1,20 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public final class ku3 {
-    public static ArrayList j;
-    public static ku3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final rw m = new rw((byte) 6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public o1 i;
+import java.util.UUID;
+public interface ku3 {
+    UUID a();
 
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = g31.a;
-            pj4.g(new RuntimeException("wrong thread"), true);
-            return;
-        }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (!arrayList.isEmpty()) {
-                j = (ArrayList) nk4.n(1, arrayList);
-            } else {
-                j = new ArrayList(100);
-            }
-            cm.f3(m);
-        }
-        j.add(runnable);
-    }
+    boolean b();
+
+    void c(nu3 nu3Var);
+
+    void d(nu3 nu3Var);
+
+    int e();
+
+    boolean f(String str);
+
+    ju3 g();
+
+    uv4 h();
 }

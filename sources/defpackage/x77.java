@@ -1,16 +1,29 @@
 package defpackage;
-public final class x77 {
-    public final d77 a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
 
-    public x77(d77 d77Var, int i, boolean z, boolean z2, boolean z3) {
-        this.a = d77Var;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+public final class x77 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final AudioTrack c;
+
+    public x77(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
+    }
+
+    @Override
+    public final Object call(long j) {
+        byte b = this.a;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                return MediaStream.d(mediaStream, audioTrack, j);
+            default:
+                return MediaStream.g(mediaStream, audioTrack, j);
+        }
     }
 }

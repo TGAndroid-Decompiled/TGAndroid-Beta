@@ -1,45 +1,77 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class qud extends oud {
-    public static final qud w = new qud(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qud extends c4 {
+    public static final Parcelable.Creator<qud> CREATOR = new zyf((byte) 13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
 
-    public qud(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+    public qud() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            vu8.A("{ completionToken: '", str, "' } ", sb);
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            vu8.A("{ accountName: '", str2, "' } ", sb);
+        }
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
+            }
+            sb.append("] } ");
+        }
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
     }
 
     @Override
-    public final Object get(int i) {
-        lqf.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        int i2 = this.a;
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.l(parcel, 3, this.c);
+        ucf.l(parcel, 4, this.d);
+        ucf.c(parcel, 5, this.e);
+        ucf.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        ucf.s(parcel, r);
     }
 
-    @Override
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
-    }
-
-    @Override
-    public final int m() {
-        return this.s ? 1 : 0;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s ? 1 : 0;
+    public qud(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

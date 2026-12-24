@@ -1,17 +1,19 @@
 package defpackage;
-public final class vhe implements j58 {
-    public static final vhe a = new Object();
 
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vhe extends c4 {
+    public static final Parcelable.Creator<vhe> CREATOR = new uhe((byte) 8);
+    public final String a;
+
+    public vhe(String str) {
+        this.a = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.s(parcel, r);
     }
 }

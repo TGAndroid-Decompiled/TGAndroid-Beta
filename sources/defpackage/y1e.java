@@ -1,28 +1,50 @@
 package defpackage;
+public final class y1e implements s9e {
+    public static final y1e b = new y1e((byte) 0);
+    public final byte a;
 
-import java.io.Serializable;
-public final class y1e extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
-
-    public y1e(Object obj, m3 m3Var) {
-        super((byte) 1, false);
-        this.b = obj;
-        this.c = m3Var;
+    public y1e(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return b2e.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
     }
 
     @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final ide zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!b2e.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (ide) b2e.d(cls.asSubclass(b2e.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

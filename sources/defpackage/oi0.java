@@ -1,33 +1,45 @@
 package defpackage;
 
-import android.os.Message;
-import android.util.Log;
-import android.util.Pair;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class oi0 extends yo9 {
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class oi0 extends c4 {
+    public static final Parcelable.Creator<oi0> CREATOR = new fkd((byte) 20);
+    public final boolean a;
+    public final String b;
+
+    public oi0(String str, boolean z) {
+        if (z) {
+            raf.h(str);
+        }
+        this.a = z;
+        this.b = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof oi0)) {
+            return false;
+        }
+        oi0 oi0Var = (oi0) obj;
+        if (this.a == oi0Var.a && o9f.a(this.b, oi0Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    }
+
     @Override
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            if (i != 2) {
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-                sb.append("Don't know how to handle message: ");
-                sb.append(i);
-                Log.wtf("BasePendingResult", sb.toString(), new Exception());
-                return;
-            }
-            ((BasePendingResult) message.obj).e(Status.n);
-            return;
-        }
-        Pair pair = (Pair) message.obj;
-        lvf lvfVar = (lvf) pair.first;
-        eu9 eu9Var = (eu9) pair.second;
-        try {
-            lvfVar.a(eu9Var);
-        } catch (RuntimeException e) {
-            BasePendingResult.m(eu9Var);
-            throw e;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        ucf.l(parcel, 2, this.b);
+        ucf.s(parcel, r);
     }
 }

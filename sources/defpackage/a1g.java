@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public final class a1g extends m3 implements RandomAccess {
+public abstract class a1g extends hid implements nod {
+    public static final int b = 0;
 }

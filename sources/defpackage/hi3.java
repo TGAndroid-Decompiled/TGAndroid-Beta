@@ -1,88 +1,163 @@
 package defpackage;
 
-import android.opengl.GLES30;
-import java.util.ArrayDeque;
-import java.util.concurrent.ConcurrentLinkedQueue;
-public final class hi3 implements oyc {
-    public final byte a;
-    public final long b;
-    public final Object c;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import j$.util.Comparator$CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class hi3 {
+    public final ii3 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public HashMap f;
+    public CharSequence g;
 
-    public hi3(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public hi3(ii3 ii3Var) {
+        this.a = ii3Var;
     }
 
-    @Override
-    public final void run() {
-        boolean z = false;
-        switch (this.a) {
-            case 0:
-                mi3 mi3Var = (mi3) this.c;
-                long j = this.b;
-                synchronized (mi3Var) {
-                    while (mi3Var.h.d() < mi3Var.h.c && mi3Var.i.f() <= j) {
-                        i5c i5cVar = mi3Var.h;
-                        ArrayDeque arrayDeque = i5cVar.b;
-                        nif.q(!arrayDeque.isEmpty());
-                        i5cVar.a.add((l85) arrayDeque.remove());
-                        mi3Var.i.k();
-                        long k = mi3Var.j.k();
-                        if (k != -1) {
-                            GLES30.glDeleteSync(k);
+    public final void a(int i, fc7 fc7Var, TLRPC.Chat chat) {
+        int i2;
+        int i3;
+        int i4;
+        ArrayList arrayList;
+        long j;
+        boolean z;
+        int i5;
+        boolean z2;
+        if (fc7Var != null && chat != null) {
+            i2 = fc7Var.i1();
+        } else {
+            i2 = 0;
+        }
+        if (this.b != i2 || this.e) {
+            this.f = null;
+            this.c = 0;
+            this.d = false;
+            this.e = false;
+            this.b = i2;
+            TextPaint textPaint = p0c.C0[0];
+            if (chat != null) {
+                ArrayList m = pk7.u1(i).j4.m(chat.id);
+                if (m != null && !m.isEmpty()) {
+                    ArrayList arrayList2 = new ArrayList(m);
+                    Collections.sort(arrayList2, Comparator$CC.comparingInt(new hn((byte) 4)));
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    if (fc7Var != null && !bf2.p0(chat)) {
+                        j = fc7.f2(i, fc7Var.k, true, false);
+                        i4 = 1;
+                        arrayList = arrayList2;
+                        TLRPC.TL_forumTopic g = pk7.u1(i).j4.g(chat.id, j);
+                        if (g != null) {
+                            CharSequence j2 = ps4.j(g, textPaint, null);
+                            spannableStringBuilder.append(j2);
+                            if (g.unread_count > 0) {
+                                i5 = j2.length();
+                            } else {
+                                i5 = 0;
+                            }
+                            this.c = j2.length();
+                            if (fc7Var.Y3()) {
+                                this.d = false;
+                                z2 = false;
+                            } else {
+                                if (g.unread_count > 0) {
+                                    z2 = true;
+                                } else {
+                                    z2 = false;
+                                }
+                                this.d = z2;
+                            }
+                        } else {
+                            this.d = false;
+                            z2 = false;
+                            i5 = 0;
                         }
-                        c0e.d();
-                    }
-                    mi3Var.c();
-                }
-                return;
-            case 1:
-                wi3 wi3Var = (wi3) this.c;
-                long j2 = this.b;
-                mp4 mp4Var = wi3Var.k;
-                e85 e85Var = wi3Var.c;
-                ConcurrentLinkedQueue concurrentLinkedQueue = mp4Var.k;
-                mp4Var.h.h();
-                if (mp4Var.o == null) {
-                    nif.q(!mp4Var.p);
-                    if (!concurrentLinkedQueue.isEmpty()) {
-                        pac pacVar = (pac) concurrentLinkedQueue.remove();
-                        mp4Var.i(e85Var, pacVar.a, pacVar.b, j2);
-                        if (concurrentLinkedQueue.isEmpty() && mp4Var.t) {
-                            pp2 pp2Var = mp4Var.w;
-                            pp2Var.getClass();
-                            pp2Var.z();
-                            mp4Var.t = false;
-                            return;
+                        if (z2) {
+                            spannableStringBuilder.append((CharSequence) " ");
+                            spannableStringBuilder.setSpan(new gi3(bm.M(3.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+                            z = true;
+                        } else {
+                            z = false;
                         }
-                        return;
+                    } else {
+                        i4 = 1;
+                        arrayList = arrayList2;
+                        j = 0;
+                        z = false;
+                        i5 = 0;
                     }
-                    return;
-                }
-                return;
-            default:
-                mp4 mp4Var2 = (mp4) this.c;
-                long j3 = this.b;
-                o15 o15Var = mp4Var2.m;
-                i5c i5cVar2 = mp4Var2.l;
-                if (mp4Var2.o != null) {
-                    z = true;
-                }
-                nif.q(z);
-                while (i5cVar2.d() < i5cVar2.c && o15Var.f() <= j3) {
-                    ArrayDeque arrayDeque2 = i5cVar2.b;
-                    nif.q(!arrayDeque2.isEmpty());
-                    i5cVar2.a.add((l85) arrayDeque2.remove());
-                    o15Var.k();
-                    long k2 = mp4Var2.n.k();
-                    if (k2 != -1) {
-                        GLES30.glDeleteSync(k2);
+                    if (bf2.p0(chat)) {
+                        this.f = new HashMap();
+                        int i6 = 0;
+                        while (i6 < Math.min(4, arrayList.size())) {
+                            if (spannableStringBuilder.length() != 0) {
+                                spannableStringBuilder.append((CharSequence) "  ");
+                            }
+                            ArrayList arrayList3 = arrayList;
+                            long n = qi3.n(((TLRPC.TL_forumTopic) arrayList3.get(i6)).from_id);
+                            pd0 pd0Var = new pd0(i, this.a);
+                            pd0Var.h = false;
+                            pd0Var.c(n);
+                            this.f.put(Long.valueOf(n), pd0Var);
+                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(qi3.k(znc.t0, n));
+                            valueOf.insert(0, (CharSequence) "  ");
+                            valueOf.setSpan(pd0Var, 0, i4, 33);
+                            spannableStringBuilder.append((CharSequence) valueOf);
+                            i6++;
+                            arrayList = arrayList3;
+                            i4 = 1;
+                        }
+                    } else {
+                        ArrayList arrayList4 = arrayList;
+                        boolean z3 = true;
+                        for (int i7 = 0; i7 < Math.min(4, arrayList4.size()); i7++) {
+                            TextPaint textPaint2 = textPaint;
+                            if (((TLRPC.TL_forumTopic) arrayList4.get(i7)).id == j) {
+                                textPaint = textPaint2;
+                            } else {
+                                if (spannableStringBuilder.length() != 0) {
+                                    if (z3 && z) {
+                                        spannableStringBuilder.append((CharSequence) " ");
+                                    } else {
+                                        spannableStringBuilder.append((CharSequence) ", ");
+                                    }
+                                }
+                                textPaint = textPaint2;
+                                spannableStringBuilder.append(ps4.j((TLRPC.ForumTopic) arrayList4.get(i7), textPaint, null));
+                                z3 = false;
+                            }
+                        }
                     }
-                    c0e.d();
-                    mp4Var2.u.G();
+                    if (i5 > 0) {
+                        Typeface o = bm.o();
+                        int i8 = p0c.R8;
+                        ?? metricAffectingSpan = new MetricAffectingSpan();
+                        metricAffectingSpan.a = o;
+                        metricAffectingSpan.c = i8;
+                        metricAffectingSpan.b = p0c.v0(null, i8, false);
+                        spannableStringBuilder.setSpan(metricAffectingSpan, 0, Math.min(spannableStringBuilder.length(), i5 + 2), 0);
+                    }
+                    this.g = spannableStringBuilder;
+                } else if (!pk7.u1(i).j4.f(chat.id)) {
+                    pk7.u1(i).j4.o(0, chat.id, true);
+                    this.g = wi6.M0(2131748448, null);
+                    this.e = true;
+                } else {
+                    if (bf2.p0(chat)) {
+                        i3 = 2131747787;
+                    } else {
+                        i3 = 2131747734;
+                    }
+                    this.g = wi6.M0(i3, null);
                 }
-                return;
+            }
         }
     }
 }

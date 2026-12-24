@@ -1,42 +1,34 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class no5 implements TextWatcher {
-    public final oo5 a;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class no5 {
+    public final mo5 a;
+    public final HashMap b;
+    public final ArrayList c;
+    public String d;
 
-    public no5(oo5 oo5Var) {
-        this.a = oo5Var;
+    public no5(mo5 mo5Var, String str, Uri uri, int i) {
+        this.a = mo5Var;
+        HashMap hashMap = new HashMap();
+        this.b = hashMap;
+        hashMap.put(str, uri);
+        this.d = str;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        if (i != -1) {
+            arrayList.add(Integer.valueOf(i));
+        }
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        String trim = editable.toString().trim();
-        oo5 oo5Var = this.a;
-        ro5 ro5Var = oo5Var.h;
-        if (oo5Var.c != 0) {
-            ro5Var.getConnectionsManager().cancelRequest(oo5Var.c, true);
-            oo5Var.c = 0;
-        }
-        dg5 dg5Var = oo5Var.d;
-        if (dg5Var != null) {
-            cm.r(dg5Var);
-        }
-        oo5Var.e = null;
-        if (trim.isEmpty()) {
-            ro5Var.p0(null);
-            return;
-        }
-        dg5 dg5Var2 = new dg5(this, trim, (byte) 8);
-        oo5Var.d = dg5Var2;
-        cm.g3(dg5Var2, 300L);
+    public final xv5 a() {
+        return xv5.q(this.b.keySet());
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final Uri b() {
+        Uri uri = (Uri) this.b.get(this.d);
+        uri.getClass();
+        return uri;
     }
 }

@@ -1,29 +1,56 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-import org.telegram.ui.LaunchActivity;
-public final class cd6 implements ValueAnimator.AnimatorUpdateListener {
+public final class cd6 implements Runnable {
     public final byte a;
-    public final LaunchActivity b;
+    public final jd6 b;
+    public final String c;
 
-    public cd6(LaunchActivity launchActivity, byte b) {
+    public cd6(jd6 jd6Var, String str, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = jd6Var;
+        this.c = str;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        LaunchActivity launchActivity = this.b;
+        String str = this.c;
+        jd6 jd6Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.G1;
-                launchActivity.y0.invalidate();
+                if ("disable".equalsIgnoreCase(str)) {
+                    jd6Var.y("disablePasscodeRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    jd6Var.y("changePasscodeRow");
+                }
+                if ("auto-lock".equalsIgnoreCase(str)) {
+                    jd6Var.y("autoLockRow");
+                }
+                if ("fingerprint".equalsIgnoreCase(str)) {
+                    jd6Var.y("fingerprintRow");
+                    return;
+                }
+                return;
+            case 1:
+                if (jd6Var.a()) {
+                    jd6Var.x(str);
+                    return;
+                }
+                return;
+            case 2:
+                if ("disable".equalsIgnoreCase(str)) {
+                    jd6Var.y("turnPasswordOffRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    jd6Var.y("changePasswordRow");
+                }
+                if ("change-email".equalsIgnoreCase(str)) {
+                    jd6Var.y("emailRow");
+                    return;
+                }
                 return;
             default:
-                String str2 = LaunchActivity.G1;
-                launchActivity.getClass();
-                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                jd6Var.x(str);
                 return;
         }
     }

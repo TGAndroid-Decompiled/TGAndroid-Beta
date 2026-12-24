@@ -1,91 +1,212 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class a83 extends Drawable {
-    public final Drawable a;
-    public final RectF b = new RectF();
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public final int f;
-    public float g;
-    public boolean h;
-    public float i;
-    public float j;
-    public float k;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.widget.EditText;
+public final class a83 extends ViewGroup {
+    public final y73 a;
+    public EditText b;
+    public final View[] c;
+    public View d;
+    public boolean e;
+    public boolean f;
+    public final x73 h;
+    public boolean n;
+    public final x73 r;
+    public int s;
+    public int w;
 
-    public a83(Context context, int i, int i2) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.a = context.getDrawable(i);
-        this.f = i2;
-        Paint.Style style = Paint.Style.STROKE;
-        fr1.r(paint, style, 1.7f);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-16777216);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(cm.O(2.5f));
+    public a83(Context context) {
+        super(context);
+        String str;
+        int i;
+        this.c = new View[12];
+        int i2 = 0;
+        this.h = new x73(this, (byte) 0);
+        this.r = new x73(this, (byte) 1);
+        for (int i3 = 0; i3 < 11; i3++) {
+            if (i3 != 9) {
+                switch (i3) {
+                    case 1:
+                        str = "ABC";
+                        break;
+                    case 2:
+                        str = "DEF";
+                        break;
+                    case 3:
+                        str = "GHI";
+                        break;
+                    case 4:
+                        str = "JKL";
+                        break;
+                    case 5:
+                        str = "MNO";
+                        break;
+                    case 6:
+                        str = "PQRS";
+                        break;
+                    case 7:
+                        str = "TUV";
+                        break;
+                    case 8:
+                        str = "WXYZ";
+                        break;
+                    case 9:
+                    default:
+                        str = "";
+                        break;
+                    case 10:
+                        str = "+";
+                        break;
+                }
+                if (i3 != 10) {
+                    i = i3 + 1;
+                } else {
+                    i = 0;
+                }
+                String valueOf = String.valueOf(i);
+                this.c[i3] = new z73(context, valueOf, str);
+                this.c[i3].setOnClickListener(new cd1(this, valueOf, (byte) 28));
+                addView(this.c[i3]);
+            }
+        }
+        y73 y73Var = new y73(this, context, new pr4(context, new m32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 1)), (byte) 0);
+        this.a = y73Var;
+        y73Var.setImageResource(2131232107);
+        r1c.s(y73Var, p0c.A6, null, PorterDuff.Mode.SRC_ATOP);
+        int M = bm.M(11.0f);
+        y73Var.setPadding(M, M, M, M);
+        y73Var.setOnClickListener(new f20((byte) 1));
+        this.c[11] = y73Var;
+        addView(y73Var);
+        while (true) {
+            View[] viewArr = this.c;
+            if (i2 < viewArr.length) {
+                View view = viewArr[i2];
+                if (view != null) {
+                    bdf.b(view, 0.02f, 1.2f);
+                    a(i2, view);
+                }
+                i2++;
+            } else {
+                return;
+            }
+        }
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.h != z) {
-            this.h = z;
-            float f = 0.0f;
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
+    public static void a(int i, View view) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        float f;
+        float f2;
+        float f3;
+        boolean z4 = true;
+        if (i < 3) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i2 = i % 3;
+        if (i2 == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (i2 == 2) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (i <= 8) {
+            z4 = false;
+        }
+        int i3 = p0c.c6;
+        int v0 = p0c.v0(null, i3, false);
+        int p = fp2.p(p0c.v0(null, i3, false), 30);
+        float f4 = 12.0f;
+        if (z2 && z) {
+            f = 24.0f;
+        } else {
+            f = 12.0f;
+        }
+        int M = bm.M(f);
+        if (z3 && z) {
+            f2 = 24.0f;
+        } else {
+            f2 = 12.0f;
+        }
+        int M2 = bm.M(f2);
+        if (z3 && z4) {
+            f3 = 24.0f;
+        } else {
+            f3 = 12.0f;
+        }
+        int M3 = bm.M(f3);
+        if (z2 && z4) {
+            f4 = 24.0f;
+        }
+        tx9 h0 = p0c.h0(M, M2, M3, bm.M(f4), v0, p, p);
+        n1c M4 = r1c.M(i3);
+        n1c g = r1c.g(i3, 30);
+        view.setBackground(h0);
+        r1c.j(view, h0, M4, g, null);
+    }
+
+    @Override
+    public final boolean canScrollHorizontally(int i) {
+        return true;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int E = vu8.E(32.0f, getWidth(), 3);
+        int E2 = vu8.E(42.0f, getHeight(), 4);
+        int i5 = 0;
+        while (true) {
+            View[] viewArr = this.c;
+            if (i5 < viewArr.length) {
+                int M = bm.M(6.0f) + E;
+                int M2 = bm.M(10.0f) + (M * (i5 % 3));
+                int M3 = bm.M(6.0f) + E2;
+                int M4 = bm.M(10.0f) + (M3 * (i5 / 3));
+                View view = viewArr[i5];
+                if (view != null) {
+                    view.layout(M2, M4, M2 + E, M4 + E2);
                 }
-                this.g = f;
+                i5++;
             } else {
-                if (!z) {
-                    f = 1.0f;
-                }
-                this.g = f;
+                return;
             }
-            invalidateSelf();
         }
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a83.draw(android.graphics.Canvas):void");
+    public final void onMeasure(int i, int i2) {
+        View[] viewArr;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int E = vu8.E(32.0f, getWidth(), 3);
+        int E2 = vu8.E(42.0f, getHeight(), 4);
+        for (View view : this.c) {
+            if (view != null) {
+                view.measure(View.MeasureSpec.makeMeasureSpec(E, 1073741824), View.MeasureSpec.makeMeasureSpec(E2, 1073741824));
+            }
+        }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    public void setDispatchBackWhenEmpty(boolean z) {
+        this.e = z;
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
+    public void setEditText(EditText editText) {
+        this.b = editText;
+        this.e = false;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.a.setBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setViewToFindFocus(View view) {
+        this.d = view;
     }
 }

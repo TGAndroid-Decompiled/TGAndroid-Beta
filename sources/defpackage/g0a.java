@@ -1,51 +1,64 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.RectF;
-public final class g0a extends yz9 {
-    public final Paint c0;
+import android.graphics.drawable.Drawable;
+public final class g0a extends Drawable {
+    public static Paint c;
+    public final byte a;
+    public Paint b;
 
-    public g0a(d1a d1aVar, Rect rect, int i) {
-        super(d1aVar, rect, i);
-        this.c0 = new Paint(1);
+    public g0a(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final int J() {
-        Rect rect = this.b;
-        return cm.M(12.0f) + rect.top + rect.bottom;
-    }
-
-    @Override
-    public final int L() {
-        return cm.M(32.0f);
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        int i;
-        d1a d1aVar = this.a;
-        int i2 = d1aVar.C;
-        int i3 = d1aVar.S;
-        int i4 = i2 + i3 + d1aVar.T;
-        Rect rect = this.b;
-        int i5 = rect.left;
-        int i6 = (i4 - i5) - rect.right;
-        int i7 = i6 / 2;
-        float f = (((i6 - i7) / 2.0f) - i3) + i5;
-        float M = (cm.M(12.0f) - cm.M(1.0f)) / 2.0f;
-        if (d1aVar.D()) {
-            i = j6c.fl;
-        } else {
-            i = j6c.el;
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - bm.M(1.0f), (getBounds().width() - bm.M(8.0f)) / 2.0f, this.b);
+                return;
+            default:
+                Rect bounds = getBounds();
+                canvas.drawCircle(bounds.centerX(), bounds.centerY(), Math.max(bounds.width(), bounds.height()) / 2, this.b);
+                return;
         }
-        int u0 = j6c.u0(i, d1aVar.D);
-        Paint paint = this.c0;
-        paint.setColor(u0);
-        RectF rectF = cm.P;
-        rectF.set(f, M, i7 + f, cm.M(1.0f) + M);
-        canvas.drawRoundRect(rectF, cm.M(0.5f), cm.M(0.5f), paint);
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return -2;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

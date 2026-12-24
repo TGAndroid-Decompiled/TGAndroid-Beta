@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class wee {
-    public void b() {
+public final class wee implements m08 {
+    public static final wee a = new Object();
+
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)));
     }
 
-    public void c(bl0 bl0Var) {
-    }
-
-    public void a(int i, CharSequence charSequence) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

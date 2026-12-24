@@ -1,27 +1,34 @@
 package defpackage;
 
-import android.view.View;
-public final class sx8 implements View.OnClickListener {
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+public final class sx8 implements Runnable {
     public final byte a;
-    public final y56 b;
+    public final PrivacyControlActivity b;
 
-    public sx8(y56 y56Var, byte b) {
+    public sx8(PrivacyControlActivity privacyControlActivity, byte b) {
         this.a = b;
-        this.b = y56Var;
+        this.b = privacyControlActivity;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        y56 y56Var = this.b;
+        PrivacyControlActivity privacyControlActivity = this.b;
         switch (b) {
             case 0:
-                w41.e();
-                y56Var.s();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            case 1:
+                privacyControlActivity.H0();
+                return;
+            case 2:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
                 return;
             default:
-                w41.e();
-                y56Var.s();
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 return;
         }
     }

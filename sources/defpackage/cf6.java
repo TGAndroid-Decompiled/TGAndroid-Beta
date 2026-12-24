@@ -1,13 +1,7 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Intent;
-public interface cf6 {
-    void a(String str, ye6 ye6Var);
-
-    ye6 b(Class cls, String str);
-
-    Activity e();
-
-    void startActivityForResult(Intent intent, int i);
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+public interface cf6 extends Future {
+    void b(Runnable runnable, Executor executor);
 }

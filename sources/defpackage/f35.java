@@ -1,70 +1,66 @@
 package defpackage;
-public final class f35 {
-    public static final f35 h = new f35(4201, 4096, 1);
-    public static final f35 i = new f35(1033, 1024, 1);
-    public static final f35 j = new f35(67, 64, 1);
-    public static final f35 k = new f35(19, 16, 1);
-    public static final f35 l = new f35(285, 256, 0);
-    public static final f35 m = new f35(301, 256, 1);
-    public final int[] a;
-    public final int[] b;
-    public final g35 c;
-    public final g35 d;
-    public final short e;
-    public final short f;
-    public final boolean g;
 
-    public f35(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
-        this.a = new int[i3];
-        this.b = new int[i3];
-        int i5 = 1;
-        for (int i6 = 0; i6 < i3; i6++) {
-            this.a[i6] = i5;
-            i5 <<= 1;
-            if (i5 >= i3) {
-                i5 = (i5 ^ i2) & (i3 - 1);
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+public final class f35 implements nb4, u45, lj0 {
+    public final a45 a;
+
+    public f35(a45 a45Var) {
+        this.a = a45Var;
+    }
+
+    @Override
+    public final void b(pj0 pj0Var, List list) {
+        int i;
+        a45 a45Var = this.a;
+        ArrayList arrayList = a45Var.c2;
+        Iterator it = list.iterator();
+        long j = 0;
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            }
+            jz8 jz8Var = (jz8) it.next();
+            int size = arrayList.size();
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    t25 t25Var = (t25) obj;
+                    if (t25Var.h() != null && t25Var.h().equals(jz8Var.c)) {
+                        t25Var.h = jz8Var;
+                        if (t25Var.f() > j) {
+                            j = t25Var.f();
+                        }
+                    }
+                }
             }
         }
-        for (int i7 = 0; i7 < i3 - 1; i7++) {
-            this.b[this.a[i7]] = i7;
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            ((t25) obj2).g = j;
         }
-        this.c = new g35(this, new int[]{0});
-        this.d = new g35(this, new int[]{1});
+        bm.g3(new mn4(a45Var, (byte) 20));
     }
 
-    public final g35 a(int i2, int i3) {
-        if (i2 >= 0) {
-            if (i3 == 0) {
-                return this.c;
-            }
-            int[] iArr = new int[i2 + 1];
-            iArr[0] = i3;
-            return new g35(this, iArr);
-        }
-        ce8.d();
-        return null;
+    @Override
+    public final int i() {
+        return p0c.u0(p0c.V5, this.a.H0);
     }
 
-    public final int b(int i2) {
-        if (i2 != 0) {
-            int i3 = this.b[i2];
-            return this.a[(this.e - i3) - 1];
+    @Override
+    public final void y(int i, float f, float f2, ob4 ob4Var) {
+        dxa dxaVar = this.a.r2;
+        if (dxaVar != null) {
+            dxaVar.setTitlesAlpha(f);
         }
-        throw new ArithmeticException();
     }
 
-    public final int c(int i2, int i3) {
-        if (i2 != 0 && i3 != 0) {
-            int[] iArr = this.b;
-            return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
-        }
-        return 0;
-    }
-
-    public final String toString() {
-        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
+    @Override
+    public final void o0(float f, int i) {
     }
 }

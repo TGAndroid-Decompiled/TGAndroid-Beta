@@ -1,97 +1,46 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.recyclerview.widget.RecyclerView;
-public final class do9 extends r4 {
-    public final byte d = 0;
-    public final Object e;
+import org.telegram.tgnet.tl.TL_stars;
+public final class do9 implements Runnable {
+    public final byte a = 1;
+    public final go9 b;
+    public final TL_stars.TL_starGiftUnique c;
+    public final cqc[] d;
 
-    public do9(eo9 eo9Var) {
-        this.e = eo9Var;
+    public do9(go9 go9Var, TL_stars.TL_starGiftUnique tL_starGiftUnique, cqc[] cqcVarArr) {
+        this.b = go9Var;
+        this.c = tL_starGiftUnique;
+        this.d = cqcVarArr;
     }
 
     @Override
-    public final void b(android.view.View r2, android.view.accessibility.AccessibilityEvent r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.do9.b(android.view.View, android.view.accessibility.AccessibilityEvent):void");
-    }
-
-    @Override
-    public final void c(View view, v4 v4Var) {
-        boolean z;
-        byte b = this.d;
-        Object obj = this.e;
-        View.AccessibilityDelegate accessibilityDelegate = this.a;
+    public final void run() {
+        byte b = this.a;
+        cqc[] cqcVarArr = this.d;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        go9 go9Var = this.b;
         switch (b) {
             case 0:
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-                eo9 eo9Var = (eo9) obj;
-                boolean e = eo9Var.e();
-                RecyclerView recyclerView = eo9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    recyclerView.getLayoutManager().T(view, v4Var);
-                    return;
+                lp1 lp1Var = go9Var.a2;
+                if (lp1Var != null) {
+                    cqcVarArr[0] = (cqc) lp1Var.a(tL_starGiftUnique);
                 }
+                go9Var.dismiss();
                 return;
             default:
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                v4Var.i(z2d.class.getName());
-                z2d z2dVar = (z2d) obj;
-                x98 x98Var = z2dVar.e;
-                if (x98Var != null && x98Var.b() > 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                accessibilityNodeInfo.setScrollable(z);
-                if (z2dVar.canScrollHorizontally(1)) {
-                    v4Var.a(4096);
-                }
-                if (z2dVar.canScrollHorizontally(-1)) {
-                    v4Var.a(8192);
+                go9Var.P1.d.s(tL_starGiftUnique);
+                cqc cqcVar = cqcVarArr[0];
+                if (cqcVar != null) {
+                    cqcVar.a(Boolean.TRUE);
                     return;
                 }
                 return;
         }
     }
 
-    @Override
-    public final boolean d(View view, int i, Bundle bundle) {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                eo9 eo9Var = (eo9) obj;
-                if (super.d(view, i, bundle)) {
-                    return true;
-                }
-                boolean e = eo9Var.e();
-                RecyclerView recyclerView = eo9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    bl2 bl2Var = recyclerView.getLayoutManager().b.b;
-                }
-                return false;
-            default:
-                z2d z2dVar = (z2d) obj;
-                if (super.d(view, i, bundle)) {
-                    return true;
-                }
-                if (i != 4096) {
-                    if (i == 8192 && z2dVar.canScrollHorizontally(-1)) {
-                        z2dVar.setCurrentItem(z2dVar.f - 1);
-                        return true;
-                    }
-                } else if (z2dVar.canScrollHorizontally(1)) {
-                    z2dVar.setCurrentItem(z2dVar.f + 1);
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    public do9(z2d z2dVar) {
-        this.e = z2dVar;
+    public do9(go9 go9Var, cqc[] cqcVarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        this.b = go9Var;
+        this.d = cqcVarArr;
+        this.c = tL_starGiftUnique;
     }
 }

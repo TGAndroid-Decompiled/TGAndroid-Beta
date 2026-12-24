@@ -1,26 +1,11 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.ArrayList;
-public final class zmf implements pnf {
-    public final ArrayList a;
-
-    public zmf(Context context, hmf hmfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        hmfVar.getClass();
-        arrayList.add(new tof(context, hmfVar));
+public final class zmf extends wxf {
+    public final omf d() {
+        return ((bnf) this.b).l();
     }
 
-    @Override
-    public final void a(ty tyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((pnf) obj).a(tyVar);
-        }
+    public final void e(omf omfVar) {
+        c();
+        bnf.p((bnf) this.b, omfVar);
     }
 }

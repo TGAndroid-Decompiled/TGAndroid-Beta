@@ -1,5 +1,8 @@
 package defpackage;
+public abstract class re1 {
+    public static final int a = 0;
 
-import android.app.Service;
-public abstract class re1 extends Service {
+    static {
+        yo yoVar = ard.a;
+    }
 }

@@ -1,43 +1,18 @@
 package defpackage;
-public final class vac implements Runnable {
-    public final byte a;
-    public final fbc b;
-
-    public vac(fbc fbcVar, byte b) {
-        this.a = b;
-        this.b = fbcVar;
-    }
+public final class vac extends oya {
+    public boolean U;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fbc fbcVar = this.b;
-        switch (b) {
-            case 0:
-                dbc dbcVar = fbcVar.Q;
-                if (dbcVar != null) {
-                    long j = dbcVar.a;
-                    if (j > 0) {
-                        fbcVar.L = j;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                zac zacVar = fbcVar.a;
-                if (zacVar != null) {
-                    zacVar.u0();
-                    return;
-                }
-                return;
-            default:
-                zac zacVar2 = fbcVar.a;
-                if (zacVar2 != null) {
-                    zacVar2.H();
-                    return;
-                }
-                return;
+    public final void onMeasure(int i, int i2) {
+        J();
+        if (getKeyboardHeight() == 0 && !this.U) {
+            int i3 = pk7.d1().getInt("kbd_height", bm.M(200.0f));
+            this.f = i3;
+            setPadding(0, 0, 0, i3);
+        } else {
+            this.U = true;
+            setPadding(0, 0, 0, 0);
         }
+        super.onMeasure(i, i2);
     }
 }

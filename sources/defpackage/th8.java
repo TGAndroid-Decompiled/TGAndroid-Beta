@@ -1,32 +1,15 @@
 package defpackage;
+public final class th8 extends d6 {
+    public final zh8 a;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
-public final class th8 implements ji8 {
-    public final p a;
-
-    public th8(p pVar) {
-        this.a = pVar;
+    public th8(zh8 zh8Var) {
+        this.a = zh8Var;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.M0 = tL_payments_validateRequestedInfo;
-        pVar.P0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
+    public final void b(int i) {
+        if (i == -1) {
+            this.a.dismiss();
+        }
     }
 }

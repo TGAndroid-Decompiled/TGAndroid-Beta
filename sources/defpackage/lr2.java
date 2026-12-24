@@ -1,63 +1,68 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class lr2 extends js8 {
-    public final nr2 a;
+import org.telegram.tgnet.tl.TL_communities;
+public final class lr2 implements vpc {
+    public final byte a;
+    public final or2 b;
 
-    public lr2(nr2 nr2Var) {
-        this.a = nr2Var;
+    public lr2(or2 or2Var, byte b) {
+        this.a = b;
+        this.b = or2Var;
     }
 
     @Override
-    public final void F() {
-        this.a.x.getImageReceiver().u0(true, true);
-    }
-
-    @Override
-    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        TLRPC.FileLocation fileLocation2;
-        TLRPC.ChatPhoto chatPhoto;
-        if (fileLocation != null) {
-            nr2 nr2Var = this.a;
-            TLRPC.Chat M0 = nr2Var.getMessagesController().M0(Long.valueOf(nr2Var.c));
-            if (M0 == null || (chatPhoto = M0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
-                fileLocation2 = null;
-            }
-            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
-                int[] iArr = new int[2];
-                nr2Var.x.getLocationInWindow(iArr);
-                qs8 qs8Var = new qs8();
-                qs8Var.b = iArr[0];
-                qs8Var.c = iArr[1];
-                xf0 xf0Var = nr2Var.x;
-                qs8Var.d = xf0Var;
-                ImageReceiver imageReceiver = xf0Var.getImageReceiver();
-                qs8Var.a = imageReceiver;
-                qs8Var.f = -nr2Var.c;
-                qs8Var.e = imageReceiver.o();
-                qs8Var.g = -1L;
-                qs8Var.h = nr2Var.x.getImageReceiver().y();
-                qs8Var.k = 1.0f;
-                qs8Var.p = true;
-                return qs8Var;
-            }
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        boolean z = false;
+        or2 or2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                or2Var.q.dismiss();
+                or2Var.q = null;
+                or2Var.r = 0;
+                if (tL_error != null) {
+                    or2Var.c.g0(tL_error, false);
+                    return;
+                }
+                nr2 nr2Var = or2Var.h;
+                if (nr2Var != null) {
+                    nr2Var.close();
+                    return;
+                }
+                return;
+            case 1:
+                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                or2Var.m = false;
+                if (peerLinkRequests != null) {
+                    or2Var.j.addAll(peerLinkRequests.requests);
+                    String str = peerLinkRequests.next_offset;
+                    or2Var.k = str;
+                    or2Var.l = peerLinkRequests.total_count;
+                    if (str == null) {
+                        z = true;
+                    }
+                    or2Var.n = z;
+                    or2Var.a();
+                    nr2 nr2Var2 = or2Var.h;
+                    if (nr2Var2 != null) {
+                        nr2Var2.C();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (tL_error3 != null) {
+                    or2Var.c.g0(tL_error3, false);
+                    return;
+                }
+                return;
         }
-        return null;
-    }
-
-    @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.J.p(str, str2, z);
-    }
-
-    @Override
-    public final boolean s() {
-        return false;
-    }
-
-    @Override
-    public final int x() {
-        return 1;
     }
 }

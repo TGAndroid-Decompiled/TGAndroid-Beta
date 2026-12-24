@@ -1,44 +1,39 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class mt7 extends jt7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class mt7 extends sw5 {
+    public static final Pattern e = Pattern.compile(" *$");
 
-    public mt7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    @Override
+    public final jq6 b() {
+        int i;
+        this.d++;
+        jq6 jq6Var = (jq6) this.b.d;
+        if (jq6Var instanceof exb) {
+            exb exbVar = (exb) jq6Var;
+            if (exbVar.g.endsWith(" ")) {
+                String str = exbVar.g;
+                Matcher matcher = e.matcher(str);
+                if (matcher.find()) {
+                    i = matcher.end() - matcher.start();
+                } else {
+                    i = 0;
+                }
+                if (i > 0) {
+                    exbVar.g = xu2.l(i, 0, str);
+                }
+                if (i >= 2) {
+                    return new o54((byte) 1);
+                }
+                return new o54((byte) 2);
+            }
+        }
+        return new o54((byte) 2);
     }
 
     @Override
-    public final void close() {
-        a3.g(this);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        jpc jpcVar = new jpc(Executors.callable(runnable, null));
-        return new kt7(jpcVar, this.b.schedule(jpcVar, j, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        lt7 lt7Var = new lt7(runnable);
-        return new kt7(lt7Var, this.b.scheduleAtFixedRate(lt7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        lt7 lt7Var = new lt7(runnable);
-        return new kt7(lt7Var, this.b.scheduleWithFixedDelay(lt7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        jpc jpcVar = new jpc(callable);
-        return new kt7(jpcVar, this.b.schedule(jpcVar, j, timeUnit));
+    public final char c() {
+        return '\n';
     }
 }

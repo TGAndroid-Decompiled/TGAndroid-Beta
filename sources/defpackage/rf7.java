@@ -1,24 +1,17 @@
 package defpackage;
+public final class rf7 implements Runnable {
+    public final byte a;
+    public final pk7 b;
+    public final int c;
 
-import android.graphics.Path;
-import android.graphics.Rect;
-public final class rf7 {
-    Path a = new Path();
-    public final Rect b = new Rect();
-    public boolean c;
-    public boolean d;
+    public rf7(pk7 pk7Var, int i, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = i;
+    }
 
-    public final boolean a(Rect rect, boolean z, boolean z2) {
-        boolean z3;
-        Rect rect2 = this.b;
-        if (!rect2.isEmpty() && rect2.top == rect.top && rect2.bottom == rect.bottom && rect2.right == rect.right && rect2.left == rect.left && this.c == z2 && this.d == z && z2 && z) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        this.c = z2;
-        this.d = z;
-        rect2.set(rect);
-        return z3;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rf7.run():void");
     }
 }

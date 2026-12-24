@@ -1,5 +1,8 @@
 package defpackage;
+public final class ew5 {
+    public final dw5 a;
 
-import android.os.IInterface;
-public interface ew5 extends IInterface {
+    public ew5(dw5 dw5Var) {
+        this.a = dw5Var;
+    }
 }

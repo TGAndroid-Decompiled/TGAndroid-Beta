@@ -1,60 +1,72 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
-public final class c89 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class c89 extends AnimatorListenerAdapter {
     public final byte a;
-    public final e b;
+    public final d89 b;
 
-    public c89(e eVar, byte b) {
+    public c89(d89 d89Var, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = d89Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        e eVar = this.b;
+        d89 d89Var = this.b;
         switch (b) {
-            case 0:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
             case 1:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 2:
-                eVar.presentFragment(new mk9());
-                return;
-            case 3:
-                eVar.presentFragment(new vbd());
-                return;
-            case 4:
-                vbd.V0(eVar.getContext(), eVar.getResourceProvider());
-                return;
-            case 5:
-                ek.q0(7, null, eVar);
-                return;
-            case 6:
-                ek.q0(8, null, eVar);
-                return;
-            case 7:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.b1 = true;
-                eVar.presentFragment(themeActivity);
-                return;
-            case 8:
-                cyb.s(1, eVar);
-                return;
-            case 9:
-                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
-                return;
-            default:
-                if (d51.a(eVar)) {
-                    d51.b0(eVar).I(2131623990, on6.M0(2131742666, null), on6.M0(2131742665, null)).j();
+                AnimatorSet animatorSet = d89Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    d89Var.s = null;
+                    d89Var.getClass();
                     return;
                 }
+                return;
+            case 2:
+                AnimatorSet animatorSet2 = d89Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    d89Var.s = null;
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        d89 d89Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = d89Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    d89Var.h = null;
+                }
+                xw7.e().k(102, 512);
+                return;
+            case 1:
+                AnimatorSet animatorSet2 = d89Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    d89Var.s = null;
+                    if (d89Var.x) {
+                        d89Var.setLayerType(0, null);
+                    }
+                }
+                xw7.e().k(102, 512);
+                return;
+            default:
+                AnimatorSet animatorSet3 = d89Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    d89Var.s = null;
+                    bm.g3(new j69(this, (byte) 1));
+                }
+                xw7.e().k(102, 512);
                 return;
         }
     }

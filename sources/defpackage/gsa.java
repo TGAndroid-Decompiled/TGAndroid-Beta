@@ -1,34 +1,40 @@
 package defpackage;
-public final class gsa {
-    public final hta a;
-    public final hta b;
 
-    public gsa(hta htaVar, hta htaVar2) {
-        htaVar.getClass();
-        htaVar2.getClass();
-        this.a = htaVar;
-        this.b = htaVar2;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+public final class gsa extends fqa {
+    public final kua m0;
+
+    public gsa(kua kuaVar, Context context, k0c k0cVar) {
+        super(0, k0cVar, context);
+        this.m0 = kuaVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
+    @Override
+    public final boolean d(fc7 fc7Var) {
+        ArrayList arrayList;
+        long playlistTopicId;
+        kua kuaVar = this.m0;
+        zta[] ztaVarArr = kuaVar.f1;
+        if (!fc7.b5(fc7Var.k) && !fc7Var.q4()) {
+            if (!fc7Var.S3()) {
+                return false;
             }
+            MediaController y = MediaController.y();
+            ArrayList arrayList2 = ztaVarArr[4].a;
+            long j = kuaVar.S0;
+            playlistTopicId = kuaVar.getPlaylistTopicId();
+            return y.m0(arrayList2, fc7Var, j, true, null, playlistTopicId);
         }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
+        boolean Q = MediaController.y().Q(fc7Var);
+        MediaController y2 = MediaController.y();
+        if (Q) {
+            arrayList = ztaVarArr[4].a;
+        } else {
+            arrayList = null;
         }
-        return 1.0d;
-    }
-
-    public final java.lang.Object b(defpackage.w03 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gsa.b(w03):java.lang.Object");
+        y2.q0(arrayList, false);
+        return Q;
     }
 }

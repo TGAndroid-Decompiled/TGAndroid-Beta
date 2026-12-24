@@ -1,94 +1,98 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.view.Surface;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-public final class a21 implements Runnable {
-    public final byte a;
-    public final c21 b;
+import java.util.Arrays;
+import java.util.List;
+public final class a21 extends b21 {
+    public static final List c = Arrays.asList(new a21((byte) 2), new a21((byte) 3), new a21((byte) 4), new a21((byte) 1), new a21((byte) 0));
+    public final byte b;
 
-    public a21(c21 c21Var, byte b) {
-        this.a = b;
-        this.b = c21Var;
+    public a21(byte b) {
+        this.b = b;
+    }
+
+    public static a21 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (a21) list.get(i);
+        }
+        ad5.j("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        EglBase.Context context = null;
-        c21 c21Var = this.b;
-        switch (b) {
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        switch (this.b) {
             case 0:
-                c21Var.u = true;
-                c21Var.c.removeCallbacksAndMessages(null);
-                MediaExtractor mediaExtractor = c21Var.n;
-                if (mediaExtractor != null) {
-                    mediaExtractor.release();
-                    c21Var.n = null;
-                }
-                c21Var.m = -1L;
-                c21Var.r.clear();
-                MediaCodec mediaCodec = c21Var.g;
-                if (mediaCodec != null) {
-                    try {
-                        mediaCodec.stop();
-                    } catch (Throwable unused) {
-                    }
-                    c21Var.g.release();
-                    c21Var.g = null;
-                }
-                c21Var.h = null;
-                SurfaceTextureHelper surfaceTextureHelper = c21Var.d;
-                if (surfaceTextureHelper != null) {
-                    surfaceTextureHelper.stopListening();
-                    c21Var.d.dispose();
-                    c21Var.d = null;
-                }
-                Surface surface = c21Var.e;
-                if (surface != null) {
-                    surface.release();
-                    c21Var.e = null;
-                }
-                c21Var.b.quitSafely();
-                return;
+                return 2131232549;
             case 1:
-                try {
-                    EglBase eglBase = VideoCapturerDevice.getEglBase();
-                    if (eglBase != null) {
-                        context = eglBase.getEglBaseContext();
-                    }
-                    SurfaceTextureHelper create = SurfaceTextureHelper.create("BroadcastTileTexture", context);
-                    c21Var.d = create;
-                    if (create != null) {
-                        c21Var.e = new Surface(c21Var.d.getSurfaceTexture());
-                        c21Var.d.startListening(new b21(c21Var, (byte) 0));
-                        return;
-                    }
-                    throw new IllegalStateException("no SurfaceTextureHelper");
-                } catch (Throwable th) {
-                    c21Var.v.b(c21Var.a, th);
-                    return;
-                }
+                return 2131232267;
+            case 2:
+                return 2131232550;
+            case 3:
+                return 2131232555;
             default:
-                c21Var.t = false;
-                if (!c21Var.u && c21Var.e != null) {
-                    try {
-                        c21Var.a();
-                        if (!c21Var.f.isEmpty() && !c21Var.t && !c21Var.u) {
-                            c21Var.t = true;
-                            c21Var.c.postDelayed(new a21(c21Var, (byte) 2), 16L);
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th2) {
-                        c21Var.v.b(c21Var.a, th2);
-                        return;
-                    }
-                }
-                return;
+                return 2131232557;
+        }
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0 && i != 1) {
+            if (i != 2) {
+                return null;
+            }
+            return "brush";
+        }
+        return "shape";
+    }
+
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return 2131232549;
+            case 1:
+                return 2131232268;
+            case 2:
+                return 2131232551;
+            case 3:
+                return 2131232556;
+            default:
+                return 2131232558;
+        }
+    }
+
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return wi6.M0(2131747269, null);
+            case 1:
+                return wi6.M0(2131747267, null);
+            case 2:
+                return wi6.M0(2131747266, null);
+            case 3:
+                return wi6.M0(2131747255, null);
+            default:
+                return wi6.M0(2131747254, null);
+        }
+    }
+
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
         }
     }
 }

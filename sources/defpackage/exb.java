@@ -1,25 +1,18 @@
 package defpackage;
+public final class exb extends jq6 {
+    public String g;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public interface exb {
-    boolean a();
+    public exb(String str) {
+        this.g = str;
+    }
 
-    void c(TextWatcher textWatcher);
+    @Override
+    public final void a(t4e t4eVar) {
+        t4eVar.o(this);
+    }
 
-    EditTextBoldCursor getEditField();
-
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    @Override
+    public final String f() {
+        return "literal=" + this.g;
+    }
 }

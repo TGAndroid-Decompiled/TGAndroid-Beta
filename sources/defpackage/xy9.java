@@ -1,416 +1,486 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class xy9 {
-    public static EditTextBoldCursor a(Context context, f6c f6cVar, String str, String str2) {
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        editTextBoldCursor.setTextSize(1, 18.0f);
-        m7c.X(editTextBoldCursor, j6c.d5, f6cVar);
-        editTextBoldCursor.setHintText(str);
-        m7c.l(editTextBoldCursor, 34, j6c.B6, f6cVar);
-        m7c.l(editTextBoldCursor, 35, j6c.F6, f6cVar);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setFocusable(true);
-        editTextBoldCursor.setTransformHintToHeaderOnFocus(false);
-        editTextBoldCursor.setTransformHintToHeader(true);
-        if (str2 == null) {
-            str2 = "";
-        }
-        editTextBoldCursor.setText(str2);
-        m7c.F(editTextBoldCursor, j6c.e6, j6c.f6, j6c.j7, f6cVar);
-        editTextBoldCursor.setImeOptions(5);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        m7c.C(editTextBoldCursor, j6c.fg, f6cVar);
-        m7c.l(editTextBoldCursor, 36, j6c.gg, f6cVar);
-        return editTextBoldCursor;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import java.io.File;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import org.telegram.messenger.video.MP4Builder;
+import org.telegram.messenger.video.Mp4Movie;
+public final class xy9 {
+    public final File a;
+    public final short b;
+    public final boolean c;
+    public final boolean d;
+    public final oy9 e;
+    public final if8 f;
+    public MP4Builder j;
+    public MediaFormat k;
+    public MediaFormat l;
+    public long o;
+    public long p;
+    public long q;
+    public long s;
+    public int t;
+    public ByteBuffer u;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public final ArrayList g = new ArrayList();
+    public final wy9 h = new wy9(33333);
+    public final wy9 i = new wy9(21333);
+    public int m = -1;
+    public int n = -1;
+    public long r = Long.MIN_VALUE;
+    public final MediaCodec.BufferInfo v = new MediaCodec.BufferInfo();
+
+    public xy9(File file, int i, boolean z, boolean z2, oy9 oy9Var, if8 if8Var) {
+        this.a = file;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = oy9Var;
+        this.f = if8Var;
     }
 
-    public static y56 b(y56 y56Var, e eVar, final jy9 jy9Var, final boolean z) {
-        TL_keyboard.InlineButtonType inlineButtonType;
-        TL_iv.textButton textbutton;
-        yy9 yy9Var = jy9Var.d;
-        if (yy9Var != null && (textbutton = yy9Var.a) != null) {
-            inlineButtonType = textbutton.type;
-        } else {
-            inlineButtonType = null;
+    public static int a(ByteBuffer byteBuffer) {
+        if (byteBuffer.limit() >= 4 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 0 && byteBuffer.get(3) == 1) {
+            return 4;
         }
-        if (inlineButtonType != null) {
-            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-                i(jy9Var, z);
-                return null;
-            } else if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
-                h(jy9Var, z);
-                return null;
+        if (byteBuffer.limit() >= 3 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 1) {
+            return 3;
+        }
+        return 0;
+    }
+
+    public static String d(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        return "offset=" + bufferInfo.offset + ", size=" + bufferInfo.size + ", ptsUs=" + bufferInfo.presentationTimeUs + ", flags=" + bufferInfo.flags + ", position=" + byteBuffer.position() + ", limit=" + byteBuffer.limit() + ", capacity=" + byteBuffer.capacity();
+    }
+
+    public static String e(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        int i;
+        int i2;
+        String str;
+        p(byteBuffer, bufferInfo);
+        int i3 = bufferInfo.offset;
+        int i4 = bufferInfo.size + i3;
+        int f = f(byteBuffer, i3, i4);
+        if (f == bufferInfo.offset) {
+            i = o(byteBuffer, f, i4);
+            i2 = 0;
+            while (f >= 0) {
+                i2++;
+                f = f(byteBuffer, o(byteBuffer, f, i4) + f, i4);
+            }
+        } else {
+            i = 0;
+            i2 = 0;
+        }
+        StringBuilder sb = new StringBuilder(d(byteBuffer, bufferInfo));
+        sb.append(", format=");
+        if (i2 > 0) {
+            str = "annex-b";
+        } else {
+            str = "avcc";
+        }
+        sb.append(str);
+        sb.append(", nalCount=");
+        sb.append(i2);
+        sb.append(", firstPrefix=");
+        sb.append(i);
+        sb.append(", head=");
+        int i5 = bufferInfo.offset;
+        StringBuilder sb2 = new StringBuilder();
+        int min = Math.min(16, i4 - i5);
+        for (int i6 = 0; i6 < min; i6++) {
+            if (i6 > 0) {
+                sb2.append(' ');
+            }
+            int i7 = byteBuffer.get(i5 + i6) & 255;
+            if (i7 < 16) {
+                sb2.append('0');
+            }
+            sb2.append(Integer.toHexString(i7));
+        }
+        sb.append(sb2.toString());
+        return sb.toString();
+    }
+
+    public static int f(ByteBuffer byteBuffer, int i, int i2) {
+        int i3;
+        while (true) {
+            int i4 = i + 2;
+            if (i4 < i2) {
+                if (byteBuffer.get(i) != 0 || byteBuffer.get(i + 1) != 0 || (byteBuffer.get(i4) != 1 && ((i3 = i + 3) >= i2 || byteBuffer.get(i4) != 0 || byteBuffer.get(i3) != 1))) {
+                    i++;
+                }
             } else {
-                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-                    jy9Var.f.r3(true);
-                    k(eVar, z, new uy9(jy9Var, (byte) 2));
-                }
-                return null;
+                return -1;
             }
         }
-        y56Var.b(2131231757, on6.M0(2131752185, null), new Runnable() {
-            @Override
-            public final void run() {
-                byte b = r3;
-                boolean z2 = z;
-                jy9 jy9Var2 = jy9Var;
-                switch (b) {
-                    case 0:
-                        xy9.i(jy9Var2, z2);
-                        return;
-                    default:
-                        xy9.h(jy9Var2, z2);
-                        return;
+        return i;
+    }
+
+    public static boolean m(MediaFormat mediaFormat, MediaFormat mediaFormat2, String... strArr) {
+        if (mediaFormat != null) {
+            for (String str : strArr) {
+                ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
+                ByteBuffer byteBuffer2 = mediaFormat2.getByteBuffer(str);
+                if (byteBuffer != null && byteBuffer2 != null) {
+                    int a = a(byteBuffer);
+                    int a2 = a(byteBuffer2);
+                    int limit = byteBuffer.limit() - a;
+                    if (limit == byteBuffer2.limit() - a2) {
+                        for (int i = 0; i < limit; i++) {
+                            if (byteBuffer.get(a + i) == byteBuffer2.get(a2 + i)) {
+                            }
+                        }
+                        continue;
+                    }
+                } else if (byteBuffer == byteBuffer2) {
                 }
             }
-        }, false);
-        y56Var.b(2131232117, on6.M0(2131751726, null), new Runnable() {
-            @Override
-            public final void run() {
-                byte b = r3;
-                boolean z2 = z;
-                jy9 jy9Var2 = jy9Var;
-                switch (b) {
-                    case 0:
-                        xy9.i(jy9Var2, z2);
-                        return;
-                    default:
-                        xy9.h(jy9Var2, z2);
-                        return;
-                }
-            }
-        }, false);
-        y56Var.b(2131231630, on6.M0(2131745602, null), new w37(eVar, jy9Var, z, (byte) 20), false);
-        y56Var.c0();
-        return y56Var;
+            return true;
+        }
+        return false;
     }
 
-    public static y56 c(y56 y56Var, e eVar, final Context context, final f6c f6cVar, final hy9 hy9Var, final boolean z) {
-        TL_keyboard.PageButton pageButton;
-        TL_keyboard.InlineButtonType inlineButtonType;
-        int i = hy9Var.b;
-        TL_iv.pageBlockButtonRow d = hy9Var.d();
-        if (d != null && i >= 0 && i < d.buttons.size()) {
-            pageButton = d.buttons.get(i);
-        } else {
-            pageButton = null;
+    public static int o(ByteBuffer byteBuffer, int i, int i2) {
+        if (i + 3 < i2 && byteBuffer.get(i + 2) == 0) {
+            return 4;
         }
-        if (pageButton == null) {
-            inlineButtonType = null;
-        } else {
-            inlineButtonType = pageButton.type;
-        }
-        if (inlineButtonType != null) {
-            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-                e(context, f6cVar, hy9Var, z);
-                return null;
-            } else if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
-                d(context, f6cVar, hy9Var, z);
-                return null;
-            } else {
-                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-                    f(eVar, context, f6cVar, hy9Var, z);
-                }
-                return null;
-            }
-        }
-        y56Var.b(2131231757, on6.M0(2131752185, null), new Runnable() {
-            @Override
-            public final void run() {
-                byte b = r5;
-                boolean z2 = z;
-                hy9 hy9Var2 = hy9Var;
-                f6c f6cVar2 = f6cVar;
-                Context context2 = context;
-                switch (b) {
-                    case 0:
-                        xy9.e(context2, f6cVar2, hy9Var2, z2);
-                        return;
-                    default:
-                        xy9.d(context2, f6cVar2, hy9Var2, z2);
-                        return;
-                }
-            }
-        }, false);
-        y56Var.b(2131232117, on6.M0(2131751726, null), new Runnable() {
-            @Override
-            public final void run() {
-                byte b = r5;
-                boolean z2 = z;
-                hy9 hy9Var2 = hy9Var;
-                f6c f6cVar2 = f6cVar;
-                Context context2 = context;
-                switch (b) {
-                    case 0:
-                        xy9.e(context2, f6cVar2, hy9Var2, z2);
-                        return;
-                    default:
-                        xy9.d(context2, f6cVar2, hy9Var2, z2);
-                        return;
-                }
-            }
-        }, false);
-        y56Var.b(2131231630, on6.M0(2131745602, null), new bn7(eVar, (Object) context, (Object) f6cVar, (Object) hy9Var, z, (byte) 17), false);
-        y56Var.c0();
-        return y56Var;
+        return 3;
     }
 
-    public static void d(Context context, f6c f6cVar, hy9 hy9Var, boolean z) {
-        TL_keyboard.PageButton pageButton;
-        TL_keyboard.InlineButtonType inlineButtonType;
-        String str;
-        int i;
-        boolean c = hy9Var.c();
-        int i2 = hy9Var.b;
-        TL_iv.pageBlockButtonRow d = hy9Var.d();
-        if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
-            pageButton = d.buttons.get(i2);
-        } else {
-            pageButton = null;
-        }
-        if (pageButton == null) {
-            inlineButtonType = null;
-        } else {
-            inlineButtonType = pageButton.type;
-        }
-        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
-            str = ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text;
-        } else {
-            str = "";
-        }
-        String str2 = str;
-        if (c) {
-            i = 2131745605;
-        } else {
-            i = 2131745609;
-        }
-        g(context, f6cVar, hy9Var, z, on6.M0(i, null), on6.M0(2131745613, null), str2, new sy9(hy9Var, (byte) 2));
-    }
-
-    public static void e(Context context, f6c f6cVar, hy9 hy9Var, boolean z) {
-        TL_keyboard.PageButton pageButton;
-        TL_keyboard.InlineButtonType inlineButtonType;
-        String str;
-        int i;
-        boolean c = hy9Var.c();
-        int i2 = hy9Var.b;
-        TL_iv.pageBlockButtonRow d = hy9Var.d();
-        if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
-            pageButton = d.buttons.get(i2);
-        } else {
-            pageButton = null;
-        }
-        if (pageButton == null) {
-            inlineButtonType = null;
-        } else {
-            inlineButtonType = pageButton.type;
-        }
-        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-            str = ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url;
-        } else {
-            str = "http://";
-        }
-        String str2 = str;
-        if (c) {
-            i = 2131745604;
-        } else {
-            i = 2131745608;
-        }
-        g(context, f6cVar, hy9Var, z, on6.M0(i, null), on6.M0(2131745611, null), str2, new sy9(hy9Var, (byte) 0));
-    }
-
-    public static void f(e eVar, Context context, f6c f6cVar, hy9 hy9Var, boolean z) {
-        TL_keyboard.PageButton pageButton;
-        String l;
-        AlertDialog$Builder alertDialog$Builder;
-        int i;
-        boolean c = hy9Var.c();
-        LinearLayout k = le9.k(context, 1);
-        int i2 = 0;
-        k.setPadding(cm.M(24.0f), 0, cm.M(24.0f), 0);
-        String M0 = on6.M0(2131745612, null);
-        int i3 = hy9Var.b;
-        TL_iv.pageBlockButtonRow d = hy9Var.d();
-        if (d != null && i3 >= 0 && i3 < d.buttons.size()) {
-            pageButton = d.buttons.get(i3);
-        } else {
-            pageButton = null;
-        }
-        if (pageButton == null) {
-            l = "";
-        } else {
-            l = i2a.l(pageButton.text);
-        }
-        EditTextBoldCursor a = a(context, f6cVar, M0, l);
-        k.addView(a, zdf.o(-1, 64));
-        ho7 ho7Var = new ho7(a, eVar, z, hy9Var, (byte) 12);
-        if (z) {
-            alertDialog$Builder = new AlertDialog$Builder(0, f6cVar, context);
-        } else {
-            alertDialog$Builder = new AlertDialog$Builder(0, f6cVar, context);
-        }
-        if (c) {
-            i = 2131745603;
-        } else {
-            i = 2131745607;
-        }
-        String M02 = on6.M0(i, null);
-        ee eeVar = alertDialog$Builder.a;
-        eeVar.V = M02;
-        alertDialog$Builder.n(k);
-        alertDialog$Builder.j(on6.M0(2131747437, null), new vg(c, ho7Var, a, hy9Var, (byte) 7));
-        if (c) {
-            alertDialog$Builder.h(on6.M0(2131745610, null), new dp9(ho7Var, (byte) 7));
-            String M03 = on6.M0(2131751557, null);
-            sy9 sy9Var = new sy9(hy9Var, (byte) 1);
-            eeVar.t0 = M03;
-            eeVar.u0 = sy9Var;
-            alertDialog$Builder.g(on6.M0(2131752564, null), null);
-            eeVar.K0 = true;
-            i2 = -4;
-        } else {
-            alertDialog$Builder.g(on6.M0(2131752564, null), null);
-        }
-        j(alertDialog$Builder, a, i2, f6cVar);
-    }
-
-    public static void g(Context context, f6c f6cVar, hy9 hy9Var, boolean z, String str, String str2, String str3, sy9 sy9Var) {
-        TL_keyboard.PageButton pageButton;
-        String l;
-        AlertDialog$Builder alertDialog$Builder;
-        LinearLayout k = le9.k(context, 1);
-        int i = 0;
-        k.setPadding(cm.M(24.0f), 0, cm.M(24.0f), 0);
-        String M0 = on6.M0(2131745612, null);
-        int i2 = hy9Var.b;
-        TL_iv.pageBlockButtonRow d = hy9Var.d();
-        if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
-            pageButton = d.buttons.get(i2);
-        } else {
-            pageButton = null;
-        }
-        if (pageButton == null) {
-            l = "";
-        } else {
-            l = i2a.l(pageButton.text);
-        }
-        EditTextBoldCursor a = a(context, f6cVar, M0, l);
-        EditTextBoldCursor a2 = a(context, f6cVar, str2, str3);
-        k.addView(a, zdf.o(-1, 64));
-        k.addView(a2, zdf.o(-1, 64));
-        if (z) {
-            alertDialog$Builder = new AlertDialog$Builder(0, f6cVar, context);
-        } else {
-            alertDialog$Builder = new AlertDialog$Builder(0, f6cVar, context);
-        }
-        alertDialog$Builder.a.V = str;
-        alertDialog$Builder.n(k);
-        alertDialog$Builder.j(on6.M0(2131747437, null), new xj8(a, a2, sy9Var, (byte) 7));
-        if (hy9Var.c()) {
-            alertDialog$Builder.h(on6.M0(2131751557, null), new sy9(hy9Var, (byte) 3));
-            alertDialog$Builder.g(on6.M0(2131752564, null), null);
-        } else {
-            alertDialog$Builder.g(on6.M0(2131752564, null), null);
-        }
-        if (!TextUtils.isEmpty(a.getText())) {
-            a = a2;
-        }
-        if (hy9Var.c()) {
-            i = -3;
-        }
-        j(alertDialog$Builder, a, i, f6cVar);
-    }
-
-    public static void h(jy9 jy9Var, boolean z) {
-        TL_keyboard.InlineButtonType inlineButtonType;
-        String l;
-        int i;
-        TL_iv.textButton textbutton;
-        yy9 yy9Var = jy9Var.d;
-        if (yy9Var != null && (textbutton = yy9Var.a) != null) {
-            inlineButtonType = textbutton.type;
-        } else {
-            inlineButtonType = null;
-        }
-        boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy;
-        if (z2) {
-            l = ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text;
-        } else {
-            l = i2a.l(jy9Var.e);
-        }
-        String str = l;
-        jy9Var.f.r3(false);
-        if (z2) {
-            i = 2131745605;
-        } else {
-            i = 2131745609;
-        }
-        jy9Var.a.J(on6.M0(i, null), on6.M0(2131745613, null), str, false, !z, new uy9(jy9Var, (byte) 1));
-    }
-
-    public static void i(jy9 jy9Var, boolean z) {
-        TL_keyboard.InlineButtonType inlineButtonType;
-        String str;
-        int i;
-        TL_iv.textButton textbutton;
-        yy9 yy9Var = jy9Var.d;
-        if (yy9Var != null && (textbutton = yy9Var.a) != null) {
-            inlineButtonType = textbutton.type;
-        } else {
-            inlineButtonType = null;
-        }
-        boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl;
-        if (z2) {
-            str = ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url;
-        } else {
-            str = "http://";
-        }
-        String str2 = str;
-        jy9Var.f.r3(false);
-        if (z2) {
-            i = 2131745604;
-        } else {
-            i = 2131745608;
-        }
-        jy9Var.a.J(on6.M0(i, null), on6.M0(2131745611, null), str2, true, !z, new uy9(jy9Var, (byte) 0));
-    }
-
-    public static void j(AlertDialog$Builder alertDialog$Builder, EditTextBoldCursor editTextBoldCursor, int i, f6c f6cVar) {
-        ee eeVar = alertDialog$Builder.a;
-        eeVar.setOnShowListener(new ul4(editTextBoldCursor, (byte) 1));
-        eeVar.r(250L);
-        if (i != 0 && (eeVar.d(i) instanceof TextView)) {
-            m7c.X((TextView) eeVar.d(i), j6c.k7, f6cVar);
-        }
-    }
-
-    public static void k(e eVar, boolean z, wy9 wy9Var) {
-        if (eVar == 0) {
+    public static void p(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        int i = bufferInfo.offset;
+        int i2 = bufferInfo.size;
+        long j = i + i2;
+        if (i >= 0 && i2 >= 0 && j <= byteBuffer.limit()) {
             return;
         }
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("onlySelect", true);
-        bundle.putBoolean("checkCanWrite", false);
-        bundle.putInt("dialogsType", 4);
-        bp3 bp3Var = new bp3(bundle);
-        bp3Var.H2 = new dp9(wy9Var, (byte) 6);
+        int i3 = bufferInfo.offset;
+        int i4 = bufferInfo.size;
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int capacity = byteBuffer.capacity();
+        throw new IOException("Invalid codec buffer range: offset=" + i3 + ", size=" + i4 + ", position=" + position + ", limit=" + limit + ", capacity=" + capacity);
+    }
+
+    public final MediaCodec.BufferInfo b(boolean z, MediaCodec.BufferInfo bufferInfo, long j) {
+        wy9 wy9Var;
+        long max;
+        wy9 wy9Var2 = this.i;
+        wy9 wy9Var3 = this.h;
         if (z) {
-            ?? obj = new Object();
-            obj.a = true;
-            eVar.showAsSheet(bp3Var, obj);
+            wy9Var = wy9Var3;
+        } else {
+            wy9Var = wy9Var2;
+        }
+        if (j < 0) {
+            max = Math.max(0L, j + bufferInfo.presentationTimeUs);
+        } else {
+            if (this.r != j) {
+                this.r = j;
+                this.s = Math.max(j, Math.max(wy9Var3.a(), wy9Var2.a()));
+                wy9Var3.a = Long.MIN_VALUE;
+                wy9Var3.b = Long.MIN_VALUE;
+                wy9Var2.a = Long.MIN_VALUE;
+                wy9Var2.b = Long.MIN_VALUE;
+            }
+            long j2 = wy9Var.a;
+            if (j2 == Long.MIN_VALUE) {
+                j2 = bufferInfo.presentationTimeUs;
+                wy9Var.a = j2;
+            }
+            max = Math.max(0L, bufferInfo.presentationTimeUs - j2) + this.s;
+        }
+        long j3 = bufferInfo.presentationTimeUs;
+        long j4 = wy9Var.b;
+        if (j4 != Long.MIN_VALUE) {
+            long j5 = j3 - j4;
+            if (j5 > 0 && j5 < 1000000) {
+                wy9Var.d = j5;
+            }
+        }
+        wy9Var.b = j3;
+        wy9Var.c = Math.max(wy9Var.c, max);
+        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+        bufferInfo2.set(bufferInfo.offset, bufferInfo.size, max, bufferInfo.flags);
+        return bufferInfo2;
+    }
+
+    public final synchronized void c(File file) {
+        if (this.j != null) {
+            long nanoTime = System.nanoTime();
+            try {
+                this.j.finishMovie(file);
+                oy9 oy9Var = this.e;
+                oy9Var.b("MP4 preview written: file=" + file.getName() + ", size=" + file.length() + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
+            } catch (Exception e) {
+                throw new IOException("Unable to create preview MP4", e);
+            }
+        } else {
+            throw new IOException("MP4 tracks are not initialized");
+        }
+    }
+
+    public final synchronized void g() {
+        if (this.y) {
             return;
         }
-        eVar.presentFragment(bp3Var);
+        if (this.j != null) {
+            long nanoTime = System.nanoTime();
+            try {
+                this.j.finishMovie();
+                this.y = true;
+                l(this.a.length());
+                oy9 oy9Var = this.e;
+                oy9Var.b("MP4 finalized: file=" + this.a.getName() + ", size=" + this.a.length() + ", videoSamples=" + this.p + ", audioSamples=" + this.q + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
+                return;
+            } catch (Exception e) {
+                throw new IOException("Unable to finish MP4", e);
+            }
+        }
+        throw new IOException("MP4 tracks are not initialized");
+    }
+
+    public final synchronized long h() {
+        long a;
+        a = this.h.a();
+        if (this.c) {
+            a = Math.max(a, this.i.a());
+        }
+        return a / 1000;
+    }
+
+    public final synchronized int i() {
+        return this.t;
+    }
+
+    public final void j() {
+        boolean z = this.d;
+        ArrayList arrayList = this.g;
+        if (this.k != null) {
+            boolean z2 = this.c;
+            if (!z2 || this.l != null) {
+                Mp4Movie mp4Movie = new Mp4Movie();
+                File file = this.a;
+                mp4Movie.setCacheFile(file);
+                short s = this.b;
+                mp4Movie.setSize(s, s);
+                try {
+                    MP4Builder createMovie = new MP4Builder().createMovie(mp4Movie, z, false);
+                    this.j = createMovie;
+                    this.m = createMovie.addTrack(this.k, false);
+                    if (z2) {
+                        this.n = this.j.addTrack(this.l, true);
+                    }
+                    oy9 oy9Var = this.e;
+                    oy9Var.b("MP4 initialized: file=" + file.getName() + ", output=" + ((int) s) + "x" + ((int) s) + ", includeAudio=" + z2 + ", splitMdat=" + z + ", pendingSamples=" + arrayList.size());
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        vy9 vy9Var = (vy9) arrayList.get(i);
+                        r(vy9Var.a, vy9Var.b, vy9Var.c);
+                    }
+                    arrayList.clear();
+                } catch (Exception e) {
+                    throw new IOException("Unable to initialize MP4", e);
+                }
+            }
+        }
+    }
+
+    public final void k(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        int position;
+        int limit;
+        int i;
+        int i2;
+        p(byteBuffer, bufferInfo);
+        int i3 = bufferInfo.offset;
+        int i4 = bufferInfo.size + i3;
+        int f = f(byteBuffer, i3, i4);
+        int i5 = bufferInfo.offset;
+        MediaCodec.BufferInfo bufferInfo2 = this.v;
+        if (f != i5) {
+            int i6 = bufferInfo.size;
+            ByteBuffer byteBuffer2 = this.u;
+            if (byteBuffer2 == null || byteBuffer2.capacity() < i6) {
+                this.u = ByteBuffer.allocateDirect(i6);
+            }
+            this.u.clear();
+            position = byteBuffer.position();
+            limit = byteBuffer.limit();
+            try {
+                byteBuffer.position(bufferInfo.offset);
+                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
+                this.u.put(byteBuffer);
+                byteBuffer.limit(limit);
+                byteBuffer.position(position);
+                this.u.flip();
+                bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
+                return;
+            } finally {
+            }
+        }
+        int i7 = 0;
+        int i8 = f;
+        int i9 = 0;
+        while (i8 >= 0) {
+            int o = o(byteBuffer, i8, i4) + i8;
+            i8 = f(byteBuffer, o, i4);
+            if (i8 < 0) {
+                i2 = i4;
+            } else {
+                i2 = i8;
+            }
+            if (i2 > o) {
+                i7++;
+                i9 = ((i2 + 4) - o) + i9;
+            }
+        }
+        if (i7 != 0) {
+            ByteBuffer byteBuffer3 = this.u;
+            if (byteBuffer3 == null || byteBuffer3.capacity() < i9) {
+                this.u = ByteBuffer.allocateDirect(i9);
+            }
+            this.u.clear();
+            position = byteBuffer.position();
+            limit = byteBuffer.limit();
+            while (f >= 0) {
+                try {
+                    int o2 = f + o(byteBuffer, f, i4);
+                    int f2 = f(byteBuffer, o2, i4);
+                    if (f2 < 0) {
+                        i = i4;
+                    } else {
+                        i = f2;
+                    }
+                    if (i > o2) {
+                        this.u.putInt(i - o2);
+                        byteBuffer.position(o2);
+                        byteBuffer.limit(i);
+                        this.u.put(byteBuffer);
+                        byteBuffer.limit(limit);
+                    }
+                    f = f2;
+                } finally {
+                }
+            }
+            byteBuffer.limit(limit);
+            byteBuffer.position(position);
+            this.u.flip();
+            bufferInfo2.set(0, this.u.remaining(), bufferInfo.presentationTimeUs, bufferInfo.flags);
+            return;
+        }
+        vi6.l("Annex-B video sample contains no NAL units");
+    }
+
+    public final void l(long j) {
+        if (j > this.o) {
+            this.o = j;
+            if (this.x) {
+                return;
+            }
+            if8 if8Var = this.f;
+            c0a c0aVar = (c0a) if8Var.b;
+            yz9 yz9Var = (yz9) if8Var.c;
+            synchronized (c0aVar.g) {
+                long j2 = yz9Var.c;
+                long j3 = j - j2;
+                if (j3 > 0 && !yz9Var.d) {
+                    yz9Var.c = j;
+                    c0aVar.k.execute(new w40(c0aVar, yz9Var, j2, j3, (byte) 13));
+                }
+            }
+        }
+    }
+
+    public final synchronized void n(android.media.MediaFormat r5, boolean r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy9.n(android.media.MediaFormat, boolean):void");
+    }
+
+    public final synchronized void q(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo, long j) {
+        if (!this.y && ((z || this.c) && bufferInfo.size > 0)) {
+            MediaCodec.BufferInfo b = b(z, bufferInfo, j);
+            if (this.j == null) {
+                ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
+                byteBuffer.position(bufferInfo.offset);
+                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
+                allocateDirect.put(byteBuffer).flip();
+                b.offset = 0;
+                this.g.add(new vy9(z, allocateDirect, b));
+                return;
+            }
+            r(z, byteBuffer, b);
+        }
+    }
+
+    public final void r(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        ByteBuffer byteBuffer2;
+        MediaCodec.BufferInfo bufferInfo2;
+        String str;
+        String d;
+        int i;
+        oy9 oy9Var = this.e;
+        String str2 = null;
+        if (z) {
+            try {
+                if (!this.w) {
+                    str2 = e(byteBuffer, bufferInfo);
+                }
+                k(byteBuffer, bufferInfo);
+                byteBuffer2 = this.u;
+                bufferInfo2 = this.v;
+                if (!this.w) {
+                    this.w = true;
+                    oy9Var.b("first video sample prepared: " + str2 + ", outputSize=" + bufferInfo2.size);
+                }
+            } catch (Exception e) {
+                if (z) {
+                    if (str2 == null) {
+                        try {
+                            d = e(byteBuffer, bufferInfo);
+                        } catch (Exception unused) {
+                            d = d(byteBuffer, bufferInfo);
+                        }
+                        str2 = d;
+                    }
+                } else {
+                    str2 = d(byteBuffer, bufferInfo);
+                }
+                StringBuilder sb = new StringBuilder("MP4 sample write failed: track=");
+                String str3 = "audio";
+                if (!z) {
+                    str = "audio";
+                } else {
+                    str = "video";
+                }
+                oy9Var.a(j47.o(str, ", ", str2, sb), e);
+                StringBuilder sb2 = new StringBuilder("Unable to write ");
+                if (z) {
+                    str3 = "video";
+                }
+                throw new IOException(j47.o(str3, " MP4 sample: ", str2, sb2), e);
+            }
+        } else {
+            byteBuffer2 = byteBuffer;
+            bufferInfo2 = bufferInfo;
+        }
+        MP4Builder mP4Builder = this.j;
+        if (z) {
+            i = this.m;
+        } else {
+            i = this.n;
+        }
+        long writeSampleData = mP4Builder.writeSampleData(i, byteBuffer2, bufferInfo2, false);
+        if (z) {
+            this.p++;
+        } else {
+            this.q++;
+        }
+        if (writeSampleData > 0) {
+            l(writeSampleData);
+        }
     }
 }

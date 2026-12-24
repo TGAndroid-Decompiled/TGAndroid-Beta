@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class qhe {
-    public static final Object a(i13 i13Var, Object obj, Object obj2, l05 l05Var, v03 v03Var) {
-        Object c = r3e.c(i13Var, obj2);
-        try {
-            v7b v7bVar = new v7b(v03Var, i13Var);
-            oqc.a(2, l05Var);
-            Object invoke = l05Var.invoke(obj, v7bVar);
-            r3e.a(i13Var, c);
-            if (invoke == r13.a) {
-                v03Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            r3e.a(i13Var, c);
-            throw th;
+public final class qhe implements m08 {
+    public static final qhe a = new Object();
+
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,124 +1,132 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class vb6 implements Runnable {
-    public final byte a = 1;
-    public final LaunchActivity b;
-    public final TLObject c;
-    public final int d;
-    public final String e;
-    public final TLRPC.TL_error f;
-    public final xb6 h;
-
-    public vb6(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, xb6 xb6Var) {
-        this.b = launchActivity;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.f = tL_error;
-        this.h = xb6Var;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class vb6 extends xg0 {
+    @Override
+    public final tb6 h(wl1 wl1Var) {
+        return new tb6(wl1Var, false, null);
     }
 
     @Override
-    public final void run() {
-        d51 b0;
+    public final void k(android.graphics.Canvas r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vb6.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void n(Canvas canvas) {
+        boolean z;
+        ArrayList arrayList;
         int i;
+        float f;
+        ArrayList arrayList2;
         int i2;
-        String str;
-        byte b = this.a;
-        xb6 xb6Var = this.h;
-        TLRPC.TL_error tL_error = this.f;
-        String str2 = this.e;
-        TLObject tLObject = this.c;
-        switch (b) {
-            case 0:
-                String str3 = LaunchActivity.G1;
-                if (tL_error != null) {
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                            b0 = d51.b0(S);
-                            i = 2131624021;
-                            i2 = 2131743402;
-                        } else {
-                            b0 = d51.b0(S);
-                            i = 2131624012;
-                            i2 = 2131743403;
-                        }
-                        xv2.v(null, i2, b0, i, 36);
-                    } else {
-                        return;
-                    }
-                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    LaunchActivity launchActivity = this.b;
-                    ep7.s1(launchActivity.S).k4(tL_payments_uniqueStarGift.users, false);
-                    ep7.s1(launchActivity.S).d4(tL_payments_uniqueStarGift.chats, false);
-                    e S2 = LaunchActivity.S();
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        pcb pcbVar = new pcb(launchActivity, this.d, 0L, null, null);
-                        pcbVar.j2(str2, (TL_stars.TL_starGiftUnique) starGift, null);
-                        if (S2 != null) {
-                            if (S2.getLastStoryViewer() != null && S2.getLastStoryViewer().N0) {
-                                S2.getLastStoryViewer().t(pcbVar);
-                            } else {
-                                S2.showDialog(pcbVar);
-                            }
-                        } else {
-                            pcbVar.show();
-                        }
-                    }
-                }
-                try {
-                    xb6Var.run();
-                    return;
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    return;
-                }
-            default:
-                String str4 = LaunchActivity.G1;
-                boolean z = tLObject instanceof TLRPC.User;
-                LaunchActivity launchActivity2 = this.b;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) tLObject;
-                    ep7.s1(this.d).j4(user, false, false);
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", user.id);
-                    launchActivity2.t0(new zw1(bundle));
+        float f2;
+        float f3;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.i0 != null) {
+            int i3 = 0;
+            while (i3 < size) {
+                tb6 tb6Var = (tb6) arrayList3.get(i3);
+                boolean z2 = tb6Var.n;
+                float[] fArr = tb6Var.l;
+                Paint paint = tb6Var.b;
+                float f4 = 0.0f;
+                if (!z2 && tb6Var.o == 0.0f) {
+                    arrayList = arrayList3;
+                    i = size;
                 } else {
-                    StringBuilder p = wz8.p("cant import contact token. token=", str2, " err=");
-                    if (tL_error == null) {
-                        str = null;
-                    } else {
-                        str = tL_error.text;
+                    tb6Var.e.reset();
+                    int length = this.i0.b.length;
+                    long[] jArr = tb6Var.a.a;
+                    tb6Var.f.reset();
+                    int i4 = 0;
+                    int i5 = 0;
+                    while (true) {
+                        z = xg0.B1;
+                        if (i4 >= length) {
+                            break;
+                        }
+                        float f5 = f4;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i4];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i2 = size;
+                            f = f5;
+                        } else {
+                            f = f5;
+                            xl1 xl1Var = this.i0;
+                            arrayList2 = arrayList3;
+                            float f6 = xl1Var.b[i4] * this.D0;
+                            if (xg0.C1) {
+                                f3 = this.k0;
+                                f2 = this.l0;
+                                i2 = size;
+                            } else {
+                                i2 = size;
+                                float f7 = (float) xl1Var.e;
+                                f2 = (float) xl1Var.f;
+                                f3 = f7;
+                            }
+                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.C0;
+                            if (z) {
+                                int i6 = i5 + 1;
+                                if (i5 == 0) {
+                                    fArr[i5] = f6;
+                                    i5 += 2;
+                                    fArr[i6] = f8;
+                                } else {
+                                    fArr[i5] = f6;
+                                    fArr[i6] = f8;
+                                    int i7 = i5 + 3;
+                                    fArr[i5 + 2] = f6;
+                                    i5 += 4;
+                                    fArr[i7] = f8;
+                                }
+                            } else {
+                                Path path = tb6Var.e;
+                                if (i4 == 0) {
+                                    path.moveTo(f6, f8);
+                                } else {
+                                    path.lineTo(f6, f8);
+                                }
+                            }
+                        }
+                        i4++;
+                        jArr = jArr2;
+                        f4 = f;
+                        arrayList3 = arrayList2;
+                        size = i2;
                     }
-                    p.append(str);
-                    pj4.d(p.toString());
-                    cyb.v(null, 2131747744, d51.b0((e) y40.g(1, launchActivity2.h0)), null);
+                    arrayList = arrayList3;
+                    i = size;
+                    float f9 = f4;
+                    tb6Var.j = i5;
+                    if (tb6Var.n || tb6Var.o != f9) {
+                        paint.setAlpha((int) (tb6Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, tb6Var.j, paint);
+                        } else {
+                            canvas.drawPath(tb6Var.e, paint);
+                        }
+                    }
                 }
-                try {
-                    xb6Var.run();
-                    return;
-                } catch (Exception e2) {
-                    pj4.g(e2, true);
-                    return;
-                }
+                i3++;
+                arrayList3 = arrayList;
+                size = i;
+            }
         }
     }
 
-    public vb6(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, xb6 xb6Var) {
-        this.b = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.h = xb6Var;
+    @Override
+    public final void t() {
+        this.Q0 = true;
+        super.t();
     }
 }

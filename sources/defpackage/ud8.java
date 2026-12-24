@@ -2,73 +2,38 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasscodeActivity;
-public final class ud8 extends l4b {
-    public final FrameLayout a0;
-    public final PasscodeActivity b0;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ud8 extends xkc {
+    public static final int b = 0;
 
-    public ud8(PasscodeActivity passcodeActivity, Context context, FrameLayout frameLayout) {
-        super(context, null);
-        this.b0 = passcodeActivity;
-        this.a0 = frameLayout;
+    static {
+        xkc.h(new xkc());
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        z2b z2bVar;
-        PasscodeActivity passcodeActivity = this.b0;
-        int visibility = passcodeActivity.w.getVisibility();
-        FrameLayout frameLayout = this.a0;
-        if (visibility != 8 && J() >= cm.M(20.0f)) {
-            if (passcodeActivity.v0()) {
-                int measuredWidth = getMeasuredWidth();
-                measuredHeight = J() + (getMeasuredHeight() - cm.M(230.0f));
-                frameLayout.layout(0, 0, measuredWidth, measuredHeight);
-            } else {
-                int measuredWidth2 = getMeasuredWidth();
-                measuredHeight = getMeasuredHeight();
-                frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
-            }
-        } else if (passcodeActivity.w.getVisibility() != 8) {
-            int measuredWidth3 = getMeasuredWidth();
-            measuredHeight = getMeasuredHeight() - cm.M(230.0f);
-            frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
-        } else {
-            int measuredWidth4 = getMeasuredWidth();
-            measuredHeight = getMeasuredHeight();
-            frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        vd8 vd8Var = (vd8) view;
+        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) ykcVar.H;
+        v35 v35Var = vd8Var.h;
+        r35 r35Var = vd8Var.e;
+        vd8Var.a = savedStarGift.gift.id;
+        vd8Var.setPadding(0, 0, 0, 0);
+        vd8Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
+        vd8Var.b = (TL_stars.starGiftAttributeBackdrop) a9b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        vd8Var.c = (TL_stars.starGiftAttributePattern) a9b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
+        r35Var.d(vd8Var.b);
+        r35Var.e(vd8Var.c);
+        if (v35Var != null) {
+            v35Var.setBackdrop(vd8Var.b);
+            String concat = "#".concat(wi6.E(savedStarGift.gift.num, ','));
+            v35Var.b = concat;
+            v35Var.a.h(9, concat, false);
         }
-        z2bVar = ((e) passcodeActivity).simpleActionBar;
-        View view = z2bVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
-        if (view != null && view.getParent() == this) {
-            view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-        }
-        passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), cm.M(230.0f) + measuredHeight);
-        K();
+        vd8Var.b(ykcVar.e, false);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        z2b z2bVar;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        PasscodeActivity passcodeActivity = this.b0;
-        if (passcodeActivity.w.getVisibility() != 8 && J() < cm.M(20.0f)) {
-            i3 = size2 - cm.M(230.0f);
-        } else {
-            i3 = size2;
-        }
-        this.a0.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
-        passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(230.0f), 1073741824));
-        z2bVar = ((e) passcodeActivity).simpleActionBar;
-        View view = z2bVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
-        if (view != null && view.getParent() == this) {
-            view.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-        }
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new vd8(k0cVar, context, true);
     }
 }

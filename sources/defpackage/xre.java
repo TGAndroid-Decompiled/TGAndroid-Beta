@@ -1,3 +1,3 @@
 package defpackage;
-public final class xre extends kdf {
+public final class xre extends wxf {
 }

@@ -1,82 +1,24 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Editable;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class yy9 extends ReplacementSpan {
-    public final TL_iv.textButton a;
-    public b0a b;
-    public View c;
-    public int d = ztc.w0;
-    public f6c e;
+import android.opengl.GLES20;
+public class yy9 extends ae0 {
+    public final int d;
 
-    public yy9(TL_iv.textButton textbutton) {
-        this.a = textbutton;
-    }
-
-    public static boolean c(TL_keyboard.InlineButtonType inlineButtonType) {
-        if (!(inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) && !(inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) && !(inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void a(int i, f6c f6cVar, View view) {
-        View view2;
-        b0a b0aVar = this.b;
-        if (b0aVar != null && (view2 = this.c) != null) {
-            b0aVar.h = null;
-            b0aVar.a.a.h(view2);
-        }
-        this.c = view;
-        this.d = i;
-        this.e = f6cVar;
-        this.b = null;
-        b();
-    }
-
-    public final b0a b() {
-        if (this.b == null) {
-            int i = this.d;
-            int M = cm.M(240.0f);
-            b0a b0aVar = new b0a(new d1a(i, M, this.e), M, this.a, Boolean.FALSE);
-            this.b = b0aVar;
-            View view = this.c;
-            if (view != null) {
-                b0aVar.a(view);
-            }
-        }
-        return this.b;
-    }
-
-    public final void d(Editable editable) {
-        ReplacementSpan[] replacementSpanArr;
-        int spanStart = editable.getSpanStart(this);
-        int spanEnd = editable.getSpanEnd(this);
-        if (spanStart >= 0 && spanEnd > spanStart) {
-            for (ReplacementSpan replacementSpan : (ReplacementSpan[]) editable.getSpans(spanStart, spanEnd, ReplacementSpan.class)) {
-                if (replacementSpan != this) {
-                    int spanStart2 = editable.getSpanStart(replacementSpan);
-                    int spanEnd2 = editable.getSpanEnd(replacementSpan);
-                    if (spanStart2 < spanEnd && spanEnd2 > spanStart) {
-                        editable.removeSpan(replacementSpan);
-                    }
-                }
-            }
+    public yy9(String str, byte b) {
+        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
+        switch (b) {
+            case 1:
+                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
+                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+                return;
+            default:
+                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
+                return;
         }
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        b().draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return b().getSize(paint, charSequence, i, i2, fontMetricsInt);
+    public yy9() {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", dz9.G);
+        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
     }
 }

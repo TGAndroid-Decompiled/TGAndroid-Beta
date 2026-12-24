@@ -1,52 +1,77 @@
 package defpackage;
 
-import android.widget.LinearLayout;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class kd2 extends LinearLayout implements r18 {
-    public xf0 a;
-    public ym6 b;
-    public int c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class kd2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
+    public final Object d;
 
-    public final void a() {
-        boolean z;
-        xf0 xf0Var = this.a;
-        int i = this.c;
-        TLRPC.TL_messages_stickerSet q0 = l47.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = l47.d0(i).o0("tg_placeholders_android");
+    public kd2(int i, long j, fc7 fc7Var) {
+        this.a = (byte) 3;
+        this.c = j;
+        this.b = i;
+        this.d = fc7Var;
+    }
+
+    private final void a() {
+        int i;
+        k5 k5Var = (k5) this.d;
+        pia B = pia.B(k5Var.a);
+        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
+        if (arrayList != null && !arrayList.isEmpty()) {
+            bia biaVar = (bia) arrayList.get(0);
+            fc7 fc7Var = (fc7) o40.h(1, biaVar.x);
+            biaVar.G = fc7Var.i1();
+            fc7Var.k.params.put("final", "1");
+            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
+            tL_messages_messages.messages.add(fc7Var.k);
+            if (!biaVar.I && !biaVar.J) {
+                en7 a0 = en7.a0(k5Var.a);
+                long j = biaVar.a;
+                if (this.b != 0) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                a0.l1(-2, 0, i, j, 0L, tL_messages_messages, false);
+            }
+            B.s0(biaVar, true);
         }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 3) {
-            xf0Var.o(qy5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
-            return;
+    }
+
+    private final void b() {
+        Long l = (Long) this.d;
+        e T = LaunchActivity.T();
+        if (T != null) {
+            zv1 fa = zv1.fa(l.longValue());
+            T.presentFragment(fa);
+            TLRPC.Chat M0 = pk7.u1(this.b).M0(Long.valueOf(-l.longValue()));
+            if (M0 != null) {
+                bm.h3(new u76(fa, this.c, M0, (byte) 1), 250L);
+            }
         }
-        l47 d0 = l47.d0(i);
-        if (tL_messages_stickerSet == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        d0.e1("tg_placeholders_android", false, z);
-        xf0Var.setImageDrawable(this.b);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v18.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd2.run():void");
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        v18.f(this.c).b(this, v18.A0);
+    public kd2(Object obj, int i, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = j;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v18.f(this.c).n(this, v18.A0);
+    public kd2(Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = j;
+        this.b = i;
     }
 }

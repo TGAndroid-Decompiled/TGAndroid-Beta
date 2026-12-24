@@ -1,48 +1,21 @@
 package defpackage;
+public final class wa3 extends oz2 {
+    public eb3 a;
+    public acb b;
+    public boolean c;
+    public Object d;
+    public final eb3 e;
+    public int f;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class wa3 extends a2 {
-    public final byte f;
-
-    public wa3(String str, byte b) {
-        super(str);
-        this.f = b;
+    public wa3(eb3 eb3Var, nz2 nz2Var) {
+        super(nz2Var);
+        this.e = eb3Var;
     }
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(d());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                hcf.f(0, allocate);
-                hcf.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                c(writableByteChannel);
-                return;
-            default:
-                super.getBox(writableByteChannel);
-                return;
-        }
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        switch (this.f) {
-            case 1:
-                long b = b();
-                long j = 8 + b;
-                if (b + 16 >= 4294967296L) {
-                    i = 16;
-                } else {
-                    i = 8;
-                }
-                return j + i;
-            default:
-                return super.getSize();
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.g(false, this);
     }
 }

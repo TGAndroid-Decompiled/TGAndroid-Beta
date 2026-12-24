@@ -1,91 +1,48 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Map;
-public final class e1b {
-    public final gsa a;
-    public final era b;
-    public final dra c;
-    public final lac d;
-    public final pb3 e;
-    public final b49 f;
-    public final i13 g;
-    public tqa h;
-    public boolean i;
-    public boolean j;
-    public String k;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import org.telegram.messenger.Utilities;
+public final class e1b implements Runnable {
+    public final byte a;
+    public final f1b b;
+    public final int c;
 
-    public e1b(gsa gsaVar, era eraVar, dra draVar, lac lacVar, pb3 pb3Var, b49 b49Var, i13 i13Var) {
-        gsaVar.getClass();
-        eraVar.getClass();
-        draVar.getClass();
-        lacVar.getClass();
-        pb3Var.getClass();
-        b49Var.getClass();
-        i13Var.getClass();
-        this.a = gsaVar;
-        this.b = eraVar;
-        this.c = draVar;
-        this.d = lacVar;
-        this.e = pb3Var;
-        this.f = b49Var;
-        this.g = i13Var;
-        this.k = "";
-        lge.b(h1f.a(i13Var), new a1b(this, null, (byte) 0));
+    public e1b(f1b f1bVar, int i, byte b) {
+        this.a = b;
+        this.b = f1bVar;
+        this.c = i;
     }
 
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
-            return;
-        }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        lge.b(h1f.a(this.g), new a1b(this, null, (byte) 1));
-    }
-
-    public final void b() {
-        this.i = true;
-        tqa tqaVar = this.h;
-        if (tqaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-        } else if (tqaVar != null) {
-            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-            if (!d(tqaVar) && !c(tqaVar)) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        f1b f1bVar = this.b;
+        switch (b) {
+            case 0:
+                int i2 = f1bVar.k;
+                fn4[] fn4VarArr = f1bVar.c;
+                if (fn4VarArr[i] == null) {
+                    fn4VarArr[i] = new fn4(i2);
+                }
+                Bitmap bitmap = f1bVar.e;
+                if (bitmap == null) {
+                    f1bVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
+                    f1bVar.f = new Canvas(f1bVar.e);
+                } else {
+                    bitmap.eraseColor(0);
+                }
+                f1bVar.a(f1bVar.f);
+                Utilities.copyBitmaps(f1bVar.e, (Bitmap) fn4VarArr[i].b);
+                bm.g3(new e1b(f1bVar, i, (byte) 1));
                 return;
-            }
-            lge.b(h1f.a(this.g), new wq4(this, tqaVar, null, (byte) 1));
-        } else {
-            j36.e("localSessionData");
-            throw null;
+            default:
+                f1bVar.d = i;
+                f1bVar.g.setShader((BitmapShader) f1bVar.c[i].c);
+                f1bVar.j = false;
+                return;
         }
-    }
-
-    public final boolean c(tqa tqaVar) {
-        Map map = tqaVar.c;
-        boolean z = true;
-        b49 b49Var = this.f;
-        if (map != null) {
-            b49Var.getClass();
-            z39 z39Var = (z39) map.get(b49Var.a());
-            if (z39Var != null && z39Var.a == b49Var.c && j36.a(z39Var.b, (String) b49Var.d.getValue())) {
-                z = false;
-            }
-            if (z) {
-                Log.d("FirebaseSessions", "Process " + b49Var.a() + " is stale");
-            }
-            return z;
-        }
-        Log.d("FirebaseSessions", "No process data for " + b49Var.a());
-        return true;
-    }
-
-    public final boolean d(defpackage.tqa r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e1b.d(tqa):boolean");
-    }
-
-    public final java.lang.Object e(java.lang.String r6, defpackage.b1b r7, defpackage.v03 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e1b.e(java.lang.String, b1b, v03):java.lang.Object");
     }
 }

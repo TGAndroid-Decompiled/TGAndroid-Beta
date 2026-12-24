@@ -1,40 +1,227 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class y4b implements Runnable {
-    public final byte a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final ug7 d;
-    public final bf2 e;
-    public final TLRPC.TL_messages_stickerSet f;
+import org.telegram.tgnet.tl.TL_stars;
+public final class y4b extends View {
+    public final TextPaint a;
+    public final kd6 b;
+    public final Paint c;
+    public final Paint d;
+    public StaticLayout e;
+    public boolean f;
+    public int h;
+    public int n;
+    public BitmapShader r;
+    public Matrix s;
+    public Matrix w;
+    public CharSequence x;
 
-    public y4b(TLRPC.Document document, int i, ug7 ug7Var, bf2 bf2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
-        this.a = b;
-        this.b = document;
-        this.c = i;
-        this.d = ug7Var;
-        this.e = bf2Var;
-        this.f = tL_messages_stickerSet;
+    public y4b(Context context) {
+        super(context);
+        this.h = bm.M(6.0f);
+        this.n = bm.M(2.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(bm.M(13.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setPathEffect(new CornerPathEffect(bm.M(9.66f)));
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setPathEffect(new CornerPathEffect(bm.M(9.66f)));
+        this.b = new kd6(true);
+    }
+
+    public final void a(int i, CharSequence charSequence) {
+        if (i <= 0) {
+            this.x = charSequence;
+            return;
+        }
+        this.e = new StaticLayout(charSequence, this.a, i - bm.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        kd6 kd6Var = this.b;
+        kd6Var.rewind();
+        int i2 = this.h;
+        int i3 = this.n;
+        kd6Var.e = i2;
+        kd6Var.f = i3;
+        if (this.f) {
+            kd6Var.e(null, 0, 0.0f, 0.0f);
+            float width = this.e.getWidth();
+            float f = Float.MIN_VALUE;
+            float f2 = 0.0f;
+            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
+                width = Math.min(width, this.e.getLineLeft(i4));
+                f = Math.min(f, this.e.getLineTop(i4));
+                f2 = Math.max(f2, this.e.getLineRight(i4));
+                this.e.getLineBottom(i4);
+            }
+            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
+        } else {
+            kd6Var.e(this.e, 0, 0.0f, 0.0f);
+            StaticLayout staticLayout = this.e;
+            staticLayout.getSelectionPath(0, staticLayout.getText().length(), kd6Var);
+            kd6Var.a();
+        }
+        invalidate();
+    }
+
+    public final void b(int i, TL_stars.SavedStarGift savedStarGift) {
+        int i2;
+        if (savedStarGift != null && savedStarGift.from_id != null && (savedStarGift.gift instanceof TL_stars.TL_starGiftUnique)) {
+            setVisibility(0);
+            long e = znc.h(i).e();
+            long n = qi3.n(savedStarGift.from_id);
+            long n2 = qi3.n(savedStarGift.gift.owner_id);
+            if (e == n) {
+                if (savedStarGift.gift.crafted) {
+                    i2 = 2131749327;
+                } else {
+                    i2 = 2131749328;
+                }
+                set(bm.W2(wi6.a0(null, null, i2, wi6.r(savedStarGift.date, false))));
+                return;
+            } else if (e == n2) {
+                set(bm.W2(wi6.a0(null, null, 2131749294, qi3.r(i, n), wi6.r(savedStarGift.date, false))));
+                return;
+            } else {
+                set(bm.W2(wi6.a0(null, null, 2131749293, qi3.r(i, n), qi3.r(i, n2), wi6.r(savedStarGift.date, false))));
+                return;
+            }
+        }
+        setVisibility(8);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        bf2 bf2Var = this.e;
-        ug7 ug7Var = this.d;
-        int i = this.c;
-        TLRPC.Document document = this.b;
-        switch (b) {
-            case 0:
-                bw3.q(i).a(kj4.s(null, document), ug7Var, bf2Var);
-                kj4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
-                return;
-            default:
-                bw3.q(i).a(kj4.s(null, document), ug7Var, bf2Var);
-                kj4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
-                return;
+    public final void onDraw(Canvas canvas) {
+        Matrix matrix;
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.save();
+            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, bm.M(16.0f));
+            Matrix matrix2 = this.s;
+            if (matrix2 != null) {
+                matrix2.reset();
+                this.w.reset();
+                y4b y4bVar = this;
+                while (true) {
+                    matrix = this.w;
+                    if (y4bVar == 0) {
+                        break;
+                    }
+                    matrix.postConcat(y4bVar.getMatrix());
+                    if (y4bVar.getParent() instanceof View) {
+                        y4bVar = (View) y4bVar.getParent();
+                    } else {
+                        y4bVar = 0;
+                    }
+                }
+                matrix.invert(this.s);
+                this.s.preTranslate((-this.h) / 2, -bm.M(16.0f));
+                this.s.preScale(12.0f, 12.0f);
+                this.r.setLocalMatrix(this.s);
+            }
+            Paint paint = this.c;
+            kd6 kd6Var = this.b;
+            canvas.drawPath(kd6Var, paint);
+            int p1 = p0c.p1(0.35f, -16777216);
+            Paint paint2 = this.d;
+            paint2.setColor(p1);
+            canvas.drawPath(kd6Var, paint2);
+            this.e.draw(canvas);
+            canvas.restore();
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int height;
+        int size = View.MeasureSpec.getSize(i);
+        CharSequence charSequence = this.x;
+        if (charSequence != null) {
+            a(size, charSequence);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+        StaticLayout staticLayout = this.e;
+        if (staticLayout == null) {
+            height = 0;
+        } else {
+            height = staticLayout.getHeight() + bm.M(32.0f);
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(height, 1073741824));
+        setPivotX(getMeasuredWidth() / 2.0f);
+        setPivotY(getMeasuredHeight());
+    }
+
+    public void set(fc7 fc7Var) {
+        TLRPC.Message message;
+        int i;
+        if (fc7Var != null && (message = fc7Var.k) != null && message.action != null) {
+            int i2 = fc7Var.K1;
+            long e = znc.h(i2).e();
+            TLRPC.MessageAction messageAction = fc7Var.k.action;
+            if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
+                setVisibility(8);
+                return;
+            } else if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                TLRPC.Peer peer = tL_messageActionStarGiftUnique.from_id;
+                if (peer == null) {
+                    setVisibility(8);
+                    return;
+                }
+                long n = qi3.n(peer);
+                long n2 = qi3.n(tL_messageActionStarGiftUnique.peer);
+                if (e == n) {
+                    if (!tL_messageActionStarGiftUnique.craft && !tL_messageActionStarGiftUnique.gift.crafted) {
+                        i = 2131749328;
+                    } else {
+                        i = 2131749327;
+                    }
+                    set(bm.W2(wi6.a0(null, null, i, wi6.r(fc7Var.k.date, false))));
+                } else if (e == n2) {
+                    set(bm.W2(wi6.a0(null, null, 2131749294, qi3.r(i2, n), wi6.r(fc7Var.k.date, false))));
+                } else {
+                    set(bm.W2(wi6.a0(null, null, 2131749293, qi3.r(i2, n), qi3.r(i2, n2), wi6.r(fc7Var.k.date, false))));
+                }
+                setVisibility(0);
+                return;
+            } else {
+                setVisibility(8);
+                return;
+            }
+        }
+        setVisibility(8);
+    }
+
+    public void setFullRect(boolean z) {
+        this.f = z;
+    }
+
+    public void setRoundRadius(float f) {
+        this.c.setPathEffect(new CornerPathEffect(f));
+        this.d.setPathEffect(new CornerPathEffect(f));
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
+    }
+
+    public void set(CharSequence charSequence) {
+        a(getMeasuredWidth(), charSequence);
     }
 }

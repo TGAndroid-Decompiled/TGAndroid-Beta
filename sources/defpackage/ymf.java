@@ -1,27 +1,37 @@
 package defpackage;
+public final class ymf extends xxf {
+    private static final ymf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+    private int zzi;
 
-import android.content.Context;
-import android.widget.TextView;
-public abstract class ymf {
-    public static mi6 a(Context context, float f, int i, boolean z, f6c f6cVar) {
-        int i2 = j6c.Rc;
-        mi6 mi6Var = new mi6(context, null);
-        mi6Var.setTextSize(1, f);
-        m7c.X(mi6Var, i, f6cVar);
-        m7c.G(mi6Var, i2, f6cVar);
-        if (z) {
-            mi6Var.setTypeface(cm.o());
-        }
-        return mi6Var;
+    static {
+        ?? xxfVar = new xxf();
+        zzb = xxfVar;
+        xxf.e(ymf.class, xxfVar);
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, f6c f6cVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        m7c.X(textView, i, f6cVar);
-        if (z) {
-            textView.setTypeface(cm.o());
+    @Override
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new xxf();
+            }
+            return new uzf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", nm5.w, "zzf", eyf.x, "zzg", bm2.w, "zzh", "zzi"});
         }
-        return textView;
+        return (byte) 1;
     }
 }

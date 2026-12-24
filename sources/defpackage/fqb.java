@@ -1,40 +1,23 @@
 package defpackage;
+public final class fqb extends mqb {
+    public final String c;
+    public final mqb[] d;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class fqb extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final iqb c;
-
-    public fqb(iqb iqbVar, Context context) {
-        super(context);
-        this.c = iqbVar;
-        this.a = new Path();
-        this.b = new RectF();
+    public fqb(String str, mqb[] mqbVarArr) {
+        this.c = str;
+        this.d = mqbVarArr;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
+    public final java.lang.Object c(defpackage.r15 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fqb.c(r15):java.lang.Object");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        this.a.addRoundRect(rectF, cm.M(10.0f), cm.M(10.0f), Path.Direction.CW);
-        gqb gqbVar = this.c.f;
-        if (gqbVar != null) {
-            gqbVar.setMaxWidth(getMeasuredWidth() - cm.M(32.0f));
+    public final Object i(r15 r15Var, int i) {
+        mqb[] mqbVarArr = this.d;
+        if (i < mqbVarArr.length) {
+            return mqbVarArr[i].c(r15Var);
         }
+        return null;
     }
 }

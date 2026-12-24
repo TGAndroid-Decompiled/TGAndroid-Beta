@@ -1,77 +1,18 @@
 package defpackage;
+public interface iz0 {
+    void a(boolean z);
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.DrawableWrapper;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class iz0 extends DrawableWrapper {
-    public final byte a = 0;
-    public Object b;
+    void b(boolean z);
 
-    public iz0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, w2a w2aVar) {
-        super(w2aVar);
-        this.b = scrollSlidingTextTabStrip;
-    }
+    cz0 c();
 
-    @Override
-    public final ColorFilter getColorFilter() {
-        switch (this.a) {
-            case 0:
-                return (ColorFilter) this.b;
-            default:
-                return super.getColorFilter();
-        }
-    }
+    jz0 mo21d();
 
-    @Override
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                if (((ScrollSlidingTextTabStrip) this.b).p0) {
-                    rect.set(0, 0, 0, 0);
-                    return false;
-                }
-                rect.set(cm.M(4.0f), cm.M(4.0f), cm.M(4.0f), cm.M(4.0f));
-                return true;
-            default:
-                return super.getPadding(rect);
-        }
-    }
+    int e(int i);
 
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = getDrawable();
-                if (drawable != null) {
-                    int height = rect.height();
-                    int i = ScrollSlidingTextTabStrip.t0;
-                    int d = ((ScrollSlidingTextTabStrip) this.b).d(height);
-                    drawable.setBounds(cm.M(4.0f) + rect.left, rect.top + d, rect.right - cm.M(4.0f), rect.bottom - d);
-                    return;
-                }
-                return;
-            default:
-                super.onBoundsChange(rect);
-                return;
-        }
-    }
+    boolean h();
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                this.b = colorFilter;
-                super.setColorFilter(colorFilter);
-                return;
-            default:
-                super.setColorFilter(colorFilter);
-                return;
-        }
-    }
+    boolean k(xy0 xy0Var);
 
-    public iz0(Drawable drawable) {
-        super(drawable);
-    }
+    void release();
 }

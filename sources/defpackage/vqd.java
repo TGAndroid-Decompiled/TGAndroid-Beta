@@ -1,19 +1,50 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class vqd extends zpd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            eqd.b(parcel);
-            b((Bundle) eqd.a(parcel));
-            return true;
-        }
-        return false;
+import j$.util.Objects;
+public final class vqd extends fqd {
+    public static final vqd w = new vqd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public vqd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override
+    public final Object get(int i) {
+        onf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final Object[] r() {
+        return this.r;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final int t() {
+        return this.s;
+    }
+
+    @Override
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
 }

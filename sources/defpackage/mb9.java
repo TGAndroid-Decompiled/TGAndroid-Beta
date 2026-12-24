@@ -1,30 +1,53 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-public final class mb9 implements Runnable {
+public class mb9 {
+    public static final mb9 d = new mb9(0, 0, (byte) 0);
     public final byte a;
-    public final e b;
-    public final TL_wallet.card c;
+    public int b;
+    public int c;
 
-    public mb9(e eVar, TL_wallet.card cardVar, byte b) {
+    public mb9(int i, int i2, byte b) {
         this.a = b;
-        this.b = eVar;
-        this.c = cardVar;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TL_wallet.card cardVar = this.c;
-        e eVar = this.b;
-        switch (b) {
+    public final int a() {
+        int i = this.c;
+        if (i != 2) {
+            if (i != 5) {
+                if (i != 29) {
+                    if (i != 42) {
+                        if (i != 22) {
+                            if (i != 23) {
+                                return 0;
+                            }
+                            return 15;
+                        }
+                        return 1073741824;
+                    }
+                    return 16;
+                }
+                return 12;
+            }
+            return 11;
+        }
+        return 10;
+    }
+
+    public final int b() {
+        return this.b | this.c;
+    }
+
+    public final String toString() {
+        switch (this.a) {
             case 0:
-                eVar.presentFragment(new ffd(eVar.getCurrentAccount(), cardVar.address));
-                return;
+                StringBuilder sb = new StringBuilder(mb9.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return nu9.l(sb, this.c, "]");
             default:
-                eVar.presentFragment(new ffd(eVar.getCurrentAccount(), cardVar.address));
-                return;
+                return super.toString();
         }
     }
 }

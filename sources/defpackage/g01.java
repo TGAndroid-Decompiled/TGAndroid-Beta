@@ -1,38 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-public final class g01 extends a {
-    public final l4b L1;
-    public final k01 M1;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public final class g01 {
+    public final boolean a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public g01(k01 k01Var, Context context, l4b l4bVar) {
-        super(context, null);
-        this.M1 = k01Var;
-        this.L1 = l4bVar;
+    public g01(exb exbVar, int i, g01 g01Var, gh3 gh3Var, boolean z) {
+        this.c = true;
+        this.d = false;
+        this.e = exbVar;
+        this.b = i;
+        this.a = z;
+        this.f = g01Var;
+        this.g = gh3Var;
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        k01 k01Var = this.M1;
-        if (k01Var.E1 && k01Var.F1) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.L1.invalidate();
-        }
-    }
-
-    @Override
-    public final void setTag(Object obj) {
-        super.setTag(obj);
-        this.M1.Q0();
+    public g01(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.c = z2;
+        this.d = z3;
     }
 }

@@ -1,318 +1,288 @@
 package defpackage;
 
-import android.animation.Animator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.os.SystemClock;
+import android.text.Layout;
 import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.Components.f;
-import org.telegram.ui.Components.l;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class e02 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public final class e02 extends View {
+    public StaticLayout E;
+    public float F;
+    public TextPaint G;
+    public final float H;
+    public float I;
+    public final ChatActivityEnterView J;
+    public boolean a;
+    public boolean b;
+    public String c;
+    public long d;
+    public long e;
+    public long f;
+    public long h;
+    public long n;
+    public boolean r;
+    public final SpannableStringBuilder s;
+    public final SpannableStringBuilder w;
+    public SpannableStringBuilder x;
+    public StaticLayout y;
 
-    public e02(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public e02(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.J = chatActivityEnterView;
+        this.s = new SpannableStringBuilder();
+        this.w = new SpannableStringBuilder();
+        this.x = new SpannableStringBuilder();
+        this.H = bm.M(15.0f);
+    }
+
+    public final void a(long j) {
+        this.a = true;
+        long currentTimeMillis = System.currentTimeMillis() - j;
+        this.d = currentTimeMillis;
+        this.h = j;
+        this.f = currentTimeMillis;
+        invalidate();
+    }
+
+    public final void b() {
+        if (this.a) {
+            this.a = false;
+            if (this.d > 0) {
+                this.e = System.currentTimeMillis();
+            }
+            invalidate();
+        }
+        this.f = 0L;
+    }
+
+    public float getLeftProperty() {
+        return this.I;
     }
 
     @Override
-    public final void run() {
-        cn[] cnVarArr;
-        cn[] cnVarArr2;
-        boolean z = false;
-        switch (this.a) {
-            case 0:
-                c cVar = (c) this.b;
-                cVar.getClass();
-                cm.E2((t8d) this.c);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                chatActivityEnterView.w1 = false;
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                ((j8d) this.b).setPillAlpha(1.0f);
-                cm.E2((FrameLayout) this.c);
-                return;
-            case 2:
-                ((f) this.b).onAnimationEnd((Animator) this.c);
-                return;
-            case 3:
-                l lVar = (l) this.b;
-                d12 d12Var = (d12) this.c;
-                ChatActivityEnterView chatActivityEnterView2 = lVar.n1;
-                chatActivityEnterView2.a2 = chatActivityEnterView2.l1.getAudioRightMs() - lVar.n1.l1.getAudioLeftMs();
-                MediaController x = MediaController.x();
-                long audioLeftMs = lVar.n1.l1.getAudioLeftMs();
-                long audioRightMs = lVar.n1.l1.getAudioRightMs();
-                if (x.z1 != null) {
-                    a50 a50Var = x.z1.b;
-                    a50Var.getClass();
-                    a50.s();
-                    if (a50Var.G == 5) {
-                        long k = a50Var.k();
-                        long max = Math.max(0L, Math.min(k, audioLeftMs));
-                        long max2 = Math.max(max, Math.min(k, audioRightMs));
-                        if (max2 - max >= Math.min(a50Var.c, k)) {
-                            a50Var.r = max;
-                            a50Var.s = max2;
-                            vc4 vc4Var = a50Var.A;
-                            if (vc4Var != null) {
-                                vc4Var.l1(max);
-                            }
-                            a50Var.f.getClass();
-                            a50Var.n();
-                            cm.f3(d12Var);
-                            return;
-                        }
-                    }
-                }
-                wz8.r(audioRightMs, wz8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
-                cm.f3(d12Var);
-                return;
-            case 4:
-                ((d42) this.b).d.removeView((pr5) this.c);
-                return;
-            case 5:
-                e eVar = (e) this.c;
-                ((d42) this.b).V(true);
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    return;
-                }
-                return;
-            case 6:
-                d42 d42Var = (d42) this.b;
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.c;
-                if (!d42Var.Q && editTextBoldCursor.isFocusable() && editTextBoldCursor.hasFocus() && editTextBoldCursor.isShown()) {
-                    d42Var.v(editTextBoldCursor);
-                    return;
-                }
-                return;
-            case 7:
-                d42 d42Var2 = (d42) this.b;
-                TLRPC.TL_attachMenuBot tL_attachMenuBot = ((s32) this.c).c;
-                tL_attachMenuBot.side_menu_disclaimer_needed = false;
-                tL_attachMenuBot.inactive = false;
-                d42Var2.a1(tL_attachMenuBot.bot_id, null, false, true);
-                l47 d0 = l47.d0(d42Var2.Q2);
-                TLRPC.TL_attachMenuBots tL_attachMenuBots = d0.b;
-                if (tL_attachMenuBots != null) {
-                    d0.getMessagesStorage().a.b(new zj7(d0, tL_attachMenuBots, d0.a, d0.e, (byte) 7));
-                    return;
-                }
-                return;
-            case 8:
-                d42 d42Var3 = (d42) this.b;
-                l47.d0(d42Var3.Q2).H0(false, true, null);
-                if (d42Var3.K1 == d42Var3.J1.get(((TLRPC.TL_attachMenuBot) this.c).bot_id)) {
-                    d42Var3.d1(d42Var3.s1);
-                    return;
-                }
-                return;
-            case 9:
-                n42 n42Var = (n42) this.b;
-                n42Var.V = false;
-                n42Var.W = (ArrayList) this.c;
-                n42Var.g0();
-                return;
-            case 10:
-                x42 x42Var = (x42) this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
-                if (!x42Var.j0) {
-                    if (tL_error != null) {
-                        x42Var.d.dismiss();
-                        return;
-                    } else {
-                        cm.g3(x42Var.k0, 60000L);
-                        return;
-                    }
-                }
-                return;
-            case 11:
-                x42 x42Var2 = (x42) this.b;
-                w41 Q = new d51(x42Var2.d.b, x42Var2.c).Q(2131623990, 36, cm.V2((String) this.c));
-                Q.j = 5000;
-                Q.k(true);
-                return;
-            case 12:
-                cm.f3(new e02((p52) this.b, ((o52) this.c).run(), (byte) 13));
-                return;
-            case 13:
-                ((p52) this.b).setStatus((CharSequence) this.c);
-                return;
-            case 14:
-                i62 i62Var = (i62) this.b;
-                String str = (String) this.c;
-                i62Var.getClass();
-                ArrayList arrayList = new ArrayList(i62Var.b0.P.e);
-                if (i62Var.b0.P.f.isEmpty()) {
-                    arrayList.addAll(0, (ArrayList) i62Var.b0.P.h);
-                }
-                Utilities.g.b(new gh(i62Var, str, !i62Var.V.isEmpty(), arrayList, (byte) 8));
-                return;
-            case 15:
-                i62 i62Var2 = (i62) this.b;
-                ArrayList arrayList2 = (ArrayList) this.c;
-                j62 j62Var = i62Var2.b0;
-                boolean z2 = j62Var.q0;
-                x52 x52Var = j62Var.N;
-                if (z2) {
-                    gn9 adapter = x52Var.getAdapter();
-                    i62 i62Var3 = j62Var.S;
-                    if (adapter != i62Var3) {
-                        x52Var.setAdapter(i62Var3);
-                    }
-                }
-                i62Var2.s = arrayList2;
-                i62Var2.f();
-                return;
-            case 16:
-                d42 d42Var4 = ((w62) this.b).d;
-                d42Var4.dismiss();
-                d42Var4.n1.presentFragment(zw1.ka(((TLRPC.User) this.c).id));
-                return;
-            case 17:
-                xv2.v(null, 2131742718, new d51((w62) this.b, (f6c) this.c), 2131623994, 36);
-                return;
-            case 18:
-                float[] fArr = (float[]) this.c;
-                ((k72) this.b).v0(fArr[0], fArr[1]);
-                return;
-            case 19:
-                boolean z3 = ChatAttachAlertPhotoLayout.T1;
-                ((ChatAttachAlertPhotoLayout) this.b).d.b.removeView((l82) this.c);
-                return;
-            case 20:
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c;
-                boolean z4 = ChatAttachAlertPhotoLayout.T1;
-                l82 l82Var = ((ChatAttachAlertPhotoLayout) this.b).h0;
-                if (l82Var != null) {
-                    l82Var.setLayoutParams(layoutParams);
-                    return;
-                }
-                return;
-            case 21:
-                ub2 ub2Var = (ub2) this.b;
-                cn cnVar = (cn) this.c;
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ub2Var.h.getText());
-                for (cn cnVar2 : (cn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), cn.class)) {
-                    if (cnVar2 == cnVar) {
-                        int editTextSelectionEnd = ub2Var.h.getEditTextSelectionEnd();
-                        int spanEnd = spannableStringBuilder.getSpanEnd(cnVar2);
-                        int spanStart = spannableStringBuilder.getSpanStart(cnVar2);
-                        ub2Var.h.getText().delete(spanStart, spanEnd);
-                        int i = spanEnd - spanStart;
-                        rb2 rb2Var = ub2Var.h;
-                        if (spanEnd <= editTextSelectionEnd) {
-                            editTextSelectionEnd -= i;
-                        }
-                        rb2Var.setSelection(editTextSelectionEnd);
-                        return;
-                    }
-                }
-                return;
-            case 22:
-                ub2 ub2Var2 = (ub2) this.b;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.c;
-                if (ub2Var2.a0 != null && tL_error2.text.equals("BOOSTS_REQUIRED")) {
-                    yk9.f(-ub2Var2.W, ub2Var2.b0, ub2Var2.a0);
-                    return;
-                }
-                String str2 = tL_error2.text;
-                if (str2.equals("REACTIONS_TOO_MANY")) {
-                    str2 = on6.G(ub2Var2.R, "ReactionMaxCountError", new Object[0]);
-                }
-                d51.b0(ub2Var2).t(str2, null).j();
-                return;
-            case 23:
-                cn cnVar3 = (cn) this.c;
-                ub2 ub2Var3 = ((sb2) this.b).j2;
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ub2Var3.h.getText());
-                for (cn cnVar4 : (cn[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), cn.class)) {
-                    if (cnVar4 == cnVar3) {
-                        int editTextSelectionEnd2 = ub2Var3.h.getEditTextSelectionEnd();
-                        int spanEnd2 = spannableStringBuilder2.getSpanEnd(cnVar4);
-                        int spanStart2 = spannableStringBuilder2.getSpanStart(cnVar4);
-                        ub2Var3.h.getText().delete(spanStart2, spanEnd2);
-                        int i2 = spanEnd2 - spanStart2;
-                        rb2 rb2Var2 = ub2Var3.h;
-                        if (spanEnd2 <= editTextSelectionEnd2) {
-                            editTextSelectionEnd2 -= i2;
-                        }
-                        rb2Var2.setSelection(editTextSelectionEnd2);
-                        return;
-                    }
-                }
-                return;
-            case 24:
-                ic2 ic2Var = (ic2) this.b;
-                ic2Var.getClass();
-                ic2Var.presentFragment(njb.l0((TLRPC.Chat) this.c, true));
-                return;
-            case 25:
-                xc2 xc2Var = (xc2) this.b;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) this.c;
-                z = (tL_error3 == null || !tL_error3.text.equals("CHANNELS_ADMIN_PUBLIC_TOO_MUCH")) ? true : true;
-                xc2Var.g0 = z;
-                if (!z && xc2Var.getUserConfig().p() && !xc2Var.h0 && xc2Var.y != null) {
-                    xc2Var.h0 = true;
-                    xc2Var.o0();
-                    xc2Var.getConnectionsManager().sendRequest(new TLRPC.TL_channels_getAdminedPublicChannels(), new jc2(xc2Var, (byte) 1));
-                    return;
-                }
-                return;
-            case 26:
-                xc2 xc2Var2 = (xc2) this.b;
-                String str3 = (String) this.c;
-                TLRPC.TL_channels_checkUsername tL_channels_checkUsername = new TLRPC.TL_channels_checkUsername();
-                tL_channels_checkUsername.username = str3;
-                tL_channels_checkUsername.channel = xc2Var2.getMessagesController().h1(xc2Var2.d0);
-                xc2Var2.l0 = xc2Var2.getConnectionsManager().sendRequest(tL_channels_checkUsername, new ep0(xc2Var2, str3, tL_channels_checkUsername, (byte) 18), 2);
-                return;
-            case 27:
-                ((ad2) this.b).c.d();
-                ((z51) this.c).run();
-                return;
-            case 28:
-                ((sd2) this.b).g0((ee[]) this.c);
-                return;
-            default:
-                sd2 sd2Var = (sd2) this.b;
-                TLObject tLObject = (TLObject) this.c;
-                if (tLObject instanceof TLRPC.messages_Chats) {
-                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject;
-                    sd2Var.getMessagesController().d4(messages_chats.chats, false);
-                    ArrayList<TLRPC.Chat> arrayList3 = messages_chats.chats;
-                    sd2Var.w = arrayList3;
-                    Iterator<TLRPC.Chat> it = arrayList3.iterator();
-                    while (it.hasNext()) {
-                        TLRPC.Chat next = it.next();
-                        if (dg2.c0(next) || dg2.p0(next)) {
-                            it.remove();
-                        }
-                    }
-                }
-                sd2Var.x = false;
-                sd2Var.y = true;
-                sd2Var.n0();
-                return;
+    public final void onDraw(Canvas canvas) {
+        long j;
+        long j2;
+        SpannableStringBuilder spannableStringBuilder;
+        long min;
+        String str;
+        int threadMessageId;
+        int i;
+        int i2;
+        TextPaint textPaint = this.G;
+        ChatActivityEnterView chatActivityEnterView = this.J;
+        if (textPaint == null) {
+            TextPaint textPaint2 = new TextPaint(1);
+            this.G = textPaint2;
+            textPaint2.setTextSize(bm.M(14.0f));
+            this.G.setTypeface(bm.o());
+            this.G.setFontFeatureSettings("tnum");
+            TextPaint textPaint3 = this.G;
+            int i3 = p0c.A6;
+            int i4 = ChatActivityEnterView.V7;
+            textPaint3.setColor(chatActivityEnterView.J0(i3));
         }
+        long currentTimeMillis = System.currentTimeMillis();
+        if (this.a) {
+            if (this.r) {
+                j = this.h;
+            } else {
+                j = currentTimeMillis - this.d;
+            }
+        } else {
+            j = this.e - this.d;
+        }
+        long j3 = j / 1000;
+        int i5 = ((int) (j % 1000)) / 10;
+        long j4 = 0;
+        if (chatActivityEnterView.d1 && j >= 59500 && !this.b) {
+            chatActivityEnterView.s3 = -1.0f;
+            xz1 xz1Var = chatActivityEnterView.O3;
+            if (chatActivityEnterView.P) {
+                i2 = Integer.MAX_VALUE;
+            } else {
+                i2 = 0;
+            }
+            xz1Var.u1(3, 0, i2, chatActivityEnterView.l7, 0L, true);
+            cy1 cy1Var = chatActivityEnterView.K0;
+            chatActivityEnterView.l7 = 0L;
+            cy1Var.setEffect(0L);
+            this.b = true;
+        }
+        if (this.a && currentTimeMillis > this.f + 5000) {
+            this.f = currentTimeMillis;
+            pk7 u1 = pk7.u1(chatActivityEnterView.R);
+            long j5 = chatActivityEnterView.F3;
+            threadMessageId = chatActivityEnterView.getThreadMessageId();
+            long j6 = threadMessageId;
+            if (chatActivityEnterView.d1) {
+                i = 7;
+            } else {
+                i = 1;
+            }
+            u1.S4(i, 0, j5, j6, null);
+        }
+        long j7 = (int) j3;
+        Typeface typeface = bm.a;
+        StringBuilder sb = new StringBuilder();
+        long j8 = j7 / 60;
+        if (j8 >= 60) {
+            sb.append(j8 / 60);
+            sb.append(":");
+            bm.s2(j8 % 60, sb);
+            sb.append(":");
+            bm.s2(j7 % 60, sb);
+            sb.append(",");
+            sb.append(i5 / 10);
+        } else {
+            sb.append(j8);
+            sb.append(":");
+            bm.s2(j7 % 60, sb);
+            sb.append(",");
+            sb.append(i5 / 10);
+        }
+        String sb2 = sb.toString();
+        if (sb2.length() >= 3 && (str = this.c) != null && str.length() >= 3 && sb2.length() == this.c.length() && sb2.charAt(sb2.length() - 3) != this.c.charAt(sb2.length() - 3)) {
+            int length = sb2.length();
+            SpannableStringBuilder spannableStringBuilder2 = this.s;
+            spannableStringBuilder2.clear();
+            SpannableStringBuilder spannableStringBuilder3 = this.w;
+            spannableStringBuilder3.clear();
+            this.x.clear();
+            spannableStringBuilder2.append((CharSequence) sb2);
+            spannableStringBuilder3.append((CharSequence) this.c);
+            this.x.append((CharSequence) sb2);
+            int i6 = -1;
+            int i7 = -1;
+            int i8 = 0;
+            int i9 = 0;
+            int i10 = 0;
+            while (true) {
+                j2 = j4;
+                if (i8 >= length - 1) {
+                    break;
+                }
+                if (this.c.charAt(i8) != sb2.charAt(i8)) {
+                    if (i10 == 0) {
+                        i7 = i8;
+                    }
+                    i10++;
+                    if (i9 != 0) {
+                        t03 t03Var = new t03((byte) 1);
+                        if (i8 == length - 2) {
+                            i9++;
+                        }
+                        int i11 = i9 + i6;
+                        spannableStringBuilder2.setSpan(t03Var, i6, i11, 33);
+                        spannableStringBuilder3.setSpan(t03Var, i6, i11, 33);
+                        i9 = 0;
+                    }
+                } else {
+                    if (i9 == 0) {
+                        i6 = i8;
+                    }
+                    i9++;
+                    if (i10 != 0) {
+                        this.x.setSpan(new t03((byte) 1), i7, i10 + i7, 33);
+                        i10 = 0;
+                    }
+                }
+                i8++;
+                j4 = j2;
+            }
+            if (i9 != 0) {
+                t03 t03Var2 = new t03((byte) 1);
+                int i12 = i9 + i6 + 1;
+                spannableStringBuilder2.setSpan(t03Var2, i6, i12, 33);
+                spannableStringBuilder3.setSpan(t03Var2, i6, i12, 33);
+            }
+            if (i10 != 0) {
+                this.x.setSpan(new t03((byte) 1), i7, i10 + i7, 33);
+            }
+            TextPaint textPaint4 = this.G;
+            int measuredWidth = getMeasuredWidth();
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            this.y = new StaticLayout(spannableStringBuilder2, textPaint4, measuredWidth, alignment, 1.0f, 0.0f, false);
+            this.E = new StaticLayout(spannableStringBuilder3, this.G, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.F = 1.0f;
+        } else {
+            j2 = 0;
+            SpannableStringBuilder spannableStringBuilder4 = this.x;
+            if (spannableStringBuilder4 == null) {
+                spannableStringBuilder4 = new SpannableStringBuilder(sb2);
+                this.x = spannableStringBuilder4;
+            }
+            if (spannableStringBuilder4.length() != 0 && this.x.length() == sb2.length()) {
+                this.x.replace(spannableStringBuilder.length() - 1, this.x.length(), (CharSequence) sb2, (sb2.length() - 1) - (sb2.length() - this.x.length()), sb2.length());
+            } else {
+                this.x.clear();
+                this.x.append((CharSequence) sb2);
+            }
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j9 = this.n;
+        if (j9 == j2) {
+            min = 16;
+        } else {
+            min = Math.min(50L, elapsedRealtime - j9);
+        }
+        this.n = elapsedRealtime;
+        float f = this.F;
+        if (f != 0.0f) {
+            float f2 = f - (((float) min) / 116.0f);
+            this.F = f2;
+            if (f2 < 0.0f) {
+                this.F = 0.0f;
+            }
+        }
+        float measuredHeight = getMeasuredHeight() / 2;
+        if (this.F == 0.0f) {
+            this.x.clearSpans();
+            StaticLayout staticLayout = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            canvas.save();
+            nu9.n(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            staticLayout.draw(canvas);
+            canvas.restore();
+            this.I = staticLayout.getLineWidth(0) + 0.0f;
+        } else {
+            StaticLayout staticLayout2 = this.y;
+            float f3 = this.H;
+            if (staticLayout2 != null) {
+                canvas.save();
+                this.G.setAlpha((int) ((1.0f - this.F) * 255.0f));
+                canvas.translate(0.0f, (measuredHeight - (this.y.getHeight() / 2.0f)) - (this.F * f3));
+                this.y.draw(canvas);
+                canvas.restore();
+            }
+            if (this.E != null) {
+                canvas.save();
+                this.G.setAlpha((int) (this.F * 255.0f));
+                canvas.translate(0.0f, ho4.z(1.0f, this.F, f3, measuredHeight - (this.E.getHeight() / 2.0f)));
+                this.E.draw(canvas);
+                canvas.restore();
+            }
+            canvas.save();
+            this.G.setAlpha(255);
+            StaticLayout staticLayout3 = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            nu9.n(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            staticLayout3.draw(canvas);
+            canvas.restore();
+            this.I = staticLayout3.getLineWidth(0) + 0.0f;
+        }
+        this.c = sb2;
+        if ((this.a || this.F != 0.0f) && !this.r) {
+            invalidate();
+        }
+    }
+
+    public void setExternalFrameClock(boolean z) {
+        this.r = z;
+        this.n = SystemClock.elapsedRealtime();
+        invalidate();
     }
 }

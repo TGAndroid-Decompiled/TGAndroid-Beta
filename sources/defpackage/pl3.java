@@ -1,41 +1,73 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
+import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
-public final class pl3 implements yvc {
-    public final byte a;
-    public final int b;
+import org.telegram.ui.Components.UndoView;
+public final class pl3 extends UndoView {
+    public final om3 k0;
 
-    public pl3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public pl3(om3 om3Var, Activity activity) {
+        super(activity);
+        this.k0 = om3Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        ArrayList<TLRPC.EmojiGroup> arrayList;
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                yl3 yl3Var = (yl3) ((View) obj);
-                yl3Var.invalidate();
-                yl3Var.H.setTextColor(i);
-                return;
-            default:
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
-                        i2++;
-                        rm.g(i).b(emojiGroup.icon_emoji_id, null);
-                    }
-                    return;
+    public final boolean a() {
+        int i = 0;
+        while (true) {
+            nm3[] nm3VarArr = this.k0.f0;
+            if (i < nm3VarArr.length) {
+                if (nm3VarArr[i].y.k()) {
+                    return false;
                 }
-                return;
+                i++;
+            } else {
+                return true;
+            }
+        }
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        if (i != 1 && i != 27) {
+            return;
+        }
+        om3 om3Var = this.k0;
+        om3Var.V4(true, true);
+        if (om3Var.T1 != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 < om3Var.T1.size()) {
+                    if (((TLRPC.Dialog) om3Var.T1.get(i2)).id == j) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                om3Var.f0[0].d.f();
+                bm.g3(new um7(this, i2, (TLRPC.Dialog) om3Var.T1.remove(i2), (byte) 18));
+            } else {
+                om3Var.V4(false, true);
+            }
+        }
+        om3Var.I2();
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        om3 om3Var = this.k0;
+        UndoView[] undoViewArr = om3Var.z0;
+        if (this == undoViewArr[0]) {
+            UndoView undoView = undoViewArr[1];
+            if (undoView == null || undoView.getVisibility() != 0) {
+                om3Var.w1 = Math.max(0.0f, (bm.M(8.0f) + getMeasuredHeight()) - f);
+                om3Var.v5();
+            }
         }
     }
 }

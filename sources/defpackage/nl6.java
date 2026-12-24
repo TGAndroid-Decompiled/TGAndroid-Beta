@@ -1,68 +1,19 @@
 package defpackage;
 
-import android.graphics.Typeface;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.List;
 public final class nl6 {
-    public int a;
-    public long b;
-    public int c;
-    public long d;
-    public int e;
-    public ArrayList f;
+    public static final int c = 0;
+    public final String a;
+    public final List b;
 
-    public final float a() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = currentTime;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            ml6 ml6Var = (ml6) obj;
-            if (ml6Var.g > 0) {
-                i = Math.min(i, ml6Var.d);
-                i2 = Math.max(i2, ir5.b(this.a, (int) ml6Var.g, 0) + ml6Var.d);
-            }
-        }
-        Typeface typeface = cm.a;
-        return (currentTime - i2) / (i - i2);
+    static {
+        DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    public final int b() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ml6 ml6Var = (ml6) obj;
-            long j = ml6Var.g;
-            if (j > 0 && currentTime - ml6Var.d <= ir5.b(this.a, (int) j, 0)) {
-                i += (int) ml6Var.g;
-            }
-        }
-        this.d = Math.max(this.d, i);
-        return i;
-    }
-
-    public final void c() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ml6 ml6Var = (ml6) obj;
-            if (ml6Var.g > 0) {
-                currentTime = Math.min(currentTime, ml6Var.d);
-            }
-        }
-        this.c = currentTime;
+    public nl6(String str, List list) {
+        this.a = str;
+        this.b = list;
     }
 }

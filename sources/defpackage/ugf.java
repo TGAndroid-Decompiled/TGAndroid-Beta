@@ -1,30 +1,17 @@
 package defpackage;
+public final class ugf implements m08 {
+    public static final ugf a = new Object();
 
-import java.util.Arrays;
-public final class ugf {
-    public final kgf a;
-    public final Integer b;
-
-    public ugf(hsa hsaVar) {
-        this.a = (kgf) hsaVar.b;
-        this.b = (Integer) hsaVar.c;
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        if (!(obj instanceof ugf)) {
-            return false;
-        }
-        ugf ugfVar = (ugf) obj;
-        if (ghf.a(this.a, ugfVar.a) && ghf.a(this.b, ugfVar.b) && ghf.a(null, null) && ghf.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        throw new ClassCastException();
     }
 }

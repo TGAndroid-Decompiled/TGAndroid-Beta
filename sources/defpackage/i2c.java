@@ -1,10 +1,12 @@
 package defpackage;
-public final class i2c {
-    public final String a;
-    public final vw6 b;
 
-    public i2c(String str, vw6 vw6Var) {
-        this.a = str;
-        this.b = vw6Var;
+import android.view.MotionEvent;
+public final class i2c extends wya {
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

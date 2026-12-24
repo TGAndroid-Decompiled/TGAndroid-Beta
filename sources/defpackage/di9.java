@@ -1,46 +1,57 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class di9 extends Drawable {
-    public final byte a;
-    public final byte b;
-    public final ei9 c;
+import android.graphics.RectF;
+import android.view.View;
+public abstract class di9 extends bi9 {
+    public boolean f3;
 
-    public di9(ei9 ei9Var, int i, int i2) {
-        this.c = ei9Var;
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        super.Q0(canvas, rectF, j);
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof ci9) {
+                float x = childAt.getX();
+                float y = childAt.getY();
+                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
+                    canvas.save();
+                    canvas.translate(x, y);
+                    reb rebVar = (reb) ((ci9) childAt);
+                    if (rebVar.M) {
+                        rebVar.b(canvas, this);
+                    }
+                    canvas.restore();
+                }
+            }
+        }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect rect = cm.Q;
-        int centerX = getBounds().centerX();
-        float f = this.a;
-        int M = centerX - (cm.M(f) / 2);
-        int centerY = getBounds().centerY();
-        float f2 = this.b;
-        rect.set(M, centerY - (cm.M(f2) / 2), (cm.M(f) / 2) + getBounds().centerX(), (cm.M(f2) / 2) + getBounds().centerY());
-        ei9 ei9Var = this.c;
-        ei9Var.c.i0(rect);
-        ei9Var.c.g(canvas);
+    public void dispatchDraw(Canvas canvas) {
+        this.f3 = false;
+        for (int i = 0; i < getChildCount(); i++) {
+            if (getChildAt(i) instanceof ci9) {
+                ci9 ci9Var = (ci9) getChildAt(i);
+                canvas.save();
+                canvas.translate(ci9Var.getX(), ci9Var.getY());
+                reb rebVar = (reb) ci9Var;
+                if (rebVar.M) {
+                    rebVar.b(canvas, this);
+                }
+                canvas.restore();
+            }
+        }
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.c.c.setAlpha(i / 255.0f);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.c.r1 = colorFilter;
+    public final void invalidate() {
+        if (this.f3) {
+            return;
+        }
+        super.invalidate();
+        this.f3 = true;
     }
 }

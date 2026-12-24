@@ -1,12 +1,26 @@
 package defpackage;
-public abstract class bwf {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            if (obj == null || !obj.equals(obj2)) {
-                return false;
+public final class bwf extends xuf implements Runnable {
+    public final Runnable n;
+
+    public bwf(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
+    }
+
+    @Override
+    public final String a() {
+        return ho4.x("task=[", this.n.toString(), "]");
+    }
+
+    @Override
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Error | RuntimeException e) {
+            if (xuf.f.f(this, null, new quf(e))) {
+                xuf.g(this);
             }
-            return true;
+            throw e;
         }
-        return true;
     }
 }

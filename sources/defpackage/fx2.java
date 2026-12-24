@@ -1,55 +1,104 @@
 package defpackage;
-public final class fx2 extends ex2 implements xfa {
-    public final long i;
-    public final long j;
 
-    public fx2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
-        super(j, j2, i, i2, z, z2);
-        this.i = j3;
-        this.j = j == -1 ? -1L : j;
+import android.content.ContentValues;
+import android.net.Uri;
+import java.io.OutputStreamWriter;
+import org.telegram.messenger.GcmPushListenerService;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.SmsReceiver;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
+public final class fx2 implements Runnable {
+    public final byte a;
+    public final String b;
+
+    public fx2(ged gedVar, String str) {
+        this.a = (byte) 9;
+        this.b = str;
     }
 
     @Override
-    public final long a() {
-        return this.j;
-    }
-
-    @Override
-    public final long b() {
-        return this.b;
-    }
-
-    @Override
-    public final long d(long j) {
-        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
-    }
-
-    @Override
-    public final rfa f(long j) {
-        long j2 = this.i;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long j3 = this.j;
-            if (j3 != -1) {
-                long j4 = this.c;
-                long j5 = this.b;
-                ufa ufaVar = new ufa(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new rfa(ufaVar, ufaVar);
-            }
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Uri parse = Uri.parse(this.b);
+                ContentValues contentValues = new ContentValues();
+                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
+                a.b.getContentResolver().update(parse, contentValues, null, null);
+                return;
+            case 1:
+                be4.h(this.b).e(0L);
+                return;
+            case 2:
+                String str = this.b;
+                try {
+                    OutputStreamWriter outputStreamWriter = zf4.j().a;
+                    outputStreamWriter.write(zf4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
+                    zf4.j().a.flush();
+                    return;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return;
+                }
+            case 3:
+                String str2 = this.b;
+                try {
+                    OutputStreamWriter outputStreamWriter2 = zf4.j().a;
+                    outputStreamWriter2.write(zf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
+                    zf4.j().a.flush();
+                    return;
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                    return;
+                }
+            case 4:
+                String str3 = this.b;
+                try {
+                    OutputStreamWriter outputStreamWriter3 = zf4.j().a;
+                    outputStreamWriter3.write(zf4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
+                    zf4.j().a.flush();
+                    return;
+                } catch (Exception e3) {
+                    e3.printStackTrace();
+                    if (bm.H1(e3)) {
+                        LaunchActivity.E(1);
+                        return;
+                    }
+                    return;
+                }
+            case 5:
+                String str4 = this.b;
+                int i = GcmPushListenerService.n;
+                if (l21.a) {
+                    zf4.b("Refreshed FCM token: " + str4);
+                }
+                a.v();
+                PushListenerController.sendRegistrationToServer(2, str4);
+                return;
+            case 6:
+                String str5 = this.b;
+                da5 da5Var = s2f.b;
+                if (da5Var != null && str5.equals(da5Var.d)) {
+                    s2f.b.c("STORAGE_CANCELED");
+                    s2f.b.e();
+                    return;
+                }
+                return;
+            case 7:
+                String str6 = this.b;
+                int i2 = SmsReceiver.a;
+                xw7.e().k(266, str6);
+                return;
+            case 8:
+                bm.g(this.b);
+                return;
+            default:
+                throw null;
         }
-        return super.f(j);
     }
 
-    @Override
-    public final int g() {
-        return this.e;
-    }
-
-    @Override
-    public final long h() {
-        long j = this.i;
-        if (j != -9223372036854775807L) {
-            return j;
-        }
-        return this.f;
+    public fx2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

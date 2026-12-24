@@ -1,59 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import java.io.File;
-public final class w3a implements d85 {
-    public volatile z5a a;
-    public volatile long b;
-    public final boolean c;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+public final class w3a extends h2 {
+    public static final gm3 f;
+    public static final gm3 h;
+    public static final gm3 n;
+    public List e;
 
-    public w3a(z5a z5aVar, long j, boolean z) {
-        this.a = z5aVar;
-        this.b = j;
-        this.c = z;
+    static {
+        pb4 pb4Var = new pb4(w3a.class, "SampleToChunkBox.java");
+        f = pb4Var.e(pb4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
+        h = pb4Var.e(pb4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
+        n = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
+        pb4Var.e(pb4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
     }
 
-    public static w3a h(ug7 ug7Var, File file) {
-        long j;
-        long j2;
-        if (ug7Var != null && ug7Var.l4() && ug7Var.F0() != null) {
-            long j3 = ug7Var.F0().id;
-            z5a R1 = ug7Var.R1(y5a.a(j3));
-            if (R1 != null) {
-                long[] jArr = (long[]) y5a.a.get(Long.valueOf(j3));
-                if (jArr != null) {
-                    j = jArr[1];
-                    j2 = 0;
-                } else {
-                    j = 0;
-                    j2 = 0;
-                }
-                if (j <= j2) {
-                    j = (long) (ug7Var.M0() * 1000.0d);
-                }
-                w3a w3aVar = new w3a(R1, j, false);
-                if (y5a.a(j3) <= 0) {
-                    y5a.b(j3, file, new xn6(w3aVar, ug7Var, j3, (byte) 26));
-                }
-                return w3aVar;
-            }
-            return null;
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = v9e.a(p4f.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new v3a(p4f.g(byteBuffer), p4f.g(byteBuffer), p4f.g(byteBuffer)));
         }
-        return null;
     }
 
     @Override
-    public final boolean d(int i, int i2) {
-        return false;
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (v3a v3aVar : this.e) {
+            byteBuffer.putInt((int) v3aVar.a);
+            byteBuffer.putInt((int) v3aVar.b);
+            byteBuffer.putInt((int) v3aVar.c);
+        }
     }
 
     @Override
-    public final k85 f(Context context, boolean z) {
-        return new v3a(this);
+    public final long getContentSize() {
+        return (this.e.size() * 12) + 8;
     }
 
-    @Override
-    public final long g(long j) {
-        return j;
+    public final String toString() {
+        yja b = pb4.b(n, this, this);
+        ym9.a().getClass();
+        ym9.b(b);
+        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

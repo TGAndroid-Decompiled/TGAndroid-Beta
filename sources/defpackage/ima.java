@@ -1,95 +1,82 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class ima implements Runnable {
-    public final byte a;
-    public final CharSequence b;
-    public final k5 c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final int h;
-    public final int n;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+public final class ima extends AbstractSet {
+    public final xv5 a;
+    public final xv5 b;
 
-    public ima(CharSequence charSequence, k5 k5Var, long j, long j2, boolean z, int i, int i2, byte b) {
-        this.a = b;
-        this.b = charSequence;
-        this.c = k5Var;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.h = i;
-        this.n = i2;
+    public ima(xv5 xv5Var, xv5 xv5Var2) {
+        this.a = xv5Var;
+        this.b = xv5Var2;
     }
 
     @Override
-    public final void run() {
-        ug7 ug7Var;
-        TLRPC.TL_forumTopic f;
-        TLRPC.Message message;
-        switch (this.a) {
-            case 0:
-                CharSequence charSequence = this.b;
-                k5 k5Var = this.c;
-                long j = this.d;
-                long j2 = this.e;
-                boolean z = this.f;
-                int i = this.h;
-                int i2 = this.n;
-                CharSequence G = noa.G(charSequence);
-                int i3 = k5Var.a;
-                int t1 = ep7.s1(i3).t1();
-                if (G != null && G.length() != 0) {
-                    int ceil = (int) Math.ceil(G.length() / t1);
-                    char c = 0;
-                    int i4 = 1;
-                    if (j != 0 && (f = ep7.s1(i3).m4.f(-j2, j)) != null && (message = f.topicStartMessage) != null) {
-                        ug7Var = new ug7(i3, message, false, false);
-                        ug7Var.p = true;
-                    } else {
-                        ug7Var = null;
-                    }
-                    int i5 = 0;
-                    while (i5 < ceil) {
-                        int i6 = i5 + 1;
-                        CharSequence[] charSequenceArr = new CharSequence[i4];
-                        charSequenceArr[c] = G.subSequence(i5 * t1, Math.min(i6 * t1, G.length()));
-                        ArrayList Y = l47.d0(i3).Y(charSequenceArr, i4, i4);
-                        int i7 = i;
-                        char c2 = c;
-                        boolean z2 = i4;
-                        int i8 = ceil;
-                        CharSequence charSequence2 = G;
-                        int i9 = i2;
-                        int i10 = t1;
-                        ug7 ug7Var2 = ug7Var;
-                        loa b = loa.b(charSequenceArr[c].toString(), j2, ug7Var2, ug7Var, null, true, null, null, null, z, i7, i9, null, false);
-                        b.w = Y;
-                        if (i5 == 0) {
-                            b.Q = 0L;
-                        }
-                        noa.B(i3).q0(b);
-                        G = charSequence2;
-                        ug7Var = ug7Var2;
-                        i = i7;
-                        i2 = i9;
-                        i5 = i6;
-                        t1 = i10;
-                        c = c2;
-                        i4 = z2;
-                        ceil = i8;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                Utilities.d.b(new ima(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
-                return;
-            default:
-                cm.f3(new ima(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-                return;
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.a.contains(obj) && this.b.contains(obj)) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new n16(this);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.contains(obj)) {
+                i++;
+            }
+        }
+        return i;
     }
 }

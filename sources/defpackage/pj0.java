@@ -1,10 +1,27 @@
 package defpackage;
+public final class pj0 {
+    public int a;
+    public int b;
+    public String c;
 
-import java.math.BigInteger;
-public abstract class pj0 {
-    public static final int a = 0;
+    public static h1 a() {
+        ?? obj = new Object();
+        obj.b = 0;
+        obj.c = "";
+        return obj;
+    }
 
-    static {
-        new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
+    public final String toString() {
+        lud ludVar;
+        int i = this.a;
+        int i2 = d0e.a;
+        w1e w1eVar = lud.c;
+        Integer valueOf = Integer.valueOf(i);
+        if (!w1eVar.containsKey(valueOf)) {
+            ludVar = lud.RESPONSE_CODE_UNSPECIFIED;
+        } else {
+            ludVar = (lud) w1eVar.get(valueOf);
+        }
+        return ho4.q("Response Code: ", ludVar.toString(), ", Debug Message: ", this.c);
     }
 }

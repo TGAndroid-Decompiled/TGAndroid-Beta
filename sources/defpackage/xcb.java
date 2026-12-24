@@ -1,71 +1,63 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class xcb extends ti9 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
+public final class xcb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final zcb b;
 
-    static {
-        String str = ovc.a;
-        d = "1";
-        e = "2";
-    }
-
-    public xcb(int i, float f) {
-        boolean z;
-        boolean z2 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.e("maxStars must be a positive integer", z);
-        if (f >= 0.0f && f <= i) {
-            z2 = true;
-        }
-        nif.e("starRating is out of range [0, maxStars]", z2);
-        this.b = i;
-        this.c = f;
+    public xcb(zcb zcbVar, byte b) {
+        this.a = b;
+        this.b = zcbVar;
     }
 
     @Override
-    public final boolean b() {
-        if (this.c != -1.0f) {
-            return true;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zcb zcbVar = this.b;
+        switch (b) {
+            case 0:
+                xg0 xg0Var = zcbVar.b;
+                xg0Var.setVisibility(4);
+                xg0Var.K = false;
+                xg0 xg0Var2 = zcbVar.c;
+                xg0Var2.K = true;
+                xg0Var.z0 = (byte) 0;
+                xg0Var2.z0 = (byte) 0;
+                Window window = zcbVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    return;
+                }
+                return;
+            case 1:
+                xg0 xg0Var3 = zcbVar.c;
+                xg0Var3.setVisibility(4);
+                xg0 xg0Var4 = zcbVar.b;
+                xg0Var4.z0 = (byte) 0;
+                xg0Var3.z0 = (byte) 0;
+                xg0Var4.K = true;
+                xg0Var3.K = false;
+                if (!(xg0Var4 instanceof z1b)) {
+                    xg0Var4.v0 = true;
+                    xg0Var4.x((xg0Var4.H0 * xg0Var4.h0.k) - xg0.l1);
+                    xg0Var4.c(true);
+                    xg0Var4.invalidate();
+                } else {
+                    xg0Var4.v0 = false;
+                    xg0Var4.d();
+                }
+                Window window2 = zcbVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    return;
+                }
+                return;
+            default:
+                zcbVar.b.z0 = (byte) 0;
+                zcbVar.e.setVisibility(8);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(ti9.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof xcb)) {
-            return false;
-        }
-        xcb xcbVar = (xcb) obj;
-        if (this.b != xcbVar.b || this.c != xcbVar.c) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
-    }
-
-    public xcb(int i) {
-        nif.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
     }
 }

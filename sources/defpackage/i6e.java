@@ -1,19 +1,20 @@
 package defpackage;
-public final class i6e extends mxd {
-    public final transient Object[] e;
 
-    public i6e(Object[] objArr) {
-        super((byte) 2);
-        this.e = objArr;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class i6e {
+    public static final int a = 0;
+
+    static {
+        i6e.class.getClassLoader();
     }
 
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i6e.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

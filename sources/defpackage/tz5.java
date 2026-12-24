@@ -1,68 +1,42 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.ListIterator;
-public final class tz5 extends uz5 {
-    public final transient int c;
-    public final transient int d;
-    public final uz5 e;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class tz5 implements ad6 {
+    public final uz5 a;
 
-    public tz5(uz5 uz5Var, int i, int i2) {
-        this.e = uz5Var;
-        this.c = i;
-        this.d = i2;
+    public tz5(uz5 uz5Var) {
+        this.a = uz5Var;
     }
 
     @Override
-    public final Object get(int i) {
-        nif.j(i, this.d);
-        return this.e.get(i + this.c);
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        int i;
+        vg1 vg1Var = this.a.a.c.Z1;
+        if (vg1Var != null) {
+            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
+            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
+            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
+            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
+            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
+            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
+            fh1 fh1Var = vg1Var.a;
+            tL_channelAdminLogEvent.user_id = znc.h(fh1Var.getAccountInstance().a).n;
+            i = ((e) fh1Var).currentAccount;
+            if (new fc7(i, tL_channelAdminLogEvent, fh1Var.p0, fh1Var.o0, fh1Var.f, fh1Var.U, true).U != ac2.y) {
+                fh1Var.P0();
+                fh1Var.F.f();
+                fh1Var.Z0();
+            }
+        }
     }
 
     @Override
-    public final Iterator iterator() {
-        return listIterator(0);
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
     }
 
     @Override
-    public final Object[] j() {
-        return this.e.j();
-    }
-
-    @Override
-    public final int k() {
-        return this.e.l() + this.c + this.d;
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l() + this.c;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
-    }
-
-    @Override
-    public final uz5 subList(int i, int i2) {
-        nif.n(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return listIterator(i);
+    public final void c(TLObject tLObject) {
     }
 }

@@ -1,24 +1,9 @@
 package defpackage;
-public final class by5 implements Runnable {
-    public final byte a;
-    public final cy5 b;
+public final class by5 extends ddd {
+    public final int b;
 
-    public by5(cy5 cy5Var, byte b) {
-        this.a = b;
-        this.b = cy5Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        cy5 cy5Var = this.b;
-        switch (b) {
-            case 0:
-                cy5Var.e.Q(true);
-                return;
-            default:
-                cy5Var.e.Q(true);
-                return;
-        }
+    public by5(int i) {
+        super(20, "The end of the stream has been reached unexpectedly.");
+        this.b = i;
     }
 }

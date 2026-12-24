@@ -1,8 +1,13 @@
 package defpackage;
-public interface i85 {
-    void G();
 
-    void O0();
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class i85 {
+    public final c a;
+    public final TL_wallet.walletTransaction b;
 
-    void g0(l85 l85Var);
+    public i85(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
+    }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class t4f implements j58 {
-    public static final t4f a = new Object();
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import java.io.Serializable;
+import java.util.Arrays;
+public abstract class t4f {
+    public static final Object a(ir7 ir7Var, mu8 mu8Var, Serializable serializable) {
+        ir7Var.getClass();
+        mu8Var.getClass();
+        Object obj = ir7Var.a.get(mu8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        throw new ClassCastException();
+        if (obj == null) {
+            return serializable;
+        }
+        return obj;
     }
 }

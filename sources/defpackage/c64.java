@@ -1,59 +1,71 @@
 package defpackage;
-public final class c64 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final byte g;
-    public final r18 h;
-    public boolean d = false;
-    public long f = -1;
 
-    public c64(r18 r18Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = r18Var;
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public final class c64 extends pmc {
+    public final byte n3;
+
+    public c64(Context context, int i, int i2, boolean z, vpc vpcVar, aqc aqcVar, bqc bqcVar, k0c k0cVar, int i3, int i4) {
+        super(context, i, i2, z, vpcVar, aqcVar, bqcVar, k0cVar, i3, i4);
+        this.n3 = (byte) 4;
     }
 
-    public final void a() {
-        boolean z;
-        byte b = this.g;
-        r18 r18Var = this.h;
-        switch (b) {
-            case 0:
-                i84 i84Var = (i84) r18Var;
-                if (i84Var.x1 != null && i84Var.getVisibility() == 0 && i84Var.O0) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
+    @Override
+    public final boolean C1(View view) {
+        switch (this.n3) {
+            case 4:
+                if (view instanceof jfc) {
+                    jfc jfcVar = (jfc) view;
+                    if (jfcVar.K > 0.0f || jfcVar.N.d()) {
+                        return false;
+                    }
                 }
-                break;
+                return true;
             default:
-                z = ((pd7) r18Var).N();
-                break;
-        }
-        this.d = z;
-        if (!z) {
-            if (this.e) {
-                ep7.s1(this.a).Q4(2, 0, this.b, this.c, null);
-            }
-            this.f = -1L;
+                return super.C1(view);
         }
     }
 
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                ep7.s1(this.a).Q4(10, 0, this.b, this.c, null);
-            }
+    @Override
+    public final Integer d1(int i) {
+        switch (this.n3) {
+            case 0:
+                ykc G = this.g3.G(i);
+                if (G != null && G.d == 2) {
+                    return 0;
+                }
+                return super.d1(i);
+            default:
+                return super.d1(i);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.n3) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                return;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public c64(Context context, int i, int i2, boolean z, vpc vpcVar, aqc aqcVar, bqc bqcVar, k0c k0cVar, byte b) {
+        super(context, i, i2, z, vpcVar, aqcVar, bqcVar, k0cVar);
+        this.n3 = b;
+    }
+
+    public c64(e eVar, vpc vpcVar, aqc aqcVar, bqc bqcVar) {
+        super(eVar, vpcVar, aqcVar, bqcVar);
+        this.n3 = (byte) 0;
     }
 }

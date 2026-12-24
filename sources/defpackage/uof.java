@@ -1,13 +1,34 @@
 package defpackage;
+public final class uof extends xxf {
+    private static final uof zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.util.Log;
-public abstract class uof {
-    public static void a() {
-        int glGetError = GLES20.glGetError();
-        if (glGetError != 0) {
-            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
+    static {
+        ?? xxfVar = new xxf();
+        zzb = xxfVar;
+        xxf.e(uof.class, xxfVar);
+    }
+
+    @Override
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new xxf();
+            }
+            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", klf.r, "zzf", gpe.h});
         }
+        return (byte) 1;
     }
 }

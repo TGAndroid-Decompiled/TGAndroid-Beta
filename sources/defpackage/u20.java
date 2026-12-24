@@ -1,44 +1,36 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class u20 implements Runnable {
-    public final byte a;
-    public final z30 b;
-    public final y56 c;
+import android.app.Activity;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class u20 extends fd9 {
+    public final t20 E;
+    public final t20 F;
+    public long G;
+    public final float H;
+    public final p30 I;
+    public float r;
+    public float s;
+    public int w;
+    public long x;
+    public long y;
 
-    public u20(z30 z30Var, y56 y56Var, byte b) {
-        this.a = b;
-        this.b = z30Var;
-        this.c = y56Var;
+    public u20(p30 p30Var, Activity activity, float f) {
+        super(activity);
+        this.I = p30Var;
+        this.H = f;
+        this.w = 0;
+        this.E = new t20(this, (byte) 0);
+        this.F = new t20(this, (byte) 1);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        y56 y56Var = this.c;
-        z30 z30Var = this.b;
-        switch (b) {
-            case 0:
-                y56Var.v();
-                z30Var.E0(1);
-                return;
-            case 1:
-                y56Var.v();
-                z30Var.E0(2);
-                return;
-            case 2:
-                y56Var.v();
-                z30Var.E0(4);
-                return;
-            case 3:
-                y56Var.v();
-                z30Var.E0(7);
-                return;
-            default:
-                z30Var.J0(true);
-                xv2.v(null, 2131753898, new d51((FrameLayout) z30Var.b, z30Var.K0), 2131624201, 36);
-                y56Var.v();
-                return;
-        }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u20.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

@@ -1,9 +1,9 @@
 package defpackage;
 
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class g6b implements Runnable {
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class g6b implements View.OnClickListener {
     public final byte a;
     public final k6b b;
 
@@ -13,32 +13,27 @@ public final class g6b implements Runnable {
     }
 
     @Override
-    public final void run() {
-        za zaVar;
-        ksc kscVar;
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
         byte b = this.a;
         k6b k6bVar = this.b;
         switch (b) {
             case 0:
-                if (!Arrays.equals(k6bVar.f, DictationAsr.S()) && k6bVar.getParentActivity() != null && k6bVar.a != null) {
-                    k6bVar.m0(k6bVar.getParentActivity());
-                    k6bVar.a.k3.O(true);
-                    k6bVar.n0();
-                    k6bVar.o0();
-                    return;
-                } else if (k6bVar.y != DictationAsr.m() && (zaVar = k6bVar.a) != null && (kscVar = zaVar.k3) != null) {
-                    kscVar.O(true);
-                    k6bVar.o0();
-                    return;
-                } else {
-                    k6bVar.q0();
+                CharSequence text = k6bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        return;
+                    }
                     return;
                 }
-            case 1:
-                k6bVar.showDialog(new m09((e) k6bVar, 8, true));
                 return;
             default:
-                k6bVar.q0();
+                if (k6bVar.Q.getVisibility() == 0 && (onClickListener = k6bVar.b0) != null) {
+                    onClickListener.onClick(view);
+                    return;
+                }
                 return;
         }
     }

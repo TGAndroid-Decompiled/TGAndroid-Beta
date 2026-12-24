@@ -1,89 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.content.Context;
+import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ry1 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final byte b;
-    public final FrameLayout c;
+public final class ry1 extends hq0 {
+    public boolean s;
+    public final ChatActivityEnterView w;
 
-    public ry1(FrameLayout frameLayout, int i, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = i;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        byte b = this.a;
-        int i3 = 0;
-        byte b2 = this.b;
-        FrameLayout frameLayout = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
-                if (b2 == 0) {
-                    chatActivityEnterView.s3 = 0;
-                }
-                chatActivityEnterView.Z0 = null;
-                chatActivityEnterView.z2.setTranslationY(0.0f);
-                chatActivityEnterView.z2.setVisibility(8);
-                chatActivityEnterView.C4.e();
-                c12 c12Var = chatActivityEnterView.R3;
-                if (c12Var != null) {
-                    c12Var.h(0.0f);
-                }
-                chatActivityEnterView.requestLayout();
-                return;
-            case 1:
-                a74 a74Var = (a74) frameLayout;
-                d09 d09Var = a74Var.r;
-                if (b2 == 1) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                d09Var.setVisibility(i);
-                TextView textView = a74Var.h;
-                if (b2 == 2) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
-                }
-                textView.setVisibility(i2);
-                TextView textView2 = a74Var.n;
-                if (b2 != 3) {
-                    i3 = 8;
-                }
-                textView2.setVisibility(i3);
-                return;
-            default:
-                fn5 fn5Var = (fn5) frameLayout;
-                if (!fn5Var.c()) {
-                    fn5Var.b(b2);
-                }
-                fn5Var.h0 = null;
-                return;
+    public ry1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.w = chatActivityEnterView;
+        this.a = null;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.f = true;
+        this.b = new mb9((byte) 3);
+        cv cvVar = new cv((byte) 1, context, this);
+        this.c = cvVar;
+        cvVar.setOverScrollMode(2);
+        cvVar.setClipToPadding(false);
+        cvVar.setClipToOutline(true);
+        cvVar.l(new y(this, (byte) 7));
+        addView(cvVar);
+        paint.setColor(p0c.v0(null, p0c.rj, false));
+        qm0 qm0Var = this.r;
+        if (qm0Var != null) {
+            qm0Var.updateColors();
         }
+        invalidate();
+        setClipChildren(false);
+        this.s = false;
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 1:
-                a74 a74Var = (a74) this.c;
-                a74Var.r.setVisibility(0);
-                a74Var.h.setVisibility(0);
-                a74Var.n.setVisibility(0);
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.s) {
+            this.s = true;
+            this.w.t2();
         }
     }
 }

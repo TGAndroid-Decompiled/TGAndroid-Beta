@@ -1,95 +1,19 @@
 package defpackage;
+public final class hpd extends kqd {
+    public final transient Object[] e;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
-import java.io.IOException;
-public final class hpd implements Continuation {
-    public static void a() {
-        throw new UnsupportedOperationException();
-    }
-
-    public static void b(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
-    }
-
-    public static void c(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void d(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static void e(int i, Object obj) {
-        String obj2 = obj.toString();
-        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
-    }
-
-    public static void f(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static void g(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static void h(String str) {
-        throw new IOException(str);
-    }
-
-    public static void i(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    public static void j() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    public static void k(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
-    }
-
-    public static void l(String str) {
-        throw new zzsx(str);
+    public hpd(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
     @Override
-    public final Object then(Task task) {
-        int i;
-        Task forException;
-        String message;
-        task.getClass();
-        pk4 pk4Var = pk4.e;
-        boolean isSuccessful = task.isSuccessful();
-        hj0 hj0Var = nqd.b;
-        if (isSuccessful) {
-            hj0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(pk4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
-        }
-        Log.e(hj0Var.b, hj0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception != null && (message = exception.getMessage()) != null && cvb.f(0, 2, message, "test_number_token is invalid") >= 0) {
-            hj0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new wp4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
-        } else {
-            if (exception instanceof cp) {
-                i = ((cp) exception).getStatus().a;
-            } else {
-                i = 55501;
-            }
-            forException = Tasks.forException(new wp4(i, "Failed to fetch the Verification Support Info"));
-        }
-        forException.getClass();
-        return forException;
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hpd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
     }
 }

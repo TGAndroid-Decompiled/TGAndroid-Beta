@@ -1,9 +1,24 @@
 package defpackage;
-public final class y35 extends s35 {
-    public static final int b = 0;
-    public static final int c = 0;
 
-    public y35(defpackage.h1 r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y35.<init>(h1, java.lang.String):void");
+import android.graphics.Bitmap;
+import android.graphics.drawable.NinePatchDrawable;
+import java.util.Arrays;
+public final class y35 {
+    public NinePatchDrawable b;
+    public NinePatchDrawable d;
+    public NinePatchDrawable f;
+    public final float[] g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public final Bitmap[] a = new Bitmap[1];
+    public final Bitmap[] c = new Bitmap[1];
+    public final Bitmap[] e = new Bitmap[1];
+
+    public y35() {
+        float[] fArr = new float[8];
+        this.g = fArr;
+        Arrays.fill(fArr, bm.M(11.0f));
     }
 }

@@ -1,139 +1,101 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class n69 extends iia {
-    public final zha[] i2;
-    public final ProfileActivity j2;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+public abstract class n69 {
+    public static final mo9 a = new Object();
+    public static final Object b = new Object();
+    public static mo7 c = null;
 
-    public n69(ProfileActivity profileActivity, ProfileActivity profileActivity2, Activity activity, Integer num, int i, f6c f6cVar, int i2, zha[] zhaVarArr) {
-        super(profileActivity2, activity, true, num, i, true, f6cVar, i2);
-        this.j2 = profileActivity;
-        this.i2 = zhaVarArr;
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        if (Build.VERSION.SDK_INT >= 33) {
+            return l69.a(packageManager, context).lastUpdateTime;
+        }
+        return packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
-    @Override
-    public final boolean E(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+    public static mo7 b() {
+        mo7 mo7Var = new mo7((byte) 24);
+        c = mo7Var;
+        a.k(mo7Var);
+        return c;
+    }
+
+    public static void c(Context context, boolean z) {
+        boolean z2;
+        boolean z3;
+        m69 a2;
         int i;
-        if (tL_starGiftUnique != null) {
-            i = ((e) this.j2).currentAccount;
-            if (afb.v(i, false).k(tL_starGiftUnique.id) != null && ep7.e1().getInt("statusgiftpage", 0) < 2) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final long getDialogId() {
-        return this.j2.a();
-    }
-
-    @Override
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible;
-        Long l2;
-        long j;
-        boolean z;
-        int i;
-        int i2;
-        int i3;
-        zha[] zhaVarArr = this.i2;
-        ProfileActivity profileActivity = this.j2;
-        if (tL_starGiftUnique != null) {
-            i = ((e) profileActivity).currentAccount;
-            TL_stars.SavedStarGift k = afb.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && ep7.e1().getInt("statusgiftpage", 0) < 2) {
-                ep7.e1().edit().putInt("statusgiftpage", ep7.e1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) profileActivity).currentAccount;
-                i3 = ((e) profileActivity).currentAccount;
-                pcb pcbVar = new pcb(context, i2, ztc.h(i3).e(), profileActivity.D0, null);
-                pcbVar.k2(k, null);
-                pcbVar.q2();
-                pcbVar.show();
-                zha zhaVar = zhaVarArr[0];
-                if (zhaVar != null) {
-                    profileActivity.n6 = null;
-                    zhaVar.dismiss();
-                    return;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
+                    }
                 }
-                return;
-            }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible2 = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible2.collectible_id = tL_starGiftUnique.id;
-            tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible2.flags |= 1;
-                tL_inputEmojiStatusCollectible2.until = num.intValue();
-                tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
-            }
-        } else if (l == null) {
-            tL_inputEmojiStatusCollectible = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            tL_inputEmojiStatusCollectible = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                tL_inputEmojiStatusCollectible = tL_emojiStatus;
-            }
-        }
-        TLRPC.TL_emojiStatus tL_emojiStatus2 = tL_inputEmojiStatusCollectible;
-        if (tL_starGiftUnique != null) {
-            l2 = Long.valueOf(tL_starGiftUnique.id);
-        } else {
-            l2 = null;
-        }
-        profileActivity.I = l2;
-        ep7 messagesController = profileActivity.getMessagesController();
-        TLRPC.Chat chat = profileActivity.I2;
-        if (chat == null) {
-            j = 0;
-        } else {
-            j = -chat.id;
-        }
-        messagesController.v5(j, tL_emojiStatus2, tL_starGiftUnique, null);
-        pm pmVar = profileActivity.J;
-        if (pmVar != null) {
-            if (l == null) {
-                if (profileActivity.I2 == null) {
-                    pmVar.g(profileActivity.z2(), true);
-                } else {
-                    pmVar.g(null, true);
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 != 30) {
+                    File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                    long length = file.length();
+                    int i3 = 0;
+                    if (file.exists() && length > 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                    long length2 = file2.length();
+                    if (file2.exists() && length2 > 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    try {
+                        long a3 = a(context);
+                        File file3 = new File(context.getFilesDir(), "profileInstalled");
+                        if (file3.exists()) {
+                            try {
+                                a2 = m69.a(file3);
+                            } catch (IOException unused) {
+                                b();
+                                return;
+                            }
+                        } else {
+                            a2 = null;
+                        }
+                        if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                            i3 = i;
+                        } else if (z2) {
+                            i3 = 1;
+                        } else if (z3) {
+                            i3 = 2;
+                        }
+                        if (z && z3 && i3 != 1) {
+                            i3 = 2;
+                        }
+                        if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                            i3 = 3;
+                        }
+                        m69 m69Var = new m69(1, i3, a3, length2);
+                        if (a2 == null || !a2.equals(m69Var)) {
+                            try {
+                                m69Var.b(file3);
+                            } catch (IOException unused2) {
+                            }
+                        }
+                        b();
+                        return;
+                    } catch (PackageManager.NameNotFoundException unused3) {
+                        b();
+                        return;
+                    }
                 }
-            } else {
-                pmVar.j(l.longValue(), true);
+                b();
             }
-            pm pmVar2 = profileActivity.J;
-            if (tL_starGiftUnique != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            pmVar2.m(z, true);
-        }
-        if (l != null) {
-            zn znVar = profileActivity.h0;
-            ?? obj = new Object();
-            long longValue = l.longValue();
-            obj.g = longValue;
-            obj.h = longValue;
-            znVar.a(obj);
-        }
-        profileActivity.e4();
-        profileActivity.g4();
-        zha zhaVar2 = zhaVarArr[0];
-        if (zhaVar2 != null) {
-            profileActivity.n6 = null;
-            zhaVar2.dismiss();
         }
     }
 }

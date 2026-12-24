@@ -1,41 +1,36 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-public final class v4a implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final x4a a;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class v4a extends w4a {
+    public final TLRPC.Chat b;
 
-    public v4a(x4a x4aVar) {
-        this.a = x4aVar;
+    public v4a(String str, TLRPC.Chat chat) {
+        super(str);
+        this.b = chat;
     }
 
     @Override
-    public final void onCameraInit() {
-        x4a x4aVar = this.a;
-        w4a w4aVar = x4aVar.a;
-        if (x4aVar.c > 0) {
-            return;
-        }
-        CameraController.getInstance().recordVideo(w4aVar.getCameraSessionObject(), x4aVar.b, false, new v4a(x4aVar), new u4a(x4aVar, (byte) 1), w4aVar, true);
+    public final String a() {
+        return wi6.M0(2131754814, null);
     }
 
     @Override
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        x4a x4aVar = this.a;
-        x4aVar.d = currentTimeMillis;
-        cm.r(x4aVar.h);
-        if (!x4aVar.y) {
-            if (j > 1000) {
-                x4aVar.a.destroy(true, null);
-                pq0 pq0Var = x4aVar.n;
-                if (pq0Var != null) {
-                    pq0Var.a(x4aVar.b, str, Long.valueOf(j));
-                    return;
-                }
-                return;
-            }
-            x4aVar.a(false);
-        }
+    public final String b() {
+        return this.b.title;
+    }
+
+    @Override
+    public final void c(e eVar) {
+        eVar.presentFragment(zv1.fa(-this.b.id));
+    }
+
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        ad0 ad0Var = new ad0((k0c) null);
+        TLRPC.Chat chat = this.b;
+        ad0Var.p(chat);
+        imageReceiver.S(chat, ad0Var, null);
     }
 }

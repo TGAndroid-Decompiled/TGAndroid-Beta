@@ -1,22 +1,29 @@
 package defpackage;
-public enum hec extends lfc {
-    public hec() {
-        super("MarkupDeclarationOpen", 43);
+
+import android.animation.ValueAnimator;
+public final class hec implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final jec b;
+
+    public hec(jec jecVar, byte b) {
+        this.a = b;
+        this.b = jecVar;
     }
 
     @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        if (qm1Var.k("--")) {
-            vccVar.n.s();
-            vccVar.c = lfc.l0;
-        } else if (qm1Var.l("DOCTYPE")) {
-            vccVar.c = lfc.r0;
-        } else if (qm1Var.k("[CDATA[")) {
-            vccVar.e();
-            vccVar.c = lfc.H0;
-        } else {
-            vccVar.m(this);
-            vccVar.a(lfc.j0);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jec jecVar = this.b;
+        switch (b) {
+            case 0:
+                jecVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jecVar.h();
+                jecVar.g();
+                return;
+            default:
+                jecVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                jecVar.h.invalidate();
+                return;
         }
     }
 }

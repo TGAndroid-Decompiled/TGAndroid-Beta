@@ -300,7 +300,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new wzb((byte) 16), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new cub((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -414,7 +414,7 @@ public class TL_wallet {
             int readInt32 = inputSerializedData.readInt32(z) & (-13);
             this.flags = readInt32;
             if (TLObject.hasFlag(readInt32, 1)) {
-                this.stickers = Vector.deserialize(inputSerializedData, new wzb((byte) 16), z);
+                this.stickers = Vector.deserialize(inputSerializedData, new cub((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.bg_nft_item = nftItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -508,7 +508,7 @@ public class TL_wallet {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.rates = Vector.deserialize(inputSerializedData, new wzb((byte) 17), z);
+            this.rates = Vector.deserialize(inputSerializedData, new cub((byte) 12), z);
         }
 
         @Override
@@ -570,20 +570,6 @@ public class TL_wallet {
             outputSerializedData.writeInt32(-1108800883);
             outputSerializedData.writeInt32(TLObject.setFlag(0, 1, this.has_balance));
             outputSerializedData.writeString(this.url);
-        }
-    }
-
-    public static class getBackupHolderDcs extends TLMethod<Vector<holderDc>> {
-        public static final int constructor = -780544876;
-
-        @Override
-        public Vector<holderDc> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new wzb((byte) 18));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-780544876);
         }
     }
 
@@ -875,7 +861,7 @@ public class TL_wallet {
                 this.lottie = TLRPC.WebDocument.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(readInt32, 128)) {
-                this.attributes = Vector.deserialize(inputSerializedData, new wzb((byte) 19), z);
+                this.attributes = Vector.deserialize(inputSerializedData, new cub((byte) 13), z);
             }
             if (TLObject.hasFlag(readInt32, 256)) {
                 this.extra = TLRPC.TL_dataJSON.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -1012,7 +998,7 @@ public class TL_wallet {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             int readInt32 = inputSerializedData.readInt32(z);
-            this.items = Vector.deserialize(inputSerializedData, new wzb((byte) 20), z);
+            this.items = Vector.deserialize(inputSerializedData, new cub((byte) 14), z);
             if (TLObject.hasFlag(readInt32, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
@@ -1215,7 +1201,7 @@ public class TL_wallet {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.session = tonConnectSession.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.requests = Vector.deserialize(inputSerializedData, new wzb((byte) 21), z);
+            this.requests = Vector.deserialize(inputSerializedData, new cub((byte) 15), z);
         }
 
         @Override
@@ -1389,7 +1375,7 @@ public class TL_wallet {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.sessions = Vector.deserialize(inputSerializedData, new wzb((byte) 22), z);
+            this.sessions = Vector.deserialize(inputSerializedData, new cub((byte) 16), z);
         }
 
         @Override
@@ -1416,8 +1402,8 @@ public class TL_wallet {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.addresses = Vector.deserialize(inputSerializedData, new wzb((byte) 23), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.addresses = Vector.deserialize(inputSerializedData, new cub((byte) 17), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -2238,7 +2224,7 @@ public class TL_wallet {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             WalletOnchainGiftAction TLdeserialize = WalletOnchainGiftAction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.action = TLdeserialize;
-            this.address = k88.a(TLdeserialize);
+            this.address = m38.a(TLdeserialize);
         }
 
         @Override
@@ -2367,12 +2353,12 @@ public class TL_wallet {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             int readInt32 = inputSerializedData.readInt32(z);
             this.balance = inputSerializedData.readInt64(z);
-            this.transactions = Vector.deserialize(inputSerializedData, new wzb((byte) 24), z);
+            this.transactions = Vector.deserialize(inputSerializedData, new cub((byte) 18), z);
             if (TLObject.hasFlag(readInt32, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -2440,511 +2426,6 @@ public class TL_wallet {
         }
     }
 
-    public static class disableBackup extends TLMethod<WalletState> {
-        public static final int constructor = 185331930;
-        public byte[] new_public_key;
-        public TLRPC.InputCheckPasswordSRP password;
-        public walletOwnershipProof proof;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            boolean z2;
-            outputSerializedData.writeInt32(185331930);
-            boolean z3 = false;
-            if (this.password != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            if (this.new_public_key != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z2);
-            if (this.proof != null) {
-                z3 = true;
-            }
-            int flag3 = TLObject.setFlag(flag2, 4, z3);
-            outputSerializedData.writeInt32(flag3);
-            if (TLObject.hasFlag(flag3, 1)) {
-                this.password.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(flag3, 2)) {
-                outputSerializedData.writeByteArray(this.new_public_key);
-            }
-            if (TLObject.hasFlag(flag3, 4)) {
-                this.proof.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public WalletState deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return WalletState.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class enableBackup extends TLMethod<WalletState> {
-        public static final int constructor = 1157678373;
-        public byte[] new_public_key;
-        public ArrayList<byte[]> parts = new ArrayList<>();
-        public walletOwnershipProof proof;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1157678373);
-            boolean z2 = true;
-            if (this.new_public_key != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 2, z);
-            if (this.proof == null) {
-                z2 = false;
-            }
-            int flag2 = TLObject.setFlag(flag, 4, z2);
-            outputSerializedData.writeInt32(flag2);
-            Vector.serializeByteArray(outputSerializedData, this.parts);
-            if (TLObject.hasFlag(flag2, 2)) {
-                outputSerializedData.writeByteArray(this.new_public_key);
-            }
-            if (TLObject.hasFlag(flag2, 4)) {
-                this.proof.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public WalletState deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return WalletState.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class exportSecretPhrase extends TLMethod<secretPhraseParts> {
-        public static final int constructor = -1871197780;
-        public TLRPC.InputCheckPasswordSRP password;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-1871197780);
-            if (this.password != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(flag, 1)) {
-                this.password.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public secretPhraseParts deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return secretPhraseParts.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class fetchEncryptedSecretPhrasePart extends TLMethod<encryptedSecretPhrasePart> {
-        public static final int constructor = -180804145;
-        public byte[] public_key;
-        public String token;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-180804145);
-            outputSerializedData.writeString(this.token);
-            outputSerializedData.writeByteArray(this.public_key);
-        }
-
-        @Override
-        public encryptedSecretPhrasePart deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return encryptedSecretPhrasePart.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getCurrencyRates extends TLMethod<currencyRates> {
-        public static final int constructor = -749108248;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-749108248);
-        }
-
-        @Override
-        public currencyRates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return currencyRates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getExistingWaltBalance extends TLMethod<existingBalance> {
-        public static final int constructor = 1763656544;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1763656544);
-        }
-
-        @Override
-        public existingBalance deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return existingBalance.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getGaslessInfo extends TLMethod<TLRPC.Updates> {
-        public static final int constructor = 1949167777;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1949167777);
-        }
-
-        @Override
-        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getNfts extends TLMethod<nftItems> {
-        public static final int constructor = -1944915036;
-        public int limit;
-        public String offset;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1944915036);
-            outputSerializedData.writeString(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-
-        @Override
-        public nftItems deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return nftItems.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getProofChallenge extends TLMethod<proofChallenge> {
-        public static final int constructor = 539354775;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(539354775);
-        }
-
-        @Override
-        public proofChallenge deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return proofChallenge.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getStakingInfo extends TLMethod<walletStakingInfo> {
-        public static final int constructor = -1487040261;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1487040261);
-        }
-
-        @Override
-        public walletStakingInfo deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return walletStakingInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getState extends TLMethod<WalletState> {
-        public static final int constructor = -1417432262;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1417432262);
-        }
-
-        @Override
-        public WalletState deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return WalletState.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getTransactions extends TLMethod<walletTransactions> {
-        public static final int constructor = -1467807101;
-        public boolean inbound;
-        public int limit;
-        public String offset;
-        public boolean outbound;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1467807101);
-            outputSerializedData.writeInt32(TLObject.setFlag(TLObject.setFlag(0, 1, this.inbound), 2, this.outbound));
-            outputSerializedData.writeString(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-
-        @Override
-        public walletTransactions deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return walletTransactions.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getTransactionsByIDs extends TLMethod<walletTransactions> {
-        public static final int constructor = -2128811338;
-        public ArrayList<String> id = new ArrayList<>();
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2128811338);
-            Vector.serializeString(outputSerializedData, this.id);
-        }
-
-        @Override
-        public walletTransactions deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return walletTransactions.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getTransactionsByMsgHash extends TLMethod<walletTransactions> {
-        public static final int constructor = -1497663139;
-        public ArrayList<String> msg_hash = new ArrayList<>();
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1497663139);
-            Vector.serializeString(outputSerializedData, this.msg_hash);
-        }
-
-        @Override
-        public walletTransactions deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return walletTransactions.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getUserAddresses extends TLMethod<userAddresses> {
-        public static final int constructor = 1383456733;
-        public boolean force;
-        public ArrayList<TLRPC.InputUser> id = new ArrayList<>();
-        public ArrayList<String> addresses = new ArrayList<>();
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1383456733);
-            outputSerializedData.writeInt32(TLObject.setFlag(0, 1, this.force));
-            Vector.serialize(outputSerializedData, this.id);
-            Vector.serializeString(outputSerializedData, this.addresses);
-        }
-
-        @Override
-        public userAddresses deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return userAddresses.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class replaceWallet extends TLMethod<WalletState> {
-        public static final int constructor = -658034964;
-        public TLRPC.InputCheckPasswordSRP password;
-        public InputWalletReplacement wallet;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-658034964);
-            if (this.password != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            outputSerializedData.writeInt32(flag);
-            this.wallet.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(flag, 1)) {
-                this.password.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public WalletState deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return WalletState.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class sendTransfer extends TLMethod<TLRPC.Updates> {
-        public static final int constructor = -639247902;
-        public byte[] data_gasless;
-        public byte[] data_normal;
-        public String gaslessMessageBodyHash;
-        public String normalMessageBodyHash;
-        public long random_id;
-        public TLRPC.InputUser user_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-639247902);
-            if (this.data_gasless != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeByteArray(this.data_normal);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeByteArray(this.data_gasless);
-            }
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.random_id);
-        }
-
-        @Override
-        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class setCardStickers extends TLMethod<card> {
-        public static final int constructor = 109382060;
-        public String bg_nft_address;
-        public ArrayList<inputWalletCardSticker> stickers = new ArrayList<>();
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(109382060);
-            if (this.bg_nft_address != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            outputSerializedData.writeInt32(flag);
-            Vector.serialize(outputSerializedData, this.stickers);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeString(this.bg_nft_address);
-            }
-        }
-
-        @Override
-        public card deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return card.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class stake extends TLMethod<walletStakingPrepared> {
-        public static final int constructor = 840788815;
-        public long amount;
-        public boolean stake_all;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(840788815);
-            outputSerializedData.writeInt32(TLObject.setFlag(0, 1, this.stake_all));
-            outputSerializedData.writeInt64(this.amount);
-        }
-
-        @Override
-        public walletStakingPrepared deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return walletStakingPrepared.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class tonConnectClaimRequest extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = 1723169601;
-        public String app_request_id;
-        public byte[] challenge_answer;
-        public boolean declined;
-        public int msg_id;
-        public long session_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1723169601);
-            if (this.challenge_answer != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(TLObject.setFlag(0, 1, z), 2, this.declined);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.session_id);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeString(this.app_request_id);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeByteArray(this.challenge_answer);
-            }
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class tonConnectCloseSession extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -700489266;
-        public byte[] body;
-        public long session_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-700489266);
-            if (this.body != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.session_id);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeByteArray(this.body);
-            }
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class tonConnectCreateSession extends TLMethod<tonConnectSession> {
-        public static final int constructor = -862777274;
-        public String dapp_client_id;
-        public String manifest_url;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-862777274);
-            outputSerializedData.writeString(this.dapp_client_id);
-            outputSerializedData.writeString(this.manifest_url);
-        }
-
-        @Override
-        public tonConnectSession deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return tonConnectSession.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class tonConnectGetNextEventId extends TLMethod<tonConnectNextEventId> {
-        public static final int constructor = 2002612804;
-        public long session_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2002612804);
-            outputSerializedData.writeInt64(this.session_id);
-        }
-
-        @Override
-        public tonConnectNextEventId deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return tonConnectNextEventId.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
     public static class tonConnectGetPending extends TLMethod<tonConnectPending> {
         public static final int constructor = 296673381;
         public String dapp_client_id;
@@ -2977,120 +2458,6 @@ public class TL_wallet {
         @Override
         public tonConnectPending deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
             return tonConnectPending.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class tonConnectGetSessions extends TLMethod<tonConnectSessions> {
-        public static final int constructor = -1476414098;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1476414098);
-        }
-
-        @Override
-        public tonConnectSessions deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return tonConnectSessions.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class tonConnectRegisterKey extends TLMethod<tonConnectChallenge> {
-        public static final int constructor = 864800540;
-        public String client_id;
-        public long session_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(864800540);
-            outputSerializedData.writeInt64(this.session_id);
-            outputSerializedData.writeString(this.client_id);
-        }
-
-        @Override
-        public tonConnectChallenge deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return tonConnectChallenge.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class tonConnectSubmitConnectResult extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -1027602567;
-        public byte[] body;
-        public byte[] challenge_answer;
-        public boolean error;
-        public long session_id;
-        public String trace_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1027602567);
-            boolean z = false;
-            int flag = TLObject.setFlag(0, 1, this.error);
-            if (this.trace_id != null) {
-                z = true;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z);
-            outputSerializedData.writeInt32(flag2);
-            outputSerializedData.writeInt64(this.session_id);
-            outputSerializedData.writeByteArray(this.challenge_answer);
-            outputSerializedData.writeByteArray(this.body);
-            if (TLObject.hasFlag(flag2, 2)) {
-                outputSerializedData.writeString(this.trace_id);
-            }
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class tonConnectSubmitResponse extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -87655108;
-        public byte[] body;
-        public int msg_id;
-        public long session_id;
-        public String trace_id;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-87655108);
-            if (this.trace_id != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(0, 1, z);
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.session_id);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeByteArray(this.body);
-            if (TLObject.hasFlag(flag, 1)) {
-                outputSerializedData.writeString(this.trace_id);
-            }
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class unstake extends TLMethod<walletStakingPrepared> {
-        public static final int constructor = -194034900;
-        public long amount;
-        public boolean withdraw_all;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-194034900);
-            outputSerializedData.writeInt32(TLObject.setFlag(0, 1, this.withdraw_all));
-            outputSerializedData.writeInt64(this.amount);
-        }
-
-        @Override
-        public walletStakingPrepared deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return walletStakingPrepared.TLdeserialize(inputSerializedData, i, z);
         }
     }
 

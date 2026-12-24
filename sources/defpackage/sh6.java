@@ -1,11 +1,12 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.io.IOException;
 public interface sh6 {
-    void a(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+    th6 K(vh6 vh6Var, long j, long j2, IOException iOException, int i);
 
-    void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject);
+    void d(vh6 vh6Var, long j, long j2, boolean z);
 
-    void c(TLObject tLObject);
+    void m(vh6 vh6Var, long j, long j2);
+
+    void u(vh6 vh6Var, long j, long j2, int i);
 }

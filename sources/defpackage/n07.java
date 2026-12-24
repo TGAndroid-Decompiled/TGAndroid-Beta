@@ -1,7 +1,12 @@
 package defpackage;
+
+import android.net.Uri;
 public final class n07 {
-    public boolean a;
+    public Uri a;
     public String b;
-    public int[] c;
-    public rh5 d;
+    public String c;
+    public int d;
+    public int e;
+    public String f;
+    public String g;
 }

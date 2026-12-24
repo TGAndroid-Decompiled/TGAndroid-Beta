@@ -1,26 +1,52 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public abstract class qp {
-    public static final int a = -100;
-    public static final tt b = new tt(0);
-    public static final Object c = new Object();
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+public final class qp implements Runnable {
+    public final byte a;
+    public final bq b;
 
-    public static void b(cq cqVar) {
-        synchronized (c) {
-            tt ttVar = b;
-            ttVar.getClass();
-            ot otVar = new ot(ttVar);
-            while (otVar.hasNext()) {
-                qp qpVar = (qp) ((WeakReference) otVar.next()).get();
-                if (qpVar == cqVar || qpVar == null) {
-                    otVar.remove();
-                }
-            }
-        }
+    public qp(bq bqVar, byte b) {
+        this.a = b;
+        this.b = bqVar;
     }
 
-    public abstract void a();
-
-    public abstract boolean c(int i);
+    @Override
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        bq bqVar = this.b;
+        switch (b) {
+            case 0:
+                if ((bqVar.j0 & 1) != 0) {
+                    bqVar.j(0);
+                }
+                if ((bqVar.j0 & 4096) != 0) {
+                    bqVar.j(108);
+                }
+                bqVar.i0 = false;
+                bqVar.j0 = 0;
+                return;
+            default:
+                bqVar.F.showAtLocation(bqVar.E, 55, 0, 0);
+                swc swcVar = bqVar.H;
+                if (swcVar != null) {
+                    swcVar.b();
+                }
+                if (bqVar.J && (viewGroup = bqVar.K) != null) {
+                    WeakHashMap weakHashMap = cvc.a;
+                    if (viewGroup.isLaidOut()) {
+                        bqVar.E.setAlpha(0.0f);
+                        swc a = cvc.a(bqVar.E);
+                        a.a(1.0f);
+                        bqVar.H = a;
+                        a.d(new rp(this, (byte) 0));
+                        return;
+                    }
+                }
+                bqVar.E.setAlpha(1.0f);
+                bqVar.E.setVisibility(0);
+                return;
+        }
+    }
 }

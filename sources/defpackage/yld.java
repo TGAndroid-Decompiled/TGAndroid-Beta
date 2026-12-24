@@ -1,29 +1,32 @@
 package defpackage;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 import java.util.ArrayList;
-public final class yld {
-    public final ArrayList a = new ArrayList();
+public final class yld extends c4 implements cp9 {
+    public static final Parcelable.Creator<yld> CREATOR = new fkd((byte) 10);
+    public final ArrayList a;
+    public final String b;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                return false;
-            } else {
-                this.a.remove(i3);
-            }
+    public yld(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = str;
+    }
+
+    @Override
+    public final Status a() {
+        if (this.b != null) {
+            return Status.e;
         }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
-        return true;
+        return Status.r;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.n(parcel, 1, this.a);
+        ucf.l(parcel, 2, this.b);
+        ucf.s(parcel, r);
     }
 }

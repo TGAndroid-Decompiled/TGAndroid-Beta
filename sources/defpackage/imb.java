@@ -1,10 +1,35 @@
 package defpackage;
+public final class imb implements Runnable {
+    public final byte a;
+    public final xnb b;
+    public final boolean c;
 
-import org.telegram.tgnet.TLRPC;
-public interface imb {
-    boolean b();
+    public imb(xnb xnbVar, boolean z, byte b) {
+        this.a = b;
+        this.b = xnbVar;
+        this.c = z;
+    }
 
-    boolean d();
-
-    void e(TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, boolean z2, int i, int i2);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        xnb xnbVar = this.b;
+        switch (b) {
+            case 0:
+                xnbVar.S = null;
+                xnbVar.e = false;
+                xnbVar.p(z);
+                return;
+            case 1:
+                xnbVar.d(z);
+                return;
+            default:
+                if (!z) {
+                    xnbVar.K0.b(false, false);
+                    return;
+                }
+                return;
+        }
+    }
 }

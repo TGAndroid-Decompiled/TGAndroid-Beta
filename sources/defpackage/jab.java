@@ -1,49 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class jab implements Runnable {
-    public final byte a;
-    public final pcb b;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class jab implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final EditTextBoldCursor c;
+    public final n48 d;
+    public final long e;
+    public final boolean f;
+    public final l61 h;
+    public final TextView n;
 
-    public jab(pcb pcbVar, byte b) {
-        this.a = b;
-        this.b = pcbVar;
+    public jab(EditTextBoldCursor editTextBoldCursor, n48 n48Var, long j, boolean z, l61 l61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = n48Var;
+        this.e = j;
+        this.f = z;
+        this.h = l61Var;
+        this.n = textView;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pcb pcbVar = this.b;
-        switch (b) {
-            case 0:
-                pcbVar.dismiss();
-                e S = LaunchActivity.S();
-                TL_stars.TL_starGiftUnique y1 = pcbVar.y1();
-                if (S != null && y1 != null) {
-                    bp3 bp3Var = new bp3(nk4.k(4, "onlySelect", "dialogsType", true));
-                    bp3Var.H2 = new xj8(pcbVar, y1, bp3Var, (byte) 14);
-                    S.presentFragment(bp3Var);
-                    return;
-                }
-                return;
-            case 1:
-                pcbVar.Y1();
-                return;
-            case 2:
-                pcbVar.onBackPressed();
-                return;
-            case 3:
-                az0 az0Var = pcbVar.c;
-                w41.a(az0Var, new vab(pcbVar, az0Var));
-                w41 Q = new d51(az0Var, pcbVar.K0).Q(2131624304, 24, on6.M0(2131749684, null));
-                obb.a(Q);
-                Q.j();
-                return;
-            default:
-                new pd4(pcbVar.getContext()).show();
-                return;
-        }
+    public final void afterTextChanged(android.text.Editable r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jab.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

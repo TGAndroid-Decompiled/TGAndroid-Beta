@@ -1,22 +1,17 @@
 package defpackage;
-public final class que implements j58 {
+public final class que implements m08 {
     public static final que a = new Object();
-    public static final fi4 b = new fi4("maxMs", y40.o(cyb.o(mae.class, new e9e(1))));
-    public static final fi4 c = new fi4("minMs", y40.o(cyb.o(mae.class, new e9e(2))));
-    public static final fi4 d = new fi4("avgMs", y40.o(cyb.o(mae.class, new e9e(3))));
-    public static final fi4 e = new fi4("firstQuartileMs", y40.o(cyb.o(mae.class, new e9e(4))));
-    public static final fi4 f = new fi4("medianMs", y40.o(cyb.o(mae.class, new e9e(5))));
-    public static final fi4 g = new fi4("thirdQuartileMs", y40.o(cyb.o(mae.class, new e9e(6))));
+
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        uff uffVar = (uff) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, uffVar.a);
-        k58Var.a(c, uffVar.b);
-        k58Var.a(d, uffVar.c);
-        k58Var.a(e, uffVar.d);
-        k58Var.a(f, uffVar.e);
-        k58Var.a(g, uffVar.f);
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

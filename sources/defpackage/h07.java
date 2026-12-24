@@ -1,146 +1,91 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class h07 extends TLObject {
-    public Matrix B;
-    public boolean C;
-    public float a;
-    public float b;
-    public float d;
-    public int i;
-    public int j;
-    public int k;
-    public boolean l;
-    public float m;
-    public float o;
-    public Matrix r;
-    public int s;
-    public int t;
-    public boolean u;
-    public float v;
-    public int z;
-    public float c = 1.0f;
-    public float e = 1.0f;
-    public float f = 1.0f;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
+public final class h07 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final pv5 c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final lv5 g;
+    public final byte[] h;
 
-    public final h07 clone() {
-        h07 h07Var = new h07();
-        h07Var.a = this.a;
-        h07Var.b = this.b;
-        h07Var.c = this.c;
-        h07Var.d = this.d;
-        h07Var.e = this.e;
-        h07Var.f = this.f;
-        h07Var.i = this.i;
-        h07Var.j = this.j;
-        h07Var.k = this.k;
-        h07Var.l = this.l;
-        h07Var.m = this.m;
-        h07Var.o = this.o;
-        h07Var.r = this.r;
-        h07Var.s = this.s;
-        h07Var.t = this.t;
-        h07Var.u = this.u;
-        h07Var.v = this.v;
-        h07Var.z = this.z;
-        h07Var.C = this.C;
-        h07Var.B = this.B;
-        return h07Var;
+    static {
+        String str = spc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    public final boolean b() {
-        Matrix matrix = this.r;
-        if (matrix == null || matrix.isIdentity()) {
-            Matrix matrix2 = this.B;
-            if ((matrix2 == null || matrix2.isIdentity()) && this.e == 1.0f && this.f == 1.0f && this.c == 1.0f && this.d == 0.0f && this.i == 0 && this.j == 0 && this.k == 0 && !this.l && this.m == 0.0f && this.o == 0.0f && this.s == 0 && this.t == 0 && !this.u && this.v == 0.0f) {
-                return true;
-            }
+    public h07(g07 g07Var) {
+        boolean z;
+        byte[] bArr;
+        if (g07Var.f && g07Var.b == null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        uaf.p(z);
+        UUID uuid = g07Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = g07Var.b;
+        this.c = g07Var.c;
+        this.d = g07Var.d;
+        this.f = g07Var.f;
+        this.e = g07Var.e;
+        this.g = g07Var.g;
+        byte[] bArr2 = g07Var.h;
+        if (bArr2 != null) {
+            bArr = Arrays.copyOf(bArr2, bArr2.length);
+        } else {
+            bArr = null;
+        }
+        this.h = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof h07)) {
             return false;
+        }
+        h07 h07Var = (h07) obj;
+        if (this.a.equals(h07Var.a) && Objects.equals(this.b, h07Var.b) && Objects.equals(this.c, h07Var.c) && this.d == h07Var.d && this.f == h07Var.f && this.e == h07Var.e && this.g.equals(h07Var.g) && Arrays.equals(this.h, h07Var.h)) {
+            return true;
         }
         return false;
     }
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readFloat(z);
-        this.b = inputSerializedData.readFloat(z);
-        this.c = inputSerializedData.readFloat(z);
-        this.d = inputSerializedData.readFloat(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readFloat(z);
-        this.i = inputSerializedData.readInt32(z);
-        this.j = inputSerializedData.readInt32(z);
-        this.k = inputSerializedData.readInt32(z);
-        this.l = inputSerializedData.readBool(z);
-        this.m = inputSerializedData.readFloat(z);
-        this.o = inputSerializedData.readFloat(z);
-        float[] fArr = new float[9];
-        for (int i = 0; i < 9; i++) {
-            fArr[i] = inputSerializedData.readFloat(z);
-        }
-        Matrix matrix = new Matrix();
-        this.r = matrix;
-        matrix.setValues(fArr);
-        this.s = inputSerializedData.readInt32(z);
-        this.t = inputSerializedData.readInt32(z);
-        this.u = inputSerializedData.readBool(z);
-        this.v = inputSerializedData.readFloat(z);
-        if (inputSerializedData.readInt32(z) == 178403937) {
-            for (int i2 = 0; i2 < 9; i2++) {
-                fArr[i2] = inputSerializedData.readFloat(z);
-            }
-            Matrix matrix2 = new Matrix();
-            this.B = matrix2;
-            matrix2.setValues(fArr);
-        }
-        this.C = inputSerializedData.readBool(z);
-        this.z = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1151577037);
-        outputSerializedData.writeFloat(this.a);
-        outputSerializedData.writeFloat(this.b);
-        outputSerializedData.writeFloat(this.c);
-        outputSerializedData.writeFloat(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeFloat(this.f);
-        outputSerializedData.writeInt32(this.i);
-        outputSerializedData.writeInt32(this.j);
-        outputSerializedData.writeInt32(this.k);
-        outputSerializedData.writeBool(this.l);
-        outputSerializedData.writeFloat(this.m);
-        outputSerializedData.writeFloat(this.o);
-        float[] fArr = new float[9];
-        Matrix matrix = this.r;
-        if (matrix != null) {
-            matrix.getValues(fArr);
+    public final int hashCode() {
+        int i2;
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        if (uri != null) {
+            i2 = uri.hashCode();
         } else {
-            for (int i = 0; i < 9; i++) {
-                fArr[i] = 0.0f;
-            }
+            i2 = 0;
         }
-        for (int i2 = 0; i2 < 9; i2++) {
-            outputSerializedData.writeFloat(fArr[i2]);
-        }
-        outputSerializedData.writeInt32(this.s);
-        outputSerializedData.writeInt32(this.t);
-        outputSerializedData.writeBool(this.u);
-        outputSerializedData.writeFloat(this.v);
-        if (this.B == null) {
-            outputSerializedData.writeInt32(1450380236);
-        } else {
-            outputSerializedData.writeInt32(178403937);
-            this.B.getValues(fArr);
-            for (int i3 = 0; i3 < 9; i3++) {
-                outputSerializedData.writeFloat(fArr[i3]);
-            }
-        }
-        outputSerializedData.writeBool(this.C);
-        outputSerializedData.writeInt32(this.z);
+        int hashCode2 = this.c.hashCode();
+        int hashCode3 = this.g.hashCode();
+        return Arrays.hashCode(this.h) + ((hashCode3 + ((((((((hashCode2 + ((hashCode + i2) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
     }
 }

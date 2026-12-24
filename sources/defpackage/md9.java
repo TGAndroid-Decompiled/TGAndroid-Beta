@@ -1,10 +1,15 @@
 package defpackage;
+public abstract class md9 {
+    public static final s3 a;
 
-import android.graphics.Canvas;
-public final class md9 extends cfa {
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        invalidate();
+    static {
+        rb4 rb4Var;
+        Integer num = t16.a;
+        if (num != null && num.intValue() < 34) {
+            rb4Var = new rb4();
+        } else {
+            rb4Var = new Object();
+        }
+        a = rb4Var;
     }
 }

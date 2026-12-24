@@ -1,16 +1,24 @@
 package defpackage;
-public final class ode extends jpd {
-    public di0 b;
-    public final int c;
 
-    public ode(di0 di0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = di0Var;
-        this.c = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class ode extends c4 {
+    public static final Parcelable.Creator<ode> CREATOR = new u8e((byte) 21);
+    public final int a;
+    public final ConnectionConfiguration b;
+
+    public ode(int i, ConnectionConfiguration connectionConfiguration) {
+        this.a = i;
+        this.b = connectionConfiguration;
     }
 
     @Override
-    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ode.d(int, android.os.Parcel, android.os.Parcel):boolean");
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.k(parcel, 3, this.b, i);
+        ucf.s(parcel, r);
     }
 }

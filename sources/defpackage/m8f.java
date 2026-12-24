@@ -1,17 +1,11 @@
 package defpackage;
-public final class m8f implements j58 {
-    public static final m8f a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
-    }
+import java.util.List;
+import java.util.RandomAccess;
+public interface m8f extends List, RandomAccess {
+    m8f zza(int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    boolean zza();
+
+    void zzb();
 }

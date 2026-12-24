@@ -1,83 +1,87 @@
 package defpackage;
-public abstract class a9e {
-    public static final int a = 0;
+
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class a9e extends gle {
+    private static final a9e zzb;
+    private eme zzd = rte.e;
 
     static {
-        int i = f9e.G;
+        a9e a9eVar = new a9e();
+        zzb = a9eVar;
+        gle.k(a9e.class, a9eVar);
     }
 
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
-        }
-        try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = z6e.a;
-            if (str.length() > 40) {
-                return str.substring(0, 40);
-            }
-            return str;
-        } catch (Throwable th) {
-            z6e.i("BillingLogger", "Unable to get truncated exception info", th);
-            return null;
-        }
+    public static t8e n() {
+        return (t8e) zzb.f();
     }
 
-    public static g7f b(int i, int i2, bk0 bk0Var, String str, eaf eafVar) {
-        try {
-            n8f s = g9f.s();
-            int i3 = bk0Var.a;
-            s.b();
-            g9f.r((g9f) s.b, i3);
-            String str2 = bk0Var.c;
-            s.b();
-            g9f.o((g9f) s.b, str2);
-            int i4 = bk0Var.b;
-            if (i4 != 0) {
-                s.b();
-                g9f.p((g9f) s.b, i4);
+    public static void o(a9e a9eVar, ArrayList arrayList) {
+        eme emeVar = a9eVar.zzd;
+        if (!((ebe) emeVar).a) {
+            emeVar = emeVar.zzd(emeVar.size() << 1);
+            a9eVar.zzd = emeVar;
+        }
+        Charset charset = lme.a;
+        int size = arrayList.size();
+        if (emeVar instanceof ArrayList) {
+            ((ArrayList) emeVar).ensureCapacity(emeVar.size() + size);
+        } else if (emeVar instanceof rte) {
+            rte rteVar = (rte) emeVar;
+            int i = rteVar.c + size;
+            int length = rteVar.b.length;
+            if (i > length) {
+                if (length != 0) {
+                    while (length < i) {
+                        length = Math.max(((length * 3) / 2) + 1, 10);
+                    }
+                    rteVar.b = Arrays.copyOf(rteVar.b, length);
+                } else {
+                    rteVar.b = new Object[Math.max(i, 10)];
+                }
             }
-            if (i != 0) {
-                s.b();
-                g9f.q((g9f) s.b, i);
+        }
+        int size2 = emeVar.size();
+        int size3 = arrayList.size();
+        for (int i2 = 0; i2 < size3; i2++) {
+            Object obj = arrayList.get(i2);
+            if (obj == null) {
+                String n = ho4.n(emeVar.size() - size2, "Element at index ", " is null.");
+                int size4 = emeVar.size();
+                while (true) {
+                    size4--;
+                    if (size4 >= size2) {
+                        emeVar.remove(size4);
+                    } else {
+                        hed.f(n);
+                        return;
+                    }
+                }
+            } else {
+                emeVar.add(obj);
             }
-            if (str != null) {
-                s.b();
-                g9f.n((g9f) s.b, str);
-            }
-            u6f u = g7f.u();
-            u.c(s);
-            u.b();
-            g7f.t((g7f) u.b, i2);
-            if (!eafVar.equals(eaf.BROADCAST_ACTION_UNSPECIFIED)) {
-                u.b();
-                g7f.p((g7f) u.b, eafVar);
-            }
-            return (g7f) u.a();
-        } catch (Throwable th) {
-            z6e.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
         }
     }
 
-    public static g8f c(int i, eaf eafVar) {
-        try {
-            o7f s = g8f.s();
-            s.b();
-            g8f.r((g8f) s.b, i);
-            if (!eafVar.equals(eaf.BROADCAST_ACTION_UNSPECIFIED)) {
-                s.b();
-                g8f.o((g8f) s.b, eafVar);
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new ije(zzb);
+                }
+                return new a9e();
             }
-            return (g8f) s.a();
-        } catch (Exception e) {
-            z6e.i("BillingLogger", "Unable to create logging payload", e);
-            return null;
+            return new xte(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", m8e.class});
         }
+        return (byte) 1;
     }
 }

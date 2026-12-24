@@ -1,52 +1,24 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.SecretMediaViewer;
-public final class rea extends AnimatorListenerAdapter {
-    public final byte a;
-    public final SecretMediaViewer b;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class rea extends ee9 {
+    public final sea M;
 
-    public rea(SecretMediaViewer secretMediaViewer, byte b) {
-        this.a = b;
-        this.b = secretMediaViewer;
+    public rea(int i, n83 n83Var, sea seaVar, Context context) {
+        super(1, i, n83Var, context, false, true);
+        this.M = seaVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        SecretMediaViewer secretMediaViewer = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = secretMediaViewer.q0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.q0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                AnimatorSet animatorSet = secretMediaViewer.K;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    secretMediaViewer.J.setVisibility(8);
-                    secretMediaViewer.K = null;
-                    secretMediaViewer.c0.scrollTo(0, 0);
-                    return;
-                }
-                return;
-            case 2:
-                Runnable runnable2 = secretMediaViewer.q0;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    secretMediaViewer.q0 = null;
-                    return;
-                }
-                return;
-            default:
-                secretMediaViewer.M0 = null;
-                secretMediaViewer.e.invalidate();
-                return;
+    public final void b(long j) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
         }
+        qob createOverlayStoryViewer = R.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, gib.a(this.M.d.r));
     }
 }

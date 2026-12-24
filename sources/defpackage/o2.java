@@ -1,3 +1,3 @@
 package defpackage;
-public interface o2 extends uj6 {
+public final class o2 extends a4e {
 }

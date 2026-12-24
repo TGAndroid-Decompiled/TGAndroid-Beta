@@ -1,17 +1,12 @@
 package defpackage;
+public interface n08 {
+    n08 a(pe4 pe4Var, Object obj);
 
-import android.app.Activity;
-public final class n08 extends wmc {
-    public final o08 x;
+    n08 d(pe4 pe4Var, boolean z);
 
-    public n08(o08 o08Var, Activity activity, f6c f6cVar) {
-        super(activity, f6cVar);
-        this.x = o08Var;
-    }
+    n08 e(pe4 pe4Var, int i);
 
-    @Override
-    public final void updateColors() {
-        super.updateColors();
-        this.c.setTextColor(j6c.u0(j6c.F6, this.x.getResourceProvider()));
-    }
+    n08 f(pe4 pe4Var, double d);
+
+    n08 g(pe4 pe4Var, long j);
 }

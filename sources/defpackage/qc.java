@@ -8,13 +8,14 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tlgen.TLMethod_aicompose_setChatStyle;
 public abstract class qc {
     public static final LongSparseArray a = new LongSparseArray();
     public static final LongSparseArray b = new LongSparseArray();
 
     public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
         if (inputAiComposeTone != null) {
-            ArrayList arrayList = ep7.s1(i).Q1().b;
+            ArrayList arrayList = pk7.u1(i).S1().b;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
@@ -41,15 +42,15 @@ public abstract class qc {
         pc pcVar;
         pc pcVar2;
         String str2;
-        int i2;
         String str3;
         if (j == 0) {
             return null;
         }
-        if (!gl3.B(j)) {
-            l47 d0 = l47.d0(i);
-            d0.k();
-            TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) d0.u1.f(j);
+        int i2 = 0;
+        if (!qi3.B(j)) {
+            uz6 e0 = uz6.e0(i);
+            e0.l();
+            TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) e0.r1.f(j);
             if (inputaicomposestyle != null) {
                 ?? obj = new Object();
                 if (TextUtils.isEmpty(inputaicomposestyle.to_lang)) {
@@ -61,9 +62,7 @@ public abstract class qc {
                 TL_aicompose.InputAiComposeTone d = d(inputaicomposestyle.tone);
                 obj.d = d;
                 obj.b = inputaicomposestyle.emojify;
-                if (obj.c != null) {
-                    i2 = 0;
-                } else {
+                if (obj.c == null) {
                     i2 = 1;
                 }
                 obj.f = i2;
@@ -75,19 +74,19 @@ public abstract class qc {
                 }
                 String str4 = obj.c;
                 if (str4 != null) {
-                    String A0 = rmc.A0(rmc.F0(str4, null, null, false));
+                    String B0 = qgc.B0(qgc.G0(str4, null, null));
                     if (str3 != null) {
-                        A0 = ny6.m(str3, " ", A0);
+                        B0 = ho4.x(str3, " ", B0);
                     }
-                    obj.e = A0;
+                    obj.e = B0;
                 } else {
                     if (str3 == null) {
-                        str3 = on6.M0(2131754960, null);
+                        str3 = wi6.M0(2131754960, null);
                     }
                     obj.e = str3;
                 }
                 if (obj.b) {
-                    obj.e = y40.k(new StringBuilder(), obj.e, " + Emoji");
+                    obj.e = o40.l(new StringBuilder(), obj.e, " + Emoji");
                 }
                 return obj;
             }
@@ -133,7 +132,7 @@ public abstract class qc {
         if (pcVar2 == null) {
             return null;
         }
-        if (!pcVar2.a && !gl3.B(j)) {
+        if (!pcVar2.a && !qi3.B(j)) {
             return null;
         }
         return pcVar2;
@@ -159,7 +158,7 @@ public abstract class qc {
         String str;
         if (j != 0) {
             boolean z3 = true;
-            if (pcVar != null && (pcVar.a || gl3.B(j))) {
+            if (pcVar != null && (pcVar.a || qi3.B(j))) {
                 z = true;
             } else {
                 z = false;
@@ -210,8 +209,8 @@ public abstract class qc {
                     serializedData.cleanup();
                 }
             }
-            if (!gl3.B(j)) {
-                l47 d0 = l47.d0(i);
+            if (!qi3.B(j)) {
+                uz6 e0 = uz6.e0(i);
                 if (pcVar != null && !z) {
                     inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
                     inputaicomposestyle.tone = d(pcVar.d);
@@ -225,21 +224,21 @@ public abstract class qc {
                 } else {
                     inputaicomposestyle = null;
                 }
-                if (!gl3.B(j)) {
-                    TLRPC.InputPeer j1 = d0.getMessagesController().j1(j);
-                    d0.k();
-                    TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = (TL_aicompose.inputAiComposeStyle) d0.u1.f(j);
-                    if (l47.A0(inputaicomposestyle)) {
+                if (!qi3.B(j)) {
+                    TLRPC.InputPeer l1 = e0.getMessagesController().l1(j);
+                    e0.l();
+                    TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = (TL_aicompose.inputAiComposeStyle) e0.r1.f(j);
+                    if (uz6.B0(inputaicomposestyle)) {
                         inputaicomposestyle2 = null;
                     } else {
                         inputaicomposestyle2 = inputaicomposestyle;
                     }
-                    if (!l47.j(inputaicomposestyle3, inputaicomposestyle2)) {
-                        d0.G1(j, inputaicomposestyle2);
-                        TL_aicompose.setChatStyle setchatstyle = new TL_aicompose.setChatStyle();
-                        setchatstyle.peer = j1;
-                        setchatstyle.style = inputaicomposestyle2;
-                        d0.getConnectionsManager().sendRequestTyped(setchatstyle, new tc((byte) 0), new hr3(d0, j, inputaicomposestyle2, inputaicomposestyle3));
+                    if (!uz6.k(inputaicomposestyle3, inputaicomposestyle2)) {
+                        e0.H1(j, inputaicomposestyle2);
+                        TLMethod_aicompose_setChatStyle tLMethod_aicompose_setChatStyle = new TLMethod_aicompose_setChatStyle();
+                        tLMethod_aicompose_setChatStyle.peer = l1;
+                        tLMethod_aicompose_setChatStyle.style = inputaicomposestyle2;
+                        e0.getConnectionsManager().sendRequestTyped(tLMethod_aicompose_setChatStyle, new tc((byte) 0), new to3(e0, j, inputaicomposestyle2, inputaicomposestyle3));
                     }
                 }
             }

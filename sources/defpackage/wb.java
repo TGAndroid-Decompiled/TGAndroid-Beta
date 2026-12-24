@@ -17,45 +17,45 @@ public final class wb extends View {
     public final byte a;
     public Object b;
 
-    public wb(LaunchActivity launchActivity, fk5 fk5Var) {
+    public wb(LaunchActivity launchActivity, xf5 xf5Var) {
         super(launchActivity);
         this.a = (byte) 15;
-        this.b = fk5Var;
-        v18.i(this);
-        setOnClickListener(new tj3(this, launchActivity, (byte) 27));
+        this.b = xf5Var;
+        xw7.i(this);
+        setOnClickListener(new bh3(this, launchActivity, (byte) 27));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
             case 8:
-                rn0 rn0Var = ((dd2) this.b).P;
-                if (rn0Var != null) {
-                    rn0Var.draw(canvas);
+                ym0 ym0Var = ((zb2) this.b).M;
+                if (ym0Var != null) {
+                    ym0Var.draw(canvas);
                 }
                 super.dispatchDraw(canvas);
                 return;
             case 15:
                 super.dispatchDraw(canvas);
-                fk5 fk5Var = (fk5) this.b;
-                if (fk5Var != null && fk5Var.a(canvas, getMeasuredWidth(), 0.0f)) {
+                xf5 xf5Var = (xf5) this.b;
+                if (xf5Var != null && xf5Var.a(canvas, getMeasuredWidth(), 0.0f)) {
                     invalidate();
                     return;
                 }
                 return;
             case 19:
                 super.dispatchDraw(canvas);
-                ja6 ja6Var = ((sr8) this.b).A0;
-                if (ja6Var != null) {
-                    ja6Var.d(canvas);
+                r56 r56Var = ((sm8) this.b).x0;
+                if (r56Var != null) {
+                    r56Var.d(canvas);
                     return;
                 }
                 return;
             case 24:
                 super.dispatchDraw(canvas);
-                cc8 cc8Var = ((vsb) this.b).s0;
-                if (cc8Var != null) {
-                    cc8Var.d(canvas);
+                g78 g78Var = ((bnb) this.b).p0;
+                if (g78Var != null) {
+                    g78Var.d(canvas);
                     return;
                 }
                 return;
@@ -70,7 +70,7 @@ public final class wb extends View {
         switch (this.a) {
             case 16:
                 super.draw(canvas);
-                ((y2c) this.b).e(canvas, (getMeasuredWidth() - ((y2c) this.b).j()) / 2.0f, getMeasuredHeight() / 2.0f);
+                ((dxb) this.b).e(canvas, (getMeasuredWidth() - ((dxb) this.b).j()) / 2.0f, getMeasuredHeight() / 2.0f);
                 return;
             default:
                 super.draw(canvas);
@@ -83,28 +83,28 @@ public final class wb extends View {
         switch (this.a) {
             case 13:
                 super.onAttachedToWindow();
-                t75 t75Var = (t75) this.b;
-                if (t75Var != null && !t75Var.i) {
-                    t75Var.i = true;
-                    t75Var.a();
-                    gp3 gp3Var = new gp3(t75Var, (byte) 13);
-                    t75Var.h = gp3Var;
-                    fk6.a(gp3Var);
+                z35 z35Var = (z35) this.b;
+                if (z35Var != null && !z35Var.i) {
+                    z35Var.i = true;
+                    z35Var.a();
+                    zh3 zh3Var = new zh3(z35Var, (byte) 14);
+                    z35Var.h = zh3Var;
+                    nf6.a(zh3Var);
                     return;
                 }
                 return;
             case 15:
                 super.onAttachedToWindow();
-                fk5 fk5Var = (fk5) this.b;
-                if (fk5Var != null) {
-                    fk5Var.g = this;
+                xf5 xf5Var = (xf5) this.b;
+                if (xf5Var != null) {
+                    xf5Var.g = this;
                     int i = 0;
                     while (true) {
-                        gk5[] gk5VarArr = fk5Var.c;
-                        if (i < gk5VarArr.length) {
-                            gk5 gk5Var = gk5VarArr[i];
-                            gk5Var.i.add(this);
-                            gk5Var.a();
+                        yf5[] yf5VarArr = xf5Var.c;
+                        if (i < yf5VarArr.length) {
+                            yf5 yf5Var = yf5VarArr[i];
+                            yf5Var.i.add(this);
+                            yf5Var.a();
                             i++;
                         } else {
                             return;
@@ -115,7 +115,7 @@ public final class wb extends View {
                 }
             case 23:
                 super.onAttachedToWindow();
-                ((w98) this.b).f = true;
+                ((x48) this.b).f = true;
                 return;
             default:
                 super.onAttachedToWindow();
@@ -129,14 +129,14 @@ public final class wb extends View {
         switch (this.a) {
             case 13:
                 super.onDetachedFromWindow();
-                t75 t75Var = (t75) this.b;
-                if (t75Var != null && t75Var.i) {
-                    t75Var.i = false;
-                    t75Var.a();
-                    gp3 gp3Var = t75Var.h;
-                    HashSet hashSet = fk6.n;
+                z35 z35Var = (z35) this.b;
+                if (z35Var != null && z35Var.i) {
+                    z35Var.i = false;
+                    z35Var.a();
+                    zh3 zh3Var = z35Var.h;
+                    HashSet hashSet = nf6.n;
                     if (hashSet != null) {
-                        hashSet.remove(gp3Var);
+                        hashSet.remove(zh3Var);
                         return;
                     }
                     return;
@@ -144,26 +144,26 @@ public final class wb extends View {
                 return;
             case 15:
                 super.onDetachedFromWindow();
-                fk5 fk5Var = (fk5) this.b;
-                if (fk5Var == null || fk5Var.g == this) {
+                xf5 xf5Var = (xf5) this.b;
+                if (xf5Var == null || xf5Var.g == this) {
                     return;
                 }
                 while (true) {
-                    gk5[] gk5VarArr = fk5Var.c;
-                    if (i < gk5VarArr.length) {
-                        gk5 gk5Var = gk5VarArr[i];
-                        gk5Var.i.remove(this);
-                        gk5Var.a();
+                    yf5[] yf5VarArr = xf5Var.c;
+                    if (i < yf5VarArr.length) {
+                        yf5 yf5Var = yf5VarArr[i];
+                        yf5Var.i.remove(this);
+                        yf5Var.a();
                         i++;
                     } else {
-                        fk5Var.g = null;
+                        xf5Var.g = null;
                         return;
                     }
                 }
                 break;
             case 23:
                 super.onDetachedFromWindow();
-                ((w98) this.b).f = false;
+                ((x48) this.b).f = false;
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -173,7 +173,7 @@ public final class wb extends View {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        e53 e53Var;
+        w33 w33Var;
         int ceil;
         int i;
         int i2;
@@ -182,105 +182,105 @@ public final class wb extends View {
         int i4;
         switch (this.a) {
             case 2:
-                ot0 ot0Var = (ot0) this.b;
-                canvas.drawColor(ot0Var.s);
-                if (ot0Var.e.c(canvas, getWidth())) {
+                ws0 ws0Var = (ws0) this.b;
+                canvas.drawColor(ws0Var.s);
+                if (ws0Var.e.c(canvas, getWidth())) {
                     invalidate();
                     return;
                 }
                 return;
             case 9:
                 super.onDraw(canvas);
-                ns2 ns2Var = (ns2) this.b;
-                zb5 zb5Var = ns2Var.D1;
-                float max = Math.max(ns2Var.k1.e, ns2Var.l1.e);
-                zb5 zb5Var2 = ns2Var.C1;
-                zb5Var2.c(cm.M(42.0f) + ns2Var.N1.b, 0);
-                zb5Var2.setBounds(0, 0, getWidth(), cm.M(56.0f) + ns2Var.N1.b);
-                int i5 = j6c.U6;
-                zb5Var2.b(j6c.p1(cm.U1(1.0f, 0.8f, max), j6c.u0(i5, ns2Var.K0)));
-                zb5Var2.draw(canvas);
-                if (ns2Var.G1) {
+                gr2 gr2Var = (gr2) this.b;
+                t75 t75Var = gr2Var.A1;
+                float max = Math.max(gr2Var.h1.e, gr2Var.i1.e);
+                t75 t75Var2 = gr2Var.z1;
+                t75Var2.c(bm.M(42.0f) + gr2Var.K1.b, 0);
+                t75Var2.setBounds(0, 0, getWidth(), bm.M(56.0f) + gr2Var.K1.b);
+                int i5 = p0c.U6;
+                t75Var2.b(p0c.p1(bm.V1(1.0f, 0.8f, max), p0c.u0(i5, gr2Var.H0)));
+                t75Var2.draw(canvas);
+                if (gr2Var.D1) {
                     max = 1.0f;
                 }
-                int X1 = cm.X1(max, cm.M(48.0f) + ns2Var.N1.d, 0);
-                int X12 = cm.X1(max, cm.M(72.0f), 0) + ns2Var.N1.d;
-                float U1 = cm.U1(0.8f, cm.S0(ns2Var.N1.d), max);
-                zb5Var.c(0, X1);
-                zb5Var.setBounds(0, getHeight() - X12, getWidth(), getHeight());
-                zb5Var.b(j6c.p1(U1, j6c.u0(i5, ns2Var.K0)));
-                zb5Var.draw(canvas);
+                int Y1 = bm.Y1(max, bm.M(48.0f) + gr2Var.K1.d, 0);
+                int Y12 = bm.Y1(max, bm.M(72.0f), 0) + gr2Var.K1.d;
+                float V1 = bm.V1(0.8f, bm.T0(gr2Var.K1.d), max);
+                t75Var.c(0, Y1);
+                t75Var.setBounds(0, getHeight() - Y12, getWidth(), getHeight());
+                t75Var.b(p0c.p1(V1, p0c.u0(i5, gr2Var.H0)));
+                t75Var.draw(canvas);
                 return;
             case 10:
-                if (((e53) this.b).T1) {
-                    canvas.drawRect(e53Var.v0, 0.0f, getMeasuredWidth() - e53Var.v0, 1.0f, j6c.h0);
+                if (((w33) this.b).Q1) {
+                    canvas.drawRect(w33Var.s0, 0.0f, getMeasuredWidth() - w33Var.s0, 1.0f, p0c.h0);
                     return;
                 }
                 return;
             case 11:
-                pm pmVar = ((yk3) this.b).q4;
-                pmVar.setBounds(0, 0, getWidth(), getHeight());
-                pmVar.draw(canvas);
+                om omVar = ((ii3) this.b).n4;
+                omVar.setBounds(0, 0, getWidth(), getHeight());
+                omVar.draw(canvas);
                 return;
             case 20:
                 super.onDraw(canvas);
-                ig6 ig6Var = (ig6) this.b;
-                if (ig6Var.j2 - ig6Var.i2 > 1) {
-                    Paint T0 = j6c.T0(ig6Var.K0);
-                    if (T0 == null) {
-                        T0 = j6c.h0;
+                qb6 qb6Var = (qb6) this.b;
+                if (qb6Var.g2 - qb6Var.f2 > 1) {
+                    Paint U0 = p0c.U0(qb6Var.H0);
+                    if (U0 == null) {
+                        U0 = p0c.h0;
                     }
-                    canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), 1.0f, T0);
+                    canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), 1.0f, U0);
                     return;
                 }
                 return;
             case 21:
-                canvas.drawColor(j6c.u0(j6c.Y6, ((zu7) this.b).K0));
+                canvas.drawColor(p0c.u0(p0c.Y6, ((gq7) this.b).H0));
                 return;
             case 25:
-                fn8 fn8Var = (fn8) this.b;
-                String format = String.format("%d", Integer.valueOf(Math.max(1, fn8Var.c.size())));
-                TextPaint textPaint = fn8Var.Y;
-                int max2 = Math.max(cm.M(16.0f) + ((int) Math.ceil(textPaint.measureText(format))), cm.M(24.0f));
+                ei8 ei8Var = (ei8) this.b;
+                String format = String.format("%d", Integer.valueOf(Math.max(1, ei8Var.c.size())));
+                TextPaint textPaint = ei8Var.V;
+                int max2 = Math.max(bm.M(16.0f) + ((int) Math.ceil(textPaint.measureText(format))), bm.M(24.0f));
                 int measuredWidth = getMeasuredWidth() / 2;
                 getMeasuredHeight();
-                textPaint.setColor(j6c.v0(null, j6c.w5, false));
-                Paint paint = fn8Var.a0;
-                paint.setColor(j6c.v0(null, j6c.b5, false));
-                RectF rectF = fn8Var.Z;
+                textPaint.setColor(p0c.v0(null, p0c.w5, false));
+                Paint paint = ei8Var.X;
+                paint.setColor(p0c.v0(null, p0c.b5, false));
+                RectF rectF = ei8Var.W;
                 int i6 = max2 / 2;
                 rectF.set(measuredWidth - i6, 0.0f, i6 + measuredWidth, getMeasuredHeight());
-                canvas.drawRoundRect(rectF, cm.M(12.0f), cm.M(12.0f), paint);
-                paint.setColor(j6c.v0(null, j6c.v5, false));
-                rectF.set(cm.M(2.0f) + i, cm.M(2.0f), i2 - cm.M(2.0f), getMeasuredHeight() - cm.M(2.0f));
-                canvas.drawRoundRect(rectF, cm.M(10.0f), cm.M(10.0f), paint);
-                canvas.drawText(format, measuredWidth - (ceil / 2), cm.M(16.2f), textPaint);
+                canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), paint);
+                paint.setColor(p0c.v0(null, p0c.v5, false));
+                rectF.set(bm.M(2.0f) + i, bm.M(2.0f), i2 - bm.M(2.0f), getMeasuredHeight() - bm.M(2.0f));
+                canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), paint);
+                canvas.drawText(format, measuredWidth - (ceil / 2), bm.M(16.2f), textPaint);
                 return;
             case 26:
-                so8 so8Var = (so8) this.b;
-                String format2 = String.format("%d", Integer.valueOf(Math.max(1, so8Var.c.size())));
-                TextPaint textPaint2 = so8Var.l0;
-                int max3 = Math.max(cm.M(16.0f) + ((int) Math.ceil(textPaint2.measureText(format2))), cm.M(24.0f));
+                rj8 rj8Var = (rj8) this.b;
+                String format2 = String.format("%d", Integer.valueOf(Math.max(1, rj8Var.c.size())));
+                TextPaint textPaint2 = rj8Var.i0;
+                int max3 = Math.max(bm.M(16.0f) + ((int) Math.ceil(textPaint2.measureText(format2))), bm.M(24.0f));
                 int measuredWidth2 = getMeasuredWidth() / 2;
                 getMeasuredHeight();
-                textPaint2.setColor(j6c.v0(null, j6c.w5, false));
-                Paint paint2 = so8Var.n0;
-                paint2.setColor(j6c.v0(null, so8Var.y0, false));
-                RectF rectF2 = so8Var.m0;
+                textPaint2.setColor(p0c.v0(null, p0c.w5, false));
+                Paint paint2 = rj8Var.k0;
+                paint2.setColor(p0c.v0(null, rj8Var.v0, false));
+                RectF rectF2 = rj8Var.j0;
                 int i7 = max3 / 2;
                 rectF2.set(measuredWidth2 - i7, 0.0f, i7 + measuredWidth2, getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, cm.M(12.0f), cm.M(12.0f), paint2);
-                paint2.setColor(j6c.v0(null, j6c.v5, false));
-                rectF2.set(cm.M(2.0f) + i3, cm.M(2.0f), i4 - cm.M(2.0f), getMeasuredHeight() - cm.M(2.0f));
-                canvas.drawRoundRect(rectF2, cm.M(10.0f), cm.M(10.0f), paint2);
-                canvas.drawText(format2, measuredWidth2 - (ceil2 / 2), cm.M(16.2f), textPaint2);
+                canvas.drawRoundRect(rectF2, bm.M(12.0f), bm.M(12.0f), paint2);
+                paint2.setColor(p0c.v0(null, p0c.v5, false));
+                rectF2.set(bm.M(2.0f) + i3, bm.M(2.0f), i4 - bm.M(2.0f), getMeasuredHeight() - bm.M(2.0f));
+                canvas.drawRoundRect(rectF2, bm.M(10.0f), bm.M(10.0f), paint2);
+                canvas.drawText(format2, measuredWidth2 - (ceil2 / 2), bm.M(16.2f), textPaint2);
                 return;
             case 27:
-                ((PhotoViewer) this.b).t3.a(canvas, this);
+                ((PhotoViewer) this.b).q3.a(canvas, this);
                 return;
             case 28:
                 super.onDraw(canvas);
-                ((yr8) this.b).j(canvas, getMeasuredWidth(), getMeasuredHeight());
+                ((ym8) this.b).j(canvas, getMeasuredWidth(), getMeasuredHeight());
                 return;
             default:
                 super.onDraw(canvas);
@@ -292,11 +292,11 @@ public final class wb extends View {
     public final boolean onHoverEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 2:
-                ot0 ot0Var = (ot0) this.b;
-                if (ot0Var.J) {
-                    ot0Var.e.m(motionEvent, true);
+                ws0 ws0Var = (ws0) this.b;
+                if (ws0Var.G) {
+                    ws0Var.e.m(motionEvent, true);
                 }
-                return ot0Var.J;
+                return ws0Var.G;
             default:
                 return super.onHoverEvent(motionEvent);
         }
@@ -313,21 +313,21 @@ public final class wb extends View {
         switch (this.a) {
             case 0:
                 fc fcVar = (fc) this.b;
-                if (fcVar.L) {
-                    i3 = (fc.I0(fcVar).getMeasuredHeight() + fcVar.M) - cm.M(16.0f);
+                if (fcVar.I) {
+                    i3 = (fc.B0(fcVar).getMeasuredHeight() + fcVar.J) - bm.M(16.0f);
                 } else {
-                    int M = cm.M(140.0f) + fcVar.M;
-                    if (cm.M(24.0f) + fcVar.H.getMeasuredHeight() > M) {
-                        M = cm.M(24.0f) + fcVar.H.getMeasuredHeight();
+                    int M = bm.M(140.0f) + fcVar.J;
+                    if (bm.M(24.0f) + fcVar.E.getMeasuredHeight() > M) {
+                        M = bm.M(24.0f) + fcVar.E.getMeasuredHeight();
                     }
                     i3 = M;
                 }
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (i3 - 0.0f), 1073741824));
                 return;
             case 1:
-                ug6 ug6Var = ((dq0) this.b).d.J;
-                if (ug6Var instanceof il4) {
-                    i4 = ((il4) ug6Var).J;
+                cc6 cc6Var = ((lp0) this.b).d.G;
+                if (cc6Var instanceof qh4) {
+                    i4 = ((qh4) cc6Var).J;
                 } else {
                     i4 = 0;
                 }
@@ -335,93 +335,93 @@ public final class wb extends View {
                 return;
             case 2:
                 int size = View.MeasureSpec.getSize(i);
-                ot0 ot0Var = (ot0) this.b;
-                int height = ot0Var.getHeight();
-                mmd mmdVar = ot0Var.e;
-                hmd hmdVar = mmdVar.p;
-                if (hmdVar == null || (round = hmdVar.h) <= 0) {
-                    round = Math.round(mmdVar.b * 160.0f);
+                ws0 ws0Var = (ws0) this.b;
+                int height = ws0Var.getHeight();
+                kfd kfdVar = ws0Var.e;
+                ffd ffdVar = kfdVar.p;
+                if (ffdVar == null || (round = ffdVar.h) <= 0) {
+                    round = Math.round(kfdVar.b * 160.0f);
                 }
                 setMeasuredDimension(size, Math.max(height, round));
                 return;
             case 3:
-                k01 k01Var = (k01) this.b;
-                int i8 = k01Var.p1;
+                sz0 sz0Var = (sz0) this.b;
+                int i8 = sz0Var.m1;
                 if (i8 == 0) {
-                    i5 = cm.M(300.0f);
+                    i5 = bm.M(300.0f);
                 } else {
-                    i5 = (int) (i8 * k01Var.t1);
+                    i5 = (int) (i8 * sz0Var.q1);
                 }
-                int i9 = i5 - (((k01Var.z1 - k01Var.A1) - k01Var.B1) - k01Var.C1);
+                int i9 = i5 - (((sz0Var.w1 - sz0Var.x1) - sz0Var.y1) - sz0Var.z1);
                 if (i9 < 1) {
                     i9 = 1;
                 }
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i9, 1073741824));
                 return;
             case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(((q82) this.b).y.b0, 1073741824));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(((i72) this.b).y.V, 1073741824));
                 return;
             case 6:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ((y92) ((w92) this.b).e).g1);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ((q82) ((o82) this.b).e).d1);
                 return;
             case 7:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(((ua2) ((ks) this.b).d).Q, 1073741824));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(((m92) ((js) this.b).d).N, 1073741824));
                 return;
             case 14:
-                yb5 yb5Var = (yb5) this.b;
-                if (yb5Var.L) {
-                    i6 = (yb5Var.w0().getMeasuredHeight() + yb5Var.M) - cm.M(16.0f);
-                    yb5Var.N = i6;
+                s75 s75Var = (s75) this.b;
+                if (s75Var.I) {
+                    i6 = (s75Var.q0().getMeasuredHeight() + s75Var.J) - bm.M(16.0f);
+                    s75Var.K = i6;
                 } else {
-                    int M2 = cm.M(140.0f) + yb5Var.M;
-                    if (cm.M(24.0f) + yb5Var.H.getMeasuredHeight() > M2) {
-                        M2 = Math.max(M2, (cm.M(24.0f) + yb5Var.H.getMeasuredHeight()) - yb5Var.P);
+                    int M2 = bm.M(140.0f) + s75Var.J;
+                    if (bm.M(24.0f) + s75Var.E.getMeasuredHeight() > M2) {
+                        M2 = Math.max(M2, (bm.M(24.0f) + s75Var.E.getMeasuredHeight()) - s75Var.M);
                     }
                     i6 = M2;
-                    yb5Var.N = i6;
+                    s75Var.K = i6;
                 }
                 int i10 = (int) (i6 - 0.0f);
-                yb5Var.N = i10;
+                s75Var.K = i10;
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i10, 1073741824));
                 return;
             case 15:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), cm.M(38.0f));
+                setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(38.0f));
                 return;
             case 16:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + Math.round(((y2c) this.b).j()), 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(getPaddingBottom() + getPaddingTop() + Math.round(((y2c) this.b).h()), cm.M(26.0f)), 1073741824));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + Math.round(((dxb) this.b).j()), 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(getPaddingBottom() + getPaddingTop() + Math.round(((dxb) this.b).h()), bm.M(26.0f)), 1073741824));
                 return;
             case 17:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(48.0f) + ((w46) this.b).c.h2, 1073741824));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f) + ((e06) this.b).c.e2, 1073741824));
                 return;
             case 18:
-                int M3 = cm.M(48.0f);
-                c56 c56Var = ((y46) this.b).n;
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M3 + c56Var.h2 + c56Var.n2, 1073741824));
+                int M3 = bm.M(48.0f);
+                k06 k06Var = ((g06) this.b).n;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M3 + k06Var.e2 + k06Var.k2, 1073741824));
                 return;
             case 23:
                 ((View) getParent()).getMeasuredHeight();
-                w98 w98Var = (w98) this.b;
-                Integer num = w98Var.d;
+                x48 x48Var = (x48) this.b;
+                Integer num = x48Var.d;
                 if (num != null) {
                     i7 = num.intValue();
-                    w98Var.h = i7;
+                    x48Var.h = i7;
                 } else {
-                    w98Var.h = 0;
+                    x48Var.h = 0;
                 }
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i7, 1073741824));
                 return;
             case 29:
                 PremiumPreviewFragment premiumPreviewFragment = ((b0) this.b).c;
-                if (premiumPreviewFragment.a0) {
-                    premiumPreviewFragment.c0 = 0;
+                if (premiumPreviewFragment.X) {
+                    premiumPreviewFragment.Z = 0;
                 } else {
-                    int M4 = cm.M(64.0f);
-                    if (cm.M(8.0f) + premiumPreviewFragment.Y.getMeasuredHeight() > M4) {
-                        M4 = premiumPreviewFragment.Y.getMeasuredHeight() + cm.M(8.0f);
+                    int M4 = bm.M(64.0f);
+                    if (bm.M(8.0f) + premiumPreviewFragment.V.getMeasuredHeight() > M4) {
+                        M4 = premiumPreviewFragment.V.getMeasuredHeight() + bm.M(8.0f);
                     }
-                    premiumPreviewFragment.c0 = M4;
+                    premiumPreviewFragment.Z = M4;
                 }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(premiumPreviewFragment.c0, 1073741824));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(premiumPreviewFragment.Z, 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -433,8 +433,8 @@ public final class wb extends View {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 2:
-                ot0 ot0Var = (ot0) this.b;
-                if (ot0Var.J && ot0Var.e.n(motionEvent)) {
+                ws0 ws0Var = (ws0) this.b;
+                if (ws0Var.G && ws0Var.e.n(motionEvent)) {
                     return true;
                 }
                 return false;
@@ -448,7 +448,7 @@ public final class wb extends View {
         switch (this.a) {
             case 4:
                 super.setAlpha(f);
-                View view = ((ka1) this.b).b.y.fragmentView;
+                View view = ((q91) this.b).b.y.fragmentView;
                 if (view != null) {
                     view.invalidate();
                     return;
@@ -456,7 +456,7 @@ public final class wb extends View {
                 return;
             case 12:
                 super.setAlpha(f);
-                View view2 = ((bp3) this.b).fragmentView;
+                View view2 = ((om3) this.b).fragmentView;
                 if (view2 != null) {
                     view2.invalidate();
                     return;
@@ -464,7 +464,7 @@ public final class wb extends View {
                 return;
             case 22:
                 super.setAlpha(f);
-                View view3 = ((pz7) this.b).fragmentView;
+                View view3 = ((su7) this.b).fragmentView;
                 if (view3 != null) {
                     view3.invalidate();
                     return;
@@ -480,32 +480,32 @@ public final class wb extends View {
     public final void setBackground(Drawable drawable) {
         switch (this.a) {
             case 13:
-                if (((t75) this.b) != null) {
+                if (((z35) this.b) != null) {
                     if (isAttachedToWindow()) {
-                        t75 t75Var = (t75) this.b;
-                        if (t75Var.i) {
-                            t75Var.i = false;
-                            t75Var.a();
-                            gp3 gp3Var = t75Var.h;
-                            HashSet hashSet = fk6.n;
+                        z35 z35Var = (z35) this.b;
+                        if (z35Var.i) {
+                            z35Var.i = false;
+                            z35Var.a();
+                            zh3 zh3Var = z35Var.h;
+                            HashSet hashSet = nf6.n;
                             if (hashSet != null) {
-                                hashSet.remove(gp3Var);
+                                hashSet.remove(zh3Var);
                             }
                         }
                     }
                     this.b = null;
                 }
                 super.setBackground(drawable);
-                if (drawable instanceof t75) {
-                    this.b = (t75) drawable;
+                if (drawable instanceof z35) {
+                    this.b = (z35) drawable;
                     if (isAttachedToWindow()) {
-                        t75 t75Var2 = (t75) this.b;
-                        if (!t75Var2.i) {
-                            t75Var2.i = true;
-                            t75Var2.a();
-                            gp3 gp3Var2 = new gp3(t75Var2, (byte) 13);
-                            t75Var2.h = gp3Var2;
-                            fk6.a(gp3Var2);
+                        z35 z35Var2 = (z35) this.b;
+                        if (!z35Var2.i) {
+                            z35Var2.i = true;
+                            z35Var2.a();
+                            zh3 zh3Var2 = new zh3(z35Var2, (byte) 14);
+                            z35Var2.h = zh3Var2;
+                            nf6.a(zh3Var2);
                             return;
                         }
                         return;
@@ -524,8 +524,8 @@ public final class wb extends View {
         switch (this.a) {
             case 3:
                 super.setTranslationY(f);
-                int i = k01.Q1;
-                ((k01) this.b).b.invalidate();
+                int i = sz0.N1;
+                ((sz0) this.b).b.invalidate();
                 return;
             default:
                 super.setTranslationY(f);
@@ -538,10 +538,10 @@ public final class wb extends View {
         this.a = b;
     }
 
-    public wb(k01 k01Var, Context context) {
+    public wb(sz0 sz0Var, Context context) {
         super(context);
         this.a = (byte) 3;
-        this.b = k01Var;
+        this.b = sz0Var;
         setTag(-33024);
     }
 

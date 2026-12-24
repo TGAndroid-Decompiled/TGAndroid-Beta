@@ -1,18 +1,17 @@
 package defpackage;
-public enum qre implements cef {
-    FORMAT_UNKNOWN(0),
-    FORMAT_LUMINANCE(1),
-    FORMAT_RGB8(2),
-    FORMAT_MONOCHROME(3);
-    
-    public final byte a;
+public final class qre implements m08 {
+    public static final qre a = new Object();
 
-    qre(int i) {
-        this.a = i;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(3)), 4)), 5)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + qre.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

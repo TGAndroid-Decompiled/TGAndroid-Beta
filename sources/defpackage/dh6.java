@@ -1,17 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-public final class dh6 extends ke9 {
-    public final gh6 s1;
+import org.telegram.tgnet.RequestDelegate;
+public final class dh6 implements RequestDelegate {
+    public final byte a;
+    public final eh6 b;
+    public final int c;
 
-    public dh6(gh6 gh6Var, Context context, String str, String str2, String str3) {
-        super(context, str, str2, str3, false);
-        this.s1 = gh6Var;
+    public dh6(eh6 eh6Var, int i, byte b) {
+        this.a = b;
+        this.b = eh6Var;
+        this.c = i;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.s1.I = null;
+    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dh6.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

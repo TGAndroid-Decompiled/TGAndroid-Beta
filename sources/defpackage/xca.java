@@ -1,54 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class xca extends TextView {
-    private final Path a;
-    public final RectF b;
-    public final Paint c;
-    public final fda d;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_getParticipants;
+public final class xca implements tw7 {
+    public final int a;
+    public final TLRPC.Chat b;
+    public TLRPC.ChannelParticipantsFilter c;
+    public boolean f;
+    public boolean h;
+    public boolean r;
+    public boolean s;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public int n = -1;
 
-    public xca(fda fdaVar, Context context) {
-        super(context);
-        this.d = fdaVar;
-        this.a = new Path();
-        this.b = new RectF();
-        this.c = new Paint();
+    public xca(int i, long j, TLRPC.ChannelParticipantsFilter channelParticipantsFilter) {
+        this.a = i;
+        this.b = pk7.u1(i).M0(Long.valueOf(j));
+        TLRPC.ChatFull N0 = pk7.u1(i).N0(j);
+        this.c = channelParticipantsFilter;
+        if (N0 == null) {
+            if (!this.s) {
+                this.s = true;
+                xw7.f(i).b(this, xw7.V);
+            }
+            pk7.u1(i).g3(0, j, false);
+        }
+    }
+
+    public final void a() {
+        if (!this.s) {
+            return;
+        }
+        this.s = false;
+        int i = this.a;
+        xw7.f(i).n(this, xw7.V);
+        if (this.n >= 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(this.n, true);
+            this.n = -1;
+        }
+        this.f = false;
+    }
+
+    public final void b() {
+        int size;
+        if (!this.f && !this.h) {
+            TLRPC.ChannelParticipantsFilter channelParticipantsFilter = this.c;
+            if (!(channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) || !TextUtils.isEmpty(channelParticipantsFilter.q)) {
+                this.f = true;
+                TLRPC.Chat chat = this.b;
+                if (bf2.T(chat)) {
+                    TLMethod_channels_getParticipants tLMethod_channels_getParticipants = new TLMethod_channels_getParticipants();
+                    tLMethod_channels_getParticipants.channel = pk7.i1(chat);
+                    tLMethod_channels_getParticipants.filter = this.c;
+                    tLMethod_channels_getParticipants.limit = 30;
+                    if (this.r) {
+                        size = 0;
+                    } else {
+                        size = this.d.size();
+                    }
+                    tLMethod_channels_getParticipants.offset = size;
+                    ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod_channels_getParticipants, new tc((byte) 0), new ys8(this, (byte) 19));
+                }
+            }
+        }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = j6c.p1(0.15f, j6c.u0(j6c.i6, this.d.c));
-        Paint paint = this.c;
-        paint.setColor(p1);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        Path path = this.a;
-        Paint paint2 = wk9.T;
-        wk9.h(rectF, cm.P, path);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth();
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            fda fdaVar = this.d;
-            if (i5 < fdaVar.getChildCount()) {
-                width = Math.min(width, fdaVar.getChildAt(i5).getLeft());
-                i6 = Math.max(i6, fdaVar.getChildAt(i5).getRight());
-                i5++;
-            } else {
-                setPivotX((width + i6) / 2.0f);
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == xw7.V) {
+            long j = ((TLRPC.ChatFull) objArr[0]).id;
+            TLRPC.Chat chat = this.b;
+            if (j == chat.id && !bf2.T(chat) && this.f) {
+                this.f = false;
+                b();
             }
         }
     }

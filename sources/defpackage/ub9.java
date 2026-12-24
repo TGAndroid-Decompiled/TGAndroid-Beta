@@ -1,94 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.Button;
-public final class ub9 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class ub9 implements TextView.OnEditorActionListener {
+    public final m52 a;
+    public final int b;
+    public final ac9 c;
+    public final TextView d;
+    public final pv0 e;
+    public final cqc f;
+    public final de[] g;
+    public final View h;
 
-    public ub9(Context context) {
-        super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(cm.o());
-        setOutlineProvider(null);
-        wof.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int M = cm.M(60.0f);
-        setMinWidth(M);
-        setMinimumWidth(M);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cm.M(2.0f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        float f;
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                this.d = f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
-        }
+    public ub9(m52 m52Var, int i, ac9 ac9Var, TextView textView, pv0 pv0Var, cqc cqcVar, de[] deVarArr, View view) {
+        this.a = m52Var;
+        this.b = i;
+        this.c = ac9Var;
+        this.d = textView;
+        this.e = pv0Var;
+        this.f = cqcVar;
+        this.g = deVarArr;
+        this.h = view;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (!this.c && this.d == 0.0f) {
-            return;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        int i2;
+        if (i != 6) {
+            return false;
         }
-        int measuredWidth = getMeasuredWidth() - cm.M(11.0f);
-        RectF rectF = this.a;
-        rectF.set(measuredWidth, cm.M(3.0f), cm.M(8.0f) + measuredWidth, cm.M(11.0f));
-        int min = Math.min(255, (int) (this.d * 255.0f));
-        Paint paint = this.b;
-        paint.setAlpha(min);
-        canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-            long j = currentTimeMillis - this.e;
-            int i = (int) (this.f + (((float) (360 * j)) / 2000.0f));
-            this.f = i - ((i / 360) * 360);
-            boolean z = this.c;
-            float f = this.d;
-            if (z) {
-                if (f < 1.0f) {
-                    float f2 = (((float) j) / 200.0f) + f;
-                    this.d = f2;
-                    if (f2 > 1.0f) {
-                        this.d = 1.0f;
-                    }
-                }
-            } else if (f > 0.0f) {
-                float f3 = f - (((float) j) / 200.0f);
-                this.d = f3;
-                if (f3 < 0.0f) {
-                    this.d = 0.0f;
-                }
+        m52 m52Var = this.a;
+        String obj = m52Var.getText().toString();
+        if (obj.length() > 0 && obj.length() <= 32) {
+            bc9 f = bc9.f(this.b);
+            ac9 ac9Var = this.c;
+            if (ac9Var == null) {
+                i2 = -1;
+            } else {
+                i2 = ac9Var.a;
             }
+            ac9 d = f.d(obj);
+            if (d != null && d.a != i2) {
+                bm.D3(m52Var);
+                this.d.setText(wi6.M0(2131752637, null));
+                this.e.a(Boolean.TRUE);
+                return true;
+            }
+            this.f.a(obj);
+            de[] deVarArr = this.g;
+            de deVar = deVarArr[0];
+            if (deVar != null) {
+                deVar.dismiss();
+            }
+            if (deVarArr[0] == xb9.f) {
+                xb9.f = null;
+            }
+            View view = this.h;
+            if (view != null) {
+                view.requestFocus();
+            }
+            return true;
         }
-        this.e = currentTimeMillis;
-        postInvalidateOnAnimation();
-    }
-
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
+        bm.D3(m52Var);
+        return true;
     }
 }

@@ -1,29 +1,17 @@
 package defpackage;
-public final class qyd extends zs2 {
-    public final byte f;
-    public final bt2 h;
+public final class qyd implements m08 {
+    public static final qyd a = new Object();
 
-    public qyd(bt2 bt2Var, byte b) {
-        super(bt2Var, (char) 0);
-        this.f = b;
-        this.h = bt2Var;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        bt2 bt2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = bt2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new ozd(bt2Var, i);
-            default:
-                Object[] objArr2 = bt2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

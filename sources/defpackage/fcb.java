@@ -1,36 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-public final class fcb extends b71 {
-    public final f6c T;
-    public String U;
-    public int V;
+import java.nio.ByteBuffer;
+public final class fcb extends dk2 {
+    public static final gm3 h;
+    public static final gm3 n;
+    public long[] f;
 
-    public fcb(Context context, f6c f6cVar) {
-        super(context);
-        this.T = f6cVar;
-        m7c.X(this, j6c.A6, f6cVar);
-        setTextSize(1, 14.0f);
-        setPadding(0, cm.M(4.0f), 0, cm.M(4.0f));
+    static {
+        pb4 pb4Var = new pb4(fcb.class, "StaticChunkOffsetBox.java");
+        h = pb4Var.e(pb4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = pb4Var.e(pb4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
-    public final void e(String str, int i, b9b b9bVar) {
-        e59 e59Var;
-        if (str == this.U && this.V == i) {
-            return;
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = v9e.a(p4f.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = p4f.g(byteBuffer);
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(m14.m(str, getPaint().getFontMetricsInt(), false, null, 0));
-        SpannableStringBuilder append = spannableStringBuilder.append((CharSequence) " ");
-        String R0 = fc.R0(i);
-        if (b9bVar != null) {
-            e59Var = new e59(this, b9bVar, i, (byte) 17);
-        } else {
-            e59Var = null;
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
         }
-        append.append((CharSequence) c71.b(R0, e59Var, this.T, null));
-        setText(spannableStringBuilder);
-        this.U = str;
-        this.V = i;
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

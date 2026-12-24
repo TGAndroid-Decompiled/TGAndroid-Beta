@@ -1,23 +1,29 @@
 package defpackage;
+public final class uj0 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public long d = 0;
+    public long e;
+    public long f;
+    public long g;
+    public long h;
 
-import java.util.List;
-public final class uj0 implements xj0, ge9 {
-    public final byte a;
-    public final yj0 b;
-
-    public uj0(yj0 yj0Var, byte b) {
-        this.a = b;
-        this.b = yj0Var;
+    public uj0(long j, long j2, long j3, long j4, long j5, long j6) {
+        this.a = j;
+        this.b = j2;
+        this.e = j3;
+        this.f = j4;
+        this.g = j5;
+        this.c = j6;
+        this.h = a(j2, 0L, j3, j4, j5, j6);
     }
 
-    @Override
-    public final void a(bk0 bk0Var, List list) {
-        this.b.m(bk0Var, list, null);
-    }
-
-    @Override
-    public final void b(bk0 bk0Var, List list) {
-        byte b = this.a;
-        this.b.n(bk0Var, list);
+    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
+        if (j4 + 1 < j5 && j2 + 1 < j3) {
+            long j7 = ((float) (j - j2)) * (((float) (j5 - j4)) / ((float) (j3 - j2)));
+            return spc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+        }
+        return j4;
     }
 }

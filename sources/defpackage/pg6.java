@@ -1,377 +1,431 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.res.TypedArray;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.util.Pair;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-public abstract class pg6 extends ViewGroup {
-    public int H;
-    public int I;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLRPC;
+public final class pg6 extends FrameLayout implements f16 {
+    public final j1b E;
+    public final TextView F;
+    public final TextView G;
+    public final gp2[] H;
+    public final gp2[] I;
+    public int J;
+    public ValueAnimator K;
+    public ug6 L;
+    public final Paint M;
     public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public float h;
-    public boolean n;
-    public int[] r;
-    public int[] s;
-    public Drawable w;
-    public int x;
-    public int y;
+    public boolean b;
+    public final int c;
+    public final boolean d;
+    public Drawable e;
+    public float f;
+    public final lg6 h;
+    public final LinearLayout n;
+    public final j1b r;
+    public final j1b s;
+    public CharSequence w;
+    public final mf0 x;
+    public final ad0 y;
 
-    public pg6(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        this.a = true;
-        this.b = -1;
-        this.c = 0;
-        this.e = 8388659;
-        int[] iArr = wh9.n;
-        e29 T = e29.T(context, attributeSet, iArr, i);
-        c2d.k(this, context, iArr, attributeSet, (TypedArray) T.c, i);
-        TypedArray typedArray = (TypedArray) T.c;
-        int i2 = typedArray.getInt(1, -1);
-        if (i2 >= 0) {
-            setOrientation(i2);
-        }
-        int i3 = typedArray.getInt(0, -1);
-        if (i3 >= 0) {
-            setGravity(i3);
-        }
-        boolean z = typedArray.getBoolean(2, true);
-        if (!z) {
-            setBaselineAligned(z);
-        }
-        this.h = typedArray.getFloat(4, -1.0f);
-        this.b = typedArray.getInt(3, -1);
-        this.n = typedArray.getBoolean(7, false);
-        setDividerDrawable(T.G(5));
-        this.H = typedArray.getInt(8, 0);
-        this.I = typedArray.getDimensionPixelSize(6, 0);
-        T.X();
+    public pg6(int i, Context context, boolean z) {
+        super(context);
+        this.a = false;
+        this.b = true;
+        this.f = 0.5f;
+        this.H = new gp2[1];
+        this.I = new gp2[1];
+        this.M = new Paint(1);
+        this.c = i;
+        this.d = z;
+        lg6 lg6Var = new lg6(this, context);
+        this.h = lg6Var;
+        lg6Var.setOrientation(0);
+        addView(lg6Var, n6f.d(-2, -2.0f, 51, 0.0f, 0.5f, 0.0f, 0.5f));
+        this.y = new ad0((k0c) null);
+        mf0 mf0Var = new mf0(context);
+        this.x = mf0Var;
+        mf0Var.setRoundRadius(bm.M(11.0f));
+        lg6Var.addView(mf0Var, n6f.q(22, 22, 0.0f, 51, 3, 2, 3, 2));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        lg6Var.addView(linearLayout, n6f.q(-2, -2, 1.0f, 51, 4, 3, 7, 3));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.n = linearLayout2;
+        linearLayout2.setOrientation(0);
+        linearLayout2.setVisibility(8);
+        linearLayout.addView(linearLayout2, n6f.o(-2, -2));
+        j1b j1bVar = new j1b(context);
+        this.r = j1bVar;
+        j1bVar.setTextColor(-1);
+        j1bVar.setTextSize(1, 14.0f);
+        j1bVar.setGravity(3);
+        j1bVar.setTypeface(bm.o());
+        linearLayout2.addView(j1bVar, n6f.q(-2, -2, 1.0f, 51, 0, 0, 16, 0));
+        j1b j1bVar2 = new j1b(context);
+        this.s = j1bVar2;
+        j1bVar2.setTextColor(p0c.p1(0.55f, -1));
+        j1bVar2.setTextSize(1, 12.0f);
+        j1bVar2.setGravity(5);
+        linearLayout2.addView(j1bVar2, n6f.q(-2, -2, 0.0f, 53, 0, 0, 0, 0));
+        j1b j1bVar3 = new j1b(context);
+        this.E = j1bVar3;
+        j1bVar3.setTextColor(-1);
+        j1bVar3.setTextSize(1, 14.0f);
+        j1bVar3.setShadowLayer(bm.M(2.5f), 0.0f, bm.M(1.5f), p0c.p1(0.6f, -16777216));
+        xw7.i(j1bVar3);
+        linearLayout.addView(j1bVar3, n6f.o(-2, -2));
+        TextView textView = new TextView(context);
+        this.F = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(bm.M(4.66f), 0, bm.M(4.66f), 0);
+        textView.setVisibility(8);
+        lg6Var.addView(textView, n6f.q(-2, 16, 0.0f, 21, -3, 0, 6, 0));
+        TextView textView2 = new TextView(context);
+        this.G = textView2;
+        textView2.setTextColor(-1);
+        textView2.setAlpha(0.65f);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setVisibility(8);
+        lg6Var.addView(textView2, n6f.q(-2, -2, 0.0f, 85, 0, 3, 10, 0));
     }
 
-    public final void c(Canvas canvas, int i) {
-        this.w.setBounds(getPaddingLeft() + this.I, i, (getWidth() - getPaddingRight()) - this.I, this.y + i);
-        this.w.draw(canvas);
+    public final void a() {
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.K = null;
+            Drawable drawable = this.e;
+            if (drawable != null) {
+                drawable.setAlpha((int) (this.f * 255.0f));
+                this.h.invalidate();
+            }
+        }
+        ug6 ug6Var = this.L;
+        if (ug6Var != null && this.e != null) {
+            this.J = ug6Var.a;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new hg6(this, (byte) 1));
+            this.K.addListener(new xx4(this, (byte) 20));
+            this.K.setDuration(350L);
+            this.K.setInterpolator(a73.h);
+            this.K.start();
+        }
     }
 
     @Override
-    public boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return layoutParams instanceof og6;
-    }
-
-    public final void d(Canvas canvas, int i) {
-        this.w.setBounds(i, getPaddingTop() + this.I, this.x + i, (getHeight() - getPaddingBottom()) - this.I);
-        this.w.draw(canvas);
+    public final void e(RectF rectF) {
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
     }
 
     @Override
-    public og6 generateDefaultLayoutParams() {
-        int i = this.d;
-        if (i == 0) {
-            return new LinearLayout.LayoutParams(-2, -2);
+    public final void f(Canvas canvas, float f) {
+        lg6 lg6Var = this.h;
+        if (lg6Var.getBackground() == null) {
+            int p1 = p0c.p1(f * 0.5f, -16777216);
+            Paint paint = this.M;
+            paint.setColor(p1);
+            RectF rectF = bm.P;
+            rectF.set(lg6Var.getX(), lg6Var.getY(), lg6Var.getX() + lg6Var.getWidth(), lg6Var.getY() + lg6Var.getHeight());
+            canvas.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), paint);
         }
-        if (i == 1) {
-            return new LinearLayout.LayoutParams(-1, -2);
-        }
-        return null;
+        draw(canvas);
     }
 
     @Override
-    public og6 generateLayoutParams(AttributeSet attributeSet) {
-        return new LinearLayout.LayoutParams(getContext(), attributeSet);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        setPivotX(0.0f);
+        setPivotY(getMeasuredHeight());
     }
 
-    @Override
-    public og6 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return new LinearLayout.LayoutParams(layoutParams);
-    }
-
-    @Override
-    public int getBaseline() {
+    public void set(ug6 ug6Var) {
+        ValueAnimator valueAnimator;
+        String str;
+        boolean z;
         int i;
-        if (this.b < 0) {
-            return super.getBaseline();
-        }
-        int childCount = getChildCount();
-        int i2 = this.b;
-        if (childCount > i2) {
-            View childAt = getChildAt(i2);
-            int baseline = childAt.getBaseline();
-            if (baseline == -1) {
-                if (this.b == 0) {
-                    return -1;
-                }
-                cq4.i("mBaselineAlignedChildIndex of LinearLayout points to a View that doesn't know how to get its baseline.");
-                return 0;
-            }
-            int i3 = this.c;
-            if (this.d == 1 && (i = this.e & 112) != 48) {
-                if (i != 16) {
-                    if (i == 80) {
-                        i3 = ((getBottom() - getTop()) - getPaddingBottom()) - this.f;
-                    }
-                } else {
-                    i3 = wz8.g(((getBottom() - getTop()) - getPaddingTop()) - getPaddingBottom(), this.f, 2, i3);
-                }
-            }
-            return i3 + ((LinearLayout.LayoutParams) ((og6) childAt.getLayoutParams())).topMargin + baseline;
-        }
-        cq4.i("mBaselineAlignedChildIndex of LinearLayout set to an index that is out of bounds.");
-        return 0;
-    }
-
-    public int getBaselineAlignedChildIndex() {
-        return this.b;
-    }
-
-    public Drawable getDividerDrawable() {
-        return this.w;
-    }
-
-    public int getDividerPadding() {
-        return this.I;
-    }
-
-    public int getDividerWidth() {
-        return this.x;
-    }
-
-    public int getGravity() {
-        return this.e;
-    }
-
-    public int getOrientation() {
-        return this.d;
-    }
-
-    public int getShowDividers() {
-        return this.H;
-    }
-
-    public int getVirtualChildCount() {
-        return getChildCount();
-    }
-
-    public float getWeightSum() {
-        return this.h;
-    }
-
-    public final boolean h(int i) {
-        if (i == 0) {
-            if ((this.H & 1) == 0) {
-                return false;
-            }
-            return true;
-        }
-        int childCount = getChildCount();
-        int i2 = this.H;
-        if (i == childCount) {
-            if ((i2 & 4) == 0) {
-                return false;
-            }
-            return true;
-        }
-        if ((i2 & 2) != 0) {
-            for (int i3 = i - 1; i3 >= 0; i3--) {
-                if (getChildAt(i3).getVisibility() != 8) {
-                    return true;
-                }
+        String str2;
+        int i2;
+        boolean z2;
+        int i3;
+        CharSequence subSequence;
+        int i4;
+        this.L = ug6Var;
+        lg6 lg6Var = this.h;
+        if ((ug6Var == null || this.J != ug6Var.a) && (valueAnimator = this.K) != null) {
+            valueAnimator.cancel();
+            this.K = null;
+            Drawable drawable = this.e;
+            if (drawable != null) {
+                drawable.setAlpha((int) (this.f * 255.0f));
+                lg6Var.invalidate();
             }
         }
-        return false;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int right;
-        int left;
-        int i;
-        int left2;
-        int bottom;
-        if (this.w != null) {
-            int i2 = 0;
-            if (this.d == 1) {
-                int virtualChildCount = getVirtualChildCount();
-                while (i2 < virtualChildCount) {
-                    View childAt = getChildAt(i2);
-                    if (childAt != null && childAt.getVisibility() != 8 && h(i2)) {
-                        c(canvas, (childAt.getTop() - ((LinearLayout.LayoutParams) ((og6) childAt.getLayoutParams())).topMargin) - this.y);
-                    }
-                    i2++;
-                }
-                if (h(virtualChildCount)) {
-                    View childAt2 = getChildAt(virtualChildCount - 1);
-                    if (childAt2 == null) {
-                        bottom = (getHeight() - getPaddingBottom()) - this.y;
-                    } else {
-                        bottom = childAt2.getBottom() + ((LinearLayout.LayoutParams) ((og6) childAt2.getLayoutParams())).bottomMargin;
-                    }
-                    c(canvas, bottom);
-                    return;
-                }
-                return;
-            }
-            int virtualChildCount2 = getVirtualChildCount();
-            boolean a = z3d.a(this);
-            while (i2 < virtualChildCount2) {
-                View childAt3 = getChildAt(i2);
-                if (childAt3 != null && childAt3.getVisibility() != 8 && h(i2)) {
-                    og6 og6Var = (og6) childAt3.getLayoutParams();
-                    if (a) {
-                        left2 = childAt3.getRight() + ((LinearLayout.LayoutParams) og6Var).rightMargin;
-                    } else {
-                        left2 = (childAt3.getLeft() - ((LinearLayout.LayoutParams) og6Var).leftMargin) - this.x;
-                    }
-                    d(canvas, left2);
-                }
-                i2++;
-            }
-            if (h(virtualChildCount2)) {
-                View childAt4 = getChildAt(virtualChildCount2 - 1);
-                if (childAt4 == null) {
-                    if (a) {
-                        right = getPaddingLeft();
-                    } else {
-                        left = getWidth() - getPaddingRight();
-                        i = this.x;
-                        right = left - i;
-                    }
-                } else {
-                    og6 og6Var2 = (og6) childAt4.getLayoutParams();
-                    if (a) {
-                        left = childAt4.getLeft() - ((LinearLayout.LayoutParams) og6Var2).leftMargin;
-                        i = this.x;
-                        right = left - i;
-                    } else {
-                        right = childAt4.getRight() + ((LinearLayout.LayoutParams) og6Var2).rightMargin;
-                    }
-                }
-                d(canvas, right);
-            }
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        accessibilityEvent.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
-    }
-
-    @Override
-    public void onLayout(boolean r23, int r24, int r25, int r26, int r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pg6.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public void onMeasure(int r39, int r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pg6.onMeasure(int, int):void");
-    }
-
-    public void setBaselineAligned(boolean z) {
-        this.a = z;
-    }
-
-    public void setBaselineAlignedChildIndex(int i) {
-        if (i >= 0 && i < getChildCount()) {
-            this.b = i;
-            return;
-        }
-        int childCount = getChildCount();
-        throw new IllegalArgumentException("base aligned child index out of range (0, " + childCount + ")");
-    }
-
-    public void setDividerDrawable(Drawable drawable) {
-        if (drawable == this.w) {
-            return;
-        }
-        this.w = drawable;
-        boolean z = false;
-        if (drawable != null) {
-            this.x = drawable.getIntrinsicWidth();
-            this.y = drawable.getIntrinsicHeight();
+        int i5 = (ug6Var.c > 0L ? 1 : (ug6Var.c == 0L ? 0 : -1));
+        mf0 mf0Var = this.x;
+        ad0 ad0Var = this.y;
+        int i6 = this.c;
+        if (i5 >= 0) {
+            TLRPC.User Z1 = pk7.u1(i6).Z1(Long.valueOf(ug6Var.c));
+            ad0Var.q(Z1);
+            mf0Var.g(Z1, ad0Var);
+            str = moc.l(Z1);
         } else {
-            this.x = 0;
-            this.y = 0;
-            z = true;
-        }
-        setWillNotDraw(z);
-        requestLayout();
-    }
-
-    public void setDividerPadding(int i) {
-        this.I = i;
-    }
-
-    public void setGravity(int i) {
-        if (this.e != i) {
-            if ((8388615 & i) == 0) {
-                i |= 8388611;
+            TLRPC.Chat M0 = pk7.u1(i6).M0(Long.valueOf(-ug6Var.c));
+            ad0Var.p(M0);
+            mf0Var.g(M0, ad0Var);
+            if (M0 == null) {
+                str = "";
+            } else {
+                str = M0.title;
             }
-            if ((i & 112) == 0) {
-                i |= 48;
+        }
+        int b = bn5.b(i6, (int) ug6Var.g, 3);
+        int b2 = bn5.b(i6, (int) ug6Var.g, 4);
+        int b3 = bn5.b(i6, (int) ug6Var.g, 5);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        boolean z3 = ug6Var.b;
+        String str3 = " ";
+        boolean z4 = this.d;
+        float f = 1.0f;
+        j1b j1bVar = this.E;
+        if (z3 && ug6Var.g <= 0) {
+            z = z4;
+        } else {
+            if (ug6Var.h > 0) {
+                spannableStringBuilder.append((CharSequence) ("#" + ug6Var.h));
+                z = z4;
+                gp2 gp2Var = new gp2(0, new pf1(getContext(), ug6Var.h));
+                gp2Var.s = bm.M(1.0f);
+                spannableStringBuilder.setSpan(gp2Var, 0, spannableStringBuilder.length(), 33);
+                spannableStringBuilder.append((CharSequence) "\u2009");
+            } else {
+                z = z4;
             }
-            this.e = i;
-            requestLayout();
+            spannableStringBuilder.append(TextUtils.ellipsize(str, j1bVar.getPaint(), bm.M(100.0f), TextUtils.TruncateAt.END));
+            if (z) {
+                i = 33;
+                spannableStringBuilder.setSpan(new ng6(), 0, spannableStringBuilder.length(), 33);
+            } else {
+                i = 33;
+            }
+            spannableStringBuilder.setSpan(new vkc(bm.o()), 0, spannableStringBuilder.length(), i);
+            spannableStringBuilder.append((CharSequence) " ");
         }
-    }
-
-    public void setHorizontalGravity(int i) {
-        int i2 = i & 8388615;
-        int i3 = this.e;
-        if ((8388615 & i3) != i2) {
-            this.e = (i3 & (-8388616)) | i2;
-            requestLayout();
+        int b4 = bn5.b(i6, (int) ug6Var.g, 1);
+        int b5 = bn5.b(i6, (int) ug6Var.g, 2);
+        TLRPC.TL_textWithEntities tL_textWithEntities = ug6Var.f;
+        if (tL_textWithEntities == null) {
+            str2 = " ";
+            this.w = "";
+        } else {
+            CharSequence k0 = fc7.k0(tL_textWithEntities, false, false, j1bVar.getPaint());
+            this.w = k0;
+            Typeface typeface = bm.a;
+            if (k0 == null) {
+                str2 = " ";
+                subSequence = null;
+            } else {
+                int length = k0.length();
+                int i7 = 0;
+                while (true) {
+                    if (i7 < length) {
+                        char charAt = k0.charAt(i7);
+                        if (!Character.isWhitespace(charAt)) {
+                            i3 = length;
+                            if (charAt != 10240 && charAt != 12644 && charAt != 65440) {
+                                break;
+                            }
+                        } else {
+                            i3 = length;
+                        }
+                        i7++;
+                        length = i3;
+                    } else {
+                        i3 = length;
+                        break;
+                    }
+                }
+                int i8 = i3;
+                while (true) {
+                    if (i7 < i8) {
+                        char charAt2 = k0.charAt(i8 - 1);
+                        if (!Character.isWhitespace(charAt2)) {
+                            str2 = str3;
+                            if (charAt2 != 10240 && charAt2 != 12644 && charAt2 != 65440) {
+                                break;
+                            }
+                        } else {
+                            str2 = str3;
+                        }
+                        i8--;
+                        str3 = str2;
+                    } else {
+                        str2 = str3;
+                        break;
+                    }
+                }
+                if (i7 <= 0 && i8 >= k0.length()) {
+                    subSequence = k0;
+                } else {
+                    subSequence = k0.subSequence(i7, i8);
+                }
+            }
+            this.w = subSequence;
+            if (subSequence.length() > b4 && !ug6Var.b) {
+                i4 = 0;
+                this.w = this.w.subSequence(0, b4);
+            } else {
+                i4 = 0;
+            }
+            CharSequence charSequence = this.w;
+            if (charSequence instanceof Spannable) {
+                Spannable spannable = (Spannable) charSequence;
+                bn[] bnVarArr = (bn[]) spannable.getSpans(i4, charSequence.length(), bn.class);
+                py3[] py3VarArr = (py3[]) spannable.getSpans(i4, this.w.length(), py3.class);
+                if (bnVarArr.length + py3VarArr.length > b5 && !ug6Var.b) {
+                    ArrayList arrayList = new ArrayList();
+                    int i9 = 0;
+                    while (i9 < bnVarArr.length) {
+                        bn[] bnVarArr2 = bnVarArr;
+                        int i10 = i9;
+                        arrayList.add(new Pair(Integer.valueOf(spannable.getSpanStart(bnVarArr2[i9])), Integer.valueOf(spannable.getSpanEnd(bnVarArr2[i10]))));
+                        i9 = i10 + 1;
+                        bnVarArr = bnVarArr2;
+                    }
+                    int i11 = 0;
+                    while (i11 < py3VarArr.length) {
+                        int i12 = i11;
+                        arrayList.add(new Pair(Integer.valueOf(spannable.getSpanStart(py3VarArr[i11])), Integer.valueOf(spannable.getSpanEnd(py3VarArr[i12]))));
+                        i11 = i12 + 1;
+                    }
+                    Collections.sort(arrayList, new ig6((byte) 1));
+                    if (!(this.w instanceof SpannableStringBuilder)) {
+                        this.w = new SpannableStringBuilder(this.w);
+                    }
+                    for (int size = arrayList.size() - 1; size >= b5; size--) {
+                        Pair pair = (Pair) arrayList.get(size);
+                        ((SpannableStringBuilder) this.w).replace(((Integer) pair.first).intValue(), ((Integer) pair.second).intValue(), (CharSequence) "");
+                    }
+                }
+            }
+            if (!ug6Var.b) {
+                this.w = bm.N2(this.w);
+            }
+            spannableStringBuilder.append(this.w);
         }
-    }
-
-    public void setMeasureWithLargestChildEnabled(boolean z) {
-        this.n = z;
-    }
-
-    public void setOrientation(int i) {
-        if (this.d != i) {
-            this.d = i;
-            requestLayout();
+        j1bVar.setText(sy3.m(spannableStringBuilder, j1bVar.getPaint().getFontMetricsInt(), false, null, 0));
+        this.e = null;
+        if (ug6Var.b && ug6Var.g <= 0) {
+            i2 = 0;
+        } else {
+            i2 = 8;
         }
-    }
-
-    public void setShowDividers(int i) {
-        if (i != this.H) {
-            requestLayout();
+        this.n.setVisibility(i2);
+        long j = ug6Var.g;
+        int i13 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        TextView textView = this.G;
+        TextView textView2 = this.F;
+        if (i13 > 0) {
+            if (j >= 250) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.a = z2;
+            lg6Var.setWillNotDraw(!z2);
+            lg6Var.invalidate();
+            j1bVar.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+            int M = bm.M(13.0f);
+            int i14 = p0c.a;
+            GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.RIGHT_LEFT, new int[]{b, b2});
+            gradientDrawable.setShape(0);
+            gradientDrawable.setCornerRadius(M);
+            this.e = gradientDrawable;
+            lg6Var.setBackground(gradientDrawable);
+            Drawable drawable2 = this.e;
+            if (!z) {
+                f = 0.65f;
+            }
+            float f2 = f;
+            this.f = f2;
+            drawable2.setAlpha((int) (f2 * 255.0f));
+            if (!ug6Var.e) {
+                textView.setVisibility(0);
+                textView.setText(fbb.Z0(false, "⭐️ ".concat(wi6.E(ug6Var.g, ',')), 0.75f, this.I, 0.0f, 0.0f, 1.0f));
+                textView2.setVisibility(8);
+                textView2.setText("");
+            } else {
+                textView.setVisibility(8);
+                textView.setText("");
+                textView2.setVisibility(0);
+                textView2.setBackground(p0c.Z(bm.M(13.0f), p0c.p1(0.25f, b3)));
+                textView2.setText(fbb.Z0(false, "⭐️ ".concat(wi6.E(ug6Var.g, ',')), 0.75f, this.H, 0.0f, bm.M(0.66f), 1.0f));
+                gp2 gp2Var2 = this.H[0];
+                if (gp2Var2 != null) {
+                    gp2Var2.a = this.b;
+                }
+            }
+        } else if (ug6Var.b) {
+            this.a = false;
+            lg6Var.setWillNotDraw(true);
+            ShapeDrawable Z = p0c.Z(bm.M(13.0f), -16777216);
+            this.e = Z;
+            lg6Var.setBackground(Z);
+            Drawable drawable3 = this.e;
+            this.f = 0.5f;
+            drawable3.setAlpha(127);
+            j1bVar.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+            spannableStringBuilder2.append((CharSequence) qi3.k(i6, ug6Var.c));
+            spannableStringBuilder2.append((CharSequence) str2);
+            int length2 = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) wi6.M0(2131748494, null));
+            spannableStringBuilder2.setSpan(new mg6((byte) 0), length2, spannableStringBuilder2.length(), 33);
+            this.r.setText(spannableStringBuilder2);
+            this.s.setText(wi6.M0(2131748497, null));
+            textView.setVisibility(8);
+            textView2.setVisibility(8);
+        } else {
+            this.a = false;
+            lg6Var.setWillNotDraw(true);
+            j1bVar.setShadowLayer(bm.M(2.5f), 0.0f, bm.M(1.5f), p0c.p1(0.6f, -16777216));
+            this.e = null;
+            lg6Var.setBackground(null);
+            textView.setVisibility(8);
+            textView2.setVisibility(8);
         }
-        this.H = i;
+        lg6Var.invalidate();
     }
 
-    public void setVerticalGravity(int i) {
-        int i2 = i & 112;
-        int i3 = this.e;
-        if ((i3 & 112) != i2) {
-            this.e = (i3 & (-113)) | i2;
-            requestLayout();
+    public void setDrawStar(boolean z) {
+        this.b = z;
+        gp2 gp2Var = this.H[0];
+        if (gp2Var != null && gp2Var.a != z) {
+            gp2Var.a = z;
+            this.F.invalidate();
         }
-    }
-
-    public void setWeightSum(float f) {
-        this.h = Math.max(0.0f, f);
     }
 
     @Override
-    public final boolean shouldDelayChildPressedState() {
-        return false;
+    public void setScrimHidden(boolean z) {
+        ho4.a(this, z);
     }
 }

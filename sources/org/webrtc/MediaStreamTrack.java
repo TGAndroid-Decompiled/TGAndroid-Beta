@@ -21,7 +21,7 @@ public class MediaStreamTrack {
                     return mediaType;
                 }
             }
-            nn6.k(le9.l(i, "Unknown native media type: "));
+            vi6.i(nu9.k(i, "Unknown native media type: "));
             return null;
         }
 
@@ -55,9 +55,21 @@ public class MediaStreamTrack {
         if (j != 0) {
             this.lifecycleLock = new NativeLifecycleLock("MediaStreamTrack", j);
         } else {
-            nn6.k("nativeTrack may not be null");
+            vi6.i("nativeTrack may not be null");
             throw null;
         }
+    }
+
+    public static String a(long j) {
+        return lambda$id$0(j);
+    }
+
+    public static String b(long j) {
+        return lambda$kind$1(j);
+    }
+
+    public static Boolean c(long j) {
+        return lambda$enabled$2(j);
     }
 
     public static MediaStreamTrack createMediaStreamTrack(long j) {
@@ -72,6 +84,10 @@ public class MediaStreamTrack {
             return null;
         }
         return new VideoTrack(j);
+    }
+
+    public static State d(long j) {
+        return lambda$state$4(j);
     }
 
     public static Boolean lambda$enabled$2(long j) {
@@ -95,11 +111,11 @@ public class MediaStreamTrack {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new au3((byte) 5));
+        this.lifecycleLock.dispose(new xu3((byte) 0));
     }
 
     public boolean enabled() {
-        return ((Boolean) this.lifecycleLock.call(new bb7((byte) 22))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new o67((byte) 18))).booleanValue();
     }
 
     public long getNativeMediaStreamTrack() {
@@ -107,18 +123,18 @@ public class MediaStreamTrack {
     }
 
     public String id() {
-        return (String) this.lifecycleLock.call(new bb7((byte) 25));
+        return (String) this.lifecycleLock.call(new o67((byte) 21));
     }
 
     public String kind() {
-        return (String) this.lifecycleLock.call(new bb7((byte) 24));
+        return (String) this.lifecycleLock.call(new o67((byte) 20));
     }
 
     public boolean setEnabled(boolean z) {
-        return ((Boolean) this.lifecycleLock.call(new mc4((byte) 6, z))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new g94((byte) 6, z))).booleanValue();
     }
 
     public State state() {
-        return (State) this.lifecycleLock.call(new bb7((byte) 23));
+        return (State) this.lifecycleLock.call(new o67((byte) 19));
     }
 }

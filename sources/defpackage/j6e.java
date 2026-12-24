@@ -1,3 +1,16 @@
 package defpackage;
-public final class j6e extends kpd {
+
+import android.os.Build;
+public abstract class j6e {
+    public static final int a;
+
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
+    }
 }

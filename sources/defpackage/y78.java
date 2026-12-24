@@ -1,131 +1,253 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class y78 implements rvc {
-    public final byte a = 1;
-    public final long b;
-    public final TL_stars.TL_starGiftUnique c;
-    public final Context d;
-    public final int e;
-    public final f6c f;
-    public final String g;
-    public final Runnable h;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.ui.PhotoViewer;
+public final class y78 extends FrameLayout {
+    public Bitmap a;
+    public HashMap b;
+    public boolean c;
+    public BitmapDrawable d;
+    public boolean e;
+    public boolean f;
+    public x78 h;
+    public boolean n;
+    public final ke7 r;
 
-    public y78(long j, TL_stars.TL_starGiftUnique tL_starGiftUnique, Context context, int i, f6c f6cVar, String str, u8b u8bVar) {
-        this.b = j;
-        this.c = tL_starGiftUnique;
-        this.d = context;
-        this.e = i;
-        this.f = f6cVar;
-        this.g = str;
-        this.h = u8bVar;
+    public y78(Context context) {
+        super(context);
+        this.e = true;
+        this.r = new ke7(this, (byte) 5);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        byte b = this.a;
-        Runnable runnable = this.h;
-        switch (b) {
-            case 0:
-                u8b u8bVar = (u8b) runnable;
-                nd5 nd5Var = (nd5) obj;
-                Boolean bool = (Boolean) obj2;
-                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = new TL_wallet.walletOnchainGiftActionChangePrice();
-                kk kkVar = kk.b;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-                long j = tL_starGiftUnique.getResellAmount(kkVar).b;
-                if (j > 0) {
-                    walletonchaingiftactionchangeprice.flags |= 1;
-                    walletonchaingiftactionchangeprice.old_price = j;
+    public final void a() {
+        this.a = null;
+        this.d = null;
+        setBackground(null);
+        HashMap hashMap = this.b;
+        if (hashMap != null) {
+            hashMap.clear();
+        }
+        removeAllViews();
+    }
+
+    public final void b(java.util.ArrayList r26, boolean r27, boolean r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y78.b(java.util.ArrayList, boolean, boolean, boolean):void");
+    }
+
+    public final void c() {
+        this.f = false;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            getChildAt(i).setVisibility(0);
+        }
+        setBackground(this.d);
+    }
+
+    public final void d() {
+        x78 x78Var;
+        long j;
+        boolean z;
+        if (this.b != null && (x78Var = this.h) != null) {
+            PhotoViewer photoViewer = ((nk8) x78Var).a;
+            Drawable[] drawableArr = PhotoViewer.f9;
+            ctc ctcVar = photoViewer.G2;
+            if (ctcVar != null) {
+                j = ctcVar.S();
+            } else {
+                j = 0;
+            }
+            for (Map.Entry entry : this.b.entrySet()) {
+                dsc dscVar = (dsc) entry.getValue();
+                if (dscVar.a == 11) {
+                    boolean z2 = true;
+                    int i = 0;
+                    if (!this.f && j >= dscVar.V && j < dscVar.W) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    View view = (View) entry.getKey();
+                    if (view.getVisibility() != 0) {
+                        z2 = false;
+                    }
+                    if (z2 != z) {
+                        if (!z) {
+                            i = 4;
+                        }
+                        view.setVisibility(i);
+                    }
+                    if (z && (view instanceof ox3)) {
+                        ((ox3) view).B(j);
+                    }
                 }
-                long j2 = this.b;
-                walletonchaingiftactionchangeprice.new_price = j2;
-                nd5Var.h = walletonchaingiftactionchangeprice;
-                nd5Var.i = tL_starGiftUnique;
-                Context context = this.d;
-                int i4 = this.e;
-                f6c f6cVar = this.f;
-                i78 i78Var = new i78(context, i4, tL_starGiftUnique, f6cVar);
-                String M0 = on6.M0(2131750189, null);
-                String n = j88.n(j2);
-                String str = this.g;
-                i78Var.b1(cm.V2(on6.a0(null, null, 2131749560, str, n)), M0);
-                String M02 = on6.M0(2131749439, null);
-                SpannableStringBuilder o = j88.o(j2);
-                q1c q1cVar = i78Var.X1;
-                q1cVar.g(M02, o, null, null);
-                j88.c(i78Var, j2, j88.h(tL_starGiftUnique), f6cVar);
-                q1cVar.g(on6.M0(2131749444, null), j88.l(nd5Var.b), null, null);
-                i78Var.Y0(on6.M0(2131750189, null));
-                i78Var.o2 = 2131749519;
-                i78Var.Z0(nd5Var);
-                i78Var.X0(new m00(u8bVar, tL_starGiftUnique, str, i4, j2, (byte) 9), new pnc(tL_starGiftUnique, str, j2, (byte) 6), new w78(context, i4, f6cVar, i78Var, bool, (byte) 3));
-                i78Var.show();
-                return;
-            default:
-                u8b u8bVar2 = (u8b) runnable;
-                nd5 nd5Var2 = (nd5) obj;
-                Boolean bool2 = (Boolean) obj2;
-                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice2 = new TL_wallet.walletOnchainGiftActionChangePrice();
-                long j3 = this.b;
-                walletonchaingiftactionchangeprice2.new_price = j3;
-                nd5Var2.h = walletonchaingiftactionchangeprice2;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.c;
-                nd5Var2.i = tL_starGiftUnique2;
-                Context context2 = this.d;
-                int i5 = this.e;
-                f6c f6cVar2 = this.f;
-                i78 i78Var2 = new i78(context2, i5, tL_starGiftUnique2, f6cVar2);
-                if (bool2.booleanValue()) {
-                    i = 2131749433;
-                } else {
-                    i = 2131749420;
-                }
-                String M03 = on6.M0(i, null);
-                if (bool2.booleanValue()) {
-                    i2 = 2131749432;
-                } else {
-                    i2 = 2131749434;
-                }
-                int i6 = i2;
-                String n2 = j88.n(j3);
-                String str2 = this.g;
-                i78Var2.b1(cm.V2(on6.a0(null, null, i6, str2, n2)), M03);
-                String M04 = on6.M0(2131749439, null);
-                SpannableStringBuilder o2 = j88.o(j3);
-                q1c q1cVar2 = i78Var2.X1;
-                q1cVar2.g(M04, o2, null, null);
-                j88.c(i78Var2, j3, j88.h(tL_starGiftUnique2), f6cVar2);
-                q1cVar2.g(on6.M0(2131749444, null), j88.l(nd5Var2.b), null, null);
-                j88.b(i78Var2, tL_starGiftUnique2);
-                if (bool2.booleanValue()) {
-                    i3 = 2131749428;
-                } else {
-                    i3 = 2131749431;
-                }
-                i78Var2.a1(on6.M0(i3, null));
-                i78Var2.Y0(on6.M0(2131749435, null));
-                i78Var2.o2 = 2131749519;
-                i78Var2.Z0(nd5Var2);
-                i78Var2.X0(new cf(u8bVar2, tL_starGiftUnique2, bool2, str2, i5, j3, (byte) 4), new a08(tL_starGiftUnique2, bool2, str2, (byte) 1), new w78(context2, i5, f6cVar2, i78Var2, bool2, (byte) 2));
-                i78Var2.show();
-                return;
+            }
         }
     }
 
-    public y78(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Context context, int i, f6c f6cVar, String str, u8b u8bVar) {
-        this.c = tL_starGiftUnique;
-        this.b = j;
-        this.d = context;
-        this.e = i;
-        this.f = f6cVar;
-        this.g = str;
-        this.h = u8bVar;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (!this.e) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public Bitmap getBitmap() {
+        return this.a;
+    }
+
+    public Bitmap getThumb() {
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        float max = Math.max(measuredWidth / bm.M(120.0f), measuredHeight / bm.M(120.0f));
+        Bitmap createBitmap = Bitmap.createBitmap((int) (measuredWidth / max), (int) (measuredHeight / max), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        float f = 1.0f / max;
+        canvas.scale(f, f);
+        draw(canvas);
+        return createBitmap;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ke7 ke7Var = this.r;
+        removeCallbacks(ke7Var);
+        if (this.n) {
+            postOnAnimation(ke7Var);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.r);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int measuredHeight;
+        if (this.b != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight2 = getMeasuredHeight();
+            int childCount = getChildCount();
+            for (int i8 = 0; i8 < childCount; i8++) {
+                View childAt = getChildAt(i8);
+                dsc dscVar = (dsc) this.b.get(childAt);
+                if (dscVar != null) {
+                    int measuredWidth2 = childAt.getMeasuredWidth();
+                    int measuredHeight3 = childAt.getMeasuredHeight();
+                    if (childAt instanceof ox3) {
+                        if (dscVar.A) {
+                            i5 = ((int) (((dscVar.f / 2.0f) + dscVar.c) * measuredWidth)) - (childAt.getMeasuredWidth() / 2);
+                            i7 = (int) (((dscVar.g / 2.0f) + dscVar.d) * measuredHeight2);
+                            measuredHeight = childAt.getMeasuredHeight() / 2;
+                        } else {
+                            i5 = ((int) (measuredWidth * dscVar.y)) - (childAt.getMeasuredWidth() / 2);
+                            i7 = (int) (measuredHeight2 * dscVar.z);
+                            measuredHeight = childAt.getMeasuredHeight() / 2;
+                        }
+                        i6 = i7 - measuredHeight;
+                    } else {
+                        i5 = (int) (measuredWidth * dscVar.c);
+                        i6 = (int) (measuredHeight2 * dscVar.d);
+                    }
+                    childAt.layout(i5, i6, measuredWidth2 + i5, measuredHeight3 + i6);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        this.c = true;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        if (this.b != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            int childCount = getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = getChildAt(i3);
+                dsc dscVar = (dsc) this.b.get(childAt);
+                if (dscVar != null) {
+                    if (childAt instanceof ox3) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(dscVar.q, 1073741824), 0);
+                        if (dscVar.A) {
+                            f = (dscVar.f * getMeasuredWidth()) / dscVar.q;
+                        } else {
+                            f = dscVar.v * ((dscVar.w * measuredWidth) / dscVar.q);
+                        }
+                        childAt.setScaleX(f);
+                        childAt.setScaleY(f);
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec((int) (measuredWidth * dscVar.f), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (measuredHeight * dscVar.g), 1073741824));
+                    }
+                }
+            }
+        }
+        this.c = false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.c) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        BitmapDrawable bitmapDrawable = this.d;
+        if (bitmapDrawable != null) {
+            bitmapDrawable.setAlpha((int) (255.0f * f));
+        }
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt != null && childAt.getParent() == this) {
+                childAt.setAlpha(f);
+            }
+        }
+    }
+
+    public void setBitmap(Bitmap bitmap) {
+        this.a = bitmap;
+        BitmapDrawable bitmapDrawable = new BitmapDrawable(bitmap);
+        this.d = bitmapDrawable;
+        setBackground(bitmapDrawable);
+    }
+
+    public void setVideoPosition(x78 x78Var) {
+        this.h = x78Var;
     }
 }

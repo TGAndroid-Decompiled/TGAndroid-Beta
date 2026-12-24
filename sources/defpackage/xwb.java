@@ -1,29 +1,25 @@
 package defpackage;
-public final class xwb {
-    public static final xwb c = new xwb(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
 
-    public xwb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+import java.util.Arrays;
+public final class xwb implements xo {
+    public static final xwb b = new xwb(null);
+    public final String a;
+
+    public xwb(String str) {
+        this.a = str;
     }
 
-    public final void a(long j) {
-        this.a = l47.r(this.a, j);
-    }
-
-    public final void b(boolean z) {
-        long j;
-        if (z) {
-            j = 1;
-        } else {
-            j = 0;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        a(j);
+        if (!(obj instanceof xwb)) {
+            return false;
+        }
+        return o9f.a(this.a, ((xwb) obj).a);
     }
 
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 }

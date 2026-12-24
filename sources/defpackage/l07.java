@@ -1,189 +1,79 @@
 package defpackage;
 
-import android.app.DownloadManager;
-import android.content.ContentValues;
-import android.content.Context;
 import android.net.Uri;
-import android.os.Build;
-import android.os.Environment;
-import android.provider.MediaStore;
-import android.text.TextUtils;
-import android.webkit.MimeTypeMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class l07 implements r18 {
-    public final k5 a;
-    public final ee b;
-    public final ArrayList c;
-    public float e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public CountDownLatch r;
-    public final lr7 s;
-    public final boolean w;
-    public final HashMap d = new HashMap();
-    public final AtomicBoolean x = new AtomicBoolean();
+import android.os.Bundle;
+import j$.util.Objects;
+public final class l07 {
+    public static final l07 d = new l07(new ue3((byte) 18, false));
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final Uri a;
+    public final String b;
+    public final Bundle c;
 
-    public l07(Context context, k5 k5Var, ArrayList arrayList, lr7 lr7Var) {
-        y93 y93Var;
-        this.a = k5Var;
-        this.c = arrayList;
-        this.s = lr7Var;
-        this.w = ((ug7) arrayList.get(0)).N3();
-        v18.f(k5Var.a).a(this, v18.a2);
-        int i = k5Var.a;
-        v18.f(i).a(this, v18.Z1);
-        v18.f(i).a(this, v18.b2);
-        if (PhotoViewer.q0().V0()) {
-            y93Var = new y93();
-        } else {
-            y93Var = null;
+    static {
+        String str = spc.a;
+        e = "0";
+        f = "1";
+        g = "2";
+    }
+
+    public l07(ue3 ue3Var) {
+        this.a = (Uri) ue3Var.b;
+        this.b = (String) ue3Var.c;
+        this.c = (Bundle) ue3Var.d;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (this == obj) {
+            return true;
         }
-        ee eeVar = new ee(2, y93Var, context);
-        this.b = eeVar;
-        eeVar.n(on6.M0(2131748461, null));
-        eeVar.setCancelable(true);
-        eeVar.L = true;
-        eeVar.setOnCancelListener(new zt0(this, (byte) 14));
-    }
-
-    public final void a(java.io.File r28, java.io.File r29, java.lang.String r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l07.a(java.io.File, java.io.File, java.lang.String):void");
-    }
-
-    public final boolean b(ug7 ug7Var) {
-        TLRPC.MessageMedia o1;
-        TLRPC.Photo photo;
-        TLRPC.PhotoSize x;
-        ?? r2;
-        ?? r6;
-        boolean z = false;
-        if (!ug7Var.I3() || (o1 = ug7.o1(ug7Var.k)) == null || (photo = o1.photo) == null || o1.document == null || (x = kj4.x(photo.sizes, cm.a1(true), false, null, true)) == null) {
+        if (!(obj instanceof l07)) {
             return false;
         }
-        kj4.H(this.a.a);
-        File L = kj4.L(x, null, false, true);
-        File L2 = kj4.L(o1.document, null, false, true);
-        if (L != null && L.exists()) {
-            r2 = 0;
-        } else {
-            r2 = 1;
-        }
-        if (L2 != null && L2.exists()) {
-            r6 = 0;
-        } else {
-            r6 = 1;
-        }
-        int i = r2 + r6;
-        if (i > 0) {
-            this.r = new CountDownLatch(i);
-            cm.f3(new e37(this, (boolean) r2, x, ug7Var, o1.photo, (boolean) r6, o1.document));
-            this.r.await();
-        }
-        if (!this.f) {
-            if (L == null || !L.exists()) {
-                L = kj4.L(x, null, true, true);
+        l07 l07Var = (l07) obj;
+        if (Objects.equals(this.a, l07Var.a) && Objects.equals(this.b, l07Var.b)) {
+            if (this.c == null) {
+                z = true;
+            } else {
+                z = false;
             }
-            if (L2 == null || !L2.exists()) {
-                L2 = kj4.L(o1.document, null, true, true);
+            if (l07Var.c == null) {
+                z2 = true;
+            } else {
+                z2 = false;
             }
-            if (L != null && L.exists() && L2 != null && L2.exists()) {
-                String E = kj4.E(L);
-                if (TextUtils.isEmpty(E)) {
-                    E = "jpg";
-                }
-                String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(E.toLowerCase());
-                if (TextUtils.isEmpty(mimeTypeFromExtension)) {
-                    mimeTypeFromExtension = "image/jpeg";
-                }
-                String q0 = cm.q0(0, E);
-                if (Build.VERSION.SDK_INT >= 29) {
-                    ContentValues contentValues = new ContentValues();
-                    Uri contentUri = MediaStore.Downloads.getContentUri("external_primary");
-                    contentValues.put("relative_path", new File(Environment.DIRECTORY_DOWNLOADS, "Telegram") + File.separator);
-                    contentValues.put("_display_name", q0);
-                    contentValues.put("mime_type", mimeTypeFromExtension);
-                    Uri insert = a.b.getContentResolver().insert(contentUri, contentValues);
-                    if (insert != null) {
-                        OutputStream openOutputStream = a.b.getContentResolver().openOutputStream(insert);
-                        if (openOutputStream != null) {
-                            try {
-                                MediaController.G0(L, L2, openOutputStream, null);
-                                z = !this.f;
-                                openOutputStream.close();
-                            } catch (Throwable th) {
-                                try {
-                                    openOutputStream.close();
-                                } catch (Throwable th2) {
-                                    th.addSuppressed(th2);
-                                }
-                                throw th;
-                            }
-                        }
-                        if (z) {
-                            this.n++;
-                        } else {
-                            try {
-                                a.b.getContentResolver().delete(insert, null, null);
-                            } catch (Exception unused) {
-                            }
-                        }
-                    }
-                } else {
-                    File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Telegram");
-                    file.mkdirs();
-                    File file2 = new File(file, q0);
-                    if (!file2.exists()) {
-                        file2.createNewFile();
-                    }
-                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                    try {
-                        MediaController.G0(L, L2, fileOutputStream, null);
-                        fileOutputStream.close();
-                        if (this.f) {
-                            file2.delete();
-                        } else {
-                            ((DownloadManager) a.b.getSystemService("download")).addCompletedDownload(file2.getName(), file2.getName(), false, mimeTypeFromExtension, file2.getAbsolutePath(), file2.length(), true);
-                            this.n++;
-                        }
-                    } catch (Throwable th3) {
-                        try {
-                            fileOutputStream.close();
-                        } catch (Throwable th4) {
-                            th3.addSuppressed(th4);
-                        }
-                        throw th3;
-                    }
-                }
-                float size = (100.0f / this.c.size()) + this.e;
-                this.e = size;
-                cm.f3(new j07(this, (int) size, (byte) 4));
+            if (z == z2) {
                 return true;
             }
         }
-        return true;
+        return false;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = v18.a2;
-        HashMap hashMap = this.d;
-        if (i != i3 && i != v18.b2) {
-            if (i == v18.Z1 && hashMap.containsKey((String) objArr[0])) {
-                cm.f3(new j07(this, (int) y40.B(((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue()), this.c.size(), 100.0f, this.e), (byte) 0));
-            }
-        } else if (hashMap.remove((String) objArr[0]) != null) {
-            this.r.countDown();
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int i = 0;
+        Uri uri = this.a;
+        if (uri == null) {
+            hashCode = 0;
+        } else {
+            hashCode = uri.hashCode();
         }
+        int i2 = hashCode * 31;
+        String str = this.b;
+        if (str == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str.hashCode();
+        }
+        int i3 = (i2 + hashCode2) * 31;
+        if (this.c != null) {
+            i = 1;
+        }
+        return i3 + i;
     }
 }

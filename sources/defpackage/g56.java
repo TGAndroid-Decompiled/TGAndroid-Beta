@@ -1,28 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class g56 extends c4 {
-    public static final Parcelable.Creator<g56> CREATOR = new cqf((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+import android.content.DialogInterface;
+public final class g56 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final int b;
+    public final pya c;
+    public final Object d;
+
+    public g56(pya pyaVar, Object obj, int i, byte b) {
+        this.a = b;
+        this.c = pyaVar;
+        this.d = obj;
+        this.b = i;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.h(parcel, 2, this.a);
-        hkf.l(parcel, 4, this.b);
-        hkf.l(parcel, 5, this.c);
-        hkf.h(parcel, 6, this.d);
-        boolean z = this.e;
-        hkf.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        hkf.l(parcel, 8, this.f);
-        hkf.s(parcel, r);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.d;
+        pya pyaVar = this.c;
+        switch (b) {
+            case 0:
+                y56 y56Var = (y56) pyaVar;
+                if (y56Var.C1 == ((m56) obj)) {
+                    y56Var.C1 = null;
+                }
+                y56Var.l0(false);
+                y56Var.z0(i);
+                return;
+            default:
+                l78 l78Var = (l78) pyaVar;
+                l78Var.R1 = null;
+                if (((boolean[]) obj)[0]) {
+                    l78Var.s0(false);
+                }
+                l78Var.L0(i);
+                return;
+        }
     }
 }

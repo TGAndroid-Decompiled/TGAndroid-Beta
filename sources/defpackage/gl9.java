@@ -1,20 +1,35 @@
 package defpackage;
+public final class gl9 implements Runnable {
+    public final byte a;
+    public final ml9 b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class gl9 extends AnimatorListenerAdapter {
-    public final fl9 a;
-    public final hl9 b;
-
-    public gl9(hl9 hl9Var, fl9 fl9Var) {
-        this.b = hl9Var;
-        this.a = fl9Var;
+    public gl9(ml9 ml9Var, byte b) {
+        this.a = b;
+        this.b = ml9Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        fl9 fl9Var = this.a;
-        fl9Var.setLayerType(0, null);
-        this.b.d.removeView(fl9Var);
+    public final void run() {
+        byte b = this.a;
+        ml9 ml9Var = this.b;
+        switch (b) {
+            case 0:
+                ll9 ll9Var = ml9Var.a;
+                if (ll9Var != null) {
+                    ll9Var.z();
+                    return;
+                }
+                return;
+            case 1:
+                ml9Var.c.a(ml9Var.r);
+                kl9 kl9Var = ml9Var.d;
+                kl9Var.getClass();
+                kl9Var.postRunnable(new jl9(kl9Var, (byte) 1));
+                ml9Var.d = null;
+                return;
+            default:
+                ml9Var.c.q(ml9Var.y);
+                return;
+        }
     }
 }

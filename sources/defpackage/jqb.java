@@ -1,26 +1,35 @@
 package defpackage;
+public final class jqb extends mqb {
+    public final mqb c;
+    public final Object[][] d;
+    public final mqb[] e;
+    public final mqb f;
 
-import android.view.View;
-public final class jqb implements View.OnClickListener {
-    public final byte a;
-    public final oqb b;
-
-    public jqb(oqb oqbVar, byte b) {
-        this.a = b;
-        this.b = oqbVar;
+    public jqb(mqb mqbVar, Object[][] objArr, mqb[] mqbVarArr, mqb mqbVar2) {
+        this.c = mqbVar;
+        this.d = objArr;
+        this.e = mqbVarArr;
+        this.f = mqbVar2;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        oqb oqbVar = this.b;
-        switch (b) {
-            case 0:
-                oqbVar.U0();
-                return;
-            default:
-                oqbVar.X0();
-                return;
+    public final Object c(r15 r15Var) {
+        Object c = this.c.c(r15Var);
+        if (c != null) {
+            int i = 0;
+            while (true) {
+                Object[][] objArr = this.d;
+                if (i >= objArr.length) {
+                    break;
+                }
+                for (Object obj : objArr[i]) {
+                    if (mqb.b(c, obj)) {
+                        return this.e[i].c(r15Var);
+                    }
+                }
+                i++;
+            }
         }
+        return this.f.c(r15Var);
     }
 }

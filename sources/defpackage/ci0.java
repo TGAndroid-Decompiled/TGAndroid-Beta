@@ -1,22 +1,33 @@
 package defpackage;
-public final class ci0 implements bi0 {
-    public final f2b a;
 
-    public ci0(f2b f2bVar) {
-        this.a = f2bVar;
-    }
-
+import android.os.Message;
+import android.util.Log;
+import android.util.Pair;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class ci0 extends yj9 {
     @Override
-    public final void a(sw2 sw2Var) {
-        boolean c = sw2Var.c();
-        f2b f2bVar = this.a;
-        if (c) {
-            f2bVar.j(null, f2bVar.E);
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            if (i != 2) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+                sb.append("Don't know how to handle message: ");
+                sb.append(i);
+                Log.wtf("BasePendingResult", sb.toString(), new Exception());
+                return;
+            }
+            ((BasePendingResult) message.obj).e(Status.n);
             return;
         }
-        zzb zzbVar = f2bVar.u;
-        if (zzbVar != null) {
-            ((xa5) zzbVar.b).onConnectionFailed(sw2Var);
+        Pair pair = (Pair) message.obj;
+        mof mofVar = (mof) pair.first;
+        cp9 cp9Var = (cp9) pair.second;
+        try {
+            mofVar.a(cp9Var);
+        } catch (RuntimeException e) {
+            BasePendingResult.m(cp9Var);
+            throw e;
         }
     }
 }

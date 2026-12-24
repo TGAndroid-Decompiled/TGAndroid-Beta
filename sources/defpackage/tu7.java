@@ -1,43 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class tu7 implements View.OnClickListener {
-    public final byte a;
-    public final zu7 b;
+public final class tu7 {
+    public final long a;
+    public final TLRPC.TL_sponsoredMessage b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public String i;
+    public boolean j;
+    public boolean k;
 
-    public tu7(zu7 zu7Var, byte b) {
-        this.a = b;
-        this.b = zu7Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        zu7 zu7Var = this.b;
-        switch (b) {
-            case 0:
-                yu7 yu7Var = zu7Var.k2;
-                HashSet hashSet = zu7Var.X1;
-                if (hashSet.size() != 0 && yu7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : zu7Var.c2.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    yu7Var.a(arrayList);
-                    zu7Var.dismiss();
-                    return;
-                }
-                return;
-            default:
-                zu7Var.X1.clear();
-                zu7Var.S1.d.b(true);
-                zu7Var.W0(true, false);
-                return;
-        }
+    public tu7(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
+        long j = fud.b;
+        fud.b = 1 + j;
+        this.a = j;
+        this.b = tL_sponsoredMessage;
+        String str = tL_sponsoredMessage.title;
+        this.c = str == null ? "" : str;
+        String str2 = tL_sponsoredMessage.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = tL_sponsoredMessage.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = tL_sponsoredMessage.url;
+        this.g = tL_sponsoredMessage.sponsor_info;
+        this.h = tL_sponsoredMessage.additional_info;
     }
 }

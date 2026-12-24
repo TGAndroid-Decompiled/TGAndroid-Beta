@@ -1,29 +1,23 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class my4 extends AnimatorListenerAdapter {
+public final class my4 implements Runnable {
     public final byte a;
-    public final ny4 b;
+    public final py4 b;
 
-    public my4(ny4 ny4Var, byte b) {
+    public my4(py4 py4Var, byte b) {
         this.a = b;
-        this.b = ny4Var;
+        this.b = py4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        ny4 ny4Var = this.b;
+        py4 py4Var = this.b;
         switch (b) {
             case 0:
-                v18.f(ny4Var.r.a).j(ny4Var.f);
-                ny4Var.requestLayout();
+                py4Var.dismiss();
                 return;
             default:
-                ny4Var.d = null;
-                ny4Var.a = null;
-                ny4Var.b = false;
+                py4Var.A0();
                 return;
         }
     }

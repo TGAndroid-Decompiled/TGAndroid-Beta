@@ -1,54 +1,81 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import java.util.Arrays;
-public final class k51 {
-    public static final int b = r71.a;
-    public final f51 a;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
+public final class k51 extends bx3 {
+    public final byte F;
+    public final e G;
 
-    public k51(byte[] bArr) {
-        sz5 p = uz5.p();
-        int length = bArr.length;
-        int i = b;
-        int g = ovc.g(length, i);
-        for (int i2 = 0; i2 < g; i2++) {
-            Bundle bundle = new Bundle();
-            int i3 = i2 * i;
-            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
-            p.c(bundle);
+    public k51(m51 m51Var, Context context, String str, int i, k0c k0cVar, byte b) {
+        super(context, str, false, false, i, k0cVar);
+        this.F = b;
+        switch (b) {
+            case 1:
+                this.G = m51Var;
+                super(context, str, true, false, i, k0cVar);
+                return;
+            default:
+                this.G = m51Var;
+                return;
         }
-        this.a = new f51(p.g());
     }
 
-    public static byte[] a(Bundle bundle) {
-        IBinder binder = bundle.getBinder(l51.g);
-        if (binder != null) {
-            try {
-                uz5 a = f51.a(binder);
-                if (a.isEmpty()) {
-                    return ovc.b;
+    @Override
+    public final void a(boolean z) {
+        za zaVar;
+        za zaVar2;
+        byte b = this.F;
+        e eVar = this.G;
+        switch (b) {
+            case 0:
+                if (z && (zaVar = ((m51) eVar).a) != null) {
+                    zaVar.E0(2);
+                    return;
                 }
-                byte[] byteArray = ((Bundle) kcf.c(a)).getByteArray("bytes");
-                if (byteArray != null) {
-                    int size = a.size() - 1;
-                    int i = b;
-                    int i2 = size * i;
-                    byte[] bArr = new byte[byteArray.length + i2];
-                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
-                    for (int i3 = 0; i3 < size; i3++) {
-                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
-                        if (byteArray2 != null && byteArray2.length == i) {
-                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
-                        }
-                    }
-                    return bArr;
+                return;
+            case 1:
+                if (z && (zaVar2 = ((m51) eVar).a) != null) {
+                    zaVar2.E0(3);
+                    return;
                 }
-            } catch (RuntimeException e) {
-                v0e.h("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
-                return null;
-            }
+                return;
+            default:
+                return;
         }
-        return null;
+    }
+
+    @Override
+    public final void b(Editable editable) {
+        k51 k51Var;
+        byte b = this.F;
+        e eVar = this.G;
+        switch (b) {
+            case 0:
+                m51 m51Var = (m51) eVar;
+                m51Var.n.c(m51Var.s.getText().toString(), m51Var.w.getText().toString());
+                m51Var.g0(true);
+                return;
+            case 1:
+                m51 m51Var2 = (m51) eVar;
+                m51Var2.n.c(m51Var2.s.getText().toString(), m51Var2.w.getText().toString());
+                m51Var2.g0(true);
+                return;
+            default:
+                sf1 sf1Var = (sf1) eVar;
+                gxa gxaVar = sf1Var.c;
+                if (gxaVar != null && (k51Var = sf1Var.a) != null) {
+                    gxaVar.a(!TextUtils.isEmpty(k51Var.getText()), true);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public k51(sf1 sf1Var, Context context, String str, k0c k0cVar) {
+        super(context, str, false, false, -1, k0cVar);
+        this.F = (byte) 2;
+        this.G = sf1Var;
     }
 }

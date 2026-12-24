@@ -1,21 +1,24 @@
 package defpackage;
+public final class wba implements Runnable {
+    public final byte a;
+    public final b00 b;
 
-import android.app.Activity;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import org.telegram.messenger.GoogleVoiceClientService;
-public abstract class wba extends Activity {
+    public wba(b00 b00Var, byte b) {
+        this.a = b;
+        this.b = b00Var;
+    }
+
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Intent intent = new Intent(this, GoogleVoiceClientService.class);
-        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
-        if (Build.VERSION.SDK_INT >= 26) {
-            startForegroundService(intent);
-        } else {
-            startService(intent);
+    public final void run() {
+        byte b = this.a;
+        b00 b00Var = this.b;
+        switch (b) {
+            case 0:
+                bm.I3(((aba) b00Var.g2).h);
+                return;
+            default:
+                b00Var.requestFocus();
+                return;
         }
-        finish();
     }
 }

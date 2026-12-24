@@ -1,127 +1,167 @@
 package defpackage;
 
-import android.os.Binder;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
 import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.ParcelableVolumeInfo;
-import android.support.v4.media.session.PlaybackStateCompat;
 import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-public final class y07 extends Binder implements ov5 {
-    public final WeakReference a;
+import android.util.Log;
+import java.util.Arrays;
+import java.util.MissingFormatArgumentException;
+import org.json.JSONArray;
+import org.json.JSONException;
+public final class y07 {
+    public final Bundle a;
 
-    public y07(x67 x67Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(x67Var);
+    public y07(MediaMetadataCompat mediaMetadataCompat) {
+        Bundle bundle = new Bundle(mediaMetadataCompat.a);
+        this.a = bundle;
+        b57.D(bundle);
     }
 
-    @Override
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        x67 x67Var = (x67) this.a.get();
-        if (x67Var != null) {
-            x67Var.e(2, playbackStateCompat, null);
-        }
-    }
-
-    @Override
-    public final void g(int i) {
-        x67 x67Var = (x67) this.a.get();
-        if (x67Var != null) {
-            x67Var.e(9, Integer.valueOf(i), null);
-        }
-    }
-
-    @Override
-    public final void i(int i) {
-        x67 x67Var = (x67) this.a.get();
-        if (x67Var != null) {
-            x67Var.e(12, Integer.valueOf(i), null);
-        }
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        }
-        if (i == 1598968902) {
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        boolean z = false;
-        switch (i) {
-            case 1:
-                String readString = parcel.readString();
-                Bundle bundle = (Bundle) dbf.a(parcel, Bundle.CREATOR);
-                x67 x67Var = (x67) this.a.get();
-                if (x67Var != null) {
-                    x67Var.e(1, readString, bundle);
-                    break;
-                }
-                break;
-            case 2:
-                wd5.i();
-                return false;
-            case 3:
-                N((PlaybackStateCompat) dbf.a(parcel, PlaybackStateCompat.CREATOR));
-                break;
-            case 4:
-                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) dbf.a(parcel, MediaMetadataCompat.CREATOR);
-                wd5.i();
-                return false;
-            case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
-                wd5.i();
-                return false;
-            case 6:
-                CharSequence charSequence = (CharSequence) dbf.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
-                wd5.i();
-                return false;
-            case 7:
-                Bundle bundle2 = (Bundle) dbf.a(parcel, Bundle.CREATOR);
-                wd5.i();
-                return false;
-            case 8:
-                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) dbf.a(parcel, ParcelableVolumeInfo.CREATOR);
-                wd5.i();
-                return false;
-            case 9:
-                g(parcel.readInt());
-                break;
-            case 10:
-                parcel.readInt();
-                break;
-            case 11:
-                if (parcel.readInt() != 0) {
-                    z = true;
-                }
-                x67 x67Var2 = (x67) this.a.get();
-                if (x67Var2 != null) {
-                    x67Var2.e(11, Boolean.valueOf(z), null);
-                    break;
-                }
-                break;
-            case 12:
-                i(parcel.readInt());
-                break;
-            case 13:
-                x67 x67Var3 = (x67) this.a.get();
-                if (x67Var3 != null) {
-                    x67Var3.e(13, null, null);
-                    break;
-                }
-                break;
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
+    public static boolean f(Bundle bundle) {
+        if (!"1".equals(bundle.getString("gcm.n.e")) && !"1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")))) {
+            return false;
         }
         return true;
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this;
+    public static String k(String str) {
+        if (str.startsWith("gcm.n.")) {
+            return str.substring(6);
+        }
+        return str;
+    }
+
+    public final boolean a(String str) {
+        String e = e(str);
+        if (!"1".equals(e) && !Boolean.parseBoolean(e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Integer b(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return Integer.valueOf(Integer.parseInt(e));
+            } catch (NumberFormatException unused) {
+                Log.w("NotificationParams", "Couldn't parse value of " + k(str) + "(" + e + ") into an int");
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final JSONArray c(String str) {
+        String e = e(str);
+        if (!TextUtils.isEmpty(e)) {
+            try {
+                return new JSONArray(e);
+            } catch (JSONException unused) {
+                Log.w("NotificationParams", "Malformed JSON for key " + k(str) + ": " + e + ", falling back to default");
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final String d(Resources resources, String str, String str2) {
+        String[] strArr;
+        String e = e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            return e;
+        }
+        String e2 = e(str2.concat("_loc_key"));
+        if (TextUtils.isEmpty(e2)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(e2, "string", str);
+        if (identifier == 0) {
+            Log.w("NotificationParams", k(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
+            return null;
+        }
+        JSONArray c = c(str2.concat("_loc_args"));
+        if (c == null) {
+            strArr = null;
+        } else {
+            int length = c.length();
+            strArr = new String[length];
+            for (int i = 0; i < length; i++) {
+                strArr[i] = c.optString(i);
+            }
+        }
+        if (strArr == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, strArr);
+        } catch (MissingFormatArgumentException e3) {
+            Log.w("NotificationParams", "Missing format argument for " + k(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
+            return null;
+        }
+    }
+
+    public final String e(String str) {
+        String replace;
+        Bundle bundle = this.a;
+        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
+            if (!str.startsWith("gcm.n.")) {
+                replace = str;
+            } else {
+                replace = str.replace("gcm.n.", "gcm.notification.");
+            }
+            if (bundle.containsKey(replace)) {
+                str = replace;
+            }
+        }
+        return bundle.getString(str);
+    }
+
+    public final Bundle g() {
+        Bundle bundle = this.a;
+        Bundle bundle2 = new Bundle(bundle);
+        for (String str : bundle.keySet()) {
+            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
+                bundle2.remove(str);
+            }
+        }
+        return bundle2;
+    }
+
+    public final void h(String str, Bitmap bitmap) {
+        pt ptVar = MediaMetadataCompat.d;
+        if (ptVar.containsKey(str) && ((Integer) ptVar.get(str)).intValue() != 2) {
+            vi6.i(ho4.x("The ", str, " key cannot be used to put a Bitmap"));
+        } else {
+            this.a.putParcelable(str, bitmap);
+        }
+    }
+
+    public final void i(long j) {
+        pt ptVar = MediaMetadataCompat.d;
+        if (ptVar.containsKey("android.media.metadata.DURATION") && ((Integer) ptVar.get("android.media.metadata.DURATION")).intValue() != 0) {
+            vi6.i("The android.media.metadata.DURATION key cannot be used to put a long");
+        } else {
+            this.a.putLong("android.media.metadata.DURATION", j);
+        }
+    }
+
+    public final void j(String str, String str2) {
+        pt ptVar = MediaMetadataCompat.d;
+        if (ptVar.containsKey(str) && ((Integer) ptVar.get(str)).intValue() != 1) {
+            vi6.i(ho4.x("The ", str, " key cannot be used to put a String"));
+        } else {
+            this.a.putCharSequence(str, str2);
+        }
+    }
+
+    public y07() {
+        this.a = new Bundle();
+    }
+
+    public y07(Bundle bundle) {
+        this.a = new Bundle(bundle);
     }
 }

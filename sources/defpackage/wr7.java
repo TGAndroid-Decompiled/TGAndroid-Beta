@@ -1,18 +1,10 @@
 package defpackage;
-public enum wr7 implements lc9 {
-    UNKNOWN_OS(0),
-    ANDROID(1),
-    IOS(2),
-    WEB(3);
-    
-    public final byte a;
+public final class wr7 {
+    public final int a;
+    public final boolean b;
 
-    wr7(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+    public wr7(int i, int i2, boolean z) {
+        this.a = i2;
+        this.b = z;
     }
 }

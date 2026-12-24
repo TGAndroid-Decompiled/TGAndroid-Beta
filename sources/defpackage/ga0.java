@@ -1,48 +1,56 @@
 package defpackage;
+public final class ga0 extends z13 {
+    public final long a;
+    public final long b;
+    public final String c;
+    public final String d;
 
-import java.util.List;
-public final class ga0 {
-    public String a;
-    public String b;
-    public String c;
-    public long d;
-    public Long e;
-    public boolean f;
-    public ia0 g;
-    public hb0 h;
-    public gb0 i;
-    public la0 j;
-    public List k;
-    public int l;
-    public byte m;
+    public ga0(String str, String str2, long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+        this.d = str2;
+    }
 
-    public final ha0 a() {
-        String str;
-        String str2;
-        ia0 ia0Var;
-        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (ia0Var = this.g) != null) {
-            return new ha0(str, str2, this.c, this.d, this.e, this.f, ia0Var, this.h, this.i, this.j, this.k, this.l);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" generator");
+        if (obj instanceof z13) {
+            ga0 ga0Var = (ga0) ((z13) obj);
+            if (this.a == ga0Var.a && this.b == ga0Var.b && this.c.equals(ga0Var.c)) {
+                String str = ga0Var.d;
+                String str2 = this.d;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    return true;
+                }
+            }
         }
-        if (this.b == null) {
-            sb.append(" identifier");
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        String str = this.d;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
         }
-        if ((this.m & 1) == 0) {
-            sb.append(" startedAt");
-        }
-        if ((this.m & 2) == 0) {
-            sb.append(" crashed");
-        }
-        if (this.g == null) {
-            sb.append(" app");
-        }
-        if ((this.m & 4) == 0) {
-            sb.append(" generatorType");
-        }
-        wzb.b(xv2.o("Missing required properties:", sb));
-        return null;
+        return hashCode2 ^ hashCode;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
+        sb.append(this.a);
+        sb.append(", size=");
+        sb.append(this.b);
+        sb.append(", name=");
+        sb.append(this.c);
+        sb.append(", uuid=");
+        return o40.l(sb, this.d, "}");
     }
 }

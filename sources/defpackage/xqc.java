@@ -1,152 +1,93 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
-public final class xqc extends ujb {
-    public final int a = ztc.w0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+public final class xqc extends arc {
+    public kq d;
+    public float e;
+    public kq f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public Paint.Cap l;
+    public Paint.Join m;
+    public float n;
 
-    public xqc(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
+    @Override
+    public final boolean a() {
+        if (!this.f.o() && !this.d.o()) {
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
-        }
+    public final boolean b(int[] r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xqc.b(int[]):boolean");
     }
 
-    @Override
-    public final void c(boolean z) {
-        this.b = z;
+    public float getFillAlpha() {
+        return this.h;
     }
 
-    @Override
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
+    public int getFillColor() {
+        return this.f.b;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = cm.M(8.5f);
-            i = getBounds().top;
-        } else {
-            M = cm.M(9.3f);
-            i = getBounds().top;
-        }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = j6c.a2;
-            paint.setAlpha(255);
-        }
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(cm.M(3.0f) + i2, f, fArr[0] * cm.p, paint);
-        canvas.drawCircle(cm.M(9.0f) + i2, f, fArr[1] * cm.p, paint);
-        canvas.drawCircle(cm.M(15.0f) + i2, f, fArr[2] * cm.p, paint);
-        f();
+    public float getStrokeAlpha() {
+        return this.g;
     }
 
-    @Override
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
-        }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
+    public int getStrokeColor() {
+        return this.d.b;
     }
 
-    public final void f() {
-        if (this.g) {
-            if (v18.f(this.a).g() && !this.i) {
-                cm.g3(new noc(this, (byte) 1), 100L);
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + ((float) j);
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-                float[] fArr3 = this.c;
-                if (i2 > 0) {
-                    int i3 = (f2 > 320.0f ? 1 : (f2 == 320.0f ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (i3 <= 0) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
-                } else {
-                    fArr3[i] = 1.33f;
-                }
-            }
-            a();
-        }
+    public float getStrokeWidth() {
+        return this.e;
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return cm.M(18.0f);
+    public float getTrimPathEnd() {
+        return this.j;
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return cm.M(18.0f);
+    public float getTrimPathOffset() {
+        return this.k;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public float getTrimPathStart() {
+        return this.i;
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
-        }
+    public void setFillAlpha(float f) {
+        this.h = f;
     }
 
-    @Override
-    public final void setAlpha(int i) {
+    public void setFillColor(int i) {
+        this.f.b = i;
+    }
+
+    public void setStrokeAlpha(float f) {
+        this.g = f;
+    }
+
+    public void setStrokeColor(int i) {
+        this.d.b = i;
+    }
+
+    public void setStrokeWidth(float f) {
+        this.e = f;
+    }
+
+    public void setTrimPathEnd(float f) {
+        this.j = f;
+    }
+
+    public void setTrimPathOffset(float f) {
+        this.k = f;
+    }
+
+    public void setTrimPathStart(float f) {
+        this.i = f;
     }
 }

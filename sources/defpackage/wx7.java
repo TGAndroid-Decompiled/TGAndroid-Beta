@@ -1,12 +1,8 @@
 package defpackage;
 
-import android.view.View;
-public interface wx7 {
-    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
-
-    int getMeasuredHeight();
-
-    int getTop();
-
-    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+import android.app.Notification;
+public abstract class wx7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAllowGeneratedReplies(z);
+    }
 }

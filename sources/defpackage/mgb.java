@@ -1,69 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class mgb extends xf0 {
-    public a7b K;
-    private Path L;
-    public final RectF M;
-    public final Drawable N;
+import android.animation.ValueAnimator;
+import java.util.ArrayList;
+public final class mgb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final eq b;
+    public final int c;
 
-    public mgb(Context context, Context context2) {
-        super(context);
-        this.L = new Path();
-        this.M = new RectF();
-        this.N = y40.e(context2, 2131231619);
+    public mgb(eq eqVar, int i, byte b) {
+        this.a = b;
+        this.b = eqVar;
+        this.c = i;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        mgb mgbVar;
-        Canvas canvas2;
-        super.dispatchDraw(canvas);
-        a7b a7bVar = this.K;
-        if (a7bVar == null) {
-            a7bVar = a7b.e(this);
-            this.K = a7bVar;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.c;
+        eq eqVar = this.b;
+        switch (b) {
+            case 0:
+                Float f = (Float) valueAnimator.getAnimatedValue();
+                f.getClass();
+                ((ArrayList) eqVar.d).set(i, f);
+                return;
+            case 1:
+                Float f2 = (Float) valueAnimator.getAnimatedValue();
+                f2.getClass();
+                ((ArrayList) eqVar.e).set(i, f2);
+                return;
+            case 2:
+                Float f3 = (Float) valueAnimator.getAnimatedValue();
+                f3.getClass();
+                ((ArrayList) eqVar.f).set(i, f3);
+                return;
+            case 3:
+                Float f4 = (Float) valueAnimator.getAnimatedValue();
+                f4.getClass();
+                ((ArrayList) eqVar.d).set(i, f4);
+                return;
+            case 4:
+                Float f5 = (Float) valueAnimator.getAnimatedValue();
+                f5.getClass();
+                ((ArrayList) eqVar.e).set(i, f5);
+                return;
+            default:
+                Float f6 = (Float) valueAnimator.getAnimatedValue();
+                f6.getClass();
+                ((ArrayList) eqVar.f).set(i, f6);
+                return;
         }
-        if (a7bVar != null) {
-            RectF rectF = this.M;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.L.rewind();
-            this.L.addRoundRect(rectF, cm.M(24.0f), cm.M(24.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.L);
-            mgbVar = this;
-            canvas2 = canvas;
-            this.K.c(canvas2, mgbVar, getWidth(), getHeight(), 1.0f, false);
-            canvas2.restore();
-        } else {
-            mgbVar = this;
-            canvas2 = canvas;
-        }
-        int width = mgbVar.getWidth();
-        Drawable drawable = mgbVar.N;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (mgbVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + mgbVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + mgbVar.getHeight()) / 2);
-        drawable.draw(canvas2);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        a7b a7bVar = this.K;
-        if (a7bVar != null) {
-            a7bVar.a(this);
-        }
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        a7b a7bVar = this.K;
-        if (a7bVar != null) {
-            a7bVar.b(this);
-        }
-        super.onDetachedFromWindow();
     }
 }

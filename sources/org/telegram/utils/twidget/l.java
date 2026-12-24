@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class l implements nld, cmd {
+public final class l implements med, bfd {
     public final byte a;
     public final byte[] b;
     public final Object c;
@@ -17,7 +17,7 @@ public final class l implements nld, cmd {
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((old) obj).a(bArr);
+                ((ned) obj).a(bArr);
                 return;
             default:
                 ((WidgetEngineBackend) obj).lambda$send$11(bArr);

@@ -1,13 +1,11 @@
 package defpackage;
-public final class bwb extends fwb {
-    public final Object c;
 
-    public bwb(Object obj) {
-        this.c = obj;
-    }
-
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class bwb extends ViewOutlineProvider {
     @Override
-    public final Object c(l55 l55Var) {
-        return this.c;
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(16.0f));
     }
 }

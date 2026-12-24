@@ -1,227 +1,183 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class u62 extends EditTextBoldCursor {
-    public final byte Q1 = 2;
-    public final gm R1;
-    public int S1;
-    public final jo T1;
-    public final Object U1;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class u62 extends hxe {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public u62(ffd ffdVar, Activity activity) {
-        super(activity);
-        this.U1 = ffdVar;
-        this.S1 = 960;
-        this.R1 = new gm(this);
-        jo joVar = new jo(false, true, true);
-        this.T1 = joVar;
-        joVar.n(0.2f, 160L, i83.h);
-        joVar.w(cm.M(15.33f));
-        joVar.b = 5;
-        joVar.setCallback(this);
+    public u62(Object[] objArr, Object[] objArr2) {
+        this.a = (byte) 0;
+        this.b = objArr;
+        this.c = objArr2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        byte b = this.Q1;
-        Object obj = this.U1;
-        gm gmVar = this.R1;
-        jo joVar = this.T1;
+    public final boolean a(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
-                if (this.S1 <= 0) {
-                    i = j6c.j7;
-                } else {
-                    i = j6c.J5;
+                Object obj3 = ((Object[]) obj)[i];
+                Object obj4 = ((Object[]) obj2)[i2];
+                if (obj3 != obj4 && (!(obj3 instanceof Integer) || !obj3.equals(obj4))) {
+                    return false;
                 }
-                joVar.u(gmVar.a(j6c.u0(i, ((w62) obj).c), false));
-                int M = cm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height = getHeight() + getScrollY();
-                joVar.setBounds(M - cm.M(48.0f), height - Math.min(cm.M(44.0f), getHeight()), M, height);
-                joVar.draw(canvas);
-                return;
+                return true;
             case 1:
-                super.dispatchDraw(canvas);
-                if (this.S1 < 0) {
-                    i2 = j6c.j7;
-                } else {
-                    i2 = j6c.J5;
+                if (((wm3) ((ym3) obj2).O.get(i)).a != ((wm3) ((ArrayList) obj).get(i2)).a) {
+                    return false;
                 }
-                joVar.u(gmVar.a(j6c.u0(i2, ((uo6) obj).getResourceProvider()), false));
-                joVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                joVar.draw(canvas);
-                return;
+                return true;
             case 2:
-                super.dispatchDraw(canvas);
-                if (this.S1 < 0) {
-                    i3 = j6c.j7;
-                } else {
-                    i3 = j6c.J5;
-                }
-                joVar.u(gmVar.a(j6c.u0(i3, (f6c) obj), false));
-                joVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                joVar.draw(canvas);
-                return;
+            case 3:
+            case 4:
+                return true;
+            case 5:
+                return b(i, i2);
+            case 6:
+                return true;
             default:
-                super.dispatchDraw(canvas);
-                if (this.S1 <= 0) {
-                    i4 = j6c.j7;
-                } else {
-                    i4 = j6c.J5;
-                }
-                joVar.u(gmVar.a(j6c.u0(i4, ((ffd) obj).getResourceProvider()), false));
-                int M2 = cm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height2 = getHeight() + getScrollY();
-                joVar.setBounds(M2 - cm.M(48.0f), height2 - Math.min(cm.M(44.0f), getHeight()), M2, height2);
-                joVar.draw(canvas);
-                return;
+                return false;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.Q1) {
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(36.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.Q1;
-        String str = "";
-        jo joVar = this.T1;
+    public final boolean b(int i, int i2) {
+        TLRPC.TL_contact tL_contact;
+        String str;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (joVar != null) {
-                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    joVar.a();
-                    int i4 = this.S1;
-                    if (i4 <= 100) {
-                        str = Integer.toString(i4);
-                    }
-                    joVar.t(str, isAttachedToWindow(), true);
-                    invalidate();
-                    return;
+                Object obj3 = ((Object[]) obj2)[i];
+                Object obj4 = ((Object[]) obj)[i2];
+                if ((obj3 instanceof sx4) && (obj4 instanceof sx4)) {
+                    return ((sx4) obj3).d((sx4) obj4);
                 }
-                return;
+                if (obj3 == obj4) {
+                    return true;
+                }
+                if ((obj3 instanceof Integer) && obj3.equals(obj4)) {
+                    return true;
+                }
+                return false;
             case 1:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (joVar != null) {
-                    this.S1 = 96 - charSequence.length();
-                    joVar.a();
-                    if (this.S1 <= 12) {
-                        str = String.valueOf(this.S1);
+                wm3 wm3Var = (wm3) ((ym3) obj).O.get(i);
+                wm3 wm3Var2 = (wm3) ((ArrayList) obj2).get(i2);
+                TLRPC.Dialog dialog = wm3Var.c;
+                int i3 = wm3Var.a;
+                int i4 = wm3Var2.a;
+                TLRPC.Dialog dialog2 = wm3Var2.c;
+                if (i3 == i4) {
+                    if (i3 == 0) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && wm3Var.h == wm3Var2.h && wm3Var.f == wm3Var2.f && wm3Var.g == wm3Var2.g) {
+                            return true;
+                        }
+                    } else if (i3 == 14) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && dialog.isFolder == dialog2.isFolder) {
+                            return true;
+                        }
+                    } else if (i3 == 4) {
+                        TLRPC.RecentMeUrl recentMeUrl = wm3Var.d;
+                        if (recentMeUrl != null && wm3Var2.d != null && (str = recentMeUrl.url) != null && str.equals(str)) {
+                            return true;
+                        }
+                    } else if (i3 == 6) {
+                        TLRPC.TL_contact tL_contact2 = wm3Var.e;
+                        if (tL_contact2 != null && (tL_contact = wm3Var2.e) != null && tL_contact2.user_id == tL_contact.user_id) {
+                            return true;
+                        }
+                    } else if (i3 == 5) {
+                        if (wm3Var.j == wm3Var2.j) {
+                            return true;
+                        }
+                    } else if (i3 != 10) {
+                        return true;
                     }
-                    joVar.t(str, true, true);
-                    return;
                 }
-                return;
+                return false;
             case 2:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (joVar != null) {
-                    this.S1 = 32 - charSequence.length();
-                    joVar.a();
-                    if (this.S1 <= 4) {
-                        str = String.valueOf(this.S1);
-                    }
-                    joVar.t(str, true, true);
-                    return;
+                return ((Integer) ((ArrayList) obj2).get(i)).equals(((y34) obj).n.get(i2));
+            case 3:
+                if (((Long) ((ArrayList) obj2).get(i)).longValue() == ((e15) ((i15) obj).j1.get(i2)).a) {
+                    return true;
                 }
-                return;
+                return false;
+            case 4:
+                qi5 qi5Var = (qi5) obj;
+                ArrayList arrayList = (ArrayList) obj2;
+                if (i >= arrayList.size() || i2 >= qi5Var.e.size()) {
+                    return false;
+                }
+                return ((af2) arrayList.get(i)).equals(qi5Var.e.get(i2));
+            case 5:
+                return Objects.equals(((ArrayList) obj2).get(i), ((wh9) obj).n.get(i2));
+            case 6:
+                return ((Long) ((ArrayList) obj2).get(i)).equals(((jca) obj).w0.get(i2));
             default:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (joVar != null) {
-                    this.S1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    joVar.a();
-                    int i5 = this.S1;
-                    if (i5 <= 100) {
-                        str = Integer.toString(i5);
-                    }
-                    joVar.t(str, isAttachedToWindow(), true);
-                    invalidate();
-                    return;
+                if (((hdc) ((ArrayList) obj2).get(i)).a() == ((hdc) ((gdc) obj).c.get(i2)).a()) {
+                    return true;
                 }
-                return;
+                return false;
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.Q1) {
+    public final int c() {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
             case 0:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
+                return ((Object[]) obj).length;
             case 1:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
+                return ((ArrayList) this.b).size();
             case 2:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
+                return ((y34) obj).n.size();
+            case 3:
+                return ((i15) obj).j1.size();
+            case 4:
+                return ((qi5) obj).e.size();
+            case 5:
+                return ((wh9) obj).n.size();
+            case 6:
+                return ((jca) obj).w0.size();
             default:
-                if (drawable != this.T1 && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
+                return ((gdc) obj).c.size();
         }
     }
 
-    public u62(Activity activity, f6c f6cVar) {
-        super(activity);
-        this.U1 = f6cVar;
-        this.R1 = new gm(this);
-        jo joVar = new jo(false, true, true);
-        this.T1 = joVar;
-        joVar.n(0.2f, 160L, i83.h);
-        joVar.w(cm.M(15.33f));
-        joVar.setCallback(this);
-        joVar.b = 5;
+    @Override
+    public final int d() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Object[]) obj).length;
+            case 1:
+                return ((ym3) this.c).O.size();
+            case 2:
+                return ((ArrayList) obj).size();
+            case 3:
+                return ((ArrayList) obj).size();
+            case 4:
+                return ((ArrayList) obj).size();
+            case 5:
+                return ((ArrayList) obj).size();
+            case 6:
+                return ((ArrayList) obj).size();
+            default:
+                return ((ArrayList) obj).size();
+        }
     }
 
-    public u62(w62 w62Var, Context context) {
-        super(context);
-        this.U1 = w62Var;
-        this.S1 = 960;
-        this.R1 = new gm(this);
-        jo joVar = new jo(false, true, true);
-        this.T1 = joVar;
-        joVar.n(0.2f, 160L, i83.h);
-        joVar.w(cm.M(15.33f));
-        joVar.b = 5;
-        joVar.setCallback(this);
-    }
-
-    public u62(uo6 uo6Var, Activity activity) {
-        super(activity);
-        this.U1 = uo6Var;
-        this.R1 = new gm(this);
-        jo joVar = new jo(false, true, true);
-        this.T1 = joVar;
-        joVar.n(0.2f, 160L, i83.h);
-        joVar.w(cm.M(15.33f));
-        joVar.setCallback(this);
-        joVar.b = 5;
+    public u62(Object obj, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = arrayList;
     }
 }

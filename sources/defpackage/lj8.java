@@ -1,167 +1,274 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class lj8 {
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    private Path i;
-    public Paint j;
-    public Drawable k;
-    public final v61 l;
-    public boolean m;
-    public final hn n;
-    public int o;
-    public final mj8 r;
-    public final Paint a = new Paint(1);
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint(1);
-    private final Path d = new Path();
-    private final Path e = new Path();
-    public final RectF p = new RectF();
-    public final RectF q = new RectF();
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class lj8 extends kn8 {
+    public final rj8 a;
 
-    public lj8(mj8 mj8Var) {
-        this.r = mj8Var;
-        this.l = new v61(mj8Var);
-        this.n = new hn(mj8Var, 0L, 320L, i83.h);
+    public lj8(rj8 rj8Var) {
+        this.a = rj8Var;
     }
 
-    public final void a(Canvas canvas) {
-        mj8 mj8Var = this.r;
-        Paint paint = mj8Var.b;
-        canvas.save();
-        float a = this.l.a(0.05f);
-        RectF rectF = this.p;
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        canvas.save();
-        this.d.rewind();
-        this.d.addCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.d);
-        canvas.drawPaint(this.a);
-        if (this.f) {
-            this.e.rewind();
-            this.e.moveTo(rectF.right, rectF.top);
-            this.e.lineTo(rectF.right, rectF.bottom);
-            this.e.lineTo(rectF.left, rectF.bottom);
-            this.e.close();
-            canvas.drawPath(this.e, this.b);
-        }
-        canvas.restore();
-        if (this.g) {
-            canvas.save();
-            RectF rectF2 = cm.P;
-            float width = (rectF.width() * 0.315f) / 2.0f;
-            rectF2.set(rectF.centerX() - width, rectF.centerY() - width, rectF.centerX() + width, rectF.centerY() + width);
-            canvas.rotate(45.0f, rectF.centerX(), rectF.centerY());
-            canvas.drawRoundRect(rectF2, cm.M(2.33f), cm.M(2.33f), this.c);
-            canvas.restore();
-        }
-        float d = this.n.d(this.m);
-        if (d > 0.0f) {
-            paint.setStrokeWidth(cm.O(2.0f));
-            paint.setColor(j6c.u0(j6c.X5, mj8Var.a));
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (cm.U1(0.5f, -2.0f, d) * paint.getStrokeWidth()) + Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), paint);
-        }
-        if (this.h) {
-            if (mj8Var.e) {
-                if (this.k == null) {
-                    Drawable drawable = mj8Var.getContext().getResources().getDrawable(2131232257);
-                    this.k = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                }
-                this.k.setBounds((int) cyb.x(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) cyb.x(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()), (int) y40.B(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) y40.B(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()));
-                this.k.draw(canvas);
-            } else {
-                if (this.i == null) {
-                    this.i = new Path();
-                }
-                if (this.j == null) {
-                    Paint paint2 = new Paint(1);
-                    this.j = paint2;
-                    paint2.setColor(-1);
-                    this.j.setStyle(Paint.Style.STROKE);
-                    this.j.setStrokeCap(Paint.Cap.ROUND);
-                }
-                this.j.setStrokeWidth(cm.M(2.0f));
-                this.i.rewind();
-                float X1 = cm.X1(d, cm.M(5.0f), cm.M(4.0f));
-                this.i.moveTo(rectF.centerX() - X1, rectF.centerY() - X1);
-                this.i.lineTo(rectF.centerX() + X1, rectF.centerY() + X1);
-                this.i.moveTo(rectF.centerX() + X1, rectF.centerY() - X1);
-                this.i.lineTo(rectF.centerX() - X1, rectF.centerY() + X1);
-                canvas.drawPath(this.i, this.j);
-            }
-        }
-        canvas.restore();
-    }
-
-    public final void b(uo7 uo7Var) {
-        boolean a;
-        int e;
-        int[] iArr;
+    @Override
+    public final int D(int i, fsc fscVar) {
+        int b0;
         boolean z;
-        mj8 mj8Var = this.r;
-        f6c f6cVar = mj8Var.a;
-        if (uo7Var == null) {
-            return;
-        }
-        int[] iArr2 = uo7Var.g;
-        int[] iArr3 = uo7Var.h;
-        if (f6cVar == null) {
-            a = j6c.I.o();
-        } else {
-            a = f6cVar.a();
-        }
-        byte b = mj8Var.c;
-        Paint paint = this.b;
-        Paint paint2 = this.a;
-        boolean z2 = true;
-        if (b == 1) {
-            if (a && uo7Var.g() != uo7Var.f() && uo7Var.i() == uo7Var.f()) {
-                paint2.setColor(uo7Var.e(1, f6cVar));
-                paint.setColor(uo7Var.e(0, f6cVar));
-            } else {
-                paint2.setColor(uo7Var.e(0, f6cVar));
-                paint.setColor(uo7Var.e(1, f6cVar));
+        rj8 rj8Var = this.a;
+        ArrayList arrayList = rj8Var.f;
+        ArrayList arrayList2 = rj8Var.c;
+        mv6 mv6Var = rj8Var.K;
+        int i2 = -1;
+        int i3 = 1;
+        if (mv6Var != null) {
+            if (i >= 0 && i < mv6Var.e.size()) {
+                xv6 xv6Var = (xv6) mv6Var.e.get(i);
+                b0 = rj8Var.b0(-1, xv6Var);
+                if (b0 == -1) {
+                    xv6Var.s = fscVar;
+                    b0 = arrayList2.indexOf(Integer.valueOf(xv6Var.C));
+                    z = true;
+                } else {
+                    xv6Var.s = null;
+                    z = false;
+                }
             }
-            this.c.setColor(uo7Var.e(2, f6cVar));
-            int h = uo7Var.h(a);
-            if (a) {
-                iArr = iArr3;
-            } else {
-                iArr = iArr2;
-            }
-            if (h != iArr[0]) {
+            return -1;
+        }
+        if (i >= 0 && i < arrayList.size()) {
+            bw6 bw6Var = (bw6) arrayList.get(i);
+            b0 = rj8Var.b0(-1, bw6Var);
+            if (b0 == -1) {
+                bw6Var.s = fscVar;
+                b0 = arrayList2.indexOf(bw6Var.B);
                 z = true;
             } else {
+                bw6Var.s = null;
                 z = false;
             }
-            this.f = z;
-            int j = uo7Var.j(a);
-            if (a) {
-                iArr2 = iArr3;
-            }
-            if (j == iArr2[0]) {
-                z2 = false;
-            }
-            this.g = z2;
-            return;
         }
-        paint2.setColor(uo7Var.e(0, f6cVar));
-        if (uo7Var.o(a)) {
-            e = uo7Var.e(1, f6cVar);
+        return -1;
+        int childCount = rj8Var.L.getChildCount();
+        int i4 = 0;
+        while (true) {
+            if (i4 >= childCount) {
+                break;
+            }
+            View childAt = rj8Var.L.getChildAt(i4);
+            if (((Integer) childAt.getTag()).intValue() == i) {
+                li8 li8Var = (li8) childAt;
+                if (rj8Var.e) {
+                    i2 = b0;
+                }
+                li8Var.e(i2, z, false);
+            } else {
+                i4++;
+            }
+        }
+        if (!z) {
+            i3 = 2;
+        }
+        rj8Var.n0(i3);
+        rj8Var.t0.h();
+        return b0;
+    }
+
+    @Override
+    public final void F() {
+        rj8 rj8Var = this.a;
+        int childCount = rj8Var.L.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = rj8Var.L.getChildAt(i);
+            if (childAt instanceof li8) {
+                ((li8) childAt).k(true);
+            }
+        }
+    }
+
+    @Override
+    public final int G() {
+        return this.a.b.size();
+    }
+
+    @Override
+    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
+        rj8 rj8Var = this.a;
+        ArrayList arrayList = rj8Var.f;
+        mv6 mv6Var = rj8Var.K;
+        if (rj8Var.b.isEmpty()) {
+            if (mv6Var != null) {
+                if (i >= 0 && i < mv6Var.e.size()) {
+                    xv6 xv6Var = (xv6) mv6Var.e.get(i);
+                    xv6Var.s = fscVar;
+                    rj8Var.b0(-1, xv6Var);
+                } else {
+                    return;
+                }
+            } else if (i >= 0 && i < arrayList.size()) {
+                bw6 bw6Var = (bw6) arrayList.get(i);
+                bw6Var.s = fscVar;
+                rj8Var.b0(-1, bw6Var);
+            } else {
+                return;
+            }
+        }
+        rj8Var.j0(i2, z);
+    }
+
+    @Override
+    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        rj8 rj8Var = this.a;
+        li8 d0 = rj8Var.d0(i);
+        if (d0 != null) {
+            mf0 imageView = d0.getImageView();
+            int[] iArr = new int[2];
+            imageView.getLocationInWindow(iArr);
+            rn8 rn8Var = new rn8();
+            rn8Var.b = iArr[0];
+            rn8Var.c = iArr[1];
+            rn8Var.d = rj8Var.L;
+            ImageReceiver imageReceiver = imageView.getImageReceiver();
+            rn8Var.a = imageReceiver;
+            rn8Var.e = imageReceiver.o();
+            rn8Var.k = d0.getScale();
+            d0.k(false);
+            return rn8Var;
+        }
+        return null;
+    }
+
+    @Override
+    public final int R(Object obj) {
+        Object obj2;
+        rj8 rj8Var = this.a;
+        ArrayList arrayList = rj8Var.c;
+        HashMap hashMap = rj8Var.b;
+        if (obj instanceof xv6) {
+            obj2 = Integer.valueOf(((xv6) obj).C);
+        } else if (obj instanceof bw6) {
+            obj2 = ((bw6) obj).B;
         } else {
-            e = uo7Var.e(0, f6cVar);
+            obj2 = null;
         }
-        paint.setColor(e);
-        this.f = uo7Var.o(a);
-        this.g = false;
+        if (obj2 != null && hashMap.containsKey(obj2)) {
+            hashMap.remove(obj2);
+            int indexOf = arrayList.indexOf(obj2);
+            if (indexOf >= 0) {
+                arrayList.remove(indexOf);
+            }
+            if (rj8Var.e) {
+                rj8Var.m0();
+            }
+            return indexOf;
+        }
+        return -1;
+    }
+
+    @Override
+    public final void X(int i) {
+        rj8 rj8Var = this.a;
+        mv6 mv6Var = rj8Var.K;
+        li8 d0 = rj8Var.d0(i);
+        if (d0 != null) {
+            if (mv6Var != null) {
+                mf0 imageView = d0.getImageView();
+                imageView.r();
+                xv6 xv6Var = (xv6) mv6Var.e.get(i);
+                String str = xv6Var.c;
+                int i2 = xv6Var.C;
+                if (str != null) {
+                    imageView.p(str, null, p0c.L4);
+                    return;
+                } else if (xv6Var.I != null) {
+                    imageView.s(xv6Var.J, xv6Var.K, true);
+                    if (xv6Var.b && !xv6Var.d()) {
+                        StringBuilder m = nu9.m(i2, "vthumb://", ":");
+                        m.append(xv6Var.I);
+                        imageView.p(m.toString(), null, p0c.L4);
+                        return;
+                    }
+                    StringBuilder m2 = nu9.m(i2, "thumb://", ":");
+                    m2.append(xv6Var.I);
+                    imageView.p(m2.toString(), null, p0c.L4);
+                    return;
+                } else {
+                    imageView.setImageDrawable(p0c.L4);
+                    return;
+                }
+            }
+            d0.i((bw6) rj8Var.f.get(i));
+        }
+    }
+
+    @Override
+    public final void b0(int i) {
+        rj8 rj8Var = this.a;
+        int childCount = rj8Var.L.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = rj8Var.L.getChildAt(i2);
+            if (childAt.getTag() != null) {
+                li8 li8Var = (li8) childAt;
+                int intValue = ((Integer) childAt.getTag()).intValue();
+                mv6 mv6Var = rj8Var.K;
+                if (mv6Var == null ? !(intValue < 0 || intValue >= rj8Var.f.size()) : !(intValue < 0 || intValue >= mv6Var.e.size())) {
+                    if (intValue == i) {
+                        li8Var.k(true);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final ArrayList d() {
+        return this.a.c;
+    }
+
+    @Override
+    public final iu5 k(int i) {
+        li8 d0 = this.a.d0(i);
+        if (d0 != null) {
+            return d0.getImageView().getImageReceiver().o();
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean t() {
+        rj8 rj8Var = this.a;
+        rj8Var.t0.q(0, true, true);
+        rj8Var.finishFragment();
+        return true;
+    }
+
+    @Override
+    public final HashMap u() {
+        return this.a.b;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        rj8 rj8Var = this.a;
+        ArrayList arrayList = rj8Var.f;
+        HashMap hashMap = rj8Var.b;
+        mv6 mv6Var = rj8Var.K;
+        if (mv6Var != null) {
+            if (i >= 0 && i < mv6Var.e.size() && hashMap.containsKey(Integer.valueOf(((xv6) mv6Var.e.get(i)).C))) {
+                return true;
+            }
+            return false;
+        } else if (i >= 0 && i < arrayList.size() && hashMap.containsKey(((bw6) arrayList.get(i)).B)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    @Override
+    public final boolean y() {
+        return this.a.F;
     }
 }

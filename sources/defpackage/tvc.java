@@ -1,4 +1,7 @@
 package defpackage;
-public interface tvc {
-    void a(Object obj, Object obj2, Object obj3);
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface tvc {
 }

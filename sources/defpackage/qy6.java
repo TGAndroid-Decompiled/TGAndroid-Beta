@@ -1,36 +1,30 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
-public final class qy6 implements Runnable {
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class qy6 implements cqc {
     public final byte a;
-    public final uy6 b;
+    public final uz6 b;
+    public final TLRPC.StickerSet c;
 
-    public qy6(uy6 uy6Var, byte b) {
+    public qy6(uz6 uz6Var, TLRPC.StickerSet stickerSet, byte b) {
         this.a = b;
-        this.b = uy6Var;
+        this.b = uz6Var;
+        this.c = stickerSet;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        uy6 uy6Var = this.b;
+        TLRPC.StickerSet stickerSet = this.c;
+        uz6 uz6Var = this.b;
+        ArrayList arrayList = (ArrayList) obj;
         switch (b) {
             case 0:
-                uy6Var.i0();
+                uz6Var.i1(stickerSet.id, false);
                 return;
             default:
-                Activity parentActivity = uy6Var.getParentActivity();
-                Activity parentActivity2 = uy6Var.getParentActivity();
-                ju3 ju3Var = gua.m;
-                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
-                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
-                if (z) {
-                    edit.clear();
-                } else {
-                    edit.putBoolean("learning", true);
-                }
-                edit.apply();
+                uz6Var.j1(stickerSet.id, false);
                 return;
         }
     }

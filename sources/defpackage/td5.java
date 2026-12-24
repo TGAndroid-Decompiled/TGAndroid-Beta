@@ -1,882 +1,189 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.util.Iterator;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_toncenter;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class td5 {
-    public static final long[] o = {500, 1000, 3000, 5000, 10000};
-    public final int a;
-    public final String b;
-    public final String c;
-    public final oc5 d;
-    public final oc5 e;
-    public boolean f;
-    public int g;
-    public int h;
-    public int j;
-    public int i = -1;
-    public int k = -1;
-    public final rd5 l = new Runnable(this) {
-        public final td5 b;
+import org.telegram.tlgen.TLMethod_phone_startScheduledGroupCall;
+import org.telegram.tlgen.TLMethod_phone_toggleGroupCallStartSubscription;
+import org.telegram.ui.LaunchActivity;
+public final class td5 implements View.OnClickListener {
+    public final gx3 a = new gx3(this, (byte) 13);
+    public final jg5 b;
 
-        {
-            this.b = this;
-        }
-
-        @Override
-        public final void run() {
-            byte b = r2;
-            final td5 td5Var = this.b;
-            switch (b) {
-                case 0:
-                    int i = td5Var.a;
-                    if (td5Var.f) {
-                        StringBuilder m = le9.m(i, "[gram-wallet-polling] account=", " msg_hash=");
-                        m.append(td5Var.b);
-                        m.append(" no answer in 45000 ms");
-                        pj4.b(m.toString());
-                        td5Var.g++;
-                        if (td5Var.i >= 0) {
-                            ConnectionsManager.getInstance(i).cancelRequest(td5Var.i, true);
-                            td5Var.i = -1;
-                        }
-                        td5Var.b();
-                        return;
-                    }
-                    return;
-                case 1:
-                    int i2 = td5Var.a;
-                    if (td5Var.f && td5Var.k < 0) {
-                        final int i3 = td5Var.j + 1;
-                        td5Var.j = i3;
-                        TL_toncenter.performApiRequest performapirequest = new TL_toncenter.performApiRequest();
-                        performapirequest.endpoint = "/api/v3/traces";
-                        performapirequest.query = "msg_hash=" + Uri.encode(td5Var.b) + "&include_actions=false";
-                        td5Var.k = ConnectionsManager.getInstance(i2).sendRequestTyped(performapirequest, new tc((byte) 0), new rvc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                Integer valueOf;
-                                byte b2 = r3;
-                                Object obj3 = "none";
-                                boolean z = false;
-                                int i4 = i3;
-                                td5 td5Var2 = td5Var;
-                                switch (b2) {
-                                    case 0:
-                                        TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                        if (td5Var2.f && td5Var2.g == i4) {
-                                            td5Var2.i = -1;
-                                            cm.r(td5Var2.l);
-                                            StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                            sb.append(td5Var2.a);
-                                            sb.append(" msg_hash=");
-                                            sb.append(td5Var2.b);
-                                            sb.append(" transactions=");
-                                            if (wallettransactions == null) {
-                                                valueOf = "none";
-                                            } else {
-                                                valueOf = Integer.valueOf(wallettransactions.transactions.size());
-                                            }
-                                            sb.append(valueOf);
-                                            sb.append(" errorCode=");
-                                            if (tL_error != null) {
-                                                obj3 = Integer.valueOf(tL_error.code);
-                                            }
-                                            sb.append(obj3);
-                                            pj4.b(sb.toString());
-                                            if (tL_error == null && wallettransactions != null) {
-                                                oc5 oc5Var = td5Var2.d;
-                                                c cVar = oc5Var.a;
-                                                TL_wallet.walletTransaction wallettransaction = oc5Var.b;
-                                                int i5 = cVar.a;
-                                                c.o(wallettransactions.transactions);
-                                                Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                if (it.hasNext()) {
-                                                    ep7.s1(i5).k4(wallettransactions.users, false);
-                                                    ep7.s1(i5).d4(wallettransactions.chats, false);
-                                                    cVar.c(wallettransaction, it.next());
-                                                    cVar.M();
-                                                    td5Var2.c();
-                                                    return;
-                                                }
-                                            }
-                                            if (td5Var2.f && td5Var2.g == i4) {
-                                                td5Var2.b();
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                        TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                        String str = td5Var2.b;
-                                        if (td5Var2.f && td5Var2.j == i4) {
-                                            td5Var2.k = -1;
-                                            if (apiresponse != null && apiresponse.response != null) {
-                                                try {
-                                                    z = td5Var2.a(new JSONObject(apiresponse.response.data));
-                                                } catch (Exception e) {
-                                                    pj4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str, e);
-                                                }
-                                            } else {
-                                                StringBuilder p = wz8.p("[gram-wallet-polling] chain: msg_hash=", str, " errorCode=");
-                                                if (tL_error2 != null) {
-                                                    obj3 = Integer.valueOf(tL_error2.code);
-                                                }
-                                                p.append(obj3);
-                                                pj4.b(p.toString());
-                                            }
-                                            if (z) {
-                                                td5Var2.c();
-                                                return;
-                                            }
-                                            rd5 rd5Var = td5Var2.m;
-                                            if (td5Var2.f) {
-                                                cm.r(rd5Var);
-                                                cm.g3(rd5Var, 10000L);
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        }, ep7.s1(i2).x3, 0);
-                        return;
-                    }
-                    return;
-                default:
-                    if (td5Var.f) {
-                        final int i4 = td5Var.g + 1;
-                        td5Var.g = i4;
-                        TL_wallet.getTransactionsByMsgHash gettransactionsbymsghash = new TL_wallet.getTransactionsByMsgHash();
-                        gettransactionsbymsghash.msg_hash.add(td5Var.b);
-                        cm.g3(td5Var.l, 45000L);
-                        td5Var.i = ConnectionsManager.getInstance(td5Var.a).sendRequestTyped(gettransactionsbymsghash, new tc((byte) 0), new rvc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                Integer valueOf;
-                                byte b2 = r3;
-                                Object obj3 = "none";
-                                boolean z = false;
-                                int i42 = i4;
-                                td5 td5Var2 = td5Var;
-                                switch (b2) {
-                                    case 0:
-                                        TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                        if (td5Var2.f && td5Var2.g == i42) {
-                                            td5Var2.i = -1;
-                                            cm.r(td5Var2.l);
-                                            StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                            sb.append(td5Var2.a);
-                                            sb.append(" msg_hash=");
-                                            sb.append(td5Var2.b);
-                                            sb.append(" transactions=");
-                                            if (wallettransactions == null) {
-                                                valueOf = "none";
-                                            } else {
-                                                valueOf = Integer.valueOf(wallettransactions.transactions.size());
-                                            }
-                                            sb.append(valueOf);
-                                            sb.append(" errorCode=");
-                                            if (tL_error != null) {
-                                                obj3 = Integer.valueOf(tL_error.code);
-                                            }
-                                            sb.append(obj3);
-                                            pj4.b(sb.toString());
-                                            if (tL_error == null && wallettransactions != null) {
-                                                oc5 oc5Var = td5Var2.d;
-                                                c cVar = oc5Var.a;
-                                                TL_wallet.walletTransaction wallettransaction = oc5Var.b;
-                                                int i5 = cVar.a;
-                                                c.o(wallettransactions.transactions);
-                                                Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                if (it.hasNext()) {
-                                                    ep7.s1(i5).k4(wallettransactions.users, false);
-                                                    ep7.s1(i5).d4(wallettransactions.chats, false);
-                                                    cVar.c(wallettransaction, it.next());
-                                                    cVar.M();
-                                                    td5Var2.c();
-                                                    return;
-                                                }
-                                            }
-                                            if (td5Var2.f && td5Var2.g == i42) {
-                                                td5Var2.b();
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                        TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                        String str = td5Var2.b;
-                                        if (td5Var2.f && td5Var2.j == i42) {
-                                            td5Var2.k = -1;
-                                            if (apiresponse != null && apiresponse.response != null) {
-                                                try {
-                                                    z = td5Var2.a(new JSONObject(apiresponse.response.data));
-                                                } catch (Exception e) {
-                                                    pj4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str, e);
-                                                }
-                                            } else {
-                                                StringBuilder p = wz8.p("[gram-wallet-polling] chain: msg_hash=", str, " errorCode=");
-                                                if (tL_error2 != null) {
-                                                    obj3 = Integer.valueOf(tL_error2.code);
-                                                }
-                                                p.append(obj3);
-                                                pj4.b(p.toString());
-                                            }
-                                            if (z) {
-                                                td5Var2.c();
-                                                return;
-                                            }
-                                            rd5 rd5Var = td5Var2.m;
-                                            if (td5Var2.f) {
-                                                cm.r(rd5Var);
-                                                cm.g3(rd5Var, 10000L);
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                    return;
-            }
-        }
-    };
-    public final rd5 m = new Runnable(this) {
-        public final td5 b;
-
-        {
-            this.b = this;
-        }
-
-        @Override
-        public final void run() {
-            byte b = r2;
-            final td5 td5Var = this.b;
-            switch (b) {
-                case 0:
-                    int i = td5Var.a;
-                    if (td5Var.f) {
-                        StringBuilder m = le9.m(i, "[gram-wallet-polling] account=", " msg_hash=");
-                        m.append(td5Var.b);
-                        m.append(" no answer in 45000 ms");
-                        pj4.b(m.toString());
-                        td5Var.g++;
-                        if (td5Var.i >= 0) {
-                            ConnectionsManager.getInstance(i).cancelRequest(td5Var.i, true);
-                            td5Var.i = -1;
-                        }
-                        td5Var.b();
-                        return;
-                    }
-                    return;
-                case 1:
-                    int i2 = td5Var.a;
-                    if (td5Var.f && td5Var.k < 0) {
-                        final int i3 = td5Var.j + 1;
-                        td5Var.j = i3;
-                        TL_toncenter.performApiRequest performapirequest = new TL_toncenter.performApiRequest();
-                        performapirequest.endpoint = "/api/v3/traces";
-                        performapirequest.query = "msg_hash=" + Uri.encode(td5Var.b) + "&include_actions=false";
-                        td5Var.k = ConnectionsManager.getInstance(i2).sendRequestTyped(performapirequest, new tc((byte) 0), new rvc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                Integer valueOf;
-                                byte b2 = r3;
-                                Object obj3 = "none";
-                                boolean z = false;
-                                int i42 = i3;
-                                td5 td5Var2 = td5Var;
-                                switch (b2) {
-                                    case 0:
-                                        TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                        if (td5Var2.f && td5Var2.g == i42) {
-                                            td5Var2.i = -1;
-                                            cm.r(td5Var2.l);
-                                            StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                            sb.append(td5Var2.a);
-                                            sb.append(" msg_hash=");
-                                            sb.append(td5Var2.b);
-                                            sb.append(" transactions=");
-                                            if (wallettransactions == null) {
-                                                valueOf = "none";
-                                            } else {
-                                                valueOf = Integer.valueOf(wallettransactions.transactions.size());
-                                            }
-                                            sb.append(valueOf);
-                                            sb.append(" errorCode=");
-                                            if (tL_error != null) {
-                                                obj3 = Integer.valueOf(tL_error.code);
-                                            }
-                                            sb.append(obj3);
-                                            pj4.b(sb.toString());
-                                            if (tL_error == null && wallettransactions != null) {
-                                                oc5 oc5Var = td5Var2.d;
-                                                c cVar = oc5Var.a;
-                                                TL_wallet.walletTransaction wallettransaction = oc5Var.b;
-                                                int i5 = cVar.a;
-                                                c.o(wallettransactions.transactions);
-                                                Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                if (it.hasNext()) {
-                                                    ep7.s1(i5).k4(wallettransactions.users, false);
-                                                    ep7.s1(i5).d4(wallettransactions.chats, false);
-                                                    cVar.c(wallettransaction, it.next());
-                                                    cVar.M();
-                                                    td5Var2.c();
-                                                    return;
-                                                }
-                                            }
-                                            if (td5Var2.f && td5Var2.g == i42) {
-                                                td5Var2.b();
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                        TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                        String str = td5Var2.b;
-                                        if (td5Var2.f && td5Var2.j == i42) {
-                                            td5Var2.k = -1;
-                                            if (apiresponse != null && apiresponse.response != null) {
-                                                try {
-                                                    z = td5Var2.a(new JSONObject(apiresponse.response.data));
-                                                } catch (Exception e) {
-                                                    pj4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str, e);
-                                                }
-                                            } else {
-                                                StringBuilder p = wz8.p("[gram-wallet-polling] chain: msg_hash=", str, " errorCode=");
-                                                if (tL_error2 != null) {
-                                                    obj3 = Integer.valueOf(tL_error2.code);
-                                                }
-                                                p.append(obj3);
-                                                pj4.b(p.toString());
-                                            }
-                                            if (z) {
-                                                td5Var2.c();
-                                                return;
-                                            }
-                                            rd5 rd5Var = td5Var2.m;
-                                            if (td5Var2.f) {
-                                                cm.r(rd5Var);
-                                                cm.g3(rd5Var, 10000L);
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        }, ep7.s1(i2).x3, 0);
-                        return;
-                    }
-                    return;
-                default:
-                    if (td5Var.f) {
-                        final int i4 = td5Var.g + 1;
-                        td5Var.g = i4;
-                        TL_wallet.getTransactionsByMsgHash gettransactionsbymsghash = new TL_wallet.getTransactionsByMsgHash();
-                        gettransactionsbymsghash.msg_hash.add(td5Var.b);
-                        cm.g3(td5Var.l, 45000L);
-                        td5Var.i = ConnectionsManager.getInstance(td5Var.a).sendRequestTyped(gettransactionsbymsghash, new tc((byte) 0), new rvc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                Integer valueOf;
-                                byte b2 = r3;
-                                Object obj3 = "none";
-                                boolean z = false;
-                                int i42 = i4;
-                                td5 td5Var2 = td5Var;
-                                switch (b2) {
-                                    case 0:
-                                        TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                        if (td5Var2.f && td5Var2.g == i42) {
-                                            td5Var2.i = -1;
-                                            cm.r(td5Var2.l);
-                                            StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                            sb.append(td5Var2.a);
-                                            sb.append(" msg_hash=");
-                                            sb.append(td5Var2.b);
-                                            sb.append(" transactions=");
-                                            if (wallettransactions == null) {
-                                                valueOf = "none";
-                                            } else {
-                                                valueOf = Integer.valueOf(wallettransactions.transactions.size());
-                                            }
-                                            sb.append(valueOf);
-                                            sb.append(" errorCode=");
-                                            if (tL_error != null) {
-                                                obj3 = Integer.valueOf(tL_error.code);
-                                            }
-                                            sb.append(obj3);
-                                            pj4.b(sb.toString());
-                                            if (tL_error == null && wallettransactions != null) {
-                                                oc5 oc5Var = td5Var2.d;
-                                                c cVar = oc5Var.a;
-                                                TL_wallet.walletTransaction wallettransaction = oc5Var.b;
-                                                int i5 = cVar.a;
-                                                c.o(wallettransactions.transactions);
-                                                Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                if (it.hasNext()) {
-                                                    ep7.s1(i5).k4(wallettransactions.users, false);
-                                                    ep7.s1(i5).d4(wallettransactions.chats, false);
-                                                    cVar.c(wallettransaction, it.next());
-                                                    cVar.M();
-                                                    td5Var2.c();
-                                                    return;
-                                                }
-                                            }
-                                            if (td5Var2.f && td5Var2.g == i42) {
-                                                td5Var2.b();
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                        TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                        String str = td5Var2.b;
-                                        if (td5Var2.f && td5Var2.j == i42) {
-                                            td5Var2.k = -1;
-                                            if (apiresponse != null && apiresponse.response != null) {
-                                                try {
-                                                    z = td5Var2.a(new JSONObject(apiresponse.response.data));
-                                                } catch (Exception e) {
-                                                    pj4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str, e);
-                                                }
-                                            } else {
-                                                StringBuilder p = wz8.p("[gram-wallet-polling] chain: msg_hash=", str, " errorCode=");
-                                                if (tL_error2 != null) {
-                                                    obj3 = Integer.valueOf(tL_error2.code);
-                                                }
-                                                p.append(obj3);
-                                                pj4.b(p.toString());
-                                            }
-                                            if (z) {
-                                                td5Var2.c();
-                                                return;
-                                            }
-                                            rd5 rd5Var = td5Var2.m;
-                                            if (td5Var2.f) {
-                                                cm.r(rd5Var);
-                                                cm.g3(rd5Var, 10000L);
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                    return;
-            }
-        }
-    };
-    public final rd5 n = new Runnable(this) {
-        public final td5 b;
-
-        {
-            this.b = this;
-        }
-
-        @Override
-        public final void run() {
-            byte b = r2;
-            final td5 td5Var = this.b;
-            switch (b) {
-                case 0:
-                    int i = td5Var.a;
-                    if (td5Var.f) {
-                        StringBuilder m = le9.m(i, "[gram-wallet-polling] account=", " msg_hash=");
-                        m.append(td5Var.b);
-                        m.append(" no answer in 45000 ms");
-                        pj4.b(m.toString());
-                        td5Var.g++;
-                        if (td5Var.i >= 0) {
-                            ConnectionsManager.getInstance(i).cancelRequest(td5Var.i, true);
-                            td5Var.i = -1;
-                        }
-                        td5Var.b();
-                        return;
-                    }
-                    return;
-                case 1:
-                    int i2 = td5Var.a;
-                    if (td5Var.f && td5Var.k < 0) {
-                        final int i3 = td5Var.j + 1;
-                        td5Var.j = i3;
-                        TL_toncenter.performApiRequest performapirequest = new TL_toncenter.performApiRequest();
-                        performapirequest.endpoint = "/api/v3/traces";
-                        performapirequest.query = "msg_hash=" + Uri.encode(td5Var.b) + "&include_actions=false";
-                        td5Var.k = ConnectionsManager.getInstance(i2).sendRequestTyped(performapirequest, new tc((byte) 0), new rvc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                Integer valueOf;
-                                byte b2 = r3;
-                                Object obj3 = "none";
-                                boolean z = false;
-                                int i42 = i3;
-                                td5 td5Var2 = td5Var;
-                                switch (b2) {
-                                    case 0:
-                                        TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                        if (td5Var2.f && td5Var2.g == i42) {
-                                            td5Var2.i = -1;
-                                            cm.r(td5Var2.l);
-                                            StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                            sb.append(td5Var2.a);
-                                            sb.append(" msg_hash=");
-                                            sb.append(td5Var2.b);
-                                            sb.append(" transactions=");
-                                            if (wallettransactions == null) {
-                                                valueOf = "none";
-                                            } else {
-                                                valueOf = Integer.valueOf(wallettransactions.transactions.size());
-                                            }
-                                            sb.append(valueOf);
-                                            sb.append(" errorCode=");
-                                            if (tL_error != null) {
-                                                obj3 = Integer.valueOf(tL_error.code);
-                                            }
-                                            sb.append(obj3);
-                                            pj4.b(sb.toString());
-                                            if (tL_error == null && wallettransactions != null) {
-                                                oc5 oc5Var = td5Var2.d;
-                                                c cVar = oc5Var.a;
-                                                TL_wallet.walletTransaction wallettransaction = oc5Var.b;
-                                                int i5 = cVar.a;
-                                                c.o(wallettransactions.transactions);
-                                                Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                if (it.hasNext()) {
-                                                    ep7.s1(i5).k4(wallettransactions.users, false);
-                                                    ep7.s1(i5).d4(wallettransactions.chats, false);
-                                                    cVar.c(wallettransaction, it.next());
-                                                    cVar.M();
-                                                    td5Var2.c();
-                                                    return;
-                                                }
-                                            }
-                                            if (td5Var2.f && td5Var2.g == i42) {
-                                                td5Var2.b();
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                        TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                        String str = td5Var2.b;
-                                        if (td5Var2.f && td5Var2.j == i42) {
-                                            td5Var2.k = -1;
-                                            if (apiresponse != null && apiresponse.response != null) {
-                                                try {
-                                                    z = td5Var2.a(new JSONObject(apiresponse.response.data));
-                                                } catch (Exception e) {
-                                                    pj4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str, e);
-                                                }
-                                            } else {
-                                                StringBuilder p = wz8.p("[gram-wallet-polling] chain: msg_hash=", str, " errorCode=");
-                                                if (tL_error2 != null) {
-                                                    obj3 = Integer.valueOf(tL_error2.code);
-                                                }
-                                                p.append(obj3);
-                                                pj4.b(p.toString());
-                                            }
-                                            if (z) {
-                                                td5Var2.c();
-                                                return;
-                                            }
-                                            rd5 rd5Var = td5Var2.m;
-                                            if (td5Var2.f) {
-                                                cm.r(rd5Var);
-                                                cm.g3(rd5Var, 10000L);
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        }, ep7.s1(i2).x3, 0);
-                        return;
-                    }
-                    return;
-                default:
-                    if (td5Var.f) {
-                        final int i4 = td5Var.g + 1;
-                        td5Var.g = i4;
-                        TL_wallet.getTransactionsByMsgHash gettransactionsbymsghash = new TL_wallet.getTransactionsByMsgHash();
-                        gettransactionsbymsghash.msg_hash.add(td5Var.b);
-                        cm.g3(td5Var.l, 45000L);
-                        td5Var.i = ConnectionsManager.getInstance(td5Var.a).sendRequestTyped(gettransactionsbymsghash, new tc((byte) 0), new rvc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                Integer valueOf;
-                                byte b2 = r3;
-                                Object obj3 = "none";
-                                boolean z = false;
-                                int i42 = i4;
-                                td5 td5Var2 = td5Var;
-                                switch (b2) {
-                                    case 0:
-                                        TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
-                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                                        if (td5Var2.f && td5Var2.g == i42) {
-                                            td5Var2.i = -1;
-                                            cm.r(td5Var2.l);
-                                            StringBuilder sb = new StringBuilder("[gram-wallet-polling] account=");
-                                            sb.append(td5Var2.a);
-                                            sb.append(" msg_hash=");
-                                            sb.append(td5Var2.b);
-                                            sb.append(" transactions=");
-                                            if (wallettransactions == null) {
-                                                valueOf = "none";
-                                            } else {
-                                                valueOf = Integer.valueOf(wallettransactions.transactions.size());
-                                            }
-                                            sb.append(valueOf);
-                                            sb.append(" errorCode=");
-                                            if (tL_error != null) {
-                                                obj3 = Integer.valueOf(tL_error.code);
-                                            }
-                                            sb.append(obj3);
-                                            pj4.b(sb.toString());
-                                            if (tL_error == null && wallettransactions != null) {
-                                                oc5 oc5Var = td5Var2.d;
-                                                c cVar = oc5Var.a;
-                                                TL_wallet.walletTransaction wallettransaction = oc5Var.b;
-                                                int i5 = cVar.a;
-                                                c.o(wallettransactions.transactions);
-                                                Iterator<TL_wallet.walletTransaction> it = wallettransactions.transactions.iterator();
-                                                if (it.hasNext()) {
-                                                    ep7.s1(i5).k4(wallettransactions.users, false);
-                                                    ep7.s1(i5).d4(wallettransactions.chats, false);
-                                                    cVar.c(wallettransaction, it.next());
-                                                    cVar.M();
-                                                    td5Var2.c();
-                                                    return;
-                                                }
-                                            }
-                                            if (td5Var2.f && td5Var2.g == i42) {
-                                                td5Var2.b();
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
-                                        TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                                        String str = td5Var2.b;
-                                        if (td5Var2.f && td5Var2.j == i42) {
-                                            td5Var2.k = -1;
-                                            if (apiresponse != null && apiresponse.response != null) {
-                                                try {
-                                                    z = td5Var2.a(new JSONObject(apiresponse.response.data));
-                                                } catch (Exception e) {
-                                                    pj4.e("[gram-wallet-polling] chain: bad traces response for msg_hash=" + str, e);
-                                                }
-                                            } else {
-                                                StringBuilder p = wz8.p("[gram-wallet-polling] chain: msg_hash=", str, " errorCode=");
-                                                if (tL_error2 != null) {
-                                                    obj3 = Integer.valueOf(tL_error2.code);
-                                                }
-                                                p.append(obj3);
-                                                pj4.b(p.toString());
-                                            }
-                                            if (z) {
-                                                td5Var2.c();
-                                                return;
-                                            }
-                                            rd5 rd5Var = td5Var2.m;
-                                            if (td5Var2.f) {
-                                                cm.r(rd5Var);
-                                                cm.g3(rd5Var, 10000L);
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                    return;
-            }
-        }
-    };
-
-    public td5(int i, String str, String str2, oc5 oc5Var, oc5 oc5Var2) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = oc5Var;
-        this.e = oc5Var2;
+    public td5(jg5 jg5Var) {
+        this.b = jg5Var;
     }
 
-    public final boolean a(JSONObject jSONObject) {
-        JSONObject optJSONObject;
-        String optString;
-        boolean z;
-        JSONObject jSONObject2;
-        JSONObject optJSONObject2;
-        boolean z2;
-        String optString2;
-        kd5 kd5Var;
-        JSONArray optJSONArray = jSONObject.optJSONArray("traces");
-        JSONObject jSONObject3 = null;
-        if (optJSONArray == null) {
-            optJSONObject = null;
-        } else {
-            optJSONObject = optJSONArray.optJSONObject(0);
-        }
-        String str = this.b;
-        if (optJSONObject == null) {
-            pj4.b("[gram-wallet-polling] chain: msg_hash=" + str + " not on chain yet");
-            return false;
-        }
-        JSONObject optJSONObject3 = optJSONObject.optJSONObject("trace_info");
-        if (optJSONObject3 == null) {
-            optString = "";
-        } else {
-            optString = optJSONObject3.optString("trace_state");
-        }
-        if (!optJSONObject.optBoolean("is_incomplete", true) && "complete".equals(optString) && (optJSONObject3 == null || optJSONObject3.optInt("pending_messages", 0) == 0)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        JSONObject optJSONObject4 = optJSONObject.optJSONObject("transactions");
-        JSONArray optJSONArray2 = optJSONObject.optJSONArray("transactions_order");
-        if (optJSONObject4 != null && optJSONArray2 != null) {
-            jSONObject2 = null;
-            for (int i = 0; i < optJSONArray2.length() && jSONObject2 == null; i++) {
-                JSONObject optJSONObject5 = optJSONObject4.optJSONObject(optJSONArray2.optString(i));
-                if (optJSONObject5 != null && c.b(optJSONObject5.optString("account"), this.c)) {
-                    jSONObject2 = optJSONObject5;
+    @Override
+    public final void onClick(View view) {
+        byte b;
+        jn5 jn5Var;
+        int i;
+        TLObject M0;
+        jg5 jg5Var = this.b;
+        rd5 rd5Var = jg5Var.s1;
+        f0d f0dVar = jg5Var.r1;
+        k5 k5Var = jg5Var.j1;
+        cd9 cd9Var = jg5Var.A2;
+        if (jg5Var.P2 != null && (b = jg5Var.v3) != 3) {
+            int i2 = 0;
+            if (b == 5) {
+                if (!jg5Var.w3) {
+                    try {
+                        view.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    jg5Var.w3 = true;
+                    TLMethod_phone_startScheduledGroupCall tLMethod_phone_startScheduledGroupCall = new TLMethod_phone_startScheduledGroupCall();
+                    ze2 ze2Var = jg5Var.P2;
+                    tLMethod_phone_startScheduledGroupCall.call = ze2Var.h(ze2Var.a);
+                    ConnectionsManager.getInstance(k5Var.a).sendRequest(tLMethod_phone_startScheduledGroupCall, new RequestDelegate(this) {
+                        public final td5 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            byte b2 = r2;
+                            td5 td5Var = this.b;
+                            switch (b2) {
+                                case 0:
+                                    if (tLObject != null) {
+                                        pk7.u1(td5Var.b.j1.a).b4((TLRPC.Updates) tLObject, false);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    if (tLObject != null) {
+                                        pk7.u1(td5Var.b.j1.a).b4((TLRPC.Updates) tLObject, false);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    return;
                 }
+                return;
             }
-        } else {
-            jSONObject2 = null;
-        }
-        if (jSONObject2 == null) {
-            StringBuilder p = wz8.p("[gram-wallet-polling] chain: msg_hash=", str, " trace=");
-            p.append(optJSONObject.optString("trace_id"));
-            p.append(" state=");
-            p.append(optString);
-            le9.s(", no transaction of the wallet yet", p);
-            return false;
-        }
-        JSONObject optJSONObject6 = jSONObject2.optJSONObject("description");
-        if (optJSONObject6 == null) {
-            optJSONObject2 = null;
-        } else {
-            optJSONObject2 = optJSONObject6.optJSONObject("compute_ph");
-            jSONObject3 = optJSONObject6.optJSONObject("action");
-        }
-        if (optJSONObject6 != null && !optJSONObject6.optBoolean("aborted", false) && ((optJSONObject2 == null || optJSONObject2.optBoolean("success", true)) && (jSONObject3 == null || jSONObject3.optBoolean("success", true)))) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        JSONObject optJSONObject7 = jSONObject2.optJSONObject("in_msg");
-        String optString3 = jSONObject2.optString("hash");
-        String str2 = jSONObject2.optString("lt") + ":" + optString3;
-        StringBuilder p2 = wz8.p("[gram-wallet-polling] chain: expected msg_hash=", str, ", trace=");
-        p2.append(optJSONObject.optString("trace_id"));
-        p2.append(" (external ");
-        p2.append(optJSONObject.optString("external_hash"));
-        p2.append(") state=");
-        p2.append(optString);
-        p2.append(" complete=");
-        p2.append(z);
-        wz8.A(", wallet tx id=", str2, " in_msg=", p2);
-        if (optJSONObject7 == null) {
-            optString2 = "none";
-        } else {
-            optString2 = optJSONObject7.optString("hash");
-        }
-        p2.append(optString2);
-        p2.append(" success=");
-        p2.append(z2);
-        pj4.b(p2.toString());
-        if (!z || TextUtils.isEmpty(optString3)) {
-            return false;
-        }
-        oc5 oc5Var = this.e;
-        c cVar = oc5Var.a;
-        TL_wallet.walletTransaction wallettransaction = oc5Var.b;
-        if (!wallettransaction.pending) {
-            return true;
-        }
-        StringBuilder sb = new StringBuilder("send completed by the chain: msg_hash=");
-        ny6.v(sb, wallettransaction.messageHash, ", id=", str2, ", success=");
-        sb.append(z2);
-        c.S(sb.toString());
-        wallettransaction.id = str2;
-        cVar.g(wallettransaction, z2, optString3);
-        if (wallettransaction.nft != null && (kd5Var = cVar.o) != null) {
-            kd5Var.h(wallettransaction);
-            cVar.o.d();
-        }
-        cVar.M();
-        return true;
-    }
+            int i3 = 7;
+            if (b != 7 && b != 6) {
+                if (VoIPService.getSharedInstance() != null && (i = jg5Var.I3) != 1 && i != 2 && i != 6 && i != 5) {
+                    byte b2 = jg5Var.v3;
+                    if (b2 != 2 && b2 != 4) {
+                        try {
+                            if (b2 == 0) {
+                                LaunchActivity launchActivity = jg5Var.X1;
+                                if (launchActivity != null && launchActivity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
+                                    haf.c(2131624125, 2131742756, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new hn0((byte) 15));
+                                    return;
+                                }
+                                jg5Var.D1(1, true);
+                                VoIPService.getSharedInstance().setMicMute(false, false, true);
+                                f0dVar.performHapticFeedback(3, 2);
+                                return;
+                            }
+                            jg5Var.D1(0, true);
+                            VoIPService.getSharedInstance().setMicMute(true, false, true);
+                            f0dVar.performHapticFeedback(3, 2);
+                            return;
+                        } catch (Exception unused2) {
+                            return;
+                        }
+                    } else if (!jg5Var.c1() && !jg5Var.B2) {
+                        jg5Var.B2 = true;
+                        bm.D3(f0dVar.getTextView());
+                        try {
+                            view.performHapticFeedback(3, 2);
+                        } catch (Exception unused3) {
+                        }
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i4 = 120;
+                        if (nextInt >= 32) {
+                            i2 = 240;
+                            if (nextInt >= 64) {
+                                i4 = 420;
+                                if (nextInt >= 97) {
+                                    i2 = 540;
+                                    if (nextInt != 98) {
+                                        i4 = 720;
+                                    }
+                                }
+                            }
+                            int i5 = i2;
+                            i2 = i4;
+                            i4 = i5;
+                        }
+                        cd9Var.L(i4);
+                        cd9Var.O(i4 - 1, this.a);
+                        rd5Var.setAnimation(cd9Var);
+                        cd9Var.I(i2);
+                        rd5Var.d();
+                        if (jg5Var.v3 == 2) {
+                            long F1 = fc7.F1(((TLRPC.GroupCallParticipant) jg5Var.P2.d.f(fc7.F1(jg5Var.q2))).peer);
+                            if (qi3.D(F1)) {
+                                M0 = pk7.u1(k5Var.a).Z1(Long.valueOf(F1));
+                            } else {
+                                M0 = pk7.u1(k5Var.a).M0(Long.valueOf(-F1));
+                            }
+                            VoIPService.getSharedInstance().editCallMember(M0, null, null, null, Boolean.TRUE, null);
+                            jg5Var.D1(4, true);
+                            return;
+                        }
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            }
+            if (b == 6 && (jn5Var = jg5Var.c2) != null) {
+                jn5Var.a();
+            }
+            TLMethod_phone_toggleGroupCallStartSubscription tLMethod_phone_toggleGroupCallStartSubscription = new TLMethod_phone_toggleGroupCallStartSubscription();
+            ze2 ze2Var2 = jg5Var.P2;
+            tLMethod_phone_toggleGroupCallStartSubscription.call = ze2Var2.h(ze2Var2.a);
+            TLRPC.GroupCall groupCall = jg5Var.P2.b;
+            boolean z = !groupCall.schedule_start_subscribed;
+            groupCall.schedule_start_subscribed = z;
+            tLMethod_phone_toggleGroupCallStartSubscription.subscribed = z;
+            ConnectionsManager.getInstance(k5Var.a).sendRequest(tLMethod_phone_toggleGroupCallStartSubscription, new RequestDelegate(this) {
+                public final td5 b;
 
-    public final void b() {
-        if (!this.f) {
-            return;
-        }
-        int i = this.h;
-        long j = o[i];
-        if (i < 4) {
-            this.h = i + 1;
-        }
-        cm.g3(this.n, j);
-    }
+                {
+                    this.b = this;
+                }
 
-    public final void c() {
-        this.f = false;
-        this.g++;
-        this.j++;
-        cm.r(this.n);
-        cm.r(this.l);
-        cm.r(this.m);
-        int i = this.i;
-        int i2 = this.a;
-        if (i >= 0) {
-            ConnectionsManager.getInstance(i2).cancelRequest(this.i, true);
-            this.i = -1;
-        }
-        if (this.k >= 0) {
-            ConnectionsManager.getInstance(i2).cancelRequest(this.k, true);
-            this.k = -1;
+                @Override
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    byte b22 = r2;
+                    td5 td5Var = this.b;
+                    switch (b22) {
+                        case 0:
+                            if (tLObject != null) {
+                                pk7.u1(td5Var.b.j1.a).b4((TLRPC.Updates) tLObject, false);
+                                return;
+                            }
+                            return;
+                        default:
+                            if (tLObject != null) {
+                                pk7.u1(td5Var.b.j1.a).b4((TLRPC.Updates) tLObject, false);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            });
+            if (!jg5Var.P2.b.schedule_start_subscribed) {
+                i3 = 6;
+            }
+            jg5Var.D1(i3, true);
         }
     }
 }

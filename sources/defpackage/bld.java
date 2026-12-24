@@ -1,16 +1,8 @@
 package defpackage;
+public final class bld extends s65 {
+    public final n65 b;
 
-import java.util.Set;
-public final class bld {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
-
-    public bld(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
+    public bld(n65 n65Var) {
+        this.b = n65Var;
     }
 }

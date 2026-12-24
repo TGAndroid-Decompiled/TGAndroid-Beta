@@ -1,34 +1,14 @@
 package defpackage;
-public final class wdf extends dse {
-    private static final wdf zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
-
-    static {
-        wdf wdfVar = new wdf();
-        zzb = wdfVar;
-        dse.k(wdf.class, wdfVar);
-    }
+public final class wdf implements m08 {
+    public static final wdf a = new Object();
+    public static final pe4 b = new pe4("errorCode", o40.o(m0c.p(m1e.class, new gzd(1))));
+    public static final pe4 c = new pe4("subjectSegmenterOptions", o40.o(m0c.p(m1e.class, new gzd(2))));
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new fqe(zzb);
-                }
-                return new wdf();
-            }
-            return new v0f(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", yge.h, "zzf"});
-        }
-        return (byte) 1;
+    public final void a(Object obj, Object obj2) {
+        auf aufVar = (auf) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, aufVar.a);
+        n08Var.a(c, aufVar.b);
     }
 }

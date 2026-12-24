@@ -1,45 +1,65 @@
 package defpackage;
-public final class er2 implements mr7 {
-    public final byte a;
-    public final ee b;
-    public final long c;
-    public final boolean d;
-    public final r18 e;
 
-    public er2(r18 r18Var, ee eeVar, long j, boolean z, byte b) {
-        this.a = b;
-        this.e = r18Var;
-        this.b = eeVar;
-        this.c = j;
-        this.d = z;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public abstract class er2 extends FrameLayout {
+    public a a;
+    public final j02 b;
+    public final FrameLayout c;
+    public pmc d;
+    public boolean e;
+    public final gr2 f;
+
+    public er2(gr2 gr2Var, Context context) {
+        super(context);
+        this.f = gr2Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setPadding(0, 0, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, n6f.e(-1, -1, 119));
+        j02 j02Var = new j02(getContext());
+        this.b = j02Var;
+        j02Var.setupColorKey(p0c.U6);
+        j02Var.setFadeZoneBottom(bm.M(72.0f) + bm.n);
+        j02Var.setFadeHeightBottom(bm.M(24.0f));
+        j02Var.setFadeZoneTop(bm.M(64.0f) + bm.m);
+        j02Var.a.b(-bm.M(20.0f), false);
+        frameLayout.addView(j02Var, n6f.g());
     }
 
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        boolean z = this.d;
-        long j2 = this.c;
-        ee eeVar = this.b;
-        r18 r18Var = this.e;
-        switch (b) {
-            case 0:
-                gr2 gr2Var = (gr2) r18Var;
-                eeVar.dismiss();
-                if (j != 0) {
-                    gr2Var.b = -j;
-                    gr2Var.c = gr2Var.getMessagesController().M0(Long.valueOf(j));
-                    gr2Var.h0(j2, z);
-                    return;
+    public final void a() {
+        this.d.l(new zq2(this, (byte) 1));
+        dr2 dr2Var = new dr2(this);
+        dr2Var.n(350L);
+        dr2Var.o(a73.h);
+        dr2Var.C = false;
+        dr2Var.m = false;
+        this.d.setItemAnimator(dr2Var);
+    }
+
+    public float b() {
+        float f = bm.q.y;
+        for (int i = 0; i < this.d.getChildCount(); i++) {
+            View childAt = this.d.getChildAt(i);
+            cj9 W = this.d.W(childAt);
+            if (W != null) {
+                ykc G = this.d.g3.G(W.b());
+                if (G != null && G.d != 99) {
+                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
                 }
-                return;
-            default:
-                ns2 ns2Var = (ns2) r18Var;
-                eeVar.dismiss();
-                if (j != 0) {
-                    ns2Var.A0(ep7.s1(ns2Var.a).M0(Long.valueOf(j)), j2, z);
-                    return;
-                }
-                return;
+            }
+        }
+        return f;
+    }
+
+    public void c() {
+        float b = b();
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.setTranslationY(Math.max(bm.m, b));
         }
     }
 }

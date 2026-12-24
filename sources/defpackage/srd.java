@@ -1,19 +1,36 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class srd extends iqf {
-    public final WeakReference a;
+import java.util.Iterator;
+public final class srd extends wqd {
+    public final transient asd r;
+    public final transient xrd s;
 
-    public srd(trd trdVar) {
-        this.a = new WeakReference(trdVar);
+    public srd(asd asdVar, xrd xrdVar) {
+        super((byte) 2);
+        this.r = asdVar;
+        this.s = xrdVar;
     }
 
     @Override
-    public final void a() {
-        trd trdVar = (trd) this.a.get();
-        if (trdVar == null) {
-            return;
+    public final boolean contains(Object obj) {
+        if (this.r.get(obj) != null) {
+            return true;
         }
-        trdVar.i();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.h;
     }
 }

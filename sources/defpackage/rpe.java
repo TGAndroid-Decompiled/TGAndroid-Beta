@@ -1,129 +1,97 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
+import java.math.RoundingMode;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.ServiceConfigurationError;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class rpe {
-    public static String a(int i) {
-        switch (i) {
-            case -1:
-                return "SUCCESS_CACHE";
-            case 0:
-                return "SUCCESS";
-            case 1:
-            case 9:
-            case 11:
-            case 12:
-            default:
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 21);
-                sb.append("unknown status code: ");
-                sb.append(i);
-                return sb.toString();
-            case 2:
-                return "SERVICE_VERSION_UPDATE_REQUIRED";
-            case 3:
-                return "SERVICE_DISABLED";
-            case 4:
-                return "SIGN_IN_REQUIRED";
-            case 5:
-                return "INVALID_ACCOUNT";
-            case 6:
-                return "RESOLUTION_REQUIRED";
-            case 7:
-                return "NETWORK_ERROR";
-            case 8:
-                return "INTERNAL_ERROR";
-            case 10:
-                return "DEVELOPER_ERROR";
-            case 13:
-                return "ERROR";
-            case 14:
-                return "INTERRUPTED";
-            case 15:
-                return "TIMEOUT";
-            case 16:
-                return "CANCELED";
-            case 17:
-                return "API_NOT_CONNECTED";
-            case 18:
-                return "DEAD_CLIENT";
-            case 19:
-                return "REMOTE_EXCEPTION";
-            case 20:
-                return "CONNECTION_SUSPENDED_DURING_CALL";
-            case 21:
-                return "RECONNECTION_TIMED_OUT_DURING_UPDATE";
-            case 22:
-                return "RECONNECTION_TIMED_OUT";
+public final class rpe {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+
+    public rpe(String str, char[] cArr, byte[] bArr, boolean z) {
+        int numberOfLeadingZeros;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (vqe.a[roundingMode.ordinal()]) {
+                    case 1:
+                        if (((length - 1) & length) != 0) {
+                            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                        }
+                    case 2:
+                    case 3:
+                        numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
+                        numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
+                        break;
+                    default:
+                        throw new AssertionError();
+                }
+                this.d = numberOfLeadingZeros;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                int i = 1 << (3 - numberOfTrailingZeros);
+                this.e = i;
+                this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
+                this.c = length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i];
+                for (int i2 = 0; i2 < this.f; i2++) {
+                    int i3 = this.d;
+                    RoundingMode roundingMode2 = RoundingMode.CEILING;
+                    zArr[mlf.a(i2 << 3, i3)] = true;
+                }
+                this.h = z;
+                return;
+            }
+            throw new IllegalArgumentException("x (0) must be > 0");
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException(nu9.k(cArr.length, "Illegal alphabet length "), e);
         }
     }
 
-    public static one b() {
-        String str;
-        ClassLoader classLoader = rpe.class.getClassLoader();
-        if (!one.class.equals(one.class)) {
-            if (!one.class.getPackage().equals(rpe.class.getPackage())) {
-                nn6.k(one.class.getName());
-                return null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof rpe) {
+            rpe rpeVar = (rpe) obj;
+            if (this.h == rpeVar.h && Arrays.equals(this.b, rpeVar.b)) {
+                return true;
             }
-            str = one.class.getPackage().getName() + ".BlazeGenerated" + one.class.getSimpleName() + "Loader";
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = Arrays.hashCode(this.b);
+        if (true != this.h) {
+            i = 1237;
         } else {
-            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+            i = 1231;
         }
-        try {
-            try {
-                try {
-                    xv2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
-                    throw null;
-                } catch (IllegalAccessException e) {
-                    throw new IllegalStateException(e);
-                } catch (InstantiationException e2) {
-                    throw new IllegalStateException(e2);
-                }
-            } catch (NoSuchMethodException e3) {
-                throw new IllegalStateException(e3);
-            } catch (InvocationTargetException e4) {
-                throw new IllegalStateException(e4);
-            }
-        } catch (ClassNotFoundException unused) {
-            try {
-                ArrayList arrayList = new ArrayList();
-                for (Object obj : Arrays.asList(new rpe[0])) {
-                    try {
-                        if (obj == null) {
-                            throw null;
-                        }
-                        throw new ClassCastException();
-                        break;
-                    } catch (ServiceConfigurationError e5) {
-                        Logger.getLogger(dme.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(one.class.getSimpleName()), (Throwable) e5);
-                    }
-                }
-                if (arrayList.size() == 1) {
-                    return (one) arrayList.get(0);
-                }
-                if (arrayList.size() == 0) {
-                    return null;
-                }
-                try {
-                    return (one) one.class.getMethod("combine", Collection.class).invoke(null, arrayList);
-                } catch (IllegalAccessException e6) {
-                    ffa.o(e6);
-                    return null;
-                } catch (NoSuchMethodException e7) {
-                    ffa.o(e7);
-                    return null;
-                } catch (InvocationTargetException e8) {
-                    ffa.o(e8);
-                    return null;
-                }
-            } catch (Throwable th) {
-                throw new ServiceConfigurationError(th.getMessage(), th);
-            }
-        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    public rpe(java.lang.String r10, char[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rpe.<init>(java.lang.String, char[]):void");
     }
 }

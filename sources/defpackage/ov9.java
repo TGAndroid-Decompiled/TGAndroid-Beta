@@ -1,31 +1,37 @@
 package defpackage;
 
-import android.content.Context;
+import android.text.Layout;
 import android.view.View;
-public final class ov9 extends yqc {
-    public static final int b = 0;
+public final class ov9 implements jq7 {
+    public final pv9 a;
+    public final hvb b;
 
-    static {
-        yqc.h(new yqc());
+    public ov9(pv9 pv9Var, hvb hvbVar) {
+        this.a = pv9Var;
+        this.b = hvbVar;
     }
 
     @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        pv9 pv9Var = (pv9) view;
-        mm0 mm0Var = (mm0) zqcVar.H;
-        pv9Var.a = mm0Var;
-        pv9Var.w = (ix9) zqcVar.I;
-        pv9Var.x = on6.a0;
-        pv9Var.c(mm0Var);
+    public final Layout a() {
+        gvb gvbVar = this.b.b;
+        if (gvbVar == null) {
+            return null;
+        }
+        return gvbVar.a();
     }
 
     @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new pv9(context, f6cVar);
+    public final boolean e() {
+        return this.a.N;
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final View f() {
+        return null;
+    }
+
+    @Override
+    public final String g() {
+        return this.a.M;
     }
 }

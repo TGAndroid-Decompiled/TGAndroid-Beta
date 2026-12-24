@@ -19,9 +19,9 @@ public final class w5 extends AnimatorListenerAdapter {
         switch (this.a) {
             case 0:
                 a aVar = this.b;
-                AnimatorSet animatorSet = aVar.T;
+                AnimatorSet animatorSet = aVar.Q;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    aVar.T = null;
+                    aVar.Q = null;
                     return;
                 }
                 return;
@@ -37,23 +37,23 @@ public final class w5 extends AnimatorListenerAdapter {
         a aVar = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = aVar.T;
+                AnimatorSet animatorSet = aVar.Q;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    aVar.T = null;
-                    aVar.J.setVisibility(4);
+                    aVar.Q = null;
+                    aVar.G.setVisibility(4);
                     return;
                 }
                 return;
             default:
-                t3b t3bVar = aVar.n[1];
-                if (t3bVar != null && t3bVar.getParent() != null) {
+                xxa xxaVar = aVar.n[1];
+                if (xxaVar != null && xxaVar.getParent() != null) {
                     ((ViewGroup) aVar.n[1].getParent()).removeView(aVar.n[1]);
                 }
-                aVar.S0.C(aVar.n[1]);
+                aVar.P0.E(aVar.n[1]);
                 aVar.n[1] = null;
-                aVar.m1 = false;
-                Object[] objArr = aVar.k0;
-                aVar.R((String) objArr[0], ((Integer) objArr[1]).intValue(), (Runnable) aVar.k0[2]);
+                aVar.j1 = false;
+                Object[] objArr = aVar.h0;
+                aVar.R((String) objArr[0], ((Integer) objArr[1]).intValue(), (Runnable) aVar.h0[2]);
                 return;
         }
     }

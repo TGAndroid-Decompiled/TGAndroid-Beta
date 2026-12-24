@@ -1,60 +1,12 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class c4d extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class c4d {
+    public final TL_wallet.nftItem a;
+    public final s4d b;
 
-    public c4d(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
-    }
-
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        hcf.d(1, allocate);
-        hcf.d(0, allocate);
-        hcf.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        hcf.d(this.f, allocate);
-        hcf.d(this.h, allocate);
-        hcf.b(allocate, 72.0d);
-        hcf.b(allocate, 72.0d);
-        allocate.putInt(0);
-        hcf.d(1, allocate);
-        allocate.put((byte) (rof.b(this.n) & 255));
-        allocate.put(rof.a(this.n));
-        int b = rof.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
-        }
-        hcf.d(24, allocate);
-        hcf.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 78 + b;
-        if (b + 86 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
-        }
-        return j + i;
+    public c4d(s4d s4dVar, TL_wallet.nftItem nftitem) {
+        this.b = s4dVar;
+        this.a = nftitem;
     }
 }

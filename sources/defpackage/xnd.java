@@ -1,36 +1,19 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public class xnd extends wnd {
-    public static final cod r;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class xnd extends c4 {
+    public static final Parcelable.Creator<xnd> CREATOR = new psd((byte) 13);
+    public final String a;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = cod.h(null, windowInsets);
-    }
-
-    public xnd(cod codVar, WindowInsets windowInsets) {
-        super(codVar, windowInsets);
+    public xnd(String str) {
+        this.a = str;
     }
 
     @Override
-    public u16 f(int i) {
-        return u16.c(this.c.getInsets(aod.a(i)));
-    }
-
-    @Override
-    public u16 g(int i) {
-        return u16.c(this.c.getInsetsIgnoringVisibility(aod.a(i)));
-    }
-
-    @Override
-    public boolean p(int i) {
-        return this.c.isVisible(aod.a(i));
-    }
-
-    @Override
-    public final void d(View view) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.s(parcel, r);
     }
 }

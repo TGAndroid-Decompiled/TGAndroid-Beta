@@ -1,28 +1,24 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class a56 extends AnimatorListenerAdapter {
+public final class a56 implements dw2 {
     public final byte a;
-    public final b56 b;
+    public final sm8 b;
 
-    public a56(b56 b56Var, byte b) {
+    public a56(sm8 sm8Var, byte b) {
         this.a = b;
-        this.b = b56Var;
+        this.b = sm8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void accept(Object obj) {
         byte b = this.a;
-        b56 b56Var = this.b;
+        sm8 sm8Var = this.b;
+        Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                b56Var.e.W1 = null;
-                b56Var.requestLayout();
+                sm8Var.h0(num);
                 return;
             default:
-                b56Var.e.W1 = null;
-                b56Var.a = false;
+                sm8Var.g0(num);
                 return;
         }
     }

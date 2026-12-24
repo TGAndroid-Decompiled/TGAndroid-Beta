@@ -1,26 +1,26 @@
 package defpackage;
-public final class rf implements Runnable {
-    public final byte a;
-    public final yvc b;
-    public final long c;
 
-    public rf(yvc yvcVar, long j, byte b) {
+import android.content.DialogInterface;
+import android.widget.EditText;
+public final class rf implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final EditText b;
+
+    public rf(EditText editText, byte b) {
         this.a = b;
-        this.b = yvcVar;
-        this.c = j;
+        this.b = editText;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        long j = this.c;
-        yvc yvcVar = this.b;
+        EditText editText = this.b;
         switch (b) {
             case 0:
-                yvcVar.a(Long.valueOf(j));
+                bm.x1(editText);
                 return;
             default:
-                yvcVar.a(Long.valueOf(j));
+                bm.x1(editText);
                 return;
         }
     }

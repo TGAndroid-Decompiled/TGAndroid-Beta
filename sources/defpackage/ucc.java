@@ -1,48 +1,24 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ucc extends c4 {
-    public static final Parcelable.Creator<ucc> CREATOR = new pzd((byte) 9);
-    public final scc a;
-    public final String b;
+import org.telegram.tgnet.TLRPC;
+public final class ucc implements a69 {
+    public final TLRPC.TL_forumTopic a;
+    public final vcc b;
 
-    static {
-        new ucc("supported", null);
-        new ucc("not-supported", null);
-    }
-
-    public ucc(String str, String str2) {
-        mif.h(str);
-        try {
-            this.a = scc.a(str);
-            this.b = str2;
-        } catch (tcc e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ucc)) {
-            return false;
-        }
-        ucc uccVar = (ucc) obj;
-        if (!frf.a(this.a, uccVar.a) || !frf.a(this.b, uccVar.b)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public ucc(vcc vccVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = vccVar;
+        this.a = tL_forumTopic;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.s(parcel, r);
+    public final void h() {
+        ycc yccVar = this.b.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        yccVar.Z(tL_forumTopic.id);
+        bm.h3(new ijb(this, tL_forumTopic, (byte) 26), 300L);
+    }
+
+    @Override
+    public final void b(iz7 iz7Var) {
     }
 }

@@ -1,32 +1,71 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
-public class w6b extends Path {
-    public final View a;
-    public final Layout b;
-    public final Stack c;
-    public final List d;
-    public final int e;
-    public final int f;
-    public final ArrayList g;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class w6b extends td9 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    public w6b(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
-        this.a = view;
-        this.b = layout;
-        this.c = stack;
-        this.d = list;
-        this.e = i;
-        this.f = i2;
-        this.g = arrayList;
+    static {
+        String str = spc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public w6b(int i, float f) {
+        boolean z;
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        uaf.e("maxStars must be a positive integer", z);
+        if (f >= 0.0f && f <= i) {
+            z2 = true;
+        }
+        uaf.e("starRating is out of range [0, maxStars]", z2);
+        this.b = i;
+        this.c = f;
     }
 
     @Override
-    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w6b.addRect(float, float, float, float, android.graphics.Path$Direction):void");
+    public final boolean b() {
+        if (this.c != -1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(td9.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof w6b)) {
+            return false;
+        }
+        w6b w6bVar = (w6b) obj;
+        if (this.b != w6bVar.b || this.c != w6bVar.c) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    }
+
+    public w6b(int i) {
+        uaf.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

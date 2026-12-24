@@ -1,25 +1,53 @@
 package defpackage;
-public final class xs2 extends zs2 {
-    public final byte f;
-    public final bt2 h;
 
-    public xs2(bt2 bt2Var, byte b) {
-        super(bt2Var);
-        this.f = b;
-        this.h = bt2Var;
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
+public abstract class xs2 extends Activity implements ma6, p46 {
+    public final oa6 a = new oa6(this);
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (cvc.d(decorView, keyEvent)) {
+            return true;
+        }
+        return l5f.a(this, decorView, this, keyEvent);
     }
 
     @Override
-    public final Object a(int i) {
-        byte b = this.f;
-        bt2 bt2Var = this.h;
-        switch (b) {
-            case 0:
-                return bt2Var.g(i);
-            case 1:
-                return new at2(bt2Var, i);
-            default:
-                return bt2Var.l(i);
+    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (cvc.d(decorView, keyEvent)) {
+            return true;
         }
+        return super.dispatchKeyShortcutEvent(keyEvent);
+    }
+
+    @Override
+    public final boolean i(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        int i = pm9.b;
+        nm9.b(this);
+    }
+
+    @Override
+    public void onSaveInstanceState(Bundle bundle) {
+        bundle.getClass();
+        oa6 oa6Var = this.a;
+        oa6Var.d("setCurrentState");
+        oa6Var.f(da6.c);
+        super.onSaveInstanceState(bundle);
     }
 }

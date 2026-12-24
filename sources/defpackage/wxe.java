@@ -1,17 +1,55 @@
 package defpackage;
-public final class wxe implements j58 {
-    public static final wxe a = new Object();
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+import java.util.Arrays;
+public final class wxe extends uye {
+    public final long a;
+
+    public wxe(long j) {
+        this.a = j;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final int compareTo(Object obj) {
+        uye uyeVar = (uye) obj;
+        if (zza() != uyeVar.zza()) {
+            return zza() - uyeVar.zza();
         }
-        throw new ClassCastException();
+        int i = (Math.abs(this.a) > Math.abs(((wxe) uyeVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((wxe) uyeVar).a) ? 0 : -1));
+        if (i < 0) {
+            return -1;
+        }
+        if (i > 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && wxe.class == obj.getClass() && this.a == ((wxe) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        byte b;
+        if (this.a >= 0) {
+            b = 0;
+        } else {
+            b = 32;
+        }
+        return uye.c(b);
     }
 }

@@ -1,13 +1,15 @@
 package defpackage;
-public final class udd implements Runnable {
-    public final zdd a;
 
-    public udd(zdd zddVar) {
-        this.a = zddVar;
+import android.webkit.JavascriptInterface;
+public final class udd {
+    public final vdd a;
+
+    public udd(vdd vddVar) {
+        this.a = vddVar;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.udd.run():void");
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        bm.g3(new c5d(this, str, (byte) 23));
     }
 }

@@ -1,107 +1,15 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class pd5 implements AutoCloseable {
-    public final byte[] a;
-    public boolean b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class pd5 extends si9 {
+    public final jg5 a;
 
-    public pd5(byte[] bArr) {
-        if (bArr != null) {
-            this.a = (byte[]) bArr.clone();
-        } else {
-            nn6.k("Missing recovery phrase");
-            throw null;
-        }
-    }
-
-    public static boolean e(byte b) {
-        if (b != 32 && b != 9 && b != 10 && b != 13 && b != 12 && b != 11) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void a() {
-        if (!this.b) {
-            return;
-        }
-        wzb.b("Recovery phrase is closed");
-    }
-
-    public final synchronized pd5 b() {
-        a();
-        return new pd5(this.a);
-    }
-
-    public final synchronized byte[] c() {
-        a();
-        return (byte[]) this.a.clone();
+    public pd5(jg5 jg5Var) {
+        this.a = jg5Var;
     }
 
     @Override
-    public final synchronized void close() {
-        Arrays.fill(this.a, (byte) 0);
-        this.b = true;
-    }
-
-    public final synchronized boolean d() {
-        boolean z;
-        if (i() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return z;
-    }
-
-    public final synchronized ArrayList h() {
-        ArrayList arrayList;
-        a();
-        arrayList = new ArrayList();
-        int i = 0;
-        while (i < this.a.length) {
-            while (true) {
-                byte[] bArr = this.a;
-                if (i >= bArr.length || !e(bArr[i])) {
-                    break;
-                }
-                i++;
-            }
-            int i2 = i;
-            while (true) {
-                byte[] bArr2 = this.a;
-                if (i2 >= bArr2.length || e(bArr2[i2])) {
-                    break;
-                }
-                i2++;
-            }
-            if (i2 > i) {
-                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
-            }
-            i = i2;
-        }
-        return arrayList;
-    }
-
-    public final synchronized int i() {
-        int i;
-        a();
-        i = 0;
-        boolean z = false;
-        for (byte b : this.a) {
-            if (e(b)) {
-                z = false;
-            } else if (!z) {
-                i++;
-                z = true;
-            }
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return "SecretPhrase[redacted]";
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.b.invalidate();
     }
 }

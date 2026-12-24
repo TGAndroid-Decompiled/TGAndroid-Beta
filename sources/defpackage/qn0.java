@@ -1,79 +1,150 @@
 package defpackage;
 
-import android.graphics.Color;
-public final class qn0 extends nn0 {
-    public final f6c s;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class qn0 extends na {
+    public CharSequence c;
+    public TLRPC.InputPeer d;
+    public TLRPC.Chat e;
+    public Object f;
+    public boolean g;
+    public long h;
+    public int i;
+    public int j;
+    public List k;
+    public byte l;
+    public TLObject m;
 
-    public qn0(f6c f6cVar, f6c f6cVar2) {
-        super(f6cVar);
-        this.s = f6cVar2;
+    public static qn0 b(int i, TLRPC.Chat chat, boolean z) {
+        ?? naVar = new na(9, false);
+        naVar.e = chat;
+        naVar.d = null;
+        naVar.g = z;
+        naVar.i = i;
+        return naVar;
     }
 
-    @Override
-    public final float C0() {
-        if (j6c.g1(this.s)) {
-            return cm.O(1.0f);
+    public static qn0 c(CharSequence charSequence, boolean z) {
+        ?? naVar = new na(7, false);
+        naVar.c = charSequence;
+        naVar.g = z;
+        return naVar;
+    }
+
+    public static qn0 d(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, int i, long j, boolean z, boolean z2) {
+        ?? naVar = new na(17, z);
+        naVar.i = i;
+        naVar.h = j;
+        naVar.m = tL_starsGiveawayOption;
+        naVar.g = z2;
+        return naVar;
+    }
+
+    public static qn0 e(int i, int i2, ArrayList arrayList, boolean z) {
+        boolean z2;
+        if (i2 == i) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return this.r;
+        ?? naVar = new na(11, z2);
+        naVar.l = i;
+        naVar.g = z;
+        naVar.f = arrayList;
+        return naVar;
     }
 
-    @Override
-    public final int C1() {
-        f6c f6cVar = this.s;
-        if (j6c.g1(f6cVar)) {
-            return j6c.u0(j6c.ra, f6cVar);
+    public static qn0 f(String str) {
+        ?? naVar = new na(6, false);
+        naVar.c = str;
+        return naVar;
+    }
+
+    public static boolean g(List list, List list2) {
+        if (list == null) {
+            if (list2 == null) {
+                return true;
+            }
+        } else if (list2 == null || list.size() != list2.size()) {
+            return false;
+        } else {
+            for (int i = 0; i < list.size(); i++) {
+                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
+                    return false;
+                }
+            }
+            return true;
         }
-        return a(this.b);
+        return false;
     }
 
     @Override
-    public final int G0() {
-        int a = a(this.d);
-        f6c f6cVar = this.s;
-        if (j6c.g1(f6cVar) && Color.alpha(j6c.u0(j6c.qa, f6cVar)) != 0) {
-            return 0;
+    public final boolean a(na naVar) {
+        qn0 qn0Var;
+        int i;
+        int i2;
+        if (this != naVar) {
+            if (qn0.class == naVar.getClass() && (i = (qn0Var = (qn0) naVar).a) == (i2 = this.a)) {
+                if (i2 == 0) {
+                    if (this.g == qn0Var.g) {
+                        return true;
+                    }
+                    return false;
+                } else if (i == 17) {
+                    if (this.i == qn0Var.i && this.h == qn0Var.h && this.m == qn0Var.m && this.g == qn0Var.g && this.b == qn0Var.b) {
+                        return true;
+                    }
+                    return false;
+                } else if (i2 == 5) {
+                    if (this.i == qn0Var.i && g(this.k, qn0Var.k)) {
+                        return true;
+                    }
+                    return false;
+                } else if (i2 == 13 && this.i == qn0Var.i && TextUtils.equals(this.c, qn0Var.c)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
         }
-        return a;
+        return true;
     }
 
-    @Override
-    public final int O() {
-        int a = a(this.c);
-        f6c f6cVar = this.s;
-        if (j6c.g1(f6cVar) && Color.alpha(j6c.u0(j6c.qa, f6cVar)) != 0) {
-            return 0;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && qn0.class == obj.getClass()) {
+                qn0 qn0Var = (qn0) obj;
+                int i = this.a;
+                if (i == qn0Var.a) {
+                    if (i != 0) {
+                        if (i == 17) {
+                            if (this.i == qn0Var.i && this.m == qn0Var.m) {
+                                return true;
+                            }
+                            return false;
+                        } else if (i == 5) {
+                            return g(this.k, qn0Var.k);
+                        } else {
+                            if (i == 13) {
+                                return TextUtils.equals(this.c, qn0Var.c);
+                            }
+                            if (this.e == qn0Var.e && this.f == qn0Var.f && this.d == qn0Var.d && this.m == qn0Var.m && this.g == qn0Var.g && this.i == qn0Var.i && this.j == qn0Var.j && this.h == qn0Var.h && this.l == qn0Var.l && TextUtils.equals(this.c, qn0Var.c)) {
+                                return true;
+                            }
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return a;
-    }
-
-    @Override
-    public final float d1() {
-        if (j6c.g1(this.s)) {
-            return cm.O(2.25f);
-        }
-        return this.n;
-    }
-
-    @Override
-    public final float n1() {
-        return cm.O(0.6f);
-    }
-
-    @Override
-    public final int o1() {
-        f6c f6cVar = this.s;
-        if (j6c.g1(f6cVar)) {
-            return j6c.u0(j6c.sa, f6cVar);
-        }
-        return 0;
-    }
-
-    @Override
-    public final int z0() {
-        f6c f6cVar = this.s;
-        if (j6c.g1(f6cVar)) {
-            return j6c.u0(j6c.qa, f6cVar);
-        }
-        return 0;
+        return true;
     }
 }

@@ -1,18 +1,8 @@
 package defpackage;
-public enum ere implements cef {
-    REASON_UNKNOWN(0),
-    REASON_MISSING(1),
-    REASON_UPGRADE(2),
-    REASON_INVALID(3);
-    
-    public final byte a;
+public abstract class ere {
+    public static final int a = 0;
 
-    ere(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final String toString() {
-        return "<" + ere.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    static {
+        lte lteVar = lte.c;
     }
 }

@@ -1,40 +1,24 @@
 package defpackage;
+public enum l9f implements e3e {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import java.util.concurrent.Future;
-public abstract class l9f {
-    public static Object a(Future future) {
-        Object obj;
-        nif.s(future.isDone(), "Future was expected to be done: %s", future);
-        boolean z = false;
-        while (true) {
-            try {
-                obj = future.get();
-                break;
-            } catch (InterruptedException unused) {
-                z = true;
-            } catch (Throwable th) {
-                if (z) {
-                    Thread.currentThread().interrupt();
-                }
-                throw th;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-        return obj;
+    l9f(int i) {
+        this.a = i;
     }
 
-    public static iz5 b(Exception exc) {
-        ?? obj = new Object();
-        obj.m(exc);
-        return obj;
-    }
-
-    public static jz5 c(Object obj) {
-        if (obj == null) {
-            return jz5.b;
-        }
-        return new jz5(obj);
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

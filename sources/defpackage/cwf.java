@@ -1,35 +1,44 @@
 package defpackage;
-public final class cwf extends v4g {
-    private static final cwf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private btf zzg;
 
-    static {
-        ?? v4gVar = new v4g();
-        zzb = v4gVar;
-        v4g.e(cwf.class, v4gVar);
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class cwf extends pvf implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
+
+    public cwf(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new u4g(zzb);
-                }
-                return new v4g();
-            }
-            return new s6g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", en2.r, "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public final void close() {
+        a3.j(this);
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        gwf gwfVar = new gwf(Executors.callable(runnable, null));
+        return new rvf(gwfVar, this.b.schedule(gwfVar, j, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        bwf bwfVar = new bwf(runnable);
+        return new rvf(bwfVar, this.b.scheduleAtFixedRate(bwfVar, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        bwf bwfVar = new bwf(runnable);
+        return new rvf(bwfVar, this.b.scheduleWithFixedDelay(bwfVar, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        gwf gwfVar = new gwf(callable);
+        return new rvf(gwfVar, this.b.schedule(gwfVar, j, timeUnit));
     }
 }

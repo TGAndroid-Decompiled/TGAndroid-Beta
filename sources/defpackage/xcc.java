@@ -1,42 +1,30 @@
 package defpackage;
 
-import java.util.Locale;
-public enum xcc extends lfc {
-    public xcc() {
-        super("RcdataLessthanSign", 10);
+import org.telegram.tgnet.TLRPC;
+public final class xcc extends na {
+    public final TLRPC.TL_forumTopic c;
+
+    public xcc(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        String str;
-        if (qm1Var.m('/')) {
-            vccVar.e();
-            vccVar.a(lfc.w);
-            return;
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
-        if (qm1Var.o() && vccVar.o != null) {
-            String str2 = "</" + vccVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str2.toLowerCase(locale);
-            String upperCase = str2.toUpperCase(locale);
-            if (qm1Var.p(lowerCase) <= -1 && qm1Var.p(upperCase) <= -1) {
-                qcc d = vccVar.d(false);
-                String str3 = vccVar.o;
-                d.e = str3;
-                if (str3 != null) {
-                    str = str3.toLowerCase(locale);
-                } else {
-                    str = "";
-                }
-                d.f = str;
-                vccVar.i = d;
-                vccVar.k();
-                qm1Var.q();
-                vccVar.c = lfc.a;
-                return;
-            }
+        if (obj == null || xcc.class != obj.getClass()) {
+            return false;
         }
-        vccVar.h("<");
-        vccVar.c = lfc.c;
+        xcc xccVar = (xcc) obj;
+        if (this.a != xccVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = xccVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
+        }
+        return false;
     }
 }

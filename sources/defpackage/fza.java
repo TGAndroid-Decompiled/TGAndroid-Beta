@@ -1,159 +1,219 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.AbstractMap;
+import java.util.AbstractSet;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class fza extends an9 {
-    public final Context c;
-    public final ica e;
-    public dza f;
-    public final TLRPC.Chat n;
-    public final m0b s;
-    public ArrayList d = new ArrayList();
-    public int h = 0;
-    public int r = 0;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
+public final class fza extends AbstractMap {
+    public static final int f = 0;
+    public List a;
+    public Map b;
+    public boolean c;
+    public volatile lt d;
+    public Map e;
 
-    public fza(m0b m0bVar, Context context) {
-        this.s = m0bVar;
-        this.c = context;
-        ica icaVar = new ica(true);
-        this.e = icaVar;
-        icaVar.a = new cza(this);
-        this.n = m0bVar.q1.e();
+    public static fza g() {
+        ?? abstractMap = new AbstractMap();
+        abstractMap.a = Collections.EMPTY_LIST;
+        Map map = Collections.EMPTY_MAP;
+        abstractMap.b = map;
+        abstractMap.e = map;
+        return abstractMap;
+    }
+
+    public final int b(Comparable comparable) {
+        int i;
+        int size = this.a.size();
+        int i2 = size - 1;
+        if (i2 >= 0) {
+            int compareTo = comparable.compareTo(((gza) this.a.get(i2)).a);
+            if (compareTo > 0) {
+                i = size + 1;
+                return -i;
+            } else if (compareTo == 0) {
+                return i2;
+            }
+        }
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) / 2;
+            int compareTo2 = comparable.compareTo(((gza) this.a.get(i4)).a);
+            if (compareTo2 < 0) {
+                i2 = i4 - 1;
+            } else if (compareTo2 > 0) {
+                i3 = i4 + 1;
+            } else {
+                return i4;
+            }
+        }
+        i = i3 + 1;
+        return -i;
+    }
+
+    public final void c() {
+        if (!this.c) {
+            return;
+        }
+        hed.b();
     }
 
     @Override
-    public final void A(co9 co9Var) {
-        View view = co9Var.a;
-        if (view instanceof ov6) {
-            ((ov6) view).a();
+    public final void clear() {
+        c();
+        if (!this.a.isEmpty()) {
+            this.a.clear();
+        }
+        if (!this.b.isEmpty()) {
+            this.b.clear();
         }
     }
 
     @Override
-    public final boolean D(co9 co9Var) {
+    public final boolean containsKey(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        if (b(comparable) < 0 && !this.b.containsKey(comparable)) {
+            return false;
+        }
         return true;
     }
 
-    public final TLObject E(int i) {
-        ica icaVar = this.e;
-        int size = icaVar.g.size();
-        if (i >= 0 && i < size) {
-            return (TLObject) icaVar.g.get(i);
+    public final Map.Entry d(int i) {
+        return (Map.Entry) this.a.get(i);
+    }
+
+    public final Set e() {
+        if (this.b.isEmpty()) {
+            return Collections.EMPTY_SET;
         }
+        return this.b.entrySet();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (this.d == null) {
+            this.d = new lt(this, (byte) 1);
+        }
+        return this.d;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (!(obj instanceof fza)) {
+                return super.equals(obj);
+            }
+            fza fzaVar = (fza) obj;
+            int size = size();
+            if (size == fzaVar.size()) {
+                int size2 = this.a.size();
+                if (size2 != fzaVar.a.size()) {
+                    return ((AbstractSet) entrySet()).equals(fzaVar.entrySet());
+                }
+                for (int i = 0; i < size2; i++) {
+                    if (d(i).equals(fzaVar.d(i))) {
+                    }
+                }
+                if (size2 != size) {
+                    return this.b.equals(fzaVar.b);
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final SortedMap f() {
+        c();
+        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
+            TreeMap treeMap = new TreeMap();
+            this.b = treeMap;
+            this.e = treeMap.descendingMap();
+        }
+        return (SortedMap) this.b;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((gza) this.a.get(b)).b;
+        }
+        return this.b.get(comparable);
+    }
+
+    @Override
+    public final Object put(Comparable comparable, Object obj) {
+        c();
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((gza) this.a.get(b)).setValue(obj);
+        }
+        c();
+        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
+            this.a = new ArrayList(16);
+        }
+        int i = -(b + 1);
+        if (i >= 16) {
+            return f().put(comparable, obj);
+        }
+        if (this.a.size() == 16) {
+            gza gzaVar = (gza) this.a.remove(15);
+            f().put(gzaVar.a, gzaVar.b);
+        }
+        this.a.add(i, new gza(this, comparable, obj));
         return null;
     }
 
-    public final void F(String str, boolean z) {
-        long j;
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        this.d.clear();
-        this.e.f(null, null);
-        ica icaVar = this.e;
-        if (dg2.T(this.n)) {
-            j = this.n.id;
-        } else {
-            j = 0;
-        }
-        icaVar.g(null, true, false, true, false, j, false, 2, 0);
-        f();
+    @Override
+    public final int hashCode() {
+        int size = this.a.size();
         int i = 0;
-        while (true) {
-            hza[] hzaVarArr = this.s.b0;
-            if (i >= hzaVarArr.length) {
-                break;
-            }
-            if (hzaVarArr[i].y == 7 && !TextUtils.isEmpty(str)) {
-                this.s.b0[i].r.e(true, z);
-            }
-            i++;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += ((gza) this.a.get(i2)).hashCode();
         }
-        if (!TextUtils.isEmpty(str)) {
-            iu3 iu3Var = Utilities.g;
-            dza dzaVar = new dza(this, str, (byte) 0);
-            this.f = dzaVar;
-            iu3Var.c(dzaVar, 300L);
+        if (this.b.size() > 0) {
+            return this.b.hashCode() + i;
         }
+        return i;
+    }
+
+    public final Object i(int i) {
+        c();
+        Object obj = ((gza) this.a.remove(i)).b;
+        if (!this.b.isEmpty()) {
+            Iterator it = f().entrySet().iterator();
+            List list = this.a;
+            Map.Entry entry = (Map.Entry) it.next();
+            list.add(new gza(this, (Comparable) entry.getKey(), entry.getValue()));
+            it.remove();
+        }
+        return obj;
     }
 
     @Override
-    public final int b() {
-        return this.h;
+    public final Object remove(Object obj) {
+        c();
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return i(b);
+        }
+        if (this.b.isEmpty()) {
+            return null;
+        }
+        return this.b.remove(comparable);
     }
 
     @Override
-    public final int d(int i) {
-        return 22;
-    }
-
-    @Override
-    public final void f() {
-        int size = this.e.g.size();
-        this.h = size;
-        if (size > 0) {
-            m0b m0bVar = this.s;
-            if (m0bVar.M0) {
-                hza hzaVar = m0bVar.b0[0];
-                if (hzaVar.y == 7 && hzaVar.h.getAdapter() != this) {
-                    m0bVar.C1(false);
-                }
-            }
-        }
-        super.f();
-    }
-
-    @Override
-    public final void t(co9 co9Var, int i) {
-        TLRPC.User X1;
-        SpannableStringBuilder spannableStringBuilder;
-        m0b m0bVar = this.s;
-        e eVar = m0bVar.i1;
-        TLObject E = E(i);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(ug7.C1(((TLRPC.ChannelParticipant) E).peer)));
-        } else if (E instanceof TLRPC.ChatParticipant) {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
-        } else {
-            return;
-        }
-        muc.p(X1);
-        ica icaVar = this.e;
-        icaVar.g.size();
-        String str = icaVar.n;
-        if (str != null) {
-            String r = muc.r(X1);
-            spannableStringBuilder = new SpannableStringBuilder(r);
-            int B1 = cm.B1(r, str);
-            if (B1 != -1) {
-                spannableStringBuilder.setSpan(new bw4(j6c.k6, m0bVar.s1), B1, str.length() + B1, 33);
-            }
-        } else {
-            spannableStringBuilder = null;
-        }
-        View view = co9Var.a;
-        if (view instanceof ov6) {
-            ov6 ov6Var = (ov6) view;
-            ov6Var.setTag(Integer.valueOf(i));
-            ov6Var.c(X1, spannableStringBuilder, null, false);
-        }
-    }
-
-    @Override
-    public final co9 x(ViewGroup viewGroup, int i) {
-        m0b m0bVar = this.s;
-        ov6 ov6Var = new ov6(this.c, 9, 5, true, m0bVar.s1);
-        m7c.h(j6c.X5, m0bVar.s1, ov6Var);
-        ov6Var.setDelegate(new cza(this));
-        return new co9(ov6Var);
+    public final int size() {
+        return this.b.size() + this.a.size();
     }
 }

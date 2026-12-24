@@ -1,43 +1,17 @@
 package defpackage;
+public final class fee implements m08 {
+    public static final fee a = new Object();
 
-import java.nio.ByteBuffer;
-public abstract class fee {
-    public static ByteBuffer a(o58 o58Var) {
-        boolean z;
-        ByteBuffer byteBuffer = o58Var.b;
-        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 9);
-        allocate.put((byte) ((o58Var.a << 3) | 2));
-        int remaining = byteBuffer.remaining();
-        boolean z2 = true;
-        if (remaining > 0) {
-            z = true;
-        } else {
-            z = false;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        nif.f(z);
-        int i = remaining;
-        int i2 = 0;
-        do {
-            i2++;
-            i >>= 7;
-        } while (i != 0);
-        ByteBuffer allocate2 = ByteBuffer.allocate(i2);
-        if (i2 >= 8) {
-            z2 = false;
-        }
-        nif.q(z2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            int i4 = (byte) (remaining & 127);
-            remaining >>= 7;
-            if (remaining != 0) {
-                i4 |= 128;
-            }
-            allocate2.put((byte) i4);
-        }
-        allocate2.flip();
-        allocate.put(allocate2);
-        allocate.put(byteBuffer.duplicate());
-        allocate.flip();
-        return allocate;
+        throw new ClassCastException();
     }
 }

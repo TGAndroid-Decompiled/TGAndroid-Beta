@@ -1,60 +1,25 @@
 package defpackage;
 
 import android.view.View;
-import android.widget.FrameLayout;
-public final class nib extends h3d {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final FrameLayout d;
-    public final njb e;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_stories_getPeerStories;
+public final class nib {
+    public int a;
+    public View b;
 
-    public nib(njb njbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = njbVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public nib() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    @Override
-    public final View d(int i) {
-        njb njbVar = this.e;
-        if (njbVar.r0) {
-            return njbVar.m0;
-        }
-        if (this.a) {
-            if (i != 0) {
-                i--;
-            }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return njbVar.m0;
-            }
-            i--;
-        }
-        if (this.c && i == 0) {
-            return njbVar.n0;
-        }
-        return this.d;
-    }
-
-    @Override
-    public final int e() {
-        if (this.e.r0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
-    }
-
-    @Override
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
+    public final void a(long j, View view, lib libVar) {
+        int i = znc.t0;
+        this.a = i;
+        this.b = view;
+        pk7 u1 = pk7.u1(i);
+        u1.Q1().g0(j, true);
+        view.invalidate();
+        TLMethod_stories_getPeerStories tLMethod_stories_getPeerStories = new TLMethod_stories_getPeerStories();
+        tLMethod_stories_getPeerStories.peer = pk7.u1(this.a).l1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_stories_getPeerStories, new fu2(this, j, view, libVar, u1, (byte) 3));
     }
 }

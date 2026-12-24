@@ -1,6 +1,5 @@
 package defpackage;
-public @interface nxd {
-    int zza();
-
-    fxd zzb() default fxd.a;
+public abstract class nxd {
+    public static final Object a = new Object();
+    public static volatile e50 b;
 }

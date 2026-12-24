@@ -1,40 +1,60 @@
 package defpackage;
 
-import java.util.Iterator;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoSource;
-public final class b21 implements VideoSink {
-    public final byte a;
-    public final Object b;
+import java.util.Arrays;
+import java.util.List;
+public abstract class b21 {
+    public static final List a = Arrays.asList(new Object(), new Object(), new Object(), new Object(), new Object(), new Object());
 
-    public b21(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public float a() {
+        return 0.85f;
     }
 
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                c21 c21Var = (c21) obj;
-                VideoSink incomingVideoSink = c21Var.v.a.getIncomingVideoSink(c21Var.a);
-                if (incomingVideoSink != null) {
-                    incomingVideoSink.onFrame(videoFrame);
-                    return;
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return 2131624130;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
                 }
-                return;
-            case 1:
-                Iterator it = ((e8a) obj).a.iterator();
-                while (it.hasNext()) {
-                    ((VideoSink) it.next()).onFrame(videoFrame);
-                }
-                return;
-            default:
-                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
-                return;
+                return "brush";
+            }
+            return "compositeWithMask";
         }
+        return "blitWithMask";
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return 2131232541;
     }
 }

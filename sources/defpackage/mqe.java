@@ -1,47 +1,17 @@
 package defpackage;
-public abstract class mqe {
-    public static final xqe a;
+public final class mqe implements m08 {
+    public static final mqe a = new Object();
 
     static {
-        xqe xqeVar;
-        if (vpe.f && vpe.e) {
-            xqeVar = new xqe((byte) 1);
-        } else {
-            xqeVar = new xqe((byte) 0);
-        }
-        a = xqeVar;
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i4 > -12 || i6 > -65 || i7 > -65) {
-                        return -1;
-                    }
-                    i4 ^= i6 << 8;
-                    i3 = i7 << 16;
-                } else {
-                    wd5.i();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i4 > -12 || i8 > -65) {
-                    return -1;
-                }
-                i3 = i8 << 8;
-            }
-            return i4 ^ i3;
-        } else if (i4 > -12) {
-            return -1;
-        } else {
-            return i4;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

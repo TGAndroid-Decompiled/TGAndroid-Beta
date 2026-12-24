@@ -1,31 +1,50 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ekb implements ValueAnimator.AnimatorUpdateListener {
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+public final class ekb implements fkb, v9d {
     public final byte a;
-    public final hkb b;
+    public final File b;
 
-    public ekb(hkb hkbVar, byte b) {
+    public ekb(File file, byte b) {
         this.a = b;
-        this.b = hkbVar;
+        this.b = file;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final InputStream a() {
         byte b = this.a;
-        hkb hkbVar = this.b;
+        File file = this.b;
+        switch (b) {
+            case 2:
+                return new FileInputStream(file);
+            case 3:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
+            case 4:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
+            default:
+                return new FileInputStream(file);
+        }
+    }
+
+    @Override
+    public final Bitmap i(BitmapFactory.Options options) {
+        byte b = this.a;
+        File file = this.b;
         switch (b) {
             case 0:
-                hkbVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hkbVar.invalidate();
-                return;
-            case 1:
-                hkbVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+                return BitmapFactory.decodeFile(file.getPath(), options);
             default:
-                hkbVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hkbVar.invalidate();
-                return;
+                return BitmapFactory.decodeFile(file.getPath(), options);
         }
     }
 }

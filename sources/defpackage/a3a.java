@@ -1,29 +1,9 @@
 package defpackage;
-
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class a3a extends ViewOutlineProvider {
-    public final byte a = 1;
-    public float b;
-
-    public a3a(int i) {
-        this.b = i;
-    }
+public final class a3a extends ax4 implements qw4 {
+    public static final a3a a = new ax4(3, kq4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), cm.O(this.b));
-                return;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                return;
-        }
-    }
-
-    public a3a(float f) {
-        this.b = f;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((kq4) obj).c(obj2, (nz2) obj3);
     }
 }

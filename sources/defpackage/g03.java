@@ -1,34 +1,31 @@
 package defpackage;
+public final class g03 {
+    public static final g03 a;
+    public static final g03 b;
+    public static final g03 c;
+    public static final g03 d;
+    public static final g03 e;
+    public static final g03[] f;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class g03 extends o8 {
-    public final j03 p;
-
-    public g03(j03 j03Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = j03Var;
+    static {
+        ?? r0 = new Enum("CPU_ACQUIRED", 0);
+        a = r0;
+        ?? r1 = new Enum("BLOCKING", 1);
+        b = r1;
+        ?? r3 = new Enum("PARKING", 2);
+        c = r3;
+        ?? r5 = new Enum("DORMANT", 3);
+        d = r5;
+        ?? r7 = new Enum("TERMINATED", 4);
+        e = r7;
+        f = new g03[]{r0, r1, r3, r5, r7};
     }
 
-    @Override
-    public final void dismiss() {
-        d(true);
-        n03 n03Var = this.p.a;
-        n03Var.k = null;
-        n03Var.K = false;
-        if (n03Var.R) {
-            n03Var.b();
-        }
-        View view = n03Var.h;
-        if (view != null) {
-            if (view instanceof pkb) {
-                ((pkb) view).setScaled(false);
-            } else if (view instanceof mkb) {
-                ((mkb) view).setScaled(false);
-            } else if (view instanceof r03) {
-                ((r03) view).setScaled(false);
-            }
-            n03Var.h = null;
-        }
+    public static g03 valueOf(String str) {
+        return (g03) Enum.valueOf(g03.class, str);
+    }
+
+    public static g03[] values() {
+        return (g03[]) f.clone();
     }
 }

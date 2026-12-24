@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.ArrayList;
 public interface eu4 {
-    Object c(Object obj, v03 v03Var);
+    boolean a(ArrayList arrayList, ArrayList arrayList2);
 }

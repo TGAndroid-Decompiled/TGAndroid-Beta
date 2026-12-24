@@ -1,11 +1,24 @@
 package defpackage;
+public final class sya {
+    public int a;
+    public int b;
+    public int[] c = null;
+    public byte d = 1;
+    public wpc e;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class sya extends ViewOutlineProvider {
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), cm.M(24.0f) + view.getHeight(), cm.M(24.0f));
+    public final int a() {
+        int[] iArr = this.c;
+        if (iArr != null) {
+            return iArr[iArr.length - 1];
+        }
+        return this.b;
+    }
+
+    public final int b() {
+        int[] iArr = this.c;
+        if (iArr != null) {
+            return iArr[0];
+        }
+        return this.a;
     }
 }

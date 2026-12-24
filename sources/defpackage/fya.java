@@ -1,113 +1,61 @@
 package defpackage;
+public final class fya extends zh0 {
+    public final int F;
+    public final is4 G;
+    public long H;
+    public boolean I;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.e;
-public final class fya extends fda {
-    public final m0b M;
-
-    public fya(m0b m0bVar, Context context, e eVar, int i, long j, f6c f6cVar) {
-        super(context, eVar, i, j, f6cVar);
-        this.M = m0bVar;
+    public fya(x93 x93Var, da3 da3Var, is4 is4Var, int i, Object obj, long j, long j2, long j3, int i2, is4 is4Var2) {
+        super(x93Var, da3Var, is4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
+        this.F = i2;
+        this.G = is4Var2;
     }
 
     @Override
-    public final void b(boolean z) {
-        hya hyaVar = this.M.z0;
-        hyaVar.setAlpha(1.0f - this.I);
-        hyaVar.setPivotX(hyaVar.getWidth() / 2.0f);
-        hyaVar.setScaleX(((1.0f - this.I) * 0.2f) + 0.8f);
-        hyaVar.setPivotY(cm.M(48.0f));
-        hyaVar.setScaleY(((1.0f - this.I) * 0.2f) + 0.8f);
-    }
-
-    @Override
-    public final boolean f(vk9 vk9Var) {
-        boolean z;
-        rya ryaVar;
-        boolean z2;
-        m0b m0bVar = this.M;
-        t7 t7Var = m0bVar.e0;
-        if (t7Var == null) {
-            return false;
-        }
-        m0bVar.N0 = vk9Var;
-        String obj = t7Var.getSearchField().getText().toString();
-        if (obj.length() == 0 && m0bVar.N0 == null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        m0bVar.L0 = z;
-        m0bVar.C1(false);
-        int i = m0bVar.b0[0].y;
-        if (i == 11) {
-            yza yzaVar = m0bVar.L;
-            if (yzaVar != null) {
-                yzaVar.E(m0bVar.N0, obj);
+    public final void a() {
+        r3a[] r3aVarArr;
+        udb udbVar = this.r;
+        vj2 vj2Var = this.y;
+        vj2Var.getClass();
+        int i = 0;
+        for (r3a r3aVar : (r3a[]) vj2Var.c) {
+            if (r3aVar.I != 0) {
+                r3aVar.I = 0L;
+                r3aVar.C = true;
             }
-            cm.w1(t7Var.getSearchField());
-            return true;
         }
-        if (i == 12 && (ryaVar = m0bVar.M) != null) {
-            hx1 hx1Var = ryaVar.a;
-            zt1 zt1Var = hx1Var.G1;
-            if (zt1Var != null) {
-                zt1Var.e(vk9Var, true);
+        wec c0 = vj2Var.c0(this.F);
+        c0.g(this.G);
+        try {
+            long open = udbVar.open(this.b.b(this.H));
+            if (open != -1) {
+                open += this.H;
             }
-            if (TextUtils.isEmpty(hx1Var.L3) && hx1Var.I3 == null) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            hx1Var.K3 = z2;
-            hx1Var.u0 = z2;
-            hx1Var.Vc(false);
-            hx1Var.yd();
-        }
-        return true;
-    }
-
-    @Override
-    public final void h(boolean z) {
-        boolean z2;
-        int i;
-        int i2;
-        super.h(z);
-        m0b m0bVar = this.M;
-        fya fyaVar = m0bVar.A0;
-        if (m0bVar.M0 && ((m0bVar.getSelectedTab() == 11 || m0bVar.getSelectedTab() == 12) && fyaVar.a())) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        g(z2);
-        t7 t7Var = m0bVar.d0;
-        if (t7Var != null) {
-            if (a() && m0bVar.i1.getUserConfig().p()) {
-                i2 = 2131232457;
-            } else {
-                i2 = 2131232516;
-            }
-            ei9 ei9Var = t7Var.y;
-            if (ei9Var != null && t7Var.H != i2) {
-                if (z) {
-                    t7Var.H = i2;
-                    cm.O3(ei9Var, i2);
+            sd3 sd3Var = new sd3(udbVar, this.H, open);
+            while (true) {
+                long j = this.H;
+                if (i != -1) {
+                    this.H = j + i;
+                    i = c0.f(sd3Var, Integer.MAX_VALUE, true);
                 } else {
-                    t7Var.H = i2;
-                    ei9Var.setImageResource(i2);
+                    c0.a(this.h, 1, (int) j, 0, null);
+                    pve.a(udbVar);
+                    this.I = true;
+                    return;
                 }
             }
+        } catch (Throwable th) {
+            pve.a(udbVar);
+            throw th;
         }
-        t7 t7Var2 = m0bVar.e0;
-        if (t7Var2 != null) {
-            if (fyaVar != null && fyaVar.a() && m0bVar.getSelectedTab() == 11) {
-                i = 2131745472;
-            } else {
-                i = 2131745440;
-            }
-            t7Var2.setSearchFieldHint(on6.M0(i, null));
-        }
+    }
+
+    @Override
+    public final boolean d() {
+        return this.I;
+    }
+
+    @Override
+    public final void c() {
     }
 }

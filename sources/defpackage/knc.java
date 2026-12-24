@@ -1,42 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class knc implements Runnable {
-    public final byte a;
-    public final boc b;
-    public final long c;
+import android.content.Context;
+import androidx.core.widget.NestedScrollView;
+public final class knc extends NestedScrollView {
+    public boolean W;
+    public final lnc a0;
 
-    public knc(boc bocVar, long j, byte b) {
-        this.a = b;
-        this.b = bocVar;
-        this.c = j;
+    public knc(lnc lncVar, Context context) {
+        super(context);
+        this.a0 = lncVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        boc bocVar = this.b;
-        switch (b) {
-            case 0:
-                v18.f(bocVar.currentAccount).k(133, Long.valueOf(j));
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) bocVar.n.X.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ug7 ug7Var = (ug7) arrayList.get(i);
-                        if (ug7Var != null && ug7Var.k != null) {
-                            arrayList2.add(bocVar.getMessagesStorage().e0(ug7Var.f1(), ug7.B0(ug7Var.k)));
-                        } else {
-                            arrayList2.add(null);
-                        }
-                    }
-                    cm.f3(new e47(bocVar, arrayList2, arrayList, (byte) 5));
-                    return;
-                }
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a0.A0();
+    }
+
+    @Override
+    public final void onMeasure(int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.knc.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.a0.A0();
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.W) {
+            return;
         }
+        super.requestLayout();
     }
 }

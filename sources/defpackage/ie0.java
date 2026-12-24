@@ -1,26 +1,15 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class ie0 {
-    public int a;
+public final class ie0 extends oz2 {
+    public Object[] a;
     public int b;
     public int c;
-    public int d;
+    public Object d;
     public int e;
-    public ArrayList f;
-    public ArrayList g;
-    public boolean h;
-    public int i;
-    public int j;
-    public int k;
-    public ArrayList l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
 
-    public final String toString() {
-        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.e |= Integer.MIN_VALUE;
+        return y6e.c(null, this);
     }
 }

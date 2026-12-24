@@ -1,46 +1,38 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
-public final class xzc implements ib3 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+import org.telegram.messenger.voip.VoIPService;
+public final class xzc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
 
-    public xzc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    public xzc(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
     @Override
-    public final void addTransferListener(olc olcVar) {
-        this.a.addTransferListener(olcVar);
-    }
-
-    @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(ob3 ob3Var) {
-        nb3 a = ob3Var.a();
-        a.e = ob3Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$onGroupCallUpdated$16();
+                return;
+            case 1:
+                voIPService.destroyConverting();
+                return;
+            case 2:
+                voIPService.lambda$updateConnectionState$79();
+                return;
+            case 3:
+                voIPService.lambda$updateConnectionState$80();
+                return;
+            case 4:
+                voIPService.lambda$playConnectedSound$85();
+                return;
+            default:
+                voIPService.lambda$onConnectionStateChanged$114();
+                return;
+        }
     }
 }

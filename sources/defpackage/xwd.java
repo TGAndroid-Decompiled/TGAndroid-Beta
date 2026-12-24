@@ -1,58 +1,43 @@
 package defpackage;
-public final class xwd extends hxd {
-    public final transient hxd r;
 
-    public xwd(hxd hxdVar) {
-        super((byte) 3);
-        this.r = hxdVar;
+import java.io.ByteArrayOutputStream;
+import java.util.zip.CRC32;
+public abstract class xwd {
+    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
+
+    public static long a(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
+    public static void b(long j, byte[] bArr, int i) {
+        bArr[i] = (byte) (j >>> 24);
+        bArr[i + 1] = (byte) (j >>> 16);
+        bArr[i + 2] = (byte) (j >>> 8);
+        bArr[i + 3] = (byte) j;
     }
 
-    @Override
-    public final Object get(int i) {
-        hxd hxdVar = this.r;
-        jwf.a(i, hxdVar.size());
-        return hxdVar.get((hxdVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        hxd hxdVar = this.r;
-        int lastIndexOf = hxdVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public static boolean c(int i, String str, byte[] bArr) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (bArr[i + i2] != str.charAt(i2)) {
+                return false;
+            }
         }
-        return (hxdVar.size() - 1) - lastIndexOf;
+        return true;
     }
 
-    @Override
-    public final int lastIndexOf(Object obj) {
-        hxd hxdVar = this.r;
-        int indexOf = hxdVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
+    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
+        byte[] bArr2 = new byte[8];
+        b(bArr.length, bArr2, 0);
+        for (int i = 0; i < 4; i++) {
+            bArr2[i + 4] = (byte) str.charAt(i);
         }
-        return (hxdVar.size() - 1) - indexOf;
-    }
-
-    @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final hxd y() {
-        return this.r;
-    }
-
-    @Override
-    public final hxd subList(int i, int i2) {
-        hxd hxdVar = this.r;
-        jwf.b(i, i2, hxdVar.size());
-        return hxdVar.subList(hxdVar.size() - i2, hxdVar.size() - i).y();
+        byteArrayOutputStream.write(bArr2, 0, 8);
+        byteArrayOutputStream.write(bArr, 0, bArr.length);
+        crc32.reset();
+        crc32.update(bArr2, 4, 4);
+        crc32.update(bArr, 0, bArr.length);
+        byte[] bArr3 = new byte[4];
+        b(crc32.getValue(), bArr3, 0);
+        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

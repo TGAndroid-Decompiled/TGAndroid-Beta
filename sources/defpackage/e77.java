@@ -1,4 +1,10 @@
 package defpackage;
-public final class e77 {
-    public static final e77 a = new Object();
+public interface e77 {
+    e77 a();
+
+    e77 b();
+
+    e77 c(gxf gxfVar);
+
+    bi0 d(p07 p07Var);
 }

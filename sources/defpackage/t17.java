@@ -1,74 +1,84 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class t17 implements Runnable {
-    public final byte a;
-    public final l47 b;
-    public final String c;
-    public final boolean d;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
+public final class t17 extends MediaRouter2$TransferCallback {
+    public final u17 a;
 
-    public t17(l47 l47Var, String str, boolean z, byte b) {
-        this.a = b;
-        this.b = l47Var;
-        this.c = str;
-        this.d = z;
+    public t17(u17 u17Var) {
+        this.a = u17Var;
     }
 
-    @Override
-    public final void run() {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        SQLiteCursor queryFinalized;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                this.b.e1(this.c, this.d, false);
-                return;
-            default:
-                l47 l47Var = this.b;
-                String str = this.c;
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
-                try {
-                    queryFinalized = l47Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
-                } catch (Throwable th) {
-                    th = th;
-                    tL_messages_stickerSet = null;
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        u17 u17Var = this.a;
+        k37 k37Var = (k37) u17Var.w.remove(routingController);
+        if (k37Var != null) {
+            h65 h65Var = (h65) u17Var.s.b;
+            if (k37Var == h65Var.e) {
+                s37 c = h65Var.c();
+                if (h65Var.e() != c) {
+                    h65Var.j(c, 2);
+                    return;
                 }
-                try {
-                    if (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
-                        }
-                        i = queryFinalized.intValue(1);
-                    }
-                    queryFinalized.dispose();
-                } catch (Throwable th2) {
-                    th = th2;
-                    tL_messages_stickerSet = tL_messages_stickerSet2;
-                    sQLiteCursor = queryFinalized;
-                    try {
-                        pj4.g(th, true);
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        tL_messages_stickerSet2 = tL_messages_stickerSet;
-                        l47Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
-                        return;
-                    } catch (Throwable th3) {
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th3;
-                    }
-                }
-                l47Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
                 return;
+            }
+            int i = h65.F;
+            return;
         }
+        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+    }
+
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        s37 s37Var;
+        u17 u17Var = this.a;
+        u17Var.w.remove(routingController);
+        if (routingController2 == u17Var.r.getSystemController()) {
+            h65 h65Var = (h65) u17Var.s.b;
+            s37 c = h65Var.c();
+            if (h65Var.e() != c) {
+                h65Var.j(c, 3);
+                return;
+            }
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = vi6.f(selectedRoutes.get(0)).getId();
+        u17Var.w.put(routingController2, new q17(u17Var, routingController2, id));
+        h65 h65Var2 = (h65) u17Var.s.b;
+        ArrayList arrayList = h65Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                s37Var = (s37) obj;
+                if (s37Var.c() == h65Var2.r && TextUtils.equals(id, s37Var.b)) {
+                    break;
+                }
+            } else {
+                s37Var = null;
+                break;
+            }
+        }
+        if (s37Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            h65Var2.j(s37Var, 3);
+        }
+        u17Var.r(routingController2);
+    }
+
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

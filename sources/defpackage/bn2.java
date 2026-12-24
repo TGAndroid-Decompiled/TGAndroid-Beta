@@ -1,128 +1,72 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class bn2 extends xod {
-    public final boolean l;
-    public final ArrayList m;
-    public final tac n;
-    public v47 o;
-    public zm2 p;
-    public an2 q;
-    public long r;
-    public long s;
+import android.util.Pair;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.regex.Pattern;
+public abstract class bn2 {
+    public static final byte[] a = {0, 0, 0, 1};
+    public static final String[] b = {"", "A", "B", "C"};
+    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
+    public static final byte[] d = {-75, 0, -112, 0, 1};
 
-    public bn2(w84 w84Var) {
-        super((ni0) w84Var.d);
-        this.o = new v47((u47) w84Var.e);
-        this.l = w84Var.b;
-        this.m = new ArrayList();
-        this.n = new tac();
-    }
-
-    @Override
-    public final void A(uac uacVar) {
-        if (this.q != null) {
-            return;
-        }
-        C(uacVar);
-    }
-
-    public final void C(defpackage.uac r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn2.C(uac):void");
-    }
-
-    @Override
-    public final boolean a(g57 g57Var) {
-        ni0 ni0Var = this.k;
-        if (ni0Var.a(g57Var)) {
-            if (!this.l && !ni0Var.i().e.equals(g57Var.e)) {
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final x57 c(sb7 sb7Var, re3 re3Var, long j) {
-        ym2 ym2Var = new ym2(this.k.c(sb7Var, re3Var, j), !this.o.g, this.r, this.s, this.l);
-        this.m.add(ym2Var);
-        return ym2Var;
-    }
-
-    @Override
-    public final void k() {
-        an2 an2Var = this.q;
-        if (an2Var == null) {
-            super.k();
-            return;
-        }
-        throw an2Var;
-    }
-
-    @Override
-    public final void o(x57 x57Var) {
-        ArrayList arrayList = this.m;
-        nif.q(arrayList.remove(x57Var));
-        this.k.o(((ym2) x57Var).a);
-        if (arrayList.isEmpty() && !this.o.e) {
-            zm2 zm2Var = this.p;
-            zm2Var.getClass();
-            C(zm2Var.e);
-        }
-    }
-
-    @Override
-    public final void q() {
-        super.q();
-        this.q = null;
-        this.p = null;
-    }
-
-    @Override
-    public final void t(g57 g57Var) {
-        zm2 zm2Var;
-        zm2 zm2Var2;
-        long j;
-        boolean z = this.l;
+    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
+        char c2;
+        String str = b[i];
+        Integer valueOf = Integer.valueOf(i2);
+        Integer valueOf2 = Integer.valueOf(i3);
         if (z) {
-            v47 v47Var = this.o;
-            this.o = g57Var.e;
-            if (this.p != null) {
-                ArrayList arrayList = this.m;
-                if (!arrayList.isEmpty() && (zm2Var2 = this.p) != null && !this.o.e) {
-                    long j2 = 0;
-                    long j3 = zm2Var2.e.m(0, this.n, 0L).k;
-                    if (v47Var.f) {
-                        j = -j3;
-                    } else {
-                        j = 0;
+            c2 = 'H';
+        } else {
+            c2 = 'L';
+        }
+        Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
+        String str2 = spc.a;
+        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
+        int length = iArr.length;
+        while (length > 0 && iArr[length - 1] == 0) {
+            length--;
+        }
+        for (int i5 = 0; i5 < length; i5++) {
+            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
+        }
+        return sb.toString();
+    }
+
+    public static Pair b(is4 is4Var) {
+        boolean z;
+        an2 d2 = d(is4Var);
+        if (d2 != null && (z = d2.c)) {
+            uaf.p(z);
+            Integer valueOf = Integer.valueOf(d2.a);
+            uaf.p(z);
+            return new Pair(valueOf, Integer.valueOf(d2.b));
+        }
+        return null;
+    }
+
+    public static defpackage.an2 c(java.lang.String r12, java.lang.String[] r13, defpackage.lo2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn2.c(java.lang.String, java.lang.String[], lo2):an2");
+    }
+
+    public static defpackage.an2 d(defpackage.is4 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn2.d(is4):an2");
+    }
+
+    public static boolean e(is4 is4Var) {
+        if (Objects.equals(is4Var.t, "application/x-itut-t35")) {
+            for (byte[] bArr : is4Var.w) {
+                int length = bArr.length;
+                byte[] bArr2 = d;
+                if (length >= bArr2.length) {
+                    for (int i = 0; i < bArr2.length; i++) {
+                        if (bArr[i] == bArr2[i]) {
+                        }
                     }
-                    v47 v47Var2 = this.o;
-                    if (v47Var2.f) {
-                        j2 = j3;
-                    }
-                    long j4 = this.r;
-                    long j5 = v47Var2.b;
-                    long j6 = (((j + j2) + j5) - v47Var.b) + j4;
-                    this.r = j6;
-                    long j7 = v47Var2.d;
-                    long j8 = Long.MIN_VALUE;
-                    if (j7 != Long.MIN_VALUE) {
-                        j8 = (j6 + j7) - j5;
-                    }
-                    this.s = j8;
-                    int size = arrayList.size();
-                    for (int i = 0; i < size; i++) {
-                        ((ym2) arrayList.get(i)).b(this.r, this.s);
-                    }
+                    return true;
                 }
             }
         }
-        zm2 zm2Var3 = this.p;
-        super.t(g57Var);
-        if (z && (zm2Var = this.p) != null && zm2Var == zm2Var3) {
-            C(zm2Var.e);
-        }
+        return false;
     }
 }

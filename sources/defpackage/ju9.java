@@ -1,25 +1,18 @@
 package defpackage;
-public final class ju9 extends d76 {
-    public final e76 e;
 
-    public ju9(e76 e76Var) {
-        this.e = e76Var;
-    }
+import org.telegram.tgnet.TLRPC;
+public interface ju9 {
+    void a();
 
-    @Override
-    public final boolean k() {
-        return false;
-    }
+    void b(int i, int i2);
 
-    @Override
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof ot2;
-        e76 e76Var = this.e;
-        if (z) {
-            e76Var.resumeWith(wjf.a(((ot2) v).a));
-        } else {
-            e76Var.resumeWith(q0e.a(v));
-        }
-    }
+    void c(TLRPC.Photo photo);
+
+    void d(TLRPC.Document document);
+
+    void e(TLRPC.Document document);
+
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

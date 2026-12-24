@@ -1,58 +1,60 @@
 package defpackage;
-public final class w90 extends x33 {
+
+import java.util.List;
+public final class w90 extends p23 {
+    public final String a;
     public final String b;
     public final String c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final ha0 k;
-    public final ca0 l;
-    public final z90 m;
+    public final long d;
+    public final Long e;
+    public final boolean f;
+    public final x90 g;
+    public final wa0 h;
+    public final va0 i;
+    public final aa0 j;
+    public final List k;
+    public final int l;
 
-    public w90(String str, String str2, int i, String str3, String str4, String str5, String str6, String str7, String str8, ha0 ha0Var, ca0 ca0Var, z90 z90Var) {
-        this.b = str;
-        this.c = str2;
-        this.d = i;
-        this.e = str3;
-        this.f = str4;
-        this.g = str5;
-        this.h = str6;
-        this.i = str7;
-        this.j = str8;
-        this.k = ha0Var;
-        this.l = ca0Var;
-        this.m = z90Var;
+    public w90(String str, String str2, String str3, long j, Long l, boolean z, x90 x90Var, wa0 wa0Var, va0 va0Var, aa0 aa0Var, List list, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = j;
+        this.e = l;
+        this.f = z;
+        this.g = x90Var;
+        this.h = wa0Var;
+        this.i = va0Var;
+        this.j = aa0Var;
+        this.k = list;
+        this.l = i;
     }
 
     public final v90 a() {
         ?? obj = new Object();
-        obj.a = this.b;
-        obj.b = this.c;
-        obj.c = this.d;
-        obj.d = this.e;
-        obj.e = this.f;
-        obj.f = this.g;
-        obj.g = this.h;
-        obj.h = this.i;
-        obj.i = this.j;
-        obj.j = this.k;
-        obj.k = this.l;
-        obj.l = this.m;
-        obj.m = (byte) 1;
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = this.h;
+        obj.i = this.i;
+        obj.j = this.j;
+        obj.k = this.k;
+        obj.l = this.l;
+        obj.m = (byte) 7;
         return obj;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof x33) {
-                w90 w90Var = (w90) ((x33) obj);
-                if (this.b.equals(w90Var.b) && this.c.equals(w90Var.c) && this.d == w90Var.d && this.e.equals(w90Var.e)) {
-                    String str = w90Var.f;
-                    String str2 = this.f;
+            if (obj instanceof p23) {
+                w90 w90Var = (w90) ((p23) obj);
+                if (this.a.equals(w90Var.a) && this.b.equals(w90Var.b)) {
+                    String str = w90Var.c;
+                    String str2 = this.c;
                     if (str2 == null) {
                         if (str != null) {
                             return false;
@@ -60,55 +62,59 @@ public final class w90 extends x33 {
                     } else if (!str2.equals(str)) {
                         return false;
                     }
-                    String str3 = w90Var.g;
-                    String str4 = this.g;
-                    if (str4 == null) {
-                        if (str3 != null) {
-                            return false;
-                        }
-                    } else if (!str4.equals(str3)) {
-                        return false;
-                    }
-                    String str5 = w90Var.h;
-                    String str6 = this.h;
-                    if (str6 == null) {
-                        if (str5 != null) {
-                            return false;
-                        }
-                    } else if (!str6.equals(str5)) {
-                        return false;
-                    }
-                    if (this.i.equals(w90Var.i) && this.j.equals(w90Var.j)) {
-                        ha0 ha0Var = w90Var.k;
-                        ha0 ha0Var2 = this.k;
-                        if (ha0Var2 == null) {
-                            if (ha0Var != null) {
+                    if (this.d == w90Var.d) {
+                        Long l = w90Var.e;
+                        Long l2 = this.e;
+                        if (l2 == null) {
+                            if (l != null) {
                                 return false;
                             }
-                        } else if (!ha0Var2.equals(ha0Var)) {
+                        } else if (!l2.equals(l)) {
                             return false;
                         }
-                        ca0 ca0Var = w90Var.l;
-                        ca0 ca0Var2 = this.l;
-                        if (ca0Var2 == null) {
-                            if (ca0Var != null) {
+                        if (this.f == w90Var.f && this.g.equals(w90Var.g)) {
+                            wa0 wa0Var = w90Var.h;
+                            wa0 wa0Var2 = this.h;
+                            if (wa0Var2 == null) {
+                                if (wa0Var != null) {
+                                    return false;
+                                }
+                            } else if (!wa0Var2.equals(wa0Var)) {
                                 return false;
                             }
-                        } else if (!ca0Var2.equals(ca0Var)) {
-                            return false;
-                        }
-                        z90 z90Var = w90Var.m;
-                        z90 z90Var2 = this.m;
-                        if (z90Var2 == null) {
-                            if (z90Var == null) {
+                            va0 va0Var = w90Var.i;
+                            va0 va0Var2 = this.i;
+                            if (va0Var2 == null) {
+                                if (va0Var != null) {
+                                    return false;
+                                }
+                            } else if (!va0Var2.equals(va0Var)) {
+                                return false;
+                            }
+                            aa0 aa0Var = w90Var.j;
+                            aa0 aa0Var2 = this.j;
+                            if (aa0Var2 == null) {
+                                if (aa0Var != null) {
+                                    return false;
+                                }
+                            } else if (!aa0Var2.equals(aa0Var)) {
+                                return false;
+                            }
+                            List list = w90Var.k;
+                            List list2 = this.k;
+                            if (list2 == null) {
+                                if (list != null) {
+                                    return false;
+                                }
+                            } else if (!list2.equals(list)) {
+                                return false;
+                            }
+                            if (this.l == w90Var.l) {
                                 return true;
                             }
                             return false;
-                        } else if (z90Var2.equals(z90Var)) {
-                            return true;
-                        } else {
-                            return false;
                         }
+                        return false;
                     }
                     return false;
                 }
@@ -122,54 +128,85 @@ public final class w90 extends x33 {
     public final int hashCode() {
         int hashCode;
         int hashCode2;
+        int i;
         int hashCode3;
         int hashCode4;
         int hashCode5;
-        int hashCode6 = (((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d) * 1000003) ^ this.e.hashCode()) * 1000003;
-        int i = 0;
-        String str = this.f;
+        int hashCode6 = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        int i2 = 0;
+        String str = this.c;
         if (str == null) {
             hashCode = 0;
         } else {
             hashCode = str.hashCode();
         }
-        int i2 = (hashCode6 ^ hashCode) * 1000003;
-        String str2 = this.g;
-        if (str2 == null) {
+        long j = this.d;
+        int i3 = (((hashCode6 ^ hashCode) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        Long l = this.e;
+        if (l == null) {
             hashCode2 = 0;
         } else {
-            hashCode2 = str2.hashCode();
+            hashCode2 = l.hashCode();
         }
-        int i3 = (i2 ^ hashCode2) * 1000003;
-        String str3 = this.h;
-        if (str3 == null) {
+        int i4 = (i3 ^ hashCode2) * 1000003;
+        if (this.f) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        int hashCode7 = (((i4 ^ i) * 1000003) ^ this.g.hashCode()) * 1000003;
+        wa0 wa0Var = this.h;
+        if (wa0Var == null) {
             hashCode3 = 0;
         } else {
-            hashCode3 = str3.hashCode();
+            hashCode3 = wa0Var.hashCode();
         }
-        int hashCode7 = (((((i3 ^ hashCode3) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003;
-        ha0 ha0Var = this.k;
-        if (ha0Var == null) {
+        int i5 = (hashCode7 ^ hashCode3) * 1000003;
+        va0 va0Var = this.i;
+        if (va0Var == null) {
             hashCode4 = 0;
         } else {
-            hashCode4 = ha0Var.hashCode();
+            hashCode4 = va0Var.hashCode();
         }
-        int i4 = (hashCode7 ^ hashCode4) * 1000003;
-        ca0 ca0Var = this.l;
-        if (ca0Var == null) {
+        int i6 = (i5 ^ hashCode4) * 1000003;
+        aa0 aa0Var = this.j;
+        if (aa0Var == null) {
             hashCode5 = 0;
         } else {
-            hashCode5 = ca0Var.hashCode();
+            hashCode5 = aa0Var.hashCode();
         }
-        int i5 = (i4 ^ hashCode5) * 1000003;
-        z90 z90Var = this.m;
-        if (z90Var != null) {
-            i = z90Var.hashCode();
+        int i7 = (i6 ^ hashCode5) * 1000003;
+        List list = this.k;
+        if (list != null) {
+            i2 = list.hashCode();
         }
-        return i5 ^ i;
+        return ((i7 ^ i2) * 1000003) ^ this.l;
     }
 
     public final String toString() {
-        return "CrashlyticsReport{sdkVersion=" + this.b + ", gmpAppId=" + this.c + ", platform=" + this.d + ", installationUuid=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ", appQualitySessionId=" + this.h + ", buildVersion=" + this.i + ", displayVersion=" + this.j + ", session=" + this.k + ", ndkPayload=" + this.l + ", appExitInfo=" + this.m + "}";
+        StringBuilder sb = new StringBuilder("Session{generator=");
+        sb.append(this.a);
+        sb.append(", identifier=");
+        sb.append(this.b);
+        sb.append(", appQualitySessionId=");
+        sb.append(this.c);
+        sb.append(", startedAt=");
+        sb.append(this.d);
+        sb.append(", endedAt=");
+        sb.append(this.e);
+        sb.append(", crashed=");
+        sb.append(this.f);
+        sb.append(", app=");
+        sb.append(this.g);
+        sb.append(", user=");
+        sb.append(this.h);
+        sb.append(", os=");
+        sb.append(this.i);
+        sb.append(", device=");
+        sb.append(this.j);
+        sb.append(", events=");
+        sb.append(this.k);
+        sb.append(", generatorType=");
+        return nu9.l(sb, this.l, "}");
     }
 }

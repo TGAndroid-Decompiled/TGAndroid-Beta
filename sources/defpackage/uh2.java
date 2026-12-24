@@ -1,34 +1,30 @@
 package defpackage;
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class uh2 implements ResultCallback {
-    public final ki2 a;
-    public final yh2 b;
+public final class uh2 implements uf2 {
+    public final TLObject a;
+    public final ji2 b;
 
-    public uh2(yh2 yh2Var, ki2 ki2Var) {
-        this.b = yh2Var;
-        this.a = ki2Var;
+    public uh2(ji2 ji2Var, TLObject tLObject) {
+        this.b = ji2Var;
+        this.a = tLObject;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        List list = (List) obj;
-        ArrayList d = this.a.d(7);
-        yh2 yh2Var = this.b;
-        v18.f(yh2Var.a).d(new nd2(this, d, (byte) 8));
-        yh2Var.T1 = false;
+    public final void a(TLRPC.User user) {
+        this.b.x0(user);
     }
 
     @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override
-    public final void onError(Throwable th) {
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.F0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+        }
     }
 }

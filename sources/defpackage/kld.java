@@ -1,11 +1,10 @@
 package defpackage;
+public final class kld {
+    public final lld a;
+    public final awb b;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-public interface kld {
-    Bitmap canvasBitmap(int i);
-
-    Paint font(int i);
-
-    Bitmap image(int i);
+    public kld(lld lldVar, awb awbVar) {
+        this.a = lldVar;
+        this.b = awbVar;
+    }
 }

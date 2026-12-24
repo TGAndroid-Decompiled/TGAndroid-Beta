@@ -1,35 +1,29 @@
 package defpackage;
-public final class a70 implements j58 {
+public final class a70 implements m08 {
     public static final a70 a = new Object();
-    public static final fi4 b = fi4.c("sdkVersion");
-    public static final fi4 c = fi4.c("model");
-    public static final fi4 d = fi4.c("hardware");
-    public static final fi4 e = fi4.c("device");
-    public static final fi4 f = fi4.c("product");
-    public static final fi4 g = fi4.c("osBuild");
-    public static final fi4 h = fi4.c("manufacturer");
-    public static final fi4 i = fi4.c("fingerprint");
-    public static final fi4 j = fi4.c("locale");
-    public static final fi4 k = fi4.c("country");
-    public static final fi4 l = fi4.c("mccMnc");
-    public static final fi4 m = fi4.c("applicationBuild");
+    public static final pe4 b = pe4.c("pid");
+    public static final pe4 c = pe4.c("processName");
+    public static final pe4 d = pe4.c("reasonCode");
+    public static final pe4 e = pe4.c("importance");
+    public static final pe4 f = pe4.c("pss");
+    public static final pe4 g = pe4.c("rss");
+    public static final pe4 h = pe4.c("timestamp");
+    public static final pe4 i = pe4.c("traceFile");
+    public static final pe4 j = pe4.c("buildIdMappingForArch");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        xk xkVar = (xk) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, ((q90) xkVar).a);
-        q90 q90Var = (q90) xkVar;
-        k58Var.a(c, q90Var.b);
-        k58Var.a(d, q90Var.c);
-        k58Var.a(e, q90Var.d);
-        k58Var.a(f, q90Var.e);
-        k58Var.a(g, q90Var.f);
-        k58Var.a(h, q90Var.g);
-        k58Var.a(i, q90Var.h);
-        k58Var.a(j, q90Var.i);
-        k58Var.a(k, q90Var.j);
-        k58Var.a(l, q90Var.k);
-        k58Var.a(m, q90Var.l);
+        q13 q13Var = (q13) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.e(b, ((o90) q13Var).a);
+        o90 o90Var = (o90) q13Var;
+        n08Var.a(c, o90Var.b);
+        n08Var.e(d, o90Var.c);
+        n08Var.e(e, o90Var.d);
+        n08Var.g(f, o90Var.e);
+        n08Var.g(g, o90Var.f);
+        n08Var.g(h, o90Var.g);
+        n08Var.a(i, o90Var.h);
+        n08Var.a(j, o90Var.i);
     }
 }

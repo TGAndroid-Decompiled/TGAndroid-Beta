@@ -1,361 +1,235 @@
 package defpackage;
 
-import android.animation.LayoutTransition;
-import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.TypedArray;
-import android.graphics.Canvas;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-public final class ex4 extends FrameLayout {
-    public final ArrayList a;
-    public final ArrayList b;
-    public View.OnApplyWindowInsetsListener c;
-    public boolean d;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import android.opengl.GLUtils;
+import android.opengl.Matrix;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
+public final class ex4 implements GLSurfaceView.Renderer {
+    public final boolean D;
+    public final byte E;
+    public boolean F;
+    public float G;
+    public int a;
+    public int b;
+    public ls5 c;
+    public float l;
+    public final Context q;
+    public Bitmap r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public boolean w;
+    public int x;
+    public int y;
+    public float d = 0.0f;
+    public float e = 0.0f;
+    public volatile float f = 0.0f;
+    public volatile float g = 0.0f;
+    public volatile float h = 1.0f;
+    public float i = 0.0f;
+    public volatile float j = 0.0f;
+    public float k = 0.0f;
+    public final float[] m = new float[16];
+    public final float[] n = new float[16];
+    public final float[] o = new float[16];
+    public final float[] p = new float[16];
+    public int z = p0c.Ek;
+    public int A = p0c.Fk;
+    public final int B = p0c.Ok;
+    public final int C = p0c.Pk;
 
-    public ex4(Context context, AttributeSet attributeSet, dy4 dy4Var) {
-        super(context, attributeSet);
-        Activity activity;
-        String str;
-        context.getClass();
-        attributeSet.getClass();
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-        this.d = true;
-        String classAttribute = attributeSet.getClassAttribute();
-        int i = 0;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, uh9.b, 0, 0);
-        classAttribute = classAttribute == null ? obtainStyledAttributes.getString(0) : classAttribute;
-        String string = obtainStyledAttributes.getString(1);
-        obtainStyledAttributes.recycle();
-        int id = getId();
-        ax4 C = dy4Var.C(id);
-        if (classAttribute != null && C == null) {
-            if (id == -1) {
-                if (string != null) {
-                    str = " with tag ".concat(string);
-                } else {
-                    str = "";
-                }
-                wzb.b(ny6.m("FragmentContainerView must have an android:id to add Fragment ", classAttribute, str));
-                throw null;
-            }
-            xx4 H = dy4Var.H();
-            context.getClassLoader();
-            ax4 a = H.a(classAttribute);
-            a.getClass();
-            a.R = id;
-            a.S = id;
-            a.T = string;
-            a.N = dy4Var;
-            cx4 cx4Var = dy4Var.w;
-            a.O = cx4Var;
-            a.Y = true;
-            if (cx4Var == null) {
-                activity = null;
-            } else {
-                activity = cx4Var.a;
-            }
-            if (activity != null) {
-                a.Y = true;
-            }
-            ef0 ef0Var = new ef0(dy4Var);
-            ef0Var.o = true;
-            a.Z = this;
-            a.J = true;
-            ef0Var.f(getId(), a, string);
-            if (!ef0Var.g) {
-                dy4 dy4Var2 = ef0Var.q;
-                if (dy4Var2.w != null && !dy4Var2.J) {
-                    dy4Var2.z(true);
-                    ef0 ef0Var2 = dy4Var2.h;
-                    if (ef0Var2 != null) {
-                        ef0Var2.r = false;
-                        ef0Var2.d();
-                        if (dy4.K(3)) {
-                            Log.d("FragmentManager", "Reversing mTransitioningOp " + dy4Var2.h + " as part of execSingleAction for action " + ef0Var);
-                        }
-                        dy4Var2.h.e(false, false);
-                        dy4Var2.h.a(dy4Var2.L, dy4Var2.M);
-                        ArrayList arrayList = dy4Var2.h.a;
-                        int size = arrayList.size();
-                        int i2 = 0;
-                        while (i2 < size) {
-                            Object obj = arrayList.get(i2);
-                            i2++;
-                            ax4 ax4Var = ((ty4) obj).b;
-                            if (ax4Var != null) {
-                                ax4Var.y = false;
-                            }
-                        }
-                        dy4Var2.h = null;
-                    }
-                    ef0Var.a(dy4Var2.L, dy4Var2.M);
-                    dy4Var2.b = true;
-                    try {
-                        dy4Var2.W(dy4Var2.L, dy4Var2.M);
-                        dy4Var2.d();
-                        dy4Var2.h0();
-                        dy4Var2.v();
-                        ((HashMap) dy4Var2.c.c).values().removeAll(Collections.singleton(null));
-                    } catch (Throwable th) {
-                        dy4Var2.d();
-                        throw th;
-                    }
-                }
-            } else {
-                wzb.b("This transaction is already being added to the back stack");
-                throw null;
-            }
+    public ex4(Context context, int i, int i2) {
+        this.l = 0.0f;
+        this.q = context;
+        this.D = i;
+        this.E = i2;
+        if (i2 == 2) {
+            this.l = 1.0f;
         }
-        ArrayList w = dy4Var.c.w();
-        int size2 = w.size();
-        while (i < size2) {
-            Object obj2 = w.get(i);
-            i++;
-            ax4 ax4Var2 = ((qy4) obj2).c;
-            getId();
-        }
+        b();
     }
 
-    public final void a(View view) {
-        if (this.b.contains(view)) {
-            this.a.add(view);
+    public static int a(int i, String str) {
+        int[] iArr = new int[1];
+        int glCreateShader = GLES20.glCreateShader(i);
+        if (glCreateShader == 0) {
+            return 0;
         }
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
+        }
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        throw new RuntimeException("Could not compile program: " + glGetShaderInfoLog + " " + str);
     }
 
-    @Override
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        ax4 ax4Var;
-        view.getClass();
-        Object tag = view.getTag(2131296441);
-        if (tag instanceof ax4) {
-            ax4Var = (ax4) tag;
+    public final void b() {
+        boolean z;
+        int i = p0c.b5;
+        boolean z2 = false;
+        if (fp2.h(p0c.v0(null, i, false)) < 0.5d) {
+            z = true;
         } else {
-            ax4Var = null;
+            z = false;
         }
-        if (ax4Var != null) {
-            super.addView(view, i, layoutParams);
-            return;
+        this.w = z;
+        this.x = fp2.f(this.l, p0c.v0(null, this.z, false), p0c.v0(null, this.B, false));
+        this.y = fp2.f(this.l, p0c.v0(null, this.A, false), p0c.v0(null, this.C, false));
+        if (this.D && fp2.h(p0c.v0(null, i, false)) < 0.5d) {
+            z2 = true;
         }
-        throw new IllegalStateException(("Views added to a FragmentContainerView must be associated with a Fragment. View " + view + " is not associated with a Fragment.").toString());
+        this.F = z2;
     }
 
     @Override
-    public final WindowInsets dispatchApplyWindowInsets(WindowInsets windowInsets) {
-        cod i;
-        windowInsets.getClass();
-        cod h = cod.h(null, windowInsets);
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = this.c;
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.getClass();
-            WindowInsets onApplyWindowInsets = onApplyWindowInsetsListener.onApplyWindowInsets(this, windowInsets);
-            onApplyWindowInsets.getClass();
-            i = cod.h(null, onApplyWindowInsets);
+    public final void onDrawFrame(GL10 gl10) {
+        float f;
+        GLES20.glClear(16640);
+        GLES20.glEnable(2929);
+        float[] fArr = this.o;
+        if (this.E == 4) {
+            f = 40.0f;
         } else {
-            i = c2d.i(this, h);
+            f = 0.0f;
         }
-        if (!i.a.n()) {
-            int childCount = getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                c2d.b(getChildAt(i2), i);
-            }
-        }
-        return windowInsets;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.getClass();
-        if (this.d) {
-            ArrayList arrayList = this.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                super.drawChild(canvas, (View) obj, getDrawingTime());
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        canvas.getClass();
-        view.getClass();
-        if (this.d) {
-            ArrayList arrayList = this.a;
-            if (!arrayList.isEmpty() && arrayList.contains(view)) {
-                return false;
-            }
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void endViewTransition(View view) {
-        view.getClass();
-        this.b.remove(view);
-        if (this.a.remove(view)) {
-            this.d = true;
-        }
-        super.endViewTransition(view);
-    }
-
-    public final <F extends ax4> F getFragment() {
-        ax4 ax4Var;
-        dx4 dx4Var;
-        dy4 s;
-        ex4 ex4Var = this;
-        while (true) {
-            if (ex4Var != 0) {
-                Object tag = ex4Var.getTag(2131296441);
-                if (tag instanceof ax4) {
-                    ax4Var = (ax4) tag;
-                } else {
-                    ax4Var = null;
-                }
-                if (ax4Var != null) {
-                    break;
-                }
-                ViewParent parent = ex4Var.getParent();
-                if (parent instanceof View) {
-                    ex4Var = (View) parent;
-                } else {
-                    ex4Var = 0;
-                }
-            } else {
-                ax4Var = null;
-                break;
-            }
-        }
-        if (ax4Var != null) {
-            if (ax4Var.t()) {
-                s = ax4Var.l();
-            } else {
-                cq4.j("The Fragment ", ax4Var, " that owns View ", this, " has already been destroyed. Nested fragments should always use the child FragmentManager.");
-                return null;
-            }
-        } else {
-            Context context = getContext();
-            while (true) {
-                if (context instanceof ContextWrapper) {
-                    if (context instanceof dx4) {
-                        dx4Var = (dx4) context;
-                        break;
-                    }
-                    context = ((ContextWrapper) context).getBaseContext();
-                } else {
-                    dx4Var = null;
-                    break;
-                }
-            }
-            if (dx4Var != null) {
-                s = dx4Var.s();
-            } else {
-                cq4.f(this, " is not within a subclass of FragmentActivity.", "View ");
-                return null;
-            }
-        }
-        return (F) s.C(getId());
-    }
-
-    @Override
-    public final WindowInsets onApplyWindowInsets(WindowInsets windowInsets) {
-        windowInsets.getClass();
-        return windowInsets;
-    }
-
-    @Override
-    public final void removeAllViewsInLayout() {
-        int childCount = getChildCount();
-        while (true) {
-            childCount--;
-            if (-1 < childCount) {
-                View childAt = getChildAt(childCount);
-                childAt.getClass();
-                a(childAt);
-            } else {
-                super.removeAllViewsInLayout();
+        Matrix.setLookAtM(fArr, 0, 0.0f, f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(this.p, 0);
+        Matrix.translateM(this.p, 0, 0.0f, this.e, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.i) - this.j, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.d) - this.f, 0.0f, 1.0f, 0.0f);
+        Matrix.multiplyMM(this.m, 0, this.o, 0, this.p, 0);
+        float[] fArr2 = this.m;
+        Matrix.multiplyMM(fArr2, 0, this.n, 0, fArr2, 0);
+        ls5 ls5Var = this.c;
+        if (ls5Var != null) {
+            ls5Var.b = (float) Math.toRadians(this.d + this.f);
+            this.c.c = (float) Math.toRadians(this.i + this.j);
+            this.c.d = (float) Math.toRadians(this.g);
+            this.c.e = this.h;
+            ls5 ls5Var2 = this.c;
+            ls5Var2.getClass();
+            ls5Var2.J = this.w;
+            ls5Var2.E = this.x;
+            ls5Var2.F = this.y;
+            float[] fArr3 = this.m;
+            float[] fArr4 = this.p;
+            int i = this.a;
+            int i2 = this.b;
+            float f2 = this.s;
+            float f3 = this.u;
+            float f4 = this.t;
+            float f5 = this.v;
+            float f6 = this.k;
+            float f7 = this.l;
+            float f8 = this.G;
+            if (ls5Var2.a != null) {
+                float min = Math.min(1.0f, (Math.max(0.0f, Math.min(f8, 0.1f)) / 0.22f) + ls5Var2.z);
+                ls5Var2.z = min;
+                no3 no3Var = ls5Var2.a;
+                no3Var.B = ls5Var2.e;
+                no3Var.C = (byte) 0;
+                no3Var.c(i, i2, ls5Var2.b, ls5Var2.c, ls5Var2.d, f8, min * ls5Var2.A, f6, false);
                 return;
             }
+            if (ls5Var2.Z != null) {
+                GLES20.glBindTexture(3553, ls5Var2.o);
+                GLUtils.texImage2D(3553, 0, ls5Var2.Z, 0);
+                ls5Var2.Z = null;
+            }
+            GLES20.glUniform1i(ls5Var2.l, 0);
+            GLES20.glUniform1f(ls5Var2.s, ls5Var2.x);
+            GLES20.glUniform1f(ls5Var2.t, ls5Var2.z);
+            GLES20.glUniform1f(ls5Var2.v, f6);
+            GLES20.glUniform1f(ls5Var2.w, f7);
+            GLES20.glUniformMatrix4fv(ls5Var2.g, 1, false, fArr3, 0);
+            GLES20.glUniformMatrix4fv(ls5Var2.h, 1, false, fArr4, 0);
+            GLES20.glUniform1f(ls5Var2.K, ls5Var2.B);
+            GLES20.glUniform1f(ls5Var2.L, ls5Var2.C);
+            GLES20.glUniform1f(ls5Var2.M, ls5Var2.D);
+            GLES20.glUniform1f(ls5Var2.P, ls5Var2.G);
+            GLES20.glUniform3f(ls5Var2.N, Color.red(ls5Var2.E) / 255.0f, Color.green(ls5Var2.E) / 255.0f, Color.blue(ls5Var2.E) / 255.0f);
+            GLES20.glUniform3f(ls5Var2.O, Color.red(ls5Var2.F) / 255.0f, Color.green(ls5Var2.F) / 255.0f, Color.blue(ls5Var2.F) / 255.0f);
+            GLES20.glUniform3f(ls5Var2.Q, Color.red(ls5Var2.H) / 255.0f, Color.green(ls5Var2.H) / 255.0f, Color.blue(ls5Var2.H) / 255.0f);
+            GLES20.glUniform3f(ls5Var2.R, Color.red(ls5Var2.I) / 255.0f, Color.green(ls5Var2.I) / 255.0f, Color.blue(ls5Var2.I) / 255.0f);
+            GLES20.glUniform2f(ls5Var2.S, i, i2);
+            GLES20.glUniform4f(ls5Var2.T, f2, f3, f4, f5);
+            GLES20.glUniform1i(ls5Var2.W, ls5Var2.J ? 1 : 0);
+            float f9 = ls5Var2.d0 + f8;
+            ls5Var2.d0 = f9;
+            GLES20.glUniform1f(ls5Var2.X, f9);
+            for (int i3 = 0; i3 < ls5Var2.a0; i3++) {
+                int i4 = i3 * 3;
+                GLES20.glBindBuffer(34962, ls5Var2.c0[i4]);
+                GLES20.glVertexAttribPointer(ls5Var2.q, 2, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, ls5Var2.c0[i4 + 1]);
+                GLES20.glVertexAttribPointer(ls5Var2.r, 3, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, ls5Var2.c0[i4 + 2]);
+                GLES20.glVertexAttribPointer(ls5Var2.p, 3, 5126, false, 0, 0);
+                GLES20.glUniform1i(ls5Var2.U, i3);
+                GLES20.glUniform1i(ls5Var2.V, ls5Var2.b0);
+                GLES20.glDrawArrays(4, 0, ls5Var2.y[i3] / 3);
+            }
+            float f10 = ls5Var2.z;
+            if (f10 < 1.0f) {
+                float f11 = f10 + 0.07272727f;
+                ls5Var2.z = f11;
+                if (f11 > 1.0f) {
+                    ls5Var2.z = 1.0f;
+                }
+            }
+            float f12 = ls5Var2.x + 5.0E-4f;
+            ls5Var2.x = f12;
+            if (f12 > 1.0f) {
+                ls5Var2.x = f12 - 1.0f;
+            }
         }
     }
 
     @Override
-    public final void removeView(View view) {
-        view.getClass();
-        a(view);
-        super.removeView(view);
-    }
-
-    @Override
-    public final void removeViewAt(int i) {
-        View childAt = getChildAt(i);
-        childAt.getClass();
-        a(childAt);
-        super.removeViewAt(i);
-    }
-
-    @Override
-    public final void removeViewInLayout(View view) {
-        view.getClass();
-        a(view);
-        super.removeViewInLayout(view);
-    }
-
-    @Override
-    public final void removeViews(int i, int i2) {
-        int i3 = i + i2;
-        for (int i4 = i; i4 < i3; i4++) {
-            View childAt = getChildAt(i4);
-            childAt.getClass();
-            a(childAt);
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        float f;
+        this.a = i;
+        this.b = i2;
+        GLES20.glViewport(0, 0, i, i2);
+        float f2 = i / i2;
+        if (this.E == 4) {
+            f = 12.0f;
+        } else {
+            f = 53.13f;
         }
-        super.removeViews(i, i2);
+        Matrix.perspectiveM(this.n, 0, f, f2, 1.0f, 200.0f);
     }
 
     @Override
-    public final void removeViewsInLayout(int i, int i2) {
-        int i3 = i + i2;
-        for (int i4 = i; i4 < i3; i4++) {
-            View childAt = getChildAt(i4);
-            childAt.getClass();
-            a(childAt);
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        ls5 ls5Var = this.c;
+        if (ls5Var != null) {
+            no3 no3Var = ls5Var.a;
+            if (no3Var != null) {
+                no3Var.b();
+                ls5Var.a = null;
+            } else {
+                GLES20.glDeleteProgram(ls5Var.f);
+            }
         }
-        super.removeViewsInLayout(i, i2);
-    }
-
-    public final void setDrawDisappearingViewsLast(boolean z) {
-        this.d = z;
-    }
-
-    @Override
-    public void setLayoutTransition(LayoutTransition layoutTransition) {
-        throw new UnsupportedOperationException("FragmentContainerView does not support Layout Transitions or animateLayoutChanges=\"true\".");
-    }
-
-    @Override
-    public void setOnApplyWindowInsetsListener(View.OnApplyWindowInsetsListener onApplyWindowInsetsListener) {
-        this.c = onApplyWindowInsetsListener;
-    }
-
-    @Override
-    public final void startViewTransition(View view) {
-        view.getClass();
-        if (view.getParent() == this) {
-            this.b.add(view);
+        ls5 ls5Var2 = new ls5(this.q, this.E);
+        this.c = ls5Var2;
+        Bitmap bitmap = this.r;
+        if (bitmap != null && ls5Var2.a == null) {
+            ls5Var2.Z = bitmap;
         }
-        super.startViewTransition(view);
+        if (this.F) {
+            ls5Var2.B = 1.0f;
+            ls5Var2.C = 0.2f;
+        }
     }
 }

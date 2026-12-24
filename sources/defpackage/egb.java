@@ -1,22 +1,12 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class egb extends ClickableSpan {
-    public final hfb a;
-
-    public egb(hfb hfbVar) {
-        this.a = hfbVar;
+public final class egb extends kn8 {
+    @Override
+    public final boolean Q() {
+        return true;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.a.run();
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public final boolean y() {
+        return false;
     }
 }

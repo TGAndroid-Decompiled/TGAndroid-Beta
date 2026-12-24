@@ -1,32 +1,22 @@
 package defpackage;
+public final class m40 {
+    public static final m40 a;
+    public static final m40 b;
+    public static final m40[] c;
 
-import java.io.File;
-public final class m40 implements Runnable {
-    public final byte a;
-    public final a50 b;
-    public final x40 c;
-    public final File d;
-
-    public m40(a50 a50Var, x40 x40Var, File file, byte b) {
-        this.a = b;
-        this.b = a50Var;
-        this.c = x40Var;
-        this.d = file;
+    static {
+        ?? r0 = new Enum("DISABLED", 0);
+        a = r0;
+        ?? r1 = new Enum("RNNOISE", 1);
+        b = r1;
+        c = new m40[]{r0, r1};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        File file = this.d;
-        x40 x40Var = this.c;
-        a50 a50Var = this.b;
-        switch (b) {
-            case 0:
-                a50Var.g.V(x40Var.a, file);
-                return;
-            default:
-                a50Var.g.V(x40Var.a, file);
-                return;
-        }
+    public static m40 valueOf(String str) {
+        return (m40) Enum.valueOf(m40.class, str);
+    }
+
+    public static m40[] values() {
+        return (m40[]) c.clone();
     }
 }

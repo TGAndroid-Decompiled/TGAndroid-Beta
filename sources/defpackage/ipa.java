@@ -1,12 +1,10 @@
 package defpackage;
-public interface ipa {
-    boolean f();
 
-    long i();
-
-    boolean u(wm6 wm6Var);
-
-    long v();
-
-    void w(long j);
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ipa {
+    public final TLRPC.TL_dialog a = new TLRPC.TL_dialog();
+    public TLObject b;
+    public int c;
+    public CharSequence d;
 }

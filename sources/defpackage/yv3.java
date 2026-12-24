@@ -1,21 +1,21 @@
 package defpackage;
+public enum yv3 implements ek {
+    ED256(-260),
+    ED512(-261),
+    ED25519(-8),
+    ES256(-7),
+    ECDH_HKDF_256(-25),
+    ES384(-35),
+    ES512(-36);
+    
+    public final short a;
 
-import org.telegram.tgnet.TLRPC;
-public final class yv3 implements Runnable {
-    public final byte a;
-    public final bw3 b;
-    public final TLRPC.Document c;
-    public final ug7 d;
-
-    public yv3(bw3 bw3Var, TLRPC.Document document, ug7 ug7Var, byte b) {
-        this.a = b;
-        this.b = bw3Var;
-        this.c = document;
-        this.d = ug7Var;
+    yv3(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yv3.run():void");
+    public final int a() {
+        return this.a;
     }
 }

@@ -3,14 +3,14 @@ package org.telegram.utils.recorder.audio;
 import java.io.File;
 import java.nio.ByteBuffer;
 public final class b implements Runnable {
-    public final byte a = 1;
+    public final byte a = 0;
     public final long b;
     public final Object c;
     public final Object d;
 
-    public b(a50 a50Var, x40 x40Var, long j) {
-        this.c = a50Var;
-        this.d = x40Var;
+    public b(q40 q40Var, n40 n40Var, long j) {
+        this.c = q40Var;
+        this.d = n40Var;
         this.b = j;
     }
 
@@ -26,7 +26,7 @@ public final class b implements Runnable {
             case 0:
                 d dVar = (d) obj2;
                 Exception exc = (Exception) obj;
-                h40 h40Var = dVar.f;
+                x30 x30Var = dVar.f;
                 File file = dVar.a;
                 ByteBuffer byteBuffer = dVar.s;
                 if (!dVar.w) {
@@ -106,23 +106,23 @@ public final class b implements Runnable {
                         j = 0;
                     }
                     if (dVar.z > 0) {
-                        h40Var.b("RNNoise summary: frames=" + dVar.z + ", averageMs=" + ((dVar.A / dVar.z) / 1000000.0d) + ", maxMs=" + (dVar.B / 1000000.0d));
+                        x30Var.b("RNNoise summary: frames=" + dVar.z + ", averageMs=" + ((dVar.A / dVar.z) / 1000000.0d) + ", maxMs=" + (dVar.B / 1000000.0d));
                     }
                     long j2 = this.b;
-                    StringBuilder o = wz8.o(j2, "capture stopped: samples=", ", durationMs=");
+                    StringBuilder o = vu8.o(j2, "capture stopped: samples=", ", durationMs=");
                     o.append((1000 * j2) / 48000);
                     o.append(", bytes=");
                     o.append(j);
                     o.append(", maxQueuedChunks=");
                     o.append(dVar.y);
-                    h40Var.b(o.toString());
-                    d40 d40Var = dVar.g;
-                    a50 a50Var = (a50) d40Var.c;
+                    x30Var.b(o.toString());
+                    t30 t30Var = dVar.g;
+                    q40 q40Var = (q40) t30Var.c;
                     if (exc3 == null) {
-                        a50Var.a((x40) d40Var.b, j);
-                        a50Var.i.post(new o40(d40Var, d40Var.a, j2, (byte) 1));
+                        q40Var.a((n40) t30Var.b, j);
+                        q40Var.i.post(new e40(t30Var, t30Var.a, j2, (byte) 1));
                     } else {
-                        a50Var.i.post(new ei2(d40Var, d40Var.a, exc3, (byte) 11));
+                        q40Var.i.post(new bh2(t30Var, t30Var.a, exc3, (byte) 11));
                     }
                     dVar.j.quitSafely();
                     dVar.l.clear();
@@ -130,14 +130,14 @@ public final class b implements Runnable {
                 }
                 return;
             default:
-                a50 a50Var2 = (a50) obj2;
-                x40 x40Var = (x40) obj;
+                q40 q40Var2 = (q40) obj2;
+                n40 n40Var = (n40) obj;
                 try {
-                    bArr = AudioRecorderNative.e(x40Var.b.getAbsolutePath());
+                    bArr = AudioRecorderNative.e(n40Var.b.getAbsolutePath());
                 } catch (Throwable th5) {
-                    a50Var2.h.a("final waveform extraction failed", th5);
+                    q40Var2.h.a("final waveform extraction failed", th5);
                 }
-                a50Var2.i.post(new jm7(a50Var2, x40Var, this.b, bArr, (byte) 2));
+                q40Var2.i.post(new ph7(q40Var2, n40Var, this.b, bArr, (byte) 2));
                 return;
         }
     }

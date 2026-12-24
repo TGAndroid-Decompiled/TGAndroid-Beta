@@ -1,4 +1,23 @@
 package defpackage;
-public interface e96 {
-    void a(int i);
+
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class e96 implements View.OnAttachStateChangeListener {
+    public final LaunchActivity a;
+
+    public e96(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
+    }
 }

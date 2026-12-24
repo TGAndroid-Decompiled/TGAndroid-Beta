@@ -1,20 +1,20 @@
 package defpackage;
+public final class jn2 {
+    public final kn2 a;
+    public final int b;
+    public final int c;
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jn2 extends c4 {
-    public static final Parcelable.Creator<jn2> CREATOR = new evd((byte) 1);
-    public final Intent a;
-
-    public jn2(Intent intent) {
-        this.a = intent;
+    public jn2(kn2 kn2Var, int i, int i2) {
+        this.a = kn2Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.k(parcel, 1, this.a, i);
-        hkf.s(parcel, r);
+    public final float a(float f) {
+        return (f / this.a.d[this.c]) * this.b;
+    }
+
+    public final float b(float f) {
+        return (f / this.a.d[this.c]) * (this.b + 1);
     }
 }

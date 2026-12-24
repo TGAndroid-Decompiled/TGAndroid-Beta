@@ -1,42 +1,57 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class lt9 {
-    private volatile AtomicReferenceArray<Object> array;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+public final class lt9 extends HorizontalScrollView {
+    public final byte a;
+    public final FrameLayout b;
 
-    public lt9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+    public lt9(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    public final int a() {
-        return this.array.length();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int mode = View.MeasureSpec.getMode(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                int i3 = ((mt9) this.b).L;
+                if (mode == Integer.MIN_VALUE) {
+                    i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+                }
+                setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        qyb textSelectionHelper;
+        switch (this.a) {
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                ps9 ps9Var = ((qw9) this.b).F;
+                if (ps9Var != null && (textSelectionHelper = ps9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
+                    textSelectionHelper.v();
+                }
+                invalidate();
+                return;
+            default:
+                super.onScrollChanged(i, i2, i3, i4);
+                return;
         }
-        return null;
-    }
-
-    public final void c(int i, n13 n13Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, n13Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, n13Var);
-        this.array = atomicReferenceArray2;
     }
 }

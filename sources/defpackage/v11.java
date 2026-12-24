@@ -1,16 +1,36 @@
 package defpackage;
-public final class v11 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final byte[] d;
-    public final int e;
+public final class v11 extends b21 {
+    @Override
+    public final float a() {
+        return 1.0f;
+    }
 
-    public v11(String str, int i, int i2, byte[] bArr, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = bArr;
-        this.e = i3;
+    @Override
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624131;
+    }
+
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskBlurer";
+        }
+        return "blitWithMaskBlurer";
     }
 }

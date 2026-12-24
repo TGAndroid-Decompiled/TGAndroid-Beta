@@ -1,50 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-public final class zg0 extends t3b {
-    public final byte R0;
+import org.telegram.tgnet.ConnectionsManager;
+public abstract class zg0 {
+    protected final int currentAccount;
+    private k5 parentAccountInstance;
 
-    public zg0(Context context, byte b) {
-        super(context);
-        this.R0 = b;
+    public zg0(int i) {
+        this.parentAccountInstance = k5.a(i);
+        this.currentAccount = i;
     }
 
-    @Override
-    public final boolean k(CharSequence charSequence) {
-        switch (this.R0) {
-            case 0:
-                return l(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
-        }
+    public final k5 getAccountInstance() {
+        return this.parentAccountInstance;
     }
 
-    @Override
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.R0) {
-            case 1:
-                return super.l(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 2:
-                return super.l(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
+    public final gs getAppGlobalConfig() {
+        return getMessagesController().n4;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.R0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final hh8 getColorPalette() {
+        return hh8.e(this.parentAccountInstance.a);
+    }
+
+    public final ConnectionsManager getConnectionsManager() {
+        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
+    }
+
+    public final yx2 getContactsController() {
+        return yx2.r(this.parentAccountInstance.a);
+    }
+
+    public final ot3 getDownloadController() {
+        return ot3.q(this.parentAccountInstance.a);
+    }
+
+    public final uf4 getFileLoader() {
+        return uf4.I(this.parentAccountInstance.a);
+    }
+
+    public final vg4 getFileRefController() {
+        return vg4.n(this.parentAccountInstance.a);
+    }
+
+    public final qk6 getLocationController() {
+        return qk6.f(this.parentAccountInstance.a);
+    }
+
+    public final uz6 getMediaDataController() {
+        return uz6.e0(this.parentAccountInstance.a);
+    }
+
+    public final f87 getMemberRequestsController() {
+        return f87.a(this.parentAccountInstance.a);
+    }
+
+    public final pk7 getMessagesController() {
+        return pk7.u1(this.parentAccountInstance.a);
+    }
+
+    public final en7 getMessagesStorage() {
+        return en7.a0(this.parentAccountInstance.a);
+    }
+
+    public final xw7 getNotificationCenter() {
+        return xw7.f(this.parentAccountInstance.a);
+    }
+
+    public final vy7 getNotificationsController() {
+        return vy7.n(this.parentAccountInstance.a);
+    }
+
+    public final q8a getSecretChatHelper() {
+        return q8a.i(this.parentAccountInstance.a);
+    }
+
+    public final pia getSendMessagesHelper() {
+        return pia.B(this.parentAccountInstance.a);
+    }
+
+    public final tdb getStatsController() {
+        return tdb.c(this.parentAccountInstance.a);
+    }
+
+    public final znc getUserConfig() {
+        return znc.h(this.parentAccountInstance.a);
     }
 }

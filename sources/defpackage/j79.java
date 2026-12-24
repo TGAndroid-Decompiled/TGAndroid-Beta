@@ -1,25 +1,18 @@
 package defpackage;
-
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-public final class j79 extends URLSpan {
-    public final String a;
-    public final s79 b;
-
-    public j79(s79 s79Var, String str, String str2) {
-        super(str);
-        this.b = s79Var;
-        this.a = str2;
+public final class j79 extends k79 implements g46, ow4 {
+    public final void c() {
+        ((j79) getReflected()).c();
     }
 
     @Override
-    public final void onClick(View view) {
-        l21.u(this.b.f.getParentActivity(), this.a);
+    public final d46 computeReflected() {
+        pj9.a.getClass();
+        return this;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(true);
+    public final Object invoke(Object obj, Object obj2) {
+        c();
+        throw null;
     }
 }

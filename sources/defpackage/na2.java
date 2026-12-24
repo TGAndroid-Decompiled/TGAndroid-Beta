@@ -1,57 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.EditText;
-public final class na2 implements ViewTreeObserver.OnGlobalFocusChangeListener {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+public final class na2 extends c83 {
+    public final qa2 j2;
 
-    public na2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public na2(qa2 qa2Var, Context context, k0c k0cVar, int i) {
+        super(i, k0cVar, context);
+        this.j2 = qa2Var;
     }
 
     @Override
-    public final void onGlobalFocusChanged(View view, View view2) {
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ta2) obj).w0();
-                return;
-            case 1:
-                ui7 ui7Var = (ui7) obj;
-                if (!ui7Var.w0 && (view2 instanceof EditText)) {
-                    cm.w1(ui7Var.V);
-                    cm.g3(new fi7(ui7Var, (EditText) view2, (byte) 0), 200L);
-                    return;
-                }
-                return;
-            case 2:
-                ((tw9) obj).J0();
-                return;
-            case 3:
-                ky9 ky9Var = (ky9) obj;
-                if (view2 != null && ky9Var.I(view2) != null) {
-                    z = true;
-                }
-                ky9Var.m3 = z;
-                if (view2 instanceof yv9) {
-                    ky9Var.X3 = (yv9) view2;
-                    return;
-                }
-                return;
-            default:
-                t1a t1aVar = (t1a) obj;
-                t1aVar.z();
-                v1a v1aVar = t1aVar.w;
-                if (v1aVar != null) {
-                    v1aVar.invalidate();
-                    return;
-                }
-                return;
+    public final void H(int i, int i2) {
+        if (i2 > i) {
+            this.j2.F.C0(0, bm.M(30.0f), null);
         }
+    }
+
+    @Override
+    public final boolean onTextContextMenuItem(int i) {
+        if (i != 2131296496 && i != 16908320) {
+            if (i != 16908322 && i != 16908321) {
+                return super.onTextContextMenuItem(i);
+            }
+            return false;
+        }
+        return this.j2.g0();
     }
 }

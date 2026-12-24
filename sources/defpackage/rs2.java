@@ -1,98 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class rs2 extends yqc {
-    static {
-        yqc.h(new yqc());
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class rs2 {
+    public final byte a;
+    public final ys2 b;
+
+    public rs2(ys2 ys2Var, byte b) {
+        this.a = b;
+        this.b = ys2Var;
     }
 
-    public static zqc i(jo7 jo7Var, uk3 uk3Var) {
-        long j;
-        TLRPC.User user = jo7Var.c;
-        if (user != null) {
-            zqc M = zqc.M(rs2.class);
-            long j2 = user.id;
-            M.C = j2;
-            M.d = (int) (j2 ^ (j2 >>> 32));
-            M.H = user;
-            M.I = uk3Var;
-            return M;
-        }
-        TLRPC.Chat chat = jo7Var.b;
-        zqc M2 = zqc.M(rs2.class);
-        if (chat != null) {
-            j = -chat.id;
-        } else {
-            j = 0;
-        }
-        M2.C = j;
-        M2.d = (int) (j ^ (j >>> 32));
-        M2.H = chat;
-        M2.I = uk3Var;
-        return M2;
-    }
-
-    @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        yk3 yk3Var = (yk3) view;
-        yk3Var.setDialogCellDelegate((uk3) zqcVar.I);
-        Object obj = zqcVar.H;
-        boolean z2 = true;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            yk3Var.T0 = dg2.e0(ztc.w0, chat);
-            TLRPC.Dialog S0 = ep7.s1(ztc.w0).S0(-chat.id);
-            if (S0 != null) {
-                z2 = false;
-            }
-            yk3Var.S0 = z2;
-            if (S0 != null) {
-                yk3Var.setCustomMessageWithoutRebuild(null);
-                yk3Var.d0(S0, 0, 0);
+    public final void a() {
+        byte b = this.a;
+        ys2 ys2Var = this.b;
+        switch (b) {
+            case 0:
+                Bundle c = ((op) ys2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    ss2 ss2Var = ys2Var.x;
+                    HashMap hashMap = ss2Var.b;
+                    HashMap hashMap2 = ss2Var.a;
+                    Bundle bundle = ss2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        ss2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            ss2Var.b.put(str2, num2);
+                        }
+                        return;
+                    }
+                    return;
+                }
                 return;
-            }
-            yk3Var.setCustomMessageWithoutRebuild(on6.G(chat.participants_count, "Members", new Object[0]));
-            yk3Var.c0(-chat.id, null, 0, false, false);
-        } else if (obj instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) obj;
-            yk3Var.T0 = dg2.f0(ztc.w0, user);
-            TLRPC.Dialog S02 = ep7.s1(ztc.w0).S0(user.id);
-            if (S02 != null) {
-                z2 = false;
-            }
-            yk3Var.S0 = z2;
-            if (S02 != null) {
-                yk3Var.setCustomMessageWithoutRebuild(null);
-                yk3Var.d0(S02, 0, 0);
+            default:
+                gt4 gt4Var = (gt4) ((ht4) ys2Var).K.a;
+                gt4Var.d.b(gt4Var, gt4Var, null);
                 return;
-            }
-            yk3Var.setCustomMessageWithoutRebuild(on6.M0(2131753143, null));
-            yk3Var.c0(user.id, null, 0, false, false);
         }
-    }
-
-    @Override
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        if (zqcVar.d == zqcVar2.d) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        yk3 yk3Var = new yk3(null, context, false, i, f6cVar);
-        yk3Var.R0 = true;
-        return yk3Var;
-    }
-
-    @Override
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        if (zqcVar.d == zqcVar2.d) {
-            return true;
-        }
-        return false;
     }
 }

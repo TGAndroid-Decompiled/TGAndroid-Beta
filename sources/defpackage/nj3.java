@@ -1,35 +1,27 @@
 package defpackage;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class nj3 extends b4 implements ScheduledFuture {
-    public final ScheduledFuture n;
+import org.telegram.tgnet.tl.TL_account;
+public final class nj3 implements cqc {
+    public final byte a;
+    public final om3 b;
 
-    public nj3(mj3 mj3Var) {
-        this.n = mj3Var.b(new uu6(this));
+    public nj3(om3 om3Var, byte b) {
+        this.a = b;
+        this.b = om3Var;
     }
 
     @Override
-    public final int compareTo(Delayed delayed) {
-        return this.n.compareTo(delayed);
-    }
-
-    @Override
-    public final void d() {
-        boolean z;
-        ScheduledFuture scheduledFuture = this.n;
-        Object obj = this.a;
-        if ((obj instanceof u3) && ((u3) obj).a) {
-            z = true;
-        } else {
-            z = false;
+    public final void a(Object obj) {
+        byte b = this.a;
+        om3 om3Var = this.b;
+        switch (b) {
+            case 0:
+                om3Var.Q1 = (Long) obj;
+                om3Var.r5();
+                return;
+            default:
+                om3Var.r4((TL_account.TL_birthday) obj);
+                return;
         }
-        scheduledFuture.cancel(z);
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.n.getDelay(timeUnit);
     }
 }

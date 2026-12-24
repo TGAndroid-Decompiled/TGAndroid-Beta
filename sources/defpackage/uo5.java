@@ -1,49 +1,72 @@
 package defpackage;
 
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-public final class uo5 implements hca {
-    public final vo5 a;
+import java.util.List;
+public final class uo5 implements nn7 {
+    public final String a;
+    public final String b;
+    public final List c;
 
-    public uo5(vo5 vo5Var) {
-        this.a = vo5Var;
+    public uo5(String str, String str2, List list) {
+        this.a = str;
+        this.b = str2;
+        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
     }
 
     @Override
-    public final cu6 A0() {
-        return this.a.x.X1;
-    }
-
-    @Override
-    public final boolean B1(int i) {
-        return true;
-    }
-
-    @Override
-    public final cu6 c1() {
+    public final is4 a() {
         return null;
     }
 
     @Override
-    public final void o(int i) {
-        vo5 vo5Var = this.a;
-        wo5 wo5Var = vo5Var.x;
-        if (i >= 0 && i == vo5Var.n && !vo5Var.h) {
-            boolean z = true;
-            int i2 = vo5Var.f - 1;
-            if (wo5Var.s1.getVisibility() != 0) {
-                z = false;
-            }
-            vo5Var.f();
-            if (vo5Var.f > i2) {
-                wo5Var.E0(i2);
-            }
-            if (!vo5Var.d.e() && wo5Var.m1.Y0()) {
-                wo5Var.s1.e(false, z);
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && uo5.class == obj.getClass()) {
+            uo5 uo5Var = (uo5) obj;
+            if (TextUtils.equals(this.a, uo5Var.a) && TextUtils.equals(this.b, uo5Var.b) && this.c.equals(uo5Var.c)) {
+                return true;
             }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = i * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return this.c.hashCode() + ((i3 + i2) * 31);
+    }
+
+    public final String toString() {
+        String str;
+        String str2 = this.a;
+        if (str2 != null) {
+            str = o40.l(vu8.p(" [", str2, ", "), this.b, "]");
+        } else {
+            str = "";
+        }
+        return "HlsTrackMetadataEntry".concat(str);
     }
 
     @Override
-    public final void V1(ArrayList arrayList) {
+    public final void b(v07 v07Var) {
     }
 }

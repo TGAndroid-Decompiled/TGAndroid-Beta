@@ -1,6 +1,10 @@
 package defpackage;
 
-import android.view.View;
-public interface vx7 extends ux7 {
-    void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr);
+import android.app.Notification;
+import android.app.PendingIntent;
+import android.graphics.drawable.Icon;
+public abstract class vx7 {
+    public static Notification.Action.Builder a(Icon icon, CharSequence charSequence, PendingIntent pendingIntent) {
+        return new Notification.Action.Builder(icon, charSequence, pendingIntent);
+    }
 }

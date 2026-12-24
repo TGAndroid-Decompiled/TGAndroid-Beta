@@ -1,91 +1,17 @@
 package defpackage;
-public abstract class ggf {
-    public static int a(eg1 eg1Var, int i, int i2, int i3) {
-        boolean z;
-        if (Math.max(Math.max(i, i2), i3) <= 31) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.f(z);
-        int i4 = (1 << i) - 1;
-        int i5 = (1 << i2) - 1;
-        sbf.a(sbf.a(i4, i5), 1 << i3);
-        if (eg1Var.b() >= i) {
-            int f = eg1Var.f(i);
-            if (f == i4) {
-                if (eg1Var.b() >= i2) {
-                    int f2 = eg1Var.f(i2);
-                    f += f2;
-                    if (f2 == i5) {
-                        if (eg1Var.b() < i3) {
-                            return -1;
-                        }
-                        return eg1Var.f(i3) + f;
-                    }
-                } else {
-                    return -1;
-                }
-            }
-            return f;
-        }
-        return -1;
+public final class ggf implements m08 {
+    public static final ggf a = new Object();
+
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static void b(eg1 eg1Var) {
-        eg1Var.n(3);
-        eg1Var.n(8);
-        boolean e = eg1Var.e();
-        boolean e2 = eg1Var.e();
-        if (e) {
-            eg1Var.n(5);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        if (e2) {
-            eg1Var.n(6);
-        }
-    }
-
-    public static void c(eg1 eg1Var) {
-        int i;
-        int f;
-        int f2 = eg1Var.f(2);
-        int i2 = 6;
-        if (f2 == 0) {
-            eg1Var.n(6);
-            return;
-        }
-        int i3 = 5;
-        int a = a(eg1Var, 5, 8, 16) + 1;
-        if (f2 == 1) {
-            eg1Var.n(a * 7);
-        } else if (f2 == 2) {
-            if (eg1Var.e()) {
-                i2 = 8;
-                i = 1;
-                i3 = 7;
-            } else {
-                i = 5;
-            }
-            int i4 = 0;
-            while (i4 < a) {
-                if (eg1Var.e()) {
-                    eg1Var.n(7);
-                    f = 0;
-                } else {
-                    if (eg1Var.f(2) == 3 && eg1Var.f(i3) * i != 0) {
-                        eg1Var.m();
-                    }
-                    f = eg1Var.f(i2) * i;
-                    if (f != 0 && f != 180) {
-                        eg1Var.m();
-                    }
-                    eg1Var.m();
-                }
-                if (f != 0 && f != 180 && eg1Var.e()) {
-                    i4++;
-                }
-                i4++;
-            }
-        }
+        throw new ClassCastException();
     }
 }

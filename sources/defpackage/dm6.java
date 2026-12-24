@@ -1,161 +1,146 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
-import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class dm6 extends TextureView implements c8a, TextureView.SurfaceTextureListener {
-    public final br4 a;
-    public volatile Surface b;
-    public volatile boolean c;
-    public int d;
-    public int e;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import java.util.HashSet;
+public class dm6 extends TextView implements h0c {
+    public final tx9 a;
+    public final ci6 b;
+    public int c;
+    public final cp6 d;
 
-    public dm6(Context context, br4 br4Var) {
+    public dm6(cp6 cp6Var, Context context) {
         super(context);
-        this.a = br4Var;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
+        this.d = cp6Var;
+        int i = p0c.C6;
+        tx9 d0 = p0c.d0(p0c.p1(0.1f, p0c.v0(null, i, false)), 7, -1);
+        this.a = d0;
+        ci6 ci6Var = new ci6();
+        this.b = ci6Var;
+        q1c q1cVar = r1c.a;
+        this.c = p0c.p1(0.1f, p0c.v0(null, i, false));
+        d0.setCallback(this);
+        ci6Var.D = true;
+        ci6Var.u = 0.8f;
     }
 
-    @Override
-    public final void a(int i, int i2) {
-        cm.f3(new cu(this, i, i2, (byte) 9));
-    }
-
-    @Override
-    public final boolean b() {
-        return this.c;
-    }
-
-    public final void c() {
-        boolean z;
-        if (isAttachedToWindow() && getWindowVisibility() == 0 && isShown()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-    }
-
-    @Override
-    public Surface getSurface() {
-        return this.b;
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        c();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int defaultSize = View.getDefaultSize(Integer.MAX_VALUE, i);
-        int defaultSize2 = View.getDefaultSize(Integer.MAX_VALUE, i2);
-        int i4 = this.d;
-        if (i4 > 0 && (i3 = this.e) > 0 && defaultSize > 0 && defaultSize2 > 0) {
-            float f = i4 / i3;
-            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
-            return;
-        }
-        setMeasuredDimension(defaultSize, defaultSize2);
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.b = new Surface(surfaceTexture);
-        x6a.I(this, null);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        Surface surface = this.b;
-        this.b = null;
-        x6a.I(this, new bm6(surface, surfaceTexture, (byte) 2));
+    public boolean a() {
         return false;
     }
 
     @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int i;
-        xl6 xl6Var = (xl6) this.a.b;
-        if (!xl6Var.y) {
-            xl6Var.onFirstFrameRendered();
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.C6));
+        hashSet.add(Integer.valueOf(p0c.we));
+    }
+
+    public boolean b() {
+        return true;
+    }
+
+    public final void c() {
+        CharSequence text;
+        Layout layout = getLayout();
+        if (layout == null || (text = layout.getText()) == null) {
+            return;
         }
-        dm6 dm6Var = xl6Var.e;
-        if (dm6Var != null && dm6Var.isAvailable() && fk6.e(512)) {
-            int videoWidth = xl6Var.e.getVideoWidth();
-            int videoHeight = xl6Var.e.getVideoHeight();
-            if (videoWidth > 0 && videoHeight > 0) {
-                if (xl6Var.e.getMeasuredWidth() < xl6Var.getMeasuredWidth() || xl6Var.e.getMeasuredHeight() < xl6Var.getMeasuredHeight()) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    if (elapsedRealtime - xl6Var.n >= 100) {
-                        xl6Var.n = elapsedRealtime;
-                        int i2 = 48;
-                        if (videoWidth >= videoHeight) {
-                            i = le9.f(videoHeight * 48, videoWidth, 1);
-                        } else {
-                            i2 = le9.f(videoWidth * 48, videoHeight, 1);
-                            i = 48;
-                        }
-                        Bitmap bitmap = xl6Var.h;
-                        if (bitmap == null || bitmap.getWidth() != i2 || xl6Var.h.getHeight() != i) {
-                            xl6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-                        }
-                        try {
-                            xl6Var.e.getBitmap(xl6Var.h);
-                            Utilities.stackBlurBitmap(xl6Var.h, 3);
-                            ea1 ea1Var = xl6Var.f;
-                            ea1Var.c = xl6Var.h;
-                            ea1Var.invalidate();
-                        } catch (Exception e) {
-                            pj4.g(e, true);
-                        }
-                    }
-                }
-            }
-        }
+        kd6 kd6Var = new kd6(true);
+        kd6Var.q = bm.M(3.0f);
+        kd6Var.r = bm.M(6.0f);
+        int length = text.length();
+        kd6Var.d(layout, 0, 0.0f);
+        layout.getSelectionPath(0, length, kd6Var);
+        RectF rectF = bm.P;
+        rectF.set(kd6Var.s, kd6Var.u, kd6Var.t, kd6Var.v);
+        this.a.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        ci6 ci6Var = this.b;
+        ci6Var.m(kd6Var);
+        ci6Var.k(4.0f);
+        int themedColor = this.d.getThemedColor(p0c.we);
+        ci6Var.h(p0c.p1(0.85f, themedColor), p0c.p1(2.0f, themedColor), p0c.p1(3.5f, themedColor), p0c.p1(6.0f, themedColor));
+        ci6Var.l();
     }
 
     @Override
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
+    public final void onDraw(Canvas canvas) {
+        float paddingTop;
+        canvas.save();
+        if ((getGravity() & 16) != 0 && getLayout() != null) {
+            paddingTop = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
+        } else {
+            paddingTop = getPaddingTop();
+        }
+        canvas.translate(getPaddingLeft(), paddingTop);
+        this.a.draw(canvas);
+        canvas.restore();
+        super.onDraw(canvas);
+        boolean a = a();
+        ci6 ci6Var = this.b;
+        if (!a && !ci6Var.d()) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(getPaddingLeft(), paddingTop);
+        ci6Var.draw(canvas);
+        canvas.restore();
+        invalidate();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
         c();
     }
 
     @Override
-    public final void onWindowVisibilityChanged(int i) {
-        boolean z;
-        super.onWindowVisibilityChanged(i);
-        if (isAttachedToWindow() && i == 0 && isShown()) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean b = b();
+        tx9 tx9Var = this.a;
+        if (b && motionEvent.getAction() == 0) {
+            tx9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            tx9Var.setState(new int[]{16842910, 16842919});
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 1) {
+            tx9Var.setState(new int[0]);
         }
-        this.c = z;
+        return super.onTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        c();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            int p1 = p0c.p1(0.1f, p0c.v0(null, p0c.C6, false));
+            tx9 tx9Var = this.a;
+            if (tx9Var != null && p1 != this.c) {
+                p0c.F1(tx9Var, p1, true);
+            }
+            this.c = p1;
+            ci6 ci6Var = this.b;
+            if (ci6Var != null) {
+                int themedColor = this.d.getThemedColor(p0c.we);
+                ci6Var.h(p0c.p1(0.85f, themedColor), p0c.p1(2.0f, themedColor), p0c.p1(3.5f, themedColor), p0c.p1(6.0f, themedColor));
+            }
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

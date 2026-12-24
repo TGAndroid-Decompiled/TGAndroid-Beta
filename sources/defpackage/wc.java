@@ -8,7 +8,7 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-public final class wc extends View implements c6c {
+public final class wc extends View implements h0c {
     public final ImageReceiver a;
     public final String b;
     public final String c;
@@ -20,29 +20,29 @@ public final class wc extends View implements c6c {
     public StaticLayout r;
     public float s;
     public float w;
-    public final f6c x;
+    public final k0c x;
 
-    public wc(android.content.Context r9, defpackage.p07 r10, java.lang.String r11, int r12, defpackage.f6c r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wc.<init>(android.content.Context, p07, java.lang.String, int, f6c):void");
+    public wc(android.content.Context r9, defpackage.xv6 r10, java.lang.String r11, int r12, defpackage.k0c r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wc.<init>(android.content.Context, xv6, java.lang.String, int, k0c):void");
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         float paddingLeft = getPaddingLeft();
         ImageReceiver imageReceiver = this.a;
-        imageReceiver.h0(paddingLeft, (getMeasuredHeight() - cm.M(30.0f)) / 2.0f, cm.M(30.0f), cm.M(30.0f));
+        imageReceiver.g0(paddingLeft, (getMeasuredHeight() - bm.M(30.0f)) / 2.0f, bm.M(30.0f), bm.M(30.0f));
         imageReceiver.g(canvas);
-        float M = paddingLeft + cm.M(30.0f) + cm.M(12.0f);
+        float M = paddingLeft + bm.M(30.0f) + bm.M(12.0f);
         if (this.e != null) {
             canvas.save();
             canvas.translate(M - this.h, (getMeasuredHeight() - this.e.getHeight()) / 2.0f);
             this.e.draw(canvas);
-            M = M + this.f + cm.M(6.0f);
+            M = M + this.f + bm.M(6.0f);
             canvas.restore();
         }
         if (this.r != null) {
             canvas.save();
-            canvas.translate(M - this.w, cm.O(1.6f) + ((getMeasuredHeight() - this.r.getHeight()) / 2.0f));
+            canvas.translate(M - this.w, bm.O(1.6f) + ((getMeasuredHeight() - this.r.getHeight()) / 2.0f));
             this.r.draw(canvas);
             canvas.restore();
         }
@@ -65,7 +65,7 @@ public final class wc extends View implements c6c {
         float f;
         float f2;
         float f3;
-        int size = (((View.MeasureSpec.getSize(i) - cm.M(30.0f)) - cm.M(12.0f)) - getPaddingLeft()) - getPaddingRight();
+        int size = (((View.MeasureSpec.getSize(i) - bm.M(30.0f)) - bm.M(12.0f)) - getPaddingLeft()) - getPaddingRight();
         StaticLayout staticLayout = this.e;
         if (staticLayout == null || staticLayout.getWidth() != size) {
             TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
@@ -90,7 +90,7 @@ public final class wc extends View implements c6c {
                 f2 = 0.0f;
             }
             this.f = f2;
-            int M = size - ((int) (f2 + cm.M(8.0f)));
+            int M = size - ((int) (f2 + bm.M(8.0f)));
             TextPaint textPaint2 = this.n;
             StaticLayout staticLayout3 = new StaticLayout(TextUtils.ellipsize(this.c, textPaint2, M, truncateAt), textPaint2, Math.max(0, M), alignment, 1.0f, 0.0f, false);
             this.r = staticLayout3;
@@ -106,9 +106,9 @@ public final class wc extends View implements c6c {
             this.s = f4;
         }
         if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            setMeasuredDimension((int) Math.min(cm.M(12.0f) + cm.M(30.0f) + getPaddingLeft() + this.f + cm.M(8.0f) + this.s + getPaddingRight(), View.MeasureSpec.getSize(i)), cm.M(48.0f));
+            setMeasuredDimension((int) Math.min(bm.M(12.0f) + bm.M(30.0f) + getPaddingLeft() + this.f + bm.M(8.0f) + this.s + getPaddingRight(), View.MeasureSpec.getSize(i)), bm.M(48.0f));
         } else if (View.MeasureSpec.getMode(i) == 1073741824) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), cm.M(48.0f));
+            setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(48.0f));
         }
     }
 
@@ -116,13 +116,13 @@ public final class wc extends View implements c6c {
     public final void updateColors() {
         TextPaint textPaint = this.n;
         try {
-            int u0 = j6c.u0(j6c.y8, this.x);
+            int u0 = p0c.u0(p0c.y8, this.x);
             this.d.setColor(u0);
             textPaint.setColor(u0);
             textPaint.setAlpha(102);
             invalidate();
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
         }
     }
 

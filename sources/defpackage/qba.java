@@ -1,47 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class qba extends bn {
-    public final hn d;
-    public final int e;
-    public final ScrollSlidingTextTabStrip f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class qba extends AnimatorListenerAdapter {
+    public final byte a;
+    public final sba b;
 
-    public qba(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
-        super(context);
-        this.f = scrollSlidingTextTabStrip;
-        this.e = i;
-        this.d = new hn(360L, this, i83.h);
+    public qba(sba sbaVar, byte b) {
+        this.a = b;
+        this.b = sbaVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(this.f.s0);
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (cm.U1(1.0f, 0.5f, d) * 255.0f));
-        } else {
-            canvas2 = canvas;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        sba sbaVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                sbaVar.H = null;
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                sbaVar.H = null;
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                sbaVar.M = 0.0f;
+                sbaVar.H = null;
+                sbaVar.L = false;
+                sbaVar.d(true, false);
+                return;
         }
-        super.onDraw(canvas2);
-        if (i > 0) {
-            canvas2.restore();
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.f.r == this.e) {
-            z = true;
-        } else {
-            z = false;
-        }
-        accessibilityNodeInfo.setSelected(z);
     }
 }

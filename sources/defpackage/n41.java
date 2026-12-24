@@ -1,52 +1,49 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-public final class n41 extends r31 {
-    public float a;
-    public m41 b;
-    public xf0 c;
-    public ko d;
-    public boolean e;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.ArrayMap;
+import android.util.Log;
+import java.util.ArrayDeque;
+public final class n41 implements Parcelable {
+    public static final Parcelable.Creator<n41> CREATOR = new m41((byte) 0);
+    public final Bundle a;
+
+    public n41(Object obj) {
+        ArrayMap arrayMap = b51.a;
+        String i = b51.i(obj.getClass());
+        if (Log.isLoggable("CarApp.Bun", 3)) {
+            Log.d("CarApp.Bun", "Bundling ".concat(i));
+        }
+        this.a = b51.o(obj, i, new z41(null, "", new ArrayDeque()));
+    }
+
+    public final Object a() {
+        ArrayMap arrayMap = b51.a;
+        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
+        Bundle bundle = this.a;
+        if (isLoggable) {
+            String str = (String) b51.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
+            if (str == null) {
+                str = "unknown";
+            }
+            Log.d("CarApp.Bun", "Unbundling ".concat(str));
+        }
+        return b51.f(bundle, new z41(null, "", new ArrayDeque()));
+    }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
+    public final int describeContents() {
+        return 0;
     }
 
-    public void setProgress(float f) {
-        boolean z;
-        float f2;
-        boolean z2 = this.e;
-        float f3 = 1.0f;
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        boolean z3 = false;
-        if (i < 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z2 != z) {
-            if (i < 0) {
-                z3 = true;
-            }
-            this.e = z3;
-            ViewPropertyAnimator animate = this.c.animate();
-            if (this.e) {
-                f2 = 0.78f;
-            } else {
-                f2 = 1.0f;
-            }
-            ViewPropertyAnimator scaleX = animate.scaleX(f2);
-            if (this.e) {
-                f3 = 0.78f;
-            }
-            scaleX.scaleY(f3).setDuration(320L).setInterpolator(i83.h).start();
-        }
-        this.a = f;
-        this.b.invalidate();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
     }
 
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+    public n41(Bundle bundle) {
+        this.a = bundle;
     }
 }

@@ -1,17 +1,34 @@
 package defpackage;
-public final class z4f implements j58 {
-    public static final z4f a = new Object();
+public final class z4f extends gle {
+    private static final z4f zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
 
     static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+        ?? gleVar = new gle();
+        zzb = gleVar;
+        gle.k(z4f.class, gleVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new ije(zzb);
+                }
+                return new gle();
+            }
+            return new xte(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

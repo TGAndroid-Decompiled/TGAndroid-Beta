@@ -1,10 +1,8 @@
 package defpackage;
-public abstract class vwc {
-    public boolean a() {
-        return false;
-    }
+public interface vwc {
+    void a();
 
-    public boolean b(int[] iArr) {
-        return false;
-    }
+    void b();
+
+    void c();
 }

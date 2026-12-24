@@ -1,122 +1,168 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.ui.Components.RadialProgress2;
-public final class pw8 extends Drawable {
-    public final TextPaint a;
-    public final TextPaint b;
-    public RadialProgress2 c;
-    public boolean d;
-    public StaticLayout g;
-    public StaticLayout h;
-    public String e = "";
-    public CharSequence f = "";
-    public int m = -1;
-    public final int i = cm.M(64.0f);
-    public final int j = cm.M(10.66f);
-    public final int k = cm.M(12.0f);
-    public final int l = cm.M(4.0f);
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class pw8 extends yv8 {
+    public final ArrayList H2;
 
-    public pw8() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        textPaint.setTextSize(cm.M(15.0f));
-        textPaint.setTypeface(cm.o());
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        textPaint2.setTextSize(cm.M(13.0f));
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        boolean z = this.d;
-        TextPaint textPaint = this.b;
-        TextPaint textPaint2 = this.a;
-        if (z) {
-            int alpha = textPaint2.getAlpha();
-            int alpha2 = textPaint.getAlpha();
-            textPaint2.setColor(j6c.v0(null, j6c.A6, false));
-            textPaint2.setAlpha(alpha);
-            textPaint.setColor(j6c.v0(null, j6c.s6, false));
-            textPaint.setAlpha(alpha2);
-        }
-        int width = getBounds().width();
-        int i = this.i;
-        if (width > 0 && (width != this.m || this.g == null || this.h == null)) {
-            this.m = width;
-            int i2 = (width - i) - this.k;
-            if (i2 <= 0) {
-                this.g = null;
-                this.h = null;
-            } else {
-                float f = i2;
-                CharSequence ellipsize = TextUtils.ellipsize(this.e, textPaint2, f, TextUtils.TruncateAt.MIDDLE);
-                CharSequence ellipsize2 = TextUtils.ellipsize(this.f, textPaint, f, TextUtils.TruncateAt.END);
-                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                this.g = new StaticLayout(ellipsize, textPaint2, i2, alignment, 1.0f, 0.0f, false);
-                this.h = new StaticLayout(ellipsize2, textPaint, i2, alignment, 1.0f, 0.0f, false);
+    public pw8(e eVar, int i, ArrayList arrayList, k0c k0cVar) {
+        super(eVar, i, null, null, null, k0cVar);
+        ArrayList arrayList2 = new ArrayList();
+        this.H2 = arrayList2;
+        arrayList2.addAll(arrayList);
+        b1();
+        this.R0 = false;
+        this.t0 = false;
+        this.r0 = 0;
+        p8 p8Var = new p8(getContext(), this.H0);
+        p8Var.setOnClickListener(new aw8(this, (byte) 2));
+        p8Var.setCloseStyle(true);
+        this.b.addView(p8Var, n6f.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        bi9 bi9Var = this.j1;
+        int i2 = this.s0;
+        bi9Var.setPadding(i2, 0, i2, bm.M(64.0f));
+        Context context = getContext();
+        int i3 = ow8.f;
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setClipChildren(false);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setClipChildren(false);
+        if (arrayList2.size() == 1) {
+            frameLayout.addView(frameLayout2, n6f.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            ow8 ow8Var = new ow8(context, 47.0f);
+            ow8Var.d = false;
+            TLRPC.User user = (TLRPC.User) arrayList2.get(0);
+            ad0 ad0Var = ow8Var.e;
+            ad0Var.q(user);
+            ow8Var.a.g(user, ad0Var);
+            frameLayout2.addView(ow8Var, 0, n6f.e(94, 94, 17));
+        } else {
+            frameLayout.addView(frameLayout2, n6f.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            int i4 = 0;
+            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                TLRPC.User user2 = (TLRPC.User) arrayList2.get(i5);
+                ow8 ow8Var2 = new ow8(context, 41.5f);
+                ad0 ad0Var2 = ow8Var2.e;
+                ad0Var2.q(user2);
+                ow8Var2.a.g(user2, ad0Var2);
+                frameLayout2.addView(ow8Var2, 0, n6f.e(83, 83, 17));
+                ow8Var2.setTranslationX(bm.M(29.0f) * (-i5));
+                if (i5 == 0 && arrayList2.size() > 3) {
+                    nw8 nw8Var = ow8Var2.b;
+                    nw8Var.setAlpha(1.0f);
+                    nw8Var.b = arrayList2.size() - 3;
+                }
+                i4++;
+                if (i5 == 2) {
+                    break;
+                }
             }
+            frameLayout.setTranslationX((i4 - 1) * bm.M(14.5f));
         }
-        if (this.g != null && this.h != null) {
-            Rect bounds = getBounds();
-            float f2 = bounds.left + i;
-            float f3 = bounds.top + this.j;
-            this.c.o(cm.M(10.0f) + bounds.left, cm.M(9.0f) + bounds.top, cm.M(42.0f) + cm.M(10.0f) + bounds.left, cm.M(42.0f) + cm.M(9.0f) + bounds.top);
-            canvas.save();
-            canvas.translate(f2, f3);
-            this.g.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(f2, this.g.getHeight() + f3 + this.l);
-            this.h.draw(canvas);
-            canvas.restore();
-            this.c.draw(canvas);
+        this.s2 = frameLayout;
+        F();
+    }
+
+    public static void c1(ArrayList arrayList) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
+        }
+        pw8 pw8Var = new pw8(R, znc.t0, arrayList, R.getResourceProvider());
+        pw8Var.A2 = true;
+        pw8Var.B2 = true;
+        pw8Var.show();
+    }
+
+    @Override
+    public final void U0(int i, View view) {
+        if (i == 0) {
+            view.setOutlineProvider(new sj((byte) 11));
+            view.setClipToOutline(true);
+            r1c.h(p0c.U6, this.H0, view);
+            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).topMargin = -bm.M(6.0f);
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        Paint.FontMetricsInt fontMetricsInt = this.a.getFontMetricsInt();
-        int i = fontMetricsInt.descent - fontMetricsInt.ascent;
-        int i2 = this.j;
-        int i3 = i + i2 + this.l;
-        Paint.FontMetricsInt fontMetricsInt2 = this.b.getFontMetricsInt();
-        return (fontMetricsInt2.descent - fontMetricsInt2.ascent) + i3 + i2;
+    public final void V0(d1c d1cVar) {
+        int i;
+        float f;
+        float f2;
+        View view = this.s2;
+        ArrayList arrayList = this.H2;
+        if (arrayList.size() == 1) {
+            i = 94;
+        } else {
+            i = 83;
+        }
+        int i2 = i;
+        if (arrayList.size() == 1) {
+            f = 28.0f;
+        } else {
+            f = 34.0f;
+        }
+        float f3 = f;
+        if (arrayList.size() == 1) {
+            f2 = 9.0f;
+        } else {
+            f2 = 14.0f;
+        }
+        d1cVar.addView(view, n6f.k(0.0f, f3, 0.0f, f2, -1, i2));
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public final void a1(boolean z) {
+        String a0;
+        this.F2[0].setTextSize(1, 20.0f);
+        this.G2.setPadding(bm.M(30.0f), 0, bm.M(30.0f), 0);
+        this.G2.setLineSpacing(bm.M(2.0f), 1.0f);
+        ud6 ud6Var = this.F2[0];
+        ArrayList arrayList = this.H2;
+        ud6Var.setText(wi6.J0(arrayList.size(), "GiftPremiumGiftsSent"));
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).bottomMargin = bm.M(16.0f);
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).topMargin = bm.M(4.0f);
+        int size = arrayList.size();
+        if (size != 1) {
+            if (size != 2) {
+                if (size != 3) {
+                    a0 = wi6.G(arrayList.size() - 3, "GiftPremiumUsersPurchasedMany", wi6.a0("GiftPremiumUsersThree", null, 2131749368, moc.k((TLRPC.User) arrayList.get(0), true), moc.k((TLRPC.User) arrayList.get(1), true), moc.k((TLRPC.User) arrayList.get(2), true)));
+                } else {
+                    a0 = wi6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749372, wi6.a0("GiftPremiumUsersThree", null, 2131749368, moc.k((TLRPC.User) arrayList.get(0), true), moc.k((TLRPC.User) arrayList.get(1), true), moc.k((TLRPC.User) arrayList.get(2), true)));
+                }
+            } else {
+                a0 = wi6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749372, wi6.a0("GiftPremiumUsersTwo", null, 2131749367, moc.k((TLRPC.User) arrayList.get(0), true), moc.k((TLRPC.User) arrayList.get(1), true)));
+            }
+        } else {
+            a0 = wi6.a0(null, null, 2131749372, wi6.a0(null, null, 2131749374, moc.k((TLRPC.User) arrayList.get(0), true)));
+        }
+        this.G2.setText(bm.W2(a0));
+        this.G2.append("\n");
+        this.G2.append("\n");
+        int size2 = arrayList.size();
+        ud6 ud6Var2 = this.G2;
+        if (size2 == 1) {
+            ud6Var2.append(bm.W2(wi6.a0("GiftPremiumGiftsSentStatusForUser", null, 2131749387, moc.k((TLRPC.User) arrayList.get(0), true))));
+        } else {
+            ud6Var2.append(bm.W2(wi6.M0(2131749388, "GiftPremiumGiftsSentStatus")));
+        }
     }
 
     @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.m = -1;
-        this.g = null;
-        this.h = null;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.c.E = i / 255.0f;
-        this.a.setAlpha(i);
-        this.b.setAlpha(i);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
-        invalidateSelf();
+    public final void b1() {
+        this.W1 = 1;
+        this.X1 = 0;
+        this.a2 = 1;
+        int size = this.O1.size();
+        int i = 1 + size;
+        this.b2 = i;
+        this.W1 = size + 2;
+        this.e2 = i;
     }
 }

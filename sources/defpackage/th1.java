@@ -1,99 +1,97 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Typeface;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.messenger.MediaController;
-public final class th1 extends ai1 {
-    public final kgd b0;
-    public final ci1 c0;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class th1 extends FrameLayout {
+    public final int a;
+    public final k0c b;
+    public final mf0 c;
+    public final View d;
+    public final View e;
+    public final ImageView f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
 
-    public th1(ci1 ci1Var, Context context) {
-        super(ci1Var, context);
-        this.c0 = ci1Var;
-        this.b0 = new kgd();
+    public th1(int i, k0c k0cVar, Context context) {
+        super(context);
+        this.a = i;
+        this.b = k0cVar;
+        mf0 mf0Var = new mf0(context);
+        this.c = mf0Var;
+        mf0Var.setRoundRadius(bm.M(46.0f));
+        addView(mf0Var, n6f.d(46, 46.0f, 19, 13.0f, 0.0f, 13.0f, 0.0f));
+        View view = new View(context);
+        this.d = view;
+        int M = bm.M(11.0f);
+        int i2 = p0c.X5;
+        Drawable I = p0c.I(M, p0c.u0(i2, k0cVar));
+        n1c M2 = r1c.M(i2);
+        view.setBackground(I);
+        r1c.j(view, I, M2, null, k0cVar);
+        addView(view, n6f.d(22, 22.0f, 19, 40.0f, 15.0f, 0.0f, 0.0f));
+        View view2 = new View(context);
+        this.e = view2;
+        int M3 = bm.M(9.665f);
+        int i3 = p0c.dk;
+        Drawable I2 = p0c.I(M3, p0c.u0(i3, k0cVar));
+        n1c M4 = r1c.M(i3);
+        view2.setBackground(I2);
+        r1c.j(view2, I2, M4, null, k0cVar);
+        addView(view2, n6f.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setScaleX(0.6f);
+        imageView.setScaleY(0.6f);
+        addView(imageView, n6f.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n6f.d(-1, -2.0f, 55, 66.0f, 8.66f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.h = textView;
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 16.0f);
+        r1c.X(textView, p0c.A6, k0cVar);
+        xw7.i(textView);
+        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 55, 6, 0, 24, 0), context);
+        this.n = j;
+        j.setMaxLines(1);
+        j.setSingleLine(true);
+        j.setEllipsize(truncateAt);
+        j.setTextSize(1, 14.0f);
+        r1c.X(j, p0c.t6, k0cVar);
+        linearLayout.addView(j, n6f.t(-1, -2, 55, 6, 1, 24, 0));
+        ImageView imageView2 = new ImageView(context);
+        this.r = imageView2;
+        r1c.s(imageView2, p0c.G6, k0cVar, PorterDuff.Mode.SRC_IN);
+        imageView2.setImageResource(2131232073);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView2, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
     }
 
     @Override
-    public final void M(Drawable drawable) {
-        kgd kgdVar = this.b0;
-        t95 c = kgdVar.c(drawable);
-        kgdVar.a(c);
-        Typeface typeface = cm.a;
-        ci1 ci1Var = this.c0;
-        ci1Var.a.a = c;
-        s12 s12Var = ci1Var.a0;
-        if (s12Var != null) {
-            s12Var.invalidate();
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.s) {
+            canvas.drawRect(bm.M(72.0f), getHeight() - 1, getWidth(), getHeight(), p0c.h0);
         }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        pp4 pp4Var = pp4.f;
-        if (pp4Var != null && pp4Var.a) {
-            nd0 nd0Var = (nd0) pp4.p().d;
-            if (nd0Var != null) {
-                nd0Var.onTouchEvent(motionEvent);
-                return true;
-            }
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null && ug7Var.l4() && ug7Var.T != 0) {
-            long B0 = ug7.B0(ug7Var.k);
-            ci1 ci1Var = this.c0;
-            if (B0 == (-ci1Var.f.id)) {
-                MediaController.x().o0(ci1Var.V0(false), ci1Var.i0, ci1Var.h0, true);
-            }
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.th1.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        ci1 ci1Var = this.c0;
-        t95 t95Var = ci1Var.a.a;
-        if (t95Var instanceof x95) {
-            x95 x95Var = (x95) t95Var;
-            x95Var.h = size;
-            x95Var.n = size2;
-        }
-        setMeasuredDimension(size, size2);
-        int paddingTop = size2 - getPaddingTop();
-        measureChildWithMargins(ci1.g0(ci1Var), i, 0, i2, 0);
-        int measuredHeight = ci1.h0(ci1Var).getMeasuredHeight();
-        if (ci1.r0(ci1Var).getVisibility() == 0) {
-            paddingTop -= measuredHeight;
-        }
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != null && childAt.getVisibility() != 8 && childAt != ci1.D0(ci1Var)) {
-                if (childAt != ci1Var.w && childAt != ci1Var.n) {
-                    if (childAt == ci1Var.L) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingTop, 1073741824));
-                    } else {
-                        measureChildWithMargins(childAt, i, 0, i2, 0);
-                    }
-                } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(cm.M(10.0f), View.MeasureSpec.getSize(i2)) + (ci1Var.e << 1), 1073741824));
-                }
-            }
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), 1073741824));
     }
 }

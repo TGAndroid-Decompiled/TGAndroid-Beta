@@ -1,36 +1,59 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class eza implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+public final class eza implements nn7 {
+    public final ArrayList a;
 
-    public eza(pcb pcbVar, Runnable runnable, k21 k21Var, TwoStepVerificationActivity twoStepVerificationActivity) {
-        this.a = (byte) 8;
-        this.c = runnable;
-        this.b = k21Var;
-        this.d = twoStepVerificationActivity;
+    public eza(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((dza) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    break;
+                } else if (((dza) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
+                } else {
+                    j = ((dza) arrayList.get(i)).b;
+                    i++;
+                }
+            }
+        }
+        uaf.f(!z);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eza.run():void");
+    public final is4 a() {
+        return null;
     }
 
-    public eza(iza izaVar, String str, ArrayList arrayList) {
-        this.a = (byte) 1;
-        this.c = izaVar;
-        this.d = str;
-        this.b = arrayList;
+    @Override
+    public final byte[] c() {
+        return null;
     }
 
-    public eza(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && eza.class == obj.getClass()) {
+            return this.a.equals(((eza) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SlowMotion: segments=" + this.a;
+    }
+
+    @Override
+    public final void b(v07 v07Var) {
     }
 }

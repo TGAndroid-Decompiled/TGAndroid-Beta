@@ -1,15 +1,8 @@
 package defpackage;
-public final class i66 extends u2 {
-    public static final i66 e = new i66(new Object[0]);
-    public final Object[] d;
 
-    public i66(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
-    }
-
+import java.io.Closeable;
+public interface i66 extends Closeable, la6, b48 {
     @Override
-    public final Object a(int i) {
-        return this.d[i];
-    }
+    @c28(ca6.ON_DESTROY)
+    void close();
 }

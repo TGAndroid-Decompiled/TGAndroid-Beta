@@ -1,19 +1,33 @@
 package defpackage;
-public final class xp9 extends w03 {
-    public lw7 a;
-    public Object b;
-    public final yp9 c;
-    public int d;
 
-    public xp9(yp9 yp9Var, w03 w03Var) {
-        super(w03Var);
-        this.c = yp9Var;
+import android.content.Context;
+import android.view.View;
+public final class xp9 extends xkc {
+    public static final int b = 0;
+
+    static {
+        xkc.h(new xkc());
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.a(this);
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        yp9 yp9Var = (yp9) view;
+        vl0 vl0Var = (vl0) ykcVar.H;
+        yp9Var.a = vl0Var;
+        yp9Var.F = (wp9) ykcVar.I;
+        yp9Var.c(vl0Var);
+        yp9Var.i();
+    }
+
+    @Override
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        yp9 yp9Var = new yp9(i, k0cVar, context);
+        yp9Var.setBackground(new pr9(p0c.u0(p0c.X5, k0cVar)));
+        return yp9Var;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

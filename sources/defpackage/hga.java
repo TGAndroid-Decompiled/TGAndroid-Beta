@@ -1,18 +1,29 @@
 package defpackage;
-public abstract class hga {
-    public final oi9 a;
-    public final long b;
-    public final long c;
 
-    public hga(oi9 oi9Var, long j, long j2) {
-        this.a = oi9Var;
-        this.b = j;
-        this.c = j2;
+import org.telegram.tgnet.tl.TL_update;
+public final class hga implements Runnable {
+    public final byte a;
+    public final pia b;
+    public final TL_update.TL_updateNewChannelMessage c;
+
+    public hga(pia piaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+        this.a = b;
+        this.b = piaVar;
+        this.c = tL_updateNewChannelMessage;
     }
 
-    public abstract hga a();
-
-    public oi9 b(vr9 vr9Var) {
-        return this.a;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        pia piaVar = this.b;
+        switch (b) {
+            case 0:
+                piaVar.getMessagesController().Y3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                return;
+            default:
+                piaVar.getMessagesController().Y3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                return;
+        }
     }
 }

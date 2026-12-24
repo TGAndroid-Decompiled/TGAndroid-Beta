@@ -1,39 +1,34 @@
 package defpackage;
+public abstract class ptd {
+    public static final Class a;
+    public static final boolean b;
 
-import android.os.Bundle;
-public final class ptd implements wa5, xa5 {
-    public final bp a;
-    public final boolean b;
-    public yrd c;
-
-    public ptd(bp bpVar, boolean z) {
-        this.a = bpVar;
-        this.b = z;
-    }
-
-    @Override
-    public final void onConnected(Bundle bundle) {
-        mif.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override
-    public final void onConnectionFailed(sw2 sw2Var) {
-        bp bpVar = this.a;
-        boolean z = this.b;
-        mif.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        yrd yrdVar = this.c;
-        yrdVar.a.lock();
+    static {
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
         try {
-            yrdVar.m.B(sw2Var, bpVar, z);
-        } finally {
-            yrdVar.a.unlock();
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
     }
 
-    @Override
-    public final void onConnectionSuspended(int i) {
-        mif.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,63 +1,106 @@
 package defpackage;
 
 import android.content.Context;
-public final class vc3 extends c81 {
-    public final wc3 i0;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.os.Build;
+public final class vc3 {
+    public final Context a;
+    public Boolean b;
 
-    public vc3(wc3 wc3Var, Context context, int i, int[] iArr, int[] iArr2) {
-        super(context, i, iArr, 1, iArr2);
-        this.i0 = wc3Var;
-    }
-
-    @Override
-    public final int b() {
-        return 216;
-    }
-
-    @Override
-    public final void c(int i, boolean z) {
-        int i2;
-        yc3 yc3Var = (yc3) this.i0.e;
-        if (!z) {
-            yc3Var.t1();
-        } else if (i >= 0 && i < yc3Var.s3.length) {
-            int i3 = 0;
-            while (true) {
-                xc3[] xc3VarArr = yc3Var.s3;
-                i2 = -1;
-                if (i3 < xc3VarArr.length) {
-                    if (xc3VarArr[i3].d == i) {
-                        break;
-                    }
-                    i3++;
-                } else {
-                    i3 = -1;
-                    break;
-                }
-            }
-            int i4 = 0;
-            while (true) {
-                if (i4 < yc3Var.o3.size()) {
-                    tc3 tc3Var = (tc3) yc3Var.o3.get(i4);
-                    if (tc3Var != null && tc3Var.a == 2 && tc3Var.h == i3) {
-                        i2 = i4;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    break;
-                }
-            }
-            if (i2 >= 0) {
-                yc3Var.k1(new ue(i2, (byte) 2), 0, true);
-            } else {
-                yc3Var.t1();
-            }
+    public vc3(Context context) {
+        Context applicationContext;
+        if (context == null) {
+            applicationContext = null;
+        } else {
+            applicationContext = context.getApplicationContext();
         }
+        this.a = applicationContext;
     }
 
-    @Override
-    public final int d() {
-        return 10;
+    public final s10 a(z00 z00Var, is4 is4Var) {
+        Boolean bool;
+        boolean booleanValue;
+        boolean z;
+        is4Var.getClass();
+        int i = is4Var.P;
+        z00Var.getClass();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29 && i != -1) {
+            Boolean bool2 = this.b;
+            boolean z2 = false;
+            if (bool2 != null) {
+                booleanValue = bool2.booleanValue();
+            } else {
+                Context context = this.a;
+                if (context != null) {
+                    String parameters = q10.e(context).getParameters("offloadVariableRateSupported");
+                    if (parameters != null && parameters.equals("offloadVariableRateSupported=1")) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bool = Boolean.valueOf(z);
+                    this.b = bool;
+                } else {
+                    bool = Boolean.FALSE;
+                    this.b = bool;
+                }
+                booleanValue = bool.booleanValue();
+            }
+            String str = is4Var.t;
+            str.getClass();
+            int c = yn7.c(str, is4Var.l);
+            if (c != 0 && i2 >= spc.s(c)) {
+                int i3 = is4Var.O;
+                if (i3 == -1) {
+                    i3 = spc.t(is4Var.N);
+                }
+                if (i3 == 0) {
+                    return s10.d;
+                }
+                try {
+                    AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
+                    if (i2 >= 33) {
+                        int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, z00Var.b());
+                        if ((directPlaybackSupport & 1) == 0) {
+                            return s10.d;
+                        }
+                        if ((directPlaybackSupport & 3) == 3) {
+                            z2 = true;
+                        }
+                        ?? obj = new Object();
+                        obj.a = true;
+                        obj.b = z2;
+                        obj.c = booleanValue;
+                        return obj.a();
+                    } else if (i2 >= 31) {
+                        int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, z00Var.b());
+                        if (playbackOffloadSupport == 0) {
+                            return s10.d;
+                        }
+                        ?? obj2 = new Object();
+                        if (i2 > 32 && playbackOffloadSupport == 2) {
+                            z2 = true;
+                        }
+                        obj2.a = true;
+                        obj2.b = z2;
+                        obj2.c = booleanValue;
+                        return obj2.a();
+                    } else if (!AudioManager.isOffloadedPlaybackSupported(build, z00Var.b())) {
+                        return s10.d;
+                    } else {
+                        ?? obj3 = new Object();
+                        obj3.a = true;
+                        obj3.c = booleanValue;
+                        return obj3.a();
+                    }
+                } catch (IllegalArgumentException unused) {
+                    return s10.d;
+                }
+            }
+            return s10.d;
+        }
+        return s10.d;
     }
 }

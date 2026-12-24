@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
-public final class e extends an9 {
+public final class e extends ai9 {
     public final Context c;
     public final f d;
 
@@ -19,38 +19,38 @@ public final class e extends an9 {
     }
 
     @Override
-    public final boolean D(co9 co9Var) {
+    public final boolean D(cj9 cj9Var) {
         return false;
     }
 
     @Override
     public final int b() {
         f fVar = this.d;
-        int size = fVar.p3.size() + fVar.q3.size();
-        fVar.s3 = size;
+        int size = fVar.l3.size() + fVar.m3.size();
+        fVar.o3 = size;
         return size;
     }
 
     @Override
-    public final void t(co9 co9Var, int i) {
+    public final void t(cj9 cj9Var, int i) {
         int i2;
         boolean z;
         boolean z2;
         float f;
-        i6c i6cVar;
+        o0c o0cVar;
         TLRPC.TL_theme tL_theme;
-        ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) co9Var.a;
+        ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) cj9Var.a;
         f fVar = this.d;
-        ArrayList arrayList = fVar.q3;
+        ArrayList arrayList = fVar.m3;
         if (i < arrayList.size()) {
             i2 = i;
         } else {
-            ArrayList arrayList2 = fVar.p3;
+            ArrayList arrayList2 = fVar.l3;
             int size = i - arrayList.size();
             arrayList = arrayList2;
             i2 = size;
         }
-        i6c i6cVar2 = (i6c) arrayList.get(i2);
+        o0c o0cVar2 = (o0c) arrayList.get(i2);
         if (i == b() - 1) {
             z = true;
         } else {
@@ -61,11 +61,11 @@ public final class e extends an9 {
         } else {
             z2 = false;
         }
-        HashMap hashMap = themesHorizontalListCell$InnerThemeView.e0.l3;
-        themesHorizontalListCell$InnerThemeView.b = i6cVar2;
+        HashMap hashMap = themesHorizontalListCell$InnerThemeView.b0.h3;
+        themesHorizontalListCell$InnerThemeView.b = o0cVar2;
         themesHorizontalListCell$InnerThemeView.s = z2;
         themesHorizontalListCell$InnerThemeView.r = z;
-        themesHorizontalListCell$InnerThemeView.J = i6cVar2.c0;
+        themesHorizontalListCell$InnerThemeView.G = o0cVar2.Z;
         RadioButton radioButton = themesHorizontalListCell$InnerThemeView.a;
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
         if (themesHorizontalListCell$InnerThemeView.s) {
@@ -73,38 +73,38 @@ public final class e extends an9 {
         } else {
             f = 27.0f;
         }
-        layoutParams.leftMargin = cm.M(f);
+        layoutParams.leftMargin = bm.M(f);
         radioButton.setLayoutParams(layoutParams);
         themesHorizontalListCell$InnerThemeView.w = 0.0f;
-        i6c i6cVar3 = themesHorizontalListCell$InnerThemeView.b;
-        if (i6cVar3.b != null && !i6cVar3.X) {
-            i6cVar3.U = j6c.C0(j6c.la);
-            themesHorizontalListCell$InnerThemeView.b.V = j6c.C0(j6c.lb);
+        o0c o0cVar3 = themesHorizontalListCell$InnerThemeView.b;
+        if (o0cVar3.b != null && !o0cVar3.U) {
+            o0cVar3.R = p0c.D0(p0c.la);
+            themesHorizontalListCell$InnerThemeView.b.S = p0c.D0(p0c.lb);
             boolean exists = new File(themesHorizontalListCell$InnerThemeView.b.b).exists();
-            if ((!exists || !themesHorizontalListCell$InnerThemeView.c() || !exists) && (tL_theme = (i6cVar = themesHorizontalListCell$InnerThemeView.b).J) != null) {
+            if ((!exists || !themesHorizontalListCell$InnerThemeView.c() || !exists) && (tL_theme = (o0cVar = themesHorizontalListCell$InnerThemeView.b).G) != null) {
                 if (tL_theme.document != null) {
-                    i6cVar.Y = false;
+                    o0cVar.V = false;
                     themesHorizontalListCell$InnerThemeView.w = 1.0f;
                     Drawable mutate = themesHorizontalListCell$InnerThemeView.getResources().getDrawable(2131232414).mutate();
-                    themesHorizontalListCell$InnerThemeView.a0 = mutate;
-                    int v0 = j6c.v0(null, j6c.y6, false);
-                    themesHorizontalListCell$InnerThemeView.b0 = v0;
-                    j6c.A1(v0, mutate);
+                    themesHorizontalListCell$InnerThemeView.U = mutate;
+                    int v0 = p0c.v0(null, p0c.y6, false);
+                    themesHorizontalListCell$InnerThemeView.V = v0;
+                    p0c.A1(v0, mutate);
                     if (!exists) {
-                        String s = kj4.s(null, themesHorizontalListCell$InnerThemeView.b.J.document);
-                        if (!hashMap.containsKey(s)) {
-                            hashMap.put(s, themesHorizontalListCell$InnerThemeView.b);
-                            kj4 H = kj4.H(themesHorizontalListCell$InnerThemeView.b.I);
-                            TLRPC.TL_theme tL_theme2 = themesHorizontalListCell$InnerThemeView.b.J;
-                            H.Z(tL_theme2.document, tL_theme2, 1, 1);
+                        String t = uf4.t(null, themesHorizontalListCell$InnerThemeView.b.G.document);
+                        if (!hashMap.containsKey(t)) {
+                            hashMap.put(t, themesHorizontalListCell$InnerThemeView.b);
+                            uf4 I = uf4.I(themesHorizontalListCell$InnerThemeView.b.F);
+                            TLRPC.TL_theme tL_theme2 = themesHorizontalListCell$InnerThemeView.b.G;
+                            I.a0(tL_theme2.document, tL_theme2, 1, 1);
                         }
                     }
                 } else {
                     Drawable mutate2 = themesHorizontalListCell$InnerThemeView.getResources().getDrawable(2131232606).mutate();
-                    themesHorizontalListCell$InnerThemeView.a0 = mutate2;
-                    int v02 = j6c.v0(null, j6c.y6, false);
-                    themesHorizontalListCell$InnerThemeView.b0 = v02;
-                    j6c.A1(v02, mutate2);
+                    themesHorizontalListCell$InnerThemeView.U = mutate2;
+                    int v02 = p0c.v0(null, p0c.y6, false);
+                    themesHorizontalListCell$InnerThemeView.V = v02;
+                    p0c.A1(v02, mutate2);
                 }
             }
         }
@@ -112,7 +112,7 @@ public final class e extends an9 {
     }
 
     @Override
-    public final co9 x(ViewGroup viewGroup, int i) {
-        return new co9(new ThemesHorizontalListCell$InnerThemeView(this.d, this.c));
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        return new cj9(new ThemesHorizontalListCell$InnerThemeView(this.d, this.c));
     }
 }

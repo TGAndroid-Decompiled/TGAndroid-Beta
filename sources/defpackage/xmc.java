@@ -1,30 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class xmc extends h7b {
-    public final re3 b0;
-    public final anc c0;
-
-    public xmc(anc ancVar, Context context) {
-        super(context);
-        this.c0 = ancVar;
-        this.b0 = new re3((byte) 12);
-    }
+import java.util.Iterator;
+public abstract class xmc implements Iterator {
+    public final byte a;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M = cm.M(8.0f) + this.c0.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), 255, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        l7b.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = cm.P;
-        rectF.set((getWidth() - M) - cm.M(24.0f), 0.0f, getWidth() - M, getHeight());
-        this.b0.n(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            case 5:
+                throw new UnsupportedOperationException();
+            case 6:
+                throw new UnsupportedOperationException();
+            case 7:
+                throw new UnsupportedOperationException();
+            case 8:
+                throw new UnsupportedOperationException();
+            case 9:
+                throw new UnsupportedOperationException();
+            case 10:
+                throw new UnsupportedOperationException();
+            case 11:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 }

@@ -1,21 +1,37 @@
 package defpackage;
-public final class oo7 {
-    public final int a;
-    public final int b;
 
-    public oo7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class oo7 extends FutureTask {
+    public final ly a;
+
+    public oo7(ly lyVar, no7 no7Var) {
+        super(no7Var);
+        this.a = lyVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof oo7)) {
-            return false;
+    @Override
+    public final void done() {
+        ly lyVar = this.a;
+        AtomicBoolean atomicBoolean = lyVar.d;
+        try {
+            Object obj = get();
+            if (!atomicBoolean.get()) {
+                lyVar.b(obj);
+            }
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (!atomicBoolean.get()) {
+                lyVar.b(null);
+            }
+        } catch (ExecutionException e2) {
+            gic.h("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            gic.h("An error occurred while executing doInBackground()", th);
         }
-        oo7 oo7Var = (oo7) obj;
-        if (this.a != oo7Var.a || this.b != oo7Var.b) {
-            return false;
-        }
-        return true;
     }
 }

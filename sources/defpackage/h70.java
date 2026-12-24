@@ -1,29 +1,25 @@
 package defpackage;
-public final class h70 implements j58 {
+public final class h70 implements m08 {
     public static final h70 a = new Object();
-    public static final fi4 b = fi4.c("eventTimeMs");
-    public static final fi4 c = fi4.c("eventCode");
-    public static final fi4 d = fi4.c("complianceData");
-    public static final fi4 e = fi4.c("eventUptimeMs");
-    public static final fi4 f = fi4.c("sourceExtension");
-    public static final fi4 g = fi4.c("sourceExtensionJsonProto3");
-    public static final fi4 h = fi4.c("timezoneOffsetSeconds");
-    public static final fi4 i = fi4.c("networkConnectionInfo");
-    public static final fi4 j = fi4.c("experimentIds");
+    public static final pe4 b = pe4.c("identifier");
+    public static final pe4 c = pe4.c("version");
+    public static final pe4 d = pe4.c("displayVersion");
+    public static final pe4 e = pe4.c("organization");
+    public static final pe4 f = pe4.c("installationUuid");
+    public static final pe4 g = pe4.c("developmentPlatform");
+    public static final pe4 h = pe4.c("developmentPlatformVersion");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        cq6 cq6Var = (cq6) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.g(b, ((wb0) cq6Var).a);
-        wb0 wb0Var = (wb0) cq6Var;
-        k58Var.a(c, wb0Var.b);
-        k58Var.a(d, wb0Var.c);
-        k58Var.g(e, wb0Var.d);
-        k58Var.a(f, wb0Var.e);
-        k58Var.a(g, wb0Var.f);
-        k58Var.g(h, wb0Var.g);
-        k58Var.a(i, wb0Var.h);
-        k58Var.a(j, wb0Var.i);
+        x13 x13Var = (x13) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, ((x90) x13Var).a);
+        x90 x90Var = (x90) x13Var;
+        n08Var.a(c, x90Var.b);
+        n08Var.a(d, x90Var.c);
+        n08Var.a(e, null);
+        n08Var.a(f, x90Var.d);
+        n08Var.a(g, x90Var.e);
+        n08Var.a(h, x90Var.f);
     }
 }

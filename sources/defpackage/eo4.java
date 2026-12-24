@@ -1,33 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class eo4 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final g62 b;
+import java.util.ArrayList;
+public final class eo4 {
+    public final ArrayList a;
 
-    public eo4(g62 g62Var) {
-        this.b = g62Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        g62 g62Var = this.b;
+    public eo4(byte b) {
         switch (b) {
-            case 0:
-                ((po4) g62Var.d).p0.e();
+            case 1:
+                this.a = new ArrayList();
                 return;
             default:
-                js4 js4Var = g62Var.b;
-                js4Var.setAlpha(1.0f);
-                nn9.w0(js4Var);
-                ((po4) g62Var.d).b.removeView(js4Var);
+                this.a = new ArrayList();
                 return;
         }
     }
 
-    public eo4(g62 g62Var, nn9 nn9Var) {
-        this.b = g62Var;
+    public final void a(StringBuilder sb) {
+        String str;
+        if (((Boolean) ho4.l(1, this.a)).booleanValue()) {
+            str = "</ol>";
+        } else {
+            str = "</ul>";
+        }
+        sb.append(str);
+    }
+
+    public final void b(StringBuilder sb) {
+        while (!this.a.isEmpty()) {
+            a(sb);
+        }
     }
 }

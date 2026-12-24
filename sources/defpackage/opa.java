@@ -1,24 +1,13 @@
 package defpackage;
 
-import java.util.List;
-public interface opa {
-    String a();
-
-    boolean c();
-
-    int d(String str);
-
-    skf e();
-
-    int f();
-
-    String g(int i);
-
-    List getAnnotations();
-
-    List h(int i);
-
-    opa i(int i);
-
-    boolean isInline();
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class opa extends m6a {
+    @Override
+    public final boolean d(TLObject tLObject) {
+        if ((tLObject instanceof TLRPC.Chat) && !bf2.B((TLRPC.Chat) tLObject)) {
+            return false;
+        }
+        return true;
+    }
 }

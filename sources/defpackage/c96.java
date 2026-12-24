@@ -1,13 +1,20 @@
 package defpackage;
-public final class c96 {
-    public static final c96[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
-    c96 EF5;
 
-    public static c96 valueOf(String str) {
-        return (c96) Enum.valueOf(c96.class, str);
-    }
+import android.view.View;
+public final class c96 implements View.OnLayoutChangeListener {
+    public boolean a;
 
-    public static c96[] values() {
-        return (c96[]) a.clone();
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z;
+        if (i4 - i2 > i3 - i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.a) {
+            bm.g3(new fp3(this, (byte) 21));
+            this.a = z;
+        }
     }
 }

@@ -1,76 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-public class fod extends opf {
-    public final WindowInsetsController a;
-    public final Window b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class fod extends c4 {
+    public static final Parcelable.Creator<fod> CREATOR = new psd((byte) 16);
+    public final String a;
 
-    public fod(Window window, kf8 kf8Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public fod(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof fod)) {
             return false;
         }
-        return true;
+        return af1.d(this.a, ((fod) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override
-    public final void e(boolean z) {
-        if (z) {
-            h(8192);
-            this.a.setSystemBarsAppearance(8, 8);
-            return;
-        }
-        i(8192);
-        this.a.setSystemBarsAppearance(0, 8);
-    }
-
-    @Override
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(4096);
-    }
-
-    @Override
-    public final void g() {
-        this.a.show(519);
-    }
-
-    public final void h(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.s(parcel, r);
     }
 }

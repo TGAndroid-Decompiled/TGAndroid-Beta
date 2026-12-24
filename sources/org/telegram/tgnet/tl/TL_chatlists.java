@@ -27,9 +27,9 @@ public class TL_chatlists {
             if ((this.flags & 1) > 0) {
                 this.emoticon = inputSerializedData.readString(z);
             }
-            this.peers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -66,10 +66,10 @@ public class TL_chatlists {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.filter_id = inputSerializedData.readInt32(z);
-            this.missing_peers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
-            this.already_peers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.missing_peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.already_peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -95,9 +95,9 @@ public class TL_chatlists {
             if ((this.flags & 1) > 0) {
                 this.emoticon = inputSerializedData.readString(z);
             }
-            this.peers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -132,9 +132,9 @@ public class TL_chatlists {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.missing_peers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.missing_peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -143,91 +143,6 @@ public class TL_chatlists {
             Vector.serialize(outputSerializedData, this.missing_peers);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_chatlists_checkChatlistInvite extends TLObject {
-        public static final int constructor = 1103171583;
-        public String slug;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return chatlist_ChatlistInvite.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1103171583);
-            outputSerializedData.writeString(this.slug);
-        }
-    }
-
-    public static class TL_chatlists_deleteExportedInvite extends TLObject {
-        public static final int constructor = 1906072670;
-        public TL_inputChatlistDialogFilter chatlist;
-        public String slug;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1906072670);
-            this.chatlist.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.slug);
-        }
-    }
-
-    public static class TL_chatlists_editExportedInvite extends TLObject {
-        public static final int constructor = 1698543165;
-        public TL_inputChatlistDialogFilter chatlist;
-        public int flags;
-        public ArrayList<TLRPC.InputPeer> peers = new ArrayList<>();
-        public boolean revoked;
-        public String slug;
-        public String title;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1698543165);
-            int flag = TLObject.setFlag(this.flags, 1, this.revoked);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.chatlist.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.slug);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.title);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                Vector.serialize(outputSerializedData, this.peers);
-            }
-        }
-    }
-
-    public static class TL_chatlists_exportChatlistInvite extends TLObject {
-        public static final int constructor = -2072885362;
-        public TL_inputChatlistDialogFilter chatlist;
-        public ArrayList<TLRPC.InputPeer> peers = new ArrayList<>();
-        public String title;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_chatlists_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-2072885362);
-            this.chatlist.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.title);
-            Vector.serialize(outputSerializedData, this.peers);
         }
     }
 
@@ -278,9 +193,9 @@ public class TL_chatlists {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.invites = Vector.deserialize(inputSerializedData, new uzb((byte) 13), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.invites = Vector.deserialize(inputSerializedData, new aub((byte) 13), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -289,124 +204,6 @@ public class TL_chatlists {
             Vector.serialize(outputSerializedData, this.invites);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class TL_chatlists_getChatlistUpdates extends TLObject {
-        public static final int constructor = -1992190687;
-        public TL_inputChatlistDialogFilter chatlist;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_chatlists_chatlistUpdates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1992190687);
-            this.chatlist.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_chatlists_getExportedInvites extends TLObject {
-        public static final int constructor = -838608253;
-        public TL_inputChatlistDialogFilter chatlist;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_chatlists_exportedInvites.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-838608253);
-            this.chatlist.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_chatlists_getLeaveChatlistSuggestions extends TLObject {
-        public static final int constructor = -37955820;
-        public TL_inputChatlistDialogFilter chatlist;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new bb7((byte) 26));
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-37955820);
-            this.chatlist.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_chatlists_hideChatlistUpdates extends TLObject {
-        public static final int constructor = 1726252795;
-        public TL_inputChatlistDialogFilter chatlist;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1726252795);
-            this.chatlist.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class TL_chatlists_joinChatlistInvite extends TLObject {
-        public static final int constructor = -1498291302;
-        public ArrayList<TLRPC.InputPeer> peers = new ArrayList<>();
-        public String slug;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1498291302);
-            outputSerializedData.writeString(this.slug);
-            Vector.serialize(outputSerializedData, this.peers);
-        }
-    }
-
-    public static class TL_chatlists_joinChatlistUpdates extends TLObject {
-        public static final int constructor = -527828747;
-        public TL_inputChatlistDialogFilter chatlist;
-        public ArrayList<TLRPC.InputPeer> peers = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-527828747);
-            this.chatlist.serializeToStream(outputSerializedData);
-            Vector.serialize(outputSerializedData, this.peers);
-        }
-    }
-
-    public static class TL_chatlists_leaveChatlist extends TLObject {
-        public static final int constructor = 1962598714;
-        public TL_inputChatlistDialogFilter chatlist;
-        public ArrayList<TLRPC.InputPeer> peers = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1962598714);
-            this.chatlist.serializeToStream(outputSerializedData);
-            Vector.serialize(outputSerializedData, this.peers);
         }
     }
 
@@ -435,7 +232,7 @@ public class TL_chatlists {
             this.revoked = TLObject.hasFlag(readInt32, 1);
             this.title = inputSerializedData.readString(z);
             this.url = inputSerializedData.readString(z);
-            this.peers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
+            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
         }
 
         @Override

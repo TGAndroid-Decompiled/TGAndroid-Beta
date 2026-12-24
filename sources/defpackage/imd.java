@@ -1,16 +1,12 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-public final class imd {
-    public Canvas a;
-    public int b;
-    public Object c;
-    public int d;
-    public int e;
-    public Bitmap f;
-    public final Matrix g = new Matrix();
-    public float h;
-    public pp2 i;
+import android.app.AlertDialog;
+public final class imd extends hif {
+    public final AlertDialog a;
+    public final uva b;
+
+    public imd(uva uvaVar, AlertDialog alertDialog) {
+        this.a = alertDialog;
+        this.b = uvaVar;
+    }
 }

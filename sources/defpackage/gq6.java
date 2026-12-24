@@ -1,19 +1,14 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class gq6 {
-    public static final int c = 0;
-    public final String a;
-    public final List b;
+import java.util.logging.Logger;
+public final class gq6 extends o10 {
+    public static final Logger r = Logger.getLogger(gq6.class.getName());
 
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+    public gq6(java.io.BufferedInputStream r28, long r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gq6.<init>(java.io.BufferedInputStream, long):void");
     }
 
-    public gq6(String str, List list) {
-        this.a = str;
-        this.b = list;
+    public static long b(defpackage.hq6 r29, long r30, defpackage.b31 r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gq6.b(hq6, long, b31):long");
     }
 }

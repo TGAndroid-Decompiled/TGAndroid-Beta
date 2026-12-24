@@ -1,114 +1,122 @@
 package defpackage;
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
-public final class g76 implements o06 {
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    private volatile Object _exceptionsHolder$volatile;
-    private volatile int _isCompleting$volatile = 0;
-    private volatile Object _rootCause$volatile;
-    public final a18 a;
+import android.os.Bundle;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_getChannels;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class g76 implements Runnable {
+    public final Object E;
+    public final byte a = 1;
+    public final LaunchActivity b;
+    public final Bundle c;
+    public final Long d;
+    public final n86 e;
+    public final boolean f;
+    public final r11 h;
+    public final Long n;
+    public final Integer r;
+    public final Integer s;
+    public final byte[] w;
+    public final e x;
+    public final int y;
 
-    static {
-        Unsafe unsafe = ey.a;
-        c = unsafe.objectFieldOffset(g76.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(g76.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(g76.class.getDeclaredField("_exceptionsHolder$volatile"));
+    public g76(LaunchActivity launchActivity, n86 n86Var, TLObject tLObject, boolean z, Long l, r11 r11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+        this.b = launchActivity;
+        this.e = n86Var;
+        this.E = tLObject;
+        this.f = z;
+        this.d = l;
+        this.h = r11Var;
+        this.n = l2;
+        this.r = num;
+        this.s = num2;
+        this.w = bArr;
+        this.x = eVar;
+        this.y = i;
+        this.c = bundle;
     }
 
-    public g76(a18 a18Var, Throwable th) {
-        this.a = a18Var;
-        this._rootCause$volatile = th;
-    }
-
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            ey.a.putObjectVolatile(this, d, th);
-        } else if (th != c2) {
-            Unsafe unsafe = ey.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-            } else if (objectVolatile instanceof Throwable) {
-                if (th == objectVolatile) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.E;
+        switch (b) {
+            case 0:
+                n86 n86Var = this.e;
+                TLObject tLObject = (TLObject) obj;
+                String str = LaunchActivity.G1;
+                try {
+                    n86Var.run();
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                }
+                boolean z = tLObject instanceof TLRPC.TL_messages_chats;
+                LaunchActivity launchActivity = this.b;
+                if (z) {
+                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
+                    if (!tL_messages_chats.chats.isEmpty()) {
+                        pk7.u1(launchActivity.P).f4(tL_messages_chats.chats, false);
+                        TLRPC.Chat chat = tL_messages_chats.chats.get(0);
+                        Long l = this.d;
+                        if (chat != null && this.f && bf2.R(chat)) {
+                            launchActivity.x0(Long.valueOf(-l.longValue()), null, this.h, null);
+                        } else if (chat != null && chat.forum) {
+                            Long l2 = this.n;
+                            Integer num = this.s;
+                            byte[] bArr = this.w;
+                            if (l2 != null) {
+                                launchActivity.m0(-l.longValue(), this.r, null, num, bArr, null, 0, -1);
+                            } else {
+                                launchActivity.m0(-l.longValue(), null, null, num, bArr, null, 0, -1);
+                            }
+                        }
+                        e eVar = this.x;
+                        Bundle bundle = this.c;
+                        if (eVar == null || pk7.u1(this.y).C(bundle, eVar, null, null)) {
+                            ((ActionBarLayout) launchActivity.O()).R(new zv1(bundle));
+                            return;
+                        }
+                        return;
+                    }
+                }
+                launchActivity.G0(dk.E(launchActivity, wi6.M0(2131751410, null), wi6.M0(2131748564, null)));
+                return;
+            default:
+                int[] iArr = (int[]) obj;
+                String str2 = LaunchActivity.G1;
+                LaunchActivity launchActivity2 = this.b;
+                tr5 O = launchActivity2.O();
+                Bundle bundle2 = this.c;
+                if (!((ActionBarLayout) O).R(new zv1(bundle2))) {
+                    TLMethod_channels_getChannels tLMethod_channels_getChannels = new TLMethod_channels_getChannels();
+                    TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
+                    Long l3 = this.d;
+                    tL_inputChannel.channel_id = l3.longValue();
+                    tLMethod_channels_getChannels.id.add(tL_inputChannel);
+                    iArr[0] = ConnectionsManager.getInstance(launchActivity2.P).sendRequest(tLMethod_channels_getChannels, new jx2(launchActivity2, this.e, this.f, l3, this.h, this.n, this.r, this.s, this.w, this.x, this.y, bundle2));
                     return;
                 }
-                ArrayList arrayList = new ArrayList(4);
-                arrayList.add(objectVolatile);
-                arrayList.add(th);
-                unsafe.putObjectVolatile(this, j, arrayList);
-            } else if (objectVolatile instanceof ArrayList) {
-                ((ArrayList) objectVolatile).add(th);
-            } else {
-                wd5.j(objectVolatile, "State is ");
-            }
+                return;
         }
     }
 
-    @Override
-    public final a18 b() {
-        return this.a;
-    }
-
-    public final Throwable c() {
-        return (Throwable) ey.a.getObjectVolatile(this, d);
-    }
-
-    public final boolean d() {
-        if (c() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (ey.a.getIntVolatile(this, c) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = ey.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
-        } else if (objectVolatile instanceof ArrayList) {
-            arrayList = (ArrayList) objectVolatile;
-        } else {
-            wd5.j(objectVolatile, "State is ");
-            return null;
-        }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
-        }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
-        }
-        unsafe.putObjectVolatile(this, j, q0e.e);
-        return arrayList;
-    }
-
-    @Override
-    public final boolean isActive() {
-        if (c() == null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ey.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
+    public g76(LaunchActivity launchActivity, Bundle bundle, Long l, int[] iArr, n86 n86Var, boolean z, r11 r11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i) {
+        this.b = launchActivity;
+        this.c = bundle;
+        this.d = l;
+        this.E = iArr;
+        this.e = n86Var;
+        this.f = z;
+        this.h = r11Var;
+        this.n = l2;
+        this.r = num;
+        this.s = num2;
+        this.w = bArr;
+        this.x = eVar;
+        this.y = i;
     }
 }

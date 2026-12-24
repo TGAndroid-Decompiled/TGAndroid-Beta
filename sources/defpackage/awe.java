@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface awe extends IInterface {
+public abstract class awe extends pne implements Cloneable {
+    public static volatile awe[] a;
 }

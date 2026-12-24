@@ -1,15 +1,6 @@
 package defpackage;
+public interface lfa {
+    Object a(nz2 nz2Var, Object obj);
 
-import java.util.Comparator;
-public final class lfa implements Comparator {
-    public final byte a;
-
-    public lfa(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final int compare(java.lang.Object r10, java.lang.Object r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lfa.compare(java.lang.Object, java.lang.Object):int");
-    }
+    Object d(Object obj);
 }

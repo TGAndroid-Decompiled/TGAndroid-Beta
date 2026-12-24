@@ -1,39 +1,10 @@
 package defpackage;
+public final class ide {
+    public final b2e a;
+    public final jde b;
 
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ide implements Parcelable {
-    public static final Parcelable.Creator<ide> CREATOR = new pzd((byte) 17);
-    public final Messenger a;
-
-    public ide(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != null) {
-            try {
-                return this.a.getBinder().equals(((ide) obj).a.getBinder());
-            } catch (ClassCastException unused) {
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.getBinder().hashCode();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
+    public ide(b2e b2eVar, String str, Object[] objArr) {
+        this.a = b2eVar;
+        this.b = new jde(b2eVar.getClass(), str, objArr);
     }
 }

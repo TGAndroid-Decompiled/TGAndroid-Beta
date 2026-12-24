@@ -1,12 +1,17 @@
 package defpackage;
+public final class ehe implements m08 {
+    public static final ehe a = new Object();
 
-import java.util.List;
-public abstract class ehe {
-    public static String a(String str) {
-        if (str != null) {
-            return hsa.g(new hsa(str, (List) null));
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        nn6.k("applicationId cannot be null");
-        return null;
+        throw new ClassCastException();
     }
 }

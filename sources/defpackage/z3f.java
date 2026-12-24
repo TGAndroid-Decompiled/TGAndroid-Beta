@@ -1,15 +1,20 @@
 package defpackage;
+public final class z3f {
+    public final Long a;
+    public final q3f b;
+    public final p2f c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-import java.util.Calendar;
-import java.util.Locale;
-public abstract class z3f {
-    public static int a(int i) {
-        if (i < 100 && i >= 0) {
-            if (c5g.I == null) {
-                c5g.I = new c5g((byte) 15);
-            }
-            return Integer.parseInt(String.format(Locale.US, "%s%02d", xv2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
-        }
-        return i;
+    public z3f(eh4 eh4Var) {
+        this.a = (Long) eh4Var.a;
+        this.b = (q3f) eh4Var.b;
+        this.c = (p2f) eh4Var.c;
+        this.d = (Integer) eh4Var.d;
+        this.e = (Integer) eh4Var.e;
+        this.f = (Integer) eh4Var.f;
+        this.g = (Integer) eh4Var.h;
     }
 }

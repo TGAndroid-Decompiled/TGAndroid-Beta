@@ -1,47 +1,44 @@
 package defpackage;
-public final class m48 implements a96 {
-    public final a96 a;
-    public final ppa b;
 
-    public m48(a96 a96Var) {
-        a96Var.getClass();
-        this.a = a96Var;
-        this.b = new ppa(a96Var.d());
+import android.content.Context;
+import android.graphics.Typeface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class m48 extends n48 {
+    public final n7 M;
+
+    public m48(Context context) {
+        super(context, null);
+        n7 n7Var = new n7((byte) 5, context, this);
+        this.M = n7Var;
+        n7Var.setTextSize(1, 18.0f);
+        r1c.X(n7Var, p0c.A6, null);
+        r1c.D(n7Var, p0c.B6, null);
+        n7Var.setBackground(null);
+        n7Var.setSingleLine(true);
+        n7Var.setInputType(1);
+        n7Var.setTypeface(Typeface.DEFAULT);
+        r1c.l(n7Var, 30, p0c.f6, null);
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setPadding(bm.M(15.0f), 0, bm.M(15.0f), 0);
+        e(n7Var);
+        addView(n7Var, n6f.e(-1, -2, 16));
+    }
+
+    public EditTextBoldCursor getEditText() {
+        return this.M;
+    }
+
+    public void setHint(String str) {
+        setText(str);
     }
 
     @Override
-    public final void b(u40 u40Var, Object obj) {
-        if (obj != null) {
-            u40Var.j(this.a, obj);
-        } else {
-            u40Var.g();
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-    }
-
-    @Override
-    public final Object c(i6g i6gVar) {
-        if (i6gVar.i()) {
-            return i6gVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override
-    public final opa d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && m48.class == obj.getClass() && j36.a(this.a, ((m48) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

@@ -1,105 +1,103 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public abstract class yk9 {
-    public static void a(TLRPC.TL_availableReaction tL_availableReaction, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, sb2 sb2Var, Paint.FontMetricsInt fontMetricsInt) {
-        TLRPC.Document document = tL_availableReaction.activate_animation;
-        long j = document.id;
-        cn e = e(document, Long.valueOf(j), fontMetricsInt);
-        linkedHashMap.put(Long.valueOf(j), e);
-        arrayList.add(Long.valueOf(j));
-        SpannableString spannableString = new SpannableString(tL_availableReaction.reaction);
-        spannableString.setSpan(e, 0, spannableString.length(), 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        if (sb2Var != null) {
-            sb2Var.w(Long.valueOf(j), false);
-        }
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URLConnection;
+import java.util.Map;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONObject;
+public final class yk9 extends lsb implements ow4 {
+    public byte a;
+    public final zk9 b;
+    public final Map c;
+    public final rj1 d;
+    public final la3 e;
+
+    public yk9(zk9 zk9Var, Map map, rj1 rj1Var, la3 la3Var, nz2 nz2Var) {
+        super(2, nz2Var);
+        this.b = zk9Var;
+        this.c = map;
+        this.d = rj1Var;
+        this.e = la3Var;
     }
 
-    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, TL_stories.StoryViews storyViews) {
-        if (storyViews != null) {
-            int i = 0;
-            boolean z = false;
-            while (i < storyViews.reactions.size()) {
-                TLRPC.ReactionCount reactionCount = storyViews.reactions.get(i);
-                if (reaction != null && d(reactionCount.reaction, reaction)) {
-                    int i2 = reactionCount.count - 1;
-                    reactionCount.count = i2;
-                    if (i2 <= 0) {
-                        storyViews.reactions.remove(i);
-                        i--;
-                        i++;
-                    }
+    @Override
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        return new yk9(this.b, this.c, this.d, this.e, nz2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((yk9) create((i03) obj, (nz2) obj2)).invokeSuspend(emc.a);
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        la3 la3Var = this.e;
+        j03 j03Var = j03.a;
+        try {
+        } catch (Exception e) {
+            String message = e.getMessage();
+            if (message == null) {
+                message = e.toString();
+            }
+            this.a = (byte) 3;
+            la3Var.invoke(message, this);
+            if (emcVar == j03Var) {
+            }
+        }
+        if (b != 0) {
+            if (b != 1 && b != 2) {
+                if (b == 3) {
+                    icf.b(obj);
+                } else {
+                    cub.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
-                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
-                    reactionCount.count++;
-                    z = true;
-                }
-                i++;
+            } else {
+                icf.b(obj);
             }
-            if (!z) {
-                TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
-                tL_reactionCount.count = 1;
-                tL_reactionCount.reaction = reaction2;
-                storyViews.reactions.add(tL_reactionCount);
-            }
-        }
-    }
-
-    public static boolean c(TLRPC.Reaction reaction, vk9 vk9Var) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && vk9Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, vk9Var.f)) {
-            return true;
-        }
-        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
-            long j = vk9Var.g;
-            if (j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
-            return true;
-        }
-        if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id) {
-            return true;
-        }
-        return false;
-    }
-
-    public static cn e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
-        cn cnVar;
-        if (document != null) {
-            cnVar = new cn(document.id, 1.0f, fontMetricsInt);
-            cnVar.document = document;
         } else {
-            cnVar = new cn(l.longValue(), 1.0f, fontMetricsInt);
+            icf.b(obj);
+            URLConnection openConnection = this.b.a().openConnection();
+            openConnection.getClass();
+            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
+            httpsURLConnection.setRequestMethod("GET");
+            httpsURLConnection.setRequestProperty("Accept", "application/json");
+            for (Map.Entry entry : this.c.entrySet()) {
+                httpsURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+            }
+            int responseCode = httpsURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                InputStream inputStream = httpsURLConnection.getInputStream();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    sb.append(readLine);
+                }
+                bufferedReader.close();
+                inputStream.close();
+                JSONObject jSONObject = new JSONObject(sb.toString());
+                rj1 rj1Var = this.d;
+                this.a = (byte) 1;
+                if (rj1Var.invoke(jSONObject, this) == j03Var) {
+                    return j03Var;
+                }
+            } else {
+                this.a = (byte) 2;
+                la3Var.invoke("Bad response code: " + responseCode, this);
+                if (emcVar == j03Var) {
+                    return j03Var;
+                }
+            }
         }
-        cnVar.cacheType = rm.f();
-        return cnVar;
-    }
-
-    public static void f(long j, int i, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
-        e Q = LaunchActivity.Q();
-        if (Q != null && tL_premium_boostsStatus != null) {
-            ig6 ig6Var = new ig6(21, ztc.w0, Q.getResourceProvider(), Q.getContext(), Q);
-            ig6Var.L2 = i;
-            ig6Var.l1(tL_premium_boostsStatus, true);
-            ig6Var.n1(j);
-            ig6Var.K2 = new xk9(Q, j);
-            ig6Var.show();
-        }
+        return emcVar;
     }
 }

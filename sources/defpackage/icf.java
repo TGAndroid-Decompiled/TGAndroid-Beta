@@ -1,17 +1,14 @@
 package defpackage;
-public final class icf implements j58 {
-    public static final icf a = new Object();
-
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
+public abstract class icf {
+    public static final ap9 a(Throwable th) {
+        th.getClass();
+        return new ap9(th);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public static final void b(Object obj) {
+        if (!(obj instanceof ap9)) {
+            return;
         }
-        throw new ClassCastException();
+        throw ((ap9) obj).a;
     }
 }

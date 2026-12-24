@@ -1,30 +1,17 @@
 package defpackage;
+public final class wqe implements m08 {
+    public static final wqe a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class wqe extends psf {
-    public final hsa a = new hsa((byte) 19);
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        hsa hsaVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) hsaVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) hsaVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new lqe(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

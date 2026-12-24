@@ -1,52 +1,56 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class qb2 extends kb {
-    public final gfa x;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class qb2 implements ph9 {
+    public final sb2 a;
 
-    public qb2(gfa gfaVar, gfa gfaVar2) {
-        super(gfaVar2);
-        this.x = gfaVar;
+    public qb2(sb2 sb2Var) {
+        this.a = sb2Var;
     }
 
     @Override
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        ub2 ub2Var = (ub2) this.x.c;
-        aw5 parentLayout = ub2Var.getParentLayout();
-        z = ((e) ub2Var).inPreviewMode;
-        if (!z && !cm.R1()) {
-            z2 = ((e) ub2Var).inBubbleMode;
-            if (!z2 && !cm.E && parentLayout != null) {
-                return true;
+    public final void e(int i, View view) {
+        TLRPC.TL_username tL_username;
+        int i2;
+        int i3;
+        int i4;
+        sb2 sb2Var = this.a;
+        tb2 tb2Var = sb2Var.i3;
+        if ((view instanceof bg1) && (tL_username = ((bg1) view).w) != null) {
+            if (tL_username.editable) {
+                if (tb2Var.fragmentView instanceof ScrollView) {
+                    tb2Var.a.smoothScrollTo(0, tb2Var.E.getTop() - bm.M(128.0f));
+                }
+                tb2Var.b.requestFocus();
+                bm.I3(tb2Var.b);
+                return;
             }
-            return false;
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tb2Var.getResourceProvider(), sb2Var.getContext());
+            if (tL_username.active) {
+                i2 = 2131743141;
+            } else {
+                i2 = 2131743148;
+            }
+            String M0 = wi6.M0(i2, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M0;
+            if (tL_username.active) {
+                i3 = 2131743140;
+            } else {
+                i3 = 2131743147;
+            }
+            deVar.U = wi6.M0(i3, null);
+            if (tL_username.active) {
+                i4 = 2131748997;
+            } else {
+                i4 = 2131744937;
+            }
+            alertDialog$Builder.j(wi6.M0(i4, null), new cf(this, tL_username, view, (byte) 27));
+            alertDialog$Builder.g(wi6.M0(2131752564, null), new i32((byte) 9));
+            alertDialog$Builder.o();
         }
-        return false;
-    }
-
-    @Override
-    public final void e(float f, float f2, boolean z) {
-        ub2 ub2Var = (ub2) this.x.c;
-        if (ub2Var.getParentLayout() != null) {
-            boolean z2 = ((ActionBarLayout) ub2Var.getParentLayout()).n;
-        }
-    }
-
-    @Override
-    public final void g(boolean z) {
-        float f;
-        ub2 ub2Var = (ub2) this.x.c;
-        ub2Var.w.setVisibility(0);
-        ViewPropertyAnimator animate = ub2Var.w.animate();
-        if (!z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        animate.alpha(f).withEndAction(new ytc((byte) 10, this, z)).start();
     }
 }

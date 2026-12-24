@@ -1,91 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class sl6 extends View {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final hn d;
-    public boolean e;
+import android.animation.ValueAnimator;
+public final class sl6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final cp6 b;
 
-    public sl6(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new hn(this, 0L, 320L, i83.h);
-        nkf.a(this);
-        this.a = context.getResources().getDrawable(2131231759).mutate();
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint2.setColor(-65536);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setStyle(style);
-        paint.setColor(-1);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        if (!z2) {
-            this.d.a(z);
-        }
-        invalidate();
+    public sl6(cp6 cp6Var, byte b) {
+        this.a = b;
+        this.b = cp6Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(!this.e);
-        int width = getWidth();
-        Drawable drawable = this.a;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
-        Rect bounds = drawable.getBounds();
-        float width2 = (bounds.width() * 0.325f) + bounds.left;
-        float height = (bounds.height() * 0.152f) + bounds.top;
-        float height2 = bounds.bottom - (bounds.height() * 0.152f);
-        float width3 = bounds.right - (bounds.width() * 0.101f);
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            Paint paint = this.c;
-            paint.setStrokeWidth(cm.M(4.0f));
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-            drawable.draw(canvas);
-            if (this.e) {
-                canvas.drawLine(width3 - cm.M(4.0f), height2 - cm.M(4.0f), cm.U1(width3 - cm.M(4.0f), cm.M(4.0f) + width2, d), cm.U1(height2 - cm.M(4.0f), cm.M(4.0f) + height, d), paint);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.drawLine(width2 + cm.M(4.0f), height + cm.M(4.0f), cm.U1(cm.M(4.0f) + width2, width3 - cm.M(4.0f), d), cm.U1(cm.M(4.0f) + height, height2 - cm.M(4.0f), d), paint);
-            }
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            drawable.draw(canvas2);
-        }
-        if (i > 0) {
-            Paint paint2 = this.b;
-            paint2.setStrokeWidth(cm.M(2.0f));
-            if (this.e) {
-                canvas2.drawLine(width3, height2, cm.U1(width3, width2, d), cm.U1(height2, height, d), paint2);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        cp6 cp6Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cp6Var.c.setAlpha(floatValue);
+                cp6Var.c.setTranslationY((1.0f - floatValue) * bm.M(230.0f));
                 return;
-            }
-            canvas.drawLine(width2, height, cm.U1(width2, width3, d), cm.U1(height, height2, d), paint2);
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cp6Var.c.setAlpha(floatValue2);
+                cp6Var.c.setTranslationY((1.0f - floatValue2) * bm.M(230.0f));
+                return;
+            default:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                cp6Var.W.setScaleX(f);
+                cp6Var.W.setScaleY(f);
+                cp6Var.W.setAlpha(floatValue3);
+                return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cm.M(45.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(45.0f), 1073741824));
     }
 }

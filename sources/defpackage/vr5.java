@@ -1,37 +1,6 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.List;
-public final class vr5 extends ri0 {
-    public int h;
-
-    @Override
-    public final void b(long j, long j2, long j3, List list, wy6[] wy6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!a(this.h, elapsedRealtime)) {
-            return;
-        }
-        for (int i = this.b - 1; i >= 0; i--) {
-            if (!a(i, elapsedRealtime)) {
-                this.h = i;
-                return;
-            }
-        }
-        wzb.a();
-    }
-
-    @Override
-    public final int d() {
-        return this.h;
-    }
-
-    @Override
-    public final int o() {
-        return 0;
-    }
-
-    @Override
-    public final Object r() {
-        return null;
-    }
+import android.os.Binder;
+public abstract class vr5 extends Binder implements wr5 {
+    public static final int a = 0;
 }

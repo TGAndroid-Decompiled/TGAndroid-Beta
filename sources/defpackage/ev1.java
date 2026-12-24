@@ -1,18 +1,24 @@
 package defpackage;
+public final class ev1 implements ek7 {
+    public final fr1 a;
+    public final zv1 b;
+    public final jv1 c;
 
-import android.content.Context;
-public final class ev1 extends nq0 {
-    public final iv1 f;
-
-    public ev1(iv1 iv1Var, Context context, int i, f6c f6cVar) {
-        super(i, f6cVar, context);
-        this.f = iv1Var;
+    public ev1(jv1 jv1Var, fr1 fr1Var, zv1 zv1Var) {
+        this.c = jv1Var;
+        this.a = fr1Var;
+        this.b = zv1Var;
     }
 
     @Override
-    public final int getSideMenuWidth() {
-        zw1 zw1Var = this.f.U;
-        int i = zw1.Td;
-        return zw1Var.s7();
+    public final void a() {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
+    }
+
+    @Override
+    public final void e() {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 }

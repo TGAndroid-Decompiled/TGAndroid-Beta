@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
-public final class c3 extends lsa {
+public final class c3 extends lma {
     public final byte b;
     public final AbstractMap c;
 
@@ -17,9 +17,32 @@ public final class c3 extends lsa {
         this.c = abstractMap;
     }
 
+    public final boolean c(Object obj) {
+        Object obj2;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Map i = i();
+            i.getClass();
+            try {
+                obj2 = i.get(key);
+            } catch (ClassCastException | NullPointerException unused) {
+                obj2 = null;
+            }
+            if (n9f.a(obj2, entry.getValue())) {
+                if (obj2 != null || i().containsKey(key)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
     @Override
     public final void clear() {
-        g().clear();
+        i().clear();
     }
 
     @Override
@@ -34,47 +57,24 @@ public final class c3 extends lsa {
                     return false;
                 }
             default:
-                return f(obj);
+                return c(obj);
         }
     }
 
-    public final boolean f(Object obj) {
-        Object obj2;
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Map g = g();
-            g.getClass();
-            try {
-                obj2 = g.get(key);
-            } catch (ClassCastException | NullPointerException unused) {
-                obj2 = null;
-            }
-            if (chf.a(obj2, entry.getValue())) {
-                if (obj2 != null || g().containsKey(key)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final Map g() {
+    public final Map i() {
         byte b = this.b;
         AbstractMap abstractMap = this.c;
         switch (b) {
             case 0:
                 return (e3) abstractMap;
             default:
-                return (ix6) abstractMap;
+                return (qs6) abstractMap;
         }
     }
 
     @Override
     public final boolean isEmpty() {
-        return g().isEmpty();
+        return i().isEmpty();
     }
 
     @Override
@@ -85,17 +85,17 @@ public final class c3 extends lsa {
             case 0:
                 return new d3((e3) abstractMap);
             default:
-                ix6 ix6Var = (ix6) abstractMap;
-                Iterator it = ix6Var.a.entrySet().iterator();
-                hx6 hx6Var = ix6Var.b;
-                hx6Var.getClass();
-                return new h66(it, new fx6(hx6Var));
+                qs6 qs6Var = (qs6) abstractMap;
+                Iterator it = qs6Var.a.entrySet().iterator();
+                ps6 ps6Var = qs6Var.b;
+                ps6Var.getClass();
+                return new o16(it, new ns6(ps6Var));
         }
     }
 
     public final boolean j(Object obj) {
         if (contains(obj) && (obj instanceof Map.Entry)) {
-            return g().keySet().remove(((Map.Entry) obj).getKey());
+            return i().keySet().remove(((Map.Entry) obj).getKey());
         }
         return false;
     }
@@ -110,9 +110,9 @@ public final class c3 extends lsa {
                 }
                 Map.Entry entry = (Map.Entry) obj;
                 Objects.requireNonNull(entry);
-                z2 z2Var = (z2) ((e3) this.c).e;
+                wq7 wq7Var = (wq7) ((e3) this.c).e;
                 Object key = entry.getKey();
-                Map map = z2Var.e;
+                Map map = wq7Var.e;
                 map.getClass();
                 try {
                     obj2 = map.remove(key);
@@ -123,7 +123,7 @@ public final class c3 extends lsa {
                 if (collection != null) {
                     int size = collection.size();
                     collection.clear();
-                    z2Var.f -= size;
+                    wq7Var.f -= size;
                 }
                 return true;
             default:
@@ -151,18 +151,18 @@ public final class c3 extends lsa {
             collection.getClass();
             return super.retainAll(collection);
         } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(xef.a(collection.size()));
+            HashSet hashSet = new HashSet(o7f.a(collection.size()));
             for (Object obj : collection) {
                 if (this.contains(obj) && (obj instanceof Map.Entry)) {
                     hashSet.add(((Map.Entry) obj).getKey());
                 }
             }
-            return this.g().keySet().retainAll(hashSet);
+            return this.i().keySet().retainAll(hashSet);
         }
     }
 
     @Override
     public final int size() {
-        return g().size();
+        return i().size();
     }
 }

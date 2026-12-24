@@ -1,48 +1,49 @@
 package defpackage;
-public final class apb implements Runnable {
-    public final byte a;
-    public final ppb b;
-    public final re3 c;
+public abstract class apb {
+    public wec b;
+    public bb4 c;
+    public j18 d;
+    public long e;
+    public long f;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final h18 a = new h18();
+    public zob j = new zob((byte) 0, false);
 
-    public apb(ppb ppbVar, re3 re3Var, byte b) {
-        this.a = b;
-        this.b = ppbVar;
-        this.c = re3Var;
+    public void a(long j) {
+        this.g = j;
     }
 
-    @Override
-    public final void run() {
-        Runnable runnable;
-        byte b = this.a;
-        re3 re3Var = this.c;
-        ppb ppbVar = this.b;
-        switch (b) {
-            case 0:
-                if (!ppbVar.h) {
-                    ppbVar.f = re3Var;
-                    ppbVar.a();
-                    Runnable runnable2 = ppbVar.e;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (re3Var != null) {
-                    ppb.L = ppbVar.b;
-                    ppb.M = re3Var;
-                }
-                if (!ppbVar.h) {
-                    ppbVar.f = re3Var;
-                    if (re3Var != null && (runnable = ppbVar.e) != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public long b(m88 m88Var) {
+        byte[] bArr = m88Var.a;
+        if (bArr[0] == -1) {
+            int i = (bArr[2] & 255) >> 4;
+            if (i == 6 || i == 7) {
+                m88Var.O(4);
+                m88Var.I();
+            }
+            int b = yze.b(i, m88Var);
+            m88Var.N(0);
+            return b;
         }
+        return -1L;
+    }
+
+    public abstract boolean c(m88 m88Var, long j, zob zobVar);
+
+    public void d(boolean z) {
+        if (z) {
+            this.j = new zob((byte) 0, false);
+            this.f = 0L;
+            this.h = (byte) 0;
+        } else {
+            this.h = (byte) 1;
+        }
+        this.e = -1L;
+        this.g = 0L;
     }
 }

@@ -1,12 +1,14 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
 public final class o58 {
     public final byte a;
-    public final ByteBuffer b;
+    public final byte b;
+    public final byte c;
+    public final byte d;
 
-    public o58(int i, ByteBuffer byteBuffer) {
+    public o58(int i, int i2, int i3, int i4) {
         this.a = i;
-        this.b = byteBuffer;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

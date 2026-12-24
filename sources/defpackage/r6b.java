@@ -1,174 +1,168 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class r6b extends clf {
-    public final jd8 a = new jd8();
-    public final eg1 b = new eg1();
-    public pbc c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.a;
+public final class r6b extends View {
+    public final q6b a;
+    public float b;
+    public float c;
+    public Drawable d;
 
-    @Override
-    public final es7 b(gs7 gs7Var, ByteBuffer byteBuffer) {
-        Object obj;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        long j;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        long j2;
-        long j3;
-        pbc pbcVar = this.c;
-        if (pbcVar == null || gs7Var.r != pbcVar.e()) {
-            pbc pbcVar2 = new pbc(gs7Var.e);
-            this.c = pbcVar2;
-            pbcVar2.a(gs7Var.e - gs7Var.r);
+    public r6b(int i, k0c k0cVar, Context context) {
+        super(context);
+        q6b q6bVar = new q6b(i, k0cVar, this);
+        this.a = q6bVar;
+        q6bVar.y.setCallback(this);
+        xw7.i(this);
+    }
+
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
+        float M;
+        float f;
+        q6b q6bVar = this.a;
+        om omVar = q6bVar.e;
+        x35 x35Var = q6bVar.j;
+        ImageReceiver imageReceiver = q6bVar.d;
+        q6bVar.N = false;
+        q6bVar.Q = null;
+        q6bVar.R = null;
+        q6bVar.p = false;
+        q6bVar.k = (TL_stars.starGiftAttributeBackdrop) a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        q6bVar.l = (TL_stars.starGiftAttributePattern) a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeModel stargiftattributemodel = q6bVar.m;
+        q6bVar.m = (TL_stars.starGiftAttributeModel) a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
+        Paint paint = q6bVar.f;
+        q6bVar.h = null;
+        paint.setShader(null);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = q6bVar.l;
+        if (stargiftattributepattern != null) {
+            omVar.i(stargiftattributepattern.document, false);
+        } else {
+            omVar.g(null, false);
         }
-        byte[] array = byteBuffer.array();
-        int limit = byteBuffer.limit();
-        jd8 jd8Var = this.a;
-        jd8Var.L(limit, array);
-        eg1 eg1Var = this.b;
-        eg1Var.j(limit, array);
-        eg1Var.n(39);
-        long f = (eg1Var.f(1) << 32) | eg1Var.f(32);
-        eg1Var.n(20);
-        int f2 = eg1Var.f(12);
-        int f3 = eg1Var.f(8);
-        jd8Var.O(14);
-        if (f3 != 0) {
-            if (f3 != 255) {
-                if (f3 != 4) {
-                    if (f3 != 5) {
-                        if (f3 != 6) {
-                            obj = null;
-                        } else {
-                            pbc pbcVar3 = this.c;
-                            long d = n39.d(f, jd8Var);
-                            obj = new n39(d, pbcVar3.b(d), (byte) 1);
-                        }
-                    } else {
-                        pbc pbcVar4 = this.c;
-                        jd8Var.C();
-                        if ((jd8Var.A() & 128) != 0) {
-                            z4 = true;
-                        } else {
-                            z4 = false;
-                        }
-                        List list = Collections.EMPTY_LIST;
-                        if (!z4) {
-                            int A = jd8Var.A();
-                            if ((A & 64) != 0) {
-                                z5 = true;
-                            } else {
-                                z5 = false;
-                            }
-                            if ((A & 32) != 0) {
-                                z6 = true;
-                            } else {
-                                z6 = false;
-                            }
-                            if ((A & 16) != 0) {
-                                z7 = true;
-                            } else {
-                                z7 = false;
-                            }
-                            if (z5 && !z7) {
-                                j2 = n39.d(f, jd8Var);
-                            } else {
-                                j2 = -9223372036854775807L;
-                            }
-                            if (!z5) {
-                                int A2 = jd8Var.A();
-                                ArrayList arrayList = new ArrayList(A2);
-                                for (int i = 0; i < A2; i++) {
-                                    jd8Var.A();
-                                    if (!z7) {
-                                        j3 = n39.d(f, jd8Var);
-                                    } else {
-                                        j3 = -9223372036854775807L;
-                                    }
-                                    pbcVar4.b(j3);
-                                    arrayList.add(new Object());
-                                }
-                                list = arrayList;
-                            }
-                            if (z6) {
-                                jd8Var.A();
-                                jd8Var.C();
-                            }
-                            jd8Var.H();
-                            jd8Var.A();
-                            jd8Var.A();
-                            j = j2;
-                        } else {
-                            j = -9223372036854775807L;
-                        }
-                        obj = new s6b(j, pbcVar4.b(j), list);
-                    }
-                } else {
-                    int A3 = jd8Var.A();
-                    ArrayList arrayList2 = new ArrayList(A3);
-                    for (int i2 = 0; i2 < A3; i2++) {
-                        jd8Var.C();
-                        if ((jd8Var.A() & 128) != 0) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        ArrayList arrayList3 = new ArrayList();
-                        if (!z) {
-                            int A4 = jd8Var.A();
-                            if ((A4 & 64) != 0) {
-                                z2 = true;
-                            } else {
-                                z2 = false;
-                            }
-                            if ((A4 & 32) != 0) {
-                                z3 = true;
-                            } else {
-                                z3 = false;
-                            }
-                            if (z2) {
-                                jd8Var.C();
-                            } else {
-                                int A5 = jd8Var.A();
-                                ArrayList arrayList4 = new ArrayList(A5);
-                                for (int i3 = 0; i3 < A5; i3++) {
-                                    jd8Var.A();
-                                    jd8Var.C();
-                                    arrayList4.add(new Object());
-                                }
-                                arrayList3 = arrayList4;
-                            }
-                            if (z3) {
-                                jd8Var.A();
-                                jd8Var.C();
-                            }
-                            jd8Var.H();
-                            jd8Var.A();
-                            jd8Var.A();
-                        }
-                        arrayList2.add(new jg1(arrayList3));
-                    }
-                    obj = new u6b(arrayList2);
-                }
+        TL_stars.starGiftAttributeModel stargiftattributemodel2 = q6bVar.m;
+        if (stargiftattributemodel2 != null && (stargiftattributemodel == null || stargiftattributemodel.document.id != stargiftattributemodel2.document.id)) {
+            imageReceiver.M(0);
+            imageReceiver.e();
+            imageReceiver.L(0);
+            fbb.f1(imageReceiver, q6bVar.m.document, 110);
+        }
+        boolean z2 = tL_starGiftUnique.burned;
+        q6bVar.L = z2;
+        if (z2) {
+            x35Var.f(p0c.u0(p0c.k7, q6bVar.c));
+            q6bVar.M = r1c.b;
+            x35Var.h(11, wi6.M0(2131749793, null), true);
+        } else {
+            x35Var.e(q6bVar.k, true, false);
+            x35Var.h(11, wi6.M0(2131749794, null), true);
+        }
+        if (q6bVar.S) {
+            imageReceiver.H();
+            omVar.a();
+            q6bVar.y.d.H();
+        }
+        if (bm.S1()) {
+            M = bm.S0() * 0.6f;
+        } else {
+            M = (bm.q.x * 0.62f) - bm.M(34.0f);
+        }
+        q6bVar.O = o40.z(64.0f, (bm.q.y - a.getCurrentActionBarHeight()) - bm.m, (int) M);
+        if (!bm.S1()) {
+            q6bVar.O = (int) (q6bVar.O * 1.2f);
+        }
+        q6bVar.O -= bm.M(8.0f);
+        q6bVar.m(tL_starGiftUnique, j, tL_textWithEntities, str);
+        ob4 ob4Var = q6bVar.T;
+        if (z) {
+            if (ob4Var.h) {
+                f = ob4Var.g;
             } else {
-                long C = jd8Var.C();
-                int i4 = f2 - 4;
-                jd8Var.k(0, i4, new byte[i4]);
-                obj = new n39(C, f, (byte) 0);
+                f = ob4Var.f;
+            }
+            int round = Math.round(f);
+            int i = q6bVar.O;
+            if (round != i) {
+                ob4Var.a(i);
             }
         } else {
-            obj = new Object();
+            ob4Var.c(q6bVar.O);
         }
-        if (obj == null) {
-            return new es7(new cs7[0]);
+        requestLayout();
+        invalidate();
+    }
+
+    public q6b getLayout() {
+        return this.a;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.h();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.c();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        q6b q6bVar = this.a;
+        this.b = (getWidth() - ((int) q6bVar.T.f)) / 2.0f;
+        float M = q6bVar.T.f + bm.M(8.0f);
+        float width = (getWidth() - M) / 2.0f;
+        float M2 = this.c - bm.M(4.0f);
+        RectF rectF = bm.P;
+        rectF.set(width, M2, M + width, q6bVar.P + M2 + bm.M(8.0f));
+        Rect rect = bm.Q;
+        rectF.round(rect);
+        this.d.setBounds(rect);
+        this.d.draw(canvas);
+        canvas.save();
+        canvas.translate(this.b, this.c);
+        q6bVar.b(canvas);
+        q6bVar.e(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        q6b q6bVar = this.a;
+        this.b = (size - ((int) q6bVar.T.f)) / 2.0f;
+        float paddingTop = getPaddingTop();
+        this.c = paddingTop;
+        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + q6bVar.P);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.g(this.b, this.c, motionEvent);
+    }
+
+    public void setLayoutBackground(Drawable drawable) {
+        this.d = drawable;
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && drawable != this.a.y) {
+            return false;
         }
-        return new es7(obj);
+        return true;
     }
 }

@@ -1,149 +1,231 @@
 package defpackage;
 
-import android.os.StatFs;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-public final class h81 implements Runnable {
-    public final byte a;
-    public final c91 b;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class h81 extends FrameLayout implements tw7 {
+    public c81 a;
+    public final k0c b;
+    public final TextView c;
+    public final jo d;
+    public final mf0 e;
+    public boolean f;
+    public boolean h;
+    public yi2 n;
 
-    public h81(c91 c91Var, byte b) {
-        this.a = b;
-        this.b = c91Var;
+    public h81(Context context, k0c k0cVar) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        this.b = k0cVar;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setTextSize(1, 16.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (wi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        r1c.X(textView, p0c.A6, k0cVar);
+        boolean z = wi6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 48;
+        if (z) {
+            f = 21.0f;
+        } else {
+            f = 72.0f;
+        }
+        if (z) {
+            f2 = 72.0f;
+        } else {
+            f2 = 21.0f;
+        }
+        addView(textView, n6f.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        jo joVar = new jo(context, true, true, !wi6.a0);
+        this.d = joVar;
+        joVar.b(0.55f, 320L, a73.h);
+        joVar.setTextSize(bm.M(16.0f));
+        if (wi6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        joVar.setGravity(i3 | 16);
+        r1c.U(joVar, p0c.C6, k0cVar);
+        boolean z2 = wi6.a0;
+        if (z2) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        addView(joVar, n6f.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
+        mf0 mf0Var = new mf0(context);
+        this.e = mf0Var;
+        mf0Var.getAvatarDrawable().p = 0.8f;
+        addView(mf0Var, n6f.d(38, 38.0f, (wi6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                c91 c91Var = this.b;
-                c91Var.resumeDelayedFragmentAnimation();
-                c91Var.O = false;
-                c91Var.I0(true);
-                c91Var.G0();
-                return;
-            case 1:
-                c91 c91Var2 = this.b;
-                c91Var2.getFileLoader().d.c();
-                g91 g91Var = new g91(false);
-                LongSparseArray longSparseArray = new LongSparseArray();
-                c91Var2.r0(kj4.k(4), 6, longSparseArray, g91Var);
-                c91Var2.r0(kj4.k(0), 0, longSparseArray, g91Var);
-                c91Var2.r0(kj4.k(100), 0, longSparseArray, g91Var);
-                c91Var2.r0(kj4.k(2), 1, longSparseArray, g91Var);
-                c91Var2.r0(kj4.k(101), 1, longSparseArray, g91Var);
-                c91Var2.r0(kj4.k(1), 4, longSparseArray, g91Var);
-                c91Var2.r0(kj4.k(6), 6, longSparseArray, g91Var);
-                c91Var2.r0(kj4.k(3), 2, longSparseArray, g91Var);
-                c91Var2.r0(kj4.k(5), 2, longSparseArray, g91Var);
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                for (int i = 0; i < longSparseArray.size(); i++) {
-                    w81 w81Var = (w81) longSparseArray.valueAt(i);
-                    arrayList.add(w81Var);
-                    if (c91Var2.getMessagesController().b2(((w81) arrayList.get(i)).a) == null) {
-                        long j = w81Var.a;
-                        if (j > 0) {
-                            arrayList2.add(Long.valueOf(j));
-                        } else {
-                            arrayList3.add(Long.valueOf(j));
-                        }
-                    }
-                }
-                Collections.sort(g91Var.d, new wa((byte) 14));
-                Collections.sort(g91Var.e, new wa((byte) 14));
-                Collections.sort(g91Var.f, new wa((byte) 14));
-                Collections.sort(g91Var.g, new wa((byte) 14));
-                Collections.sort(g91Var.h, new wa((byte) 14));
-                c91Var2.getMessagesStorage().a.b(new j81(c91Var2, arrayList2, arrayList3, arrayList, g91Var, (byte) 0));
-                return;
-            default:
-                c91 c91Var3 = this.b;
-                c91Var3.f = c91.u0(kj4.k(4), 5);
-                if (!c91.l0) {
-                    c91Var3.n = c91.u0(kj4.k(4), 4);
-                    if (!c91.l0) {
-                        long u0 = c91.u0(kj4.k(0), 0);
-                        c91Var3.y = u0;
-                        c91Var3.y = c91.u0(kj4.k(100), 0) + u0;
-                        if (!c91.l0) {
-                            long u02 = c91.u0(kj4.k(2), 0);
-                            c91Var3.H = u02;
-                            c91Var3.H = c91.u0(kj4.k(101), 0) + u02;
-                            if (!c91.l0) {
-                                c91Var3.I = c91.u0(cm.Q0(), 1);
-                                boolean z = g31.a;
-                                if (!c91.l0) {
-                                    long u03 = c91.u0(kj4.k(3), 1);
-                                    c91Var3.r = u03;
-                                    c91Var3.r = c91.u0(kj4.k(5), 1) + u03;
-                                    if (!c91.l0) {
-                                        long u04 = c91.u0(kj4.k(3), 2);
-                                        c91Var3.x = u04;
-                                        c91Var3.x = c91.u0(kj4.k(5), 2) + u04;
-                                        if (!c91.l0) {
-                                            c91Var3.J = c91.u0(new File(kj4.k(4), "acache"), 0);
-                                            if (!c91.l0) {
-                                                c91Var3.h = c91.u0(kj4.k(4), 3);
-                                                if (!c91.l0) {
-                                                    c91Var3.J += c91Var3.h;
-                                                    c91Var3.s = c91.u0(kj4.k(1), 0);
-                                                    c91Var3.w = c91.u0(kj4.k(6), 0);
-                                                    if (!c91.l0) {
-                                                        long j2 = c91Var3.f + c91Var3.n + c91Var3.H + c91Var3.I + c91Var3.s + c91Var3.y + c91Var3.r + c91Var3.x + c91Var3.w + c91Var3.J;
-                                                        c91.n0 = Long.valueOf(j2);
-                                                        c91Var3.K = j2;
-                                                        c91.m0 = System.currentTimeMillis();
-                                                        ArrayList f1 = cm.f1();
-                                                        File file = (File) f1.get(0);
-                                                        file.getAbsolutePath();
-                                                        if (!TextUtils.isEmpty(hwa.d0)) {
-                                                            int size = f1.size();
-                                                            for (int i2 = 0; i2 < size; i2++) {
-                                                                File file2 = (File) f1.get(i2);
-                                                                if (file2.getAbsolutePath().startsWith(hwa.d0)) {
-                                                                    file = file2;
-                                                                }
-                                                            }
-                                                        }
-                                                        try {
-                                                            StatFs statFs = new StatFs(file.getPath());
-                                                            long blockSizeLong = statFs.getBlockSizeLong();
-                                                            long availableBlocksLong = statFs.getAvailableBlocksLong();
-                                                            c91Var3.L = statFs.getBlockCountLong() * blockSizeLong;
-                                                            c91Var3.M = availableBlocksLong * blockSizeLong;
-                                                        } catch (Exception e) {
-                                                            pj4.g(e, true);
-                                                        }
-                                                        cm.f3(new h81(c91Var3, (byte) 0));
-                                                        xj4 xj4Var = c91Var3.getFileLoader().d;
-                                                        xj4Var.d();
-                                                        xj4Var.a.b(new h81(c91Var3, (byte) 1));
-                                                        return;
-                                                    }
-                                                    return;
-                                                }
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i == xw7.q4 && (textView = this.c) != null) {
+            textView.invalidate();
         }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            if (wi6.a0) {
+                M = 0.0f;
+            } else {
+                M = bm.M(72.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (wi6.a0) {
+                i = bm.M(72.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, p0c.h0);
+        }
+    }
+
+    public mf0 getImageView() {
+        return this.e;
+    }
+
+    public TextView getTextView() {
+        return this.c;
+    }
+
+    public jo getValueTextView() {
+        return this.d;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        xw7.e().b(this, xw7.q4);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        xw7.e().n(this, xw7.q4);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.c.getText());
+        jo joVar = this.d;
+        if (joVar != null && joVar.getVisibility() == 0) {
+            str = "\n" + ((Object) joVar.getText());
+        } else {
+            str = "";
+        }
+        sb.append(str);
+        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setEnabled(isEnabled());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(50.0f) + (this.f ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - bm.M(34.0f);
+        int i3 = measuredWidth / 2;
+        mf0 mf0Var = this.e;
+        if (mf0Var.getVisibility() == 0) {
+            mf0Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(38.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(38.0f), 1073741824));
+        }
+        jo joVar = this.d;
+        if (joVar.getVisibility() == 0) {
+            joVar.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+            measuredWidth = (measuredWidth - joVar.getMeasuredWidth()) - bm.M(8.0f);
+        }
+        int M = bm.M(12.0f) + joVar.getMeasuredWidth();
+        boolean z = wi6.a0;
+        TextView textView = this.c;
+        if (z) {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
+        } else {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = M;
+        }
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+        yi2 yi2Var = this.n;
+        if (yi2Var != null) {
+            yi2Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), 1073741824));
+        }
+    }
+
+    public void setCanDisable(boolean z) {
+        this.h = z;
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 1.0f;
+        if (!z && this.h) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
+        }
+        this.c.setAlpha(f);
+        jo joVar = this.d;
+        if (joVar.getVisibility() == 0) {
+            if (!z && this.h) {
+                f2 = 0.5f;
+            }
+            joVar.setAlpha(f2);
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.c.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.d.setTextColor(i);
     }
 }

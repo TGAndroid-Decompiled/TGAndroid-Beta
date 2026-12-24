@@ -1,25 +1,37 @@
 package defpackage;
+public final class fjb implements Runnable {
+    public final byte a;
+    public final wjb b;
+    public final int c;
+    public final int d;
 
-import org.telegram.tgnet.TLRPC;
-public final class fjb extends ah2 {
-    public final boolean[] g1;
-    public final njb h1;
-    public final hjb i1;
-
-    public fjb(hjb hjbVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, njb njbVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.i1 = hjbVar;
-        this.g1 = zArr;
-        this.h1 = njbVar;
+    public fjb(wjb wjbVar, int i, int i2, byte b) {
+        this.a = b;
+        this.b = wjbVar;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            njb njbVar = this.h1;
-            if (d51.a(njbVar)) {
-                d51.C(this.i1.a.first_name, njbVar).j();
-            }
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        wjb wjbVar = this.b;
+        switch (b) {
+            case 0:
+                wjbVar.f(i2 + 1, i + 1);
+                return;
+            default:
+                if (!wjbVar.i && i2 == wjbVar.h) {
+                    if (wjbVar.m == i) {
+                        wjbVar.m = -1;
+                    }
+                    wjbVar.A = false;
+                    wjbVar.o();
+                    return;
+                }
+                return;
         }
     }
 }

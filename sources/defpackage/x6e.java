@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class x6e {
-    public static final int a = 0;
+public final class x6e implements m08 {
+    public static final x6e a = new Object();
 
     static {
-        x6e.class.getClassLoader();
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

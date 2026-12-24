@@ -1,15 +1,4 @@
 package defpackage;
-
-import java.util.TimeZone;
-public abstract class gid {
-    public static String a;
-    public static fid b;
-
-    public static boolean a() {
-        String id = TimeZone.getDefault().getID();
-        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
-            return true;
-        }
-        return false;
-    }
+public final class gid extends n65 {
+    public static final vi0 l = new vi0("fpnvsdk", "InternalFpnvClient");
 }

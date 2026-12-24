@@ -1,151 +1,190 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public class olb extends ca4 {
-    public final g4b A0;
-    public final la6 B0;
-    public final ImageReceiver C0;
-    public final TLRPC.Document v0;
-    public final Object w0;
-    public final int x0;
-    public boolean y0;
-    public final hn z0;
+import org.telegram.tlgen.TLMethod_contacts_editCloseFriends;
+import org.telegram.tlgen.TLMethod_contacts_setBlocked;
+public final class olb implements View.OnClickListener {
+    public final byte a;
+    public final vlb b;
 
-    public olb(Context context, PointF pointF, float f, float f2, g4b g4bVar, TLRPC.Document document, Object obj) {
-        super(context, pointF);
-        this.x0 = -1;
-        this.y0 = false;
-        this.C0 = new ImageReceiver(null);
-        setRotation(f);
-        setScale(f2);
-        this.v0 = document;
-        this.A0 = g4bVar;
-        this.w0 = obj;
-        int i = 0;
-        while (true) {
-            if (i >= document.attributes.size()) {
-                break;
-            }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                TLRPC.TL_maskCoords tL_maskCoords = documentAttribute.mask_coords;
-                if (tL_maskCoords != null) {
-                    this.x0 = tL_maskCoords.n;
+    public olb(vlb vlbVar, byte b) {
+        this.a = b;
+        this.b = vlbVar;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        zlb zlbVar;
+        byte b = this.a;
+        vlb vlbVar = this.b;
+        switch (b) {
+            case 0:
+                HashMap hashMap = vlbVar.d;
+                kp6 kp6Var = vlbVar.b;
+                ArrayList arrayList = vlbVar.c;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    kp6Var.k(((Long) obj).longValue(), Boolean.FALSE);
                 }
-            } else {
-                i++;
-            }
-        }
-        la6 la6Var = new la6(this, context);
-        this.B0 = la6Var;
-        addView(la6Var, zdf.c(-1.0f, -1));
-        this.z0 = new hn(la6Var, 0L, 500L, i83.h);
-        ImageReceiver imageReceiver = this.C0;
-        imageReceiver.V0 = true;
-        imageReceiver.N0 = true;
-        imageReceiver.o0(la6Var);
-        this.C0.a0(qy5.b(document), null, qy5.c(kj4.x(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
-        this.C0.k1 = new uva(this, (byte) 17);
-        k();
-    }
-
-    @Override
-    public final ba4 a() {
-        sj9 sj9Var = new sj9(this, getContext(), (byte) 2);
-        sj9Var.r = new RectF();
-        return sj9Var;
-    }
-
-    public int getAnchor() {
-        return this.x0;
-    }
-
-    public g4b getBaseSize() {
-        return this.A0;
-    }
-
-    public long getDuration() {
-        ImageReceiver imageReceiver = this.C0;
-        bi9 x = imageReceiver.x();
-        if (x != null) {
-            return x.n();
-        }
-        gn l = imageReceiver.l();
-        if (l != null) {
-            return l.d[4];
-        }
-        return 0L;
-    }
-
-    public Object getParentObject() {
-        return this.w0;
-    }
-
-    @Override
-    public yl9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.5f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new yl9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.v0;
-    }
-
-    @Override
-    public final void k() {
-        g4b g4bVar = this.A0;
-        setX(getPositionX() - (g4bVar.a / 2.0f));
-        setY(getPositionY() - (g4bVar.b / 2.0f));
-        m();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.C0.H();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.C0.J();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        g4b g4bVar = this.A0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) g4bVar.a, 1073741824), View.MeasureSpec.makeMeasureSpec((int) g4bVar.b, 1073741824));
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.y0;
-        this.y0 = z2;
-        if (!z) {
-            this.z0.f(z2, true);
-        }
-        this.B0.invalidate();
-    }
-
-    public void q(bi9 bi9Var) {
-    }
-
-    public olb(Context context, olb olbVar, PointF pointF) {
-        this(context, pointF, olbVar.getRotation(), olbVar.getScale(), olbVar.A0, olbVar.v0, olbVar.w0);
-        if (olbVar.y0) {
-            r(false);
+                for (ArrayList arrayList2 : hashMap.values()) {
+                    int size2 = arrayList2.size();
+                    int i2 = 0;
+                    while (i2 < size2) {
+                        Object obj2 = arrayList2.get(i2);
+                        i2++;
+                        kp6Var.k(((Long) obj2).longValue(), Boolean.FALSE);
+                    }
+                }
+                arrayList.clear();
+                hashMap.clear();
+                vlbVar.a0.z1.clear();
+                vlbVar.y.d.a();
+                vlbVar.g(true);
+                vlbVar.f(true);
+                return;
+            case 1:
+                HashMap hashMap2 = vlbVar.d;
+                ArrayList arrayList3 = vlbVar.c;
+                bmb bmbVar = vlbVar.a0;
+                l61 l61Var = vlbVar.w;
+                if (!l61Var.R) {
+                    int i3 = bmb.T1;
+                    int i4 = bmbVar.a;
+                    HashMap hashMap3 = bmbVar.k1;
+                    ArrayList arrayList4 = bmbVar.j1;
+                    HashMap hashMap4 = bmbVar.o1;
+                    ArrayList arrayList5 = bmbVar.n1;
+                    pk7 u1 = pk7.u1(i4);
+                    int i5 = vlbVar.a;
+                    if (i5 == 5) {
+                        nlb nlbVar = bmbVar.L1;
+                        if (nlbVar != null) {
+                            nlbVar.a(arrayList3);
+                        }
+                        bmbVar.dismiss();
+                        return;
+                    } else if (i5 == 1) {
+                        TLMethod_contacts_editCloseFriends tLMethod_contacts_editCloseFriends = new TLMethod_contacts_editCloseFriends();
+                        tLMethod_contacts_editCloseFriends.id.addAll(arrayList3);
+                        l61Var.setLoading(true);
+                        ConnectionsManager.getInstance(bmbVar.a).sendRequest(tLMethod_contacts_editCloseFriends, new nwa(vlbVar, u1, (byte) 15));
+                        return;
+                    } else if (i5 == 0) {
+                        int i6 = bmbVar.D1;
+                        if (i6 == 3) {
+                            zlbVar = new zlb(bmbVar.D1, bmbVar.a, new ArrayList(bmb.I0(arrayList5, hashMap4)));
+                            ArrayList arrayList6 = zlbVar.c;
+                            arrayList6.clear();
+                            arrayList6.addAll(arrayList5);
+                            HashMap hashMap5 = zlbVar.d;
+                            hashMap5.clear();
+                            hashMap5.putAll(hashMap4);
+                        } else if (i6 == 2) {
+                            zlbVar = new zlb(i6, bmbVar.a, bmbVar.m1);
+                        } else if (i6 == 4) {
+                            zlbVar = new zlb(bmbVar.D1, bmbVar.a, new ArrayList(bmb.I0(arrayList4, hashMap3)));
+                            ArrayList arrayList7 = zlbVar.c;
+                            arrayList7.clear();
+                            arrayList7.addAll(arrayList4);
+                            HashMap hashMap6 = zlbVar.d;
+                            hashMap6.clear();
+                            hashMap6.putAll(hashMap3);
+                        } else {
+                            zlbVar = new zlb(i6, bmbVar.a, (ArrayList) null);
+                        }
+                        bmbVar.C0(zlbVar, new jg8(bmbVar, (byte) 1), false);
+                        return;
+                    } else if (i5 == 2) {
+                        if (bmbVar.P1) {
+                            bmbVar.B0();
+                            bmbVar.C0(new zlb(2, bmbVar.a, arrayList3), new jg8(bmbVar, (byte) 1), false);
+                            return;
+                        }
+                        bmbVar.B0();
+                        bmbVar.h1.E(0);
+                        return;
+                    } else if (i5 == 3) {
+                        if (bmbVar.P1) {
+                            HashSet I0 = bmb.I0(arrayList3, hashMap2);
+                            if (!I0.isEmpty()) {
+                                bmbVar.B0();
+                                zlb zlbVar2 = new zlb(3, bmbVar.a, new ArrayList(I0));
+                                ArrayList arrayList8 = zlbVar2.c;
+                                arrayList8.clear();
+                                arrayList8.addAll(arrayList3);
+                                HashMap hashMap7 = zlbVar2.d;
+                                hashMap7.clear();
+                                hashMap7.putAll(hashMap2);
+                                bmbVar.C0(zlbVar2, new mlb(vlbVar, (byte) 1), false);
+                                return;
+                            }
+                            return;
+                        } else if (!bmb.I0(arrayList3, hashMap2).isEmpty()) {
+                            bmbVar.D1 = 3;
+                            bmbVar.B0();
+                            bmbVar.h1.E(0);
+                            return;
+                        } else {
+                            return;
+                        }
+                    } else if (i5 == 6) {
+                        HashSet I02 = bmb.I0(arrayList3, hashMap2);
+                        l61Var.setLoading(true);
+                        yhb Q1 = pk7.u1(bmbVar.a).Q1();
+                        mlb mlbVar = new mlb(vlbVar, (byte) 2);
+                        int i7 = Q1.a;
+                        TLMethod_contacts_setBlocked tLMethod_contacts_setBlocked = new TLMethod_contacts_setBlocked();
+                        tLMethod_contacts_setBlocked.my_stories_from = true;
+                        HashSet hashSet = Q1.L;
+                        tLMethod_contacts_setBlocked.limit = hashSet.size();
+                        int size3 = Q1.N - hashSet.size();
+                        Q1.N = size3;
+                        if (size3 < 0) {
+                            Q1.N = 0;
+                        }
+                        hashSet.clear();
+                        Iterator it = I02.iterator();
+                        while (it.hasNext()) {
+                            Long l = (Long) it.next();
+                            TLRPC.InputPeer l1 = pk7.u1(i7).l1(l.longValue());
+                            if (!(l1 instanceof TLRPC.TL_inputPeerEmpty)) {
+                                hashSet.add(l);
+                                tLMethod_contacts_setBlocked.id.add(l1);
+                            }
+                        }
+                        Q1.N = hashSet.size() + Q1.N;
+                        tLMethod_contacts_setBlocked.limit = Math.max(tLMethod_contacts_setBlocked.limit, hashSet.size());
+                        ConnectionsManager.getInstance(i7).sendRequest(tLMethod_contacts_setBlocked, new mca(mlbVar, (byte) 8));
+                        return;
+                    } else {
+                        bmbVar.D1 = i5;
+                        bmbVar.B0();
+                        bmbVar.h1.E(0);
+                        return;
+                    }
+                }
+                return;
+            default:
+                bmb bmbVar2 = vlbVar.a0;
+                if (bmbVar2.E1) {
+                    bmbVar2.C1 = 5;
+                    bmbVar2.h1.E(1);
+                    return;
+                }
+                bmb bmbVar3 = new bmb(vlbVar.getContext(), bmbVar2.H0);
+                bmbVar3.L1 = new nlb(vlbVar, (byte) 1);
+                bmbVar3.G1 = bmbVar2.G1;
+                bmbVar3.show();
+                return;
         }
     }
 }

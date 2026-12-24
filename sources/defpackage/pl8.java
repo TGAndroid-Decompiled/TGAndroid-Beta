@@ -1,28 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class pl8 implements View.OnClickListener {
-    public final byte a;
-    public final sl8 b;
-    public final y93 c;
-    public final kub d;
+import org.telegram.ui.PhotoViewer;
+public final class pl8 extends d6 {
+    public final k0c a;
+    public final PhotoViewer b;
 
-    public pl8(sl8 sl8Var, kub kubVar, y93 y93Var) {
-        this.a = (byte) 2;
-        this.b = sl8Var;
-        this.d = kubVar;
-        this.c = y93Var;
+    public pl8(PhotoViewer photoViewer, k0c k0cVar) {
+        this.b = photoViewer;
+        this.a = k0cVar;
     }
 
     @Override
-    public final void onClick(android.view.View r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl8.onClick(android.view.View):void");
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl8.a():boolean");
     }
 
-    public pl8(sl8 sl8Var, y93 y93Var, kub kubVar, byte b) {
-        this.a = b;
-        this.b = sl8Var;
-        this.c = y93Var;
-        this.d = kubVar;
+    @Override
+    public final void b(int r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl8.b(int):void");
     }
 }

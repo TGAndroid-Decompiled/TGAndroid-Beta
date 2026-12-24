@@ -1,104 +1,88 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.RandomAccess;
-public final class q2a extends y2 implements RandomAccess {
-    public final Object[] a;
-    public final int b;
-    public int c;
-    public int d;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class q2a {
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
 
-    public q2a(int i, Object[] objArr) {
-        this.a = objArr;
-        if (i >= 0) {
-            if (i <= objArr.length) {
-                this.b = objArr.length;
-                this.d = i;
-                return;
-            }
-            StringBuilder m = le9.m(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
-            m.append(objArr.length);
-            throw new IllegalArgumentException(m.toString().toString());
-        }
-        ffa.l(le9.l(i, "ring buffer filled size should not be negative but it is "));
-        throw null;
-    }
-
-    @Override
-    public final int f() {
-        return this.d;
-    }
-
-    public final void g() {
-        if (20 <= this.d) {
-            int i = this.c;
-            int i2 = this.b;
-            int i3 = (i + 20) % i2;
-            Object[] objArr = this.a;
-            if (i > i3) {
-                Arrays.fill(objArr, i, i2, (Object) null);
-                Arrays.fill(objArr, 0, i3, (Object) null);
+    public final String a(String str, String str2, String str3, boolean z) {
+        int i;
+        int length = str.length();
+        int i2 = this.a;
+        if (length >= i2) {
+            int i3 = 0;
+            Matcher matcher = c.matcher(str.substring(0, i2));
+            if (matcher.find()) {
+                i = Integer.parseInt(matcher.group(0));
             } else {
-                Arrays.fill(objArr, i, i3, (Object) null);
+                i = 0;
             }
-            this.c = i3;
-            this.d -= 20;
-            return;
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                nh8 nh8Var = (nh8) obj;
+                if (i >= nh8Var.a && i <= nh8Var.b && str.length() <= nh8Var.c) {
+                    if (z) {
+                        int i5 = nh8Var.d;
+                        if (((i5 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i5 & 1) != 0) || (str2 != null && (i5 & 2) != 0))) {
+                            return nh8Var.a(str, str2, str3);
+                        }
+                    } else if (str3 == null) {
+                        if (str2 == null) {
+                            return nh8Var.a(str, str2, str3);
+                        }
+                        if (str2 == null && (nh8Var.d & 2) != 0) {
+                            return nh8Var.a(str, str2, str3);
+                        }
+                    } else {
+                        if ((nh8Var.d & 1) != 0) {
+                            return nh8Var.a(str, str2, str3);
+                        }
+                        if (str2 == null) {
+                            continue;
+                        } else {
+                            return nh8Var.a(str, str2, str3);
+                        }
+                    }
+                }
+            }
+            if (!z) {
+                if (str2 != null) {
+                    ArrayList arrayList2 = this.b;
+                    int size2 = arrayList2.size();
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        nh8 nh8Var2 = (nh8) obj2;
+                        if (i >= nh8Var2.a && i <= nh8Var2.b && str.length() <= nh8Var2.c && (str3 == null || (nh8Var2.d & 1) != 0)) {
+                            return nh8Var2.a(str, str2, str3);
+                        }
+                    }
+                    return null;
+                } else if (str3 != null) {
+                    ArrayList arrayList3 = this.b;
+                    int size3 = arrayList3.size();
+                    while (i3 < size3) {
+                        Object obj3 = arrayList3.get(i3);
+                        i3++;
+                        nh8 nh8Var3 = (nh8) obj3;
+                        if (i >= nh8Var3.a && i <= nh8Var3.b && str.length() <= nh8Var3.c && (str2 == null || (nh8Var3.d & 2) != 0)) {
+                            return nh8Var3.a(str, str2, str3);
+                        }
+                    }
+                    return null;
+                } else {
+                    return null;
+                }
+            }
+            return null;
         }
-        throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
-    }
-
-    @Override
-    public final Object get(int i) {
-        int i2 = this.d;
-        if (i >= 0 && i < i2) {
-            return this.a[(this.c + i) % this.b];
-        }
-        au3.e(y40.h(i, i2, "index: ", ", size: "));
         return null;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new p2a(this);
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        Object[] objArr2;
-        objArr.getClass();
-        int length = objArr.length;
-        int i = this.d;
-        if (length < i) {
-            objArr = Arrays.copyOf(objArr, i);
-        }
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            objArr2 = this.a;
-            if (i5 >= i2 || i3 >= this.b) {
-                break;
-            }
-            objArr[i5] = objArr2[i3];
-            i5++;
-            i3++;
-        }
-        while (i5 < i2) {
-            objArr[i5] = objArr2[i4];
-            i5++;
-            i4++;
-        }
-        if (i2 < objArr.length) {
-            objArr[i2] = null;
-        }
-        return objArr;
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return toArray(new Object[f()]);
     }
 }

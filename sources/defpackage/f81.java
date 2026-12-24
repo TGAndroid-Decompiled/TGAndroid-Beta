@@ -1,28 +1,42 @@
 package defpackage;
-public final class f81 extends na {
-    public final x71 c;
 
-    public f81(int i, x71 x71Var) {
-        super(i, false);
-        this.c = x71Var;
+import android.content.Context;
+public final class f81 extends i71 {
+    public final g81 f0;
+
+    public f81(g81 g81Var, Context context) {
+        super(context, 11, i71.a0, 0, i71.b0);
+        this.f0 = g81Var;
     }
 
-    public final boolean equals(Object obj) {
-        x71 x71Var;
-        if (this == obj) {
-            return true;
+    @Override
+    public final void c(int i, boolean z) {
+        i81 i81Var = (i81) this.f0.f;
+        if (!z) {
+            i81Var.b.u1();
+            return;
         }
-        if (obj == null || f81.class != obj.getClass()) {
-            return false;
+        int i2 = -1;
+        if (i == 8) {
+            i = -1;
         }
-        f81 f81Var = (f81) obj;
-        if (this.a != f81Var.a) {
-            return false;
+        int i3 = 0;
+        while (true) {
+            if (i3 < i81Var.g0.size()) {
+                e81 e81Var = (e81) i81Var.g0.get(i3);
+                if (e81Var != null && e81Var.a == 11 && e81Var.f == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            } else {
+                break;
+            }
         }
-        x71 x71Var2 = this.c;
-        if (x71Var2 == null || (x71Var = f81Var.c) == null || x71Var2.a == x71Var.a) {
-            return true;
+        if (i2 >= 0) {
+            i81Var.b.l1(new te(i2, (byte) 3), 0, true);
+        } else {
+            i81Var.b.u1();
         }
-        return false;
     }
 }

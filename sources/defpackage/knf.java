@@ -1,24 +1,12 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class knf {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+public abstract class knf {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
             return true;
         }
-        if (!(obj instanceof knf)) {
-            return false;
-        }
-        knf knfVar = (knf) obj;
-        if (ghf.a(null, null) && ghf.a(this.a, knfVar.a) && ghf.a(null, null)) {
+        if (obj != null && obj.equals(obj2)) {
             return true;
         }
         return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

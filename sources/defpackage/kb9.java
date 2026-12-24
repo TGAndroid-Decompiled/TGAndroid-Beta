@@ -1,73 +1,41 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 public final class kb9 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+    public final Class a;
+    public final Class b;
 
-    public kb9(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    public kb9(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    public static kb9 a(File file) {
-        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
-        try {
-            kb9 kb9Var = new kb9(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
-            dataInputStream.close();
-            return kb9Var;
-        } catch (Throwable th) {
-            try {
-                dataInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public final void b(File file) {
-        file.delete();
-        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
-        try {
-            dataOutputStream.writeInt(this.a);
-            dataOutputStream.writeInt(this.b);
-            dataOutputStream.writeLong(this.c);
-            dataOutputStream.writeLong(this.d);
-            dataOutputStream.close();
-        } catch (Throwable th) {
-            try {
-                dataOutputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
+    public static kb9 a(Class cls) {
+        return new kb9(jb9.class, cls);
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && (obj instanceof kb9)) {
+        if (obj != null && kb9.class == obj.getClass()) {
             kb9 kb9Var = (kb9) obj;
-            if (this.b == kb9Var.b && this.c == kb9Var.c && this.a == kb9Var.a && this.d == kb9Var.d) {
-                return true;
+            if (this.b.equals(kb9Var.b)) {
+                return this.a.equals(kb9Var.a);
             }
+            return false;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
+        return this.a.hashCode() + (this.b.hashCode() * 31);
+    }
+
+    public final String toString() {
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == jb9.class) {
+            return cls.getName();
+        }
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

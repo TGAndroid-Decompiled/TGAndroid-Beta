@@ -1,17 +1,11 @@
 package defpackage;
-public final class zjf implements j58 {
-    public static final zjf a = new Object();
-
-    static {
-        cyb.w(cyb.n(i8e.class, new d6e(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+public abstract class zjf {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                hed.f(nu9.k(i2, "at index "));
+                return;
+            }
         }
-        throw new ClassCastException();
     }
 }

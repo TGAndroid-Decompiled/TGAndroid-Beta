@@ -1,61 +1,20 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class dia extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final cia b;
-    public final boolean[] c;
-    public final boolean d;
-    public final cia e;
-    public final eia f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_initHistoryImport;
+public final class dia implements RequestDelegate {
+    public final TLMethod_messages_initHistoryImport a;
+    public final gia b;
 
-    public dia(eia eiaVar, boolean z, cia ciaVar, boolean[] zArr, boolean z2, cia ciaVar2) {
-        this.f = eiaVar;
-        this.a = z;
-        this.b = ciaVar;
-        this.c = zArr;
-        this.d = z2;
-        this.e = ciaVar2;
+    public dia(gia giaVar, TLMethod_messages_initHistoryImport tLMethod_messages_initHistoryImport) {
+        this.b = giaVar;
+        this.a = tLMethod_messages_initHistoryImport;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        cia ciaVar;
-        eia eiaVar = this.f;
-        la6 la6Var = eiaVar.s;
-        boolean z = this.a;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        eiaVar.M = f;
-        cm.Z1(eiaVar.c, eiaVar.d, f, eiaVar.e);
-        la6Var.invalidate();
-        if (!z) {
-            eiaVar.w.setAlpha(eiaVar.M);
-        }
-        if (eiaVar.M < 0.5f && !z && (ciaVar = this.b) != null) {
-            boolean[] zArr = this.c;
-            if (!zArr[0]) {
-                zArr[0] = true;
-                ciaVar.run();
-            }
-        }
-        if (!z) {
-            if (this.d) {
-                eiaVar.a.b = false;
-                eiaVar.T.l0.invalidate();
-            }
-            v18.e().k(v18.m1, 4);
-        }
-        eiaVar.O = null;
-        la6Var.invalidate();
-        cia ciaVar2 = this.e;
-        if (ciaVar2 != null) {
-            ciaVar2.run();
-        }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.g3(new zz8((Object) this, tLObject, (Object) this.a, tL_error, (byte) 17));
     }
 }

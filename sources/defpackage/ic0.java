@@ -1,34 +1,91 @@
 package defpackage;
-public final class ic0 {
-    public final jc0 a;
-    public final lc0 b;
-    public final kc0 c;
+public final class ic0 implements vd, ro2 {
+    public final byte a;
+    public final xc0 b;
 
-    public ic0(jc0 jc0Var, lc0 lc0Var, kc0 kc0Var) {
-        this.a = jc0Var;
-        this.b = lc0Var;
-        this.c = kc0Var;
+    public ic0(xc0 xc0Var, byte b) {
+        this.a = b;
+        this.b = xc0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ic0) {
-                ic0 ic0Var = (ic0) obj;
-                if (this.a.equals(ic0Var.a) && this.b.equals(ic0Var.b) && this.c.equals(ic0Var.c)) {
-                    return true;
+    @Override
+    public final void c(int i, int i2, boolean z) {
+        xc0 xc0Var = this.b;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 == 3) {
+                        sc0 sc0Var = xc0Var.e0;
+                        int i3 = sc0Var.f;
+                        if (i3 != i && (i3 == 0 || i == 0)) {
+                            sc0 a = sc0Var.a();
+                            xc0Var.e0 = a;
+                            xc0Var.a.b(a, true);
+                            xc0Var.u0();
+                        }
+                        xc0Var.e0.f = i;
+                    }
+                } else {
+                    sc0 sc0Var2 = xc0Var.e0;
+                    int i4 = sc0Var2.e;
+                    if (i4 != i && (i4 == 0 || i == 0)) {
+                        sc0 a2 = sc0Var2.a();
+                        xc0Var.e0 = a2;
+                        xc0Var.a.b(a2, true);
+                        xc0Var.u0();
+                    }
+                    xc0Var.e0.e = i;
                 }
-                return false;
+            } else {
+                sc0 sc0Var3 = xc0Var.e0;
+                int i5 = sc0Var3.d;
+                if (i5 != i && (i5 == 0 || i == 0)) {
+                    sc0 a3 = sc0Var3.a();
+                    xc0Var.e0 = a3;
+                    xc0Var.a.b(a3, true);
+                    xc0Var.u0();
+                }
+                xc0Var.e0.d = i;
             }
-            return false;
+        } else {
+            sc0 sc0Var4 = xc0Var.e0;
+            int i6 = sc0Var4.c;
+            if (i6 != i && (i6 == 0 || i == 0)) {
+                sc0 a4 = sc0Var4.a();
+                xc0Var.e0 = a4;
+                xc0Var.a.b(a4, true);
+                xc0Var.u0();
+            }
+            xc0Var.e0.c = i;
         }
-        return true;
+        xw7.e().k(xw7.z4, new Object[0]);
+        xc0Var.a.invalidate();
     }
 
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    @Override
+    public final int d(int i) {
+        return 0;
     }
 
-    public final String toString() {
-        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
+    @Override
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        xc0 xc0Var = this.b;
+        switch (b) {
+            case 0:
+                xc0Var.finishFragment();
+                return;
+            default:
+                xc0Var.finishFragment();
+                return;
+        }
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void a(boolean z) {
     }
 }

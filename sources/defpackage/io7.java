@@ -1,45 +1,75 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class io7 {
-    public final int a;
-    public final long b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e;
-    public int f;
-    public int g;
+import android.util.Pair;
+public final class io7 implements aaa {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
 
-    public io7(int i, long j) {
-        long j2;
-        int i2;
-        ArrayList arrayList = new ArrayList();
-        this.e = arrayList;
-        this.f = -1;
-        this.a = i;
-        this.b = j;
-        if (!this.c && !this.d) {
-            boolean isEmpty = arrayList.isEmpty();
-            this.c = true;
-            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
-            tL_messages_getCommonChats.user_id = ep7.s1(i).o1(j);
-            if (arrayList.isEmpty()) {
-                j2 = 0;
-            } else {
-                j2 = ((TLRPC.Chat) y40.g(1, arrayList)).id;
-            }
-            tL_messages_getCommonChats.max_id = j2;
-            if (isEmpty) {
-                i2 = 15;
-            } else {
-                i2 = 30;
-            }
-            tL_messages_getCommonChats.limit = i2;
-            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new el1(this, r7, isEmpty, (byte) 10));
-            this.f = sendRequest;
-            int[] iArr = {sendRequest};
+    public io7(long j, long[] jArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j == -9223372036854775807L ? spc.T(jArr2[jArr2.length - 1]) : j;
+    }
+
+    public static Pair i(long j, long[] jArr, long[] jArr2) {
+        double d;
+        int f = spc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long j3 = jArr2[f];
+        int i = f + 1;
+        if (i == jArr.length) {
+            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
         }
+        long j4 = jArr[i];
+        long j5 = jArr2[i];
+        if (j4 == j2) {
+            d = 0.0d;
+        } else {
+            d = (j - j2) / (j4 - j2);
+        }
+        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
+    }
+
+    @Override
+    public final long a(long j) {
+        return spc.T(((Long) i(j, this.a, this.b).second).longValue());
+    }
+
+    @Override
+    public final long b() {
+        return -1L;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final u9a f(long j) {
+        Pair i = i(spc.i0(spc.j(j, 0L, this.c)), this.b, this.a);
+        x9a x9aVar = new x9a(spc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
+        return new u9a(x9aVar, x9aVar);
+    }
+
+    @Override
+    public final int g() {
+        return -2147483647;
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

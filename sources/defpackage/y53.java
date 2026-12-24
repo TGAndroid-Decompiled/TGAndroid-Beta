@@ -1,29 +1,38 @@
 package defpackage;
 
 import android.content.Context;
-public final class y53 implements uc9 {
-    public final byte a;
-    public final v9 b;
+import android.widget.FrameLayout;
+public final class y53 extends r63 {
+    public final byte Q;
+    public final FrameLayout R;
 
-    public y53(v9 v9Var, byte b) {
-        this.a = b;
-        this.b = v9Var;
+    public y53(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.Q = b;
+        this.R = frameLayout;
     }
 
     @Override
-    public final Object mo4get() {
-        byte b = this.a;
-        v9 v9Var = this.b;
+    public final int getCurrentHeight() {
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
         switch (b) {
             case 0:
-                return new p97((Context) v9Var.a, new Object(), new ipf((byte) 29), false, (byte) 29);
+                return b63.a((b63) frameLayout);
             default:
-                String packageName = ((Context) v9Var.a).getPackageName();
-                if (packageName == null) {
-                    ild.c("Cannot return null from a non-@Nullable @Provides method");
-                    return null;
-                }
-                return packageName;
+                return g63.a((g63) frameLayout);
+        }
+    }
+
+    @Override
+    public final int getCurrentWidth() {
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
+        switch (b) {
+            case 0:
+                return b63.b((b63) frameLayout);
+            default:
+                return g63.b((g63) frameLayout);
         }
     }
 }

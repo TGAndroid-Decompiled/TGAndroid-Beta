@@ -1,8 +1,51 @@
 package defpackage;
-public abstract class th9 {
-    public static final int[] a = {16843173, 16843551, 16844359, 2130968618, 2130968825};
-    public static final int[] b = {2130968787, 2130968788, 2130968789, 2130968790, 2130968791, 2130968792, 2130968793, 2130968794};
-    public static final int[] c = {16844082, 16844083, 16844095, 16844143, 16844144, 2130968785, 2130968795, 2130968796, 2130968797, 2130968997};
-    public static final int[] d = {16843165, 16843166, 16843169, 16843170, 16843171, 16843172, 16843265, 16843275, 16844048, 16844049, 16844050, 16844051};
-    public static final int[] e = {16843173, 16844052};
+
+import android.view.View;
+public final class th9 implements Runnable {
+    public final View a;
+    public final int b;
+    public final float c;
+    public final float d;
+    public final uh9 e;
+
+    public th9(uh9 uh9Var, View view, int i, float f, float f2) {
+        this.e = uh9Var;
+        this.a = view;
+        this.b = i;
+        this.c = f;
+        this.d = f2;
+    }
+
+    @Override
+    public final void run() {
+        h16 h16Var = this.e.b;
+        bi9 bi9Var = (bi9) h16Var.b;
+        if (this == bi9Var.R1) {
+            bi9Var.R1 = null;
+        }
+        View view = this.a;
+        if (view != null) {
+            bi9Var.s1(view, 0.0f, 0.0f, false);
+            if (!((bi9) h16Var.b).Q1) {
+                try {
+                    view.playSoundEffect(0);
+                } catch (Exception unused) {
+                }
+                view.sendAccessibilityEvent(1);
+                int i = this.b;
+                if (i != -1) {
+                    bi9 bi9Var2 = (bi9) h16Var.b;
+                    ph9 ph9Var = bi9Var2.U0;
+                    if (ph9Var != null) {
+                        ph9Var.e(i, view);
+                        return;
+                    }
+                    qh9 qh9Var = bi9Var2.V0;
+                    if (qh9Var != null) {
+                        qh9Var.f(this.c - view.getX(), this.d - view.getY(), i, view);
+                    }
+                }
+            }
+        }
+    }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class mge {
-    public static final a96 a(a96 a96Var) {
-        a96Var.getClass();
-        if (a96Var.d().c()) {
-            return a96Var;
+public final class mge implements m08 {
+    public static final mge a = new Object();
+
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return new m48(a96Var);
+        throw new ClassCastException();
     }
 }

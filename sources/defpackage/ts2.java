@@ -1,114 +1,133 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class ts2 implements Runnable {
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
+import android.window.OnBackInvokedDispatcher;
+import java.lang.reflect.Field;
+public final class ts2 implements ja6 {
+    public static byte c = 0;
+    public static Field d;
+    public static Field e;
+    public static Field f;
     public final byte a;
-    public final long b;
-    public final boolean c;
-    public final Object d;
+    public ys2 b;
 
-    public ts2(r18 r18Var, boolean z, long j, byte b) {
+    public ts2(ys2 ys2Var, byte b) {
         this.a = b;
-        this.d = r18Var;
-        this.c = z;
-        this.b = j;
+        this.b = ys2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        long j = this.b;
-        Object obj = this.d;
-        switch (b) {
+    public final void b(ma6 ma6Var, ca6 ca6Var) {
+        View view = null;
+        switch (this.a) {
             case 0:
-                vs2 vs2Var = (vs2) obj;
-                vs2Var.i = null;
-                vs2Var.g.l(j);
-                for (int size = vs2Var.j.size() - 1; size >= 0; size--) {
-                    if (gl3.n(((TL_communities.CommunityPeerRequest) vs2Var.j.get(size)).peer) == j) {
-                        vs2Var.j.remove(size);
+                if (ca6Var == ca6.ON_STOP) {
+                    Window window = this.b.getWindow();
+                    if (window != null) {
+                        view = window.peekDecorView();
                     }
+                    if (view != null) {
+                        view.cancelPendingInputEvents();
+                        return;
+                    }
+                    return;
                 }
-                vs2Var.a();
-                us2 us2Var = vs2Var.h;
-                if (us2Var != null) {
-                    us2Var.y();
-                }
-                ep7 s1 = ep7.s1(vs2Var.d);
-                long j2 = vs2Var.e;
-                ss2 ss2Var = new ss2(vs2Var, (byte) 2);
-                TL_communities.TL_communities_togglePeerLinkRequestApproval tL_communities_togglePeerLinkRequestApproval = new TL_communities.TL_communities_togglePeerLinkRequestApproval();
-                tL_communities_togglePeerLinkRequestApproval.community = s1.h1(j2);
-                tL_communities_togglePeerLinkRequestApproval.peer = s1.j1(j);
-                tL_communities_togglePeerLinkRequestApproval.reject = !z;
-                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new tc((byte) 0), new c45(s1, j2, ss2Var, (byte) 3));
                 return;
             case 1:
-                ((uv7) ((hn4) obj).b).d.i(j, z);
+                if (ca6Var == ca6.ON_DESTROY) {
+                    this.b.b.c = null;
+                    if (!this.b.isChangingConfigurations()) {
+                        this.b.f().a();
+                    }
+                    ws2 ws2Var = this.b.r;
+                    ys2 ys2Var = ws2Var.d;
+                    ys2Var.getWindow().getDecorView().removeCallbacks(ws2Var);
+                    ys2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(ws2Var);
+                    return;
+                }
                 return;
             case 2:
-                HashSet hashSet = ((t38) obj).y;
-                if (z) {
-                    hashSet.add(Long.valueOf(j));
-                    return;
-                } else {
-                    hashSet.remove(Long.valueOf(j));
-                    return;
+                ys2 ys2Var2 = this.b;
+                if (ys2Var2.f == null) {
+                    vs2 vs2Var = (vs2) ys2Var2.getLastNonConfigurationInstance();
+                    if (vs2Var != null) {
+                        ys2Var2.f = vs2Var.a;
+                    }
+                    if (ys2Var2.f == null) {
+                        ys2Var2.f = new lvc();
+                    }
                 }
+                ys2Var2.d.b(this);
+                return;
             case 3:
-                ((v3b) ((mk2) obj).c).d.i(j, z);
-                return;
-            case 4:
-                whb whbVar = (whb) obj;
-                whbVar.y1 = j;
-                whbVar.x1 = j;
-                if (z) {
-                    ml6 ml6Var = whbVar.z1;
-                    ml6Var.c = j;
-                    whbVar.A1.set(ml6Var);
-                }
-                whbVar.C0();
-                whbVar.C1.a(true, true);
-                vhb vhbVar = whbVar.w1;
-                if (vhbVar != null) {
-                    vhbVar.setMyPrivacy(whbVar.x1);
+                if (ca6Var == ca6.ON_CREATE && Build.VERSION.SDK_INT >= 33) {
+                    t18 t18Var = this.b.n;
+                    OnBackInvokedDispatcher a = us2.a((ys2) ma6Var);
+                    t18Var.getClass();
+                    a.getClass();
+                    t18Var.e = a;
+                    t18Var.b(t18Var.g);
                     return;
                 }
-                return;
-            case 5:
-                prb prbVar = (prb) obj;
-                urb urbVar = prbVar.d0;
-                if (z) {
-                    int i = urb.W1;
-                    ep7.s1(urbVar.a).c3(Long.valueOf(j), new y44(prbVar, j, (byte) 2), 200);
-                    return;
-                }
-                int i2 = urb.W1;
-                ep7.s1(urbVar.a).e3(0, j, true);
                 return;
             default:
-                khc khcVar = (khc) obj;
-                khcVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
-                khcVar.a.l(j);
-                khcVar.b.l(j);
-                khcVar.d.delete(j);
-                khcVar.s.l(j);
-                TLRPC.Chat M0 = khcVar.getMessagesController().M0(Long.valueOf(j));
-                if (M0 != null && (M0.forum || M0.monoforum)) {
-                    khcVar.n(0, j, z);
+                if (ca6Var == ca6.ON_DESTROY) {
+                    if (c == 0) {
+                        try {
+                            c = (byte) 2;
+                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
+                            e = declaredField;
+                            declaredField.setAccessible(true);
+                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
+                            f = declaredField2;
+                            declaredField2.setAccessible(true);
+                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
+                            d = declaredField3;
+                            declaredField3.setAccessible(true);
+                            c = (byte) 1;
+                        } catch (NoSuchFieldException unused) {
+                        }
+                    }
+                    if (c == 1) {
+                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
+                        try {
+                            Object obj = d.get(inputMethodManager);
+                            if (obj != null) {
+                                synchronized (obj) {
+                                    try {
+                                        try {
+                                            View view2 = (View) e.get(inputMethodManager);
+                                            if (view2 != null) {
+                                                if (!view2.isAttachedToWindow()) {
+                                                    try {
+                                                        f.set(inputMethodManager, null);
+                                                        inputMethodManager.isActive();
+                                                    } catch (IllegalAccessException unused2) {
+                                                    }
+                                                }
+                                            }
+                                        } catch (IllegalAccessException unused3) {
+                                        }
+                                    } catch (ClassCastException unused4) {
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        } catch (IllegalAccessException unused5) {
+                            return;
+                        }
+                    }
+                    return;
                 }
-                khcVar.y(j, true);
                 return;
         }
     }
 
-    public ts2(Object obj, long j, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = z;
+    public ts2() {
+        this.a = (byte) 4;
     }
 }

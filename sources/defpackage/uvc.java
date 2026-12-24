@@ -1,6 +1,8 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public interface uvc {
-    void g(Object obj, TLRPC.Document document, Boolean bool);
+public final class uvc {
+    public Object a;
+    public int b;
+    public boolean c;
+    public float d;
+    public float e;
 }

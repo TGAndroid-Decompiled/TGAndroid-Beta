@@ -1,17 +1,14 @@
 package defpackage;
-public final class h4f implements j58 {
-    public static final h4f a = new Object();
+public abstract class h4f {
+    public static final y3f a = new Object();
+    public static final y3f b;
 
     static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+        y3f y3fVar = null;
+        try {
+            y3fVar = (y3f) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = y3fVar;
     }
 }

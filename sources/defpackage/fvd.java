@@ -1,24 +1,42 @@
 package defpackage;
+public final class fvd implements xh1 {
+    public final wrd a;
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class fvd extends c4 {
-    public static final Parcelable.Creator<fvd> CREATOR = new k6e((byte) 4);
-    public final PointF[] a;
-    public final int b;
-
-    public fvd(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    public fvd(wrd wrdVar) {
+        this.a = wrdVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.o(parcel, 2, this.a, i);
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        hkf.s(parcel, r);
+    public final void a(txd txdVar) {
+        raf.i(txdVar, "channel must not be null");
+    }
+
+    @Override
+    public final void b(txd txdVar) {
+        raf.i(txdVar, "channel must not be null");
+    }
+
+    @Override
+    public final void c(txd txdVar) {
+        raf.i(txdVar, "channel must not be null");
+    }
+
+    @Override
+    public final void d(txd txdVar) {
+        raf.i(txdVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && fvd.class == obj.getClass() && this.a == ((fvd) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

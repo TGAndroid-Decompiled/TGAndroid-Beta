@@ -1,9 +1,3 @@
 package defpackage;
-public final class u3a {
-    public volatile int a;
-    public volatile int b;
-    public volatile byte c;
-    public volatile boolean d;
-    public volatile float e;
-    public volatile float f;
+public final class u3a extends b2 {
 }

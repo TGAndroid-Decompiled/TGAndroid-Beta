@@ -1,48 +1,52 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class zf5 implements r18 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.animation.ValueAnimator;
+import java.util.HashSet;
+public final class zf5 extends qe3 {
+    public float F;
+    public ValueAnimator G;
+    public final HashSet H = new HashSet();
+    public final HashSet I = new HashSet();
+    public float J;
+    public float K;
+    public final jg5 L;
 
-    public zf5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public zf5(jg5 jg5Var) {
+        this.L = jg5Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        switch (b) {
-            case 0:
-                c cVar = (c) obj3;
-                vf5 vf5Var = (vf5) obj2;
-                Runnable[] runnableArr = (Runnable[]) obj;
-                if (((int[]) obj4)[0] == 2 && cVar.A() >= vf5Var.c) {
-                    runnableArr[0].run();
-                    return;
-                }
-                return;
-            default:
-                v18 v18Var = (v18) obj3;
-                r18[] r18VarArr = (r18[]) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (((ce5) obj4).b() != null) {
-                    v18Var.n(r18VarArr[0], 258);
-                    runnable.run();
-                    return;
-                }
-                return;
+    public final void g() {
+        super.g();
+        this.I.clear();
+        this.H.clear();
+        this.K = Float.MAX_VALUE;
+        this.L.F1.invalidate();
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.q.isEmpty();
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
         }
+        if (!isEmpty || !isEmpty2 || !isEmpty3) {
+            this.F = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new kd4(this, (byte) 16));
+            this.G.addListener(new xx4(this, (byte) 6));
+            this.G.setDuration(350L);
+            this.G.setInterpolator(a73.f);
+            this.G.start();
+            jg5 jg5Var = this.L;
+            jg5Var.F1.invalidate();
+            jg5Var.P3.invalidate();
+        }
+        super.m();
     }
 }

@@ -4,7 +4,6 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
@@ -200,8 +199,8 @@ public class TL_aicompose {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.tones = Vector.deserialize(inputSerializedData, new uzb((byte) 10), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.tones = Vector.deserialize(inputSerializedData, new aub((byte) 10), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -388,180 +387,6 @@ public class TL_aicompose {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(530584407);
             outputSerializedData.writeString(this.slug);
-        }
-    }
-
-    public static class createTone extends TLMethod<AiComposeTone> {
-        public static final int constructor = 1252538643;
-        public boolean display_author;
-        public long emoji_id;
-        public int flags;
-        public String prompt;
-        public String title;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1252538643);
-            int flag = TLObject.setFlag(this.flags, 1, this.display_author);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeInt64(this.emoji_id);
-            outputSerializedData.writeString(this.title);
-            outputSerializedData.writeString(this.prompt);
-        }
-
-        @Override
-        public AiComposeTone deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return AiComposeTone.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class deleteTone extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -583454358;
-        public InputAiComposeTone tone;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-583454358);
-            this.tone.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getTone extends TLMethod<Tones> {
-        public static final int constructor = -1293370877;
-        public InputAiComposeTone tone;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1293370877);
-            this.tone.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public Tones deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Tones.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getToneExample extends TLMethod<aiComposeToneExample> {
-        public static final int constructor = -776688876;
-        public int num;
-        public InputAiComposeTone tone;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-776688876);
-            this.tone.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.num);
-        }
-
-        @Override
-        public aiComposeToneExample deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return aiComposeToneExample.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getTones extends TLMethod<Tones> {
-        public static final int constructor = -1412066815;
-        public long hash;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1412066815);
-            outputSerializedData.writeInt64(this.hash);
-        }
-
-        @Override
-        public Tones deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Tones.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class saveTone extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = 394447793;
-        public InputAiComposeTone tone;
-        public boolean unsave;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(394447793);
-            this.tone.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.unsave);
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class setChatStyle extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = 1570322880;
-        public int flags;
-        public TLRPC.InputPeer peer;
-        public inputAiComposeStyle style;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(1570322880);
-            int i = this.flags;
-            if (this.style != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.style.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class updateTone extends TLMethod<AiComposeTone> {
-        public static final int constructor = -1875128487;
-        public boolean display_author;
-        public long emoji_id;
-        public int flags;
-        public String prompt;
-        public String title;
-        public InputAiComposeTone tone;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1875128487);
-            outputSerializedData.writeInt32(this.flags);
-            this.tone.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeBool(this.display_author);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt64(this.emoji_id);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeString(this.title);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.prompt);
-            }
-        }
-
-        @Override
-        public AiComposeTone deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return AiComposeTone.TLdeserialize(inputSerializedData, i, z);
         }
     }
 

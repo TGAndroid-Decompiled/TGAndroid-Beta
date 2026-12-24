@@ -1,12 +1,16 @@
 package defpackage;
 
-import android.os.Bundle;
-public abstract class a53 {
-    public final Bundle a;
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
+public interface a53 {
+    boolean isAvailableOnDevice();
 
-    public a53(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        this.a = bundle;
-    }
+    void onCreateCredential(Context context, q33 q33Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var);
+
+    void onGetCredential(Context context, vw8 vw8Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var);
+
+    void onGetCredential(Context context, xz4 xz4Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var);
+
+    void onPrepareCredential(xz4 xz4Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var);
 }

@@ -1,0 +1,16 @@
+package defpackage;
+
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class m6b extends uy0 {
+    public ArrayList R1;
+    public LimitPreviewView S1;
+
+    public final void U0(long j) {
+        ArrayList arrayList = this.R1;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            this.S1.k((TL_stars.StarGiftUpgradePrice) arrayList.get(0), j, (TL_stars.StarGiftUpgradePrice) o40.h(1, arrayList));
+        }
+    }
+}

@@ -1,50 +1,34 @@
 package defpackage;
-public final class e4b extends g06 {
-    public final transient Object d;
+public final class e4b implements Runnable {
+    public final byte a;
+    public final o6b b;
+    public final zv1 c;
+    public final long d;
 
-    public e4b(Object obj) {
-        obj.getClass();
-        this.d = obj;
+    public e4b(o6b o6bVar, zv1 zv1Var, long j, byte b) {
+        this.a = b;
+        this.b = o6bVar;
+        this.c = zv1Var;
+        this.d = j;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.d.equals(obj);
-    }
-
-    @Override
-    public final uz5 f() {
-        return uz5.u(this.d);
-    }
-
-    @Override
-    public final int g(int i, Object[] objArr) {
-        objArr[i] = this.d;
-        return i + 1;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.d.hashCode();
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final xsc iterator() {
-        return new l66(this.d);
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return "[" + this.d.toString() + ']';
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        zv1 zv1Var = this.c;
+        o6b o6bVar = this.b;
+        switch (b) {
+            case 0:
+                b41 I = j41.b0(zv1Var).I(2131624029, wi6.M0(2131749797, null), bm.W2(wi6.a0(null, null, 2131749798, o6bVar.r1(), qi3.s(j))));
+                I.u = true;
+                I.j();
+                return;
+            default:
+                b41 I2 = j41.b0(zv1Var).I(2131624029, wi6.M0(2131749797, null), bm.W2(wi6.a0(null, null, 2131749798, o6bVar.r1(), qi3.s(j))));
+                I2.u = true;
+                I2.j();
+                return;
+        }
     }
 }

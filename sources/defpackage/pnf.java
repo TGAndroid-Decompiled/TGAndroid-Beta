@@ -1,4 +1,3 @@
 package defpackage;
-public interface pnf {
-    void a(ty tyVar);
+public final class pnf extends wxf {
 }

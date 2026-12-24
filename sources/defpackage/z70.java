@@ -1,21 +1,19 @@
 package defpackage;
-public final class z70 implements j58 {
+public final class z70 implements m08 {
     public static final z70 a = new Object();
-    public static final fi4 b = fi4.c("type");
-    public static final fi4 c = fi4.c("reason");
-    public static final fi4 d = fi4.c("frames");
-    public static final fi4 e = fi4.c("causedBy");
-    public static final fi4 f = fi4.c("overflowCount");
+    public static final pe4 b = pe4.c("platform");
+    public static final pe4 c = pe4.c("version");
+    public static final pe4 d = pe4.c("buildVersion");
+    public static final pe4 e = pe4.c("jailbroken");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        h33 h33Var = (h33) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, ((sa0) h33Var).a);
-        sa0 sa0Var = (sa0) h33Var;
-        k58Var.a(c, sa0Var.b);
-        k58Var.a(d, sa0Var.c);
-        k58Var.a(e, sa0Var.d);
-        k58Var.e(f, sa0Var.e);
+        n23 n23Var = (n23) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.e(b, ((va0) n23Var).a);
+        va0 va0Var = (va0) n23Var;
+        n08Var.a(c, va0Var.b);
+        n08Var.a(d, va0Var.c);
+        n08Var.d(e, va0Var.d);
     }
 }

@@ -1,117 +1,166 @@
 package defpackage;
 
-import android.net.Uri;
-import java.io.IOException;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.MulticastSocket;
-import java.net.SocketTimeoutException;
-public final class irc extends lh0 {
-    public final byte[] a;
-    public final DatagramPacket b;
-    public Uri c;
-    public DatagramSocket d;
-    public MulticastSocket e;
-    public InetAddress f;
-    public boolean h;
-    public int n;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class irc {
+    public final HashMap a = new HashMap();
 
-    public irc() {
-        super(true);
-        byte[] bArr = new byte[2000];
-        this.a = bArr;
-        this.b = new DatagramPacket(bArr, 0, 2000);
-    }
-
-    @Override
-    public final void close() {
-        this.c = null;
-        MulticastSocket multicastSocket = this.e;
-        if (multicastSocket != null) {
-            try {
-                InetAddress inetAddress = this.f;
-                inetAddress.getClass();
-                multicastSocket.leaveGroup(inetAddress);
-            } catch (IOException unused) {
+    public static irc a(byte[] bArr) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        Object f;
+        boolean z;
+        irc ircVar = new irc();
+        int i5 = 0;
+        bl0 bl0Var = new bl0(bArr, 0, bArr.length);
+        while (bl0Var.b < bl0Var.c) {
+            int g = (int) bl0Var.g();
+            int i6 = 3;
+            if ((g >>> 3) == 3) {
+                int i7 = 2;
+                if ((g & 7) == 2) {
+                    int g2 = (int) bl0Var.g();
+                    int i8 = bl0Var.b;
+                    bl0 bl0Var2 = new bl0(bArr, i8, i8 + g2);
+                    hrc hrcVar = new hrc();
+                    ArrayList arrayList = new ArrayList();
+                    while (true) {
+                        int i9 = 1;
+                        if (bl0Var2.b < bl0Var2.c) {
+                            i2 = 1;
+                        } else {
+                            i2 = i5;
+                        }
+                        byte[] bArr2 = bl0Var2.a;
+                        if (i2 != 0) {
+                            int g3 = (int) bl0Var2.g();
+                            int i10 = g3 >>> 3;
+                            if (i10 == 1) {
+                                hrcVar.a = bl0Var2.f();
+                            } else if (i10 == i7) {
+                                int g4 = (int) bl0Var2.g();
+                                int i11 = bl0Var2.b;
+                                arrayList.add(new int[]{i11, i11 + g4});
+                                bl0Var2.b += g4;
+                            } else if (i10 == i6) {
+                                hrcVar.c.add(bl0Var2.f());
+                            } else {
+                                if (i10 == 4) {
+                                    int g5 = (int) bl0Var2.g();
+                                    int i12 = bl0Var2.b;
+                                    bl0 bl0Var3 = new bl0(bArr2, i12, i12 + g5);
+                                    Object obj = null;
+                                    while (bl0Var3.b < bl0Var3.c) {
+                                        int g6 = (int) bl0Var3.g();
+                                        switch (g6 >>> 3) {
+                                            case 1:
+                                                i4 = i5;
+                                                f = bl0Var3.f();
+                                                obj = f;
+                                                i5 = i4;
+                                            case 2:
+                                                i4 = i5;
+                                                f = Double.valueOf(Float.intBitsToFloat(bl0Var3.b()));
+                                                obj = f;
+                                                i5 = i4;
+                                            case 3:
+                                                i4 = i5;
+                                                f = Double.valueOf(Double.longBitsToDouble((bl0Var3.b() & 4294967295L) | ((bl0Var3.b() & 4294967295L) << 32)));
+                                                obj = f;
+                                                i5 = i4;
+                                            case 4:
+                                            case 5:
+                                                obj = Double.valueOf(bl0Var3.g());
+                                                i4 = i5;
+                                                i5 = i4;
+                                            case 6:
+                                                long g7 = bl0Var3.g();
+                                                obj = Double.valueOf((-(g7 & 1)) ^ (g7 >>> 1));
+                                                i4 = i5;
+                                                i5 = i4;
+                                            case 7:
+                                                if (bl0Var3.g() != 0) {
+                                                    z = 1;
+                                                } else {
+                                                    z = i5;
+                                                }
+                                                obj = Boolean.valueOf(z);
+                                                i4 = i5;
+                                                i5 = i4;
+                                            default:
+                                                bl0Var3.e(g6 & 7);
+                                                i4 = i5;
+                                                i5 = i4;
+                                        }
+                                    }
+                                    i3 = i5;
+                                    hrcVar.d.add(obj);
+                                    bl0Var2.b += g5;
+                                } else {
+                                    i3 = i5;
+                                    if (i10 == 5) {
+                                        hrcVar.b = (int) bl0Var2.g();
+                                    } else {
+                                        bl0Var2.e(g3 & 7);
+                                    }
+                                }
+                                i5 = i3;
+                                i6 = 3;
+                                i7 = 2;
+                            }
+                            i3 = i5;
+                            i5 = i3;
+                            i6 = 3;
+                            i7 = 2;
+                        } else {
+                            i = i5;
+                            int size = arrayList.size();
+                            ArrayList arrayList2 = hrcVar.e;
+                            arrayList2.ensureCapacity(size);
+                            int size2 = arrayList.size();
+                            int i13 = i;
+                            while (i13 < size2) {
+                                Object obj2 = arrayList.get(i13);
+                                i13++;
+                                int[] iArr = (int[]) obj2;
+                                bl0 bl0Var4 = new bl0(bArr2, iArr[i], iArr[i9]);
+                                ?? obj3 = new Object();
+                                while (bl0Var4.b < bl0Var4.c) {
+                                    int g8 = (int) bl0Var4.g();
+                                    int i14 = g8 >>> 3;
+                                    if (i14 == i9) {
+                                        obj3.b = bl0Var4.g();
+                                    } else if (i14 == 2) {
+                                        obj3.d = bl0Var4.c();
+                                    } else if (i14 == 3) {
+                                        obj3.c = (int) bl0Var4.g();
+                                    } else if (i14 == 4) {
+                                        obj3.e = bl0Var4.c();
+                                    } else {
+                                        bl0Var4.e(g8 & 7);
+                                    }
+                                    i9 = 1;
+                                }
+                                obj3.a = hrcVar;
+                                arrayList2.add(obj3);
+                                i9 = 1;
+                            }
+                            bl0Var.b += g2;
+                            String str = hrcVar.a;
+                            if (str != null) {
+                                ircVar.a.put(str, hrcVar);
+                            }
+                            i5 = i;
+                        }
+                    }
+                }
             }
-            this.e = null;
+            i = i5;
+            bl0Var.e(g & 7);
+            i5 = i;
         }
-        DatagramSocket datagramSocket = this.d;
-        if (datagramSocket != null) {
-            datagramSocket.close();
-            this.d = null;
-        }
-        this.f = null;
-        this.n = 0;
-        if (this.h) {
-            this.h = false;
-            transferEnded();
-        }
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.c;
-    }
-
-    @Override
-    public final long open(ob3 ob3Var) {
-        Uri uri = ob3Var.a;
-        this.c = uri;
-        String host = uri.getHost();
-        host.getClass();
-        int port = this.c.getPort();
-        transferInitializing(ob3Var);
-        try {
-            this.f = InetAddress.getByName(host);
-            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
-            if (this.f.isMulticastAddress()) {
-                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
-                this.e = multicastSocket;
-                multicastSocket.joinGroup(this.f);
-                this.d = this.e;
-            } else {
-                this.d = new DatagramSocket(inetSocketAddress);
-            }
-            this.d.setSoTimeout(8000);
-            this.h = true;
-            transferStarted(ob3Var);
-            return -1L;
-        } catch (IOException e) {
-            throw new lb3(e, 2001);
-        } catch (SecurityException e2) {
-            throw new lb3(e2, 2006);
-        }
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        int i3 = this.n;
-        DatagramPacket datagramPacket = this.b;
-        if (i3 == 0) {
-            try {
-                DatagramSocket datagramSocket = this.d;
-                datagramSocket.getClass();
-                datagramSocket.receive(datagramPacket);
-                int length = datagramPacket.getLength();
-                this.n = length;
-                bytesTransferred(length);
-            } catch (SocketTimeoutException e) {
-                throw new lb3(e, 2002);
-            } catch (IOException e2) {
-                throw new lb3(e2, 2001);
-            }
-        }
-        int length2 = datagramPacket.getLength();
-        int i4 = this.n;
-        int min = Math.min(i4, i2);
-        System.arraycopy(this.a, length2 - i4, bArr, i, min);
-        this.n -= min;
-        return min;
+        return ircVar;
     }
 }

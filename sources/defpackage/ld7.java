@@ -1,49 +1,68 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class ld7 implements Runnable {
-    public final TLRPC.Chat a;
-    public final String b;
-    public final long c;
-    public final ArrayList d;
-    public final cu6 e;
-    public final ep7 f;
-    public final pd7 h;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
+public final class ld7 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
 
-    public ld7(pd7 pd7Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, cu6 cu6Var, ep7 ep7Var) {
-        this.h = pd7Var;
-        this.a = chat;
-        this.b = str;
-        this.c = j;
-        this.d = arrayList;
-        this.e = cu6Var;
-        this.f = ep7Var;
+    public ld7(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override
-    public final void run() {
-        pd7 pd7Var = this.h;
-        if (pd7Var.I != this) {
-            return;
+    public final CharSequence a(Context context, k0c k0cVar) {
+        int M;
+        int M2;
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && bm.p == this.d) {
+            if (this.b != p0c.u0(i, k0cVar)) {
+                Drawable drawable = this.c;
+                int u0 = p0c.u0(i, k0cVar);
+                this.b = u0;
+                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            }
+            return this.a;
+        } else if (context == null) {
+            return null;
+        } else {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+            this.d = bm.p;
+            Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+            this.c = mutate;
+            int u02 = p0c.u0(i, k0cVar);
+            this.b = u02;
+            mutate.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+            int i2 = this.g;
+            if (i2 <= 0) {
+                M = this.c.getIntrinsicWidth();
+            } else {
+                M = bm.M(i2);
+            }
+            int i3 = this.h;
+            if (i3 <= 0) {
+                M2 = this.c.getIntrinsicHeight();
+            } else {
+                M2 = bm.M(i3);
+            }
+            int M3 = bm.M(this.i);
+            this.c.setBounds(0, M3, M, M2 + M3);
+            spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+            spannableStringBuilder2.setSpan(new gi3(bm.M(2.0f)), 1, 2, 33);
+            this.a = spannableStringBuilder2;
+            return spannableStringBuilder2;
         }
-        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-        tL_channels_getParticipants.channel = ep7.i1(this.a);
-        tL_channels_getParticipants.limit = 20;
-        tL_channels_getParticipants.offset = 0;
-        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
-        int i = tL_channelParticipantsMentions.flags;
-        tL_channelParticipantsMentions.flags = i | 1;
-        tL_channelParticipantsMentions.q = this.b;
-        long j = this.c;
-        if (j != 0) {
-            tL_channelParticipantsMentions.flags = i | 3;
-            tL_channelParticipantsMentions.top_msg_id = (int) j;
-        }
-        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
-        int i2 = pd7Var.m0 + 1;
-        pd7Var.m0 = i2;
-        pd7Var.n0 = ConnectionsManager.getInstance(pd7Var.f).sendRequest(tL_channels_getParticipants, new bw0(this, i2, this.d, this.e, this.f, (byte) 8));
     }
 }

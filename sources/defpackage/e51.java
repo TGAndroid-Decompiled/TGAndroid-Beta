@@ -1,83 +1,84 @@
 package defpackage;
 
-import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.Collection;
-public abstract class e51 {
-    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_getConnectedBots;
+public final class e51 {
+    public static volatile e51[] g = new e51[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public long b;
+    public TL_account.connectedBots c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    public static String a(byte[] bArr) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if (bArr == 0) {
-            return null;
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
         }
-        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
-        StringBuilder sb = new StringBuilder(length);
-        int i6 = 0;
+    }
+
+    public e51(int i) {
+        this.a = i;
+    }
+
+    public static e51 a(int i) {
+        e51 e51Var;
+        e51 e51Var2 = g[i];
+        if (e51Var2 == null) {
+            synchronized (h[i]) {
+                e51Var = g[i];
+                if (e51Var == null) {
+                    e51[] e51VarArr = g;
+                    e51 e51Var3 = new e51(i);
+                    e51VarArr[i] = e51Var3;
+                    e51Var = e51Var3;
+                }
+            }
+            return e51Var;
+        }
+        return e51Var2;
+    }
+
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(cqc cqcVar) {
+        boolean z;
+        if (cqcVar != null) {
+            this.d.add(cqcVar);
+        }
+        if (!this.e) {
+            if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
+                if (z) {
+                    d();
+                    return;
+                }
+                return;
+            }
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new TLMethod_account_getConnectedBots(), new tf(this, (byte) 8));
+        }
+    }
+
+    public final void d() {
+        int i = 0;
         while (true) {
-            int i7 = i6 / 8;
-            if (bArr.length <= i7) {
-                i3 = -1;
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                if (arrayList.get(i) != null) {
+                    ((cqc) arrayList.get(i)).a(this.c);
+                }
+                i++;
             } else {
-                if (bArr.length - 1 == i7) {
-                    i = 0;
-                } else {
-                    i = bArr[i7 + 1];
-                }
-                int i8 = (i6 % 24) / 6;
-                if (i8 != 0) {
-                    if (i8 != 1) {
-                        if (i8 != 2) {
-                            if (i8 != 3) {
-                                i3 = 0;
-                            } else {
-                                i2 = bArr[i7];
-                            }
-                        } else {
-                            i4 = (bArr[i7] << 2) & 60;
-                            i5 = (i >> 6) & 3;
-                        }
-                    } else {
-                        i4 = (bArr[i7] << 4) & 48;
-                        i5 = (i >> 4) & 15;
-                    }
-                    i3 = i4 | i5;
-                } else {
-                    i2 = bArr[i7] >> 2;
-                }
-                i3 = i2 & 63;
+                arrayList.clear();
+                xw7.f(this.a).k(xw7.g4, new Object[0]);
+                return;
             }
-            if (i3 < 0) {
-                break;
-            }
-            sb.append((char) a[i3]);
-            i6 += 6;
         }
-        for (int length2 = sb.length(); length2 < length; length2++) {
-            sb.append('=');
-        }
-        return sb.toString();
-    }
-
-    public static hp9 b(h05 h05Var, ArrayList arrayList) {
-        sz5 p = uz5.p();
-        for (int i = 0; i < arrayList.size(); i++) {
-            Bundle bundle = (Bundle) arrayList.get(i);
-            bundle.getClass();
-            p.c(h05Var.apply(bundle));
-        }
-        return p.g();
-    }
-
-    public static ArrayList c(Collection collection, h05 h05Var) {
-        ArrayList arrayList = new ArrayList(collection.size());
-        for (Object obj : collection) {
-            arrayList.add((Bundle) h05Var.apply(obj));
-        }
-        return arrayList;
     }
 }

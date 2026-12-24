@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class dyf {
+public interface dyf extends fyf {
 }

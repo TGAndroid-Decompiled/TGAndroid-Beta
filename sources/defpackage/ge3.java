@@ -1,40 +1,291 @@
 package defpackage;
 
-import android.view.View;
-public final class ge3 implements yj6, rm9, mm9 {
-    public final byte a;
-    public final Object b;
+import android.net.TrafficStats;
+import android.net.Uri;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InterruptedIOException;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+import java.net.NoRouteToHostException;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Pattern;
+public final class ge3 extends ah0 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final String d;
+    public final xq4 e;
+    public final xq4 f;
+    public da3 h;
+    public HttpURLConnection n;
+    public InputStream r;
+    public boolean s;
+    public int w;
+    public long x;
+    public long y;
 
-    public ge3(pk pkVar, int i, qv8 qv8Var, qv8 qv8Var2) {
-        this.b = pkVar;
-        this.a = i;
+    public ge3(String str, int i, int i2, boolean z, xq4 xq4Var) {
+        super(true);
+        this.d = str;
+        this.b = i;
+        this.c = i2;
+        this.a = z;
+        this.e = xq4Var;
+        this.f = new xq4();
     }
 
-    @Override
-    public final boolean d(int i, View view) {
-        gk9 gk9Var;
-        hk9 hk9Var = (hk9) this.b;
-        if (this.a == 5 || (gk9Var = hk9Var.k0) == null || !(view instanceof fk9)) {
-            return false;
+    public final void a() {
+        HttpURLConnection httpURLConnection = this.n;
+        if (httpURLConnection != null) {
+            try {
+                httpURLConnection.disconnect();
+            } catch (Exception e) {
+                rtd.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
+            }
         }
-        gk9Var.z(hk9Var, ((fk9) view).e, true, false);
-        return true;
     }
 
     @Override
-    public final void invoke(Object obj) {
-        qk qkVar = (qk) obj;
-        qkVar.getClass();
-        qkVar.x((pk) this.b, this.a);
+    public final void close() {
+        try {
+            InputStream inputStream = this.r;
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (IOException e) {
+                    String str = spc.a;
+                    throw new ip5(e, 2000, 3);
+                }
+            }
+        } finally {
+            this.r = null;
+            a();
+            if (this.s) {
+                this.s = false;
+                transferEnded();
+            }
+            this.n = null;
+            this.h = null;
+            TrafficStats.clearThreadStatsTag();
+        }
+    }
+
+    public final URL g(URL url, String str) {
+        if (str != null) {
+            try {
+                URL url2 = new URL(url, str);
+                String protocol = url2.getProtocol();
+                if (!"https".equals(protocol) && !"http".equals(protocol)) {
+                    throw new ip5(o40.j("Unsupported protocol redirect: ", protocol), 2001);
+                }
+                if (!this.a && !protocol.equals(url.getProtocol())) {
+                    String protocol2 = url.getProtocol();
+                    throw new ip5("Disallowed cross-protocol redirect (" + protocol2 + " to " + protocol + ")", 2001);
+                }
+                return url2;
+            } catch (MalformedURLException e) {
+                throw new ip5(e, 2001, 1);
+            }
+        }
+        throw new ip5("Null location redirect", 2001);
     }
 
     @Override
-    public final int run() {
-        return ((k6b) this.b).a.H1(this.a);
+    public final Map getResponseHeaders() {
+        HttpURLConnection httpURLConnection = this.n;
+        if (httpURLConnection == null) {
+            return lk9.h;
+        }
+        return new fe3(httpURLConnection.getHeaderFields());
     }
 
-    public ge3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+    @Override
+    public final Uri getUri() {
+        HttpURLConnection httpURLConnection = this.n;
+        if (httpURLConnection != null) {
+            return Uri.parse(httpURLConnection.getURL().toString());
+        }
+        da3 da3Var = this.h;
+        if (da3Var != null) {
+            return da3Var.a;
+        }
+        return null;
+    }
+
+    public final HttpURLConnection h(da3 da3Var) {
+        boolean z;
+        HttpURLConnection k;
+        URL url = new URL(da3Var.a.toString());
+        byte b = da3Var.b;
+        byte[] bArr = da3Var.c;
+        long j = da3Var.e;
+        long j2 = da3Var.f;
+        byte b2 = 1;
+        int i = 0;
+        if ((da3Var.h & 1) == 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!this.a) {
+            return k(url, b, bArr, j, j2, z, true, da3Var.d);
+        }
+        while (true) {
+            int i2 = i + 1;
+            if (i <= 20) {
+                k = k(url, b, bArr, j, j2, z, false, da3Var.d);
+                int responseCode = k.getResponseCode();
+                String headerField = k.getHeaderField("Location");
+                if ((b != b2 && b != 3) || (responseCode != 300 && responseCode != 301 && responseCode != 302 && responseCode != 303 && responseCode != 307 && responseCode != 308)) {
+                    if (b != 2 || (responseCode != 300 && responseCode != 301 && responseCode != 302 && responseCode != 303)) {
+                        break;
+                    }
+                    k.disconnect();
+                    url = g(url, headerField);
+                    bArr = null;
+                    b = 1;
+                } else {
+                    k.disconnect();
+                    url = g(url, headerField);
+                }
+                i = i2;
+                b2 = 1;
+            } else {
+                throw new ip5(new NoRouteToHostException(nu9.k(i2, "Too many redirects: ")), 2001, 1);
+            }
+        }
+        return k;
+    }
+
+    public final HttpURLConnection k(URL url, int i, byte[] bArr, long j, long j2, boolean z, boolean z2, Map map) {
+        String sb;
+        String str;
+        boolean z3;
+        String str2;
+        HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
+        httpURLConnection.setConnectTimeout(this.b);
+        httpURLConnection.setReadTimeout(this.c);
+        HashMap hashMap = new HashMap();
+        hashMap.putAll(this.e.e0());
+        hashMap.putAll(this.f.e0());
+        hashMap.putAll(map);
+        for (Map.Entry entry : hashMap.entrySet()) {
+            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+        }
+        Pattern pattern = np5.a;
+        if (j == 0 && j2 == -1) {
+            sb = null;
+        } else {
+            StringBuilder o = vu8.o(j, "bytes=", "-");
+            if (j2 != -1) {
+                o.append((j + j2) - 1);
+            }
+            sb = o.toString();
+        }
+        if (sb != null) {
+            httpURLConnection.setRequestProperty("Range", sb);
+        }
+        String str3 = this.d;
+        if (str3 != null) {
+            httpURLConnection.setRequestProperty("User-Agent", str3);
+        }
+        if (z) {
+            str = "gzip";
+        } else {
+            str = "identity";
+        }
+        httpURLConnection.setRequestProperty("Accept-Encoding", str);
+        httpURLConnection.setInstanceFollowRedirects(z2);
+        if (bArr != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        httpURLConnection.setDoOutput(z3);
+        int i2 = da3.i;
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    str2 = "HEAD";
+                } else {
+                    cub.a();
+                    return null;
+                }
+            } else {
+                str2 = "POST";
+            }
+        } else {
+            str2 = "GET";
+        }
+        httpURLConnection.setRequestMethod(str2);
+        if (bArr != null) {
+            httpURLConnection.setFixedLengthStreamingMode(bArr.length);
+            httpURLConnection.connect();
+            OutputStream outputStream = httpURLConnection.getOutputStream();
+            outputStream.write(bArr);
+            outputStream.close();
+            return httpURLConnection;
+        }
+        httpURLConnection.connect();
+        return httpURLConnection;
+    }
+
+    public final void l(long j) {
+        if (j != 0) {
+            byte[] bArr = new byte[4096];
+            while (j > 0) {
+                InputStream inputStream = this.r;
+                String str = spc.a;
+                int read = inputStream.read(bArr, 0, (int) Math.min(j, 4096L));
+                if (!Thread.currentThread().isInterrupted()) {
+                    if (read != -1) {
+                        j -= read;
+                        bytesTransferred(read);
+                    } else {
+                        throw new ip5();
+                    }
+                } else {
+                    throw new ip5(new InterruptedIOException(), 2000, 1);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final long open(defpackage.da3 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge3.open(da3):long");
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        try {
+            long j = this.x;
+            if (j != -1) {
+                long j2 = j - this.y;
+                if (j2 != 0) {
+                    i2 = (int) Math.min(i2, j2);
+                }
+                return -1;
+            }
+            InputStream inputStream = this.r;
+            String str = spc.a;
+            int read = inputStream.read(bArr, i, i2);
+            if (read != -1) {
+                this.y += read;
+                bytesTransferred(read);
+                return read;
+            }
+            return -1;
+        } catch (IOException e) {
+            String str2 = spc.a;
+            throw ip5.a(e, 2);
+        }
     }
 }

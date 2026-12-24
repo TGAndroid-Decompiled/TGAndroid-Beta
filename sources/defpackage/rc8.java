@@ -1,28 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class rc8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final sc8 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
+import org.telegram.ui.p;
+public final class rc8 implements hd8 {
+    public final p a;
 
-    public rc8(sc8 sc8Var, byte b) {
-        this.a = b;
-        this.b = sc8Var;
+    public rc8(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        sc8 sc8Var = this.b;
-        switch (b) {
-            case 0:
-                sc8Var.K = null;
-                sc8Var.f.f(new p88(this, (byte) 3));
-                return;
-            default:
-                sc8Var.f.f(new p88(this, (byte) 4));
-                return;
-        }
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
+    }
+
+    @Override
+    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tLMethod_payments_validateRequestedInfo;
+        pVar.I0(tLMethod_payments_validateRequestedInfo.info);
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void a(TL_account.Password password) {
     }
 }

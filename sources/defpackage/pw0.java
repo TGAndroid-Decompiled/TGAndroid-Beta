@@ -1,32 +1,15 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public final class pw0 extends bp3 {
-    public final boolean[] M4;
-    public final kx0 N4;
-    public final nx0 O4;
+import android.webkit.DownloadListener;
+public final class pw0 implements DownloadListener {
+    public final qw0 a;
 
-    public pw0(nx0 nx0Var, Bundle bundle, boolean[] zArr, kx0 kx0Var) {
-        super(bundle);
-        this.O4 = nx0Var;
-        this.M4 = zArr;
-        this.N4 = kx0Var;
+    public pw0(qw0 qw0Var) {
+        this.a = qw0Var;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        JSONObject jSONObject;
-        super.onFragmentDestroy();
-        boolean[] zArr = this.M4;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            try {
-                jSONObject = new JSONObject();
-            } catch (Exception unused) {
-                jSONObject = null;
-            }
-            this.O4.u(this.N4, "requested_chat_failed", jSONObject);
-        }
+    public final void onDownloadStart(java.lang.String r12, java.lang.String r13, java.lang.String r14, java.lang.String r15, long r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pw0.onDownloadStart(java.lang.String, java.lang.String, java.lang.String, java.lang.String, long):void");
     }
 }

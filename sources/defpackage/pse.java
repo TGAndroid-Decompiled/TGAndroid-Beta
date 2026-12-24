@@ -1,17 +1,20 @@
 package defpackage;
-public final class pse implements j58 {
-    public static final pse a = new Object();
-
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+public abstract class pse {
+    public static final void a(a03 a03Var, Throwable th) {
+        try {
+            yk ykVar = (yk) a03Var.get(nm5.b);
+            if (ykVar != null) {
+                ykVar.d(th);
+            } else {
+                jse.a(a03Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                aze.a(runtimeException, th);
+                th = runtimeException;
+            }
+            jse.a(a03Var, th);
         }
-        throw new ClassCastException();
     }
 }

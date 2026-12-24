@@ -1,59 +1,83 @@
 package defpackage;
-public final class ja2 implements Runnable {
-    public final byte a;
-    public final ta2 b;
 
-    public ja2(ta2 ta2Var, byte b) {
+import android.text.SpannableStringBuilder;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ja2 implements cqc {
+    public final byte a;
+    public final qa2 b;
+
+    public ja2(qa2 qa2Var, byte b) {
         this.a = b;
-        this.b = ta2Var;
+        this.b = qa2Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        bn[] bnVarArr;
+        kxb kxbVar;
+        long j;
         byte b = this.a;
-        ta2 ta2Var = this.b;
+        qa2 qa2Var = this.b;
         switch (b) {
             case 0:
-                ta2 ta2Var2 = this.b;
-                ta2Var2.W(true, 2147483646, 0, 0L, false);
-                ui7 ui7Var = ta2Var2.o0;
-                if (ui7Var != null) {
-                    ui7Var.f(false);
-                    ta2Var2.o0 = null;
+                qa2Var.X = (TL_stories.TL_premium_boostsStatus) obj;
+                if (!qa2Var.I.keySet().equals(qa2Var.K.keySet())) {
+                    qa2Var.e0(false);
                     return;
                 }
                 return;
             case 1:
-                ta2 ta2Var3 = this.b;
-                ta2Var3.W(false, 0, 0, 0L, false);
-                ui7 ui7Var2 = ta2Var3.o0;
-                if (ui7Var2 != null) {
-                    ui7Var2.f(true);
-                    ta2Var3.o0 = null;
+                Boolean bool = (Boolean) obj;
+                ia2 ia2Var = qa2Var.b0;
+                if (!qa2Var.g0()) {
+                    int editTextSelectionEnd = qa2Var.h.getEditTextSelectionEnd();
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qa2Var.h.getText());
+                    for (bn bnVar : (bn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), bn.class)) {
+                        if (spannableStringBuilder.getSpanEnd(bnVar) == editTextSelectionEnd) {
+                            qa2Var.I.remove(Long.valueOf(bnVar.documentId));
+                            qa2Var.J.remove(Long.valueOf(bnVar.documentId));
+                            qa2Var.b.z(Long.valueOf(bnVar.documentId));
+                            if (bnVar.documentId == -1 && (kxbVar = qa2Var.r) != null) {
+                                kxbVar.setChecked(false);
+                                qa2Var.h.setMaxLength(qa2Var.O);
+                            }
+                            if (bool.booleanValue()) {
+                                qa2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
+                                bm.r(ia2Var);
+                                bm.h3(ia2Var, 350L);
+                                return;
+                            }
+                            bnVar.setRemoved(new um7(qa2Var, bnVar, editTextSelectionEnd, (byte) 17));
+                            qa2Var.c0(bnVar);
+                            qa2Var.e0(false);
+                            return;
+                        }
+                    }
                     return;
                 }
                 return;
             case 2:
-                if (!ztc.h(ta2Var.M).p()) {
-                    new m09(ta2Var.d.n1, ta2Var.getContext(), ta2Var.M, 43, true).show();
-                    return;
-                }
-                return;
-            case 3:
-                if (ta2Var.d0 && ta2Var.f0 == null && ta2Var.g0 == 0) {
-                    ta2Var.p0();
-                    return;
-                }
-                return;
-            case 4:
-                py9 py9Var = ta2Var.O;
-                if (py9Var != null) {
-                    py9Var.setSendEnabled(ta2Var.N.P3());
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                if (!qa2Var.isFinishing()) {
+                    qa2Var.s.setLoading(false);
+                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
+                        qa2Var.finishFragment();
+                        return;
+                    }
+                    dz1 dz1Var = new dz1(qa2Var, tL_error, (byte) 21);
+                    if (qa2Var.X == null) {
+                        j = 200;
+                    } else {
+                        j = 0;
+                    }
+                    bm.h3(dz1Var, j);
                     return;
                 }
                 return;
             default:
-                ta2Var.x0();
+                qa2Var.V = ((Integer) obj).intValue();
                 return;
         }
     }

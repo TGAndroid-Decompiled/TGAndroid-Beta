@@ -1,91 +1,89 @@
 package defpackage;
-public final class tc0 implements wd, xp2 {
-    public final byte a;
-    public final id0 b;
 
-    public tc0(id0 id0Var, byte b) {
-        this.a = b;
-        this.b = id0Var;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+public final class tc0 extends bi9 {
+    public final ArrayList f3;
+    public final int g3;
+    public int h3;
+    public final js i3;
+    public sc0 j3;
+    public final xc0 k3;
+
+    public tc0(xc0 xc0Var, Activity activity) {
+        super(activity, null);
+        this.k3 = xc0Var;
+        this.f3 = new ArrayList();
+        this.g3 = 200;
+        this.h3 = -1;
+        cc6 cc6Var = new cc6();
+        cc6Var.i1(0);
+        setLayoutManager(cc6Var);
+        for (int i = 0; i < 7; i++) {
+            ?? obj = new Object();
+            int i2 = this.g3;
+            this.g3 = i2 + 1;
+            obj.a = i2;
+            int[] iArr = xc0.f0[i];
+            obj.c = iArr[0];
+            obj.d = iArr[1];
+            obj.e = iArr[2];
+            obj.f = iArr[3];
+            this.f3.add(obj);
+        }
+        for (int i3 = 0; i3 < 30; i3++) {
+            ?? obj2 = new Object();
+            int i4 = this.g3;
+            this.g3 = i4 + 1;
+            obj2.a = i4;
+            int[] iArr2 = xc0.g0[i3];
+            obj2.c = iArr2[0];
+            obj2.d = iArr2[1];
+            obj2.e = 0;
+            obj2.f = 0;
+            obj2.b = true;
+            this.f3.add(obj2);
+        }
+        setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        setClipToPadding(false);
+        this.g1 = true;
+        setOnItemClickListener(new u(this, (byte) 6));
+        js jsVar = new js(this, (byte) 1);
+        this.i3 = jsVar;
+        setAdapter(jsVar);
+        setOverScrollMode(1);
     }
 
-    @Override
-    public final void c(int i, int i2, boolean z) {
-        id0 id0Var = this.b;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 == 3) {
-                        dd0 dd0Var = id0Var.h0;
-                        int i3 = dd0Var.f;
-                        if (i3 != i && (i3 == 0 || i == 0)) {
-                            dd0 a = dd0Var.a();
-                            id0Var.h0 = a;
-                            id0Var.a.b(a, true);
-                            id0Var.B0();
-                        }
-                        id0Var.h0.f = i;
-                    }
-                } else {
-                    dd0 dd0Var2 = id0Var.h0;
-                    int i4 = dd0Var2.e;
-                    if (i4 != i && (i4 == 0 || i == 0)) {
-                        dd0 a2 = dd0Var2.a();
-                        id0Var.h0 = a2;
-                        id0Var.a.b(a2, true);
-                        id0Var.B0();
-                    }
-                    id0Var.h0.e = i;
+    public final void H1(sc0 sc0Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.f3;
+            if (i < arrayList.size()) {
+                if (((sc0) arrayList.get(i)).equals(sc0Var)) {
+                    this.h3 = ((sc0) arrayList.get(i)).a;
+                    break;
                 }
+                i++;
             } else {
-                dd0 dd0Var3 = id0Var.h0;
-                int i5 = dd0Var3.d;
-                if (i5 != i && (i5 == 0 || i == 0)) {
-                    dd0 a3 = dd0Var3.a();
-                    id0Var.h0 = a3;
-                    id0Var.a.b(a3, true);
-                    id0Var.B0();
-                }
-                id0Var.h0.d = i;
+                this.j3 = sc0Var;
+                this.h3 = 1;
+                break;
             }
-        } else {
-            dd0 dd0Var4 = id0Var.h0;
-            int i6 = dd0Var4.c;
-            if (i6 != i && (i6 == 0 || i == 0)) {
-                dd0 a4 = dd0Var4.a();
-                id0Var.h0 = a4;
-                id0Var.a.b(a4, true);
-                id0Var.B0();
-            }
-            id0Var.h0.c = i;
         }
-        v18.e().k(v18.w4, new Object[0]);
-        id0Var.a.invalidate();
+        this.i3.f();
     }
 
     @Override
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        id0 id0Var = this.b;
-        switch (b) {
-            case 0:
-                id0Var.finishFragment();
-                return;
-            default:
-                id0Var.finishFragment();
-                return;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i) / this.i3.b();
+        xc0 xc0Var = this.k3;
+        xc0Var.P = size;
+        if (size < bm.M(39.0f)) {
+            xc0Var.P = bm.M(39.0f);
+        } else if (xc0Var.P > bm.M(150.0f)) {
+            xc0Var.P = bm.M(48.0f);
         }
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(boolean z) {
+        super.onMeasure(i, i2);
     }
 }

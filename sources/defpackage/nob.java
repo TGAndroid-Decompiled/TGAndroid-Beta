@@ -1,38 +1,22 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Paint;
 import android.view.View;
-public final class nob extends xl8 {
-    public final oob J3;
-
-    public nob(oob oobVar, Context context, kub kubVar, vl8 vl8Var, y93 y93Var) {
-        super(context, kubVar, vl8Var, y93Var);
-        this.J3 = oobVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        if (wt5.c) {
-            wt5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean w0() {
-        if (getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.J3.f.getCurrentItem()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (wt5.c) {
-            wt5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
-    }
+import org.telegram.messenger.ImageReceiver;
+public final class nob {
+    public View a;
+    public ImageReceiver b;
+    public ImageReceiver c;
+    public hd9 d;
+    public lob e;
+    public kob f;
+    public View g;
+    public float h;
+    public float i;
+    public Paint j;
+    public float k;
+    public ImageReceiver l;
+    public lib m;
+    public boolean n;
+    public int o;
 }

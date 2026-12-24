@@ -1,28 +1,48 @@
 package defpackage;
+public final class gzd implements m1e {
+    public final short a;
 
-import java.io.Serializable;
-public final class gzd extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
-
-    public gzd(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+    public gzd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final Class annotationType() {
+        return m1e.class;
     }
 
     @Override
-    public final Object getValue() {
-        return this.c;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof m1e) {
+                m1e m1eVar = (m1e) obj;
+                if (this.a == m1eVar.zza() && g1e.a.equals(m1eVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (g1e.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + g1e.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final g1e zzb() {
+        return g1e.a;
     }
 }

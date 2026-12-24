@@ -1,9 +1,12 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class unc {
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.TL_textWithEntities d;
+import android.graphics.Canvas;
+public final class unc extends pm {
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, bm.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
+    }
 }

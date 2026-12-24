@@ -1,32 +1,44 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class mj5 implements DialogInterface.OnShowListener {
-    public final byte a;
-    public final ee b;
-    public final EditTextBoldCursor c;
-    public final Object d;
+import android.content.Context;
+import android.view.View;
+public final class mj5 extends teb {
+    public final byte L;
 
-    public mj5(Object obj, ee eeVar, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = eeVar;
-        this.c = editTextBoldCursor;
+    public mj5(Context context, View view, int i, k0c k0cVar, byte b) {
+        super(context, view, i, k0cVar);
+        this.L = b;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        ee eeVar = this.b;
-        Object obj = this.d;
-        switch (b) {
+    public final void onAttachedToWindow() {
+        switch (this.L) {
             case 0:
-                ((sj5) obj).b.f1(null, eeVar, editTextBoldCursor, true);
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().u0(false);
+                return;
+            case 1:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().u0(false);
                 return;
             default:
-                ((nj5) obj).q1.b.f1(null, eeVar, editTextBoldCursor, true);
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.L) {
+            case 2:
+                super.setVisibility(i);
+                if (i != 0) {
+                    e(false, false);
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
                 return;
         }
     }

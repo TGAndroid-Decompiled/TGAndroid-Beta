@@ -1,10 +1,24 @@
 package defpackage;
-public final class y80 implements j58 {
-    public static final y80 a = new Object();
-    public static final fi4 b = new fi4("storageMetrics", y40.o(y40.n(nc9.class, new yy(1))));
+public final class y80 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        ((k58) obj2).a(b, ((ma5) obj).a);
+    public final float a(long j) {
+        long j2 = this.d;
+        if (j < j2) {
+            return 0.0f;
+        }
+        long j3 = this.f;
+        if (j3 >= 0 && j >= j3) {
+            float f = this.g;
+            return (bf6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        }
+        return bf6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
     }
 }

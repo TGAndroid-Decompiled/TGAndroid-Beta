@@ -1,27 +1,30 @@
 package defpackage;
-public final class t84 implements o9a {
-    @Override
-    public final int a() {
-        return 0;
+
+import java.io.InputStream;
+public final class t84 extends p84 {
+    public t84(InputStream inputStream) {
+        super(inputStream);
+        if (inputStream.markSupported()) {
+            this.a.mark(Integer.MAX_VALUE);
+        } else {
+            vi6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            throw null;
+        }
     }
 
-    @Override
-    public final int b(bb4 bb4Var, xd3 xd3Var, int i) {
-        xd3Var.setFlags(4);
-        return -4;
+    public final void b(long j) {
+        int i = this.c;
+        if (i > j) {
+            this.c = 0;
+            this.a.reset();
+        } else {
+            j -= i;
+        }
+        a((int) j);
     }
 
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final int p(long j) {
-        return 0;
-    }
-
-    @Override
-    public final void g() {
+    public t84(byte[] bArr) {
+        super(bArr);
+        this.a.mark(Integer.MAX_VALUE);
     }
 }

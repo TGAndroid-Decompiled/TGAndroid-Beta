@@ -6,16 +6,16 @@ import android.content.Intent;
 import android.os.HandlerThread;
 import android.os.Looper;
 import android.util.Log;
-public class WearAuthListenerService extends Service implements ui1 {
+public class WearAuthListenerService extends Service implements xh1 {
     public static final int r = 0;
     public ComponentName a;
-    public usf b;
-    public ovd c;
+    public wlf b;
+    public jod c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final e2e n = new e2e(new ymd(this));
+    public final fvd n = new fvd(new Object());
 
     @Override
     public final android.os.IBinder onBind(android.content.Intent r4) {
@@ -36,11 +36,11 @@ public class WearAuthListenerService extends Service implements ui1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new usf(this, looper);
+        this.b = new wlf(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new ovd(this);
+        this.c = new jod(this);
     }
 
     @Override
@@ -50,10 +50,10 @@ public class WearAuthListenerService extends Service implements ui1 {
         }
         synchronized (this.f) {
             this.h = true;
-            usf usfVar = this.b;
-            if (usfVar != null) {
-                usfVar.getLooper().quit();
-                usfVar.a("quit");
+            wlf wlfVar = this.b;
+            if (wlfVar != null) {
+                wlfVar.getLooper().quit();
+                wlfVar.a("quit");
             } else {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
@@ -62,18 +62,18 @@ public class WearAuthListenerService extends Service implements ui1 {
     }
 
     @Override
-    public final void a(q4e q4eVar) {
+    public final void a(txd txdVar) {
     }
 
     @Override
-    public final void b(q4e q4eVar) {
+    public final void b(txd txdVar) {
     }
 
     @Override
-    public final void c(q4e q4eVar) {
+    public final void c(txd txdVar) {
     }
 
     @Override
-    public final void d(q4e q4eVar) {
+    public final void d(txd txdVar) {
     }
 }

@@ -1,29 +1,23 @@
 package defpackage;
-public final class u70 implements j58 {
+public final class u70 implements m08 {
     public static final u70 a = new Object();
-    public static final fi4 b = fi4.c("arch");
-    public static final fi4 c = fi4.c("model");
-    public static final fi4 d = fi4.c("cores");
-    public static final fi4 e = fi4.c("ram");
-    public static final fi4 f = fi4.c("diskSpace");
-    public static final fi4 g = fi4.c("simulator");
-    public static final fi4 h = fi4.c("state");
-    public static final fi4 i = fi4.c("manufacturer");
-    public static final fi4 j = fi4.c("modelClass");
+    public static final pe4 b = pe4.c("timestamp");
+    public static final pe4 c = pe4.c("type");
+    public static final pe4 d = pe4.c("app");
+    public static final pe4 e = pe4.c("device");
+    public static final pe4 f = pe4.c("log");
+    public static final pe4 g = pe4.c("rollouts");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        f33 f33Var = (f33) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.e(b, ((la0) f33Var).a);
-        la0 la0Var = (la0) f33Var;
-        k58Var.a(c, la0Var.b);
-        k58Var.e(d, la0Var.c);
-        k58Var.g(e, la0Var.d);
-        k58Var.g(f, la0Var.e);
-        k58Var.d(g, la0Var.f);
-        k58Var.e(h, la0Var.g);
-        k58Var.a(i, la0Var.h);
-        k58Var.a(j, la0Var.i);
+        m23 m23Var = (m23) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.g(b, ((ca0) m23Var).a);
+        ca0 ca0Var = (ca0) m23Var;
+        n08Var.a(c, ca0Var.b);
+        n08Var.a(d, ca0Var.c);
+        n08Var.a(e, ca0Var.d);
+        n08Var.a(f, ca0Var.e);
+        n08Var.a(g, ca0Var.f);
     }
 }

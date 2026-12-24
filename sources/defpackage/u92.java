@@ -1,40 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class u92 extends nx8 {
-    public final w92 J;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class u92 extends lib {
+    public final byte S = 1;
+    public final View T;
 
-    public u92(w92 w92Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = w92Var;
+    public u92(wnc wncVar) {
+        super(null, false);
+        this.T = wncVar;
     }
 
     @Override
-    public final void h(g00 g00Var, ActionMode actionMode) {
-        if (g00Var.isFocused() && g00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                zw1.K6(menu, ((zw1) ((y92) this.J.e).d.n1).h, false, true, true, true);
-            }
+    public final void f(long j) {
+        byte b = this.S;
+        View view = this.T;
+        switch (b) {
+            case 0:
+                v92 v92Var = (v92) view;
+                v92Var.I.getOrCreateStoryViewer().H(v92Var.getContext(), j, new bf1(this, (byte) 21));
+                return;
+            case 1:
+                ((ee9) view).b(j);
+                return;
+            default:
+                wnc wncVar = (wnc) view;
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    R.getOrCreateStoryViewer().getClass();
+                    R.getOrCreateStoryViewer().H(wncVar.getContext(), j, gib.a((bi9) wncVar.getParent()));
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void j(boolean z) {
-        i83 i83Var = y92.H1;
-        ((y92) this.J.e).p0(this, z);
+    public u92(ee9 ee9Var, k0c k0cVar) {
+        super(k0cVar, false);
+        this.T = ee9Var;
     }
 
-    @Override
-    public final void k(nx8 nx8Var) {
-        i83 i83Var = y92.H1;
-        ((y92) this.J.e).q0(nx8Var);
-    }
-
-    @Override
-    public final void l(g00 g00Var) {
-        ((y92) this.J.e).d.A0(g00Var, true);
+    public u92(v92 v92Var) {
+        super(null, true);
+        this.T = v92Var;
     }
 }

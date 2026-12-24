@@ -1,35 +1,34 @@
 package defpackage;
-public final class iy5 implements Runnable {
-    public final byte a;
-    public final ky5 b;
-    public final Boolean c;
+public final class iy5 {
+    public final int a;
+    public final int b;
 
-    public iy5(ky5 ky5Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = ky5Var;
-        this.c = bool;
+    public iy5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Boolean bool = this.c;
-        ky5 ky5Var = this.b;
-        switch (b) {
-            case 0:
-                ky5Var.h.u.remove(ky5Var.a.e);
-                cm.f3(new iy5(ky5Var, bool, (byte) 1));
-                return;
-            default:
-                boolean booleanValue = bool.booleanValue();
-                dy5 dy5Var = ky5Var.a;
-                if (booleanValue) {
-                    v18.f(dy5Var.o).k(145, dy5Var.e, dy5Var.p);
-                    return;
-                } else {
-                    v18.f(dy5Var.o).k(146, dy5Var.e, 2);
-                    return;
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && iy5.class == obj.getClass()) {
+            iy5 iy5Var = (iy5) obj;
+            if (this.a == iy5Var.a && this.b == iy5Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return nu9.l(sb, this.b, ")");
     }
 }

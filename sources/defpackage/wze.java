@@ -1,26 +1,69 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wze extends c4 {
-    public static final Parcelable.Creator<wze> CREATOR = new roe((byte) 15);
-    public final String a;
-    public final String b;
-    public final long c;
+import android.app.KeyguardManager;
+import android.graphics.Typeface;
+import android.security.keystore.KeyPermanentlyInvalidatedException;
+import java.security.KeyPairGenerator;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import javax.crypto.Cipher;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public abstract class wze {
+    public static KeyStore a;
+    public static KeyPairGenerator b;
+    public static Boolean c;
 
-    public wze(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
+    public static boolean a() {
+        Boolean bool = c;
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        try {
+            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
+            c = Boolean.FALSE;
+            return false;
+        } catch (KeyPermanentlyInvalidatedException unused) {
+            c = Boolean.TRUE;
+            return true;
+        } catch (Exception e) {
+            zf4.g(e, true);
+            c = Boolean.FALSE;
+            return false;
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        hkf.s(parcel, r);
+    public static void b(boolean z) {
+        if (!d()) {
+            Typeface typeface = bm.a;
+            if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && yl4.b(a.b) && yl4.a(a.b)) {
+                Utilities.e.b(new gp3((byte) 1, z));
+            }
+        }
+    }
+
+    public static KeyStore c() {
+        KeyStore keyStore = a;
+        if (keyStore != null) {
+            return keyStore;
+        }
+        try {
+            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
+            a = keyStore2;
+            keyStore2.load(null);
+            return a;
+        } catch (Exception e) {
+            zf4.g(e, true);
+            return null;
+        }
+    }
+
+    public static boolean d() {
+        try {
+            return c().containsAlias("tmessages_passcode");
+        } catch (KeyStoreException e) {
+            zf4.g(e, true);
+            return false;
+        }
     }
 }

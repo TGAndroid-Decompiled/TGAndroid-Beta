@@ -1,17 +1,47 @@
 package defpackage;
-public final class b0f implements j58 {
-    public static final b0f a = new Object();
+public final class b0f extends u1f {
+    public final int e;
+    public final int f;
 
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)), 5)));
+    public b0f(byte[] bArr, int i, int i2) {
+        super(bArr);
+        u1f.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final byte c(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                StringBuilder sb = new StringBuilder(22);
+                sb.append("Index < 0: ");
+                sb.append(i);
+                throw new ArrayIndexOutOfBoundsException(sb.toString());
+            }
+            StringBuilder sb2 = new StringBuilder(40);
+            sb2.append("Index > length: ");
+            sb2.append(i);
+            sb2.append(", ");
+            sb2.append(i2);
+            throw new ArrayIndexOutOfBoundsException(sb2.toString());
         }
-        throw new ClassCastException();
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int i() {
+        return this.f;
+    }
+
+    @Override
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int m() {
+        return this.e;
     }
 }

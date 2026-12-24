@@ -1,32 +1,39 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.LaunchActivity;
-public final class gc6 implements DialogInterface.OnDismissListener {
+import android.view.View;
+public final class gc6 implements View.OnClickListener {
     public final byte a;
-    public final LaunchActivity b;
+    public final oc6 b;
 
-    public gc6(LaunchActivity launchActivity, byte b) {
+    public gc6(oc6 oc6Var, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = oc6Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onClick(View view) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.b;
+        oc6 oc6Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.G1;
-                launchActivity.A1 = false;
+                o8 o8Var = oc6Var.s;
+                if (o8Var != null) {
+                    o8Var.d(true);
+                }
+                oc6Var.r.a();
                 return;
             case 1:
-                String str2 = LaunchActivity.G1;
-                cm.g3(new sb6(launchActivity, (byte) 3), 30000L);
+                oc6Var.g();
+                return;
+            case 2:
+                o8 o8Var2 = oc6Var.s;
+                if (o8Var2 != null) {
+                    o8Var2.d(true);
+                }
+                oc6Var.d();
                 return;
             default:
-                String str3 = LaunchActivity.G1;
-                cm.g3(new sb6(launchActivity, (byte) 0), 30000L);
+                oc6Var.r.f();
                 return;
         }
     }

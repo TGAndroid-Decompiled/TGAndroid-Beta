@@ -1,57 +1,58 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
-public final class bsa implements pc1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final SessionsActivity c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class bsa extends po4 {
+    public final qra V;
+    public final kua W;
 
-    public bsa(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    public bsa(kua kuaVar, Context context, k0c k0cVar, qra qraVar) {
+        super(context, k0cVar);
+        this.W = kuaVar;
+        this.V = qraVar;
     }
 
     @Override
-    public final void C(String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.TL_authorization) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-            boolean z = tL_authorization.password_pending;
-            SessionsActivity sessionsActivity = this.c;
-            if (z) {
-                sessionsActivity.e.add(0, tL_authorization);
-                sessionsActivity.Y = 4;
-                sessionsActivity.w0(false);
-            } else {
-                sessionsActivity.d.add(0, tL_authorization);
-            }
-            sessionsActivity.y0();
-            sessionsActivity.a.f();
-            sessionsActivity.r.m(0L, this.a, 11);
-        } else if (this.b != null) {
-            cm.f3(new asa(this, (byte) 0));
+    public final int getColumnsCount() {
+        return this.W.c1[kua.m0(this.V.y) ? 1 : 0];
+    }
+
+    @Override
+    public final int getViewType() {
+        setIsSingleCell(false);
+        int i = this.V.y;
+        if (i == 0 || i == 5) {
+            return 2;
         }
+        if (i == 1) {
+            return 3;
+        }
+        if (i != 2 && i != 4) {
+            if (i == 3) {
+                return 5;
+            }
+            if (i != 7) {
+                if (i == 6) {
+                    if (this.W.w0.getTabsCount() == 1) {
+                        setIsSingleCell(true);
+                        return 1;
+                    }
+                } else if (kua.m0(i)) {
+                    return 27;
+                }
+                return 1;
+            }
+        }
+        return 6;
     }
 
     @Override
-    public final boolean M(String str, ic1 ic1Var) {
-        this.a = null;
-        this.b = null;
-        cm.g3(new es9(this, str, ic1Var, (byte) 25), 750L);
-        return true;
-    }
-
-    @Override
-    public final String O0() {
-        return null;
-    }
-
-    @Override
-    public final void onDismiss() {
-    }
-
-    @Override
-    public final void x1(pu7 pu7Var) {
+    public final void onDraw(Canvas canvas) {
+        kua kuaVar = this.W;
+        Paint paint = kuaVar.H0;
+        paint.setColor(kuaVar.d0(p0c.X5));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

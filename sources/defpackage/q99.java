@@ -1,30 +1,33 @@
 package defpackage;
-public final class q99 implements Runnable {
-    public final byte a;
-    public final aa9 b;
 
-    public q99(aa9 aa9Var, byte b) {
-        this.a = b;
-        this.b = aa9Var;
+import android.util.SparseArray;
+public final class q99 {
+    public static final q99 a;
+    public static final q99[] b;
+
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        Enum r1 = new Enum("UNMETERED_ONLY", 1);
+        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
+        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
+        Enum r7 = new Enum("NEVER", 4);
+        Enum r9 = new Enum("UNRECOGNIZED", 5);
+        b = new q99[]{r0, r1, r3, r5, r7, r9};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(-1, r9);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        aa9 aa9Var = this.b;
-        switch (b) {
-            case 0:
-                aa9Var.c();
-                return;
-            case 1:
-                aa9Var.d();
-                return;
-            case 2:
-                aa9Var.g(false);
-                return;
-            default:
-                aa9Var.e();
-                return;
-        }
+    public static q99 valueOf(String str) {
+        return (q99) Enum.valueOf(q99.class, str);
+    }
+
+    public static q99[] values() {
+        return (q99[]) b.clone();
     }
 }

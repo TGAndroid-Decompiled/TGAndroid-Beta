@@ -1,18 +1,77 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class jf4 extends a9a {
-    public final HashMap e = new HashMap();
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public final class jf4 implements Runnable {
+    public final byte a = 1;
+    public final int b;
+    public final ArrayList c;
 
-    @Override
-    public final x8a f(Object obj) {
-        return (x8a) this.e.get(obj);
+    public jf4(int i, ArrayList arrayList) {
+        this.b = i;
+        this.c = arrayList;
     }
 
     @Override
-    public final Object g(Object obj) {
-        Object g = super.g(obj);
-        this.e.remove(obj);
-        return g;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = this.c;
+                int i = this.b;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    File file = (File) arrayList.get(i2);
+                    File file2 = new File(file.getAbsolutePath() + ".enc");
+                    if (file2.exists()) {
+                        try {
+                            if (!file2.delete()) {
+                                file2.deleteOnExit();
+                            }
+                        } catch (Exception e) {
+                            zf4.g(e, true);
+                        }
+                        try {
+                            File cacheDir = a.b.getCacheDir();
+                            File file3 = new File(cacheDir, file.getName() + ".enc.key");
+                            if (!file3.delete()) {
+                                file3.deleteOnExit();
+                            }
+                        } catch (Exception e2) {
+                            zf4.g(e2, true);
+                        }
+                    } else if (file.exists()) {
+                        try {
+                            if (!file.delete()) {
+                                file.deleteOnExit();
+                            }
+                        } catch (Exception e3) {
+                            zf4.g(e3, true);
+                        }
+                    }
+                    try {
+                        File parentFile = file.getParentFile();
+                        File file4 = new File(parentFile, "q_" + file.getName());
+                        if (file4.exists() && !file4.delete()) {
+                            file4.deleteOnExit();
+                        }
+                    } catch (Exception e4) {
+                        zf4.g(e4, true);
+                    }
+                }
+                if (i == 2) {
+                    fu5.z().f();
+                    return;
+                }
+                return;
+            default:
+                int i3 = this.b;
+                pk7.u1(i3).m4(this.c, true);
+                return;
+        }
+    }
+
+    public jf4(ArrayList arrayList, int i) {
+        this.c = arrayList;
+        this.b = i;
     }
 }

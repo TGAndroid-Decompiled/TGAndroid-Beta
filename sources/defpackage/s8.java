@@ -37,7 +37,7 @@ public final class s8 implements View.OnTouchListener {
             case 25:
                 break;
             case 26:
-                float f = ChatActivityEnterView.j9;
+                int i = ChatActivityEnterView.V7;
                 break;
             case 27:
                 if (motionEvent.getActionMasked() == 0 && view.getParent() != null) {

@@ -1,28 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-public final class st1 extends gx1 {
-    public final zw1 Q;
+import android.app.Activity;
+import android.graphics.Canvas;
+public final class st1 extends ezb {
+    public final zv1 L;
 
-    public st1(zw1 zw1Var, Context context, f6c f6cVar, ms1 ms1Var, jn0 jn0Var) {
-        super(context, f6cVar, ms1Var, jn0Var);
-        this.Q = zw1Var;
+    public st1(zv1 zv1Var, k0c k0cVar, Activity activity) {
+        super(activity, k0cVar);
+        this.L = zv1Var;
+    }
+
+    public final void d() {
+        int i = -(bm.M(16.0f) + getMeasuredHeight());
+        zv1 zv1Var = this.L;
+        int top = zv1Var.b0.getTop() - zv1Var.n1.getMeasuredHeight();
+        setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        super.setVisibility(i);
-        i6g i6gVar = this.Q.Nd;
-        boolean z2 = false;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (getMeasuredWidth() > 0) {
-            z2 = true;
-        }
-        i6gVar.s(3, z, z2);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        d();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        d();
     }
 }

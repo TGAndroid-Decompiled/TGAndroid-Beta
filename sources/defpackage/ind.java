@@ -1,171 +1,169 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.animation.Interpolator;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-public final class ind implements View.OnApplyWindowInsetsListener {
-    public final and a;
-    public cod b;
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class ind extends oid implements List, RandomAccess, j$.util.List {
+    public static final fnd n = new fnd(knd.w, 0);
 
-    public ind(FrameLayout frameLayout, and andVar) {
-        cod codVar;
-        snd ondVar;
-        this.a = andVar;
-        WeakHashMap weakHashMap = c2d.a;
-        cod a = v1d.a(frameLayout);
-        if (a != null) {
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 34) {
-                ondVar = new rnd(a);
-            } else if (i >= 30) {
-                ondVar = new qnd(a);
-            } else if (i >= 29) {
-                ondVar = new pnd(a);
-            } else {
-                ondVar = new ond(a);
-            }
-            codVar = ondVar.b();
-        } else {
-            codVar = null;
-        }
-        this.b = codVar;
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        Interpolator interpolator;
-        long j;
-        int[] iArr;
-        boolean z;
-        boolean z2;
-        if (!view.isLaidOut()) {
-            this.b = cod.h(view, windowInsets);
-            if (view.getTag(2131296689) != null) {
-                return windowInsets;
-            }
-            return view.onApplyWindowInsets(windowInsets);
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
         }
-        cod h = cod.h(view, windowInsets);
-        znd zndVar = h.a;
-        cod codVar = this.b;
-        if (codVar == null) {
-            WeakHashMap weakHashMap = c2d.a;
-            codVar = v1d.a(view);
-            this.b = codVar;
-        }
-        if (codVar == null) {
-            this.b = h;
-            if (view.getTag(2131296689) == null) {
-                return view.onApplyWindowInsets(windowInsets);
-            }
-        } else {
-            and i = jnd.i(view);
-            if (i != null && Objects.equals(i.a, h)) {
-                if (view.getTag(2131296689) == null) {
-                    return view.onApplyWindowInsets(windowInsets);
-                }
-            } else {
-                int[] iArr2 = new int[1];
-                int[] iArr3 = new int[1];
-                cod codVar2 = this.b;
-                int i2 = 1;
-                while (i2 <= 512) {
-                    u16 f = zndVar.f(i2);
-                    u16 f2 = codVar2.a.f(i2);
-                    int i3 = f.a;
-                    int i4 = f.d;
-                    int i5 = f.c;
-                    int i6 = f.b;
-                    int i7 = f2.a;
-                    int i8 = f2.d;
-                    int i9 = f2.c;
-                    int i10 = f2.b;
-                    if (i3 <= i7 && i6 <= i10 && i5 <= i9 && i4 <= i8) {
-                        iArr = iArr2;
-                        z = false;
-                    } else {
-                        iArr = iArr2;
-                        z = true;
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            Object obj2 = get(i);
+                            Object obj3 = list.get(i);
+                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
+                            }
+                        }
+                        return true;
                     }
-                    if (i3 >= i7 && i6 >= i10 && i5 >= i9 && i4 >= i8) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    if (z != z2) {
-                        if (z) {
-                            iArr[0] = iArr[0] | i2;
-                        } else {
-                            iArr3[0] = iArr3[0] | i2;
+                    fnd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
                         }
                     }
-                    i2 <<= 1;
-                    iArr2 = iArr;
-                }
-                int i11 = iArr2[0];
-                int i12 = iArr3[0];
-                int i13 = i11 | i12;
-                if (i13 == 0) {
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
-                } else {
-                    cod codVar3 = this.b;
-                    if ((i11 & 8) != 0) {
-                        interpolator = jnd.e;
-                    } else if ((i12 & 8) != 0) {
-                        interpolator = jnd.f;
-                    } else if ((i11 & 519) != 0) {
-                        interpolator = jnd.g;
-                    } else if ((i12 & 519) != 0) {
-                        interpolator = jnd.h;
-                    } else {
-                        interpolator = null;
-                    }
-                    if ((i13 & 8) != 0) {
-                        j = 160;
-                    } else {
-                        j = 250;
-                    }
-                    nnd nndVar = new nnd(i13, interpolator, j);
-                    nndVar.a.d(0.0f);
-                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(nndVar.a.a());
-                    u16 f3 = zndVar.f(i13);
-                    u16 f4 = codVar3.a.f(i13);
-                    int min = Math.min(f3.a, f4.a);
-                    int i14 = f3.b;
-                    int i15 = f4.b;
-                    int min2 = Math.min(i14, i15);
-                    int i16 = f3.c;
-                    int i17 = f4.c;
-                    int min3 = Math.min(i16, i17);
-                    int i18 = f3.d;
-                    int i19 = f4.d;
-                    hsa hsaVar = new hsa(u16.b(min, min2, min3, Math.min(i18, i19)), u16.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), (byte) 10);
-                    jnd.f(view, nndVar, h, false);
-                    duration.addUpdateListener(new hnd(nndVar, h, codVar3, i13, view));
-                    duration.addListener(new sf8((Object) nndVar, view, (byte) 27));
-                    if1 if1Var = new if1(view, nndVar, hsaVar, duration, (byte) 1);
-                    if (view != null) {
-                        r88 r88Var = new r88(view, if1Var);
-                        view.getViewTreeObserver().addOnPreDrawListener(r88Var);
-                        view.addOnAttachStateChangeListener(r88Var);
-                    } else {
-                        ild.c("view == null");
-                    }
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
                 }
             }
+            return false;
         }
-        return windowInsets;
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public int l(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public ind subList(int i, int i2) {
+        iif.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return knd.w;
+        }
+        return new hnd(this, i, i3);
+    }
+
+    @Override
+    public final fnd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return n;
+            }
+            return new fnd(this, i);
+        }
+        xu3.e(iif.c(i, size, "index"));
+        return null;
     }
 }

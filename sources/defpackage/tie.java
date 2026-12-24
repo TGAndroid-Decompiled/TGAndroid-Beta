@@ -1,12 +1,17 @@
 package defpackage;
-public final class tie {
-    public final jie a;
-    public final Integer b;
-    public final dtf c;
+public final class tie implements m08 {
+    public static final tie a = new Object();
 
-    public tie(r2e r2eVar) {
-        this.a = (jie) r2eVar.b;
-        this.b = (Integer) r2eVar.c;
-        this.c = (dtf) r2eVar.d;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

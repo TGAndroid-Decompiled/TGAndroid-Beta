@@ -1,48 +1,45 @@
 package defpackage;
+public abstract class arc extends zqc {
+    public yb8[] a;
+    public String b;
+    public int c;
 
-import android.text.TextPaint;
-public final class arc extends drc {
-    public static boolean h = true;
-    public final int e;
-    public final a5c f;
-
-    public arc(String str, int i, a5c a5cVar) {
-        super(str, (a5c) null);
-        this.e = i;
-        this.f = a5cVar;
+    public arc(arc arcVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = arcVar.b;
+        this.a = caf.e(arcVar.a);
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        int i2;
-        super.updateDrawState(textPaint);
-        int i3 = this.e;
-        if (i3 == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i3 == 1) {
-                if (z) {
-                    i2 = j6c.Sc;
-                } else {
-                    i2 = j6c.Qc;
+    public yb8[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(yb8[] yb8VarArr) {
+        if (!caf.a(this.a, yb8VarArr)) {
+            this.a = caf.e(yb8VarArr);
+            return;
+        }
+        yb8[] yb8VarArr2 = this.a;
+        for (int i = 0; i < yb8VarArr.length; i++) {
+            yb8VarArr2[i].a = yb8VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = yb8VarArr[i].b;
+                if (i2 < fArr.length) {
+                    yb8VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
                 }
-                textPaint.setColor(j6c.v0(null, i2, false));
-            } else {
-                if (z) {
-                    i = j6c.Rc;
-                } else {
-                    i = j6c.Pc;
-                }
-                textPaint.setColor(j6c.v0(null, i, false));
             }
         }
-        a5c a5cVar = this.f;
-        if (a5cVar != null) {
-            a5cVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    }
+
+    public arc() {
+        this.a = null;
+        this.c = 0;
     }
 }

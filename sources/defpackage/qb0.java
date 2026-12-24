@@ -1,39 +1,29 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class qb0 {
-    public final String a;
-    public final ArrayList b;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public qb0(String str, ArrayList arrayList) {
-        if (str != null) {
-            this.a = str;
-            this.b = arrayList;
-            return;
+    public final rb0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new rb0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        ild.c("Null userAgent");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof qb0) {
-                qb0 qb0Var = (qb0) obj;
-                if (this.a.equals(qb0Var.a) && this.b.equals(qb0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
+        }
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
+        }
+        cub.b(xu2.m("Missing required properties:", sb));
+        return null;
     }
 }

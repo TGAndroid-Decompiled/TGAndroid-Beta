@@ -1,84 +1,17 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class ce1 extends Drawable {
-    public final Paint a;
-    public float b;
-    public float c;
-    public long d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final bi9 h;
-    public final htb i;
-    public final htb j;
+import java.util.HashSet;
+public final class ce1 {
+    public static final ce1 b = new ce1(new int[]{0, 1, 2, 3, 4, 5, 6, 7});
+    public final HashSet a = new HashSet();
 
-    public ce1(htb htbVar, htb htbVar2) {
-        this.j = htbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = 1.0f;
-        this.i = htbVar2;
-        bi9 bi9Var = new bi9(2131623976, cm.M(28.0f), cm.M(28.0f), false, null);
-        this.h = bi9Var;
-        bi9Var.q0 = true;
-        paint.setColor(-2406842);
-        bi9Var.d0 = true;
-        bi9Var.M(-2406842, "Cup Red");
-        bi9Var.M(-2406842, "Box");
-        bi9Var.j();
+    static {
+        new ce1(new int[]{1, 2, 3, 4, 5, 6, 7});
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        boolean z = this.g;
-        bi9 bi9Var = this.h;
-        if (z) {
-            bi9Var.setAlpha((int) (this.b * 255.0f * this.c));
+    public ce1(int[] iArr) {
+        for (int i : iArr) {
+            this.a.add(Integer.valueOf(i));
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.b * 255.0f * this.c));
-        long currentTimeMillis = System.currentTimeMillis() - this.d;
-        if (!this.e && !this.g) {
-            float f = this.b - (((float) currentTimeMillis) / 600.0f);
-            this.b = f;
-            if (f <= 0.0f) {
-                this.b = 0.0f;
-                this.e = true;
-            }
-        } else {
-            float f2 = (((float) currentTimeMillis) / 600.0f) + this.b;
-            this.b = f2;
-            if (f2 >= 1.0f) {
-                this.b = 1.0f;
-                this.e = false;
-            }
-        }
-        this.d = System.currentTimeMillis();
-        bi9Var.setBounds(getBounds());
-        if (this.g) {
-            bi9Var.draw(canvas);
-        }
-        if (!this.g || !bi9Var.q()) {
-            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), cm.M(5.0f), paint);
-        }
-        this.j.invalidate();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.c = i / 255.0f;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

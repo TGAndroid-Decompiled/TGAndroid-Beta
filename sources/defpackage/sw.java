@@ -1,63 +1,171 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Typeface;
+import android.graphics.Canvas;
+import android.text.Layout;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.HorizontalScrollView;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class sw extends HorizontalScrollView {
-    public final bu5 a;
-    public final tw b;
+public final class sw extends View implements pyb, ax {
+    public yw a;
+    public TL_iv.pageBlockTitle b;
+    public int c;
+    public int d;
+    public final up5 e;
+    public final ay f;
 
-    public sw(tw twVar, Activity activity, bu5 bu5Var) {
+    public sw(Activity activity, up5 up5Var, ay ayVar) {
         super(activity);
-        this.b = twVar;
-        this.a = bu5Var;
+        this.e = up5Var;
+        this.f = ayVar;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
-        this.b.e.getMeasuredWidth();
-        getMeasuredWidth();
-        Typeface typeface = cm.a;
-        return onInterceptTouchEvent;
+    public int getBoundLeft() {
+        yw ywVar = this.a;
+        if (ywVar == null) {
+            return -1;
+        }
+        int i = ywVar.s;
+        return vu8.i(this.e, 18.0f, ywVar.m() + i);
+    }
+
+    @Override
+    public int getBoundRight() {
+        yw ywVar = this.a;
+        if (ywVar == null) {
+            return -1;
+        }
+        int i = ywVar.s;
+        return vu8.D(this.e, 18.0f, ywVar.n() + i);
+    }
+
+    @Override
+    public int getLastLineBoundRight() {
+        yw ywVar = this.a;
+        if (ywVar == null) {
+            return -1;
+        }
+        int i = ywVar.s;
+        return vu8.D(this.e, 18.0f, ywVar.o() + i);
+    }
+
+    public int getMinWidth() {
+        return vu8.a(this);
+    }
+
+    @Override
+    public final void j(ArrayList arrayList) {
+        yw ywVar = this.a;
+        if (ywVar != null) {
+            arrayList.add(ywVar);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yw ywVar = this.a;
+        if (ywVar != null) {
+            ywVar.k(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yw ywVar = this.a;
+        if (ywVar != null) {
+            ywVar.h(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.b != null && this.a != null) {
+            canvas.save();
+            canvas.translate(this.c, this.d);
+            o.s(this.e, canvas, this, 0);
+            this.a.d(canvas, this);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        yw ywVar = this.a;
+        if (ywVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754848, o.g(this.e, this.f, ywVar)));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        j1c j1cVar = this.b.e;
-        j1cVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), j1cVar.getMeasuredHeight());
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        bu5 bu5Var = this.a;
-        if (bu5Var.d != null) {
-            bu5Var.d = null;
-            bu5Var.f = null;
+        sw swVar;
+        int i3;
+        Layout.Alignment alignment;
+        int size = View.MeasureSpec.getSize(i);
+        up5 up5Var = this.e;
+        up5Var.getClass();
+        this.c = bm.M(18.0f);
+        TL_iv.pageBlockTitle pageblocktitle = this.b;
+        if (pageblocktitle != null) {
+            if (pageblocktitle.first) {
+                up5Var.getClass();
+                i3 = bm.M(8.0f);
+                up5Var.getClass();
+                this.d = bm.M(16.0f);
+            } else {
+                up5Var.getClass();
+                this.d = bm.M(8.0f);
+                i3 = 0;
+            }
+            TL_iv.RichText richText = this.b.text;
+            up5 up5Var2 = this.e;
+            int i4 = vu8.i(up5Var2, 36.0f, size);
+            TL_iv.pageBlockTitle pageblocktitle2 = this.b;
+            ay ayVar = this.f;
+            if (ayVar != null && ayVar.H) {
+                alignment = gcb.a();
+            } else {
+                alignment = Layout.Alignment.ALIGN_NORMAL;
+            }
+            swVar = this;
+            yw n = o.n(up5Var2, swVar, null, richText, i4, 0, pageblocktitle2, alignment, 0, this.f);
+            swVar.a = n;
+            if (n != null) {
+                up5Var.getClass();
+                i3 += swVar.a.d.getHeight() + bm.M(16.0f);
+                yw ywVar = swVar.a;
+                ywVar.s = swVar.c;
+                ywVar.w = swVar.d;
+            }
+        } else {
+            swVar = this;
+            i3 = 1;
         }
-        this.b.a();
-        k4c k4cVar = ((o) bu5Var).T0;
-        if (k4cVar != null && k4cVar.w()) {
-            k4cVar.v();
-        }
+        swVar.setMeasuredDimension(size, i3);
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - cm.M(36.0f)) {
+        if (!o.i(this.e, this.f, motionEvent, this, this.a, this.c, this.d) && !super.onTouchEvent(motionEvent)) {
             return false;
         }
-        return super.onTouchEvent(motionEvent);
+        return true;
     }
 
-    @Override
-    public final boolean overScrollBy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        o.R(this.a);
-        return super.overScrollBy(i, i2, i3, i4, i5, i6, i7, i8, z);
+    public void setBlock(TL_iv.pageBlockTitle pageblocktitle) {
+        this.b = pageblocktitle;
+        requestLayout();
     }
 }

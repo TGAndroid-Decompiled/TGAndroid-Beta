@@ -1,17 +1,13 @@
 package defpackage;
-public final class dpe implements j58 {
-    public static final dpe a = new Object();
+public final class dpe {
+    public final Throwable a;
 
     static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)));
+        new dpe(new j2("Failure occurred while trying to finish a future.", (byte) 3));
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public dpe(Throwable th) {
+        boolean z = aof.d;
+        this.a = th;
     }
 }

@@ -1,26 +1,21 @@
 package defpackage;
-public final class nva implements Runnable {
-    public final byte a;
-    public final qva b;
-    public final int c;
-    public final String d;
 
-    public nva(qva qvaVar, int i, String str) {
-        this.a = (byte) 1;
-        this.b = qvaVar;
-        this.c = i;
-        this.d = str;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class nva {
+    public Object a(List list) {
+        return null;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nva.run():void");
+    public List b() {
+        return new ArrayList();
     }
 
-    public nva(qva qvaVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = qvaVar;
-        this.d = str;
-        this.c = i;
+    public Object c() {
+        return null;
+    }
+
+    public Object d(List list) {
+        return null;
     }
 }

@@ -1,29 +1,17 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class bq1 implements Runnable {
+public final class bq1 implements upc {
     public final byte a;
-    public final zw1 b;
-    public final TLRPC.User c;
+    public final Object b;
+    public final Object c;
 
-    public bq1(zw1 zw1Var, TLRPC.User user, byte b) {
+    public bq1(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = zw1Var;
-        this.c = user;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.User user = this.c;
-        zw1 zw1Var = this.b;
-        switch (b) {
-            case 0:
-                zw1Var.presentFragment(zw1.ka(user.id));
-                return;
-            default:
-                zw1Var.Ga(user);
-                return;
-        }
+    public final java.lang.Object run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bq1.run():java.lang.Object");
     }
 }

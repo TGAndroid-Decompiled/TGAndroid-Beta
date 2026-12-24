@@ -1,11 +1,18 @@
 package defpackage;
-public abstract class nae {
-    public static final lf4 a;
-    public static final lf4[] b;
 
-    static {
-        lf4 lf4Var = new lf4("register", -1, 1L, true);
-        a = lf4Var;
-        b = new lf4[]{lf4Var, new lf4("unregister", -1, 1L, true)};
+import java.io.Closeable;
+public abstract class nae {
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                aze.a(th, th2);
+            }
+        }
     }
 }

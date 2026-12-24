@@ -1,27 +1,34 @@
 package defpackage;
+public final class x6f extends gle {
+    private static final x6f zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
-import java.io.Serializable;
-public abstract class x6f {
-    public static String a(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (int i = 0; i < bArr.length; i++) {
-            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
-        }
-        return sb.toString();
+    static {
+        x6f x6fVar = new x6f();
+        zzb = x6fVar;
+        gle.k(x6f.class, x6fVar);
     }
 
-    public static long[] b(Serializable serializable) {
-        if (serializable instanceof int[]) {
-            int[] iArr = (int[]) serializable;
-            long[] jArr = new long[iArr.length];
-            for (int i = 0; i < iArr.length; i++) {
-                jArr[i] = iArr[i];
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new ije(zzb);
+                }
+                return new x6f();
             }
-            return jArr;
-        } else if (serializable instanceof long[]) {
-            return (long[]) serializable;
-        } else {
-            return null;
+            return new xte(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", bae.h, "zzf"});
         }
+        return (byte) 1;
     }
 }

@@ -1,31 +1,45 @@
 package defpackage;
-public final class k94 {
-    public final String a;
 
-    public k94(String str) {
-        if (str != null) {
-            this.a = str;
-        } else {
-            ild.c("name is null");
-            throw null;
+import android.media.MediaFormat;
+public final class k94 implements ksc, yq8 {
+    public ksc a;
+    public k94 b;
+
+    public final void a() {
+        k94 k94Var = this.b;
+        if (k94Var != null) {
+            k94Var.a();
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void b(long j, long j2, is4 is4Var, MediaFormat mediaFormat) {
+        ksc kscVar = this.a;
+        if (kscVar != null) {
+            kscVar.b(j, j2, is4Var, mediaFormat);
         }
-        if (!(obj instanceof k94)) {
-            return false;
-        }
-        return this.a.equals(((k94) obj).a);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() ^ 1000003;
+    public final void c() {
+        k94 k94Var = this.b;
+        if (k94Var != null) {
+            k94Var.c();
+        }
     }
 
-    public final String toString() {
-        return y40.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
+    @Override
+    public final void d(int i, Object obj) {
+        if (i != 7) {
+            if (i != 8) {
+                if (i != 10000 || obj == null) {
+                    return;
+                }
+                gic.e();
+                return;
+            }
+            this.b = (k94) obj;
+            return;
+        }
+        this.a = (ksc) obj;
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public final class koe {
+
+import java.util.List;
+public interface koe extends List {
+    Object zza();
 }

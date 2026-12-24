@@ -1,17 +1,20 @@
 package defpackage;
-public final class z6f implements j58 {
-    public static final z6f a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+import android.content.Context;
+public abstract class z6f {
+    public static os2 a(String str, String str2) {
+        jb0 jb0Var = new jb0(str, str2);
+        ns2 b = os2.b(jb0.class);
+        b.e = true;
+        b.f = new ms2(jb0Var, (byte) 1);
+        return b.b();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static os2 b(String str, xu3 xu3Var) {
+        ns2 b = os2.b(jb0.class);
+        b.e = true;
+        b.a(ih3.b(Context.class));
+        b.f = new t64(str, xu3Var, (byte) 17);
+        return b.b();
     }
 }

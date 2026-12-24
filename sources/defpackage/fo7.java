@@ -1,8 +1,16 @@
 package defpackage;
+public final class fo7 extends Exception {
+    public final byte a;
 
-import java.util.ArrayList;
-public final class fo7 {
-    public boolean a;
-    public final ArrayList b = new ArrayList();
-    public int c;
+    public fo7(String str, Throwable th) {
+        super(str, th);
+        raf.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
+    }
+
+    public fo7(String str, int i) {
+        super(str);
+        raf.g(str, "Provided message must not be empty.");
+        this.a = i;
+    }
 }

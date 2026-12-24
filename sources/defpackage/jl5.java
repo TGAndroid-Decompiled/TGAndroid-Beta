@@ -1,44 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import java.util.List;
-import org.telegram.messenger.voip.GroupCallMessage;
-public final class jl5 extends pg3 {
-    public final ll5 F;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Choreographer;
+public abstract class jl5 {
+    private static volatile Choreographer choreographer;
 
-    public jl5(ll5 ll5Var) {
-        this.F = ll5Var;
-    }
-
-    @Override
-    public final float A(View view) {
-        return 0.6f;
-    }
-
-    @Override
-    public final void w(co9 co9Var) {
-        vk9 vk9Var;
-        kl5 kl5Var;
-        ll5 ll5Var = this.F;
-        il5 il5Var = ll5Var.W0;
-        int b = co9Var.b();
-        List list = il5Var.c;
-        GroupCallMessage groupCallMessage = null;
-        if (list != null && b >= 0 && b < list.size()) {
-            groupCallMessage = (GroupCallMessage) il5Var.c.get(b);
+    static {
+        Object ap9Var;
+        try {
+            ap9Var = new il5(a(Looper.getMainLooper()), false);
+        } catch (Throwable th) {
+            ap9Var = new ap9(th);
         }
-        if (groupCallMessage != null && (vk9Var = groupCallMessage.visibleReaction) != null) {
-            View view = co9Var.a;
-            if ((view instanceof dl5) && (kl5Var = ll5Var.b1) != null) {
-                rk5 rk5Var = ((ti5) kl5Var).a;
-                rk9 rk9Var = new rk9(rk5Var.getContext(), null, rk5Var.C1, (dl5) view, null, 0.0f, 0.0f, vk9Var, rk5Var.a, 1, false);
-                rk9.B = rk9Var;
-                ok9 ok9Var = rk9Var.i;
-                ok9Var.setTag(2131296593, 1);
-                rk5Var.c.addView(ok9Var);
-                rk9Var.s = true;
-                rk9Var.y = System.currentTimeMillis();
-            }
+        if (ap9Var instanceof ap9) {
+            ap9Var = null;
+        }
+        il5 il5Var = (il5) ap9Var;
+    }
+
+    public static final Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+            invoke.getClass();
+            return (Handler) invoke;
+        }
+        try {
+            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+        } catch (NoSuchMethodException unused) {
+            return new Handler(looper);
         }
     }
 }

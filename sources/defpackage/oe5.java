@@ -1,51 +1,47 @@
 package defpackage;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class oe5 {
-    public final int a;
-    public final long b;
-    public final pe5 c;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class oe5 implements TextWatcher {
+    public final jg5 a;
 
-    public oe5(pe5 pe5Var, int i, long j) {
-        this.c = pe5Var;
-        this.a = i;
-        this.b = j;
+    public oe5(jg5 jg5Var) {
+        this.a = jg5Var;
     }
 
-    public final void a(ekd ekdVar, ikd ikdVar, ikd ikdVar2, boolean z) {
-        Integer valueOf;
-        StringBuilder sb = new StringBuilder("websocket disconnected; closedByServer=");
-        sb.append(z);
-        sb.append(", serverCloseCode=");
-        Object obj = "none";
-        if (ikdVar == null) {
-            valueOf = "none";
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        String str;
+        int i;
+        jg5 jg5Var = this.a;
+        jo joVar = jg5Var.B1;
+        jg5Var.l5.a(TextUtils.isEmpty(editable), true);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        int i2 = jg5Var.S1;
+        if (codePointCount + 25 > i2) {
+            str = String.valueOf(i2 - codePointCount);
         } else {
-            valueOf = Integer.valueOf(ikdVar.b());
+            str = null;
         }
-        sb.append(valueOf);
-        sb.append(", clientCloseCode=");
-        if (ikdVar2 != null) {
-            obj = Integer.valueOf(ikdVar2.b());
+        joVar.a();
+        joVar.setText(str);
+        if (codePointCount >= i2) {
+            i = -1280137;
+        } else {
+            i = -1;
         }
-        sb.append(obj);
-        cm.f3(new i17(this.c, ekdVar, this.a, sb.toString(), (byte) 25));
+        joVar.setTextColor(i);
+        if (codePointCount > i2) {
+            cy0.APP_ERROR.a();
+        }
     }
 
-    public final void b(ekd ekdVar, String str) {
-        StringBuilder sb = new StringBuilder("[gram-wallet-streaming] account=");
-        sb.append(this.c.a);
-        sb.append(" generation=");
-        int i = this.a;
-        sb.append(i);
-        sb.append(" receive <- ");
-        sb.append(str);
-        pj4.b(sb.toString());
-        try {
-            cm.f3(new i17(this, ekdVar, i, new JSONObject(str), (byte) 26));
-        } catch (JSONException unused) {
-            cm.f3(new ir7(this, ekdVar, i, (byte) 29));
-        }
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

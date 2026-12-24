@@ -1,10 +1,23 @@
 package defpackage;
 
-import android.hardware.Camera;
-import org.telegram.messenger.camera.CameraSession;
-public final class rc1 implements Camera.AutoFocusCallback {
-    @Override
-    public final void onAutoFocus(boolean z, Camera camera) {
-        CameraSession.lambda$new$0(z, camera);
+import org.telegram.tgnet.ConnectionsManager;
+public final class rc1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public boolean d;
+
+    public rc1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
+
+    public final void a(String str) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

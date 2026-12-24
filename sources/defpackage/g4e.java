@@ -1,11 +1,27 @@
 package defpackage;
-public abstract class g4e {
-    public static final lf4 a;
-    public static final lf4[] b;
+
+import java.util.concurrent.Executor;
+public final class g4e implements Executor {
+    public static final g4e a;
+    public static final g4e[] b;
 
     static {
-        lf4 lf4Var = new lf4("moduleinstall", 7L);
-        a = lf4Var;
-        b = new lf4[]{lf4Var};
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new g4e[]{r0};
+    }
+
+    public static g4e[] values() {
+        return (g4e[]) b.clone();
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

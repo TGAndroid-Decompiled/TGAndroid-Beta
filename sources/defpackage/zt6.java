@@ -1,43 +1,45 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public abstract class zt6 {
-    public static final int[] a;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class zt6 implements ata {
+    public final bu6 a;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+    public zt6(bu6 bu6Var) {
+        this.a = bu6Var;
+    }
+
+    @Override
+    public final void V() {
+        this.a.f0();
+    }
+
+    @Override
+    public final boolean X() {
+        return false;
+    }
+
+    @Override
+    public final bi9 e() {
+        return null;
+    }
+
+    @Override
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean u() {
+        return true;
+    }
+
+    @Override
+    public final void J() {
     }
 }

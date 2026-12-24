@@ -1,23 +1,10 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public interface w86 extends v86 {
-    Object call(Object... objArr);
+import org.telegram.ui.LaunchActivity;
+public final class w86 implements bxb {
+    public final LaunchActivity a;
 
-    Object callBy(Map map);
-
-    List getParameters();
-
-    b96 getReturnType();
-
-    List getTypeParameters();
-
-    c96 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+    public w86(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
 }

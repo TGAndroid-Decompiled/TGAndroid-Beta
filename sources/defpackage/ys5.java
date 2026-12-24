@@ -1,69 +1,82 @@
 package defpackage;
 
-import java.util.Map;
-public final class ys5 extends m9a {
-    public final Map K;
-    public vw3 L;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class ys5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public ys5(re3 re3Var, dx3 dx3Var, ax3 ax3Var, Map map) {
-        super(re3Var, dx3Var, ax3Var);
-        this.K = map;
+    @Override
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float B = xu2.B(getBounds().width(), f, 2.0f, 0.0f);
+                float B2 = xu2.B(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f2 = (i3 * floor) + B;
+                        float f3 = i2 * floor;
+                        canvas.drawRect(f2, f3 + B2, f2 + floor, f3 + floor + B2, paint);
+                        i3++;
+                        i = i4;
+                    }
+                }
+                return;
+            }
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f4 = 12.0f * floor2;
+            float B3 = xu2.B(getBounds().width(), f4, 2.0f, 0.0f);
+            float B4 = xu2.B(getBounds().height(), f4, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f5 = (i8 * floor2) + B3;
+                    float f6 = i6 * floor2;
+                    canvas.drawRect(f5, f6 + B4, f5 + floor2, f6 + floor2 + B4, paint);
+                    i7 += 2;
+                }
+                i6++;
+                i5 = i7;
+            }
+        }
     }
 
     @Override
-    public final ew4 q(ew4 ew4Var) {
-        vw3 vw3Var;
-        vw3 vw3Var2 = this.L;
-        if (vw3Var2 == null) {
-            vw3Var2 = ew4Var.x;
-        }
-        if (vw3Var2 != null && (vw3Var = (vw3) this.K.get(vw3Var2.c)) != null) {
-            vw3Var2 = vw3Var;
-        }
-        es7 es7Var = ew4Var.m;
-        es7 es7Var2 = null;
-        if (es7Var != null) {
-            cs7[] cs7VarArr = es7Var.a;
-            int length = cs7VarArr.length;
-            int i = 0;
-            while (true) {
-                if (i < length) {
-                    cs7 cs7Var = cs7VarArr[i];
-                    if ((cs7Var instanceof r29) && "com.apple.streaming.transportStreamTimestamp".equals(((r29) cs7Var).b)) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
-                }
-            }
-            if (i != -1) {
-                if (length != 1) {
-                    cs7[] cs7VarArr2 = new cs7[length - 1];
-                    for (int i2 = 0; i2 < length; i2++) {
-                        if (i2 != i) {
-                            cs7VarArr2[i2 < i ? i2 : i2 - 1] = cs7VarArr[i2];
-                        }
-                    }
-                    es7Var2 = new es7(cs7VarArr2);
-                }
-            }
-            if (vw3Var2 == ew4Var.x || es7Var != ew4Var.m) {
-                dw4 a = ew4Var.a();
-                a.w = vw3Var2;
-                a.l = es7Var;
-                ew4Var = new ew4(a);
-            }
-            return super.q(ew4Var);
-        }
-        es7Var = es7Var2;
-        if (vw3Var2 == ew4Var.x) {
-        }
-        dw4 a2 = ew4Var.a();
-        a2.w = vw3Var2;
-        a2.l = es7Var;
-        ew4Var = new ew4(a2);
-        return super.q(ew4Var);
+    public final int getIntrinsicHeight() {
+        return bm.M(32.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(32.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class jq5 {
+
+import android.os.IInterface;
+public interface jq5 extends IInterface {
 }

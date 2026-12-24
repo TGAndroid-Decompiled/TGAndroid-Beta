@@ -1,71 +1,51 @@
 package defpackage;
 
-import android.app.Activity;
-import android.net.Uri;
-import com.google.android.gms.tasks.OnSuccessListener;
-import org.telegram.ui.Wallet.c;
-import org.telegram.utils.twidget.w;
-public final class fed implements wd, OnSuccessListener, cmd {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
+public abstract class fed {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    public fed(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        Integer num = (Integer) obj;
-        pj4.b("wear-auth: /token delivered to " + ((String) ((pp2) this.b).e));
-        ((f71) this.c).setLoading(false);
-        xhd.d = null;
-        jz0 jz0Var = xhd.c;
-        if (jz0Var != null) {
-            jz0Var.dismiss();
-            xhd.c = null;
+    public static boolean a(m88 m88Var) {
+        String n = m88Var.n(StandardCharsets.UTF_8);
+        if (n != null && n.startsWith("WEBVTT")) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ((mad) obj2).run();
-                ((jz0) obj).dismiss();
-                return;
-            case 1:
-                c cVar = (c) obj;
-                k21 h = eeVar.h(i, true, true);
-                h.d();
-                ged gedVar = new ged((jed) obj2, h, (byte) 1);
-                c.S("disableBackupWithoutUpdatingPhrase");
-                cVar.E0(new gc1((Object) cVar, (Object) new cd5(cVar, gedVar, (byte) 0), true, false, (byte) 3));
-                return;
-            default:
-                l21.r((Activity) obj2, Uri.parse((String) obj), true, false);
-                return;
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
         }
+        throw new NumberFormatException("Percentages must end with %");
     }
 
-    @Override
-    public final Object run() {
-        w wVar = (w) this.b;
-        byte[] bArr = (byte[]) this.c;
-        synchronized (wVar) {
-            if (bArr != null) {
-                if (wVar.d.size() + bArr.length <= 16777216) {
-                    wVar.d.write(bArr, 0, bArr.length);
-                }
+    public static long c(String str) {
+        String str2 = spc.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() == 3) {
+                j2 += Long.parseLong(trim);
+            } else {
+                vi6.i("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
             }
-            wVar.d.reset();
-            throw new IllegalStateException("Widget engine: argument too large");
         }
-        return null;
+        return j2 * 1000;
+    }
+
+    public static void d(m88 m88Var) {
+        int i = m88Var.b;
+        if (a(m88Var)) {
+            return;
+        }
+        m88Var.N(i);
+        throw p88.a("Expected WEBVTT. Got " + m88Var.n(StandardCharsets.UTF_8), null);
     }
 }

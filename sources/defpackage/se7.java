@@ -1,8 +1,205 @@
 package defpackage;
 
-import android.widget.PopupWindow;
-public abstract class se7 {
-    public static void a(PopupWindow popupWindow, boolean z) {
-        popupWindow.setTouchModal(z);
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class se7 extends ry0 {
+    public final rf0 h1;
+    public final boolean i1;
+    public final boolean j1;
+    public final n48 k1;
+    public final EditTextBoldCursor l1;
+    public final cu0 m1;
+    public final l61 n1;
+    public final jo o1;
+    public final ik p1;
+    public final ik q1;
+    public ik r1;
+    public long s1;
+    public int t1;
+    public boolean u1;
+    public final gp2[] v1;
+    public boolean w1;
+
+    public se7(android.content.Context r39, int r40, long r41, defpackage.te7 r43, defpackage.zv1 r44, defpackage.k0c r45, int r46, defpackage.cqc r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.se7.<init>(android.content.Context, int, long, te7, zv1, k0c, int, cqc):void");
+    }
+
+    public static String B0(long j) {
+        if (j <= 0) {
+            return wi6.M0(2131746684, null);
+        }
+        String x = wi6.x(j, true);
+        if (!x.isEmpty()) {
+            return Character.toUpperCase(x.charAt(0)) + x.substring(1);
+        }
+        return x;
+    }
+
+    public final void A0(boolean z) {
+        boolean z2;
+        if (this.t1 == 0 && (this.r1.b >= 0 || this.s1 > 0)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        l61 l61Var = this.n1;
+        if (l61Var.e0 != z2) {
+            l61Var.setEnabled(z2);
+            l61Var.setClickable(z2);
+            float f = 0.6f;
+            if (z) {
+                ViewPropertyAnimator animate = l61Var.animate();
+                if (z2) {
+                    f = 1.0f;
+                }
+                vu8.t(animate, f, 180L);
+                return;
+            }
+            if (z2) {
+                f = 1.0f;
+            }
+            l61Var.setAlpha(f);
+        }
+    }
+
+    public final void C0(ik ikVar, boolean z, boolean z2, boolean z3) {
+        int i;
+        boolean z4;
+        boolean z5;
+        float f;
+        ik ikVar2 = this.r1;
+        int i2 = this.t1;
+        this.t1 = 0;
+        if (ikVar != null) {
+            this.r1 = ikVar;
+            i = 0;
+        } else {
+            ikVar = ik.j(0L, jk.a);
+            this.r1 = ikVar;
+            i = this.t1 | 1;
+            this.t1 = i;
+        }
+        if (this.q1.b < ikVar.b) {
+            this.t1 = i | 4;
+        }
+        if (!ikVar.l() && this.p1.b > this.r1.b) {
+            this.t1 |= 2;
+        }
+        if (!z2 && ikVar2.b == this.r1.b) {
+            z4 = false;
+        } else {
+            z4 = true;
+        }
+        if (!z2 && i2 == this.t1) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        if (z5) {
+            n48 n48Var = this.k1;
+            if (this.t1 == 0) {
+                f = 0.0f;
+            } else {
+                f = 1.0f;
+            }
+            n48Var.a(f);
+            n48 n48Var2 = this.k1;
+            int i3 = this.t1;
+            if ((i3 & 4) != 0) {
+                n48Var2.setText(wi6.a0(null, null, 2131743895, this.q1.g()));
+            } else if ((i3 & 2) != 0) {
+                n48Var2.setText(wi6.a0(null, null, 2131743894, this.p1.g()));
+            } else {
+                n48Var2.setText(wi6.M0(2131746669, null));
+            }
+        }
+        if (z4 || z5) {
+            l61 l61Var = this.n1;
+            if (!this.j1) {
+                if (!this.r1.l()) {
+                    l61Var.i(fbb.a1(false, wi6.a0(null, null, 2131746673, wi6.E(this.r1.a(), ',')), this.v1), z3, true);
+                } else {
+                    l61Var.i(wi6.M0(2131746674, null), z3, true);
+                }
+            } else {
+                l61Var.i(wi6.M0(2131746675, null), z3, true);
+            }
+            A0(z3);
+        }
+        if (z4) {
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            mj0.h();
+            sb.append(mj0.f("USD", 2, (long) (this.r1.c() * pk7.u1(this.a).n4.H3.i * 1.0E-5d * 100.0d), false));
+            this.o1.c(sb, z3, true);
+        }
+        if (z && z4) {
+            String b = this.r1.b();
+            this.l1.setText(b);
+            this.l1.setSelection(b.length());
+        }
+    }
+
+    @Override
+    public final boolean R(float f, float f2) {
+        rf0 rf0Var;
+        if (this.u1 && (rf0Var = this.h1) != null && f >= rf0Var.getX() && f <= rf0Var.getX() + rf0Var.getWidth() && f2 >= rf0Var.getY() && f2 <= rf0Var.getY() + rf0Var.getHeight()) {
+            return false;
+        }
+        return super.R(f, f2);
+    }
+
+    @Override
+    public final void a0(float f) {
+        super.a0(f);
+        z0();
+    }
+
+    @Override
+    public final void i0() {
+        this.w1 = true;
+        z0();
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        bm.h3(new hb7(this, (byte) 3), 50L);
+    }
+
+    public final void z0() {
+        boolean z;
+        float f;
+        boolean z2 = this.w1;
+        rf0 rf0Var = this.h1;
+        if (z2 && !this.I && rf0Var != null && this.b.getY() > bm.M(32.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.u1 != z) {
+            this.u1 = z;
+            if (rf0Var != null) {
+                rf0Var.setEnabled(z);
+                rf0Var.setClickable(z);
+                ViewPropertyAnimator animate = rf0Var.animate();
+                float f2 = 0.6f;
+                float f3 = 1.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.6f;
+                }
+                ViewPropertyAnimator scaleX = animate.scaleX(f);
+                if (z) {
+                    f2 = 1.0f;
+                }
+                ViewPropertyAnimator scaleY = scaleX.scaleY(f2);
+                if (!z) {
+                    f3 = 0.0f;
+                }
+                vu8.t(scaleY, f3, 180L);
+            }
+        }
     }
 }

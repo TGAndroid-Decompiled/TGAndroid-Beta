@@ -7,17 +7,17 @@ public final class mc extends hc {
     public boolean s;
 
     @Override
-    public final void v(Canvas canvas, qgd qgdVar) {
-        d(qgdVar);
-        int e = qgdVar.e();
-        if (!this.s || this.n != qgdVar.j || this.r != e) {
+    public final void D0(Canvas canvas, p9d p9dVar) {
+        d(p9dVar);
+        int e = p9dVar.e();
+        if (!this.s || this.n != p9dVar.j || this.r != e) {
             this.s = true;
-            int i = qgdVar.j;
+            int i = p9dVar.j;
             this.n = i;
             this.r = e;
             this.b.setColorUniform("colorGradient", i);
             this.b.setColorUniform("colorSoftLight", e);
         }
-        a(canvas, qgdVar);
+        a(canvas, p9dVar);
     }
 }

@@ -1,55 +1,69 @@
 package defpackage;
-public final class ju7 implements cs7 {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public ju7(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = -1L;
+import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ju7 extends si9 {
+    public final int a;
+    public final nu7 b;
+    public final ou7 c;
+    public final su7 d;
+
+    public ju7(su7 su7Var, int i, nu7 nu7Var, ou7 ou7Var) {
+        this.d = su7Var;
+        this.a = i;
+        this.b = nu7Var;
+        this.c = ou7Var;
     }
 
     @Override
-    public final ew4 a() {
-        return null;
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            su7 su7Var = this.d;
+            ku7[] ku7VarArr = su7Var.Y;
+            int i2 = this.a;
+            ku7VarArr[i2] = null;
+            if (i2 != 2) {
+                if (su7Var.N && TextUtils.isEmpty(su7Var.R)) {
+                    su7Var.x0();
+                }
+            } else if (su7Var.getParentActivity() != null) {
+                bm.x1(su7Var.getParentActivity().getCurrentFocus());
+            }
+        }
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        su7 su7Var = this.d;
+        in5 in5Var = su7Var.B0;
+        if (in5Var != null) {
+            in5Var.invalidate();
         }
-        if (!(obj instanceof ju7)) {
-            return false;
+        int i3 = this.a;
+        if (i3 == 0) {
+            su7Var.u1();
         }
-        ju7 ju7Var = (ju7) obj;
-        if (this.a == ju7Var.a && this.b == ju7Var.b && this.c == ju7Var.c) {
-            return true;
+        if (i3 != 2) {
+            su7Var.f2();
+            su7Var.W1(i3);
+            su7Var.c2(i3, true);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int b = tef.b(this.b);
-        return tef.b(this.c) + ((b + ((tef.b(this.a) + 527) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
-    }
-
-    public ju7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    @Override
-    public final void b(m57 m57Var) {
+        ou7 ou7Var = this.c;
+        if (i2 >= 0) {
+            nu7 nu7Var = this.b;
+            if (nu7Var.f3.M0() >= nu7Var.g3.E.size() - 5 && !ou7Var.w) {
+                su7Var.r1(i3, false);
+            }
+        }
+        if (i3 == 1) {
+            su7Var.s1(ou7Var);
+        }
+        if (su7Var.V0()) {
+            return;
+        }
+        su7Var.X1(i3);
+        su7Var.e2(i3);
+        su7Var.C1(i3);
+        su7Var.A1(i3);
     }
 }

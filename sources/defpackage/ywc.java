@@ -1,37 +1,39 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-public final class ywc extends Drawable.ConstantState {
-    public int a;
-    public xwc b;
-    public ColorStateList c;
-    public PorterDuff.Mode d;
-    public boolean e;
-    public Bitmap f;
-    public ColorStateList g;
-    public PorterDuff.Mode h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public Paint l;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
+import android.view.View;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+public abstract class ywc {
+    public static final Method a;
+    public static final boolean b;
 
-    @Override
-    public int getChangingConfigurations() {
-        return this.a;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 27) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+        try {
+            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
+            a = declaredMethod;
+            if (!declaredMethod.isAccessible()) {
+                declaredMethod.setAccessible(true);
+            }
+        } catch (NoSuchMethodException unused) {
+            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
+        }
     }
 
-    @Override
-    public final Drawable newDrawable() {
-        return new axc(this);
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        return new axc(this);
+    public static boolean a(View view) {
+        WeakHashMap weakHashMap = cvc.a;
+        if (view.getLayoutDirection() == 1) {
+            return true;
+        }
+        return false;
     }
 }

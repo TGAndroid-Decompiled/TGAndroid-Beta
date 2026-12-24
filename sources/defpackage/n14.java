@@ -1,55 +1,149 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-public final class n14 implements Runnable {
-    public final int a;
-    public final int b;
-    public final q14 c;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.WeakHashMap;
+public final class n14 extends View {
+    public static final long g0 = System.currentTimeMillis();
+    public static final String[] h0 = new String[100];
+    public float E;
+    public long F;
+    public final RectF G;
+    public float H;
+    public float I;
+    public final mx9 J;
+    private final Path K;
+    public float L;
+    public final RectF M;
+    public final RectF N;
+    public final WeakHashMap O;
+    private final Path P;
+    public final int[] Q;
+    public LinearGradient R;
+    public final Paint S;
+    public final Paint.FontMetrics T;
+    public z99 U;
+    public float V;
+    public float W;
+    public final hm8 a;
+    public float a0;
+    public qa9 b;
+    public long b0;
+    public final Paint c;
+    public long c0;
+    public final Paint d;
+    public boolean d0;
+    public final TextPaint e;
+    public final int[] e0;
+    public final int[] f;
+    public final RectF f0;
+    public final int[] h;
+    public final HashMap n;
+    public final ArrayList r;
+    public final ArrayList s;
+    public final ArrayList w;
+    public float x;
+    public float y;
 
-    public n14(q14 q14Var, int i, int i2) {
-        this.c = q14Var;
-        this.a = i;
-        this.b = i2;
+    public n14(Activity activity, hm8 hm8Var) {
+        super(activity);
+        this.c = new Paint(1);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        this.f = new int[2];
+        this.h = new int[2];
+        this.n = new HashMap();
+        this.r = new ArrayList();
+        this.s = new ArrayList();
+        this.w = new ArrayList();
+        this.G = new RectF();
+        this.H = Float.NaN;
+        this.I = -1.0f;
+        this.J = new mx9();
+        this.K = new Path();
+        this.L = Float.NaN;
+        this.M = new RectF();
+        this.N = new RectF();
+        this.O = new WeakHashMap();
+        this.P = new Path();
+        this.Q = new int[2];
+        this.S = new Paint(1);
+        this.T = new Paint.FontMetrics();
+        this.V = Float.NaN;
+        this.a0 = 0.45f;
+        this.e0 = new int[2];
+        this.f0 = new RectF();
+        this.a = hm8Var;
+        textPaint.setTypeface(bm.o());
+        textPaint.setTextSize(bm.M(10.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        paint.setStyle(Paint.Style.STROKE);
+    }
+
+    public static float b(float[] fArr, long j) {
+        float min = Math.min(1.0f, ((float) (j - fArr[2])) / 180.0f);
+        float f = fArr[1];
+        float max = 1.0f - Math.max(0.0f, Math.min(1.0f, min));
+        return ((1.0f - ((max * max) * max)) * (fArr[0] - f)) + f;
+    }
+
+    public final boolean a(android.graphics.Canvas r38, android.view.ViewGroup r39, java.util.ArrayList r40, long r41) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n14.a(android.graphics.Canvas, android.view.ViewGroup, java.util.ArrayList, long):boolean");
     }
 
     @Override
-    public final void run() {
-        bf2 bf2Var;
-        zw1 zw1Var;
-        q14 q14Var = this.c;
-        xs1 xs1Var = q14Var.L;
-        if (q14Var.n) {
-            int i = 0;
-            while (true) {
-                if (i < xs1Var.getChildCount()) {
-                    View childAt = xs1Var.getChildAt(i);
-                    if (childAt instanceof bf2) {
-                        bf2Var = (bf2) childAt;
-                        String Y1 = bf2Var.getMessageObject().Y1();
-                        if (Y1 == null) {
-                            Y1 = bf2Var.getMessageObject().k.message;
-                        }
-                        if (bf2Var.getPhotoImage().D() && Y1 != null && bf2Var.getMessageObject().f1() == this.a) {
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n14.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = 0;
+        if (this.y >= 0.5f) {
+            if (this.G.contains(motionEvent.getX(), motionEvent.getY())) {
+                if (motionEvent.getActionMasked() == 1) {
+                    int i2 = 0;
+                    while (true) {
+                        ArrayList arrayList = this.r;
+                        if (i >= arrayList.size()) {
                             break;
                         }
+                        m14 m14Var = (m14) arrayList.get(i);
+                        if (!m14Var.d) {
+                            if (Math.abs(motionEvent.getX() - m14Var.b) < bm.M(34.0f) / 2.0f) {
+                                hb9 hb9Var = ((sa9) this.a.b).d;
+                                ArrayList arrayList2 = hb9Var.J;
+                                if (i2 >= 0 && i2 < arrayList2.size()) {
+                                    arrayList2.remove(i2);
+                                    hb9Var.c();
+                                    hb9Var.i0();
+                                }
+                                invalidate();
+                                return true;
+                            }
+                            i2++;
+                        }
+                        i++;
                     }
-                    i++;
-                } else {
-                    bf2Var = null;
-                    break;
                 }
-            }
-            if (bf2Var != null && (zw1Var = q14Var.a) != null) {
-                zw1Var.mb(bf2Var);
-                String Y12 = bf2Var.getMessageObject().Y1();
-                if (!f34.a(Y12) && !"🍑".equals(Y12) && !"⚰".equals(Y12) && !bf2Var.getMessageObject().a4() && !bf2Var.getMessageObject().K2()) {
-                    try {
-                        bf2Var.performHapticFeedback(3);
-                    } catch (Exception unused) {
-                    }
-                }
-                q14Var.n(bf2Var, this.b, false, true);
+                return true;
             }
         }
+        return false;
     }
 }

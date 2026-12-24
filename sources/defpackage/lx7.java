@@ -1,20 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class lx7 extends FrameLayout {
-    public final FrameLayout a;
+import android.app.Notification;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public final class lx7 extends tx7 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
 
-    public lx7(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        addView(frameLayout, zdf.e(-1, -2, 80));
-    }
-
-    public FrameLayout getContent() {
-        return this.a;
+    @Override
+    public final void b(w41 w41Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) w41Var.c;
+        if (i >= 34) {
+            ax7.d(builder, ax7.b(bx7.a(ax7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            ax7.d(builder, ax7.b(ax7.a(), this.e, this.f));
+        }
     }
 }

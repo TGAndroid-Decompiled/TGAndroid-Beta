@@ -1,28 +1,24 @@
 package defpackage;
-public final class pmf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final k5g e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public enum pmf implements z0e {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-    public pmf(qif qifVar) {
-        this.a = qifVar.a;
-        this.b = qifVar.b;
-        this.c = qifVar.c;
-        this.d = qifVar.d;
-        this.e = (k5g) qifVar.k;
-        this.f = qifVar.e;
-        this.g = qifVar.f;
-        this.h = qifVar.g;
-        this.i = qifVar.h;
-        this.j = qifVar.i;
-        this.k = qifVar.j;
+    pmf(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

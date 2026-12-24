@@ -1,23 +1,8 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class sf2 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    Path a0;
-
+import android.content.DialogInterface;
+public final class sf2 implements DialogInterface.OnClickListener {
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        canvas.save();
-        this.a0.rewind();
-        RectF rectF = cm.P;
-        rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
-        this.a0.addRoundRect(rectF, cm.M(6.0f), cm.M(6.0f), Path.Direction.CW);
-        canvas.clipPath(this.a0);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+    public final void onClick(DialogInterface dialogInterface, int i) {
     }
 }

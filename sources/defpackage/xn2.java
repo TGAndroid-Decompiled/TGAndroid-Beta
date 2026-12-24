@@ -1,43 +1,10 @@
 package defpackage;
 
-import android.graphics.Typeface;
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 public final class xn2 extends CharacterStyle {
-    public final String a;
-    public final String b;
-    public final float c;
-    public final boolean d;
-
-    public xn2(String str, String str2, boolean z) {
-        int length;
-        int i;
-        this.d = z;
-        this.a = str;
-        this.b = str2;
-        if (str2 == null) {
-            length = 0;
-        } else {
-            length = str2.length();
-        }
-        p29 p29Var = ao2.a;
-        if (length > 120) {
-            i = 5;
-        } else if (length > 50) {
-            i = 3;
-        } else {
-            i = 2;
-        }
-        this.c = i;
-    }
-
     @Override
     public final void updateDrawState(TextPaint textPaint) {
-        if (this.d) {
-            textPaint.setTextSize(cm.M(hwa.S0 - this.c));
-        }
-        textPaint.setColor(j6c.v0(null, j6c.Pc, false));
-        textPaint.setTypeface(Typeface.MONOSPACE);
-        textPaint.setUnderlineText(false);
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.65f));
     }
 }

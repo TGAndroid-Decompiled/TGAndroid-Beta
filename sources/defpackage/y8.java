@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class y8 implements ayb {
+public final class y8 implements hsb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class y8 implements ayb {
     public int p;
 
     @Override
-    public final ayb a(ie7 ie7Var) {
+    public final hsb a(u97 u97Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final ie7 b() {
+    public final u97 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class y8 implements ayb {
     }
 
     @Override
-    public final ayb setContentDescription(CharSequence charSequence) {
+    public final hsb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class y8 implements ayb {
     }
 
     @Override
-    public final ayb setTooltipText(CharSequence charSequence) {
+    public final hsb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

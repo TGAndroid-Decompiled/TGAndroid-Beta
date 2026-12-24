@@ -1,18 +1,32 @@
 package defpackage;
-public final class lz8 implements pb3 {
-    public final pb3 a;
+public enum lz8 {
+    d(2131231159, 2131232524, "MESSAGE"),
+    e(2131231160, 2131232525, "NOTIFICATION_MUTE"),
+    f(2131231166, 2131232530, "NOTIFICATION_UNMUTE"),
+    h(2131231159, 2131232524, "DISCUSS"),
+    n(2131231224, 2131231512, "GIFT"),
+    r(2131230863, 2131232377, "SHARE"),
+    s(2131231156, 2131232521, "CALL"),
+    w(2131231167, 2131232531, "VIDEO"),
+    x(2131231158, 2131232523, "JOIN"),
+    y(2131232705, 2131232347, "REPORT"),
+    E(2131231629, 2131231629, "LEAVE"),
+    F(2131231642, 2131231642, "VOICE_CHAT"),
+    G(2131231642, 2131231642, "STREAM"),
+    H(2131231165, 2131232529, "STORY"),
+    I(2131231164, 2131232528, "STOP"),
+    J(2131231161, 2131232526, "SET_PHOTO"),
+    EF16(2131231157, 2131232522, "EDIT_USERNAME"),
+    K(2131231157, 2131232522, "EDIT_INFO"),
+    L(2131231163, 2131232527, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public lz8(pb3 pb3Var) {
-        this.a = pb3Var;
-    }
-
-    @Override
-    public final Object a(l05 l05Var, w03 w03Var) {
-        return this.a.a(new kz8(l05Var, null, (byte) 0), w03Var);
-    }
-
-    @Override
-    public final du4 getData() {
-        return this.a.getData();
+    lz8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

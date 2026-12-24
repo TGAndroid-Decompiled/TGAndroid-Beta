@@ -1,17 +1,126 @@
 package defpackage;
-public final class h5e implements j58 {
-    public static final h5e a = new Object();
+
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public final class h5e extends jtd implements t5e, RandomAccess {
+    public final ArrayList b;
 
     static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
+        new h5e(10).a = false;
+    }
+
+    public h5e(int i) {
+        this(new ArrayList(i));
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final void add(int i, Object obj) {
+        c();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        if (collection instanceof t5e) {
+            collection = ((t5e) collection).d();
         }
-        throw new ClassCastException();
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override
+    public final void clear() {
+        c();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final List d() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    @Override
+    public final s3e g(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new h5e(arrayList2);
+        }
+        ze8.h();
+        return null;
+    }
+
+    @Override
+    public final java.lang.Object get(int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h5e.get(int):java.lang.Object");
+    }
+
+    @Override
+    public final t5e h() {
+        if (this.a) {
+            return new iie(this);
+        }
+        return this;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        c();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (remove instanceof jwd) {
+            jwd jwdVar = (jwd) remove;
+            Charset charset = k2e.a;
+            if (jwdVar.size() == 0) {
+                return "";
+            }
+            return new String(jwdVar.b, jwdVar.c(), jwdVar.size(), charset);
+        }
+        return new String((byte[]) remove, k2e.a);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        c();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (obj2 instanceof jwd) {
+            jwd jwdVar = (jwd) obj2;
+            Charset charset = k2e.a;
+            if (jwdVar.size() == 0) {
+                return "";
+            }
+            return new String(jwdVar.b, jwdVar.c(), jwdVar.size(), charset);
+        }
+        return new String((byte[]) obj2, k2e.a);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
+    }
+
+    public h5e(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

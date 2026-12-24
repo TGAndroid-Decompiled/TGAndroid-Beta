@@ -1,39 +1,30 @@
 package defpackage;
-public final class vic implements Runnable {
-    public final byte a;
-    public final fjc b;
 
-    public vic(fjc fjcVar, byte b) {
-        this.a = b;
-        this.b = fjcVar;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
+public final class vic extends yp {
+    public final djc c;
+
+    public vic(djc djcVar) {
+        this.c = djcVar;
     }
 
     @Override
-    public final void run() {
-        ug6 ug6Var;
-        byte b = this.a;
-        fjc fjcVar = this.b;
-        switch (b) {
-            case 0:
-                fjcVar.S = null;
-                fjcVar.j();
-                return;
-            default:
-                long j = fjcVar.b;
-                if (!fjcVar.d && fjcVar.y > 0.0f && (ug6Var = (ug6) fjcVar.r.getLayoutManager()) != null && ug6Var.M0() >= fjcVar.s.c.size() - 3) {
-                    if (fjcVar.i()) {
-                        fjcVar.j();
-                        return;
-                    }
-                    khc khcVar = ep7.s1(fjcVar.a).m4;
-                    long j2 = -j;
-                    if (!khcVar.e(j2)) {
-                        khcVar.o(j2);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final int i(int i) {
+        djc djcVar = this.c;
+        gi9 adapter = djcVar.n.getAdapter();
+        cjc cjcVar = djcVar.s;
+        if (adapter == cjcVar) {
+            if ((cjcVar.d.get(i) instanceof Integer) || i >= cjcVar.x) {
+                return cjcVar.w;
+            }
+            return 1;
         }
+        ugb ugbVar = djcVar.w;
+        SparseArray sparseArray = ugbVar.s;
+        if (i != ugbVar.E && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return 1;
+        }
+        return ugbVar.e.a();
     }
 }

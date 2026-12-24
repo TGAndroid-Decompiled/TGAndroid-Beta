@@ -1,7 +1,50 @@
 package defpackage;
+public final class lmf extends xxf {
+    private static final lmf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class lmf extends Binder implements t7f, IInterface {
-    public static final int a = 0;
+    static {
+        lmf lmfVar = new lmf();
+        zzb = lmfVar;
+        xxf.e(lmf.class, lmfVar);
+    }
+
+    public static imf l() {
+        return (imf) zzb.j();
+    }
+
+    public static void m(lmf lmfVar, String str) {
+        str.getClass();
+        lmfVar.zzd |= 1;
+        lmfVar.zze = str;
+    }
+
+    public static void n(lmf lmfVar, String str) {
+        str.getClass();
+        lmfVar.zzd |= 2;
+        lmfVar.zzf = str;
+    }
+
+    @Override
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new lmf();
+            }
+            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        return (byte) 1;
+    }
 }

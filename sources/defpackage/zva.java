@@ -1,8 +1,11 @@
 package defpackage;
-public final class zva {
-    public final String a;
 
-    public zva(String str) {
-        this.a = str;
-    }
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public interface zva {
+    float g(RecyclerView recyclerView);
+
+    RecyclerView h(View view);
+
+    void r(RecyclerView recyclerView);
 }

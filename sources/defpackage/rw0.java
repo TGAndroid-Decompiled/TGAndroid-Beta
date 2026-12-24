@@ -1,9 +1,44 @@
 package defpackage;
 
-import android.webkit.ValueCallback;
-public final class rw0 implements ValueCallback {
-    @Override
-    public final void onReceiveValue(Object obj) {
-        String str = (String) obj;
+import org.json.JSONObject;
+public final class rw0 {
+    public final String a;
+    public final String b;
+    public final int c;
+
+    public rw0(JSONObject jSONObject) {
+        this.c = -1;
+        this.a = jSONObject.getString("id");
+        String string = jSONObject.getString("type");
+        switch (string.hashCode()) {
+            case -1829997182:
+                if (string.equals("destructive")) {
+                    this.c = p0c.k7;
+                    break;
+                }
+                break;
+            case -1367724422:
+                if (string.equals("cancel")) {
+                    this.b = wi6.M0(2131752564, null);
+                    return;
+                }
+                break;
+            case 3548:
+                if (string.equals("ok")) {
+                    this.b = wi6.M0(2131747424, null);
+                    return;
+                }
+                break;
+            case 94756344:
+                if (string.equals("close")) {
+                    this.b = wi6.M0(2131751997, null);
+                    return;
+                }
+                break;
+            case 1544803905:
+                string.equals("default");
+                break;
+        }
+        this.b = jSONObject.getString("text");
     }
 }

@@ -1,152 +1,86 @@
 package defpackage;
 
-import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Arrays;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 public abstract class nue {
-    public static final void b(nue nueVar, byte[] bArr, int i) {
-        try {
-            ByteBuffer wrap = ByteBuffer.wrap(bArr, 0, i);
-            ?? obj = new Object();
-            obj.a = wrap;
-            wrap.order(ByteOrder.LITTLE_ENDIAN);
-            nueVar.a(obj);
-            ByteBuffer byteBuffer = (ByteBuffer) obj.a;
-            if (byteBuffer.remaining() == 0) {
-                return;
-            }
-            int remaining = byteBuffer.remaining();
-            throw new IllegalStateException("Did not write as much data as expected, " + remaining + " bytes remaining.");
-        } catch (IOException e) {
-            nhc.k("Serializing to a byte array threw an IOException (should never happen).", e);
+    public static String a;
+
+    public static String a(LaunchActivity launchActivity) {
+        String str;
+        PackageManager packageManager;
+        ApplicationInfo applicationInfo;
+        String str2 = a;
+        if (str2 != null) {
+            return str2;
         }
-    }
-
-    public abstract void a(hue hueVar);
-
-    public final int c() {
-        int i;
-        int[] iArr;
-        int i2;
-        int i3;
-        u2f u2fVar = (u2f) this;
-        String str = u2fVar.x;
-        String str2 = u2fVar.r;
-        String str3 = u2fVar.n;
-        String str4 = u2fVar.h;
-        byte[] bArr = u2fVar.e;
-        long j = u2fVar.a;
-        int i4 = 0;
-        if (j != 0) {
-            i = hue.k(j) + hue.l(1);
+        PackageManager packageManager2 = launchActivity.getPackageManager();
+        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("http://www.example.com"));
+        ResolveInfo resolveActivity = packageManager2.resolveActivity(intent, 0);
+        if (resolveActivity != null) {
+            str = resolveActivity.activityInfo.packageName;
         } else {
-            i = 0;
+            str = null;
         }
-        z2f[] z2fVarArr = u2fVar.d;
-        if (z2fVarArr != null && z2fVarArr.length > 0) {
-            int i5 = 0;
-            while (true) {
-                z2f[] z2fVarArr2 = u2fVar.d;
-                if (i5 >= z2fVarArr2.length) {
-                    break;
-                }
-                z2f z2fVar = z2fVarArr2[i5];
-                i5++;
+        List<ResolveInfo> queryIntentActivities = packageManager2.queryIntentActivities(intent, 0);
+        ArrayList arrayList = new ArrayList();
+        for (ResolveInfo resolveInfo : queryIntentActivities) {
+            Intent intent2 = new Intent();
+            intent2.setAction("android.support.customtabs.action.CustomTabsService");
+            intent2.setPackage(resolveInfo.activityInfo.packageName);
+            if (packageManager2.resolveService(intent2, 0) != null) {
+                arrayList.add(resolveInfo.activityInfo.packageName);
             }
         }
-        byte[] bArr2 = bae.b;
-        if (!Arrays.equals(bArr, bArr2)) {
-            i += hue.m(bArr.length) + bArr.length + hue.l(4);
-        }
-        if (!Arrays.equals(u2fVar.f, bArr2)) {
-            byte[] bArr3 = u2fVar.f;
-            i += hue.m(bArr3.length) + bArr3.length + hue.l(6);
-        }
-        if (str4 != null && !str4.equals("")) {
-            i += hue.f(8, str4);
-        }
-        int i6 = u2fVar.c;
-        if (i6 != 0) {
-            int l = hue.l(11);
-            if (i6 >= 0) {
-                i3 = hue.m(i6);
-            } else {
-                i3 = 10;
-            }
-            i += i3 + l;
-        }
-        if (str3 != null && !str3.equals("")) {
-            i += hue.f(13, str3);
-        }
-        if (str2 != null && !str2.equals("")) {
-            i += hue.f(14, str2);
-        }
-        long j2 = u2fVar.s;
-        if (j2 != 180000) {
-            i += hue.k((j2 << 1) ^ (j2 >> 63)) + hue.l(15);
-        }
-        long j3 = u2fVar.b;
-        if (j3 != 0) {
-            i += hue.k(j3) + hue.l(17);
-        }
-        if (!Arrays.equals(u2fVar.w, bArr2)) {
-            byte[] bArr4 = u2fVar.w;
-            i += hue.m(bArr4.length) + bArr4.length + hue.l(18);
-        }
-        int[] iArr2 = u2fVar.y;
-        if (iArr2 != null && iArr2.length > 0) {
-            int i7 = 0;
-            while (true) {
-                iArr = u2fVar.y;
-                if (i4 >= iArr.length) {
-                    break;
+        if (arrayList.isEmpty()) {
+            a = null;
+        } else if (arrayList.size() == 1) {
+            a = (String) arrayList.get(0);
+        } else {
+            if (!TextUtils.isEmpty(str)) {
+                try {
+                    List<ResolveInfo> queryIntentActivities2 = launchActivity.getPackageManager().queryIntentActivities(intent, 64);
+                    if (queryIntentActivities2 != null && queryIntentActivities2.size() != 0) {
+                        for (ResolveInfo resolveInfo2 : queryIntentActivities2) {
+                            IntentFilter intentFilter = resolveInfo2.filter;
+                            if (intentFilter != null && intentFilter.countDataAuthorities() != 0 && intentFilter.countDataPaths() != 0 && resolveInfo2.activityInfo != null) {
+                                break;
+                            }
+                        }
+                    }
+                } catch (RuntimeException unused) {
+                    Log.e("CustomTabsHelper", "Runtime exception while getting specialized handlers");
                 }
-                int i8 = iArr[i4];
-                if (i8 >= 0) {
-                    i2 = hue.m(i8);
-                } else {
-                    i2 = 10;
+                if (arrayList.contains(str)) {
+                    a = str;
                 }
-                i7 += i2;
-                i4++;
             }
-            i = i + i7 + (iArr.length << 1);
+            if (arrayList.contains("com.android.chrome")) {
+                a = "com.android.chrome";
+            } else if (arrayList.contains("com.chrome.beta")) {
+                a = "com.chrome.beta";
+            } else if (arrayList.contains("com.chrome.dev")) {
+                a = "com.chrome.dev";
+            } else if (arrayList.contains("com.google.android.apps.chrome")) {
+                a = "com.google.android.apps.chrome";
+            }
         }
-        if (str != null && !str.equals("")) {
-            i += hue.f(24, str);
-        }
-        if (u2fVar.H) {
-            return hue.l(25) + 1 + i;
-        }
-        return i;
-    }
-
-    public final nue d() {
-        nue nueVar = (nue) super.clone();
-        Object obj = lve.a;
-        return nueVar;
-    }
-
-    public final String toString() {
-        String valueOf;
-        StringBuffer stringBuffer = new StringBuffer();
         try {
-            itf.a(null, this, new StringBuffer(), stringBuffer);
-            return stringBuffer.toString();
-        } catch (IllegalAccessException e) {
-            valueOf = String.valueOf(e.getMessage());
-            if (valueOf.length() == 0) {
-                return new String("Error printing proto: ");
+            if ("com.sec.android.app.sbrowser".equalsIgnoreCase(a) && (applicationInfo = (packageManager = a.b.getPackageManager()).getApplicationInfo("com.android.chrome", 0)) != null && applicationInfo.enabled) {
+                packageManager.getPackageInfo("com.android.chrome", 1);
+                a = "com.android.chrome";
             }
-            return "Error printing proto: ".concat(valueOf);
-        } catch (InvocationTargetException e2) {
-            valueOf = String.valueOf(e2.getMessage());
-            if (valueOf.length() == 0) {
-                return new String("Error printing proto: ");
-            }
-            return "Error printing proto: ".concat(valueOf);
+        } catch (Throwable unused2) {
         }
+        return a;
     }
 }

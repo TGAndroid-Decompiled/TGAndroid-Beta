@@ -1,26 +1,38 @@
 package defpackage;
-public final class lx0 implements Runnable {
+public final class lx0 extends d6 {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final by0 b;
 
-    public lx0(zw1 zw1Var, y56 y56Var, String str) {
-        this.a = (byte) 29;
-        this.b = zw1Var;
-        this.d = y56Var;
-        this.c = str;
+    public lx0(by0 by0Var, byte b) {
+        this.a = b;
+        this.b = by0Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lx0.run():void");
-    }
-
-    public lx0(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public final void b(int i) {
+        byte b = this.a;
+        by0 by0Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == -1) {
+                    if (!by0Var.E.A()) {
+                        by0Var.v();
+                        return;
+                    }
+                    return;
+                } else if (i == 2131296494) {
+                    by0Var.z0 = true;
+                    by0Var.m(true);
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                if (i == -1) {
+                    by0Var.v();
+                    return;
+                }
+                return;
+        }
     }
 }

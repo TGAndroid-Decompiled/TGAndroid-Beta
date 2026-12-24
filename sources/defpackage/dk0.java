@@ -1,57 +1,15 @@
 package defpackage;
+public final class dk0 implements p08 {
+    public final byte a;
+    public final kk0 b;
 
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public abstract class dk0 {
-    public static void a(HashMap hashMap) {
-        if (!hashMap.isEmpty()) {
-            return;
-        }
-        try {
-            InputStream open = a.b.getAssets().open("currencies.json");
-            String str = ovc.a;
-            JSONObject jSONObject = new JSONObject(new String(m71.b(open), tm1.a));
-            Iterator<String> keys = jSONObject.keys();
-            while (keys.hasNext()) {
-                String next = keys.next();
-                hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
-            }
-            open.close();
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
+    public dk0(kk0 kk0Var, byte b) {
+        this.a = b;
+        this.b = kk0Var;
     }
 
-    public static TLRPC.InputStorePaymentPurpose b(String str) {
-        pj4.b("BillingUtilities.getPurpose " + str);
-        SerializedData serializedData = new SerializedData(Utilities.v(str));
-        ck0 a = ck0.a(serializedData.readInt32(true), serializedData);
-        serializedData.cleanup();
-        if (a.c != null) {
-            pj4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
-            return a.c;
-        }
-        SerializedData serializedData2 = new SerializedData(8);
-        serializedData2.writeInt64(a.b);
-        String f = Utilities.f(serializedData2.toByteArray());
-        serializedData2.cleanup();
-        pj4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
-        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
-        if (string != null) {
-            pj4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
-            SerializedData serializedData3 = new SerializedData(Utilities.v(string));
-            ck0 a2 = ck0.a(serializedData3.readInt32(true), serializedData3);
-            serializedData3.cleanup();
-            return a2.c;
-        }
-        pj4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
-        cq4.i(ny6.m("no purpose under ", f, " found :("));
-        return null;
+    @Override
+    public final void P0(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dk0.P0(java.lang.Object):void");
     }
 }

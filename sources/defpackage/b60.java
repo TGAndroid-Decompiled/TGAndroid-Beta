@@ -1,19 +1,8 @@
 package defpackage;
 
-import android.os.Handler;
-import java.util.concurrent.Executor;
-public final class b60 implements Executor {
-    public final byte a;
-    public final Handler b;
-
-    public b60(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+public abstract class b60 {
+    public static BiometricPrompt$AuthenticationCallback a(d60 d60Var) {
+        return new a60(d60Var);
     }
 }

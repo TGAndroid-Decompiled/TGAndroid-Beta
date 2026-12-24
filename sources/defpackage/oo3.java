@@ -1,28 +1,31 @@
 package defpackage;
+public final class oo3 implements Runnable {
+    public final byte a;
+    public final so3 b;
+    public final int c;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class oo3 extends ky4 {
-    public final byte O;
-
-    public oo3(Context context, f6c f6cVar, byte b) {
-        super(context, f6cVar);
-        this.O = b;
+    public oo3(so3 so3Var, int i, byte b) {
+        this.a = b;
+        this.b = so3Var;
+        this.c = i;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.O) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                so3 so3Var = this.b;
+                so3Var.postOnAnimation(new oo3(so3Var, this.c, (byte) 1));
+                return;
             default:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
+                so3 so3Var2 = this.b;
+                int i = this.c;
+                if (so3Var2.e && !so3Var2.r && i == so3Var2.F) {
+                    so3Var2.y = true;
+                    so3Var2.requestRender();
+                    return;
                 }
-                return super.dispatchTouchEvent(motionEvent);
+                return;
         }
     }
 }

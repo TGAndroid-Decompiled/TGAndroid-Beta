@@ -1,19 +1,35 @@
 package defpackage;
+
+import android.net.Uri;
+import j$.util.Objects;
 public final class ej6 {
-    public static d36 a(long j, Object obj) {
-        int i;
-        d36 d36Var = (d36) ftc.h(j, obj);
-        if (!((t3) d36Var).a) {
-            int size = d36Var.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
-            }
-            pc9 j2 = ((pc9) d36Var).j(i);
-            ftc.o(j, obj, j2);
-            return j2;
+    public final Uri a;
+    public final String b;
+
+    public ej6(Uri uri) {
+        this(uri, uri.toString());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return d36Var;
+        if (!(obj instanceof ej6)) {
+            return false;
+        }
+        ej6 ej6Var = (ej6) obj;
+        if (Objects.equals(this.a, ej6Var.a) && Objects.equals(this.b, ej6Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
+    }
+
+    public ej6(Uri uri, String str) {
+        this.a = uri;
+        this.b = str;
     }
 }

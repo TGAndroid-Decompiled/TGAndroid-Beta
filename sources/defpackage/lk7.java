@@ -1,16 +1,6 @@
 package defpackage;
 
-import java.util.function.IntFunction;
-public final class lk7 implements IntFunction {
-    public final byte a;
-
-    @Override
-    public final Object apply(int i) {
-        switch (this.a) {
-            case 0:
-                return new int[i];
-            default:
-                return String.valueOf(i);
-        }
-    }
+import org.telegram.tgnet.TLRPC;
+public final class lk7 {
+    public TLRPC.TL_channels_sendAsPeers a;
 }

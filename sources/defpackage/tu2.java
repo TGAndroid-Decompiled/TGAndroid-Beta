@@ -1,7 +1,6 @@
 package defpackage;
-
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-public abstract class tu2 {
-    public static final PorterDuffXfermode a = new PorterDuffXfermode(PorterDuff.Mode.SRC);
+public final class tu2 extends lp6 {
+    public final String toString() {
+        return this.a + "=" + f();
+    }
 }

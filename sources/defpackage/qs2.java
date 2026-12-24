@@ -1,44 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class qs2 implements mr7, jr7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final r18 d;
-    public final Object e;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class qs2 implements o4a {
+    public final byte a;
+    public final Object b;
 
-    public qs2(ee eeVar, e eVar, int i, long j, boolean z) {
-        this.d = eeVar;
-        this.e = eVar;
-        this.a = i;
-        this.b = j;
-        this.c = z;
+    public qs2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void m(boolean z) {
-        long j = this.b;
-        boolean z2 = this.c;
-        ((bp3) this.d).h4(this.a, j, (TLRPC.Chat) this.e, z2, z);
-    }
-
-    @Override
-    public final void run(long j) {
-        e eVar = (e) this.e;
-        ((ee) this.d).dismiss();
-        if (j == 0) {
-            return;
+    public final Bundle c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bundle bundle = new Bundle();
+                ss2 ss2Var = ((ys2) obj).x;
+                ss2Var.getClass();
+                HashMap hashMap = ss2Var.b;
+                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(ss2Var.d));
+                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) ss2Var.g.clone());
+                return bundle;
+            case 1:
+                ht4 ht4Var = (ht4) obj;
+                do {
+                } while (ht4.v(ht4Var.u()));
+                ht4Var.L.e(ca6.ON_STOP);
+                return new Bundle();
+            case 2:
+                return ((hu4) obj).Y();
+            default:
+                return i4a.a((i4a) obj);
         }
-        ep7.s1(this.a).Z2(-j, this.b, false, this.c, new zz(eVar, j, (byte) 1));
-    }
-
-    public qs2(bp3 bp3Var, int i, TLRPC.Chat chat, long j, boolean z) {
-        this.d = bp3Var;
-        this.a = i;
-        this.e = chat;
-        this.b = j;
-        this.c = z;
     }
 }

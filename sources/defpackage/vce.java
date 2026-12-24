@@ -1,17 +1,24 @@
 package defpackage;
-public final class vce implements j58 {
-    public static final vce a = new Object();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vce extends c4 {
+    public static final Parcelable.Creator<vce> CREATOR = new u8e((byte) 12);
+    public final int a;
+    public final boolean b;
+
+    public vce(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

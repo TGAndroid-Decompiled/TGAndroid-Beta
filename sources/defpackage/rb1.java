@@ -1,25 +1,20 @@
 package defpackage;
-public final class rb1 implements Runnable {
-    public final byte a;
-    public final tb1 b;
+public final class rb1 extends wb1 {
+    public final sb1 i0;
 
-    public rb1(tb1 tb1Var, byte b) {
-        this.a = b;
-        this.b = tb1Var;
+    public rb1(sb1 sb1Var, int i) {
+        super(i);
+        this.i0 = sb1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        tb1 tb1Var = this.b;
-        switch (b) {
-            case 0:
-                tb1Var.x = false;
-                tb1Var.c();
-                return;
-            default:
-                tb1Var.a.setVisibility(4);
-                return;
-        }
+    public final void finishFragment() {
+        setFinishing(true);
+        this.i0.dismiss();
+    }
+
+    @Override
+    public final void removeSelfFromStack() {
+        this.i0.dismiss();
     }
 }

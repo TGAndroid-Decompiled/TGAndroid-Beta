@@ -1,17 +1,16 @@
 package defpackage;
-public final class fbf implements j58 {
-    public static final fbf a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
+import java.util.Arrays;
+public final class fbf extends y5f {
+    public final byte[] c;
+
+    public fbf(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final byte[] T() {
+        return this.c;
     }
 }

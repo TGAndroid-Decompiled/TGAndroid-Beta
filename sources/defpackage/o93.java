@@ -1,29 +1,37 @@
 package defpackage;
 
-import android.os.StrictMode;
-import java.util.Locale;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicLong;
-public final class o93 implements ThreadFactory {
-    public static final ThreadFactory e = Executors.defaultThreadFactory();
-    public final AtomicLong a = new AtomicLong();
-    public final String b;
-    public final byte c;
-    public final StrictMode.ThreadPolicy d;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+public final class o93 extends lsb implements ow4 {
+    public Iterator a;
+    public sua b;
+    public Object c;
+    public byte d;
+    public Object e;
+    public final List f;
+    public final ArrayList h;
 
-    public o93(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
-        this.b = str;
-        this.c = i;
-        this.d = threadPolicy;
+    public o93(List list, ArrayList arrayList, nz2 nz2Var) {
+        super(2, nz2Var);
+        this.f = list;
+        this.h = arrayList;
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        Thread newThread = e.newThread(new xy2(this, runnable, (byte) 23));
-        Locale locale = Locale.ROOT;
-        long andIncrement = this.a.getAndIncrement();
-        newThread.setName(this.b + " Thread #" + andIncrement);
-        return newThread;
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        o93 o93Var = new o93(this.f, this.h, nz2Var);
+        o93Var.e = obj;
+        return o93Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((o93) create(obj, (nz2) obj2)).invokeSuspend(emc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o93.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

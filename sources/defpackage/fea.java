@@ -1,34 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class fea implements Runnable {
-    public final byte a;
-    public final lea b;
-    public final TLRPC.EncryptedChat c;
+import android.content.Context;
+import android.view.View;
+public final class fea extends bi9 implements eib {
+    public final wea f3;
+    public final wea g3;
 
-    public fea(lea leaVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = leaVar;
-        this.c = encryptedChat;
+    public fea(wea weaVar, Context context, n83 n83Var) {
+        super(context, n83Var);
+        this.g3 = weaVar;
+        this.f3 = weaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        lea leaVar = this.b;
-        switch (b) {
-            case 0:
-                leaVar.getNotificationCenter().k(38, encryptedChat);
-                leaVar.w(encryptedChat, null);
-                return;
-            case 1:
-                leaVar.getNotificationCenter().k(38, encryptedChat);
-                leaVar.w(encryptedChat, null);
-                return;
-            default:
-                leaVar.getNotificationCenter().k(38, encryptedChat);
-                return;
-        }
+    public final void b(int[] iArr) {
+        iArr[0] = bm.M(this.f3.e);
+        iArr[1] = getMeasuredHeight();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        this.g3.n = View.MeasureSpec.getSize(i2);
+        super.onMeasure(i, i2);
     }
 }

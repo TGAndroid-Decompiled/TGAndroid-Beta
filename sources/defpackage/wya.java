@@ -1,229 +1,349 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.LongSparseArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TableRow;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.g0;
-import org.telegram.ui.Components.i0;
-import org.telegram.ui.LaunchActivity;
-public final class wya implements View.OnClickListener {
+import android.view.ViewConfiguration;
+import org.telegram.messenger.Utilities;
+public class wya extends View {
+    public final io E;
+    private final Path F;
+    private final Path G;
+    private final Path H;
+    private final Path I;
+    private final Path J;
+    public final gn K;
+    public final gn L;
+    public float M;
+    public long N;
+    public float O;
+    public int P;
+    public int Q;
+    public final TextPaint R;
+    public int S;
     public final byte a;
-    public final Object b;
+    public float b;
+    public float c;
+    public float d;
+    public boolean e;
+    public final gn f;
+    public cqc h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final Paint x;
+    public final io y;
 
-    public wya(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public wya(Context context, int i) {
+        super(context);
+        this.b = 0.0f;
+        this.c = 1.0f;
+        a73 a73Var = a73.h;
+        this.f = new gn(this, 0L, 320L, a73Var);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        Paint paint2 = new Paint(1);
+        this.r = paint2;
+        Paint paint3 = new Paint(1);
+        this.s = paint3;
+        Paint paint4 = new Paint(1);
+        this.w = paint4;
+        Paint paint5 = new Paint(1);
+        this.x = paint5;
+        io ioVar = new io(false, true, true);
+        this.y = ioVar;
+        this.F = new Path();
+        this.G = new Path();
+        this.H = new Path();
+        this.I = new Path();
+        this.J = new Path();
+        this.K = new gn(this, 0L, 350L, a73Var);
+        this.L = new gn(this, 0L, 350L, a73Var);
+        this.R = new TextPaint(1);
+        this.a = i;
+        ioVar.x(bm.o());
+        ioVar.n(0.3f, 40L, a73Var);
+        ioVar.setCallback(this);
+        ioVar.u(-1);
+        Point point = bm.q;
+        ioVar.N = point.x;
+        if (i == 0) {
+            ioVar.w(bm.M(15.0f));
+            this.E = null;
+            paint2.setColor(-1);
+            paint3.setColor(-1);
+            paint4.setColor(-1);
+            paint5.setColor(-1);
+            paint5.setStyle(Paint.Style.STROKE);
+            paint5.setStrokeCap(Paint.Cap.ROUND);
+        } else {
+            ioVar.w(bm.M(14.0f));
+            ioVar.b = 5;
+            io ioVar2 = new io(false, true, true);
+            this.E = ioVar2;
+            ioVar2.N = point.x;
+            ioVar2.w(bm.M(14.0f));
+            ioVar2.x(bm.o());
+            ioVar2.n(0.3f, 40L, a73Var);
+            ioVar2.setCallback(this);
+            ioVar2.u(-1);
+            if (i == 1) {
+                ioVar2.t(wi6.M0(2131750642, null), true, true);
+            } else if (i == 2) {
+                ioVar2.t(wi6.M0(2131750643, null), true, true);
+            } else if (i == 3) {
+                ioVar2.t(wi6.M0(2131742328, null), true, true);
+            }
+        }
+        ioVar.t("", true, true);
+        paint.setColor(-1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.XOR));
+    }
+
+    public final void a(float f) {
+        this.e = true;
+        float f2 = this.b;
+        this.d = (f - f2) / (this.c - f2);
+        d(f);
+    }
+
+    public final void b() {
+        this.b = 0.0f;
+        this.c = 0.9f;
+    }
+
+    public final void c(float f) {
+        float f2 = this.b;
+        float f3 = (f - f2) / (this.c - f2);
+        this.d = f3;
+        this.f.f(true, f3);
+        d(f);
+    }
+
+    public final void d(float f) {
+        long j;
+        String str = Math.round(100.0f * f) + "%";
+        io ioVar = this.y;
+        if (!TextUtils.equals(ioVar.i, str)) {
+            ioVar.a();
+            if (this.e) {
+                j = 320;
+            } else {
+                j = 40;
+            }
+            ioVar.n(0.3f, j, a73.h);
+            ioVar.t(str, true, true);
+        }
+        if (this.a == 1) {
+            this.n.setColor(no4.f(f));
+        }
+        invalidate();
     }
 
     @Override
-    public final void onClick(View view) {
-        e Q;
-        boc bocVar;
-        long a;
-        TLRPC.Chat chat;
-        int i;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                e eVar = ((xya) obj).f.i1;
-                if (eVar != null && eVar.getParentLayout() != null) {
-                    ((ActionBarLayout) eVar.getParentLayout()).o();
-                    return;
-                }
-                return;
-            case 1:
-                ((cla) obj).run();
-                return;
-            case 2:
-                q0b q0bVar = (q0b) obj;
-                if (q0bVar.d != null) {
-                    int intValue = ((Integer) view.getTag()).intValue();
-                    o0b o0bVar = q0bVar.d;
-                    int i2 = q0bVar.c[intValue];
-                    ug7 ug7Var = q0bVar.b[intValue];
-                    po4 po4Var = ((no4) ((ha5) o0bVar).a).d;
-                    SpannableStringBuilder[] spannableStringBuilderArr = po4.w0;
-                    po4Var.e(i2, q0bVar, ug7Var, intValue);
-                    return;
-                }
-                return;
-            case 3:
-                c3b c3bVar = (c3b) obj;
-                if (!c3bVar.y.f && c3bVar.H.f) {
-                    if (c3bVar.x.f) {
-                        z2b z2bVar = c3bVar.a;
-                        int i3 = c3bVar.b;
-                        d6 d6Var = z2bVar.n0;
-                        if (d6Var != null) {
-                            d6Var.b(i3);
-                            return;
-                        }
-                        return;
-                    } else if (c3bVar.c == b3b.b) {
-                        cm.D3(4.0f, c3bVar, null);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 4:
-                ((t8b) obj).dismiss();
-                return;
-            case 5:
-                ((TableRow) obj).performClick();
-                return;
-            case 6:
-                ((bab) obj).run();
-                return;
-            case 7:
-                ((bab) obj).run();
-                return;
-            case 8:
-                ubb ubbVar = (ubb) obj;
-                new vgb(ubbVar.b, ubbVar.g).show();
-                return;
-            case 9:
-                ((ncb) obj).dismiss();
-                return;
-            case 10:
-                ((hfb) obj).run();
-                return;
-            case 11:
-                if (((tgb) ((at0) obj).d).e > 0 && (Q = LaunchActivity.Q()) != 0) {
-                    ?? obj2 = new Object();
-                    obj2.a = true;
-                    Q.showAsSheet(new fhb(), obj2);
-                    return;
-                }
-                return;
-            case 12:
-                ((xjb) obj).dismiss();
-                e Q2 = LaunchActivity.Q();
-                if (Q2 != null) {
-                    Q2.showDialog(new m09(Q2, 14, false));
-                    return;
-                }
-                return;
-            case 13:
-                ((rkb) obj).b.getImageReceiver().v0(false);
-                return;
-            case 14:
-                cm.g3((w0a) obj, 100L);
-                return;
-            case 15:
-                ilb ilbVar = (ilb) obj;
-                TextView textView = ilbVar.I;
-                TextView textView2 = ilbVar.H;
-                d09 d09Var = ilbVar.J;
-                if (d09Var.getVisibility() == 0 && d09Var.y.isEnabled()) {
-                    d09Var.performClick();
-                    return;
-                } else if (textView2.getVisibility() == 0 && textView2.isEnabled()) {
-                    textView2.performClick();
-                    return;
-                } else if (textView.getVisibility() == 0 && textView.isEnabled()) {
-                    textView.performClick();
-                    return;
-                } else {
-                    return;
-                }
-            case 16:
-                smb smbVar = (smb) obj;
-                LongSparseArray longSparseArray = smbVar.n;
-                sf4 sf4Var = (sf4) view.getParent();
-                TLRPC.StickerSetCovered stickerSet = sf4Var.getStickerSet();
-                if (stickerSet != null && smbVar.h.indexOfKey(stickerSet.set.id) < 0 && longSparseArray.indexOfKey(stickerSet.set.id) < 0) {
-                    if (sf4Var.r) {
-                        longSparseArray.put(stickerSet.set.id, stickerSet);
-                        smbVar.e.a.h(sf4Var.getStickerSet());
-                        return;
-                    }
-                    smbVar.F(stickerSet, sf4Var);
-                    return;
-                }
-                return;
-            case 17:
-                ((iqb) obj).onBackPressed();
-                return;
-            case 18:
-                rqb rqbVar = (rqb) obj;
-                rqbVar.onClick(rqbVar.b);
-                return;
-            case 19:
-                frb frbVar = (frb) ((he8) obj).h;
-                if (frbVar != null) {
-                    frbVar.run();
-                    return;
-                }
-                return;
-            case 20:
-                ttb ttbVar = (ttb) obj;
-                ttbVar.b.x1.animate().alpha(0.0f).setDuration(150L).setListener(new dub(ttbVar, (byte) 0)).start();
-                return;
-            case 21:
-                ((b0c) obj).dismiss();
-                return;
-            case 22:
-                g0 g0Var = ((i0) obj).b;
-                g0Var.setText("");
-                cm.H3(g0Var);
-                return;
-            case 23:
-                ((ecc) obj).b(true);
-                return;
-            case 24:
-                ((ecc) ((ap0) obj).c).b(true);
-                return;
-            case 25:
-                ufc ufcVar = (ufc) obj;
-                ArrayList arrayList = ufcVar.f;
-                HashSet hashSet = ufcVar.x;
-                if (!hashSet.isEmpty()) {
-                    TLRPC.User X1 = ufcVar.getMessagesController().X1(Long.valueOf(ufcVar.getUserConfig().e()));
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                        if (hashSet.contains(Long.valueOf(((TLRPC.Chat) arrayList.get(i4)).id))) {
-                            arrayList2.add((TLRPC.Chat) arrayList.get(i4));
-                        }
-                    }
-                    for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                        TLRPC.Chat chat2 = (TLRPC.Chat) arrayList2.get(i5);
-                        ufcVar.getMessagesController().b4(chat2, false);
-                        ufcVar.getMessagesController().d0(chat2.id, X1);
-                    }
-                    ufcVar.finishFragment();
-                    return;
-                }
-                return;
-            case 26:
-                ((jgc) obj).b.getImageReceiver().v0(false);
-                return;
-            case 27:
-                ((rmc) obj).dismiss();
-                return;
-            case 28:
-                zw1 zw1Var = ((au1) obj).H;
-                if (!zw1Var.getUserConfig().p() && ((chat = zw1Var.e) == null || !chat.autotranslation)) {
-                    i = ((e) zw1Var).currentAccount;
-                    ep7.s1(i).c4.edit().putInt("dialog_show_translate_count" + zw1Var.a(), 14).commit();
-                    zw1Var.showDialog(new m09((e) zw1Var, 13, false));
-                } else {
-                    zw1Var.getMessagesController().o4.L(zw1Var.a(), !bocVar.B(a));
-                }
-                zw1Var.Hd(true);
-                return;
-            default:
-                ((wsc) obj).dismiss();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        boolean z;
+        super.dispatchDraw(canvas);
+        canvas.save();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, this.P, this.Q);
+        this.F.rewind();
+        Path path = this.F;
+        float f3 = this.O;
+        path.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.F);
+        boolean z2 = false;
+        if (this.e) {
+            f = this.f.f(false, this.d);
+        } else {
+            f = this.d;
         }
+        float f4 = f;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.P, this.Q, 255, 31);
+        byte b = this.a;
+        io ioVar = this.y;
+        if (b == 0) {
+            ioVar.setBounds(bm.M(42.0f), -bm.M(1.0f), this.P, this.Q - bm.M(1.0f));
+            ioVar.draw(canvas);
+            canvas.drawPath(this.G, this.r);
+            canvas.drawPath(this.H, this.s);
+            float f5 = this.c;
+            float f6 = this.b;
+            float f7 = f5 - f6;
+            if (f7 != 0.0f) {
+                f2 = (f7 * this.d) + f6;
+            } else {
+                f2 = 0.0f;
+            }
+            double d = f2;
+            if (d > 0.25d) {
+                z = true;
+            } else {
+                z = false;
+            }
+            float e = this.K.e(z);
+            canvas.save();
+            canvas.translate((1.0f - e) * (-bm.O(0.33f)), 0.0f);
+            Paint paint = this.w;
+            paint.setAlpha((int) (e * 255.0f));
+            canvas.drawPath(this.I, paint);
+            canvas.restore();
+            if (d > 0.5d) {
+                z2 = true;
+            }
+            float e2 = this.L.e(z2);
+            canvas.save();
+            canvas.translate((1.0f - e2) * (-bm.O(0.66f)), 0.0f);
+            Paint paint2 = this.x;
+            paint2.setAlpha((int) (e2 * 255.0f));
+            canvas.drawPath(this.J, paint2);
+            canvas.restore();
+        } else {
+            int c = (this.P - ((int) ioVar.c())) - bm.M(6.0f);
+            int M = this.Q - bm.M(1.0f);
+            io ioVar2 = this.E;
+            ioVar2.setBounds(bm.M(12.33f), -bm.M(1.0f), c, M);
+            ioVar2.draw(canvas);
+            ioVar.setBounds(this.P - bm.M(111.0f), -bm.M(1.0f), this.P - bm.M(11.0f), this.Q - bm.M(1.0f));
+            ioVar.draw(canvas);
+        }
+        canvas.save();
+        canvas.drawRect(0.0f, 0.0f, this.P * f4, this.Q, this.n);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float f;
+        float i;
+        boolean z = false;
+        if (this.P <= 0) {
+            return false;
+        }
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.N = System.currentTimeMillis();
+            this.e = false;
+        } else if (motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float f2 = this.c;
+            float f3 = this.b;
+            float f4 = 0.0f;
+            if (f2 - f3 != 0.0f) {
+                f = ho4.z(f2, f3, this.d, f3);
+            } else {
+                f = 0.0f;
+            }
+            if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.N < ViewConfiguration.getTapTimeout()) {
+                this.f.f(true, this.d);
+                i = x / this.P;
+                this.d = i;
+                this.e = true;
+            } else {
+                i = Utilities.i(((x - this.M) / this.P) + this.d, 1.0f, 0.0f);
+                this.d = i;
+                this.e = false;
+                z = true;
+            }
+            float f5 = this.c;
+            float f6 = this.b;
+            if (f5 - f6 != 0.0f) {
+                f4 = ho4.z(f5, f6, i, f6);
+            }
+            if (z) {
+                if ((f4 <= f6 && f > f4) || (f4 >= f5 && f < f4)) {
+                    try {
+                        performHapticFeedback(3, 1);
+                    } catch (Exception unused) {
+                    }
+                } else if (Math.floor(f * 5.0f) != Math.floor(5.0f * f4)) {
+                    bm.b4(this);
+                }
+            }
+            d(f4);
+            cqc cqcVar = this.h;
+            if (cqcVar != null) {
+                cqcVar.a(Float.valueOf(f4));
+            }
+        }
+        this.M = x;
+        return true;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        this.O = bm.M(12.0f);
+        TextPaint textPaint = this.R;
+        textPaint.setTextSize(bm.M(16.0f));
+        this.y.w(bm.M(15.0f));
+        int i3 = this.S;
+        byte b = this.a;
+        if (i3 > 0) {
+            this.P = i3;
+            M = bm.M(48.0f);
+            this.Q = M;
+        } else if (b == 0) {
+            this.P = (int) Math.min(textPaint.measureText(wi6.M0(2131744201, null)) + bm.M(88.0f), View.MeasureSpec.getSize(i));
+            M = bm.M(48.0f);
+            this.Q = M;
+        } else {
+            this.P = bm.M(190.0f);
+            M = bm.M(44.0f);
+            this.Q = M;
+        }
+        setMeasuredDimension(this.P, M);
+        if (b == 0) {
+            float M2 = bm.M(25.0f);
+            float f = this.Q / 2.0f;
+            this.r.setPathEffect(new CornerPathEffect(bm.O(1.33f)));
+            this.G.rewind();
+            this.G.moveTo(M2 - bm.O(8.66f), f - bm.O(2.9f));
+            this.G.lineTo(M2 - bm.O(3.0f), f - bm.O(2.9f));
+            this.G.lineTo(M2 - bm.O(3.0f), bm.O(2.9f) + f);
+            this.G.lineTo(M2 - bm.O(8.66f), bm.O(2.9f) + f);
+            this.G.close();
+            this.s.setPathEffect(new CornerPathEffect(bm.O(2.66f)));
+            this.H.rewind();
+            this.H.moveTo(M2 - bm.O(7.5f), f);
+            this.H.lineTo(M2, f - bm.O(7.33f));
+            this.H.lineTo(M2, bm.O(7.33f) + f);
+            this.H.close();
+            this.I.rewind();
+            RectF rectF = bm.P;
+            rectF.set((M2 - bm.O(0.33f)) - bm.M(4.33f), f - bm.M(4.33f), (M2 - bm.O(0.33f)) + bm.M(4.33f), bm.M(4.33f) + f);
+            this.I.arcTo(rectF, -60.0f, 120.0f);
+            this.I.close();
+            Paint.Style style = Paint.Style.STROKE;
+            Paint paint = this.x;
+            paint.setStyle(style);
+            paint.setStrokeWidth(bm.M(2.0f));
+            this.J.rewind();
+            rectF.set((M2 - bm.O(0.33f)) - bm.M(8.0f), f - bm.M(8.0f), (M2 - bm.O(0.33f)) + bm.M(8.0f), f + bm.M(8.0f));
+            this.J.arcTo(rectF, -70.0f, 140.0f);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.y && drawable != this.E && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

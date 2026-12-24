@@ -1,133 +1,17 @@
 package defpackage;
+public final class azd implements m08 {
+    public static final azd a = new Object();
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class azd extends AbstractSet {
-    public final byte a;
-    public final bt2 b;
-
-    public azd(bt2 bt2Var, byte b) {
-        this.a = b;
-        this.b = bt2Var;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void clear() {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-            case 0:
-                bt2Var.clear();
-                return;
-            default:
-                bt2Var.clear();
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = bt2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = bt2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = bt2Var.e;
-                        objArr.getClass();
-                        if (gwf.a(objArr[x], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return bt2Var.containsKey(obj);
-        }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = bt2Var.n();
-                if (n != null) {
-                    return n.entrySet().iterator();
-                }
-                return new qyd(bt2Var, (byte) 1);
-            default:
-                Map n2 = bt2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().iterator();
-                }
-                return new qyd(bt2Var, (byte) 0);
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = bt2Var.n();
-                if (n != null) {
-                    return n.entrySet().remove(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    if (!bt2Var.t()) {
-                        int w = bt2Var.w();
-                        Object key = entry.getKey();
-                        Object value = entry.getValue();
-                        Object obj2 = bt2Var.b;
-                        obj2.getClass();
-                        int[] iArr = bt2Var.c;
-                        iArr.getClass();
-                        Object[] objArr = bt2Var.d;
-                        objArr.getClass();
-                        Object[] objArr2 = bt2Var.e;
-                        objArr2.getClass();
-                        int a = vqf.a(key, value, w, obj2, iArr, objArr, objArr2);
-                        if (a != -1) {
-                            bt2Var.r(a, w);
-                            bt2Var.h--;
-                            bt2Var.f += 32;
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                Map n2 = bt2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().remove(obj);
-                }
-                if (bt2Var.z(obj) != bt2.y) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-            case 0:
-                return bt2Var.size();
-            default:
-                return bt2Var.size();
-        }
+        throw new ClassCastException();
     }
 }

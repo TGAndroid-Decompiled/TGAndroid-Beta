@@ -1,32 +1,76 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-public final class dz7 extends wn4 {
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+import j$.util.Objects;
+public final class dz7 extends na {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public iz7 g;
+    public int h;
+    public boolean i;
+
+    public static dz7 b(int i, String str, boolean z) {
+        ?? naVar = new na(1, true);
+        naVar.c = i;
+        naVar.e = str;
+        naVar.i = z;
+        return naVar;
+    }
+
+    public static dz7 c(int i, String str, String str2) {
+        ?? naVar = new na(5, true);
+        naVar.c = i;
+        naVar.e = str;
+        naVar.f = str2;
+        return naVar;
+    }
+
+    public static dz7 d(int i, String str) {
+        ?? naVar = new na(4, true);
+        naVar.c = i;
+        naVar.e = str;
+        return naVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        sn4 sn4Var;
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (cm.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getTabsCount(); i5++) {
-            if (i5 >= 0 && i5 < getTabsCount()) {
-                sn4Var = (sn4) this.h.get(i5);
-            } else {
-                sn4Var = null;
+    public final boolean a(na naVar) {
+        if (this != naVar) {
+            if (dz7.class == naVar.getClass()) {
+                dz7 dz7Var = (dz7) naVar;
+                if (this.c == dz7Var.c && this.d == dz7Var.d && this.h == dz7Var.h && this.i == dz7Var.i && Objects.equals(this.e, dz7Var.e) && Objects.equals(this.f, dz7Var.f) && this.g == dz7Var.g) {
+                    return true;
+                }
+                return false;
             }
-            i4 = le9.w(24.0f, sn4Var.a(false), i4);
+            return false;
         }
-        if (getTabsCount() > 0) {
-            i3 = Math.round((i4 * 0.25f) / getTabsCount());
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && dz7.class == obj.getClass()) {
+                dz7 dz7Var = (dz7) obj;
+                if (this.c == dz7Var.c && this.h == dz7Var.h) {
+                    if (this.a != 8) {
+                        if (this.d == dz7Var.d && Objects.equals(this.e, dz7Var.e)) {
+                            if (this.a != 6 && !Objects.equals(this.f, dz7Var.f)) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    if (this.g == dz7Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        setExtraTabWidth(i3);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
+        return true;
     }
 }

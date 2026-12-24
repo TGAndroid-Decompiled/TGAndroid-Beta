@@ -1,14 +1,10 @@
 package defpackage;
+public final class dgf {
+    public final mgf a;
+    public final myd b;
 
-import java.math.RoundingMode;
-public abstract class dgf {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long g0 = ovc.g0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (g0 > 0 && g0 <= 2147483647L) {
-                return (int) g0;
-            }
-        }
-        return -2147483647;
+    public dgf(zob zobVar) {
+        this.a = (mgf) zobVar.b;
+        this.b = (myd) zobVar.c;
     }
 }

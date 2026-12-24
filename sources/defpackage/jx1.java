@@ -1,34 +1,31 @@
 package defpackage;
-public final class jx1 {
-    public xs1 a;
-    public int b;
-    public long c;
-    public int d;
-    public boolean e;
 
-    public final boolean a(ug7 ug7Var) {
-        if (ug7Var != null) {
-            if (ug7Var.f1() != this.b) {
-                if (this.c != 0 && ug7Var.d1() == this.c) {
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class jx1 implements View.OnLongClickListener {
+    public final byte a;
+    public final ChatActivityEnterView b;
+
+    public jx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    public final boolean b(int i, long j) {
-        if (this.b == i && this.c == j) {
-            return false;
+    @Override
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.V7;
+                return chatActivityEnterView.k1(view);
+            default:
+                int i2 = ChatActivityEnterView.V7;
+                ty1 ty1Var = chatActivityEnterView.F0;
+                if (ty1Var != null && ty1Var.length() > 0) {
+                    return chatActivityEnterView.k1(view);
+                }
+                return false;
         }
-        this.b = i;
-        this.c = j;
-        if (i == 0) {
-            this.e = false;
-            return true;
-        }
-        return true;
     }
 }

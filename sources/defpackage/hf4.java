@@ -1,13 +1,92 @@
 package defpackage;
 
-import java.util.Random;
-public final class hf4 extends s3 {
-    public final gf4 b = new gf4((byte) 0);
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
+public final class hf4 implements Runnable {
+    public final byte a = 0;
+    public final long b;
+    public final boolean c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+
+    public hf4(uf4 uf4Var, boolean z, String str, long j, long j2, Float f) {
+        this.e = uf4Var;
+        this.c = z;
+        this.f = str;
+        this.b = j;
+        this.d = j2;
+        this.h = f;
+    }
 
     @Override
-    public final Random a() {
-        Object obj = this.b.get();
-        obj.getClass();
-        return (Random) obj;
+    public final void run() {
+        lh4 lh4Var;
+        switch (this.a) {
+            case 0:
+                uf4 uf4Var = (uf4) this.e;
+                boolean z = this.c;
+                String str = (String) this.f;
+                long j = this.b;
+                long j2 = this.d;
+                Float f = (Float) this.h;
+                if (z) {
+                    lh4Var = (lh4) uf4Var.n.get(str);
+                } else {
+                    lh4Var = (lh4) uf4Var.h.get(str);
+                }
+                lh4 lh4Var2 = lh4Var;
+                if (lh4Var2 != null) {
+                    Utilities.d.b(new w40(lh4Var2, f, j2, j, (byte) 3));
+                    return;
+                } else if (j2 != 0) {
+                    uf4Var.y.put(str, Long.valueOf(j2));
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                yhb yhbVar = (yhb) this.e;
+                long j3 = this.b;
+                boolean z2 = this.c;
+                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
+                long j4 = this.d;
+                TLObject tLObject = (TLObject) this.h;
+                yhbVar.D.remove(Long.valueOf(j3));
+                if (!z2) {
+                    peerStories = yhbVar.x(j4);
+                }
+                if (peerStories != null) {
+                    if (tLObject instanceof TL_stories.TL_stories_stories) {
+                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
+                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
+                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
+                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
+                                    yhbVar.Y(j4, tL_stories_stories.stories.get(i));
+                                }
+                            }
+                        }
+                        if (!z2) {
+                            jib jibVar = yhbVar.k;
+                            jibVar.b.a.b(new iib(jibVar, peerStories, (byte) 0));
+                        }
+                    }
+                    xw7.f(yhbVar.a).k(333, new Object[0]);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public hf4(yhb yhbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
+        this.e = yhbVar;
+        this.b = j;
+        this.c = z;
+        this.f = peerStories;
+        this.d = j2;
+        this.h = tLObject;
     }
 }

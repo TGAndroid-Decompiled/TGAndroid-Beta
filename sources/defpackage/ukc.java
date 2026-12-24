@@ -1,40 +1,64 @@
 package defpackage;
-public final class ukc {
-    public static final ukc d = new ukc(new d22());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
 
-    static {
-        String str = ovc.a;
-        e = "1";
-        f = "2";
-        g = "3";
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
+public final class ukc extends ReplacementSpan {
+    public final r04 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
+
+    public ukc(r04 r04Var) {
+        waf.a(r04Var, "metadata cannot be null");
+        this.b = r04Var;
     }
 
-    public ukc(d22 d22Var) {
-        this.a = d22Var.a;
-        this.b = d22Var.b;
-        this.c = d22Var.c;
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        i04.a().getClass();
+        r04 r04Var = this.b;
+        xcd xcdVar = r04Var.b;
+        Typeface typeface = paint.getTypeface();
+        paint.setTypeface((Typeface) xcdVar.d);
+        int i6 = r04Var.a << 1;
+        canvas.drawText((char[]) xcdVar.b, i6, 2, f, i4, paint);
+        paint.setTypeface(typeface);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        short s;
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        r04 r04Var = this.b;
+        sn7 b = r04Var.b();
+        int a = b.a(14);
+        short s2 = 0;
+        if (a != 0) {
+            s = b.b.getShort(a + b.a);
+        } else {
+            s = 0;
         }
-        if (obj != null && ukc.class == obj.getClass()) {
-            ukc ukcVar = (ukc) obj;
-            if (this.a == ukcVar.a && this.b == ukcVar.b && this.c == ukcVar.c) {
-                return true;
-            }
+        this.c = abs / s;
+        sn7 b2 = r04Var.b();
+        int a2 = b2.a(14);
+        if (a2 != 0) {
+            b2.b.getShort(a2 + b2.a);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+        sn7 b3 = r04Var.b();
+        int a3 = b3.a(12);
+        if (a3 != 0) {
+            s2 = b3.b.getShort(a3 + b3.a);
+        }
+        short s3 = (short) (s2 * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        }
+        return s3;
     }
 }

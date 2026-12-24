@@ -1,230 +1,187 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-public final class ise extends cie implements RandomAccess, xse {
-    public static final int[] d;
-    public static final ise e;
-    public int[] b;
-    public int c;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+public abstract class ise {
+    public static final char[] a;
 
     static {
-        int[] iArr = new int[0];
-        d = iArr;
-        e = new ise(iArr, 0, false);
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public ise(int[] iArr, int i, boolean z) {
-        super(z);
-        this.b = iArr;
-        this.c = i;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        int intValue = ((Integer) obj).intValue();
-        f();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            int[] iArr = this.b;
-            int length = iArr.length;
-            if (i2 < length) {
-                System.arraycopy(iArr, i, iArr, i3, i2 - i);
+    public static void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                a(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                a(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            b(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
+                }
+                str = sb2.toString();
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                cee ceeVar = cee.c;
+                sb.append(qlf.a(new cee(((String) obj).getBytes(lme.a))));
+                sb.append('\"');
+            } else if (obj instanceof cee) {
+                sb.append(": \"");
+                sb.append(qlf.a((cee) obj));
+                sb.append('\"');
+            } else if (obj instanceof gle) {
+                sb.append(" {");
+                c((gle) obj, sb, i + 2);
+                sb.append("\n");
+                b(i, sb);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                int i3 = i + 2;
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                a(sb, i3, "key", entry2.getKey());
+                a(sb, i3, "value", entry2.getValue());
+                sb.append("\n");
+                b(i, sb);
+                sb.append("}");
             } else {
-                int[] iArr2 = new int[Math.max(((length * 3) / 2) + 1, 10)];
-                System.arraycopy(this.b, 0, iArr2, 0, i);
-                System.arraycopy(this.b, i, iArr2, i3, this.c - i);
-                this.b = iArr2;
-            }
-            this.b[i] = intValue;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
-        }
-        au3.e(y40.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        f();
-        Charset charset = ite.a;
-        collection.getClass();
-        if (!(collection instanceof ise)) {
-            return super.addAll(collection);
-        }
-        ise iseVar = (ise) collection;
-        int i = iseVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (Integer.MAX_VALUE - i2 >= i) {
-            int i3 = i2 + i;
-            int[] iArr = this.b;
-            if (i3 > iArr.length) {
-                iArr = Arrays.copyOf(iArr, i3);
-                this.b = iArr;
-            }
-            System.arraycopy(iseVar.b, 0, iArr, this.c, iseVar.c);
-            this.c = i3;
-            ((AbstractList) this).modCount++;
-            return true;
-        }
-        throw new OutOfMemoryError();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ise)) {
-            return super.equals(obj);
-        }
-        ise iseVar = (ise) obj;
-        if (this.c != iseVar.c) {
-            return false;
-        }
-        int[] iArr = iseVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != iArr[i]) {
-                return false;
+                sb.append(": ");
+                sb.append(obj);
             }
         }
-        return true;
     }
 
-    public final int g(int i) {
-        k(i);
-        return this.b[i];
-    }
-
-    @Override
-    public final Object get(int i) {
-        k(i);
-        return Integer.valueOf(this.b[i]);
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            i = (i * 31) + this.b[i2];
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return -1;
-        }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == intValue) {
-                return i2;
+    public static void b(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
             }
+            sb.append(a, 0, i2);
+            i -= i2;
         }
-        return -1;
     }
 
-    public final void j(int i) {
-        f();
-        int i2 = this.c;
-        int[] iArr = this.b;
-        int length = iArr.length;
-        if (i2 == length) {
-            iArr = new int[Math.max(((length * 3) / 2) + 1, 10)];
-            System.arraycopy(this.b, 0, iArr, 0, this.c);
-            this.b = iArr;
-        }
-        int i3 = this.c;
-        this.c = i3 + 1;
-        iArr[i3] = i;
-    }
-
-    public final void k(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        au3.e(y40.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object remove(int i) {
+    public static void c(gle gleVar, StringBuilder sb, int i) {
         int i2;
-        f();
-        k(i);
-        int[] iArr = this.b;
-        int i3 = iArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Integer.valueOf(i3);
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        f();
-        if (i2 >= i) {
-            int[] iArr = this.b;
-            System.arraycopy(iArr, i2, iArr, i, this.c - i2);
-            this.c -= i2 - i;
-            ((AbstractList) this).modCount++;
-            return;
-        }
-        au3.e("toIndex < fromIndex");
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        int intValue = ((Integer) obj).intValue();
-        f();
-        k(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        iArr[i] = intValue;
-        return Integer.valueOf(i2);
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final bte zzd(int i) {
-        int[] copyOf;
-        if (i >= this.c) {
-            if (i == 0) {
-                copyOf = d;
-            } else {
-                copyOf = Arrays.copyOf(this.b, i);
+        int i3;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = gleVar.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i4 = 0;
+        while (true) {
+            i2 = 3;
+            if (i4 >= length) {
+                break;
             }
-            return new ise(copyOf, this.c, true);
+            Method method3 = declaredMethods[i4];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i4++;
         }
-        ce8.d();
-        return null;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        j(((Integer) obj).intValue());
-        return true;
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null) {
+                i3 = i2;
+                if (method2.getReturnType().equals(List.class)) {
+                    a(sb, i, substring.substring(0, substring.length() - 4), gle.i(method2, gleVar, new Object[0]));
+                    i2 = i3;
+                }
+            } else {
+                i3 = i2;
+            }
+            if (substring.endsWith("Map") && !substring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                a(sb, i, substring.substring(0, substring.length() - 3), gle.i(method, gleVar, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object i5 = gle.i(method4, gleVar, new Object[0]);
+                    if (method5 == null) {
+                        if (i5 instanceof Boolean) {
+                            if (!((Boolean) i5).booleanValue()) {
+                            }
+                            a(sb, i, substring, i5);
+                        } else if (i5 instanceof Integer) {
+                            if (((Integer) i5).intValue() == 0) {
+                            }
+                            a(sb, i, substring, i5);
+                        } else if (i5 instanceof Float) {
+                            if (Float.floatToRawIntBits(((Float) i5).floatValue()) == 0) {
+                            }
+                            a(sb, i, substring, i5);
+                        } else if (i5 instanceof Double) {
+                            if (Double.doubleToRawLongBits(((Double) i5).doubleValue()) == 0) {
+                            }
+                            a(sb, i, substring, i5);
+                        } else {
+                            if (i5 instanceof String) {
+                                equals = i5.equals("");
+                            } else if (i5 instanceof cee) {
+                                equals = i5.equals(cee.c);
+                            } else if (i5 instanceof vae) {
+                                if (i5 == ((gle) ((gle) ((vae) i5)).d(6))) {
+                                }
+                                a(sb, i, substring, i5);
+                            } else {
+                                if ((i5 instanceof Enum) && ((Enum) i5).ordinal() == 0) {
+                                }
+                                a(sb, i, substring, i5);
+                            }
+                            if (equals) {
+                            }
+                            a(sb, i, substring, i5);
+                        }
+                    } else {
+                        if (!((Boolean) gle.i(method5, gleVar, new Object[0])).booleanValue()) {
+                        }
+                        a(sb, i, substring, i5);
+                    }
+                }
+            }
+            i2 = i3;
+        }
+        kxe kxeVar = gleVar.zzc;
+        if (kxeVar != null) {
+            for (int i6 = 0; i6 < kxeVar.a; i6++) {
+                a(sb, i, String.valueOf(kxeVar.b[i6] >>> 3), kxeVar.c[i6]);
+            }
+        }
     }
 }

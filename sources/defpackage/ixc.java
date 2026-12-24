@@ -1,15 +1,15 @@
 package defpackage;
-public final class ixc {
-    public final byte a;
-    public final byte b;
+public final class ixc implements Runnable {
+    public final pzb a;
 
-    public ixc(int i) {
-        this.a = (byte) (i & 224);
-        this.b = (byte) (i & 31);
+    public ixc(pzb pzbVar) {
+        this.a = pzbVar;
     }
 
-    public ixc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final void run() {
+        synchronized (this.a.c) {
+            this.a.d = null;
+        }
     }
 }

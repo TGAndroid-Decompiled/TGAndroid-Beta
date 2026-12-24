@@ -1,51 +1,36 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import j$.util.DesugarTimeZone;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class ia3 implements nd8 {
-    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
+import java.io.Serializable;
+import java.util.Iterator;
+public final class ia3 extends lsb implements aw4 {
+    public Object a;
+    public Serializable b;
+    public Object c;
+    public Object d;
+    public Iterator e;
+    public int f;
+    public byte h;
+    public final eb3 n;
+    public final yja r;
+
+    public ia3(eb3 eb3Var, yja yjaVar, nz2 nz2Var) {
+        super(1, nz2Var);
+        this.n = eb3Var;
+        this.r = yjaVar;
+    }
 
     @Override
-    public final Object b1(Uri uri, mb3 mb3Var) {
-        long j;
-        long parseLong;
-        String readLine = new BufferedReader(new InputStreamReader(mb3Var, StandardCharsets.UTF_8)).readLine();
-        try {
-            Matcher matcher = a.matcher(readLine);
-            if (matcher.matches()) {
-                String group = matcher.group(1);
-                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-                simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-                long time = simpleDateFormat.parse(group).getTime();
-                if (!"Z".equals(matcher.group(2))) {
-                    if ("+".equals(matcher.group(4))) {
-                        j = 1;
-                    } else {
-                        j = -1;
-                    }
-                    long parseLong2 = Long.parseLong(matcher.group(5));
-                    String group2 = matcher.group(7);
-                    if (TextUtils.isEmpty(group2)) {
-                        parseLong = 0;
-                    } else {
-                        parseLong = Long.parseLong(group2);
-                    }
-                    time -= (((parseLong2 * 60) + parseLong) * 60000) * j;
-                }
-                return Long.valueOf(time);
-            }
-            throw md8.b("Couldn't parse timestamp: " + readLine, null);
-        } catch (ParseException e) {
-            throw md8.b(null, e);
-        }
+    public final nz2 create(nz2 nz2Var) {
+        return new ia3(this.n, this.r, nz2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        return ((ia3) create((nz2) obj)).invokeSuspend(emc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ia3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

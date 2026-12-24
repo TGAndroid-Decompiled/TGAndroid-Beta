@@ -1,70 +1,79 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class ur1 implements View.OnTouchListener {
-    public final byte a;
-    public final int[] b;
-    public final Rect c;
-    public final Object d;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+public final class ur1 implements re2 {
+    public final zv1 a;
 
-    public ur1(rk5 rk5Var, Rect rect) {
-        this.a = (byte) 1;
-        this.d = rk5Var;
-        this.c = rect;
-        this.b = new int[2];
+    public ur1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        uj5 uj5Var;
-        byte b = this.a;
-        Object obj = this.d;
-        int[] iArr = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                zw1 zw1Var = (zw1) obj;
-                if (motionEvent.getActionMasked() == 0) {
-                    o8 o8Var = zw1Var.m9;
-                    if (o8Var != null && o8Var.isShowing()) {
-                        View contentView = zw1Var.m9.getContentView();
-                        contentView.getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            zw1Var.S5(true);
-                        }
-                    }
-                } else if (motionEvent.getActionMasked() == 4) {
-                    zw1Var.S5(true);
-                }
-                return false;
-            default:
-                rk5 rk5Var = (rk5) obj;
-                if (motionEvent.getActionMasked() == 0) {
-                    uj5 uj5Var2 = rk5Var.T4;
-                    if (uj5Var2 != null && uj5Var2.isShowing()) {
-                        View contentView2 = rk5Var.T4.getContentView();
-                        contentView2.getLocationInWindow(iArr);
-                        int i2 = iArr[0];
-                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            rk5Var.T4.dismiss();
-                        }
-                    }
-                } else if (motionEvent.getActionMasked() == 4 && (uj5Var = rk5Var.T4) != null && uj5Var.isShowing()) {
-                    rk5Var.T4.dismiss();
-                }
-                return false;
+    public final void dismiss() {
+        this.a.k0.U(null, null);
+    }
+
+    @Override
+    public final void l() {
+        zv1 zv1Var = this.a;
+        zv1Var.Kc(true);
+        j41.A(zv1Var, zv1Var.getMessagesController().r2(zv1Var.m6, zv1Var.c(), null), zv1Var.Ia).j();
+    }
+
+    @Override
+    public final void n() {
+        zv1 zv1Var = this.a;
+        if (zv1Var.m6 != 0 && zv1Var.h4 != 3) {
+            if (zv1Var.f != null) {
+                zv1Var.getMessagesController().l4(zv1Var.f, true, false);
+            }
+            Bundle bundle = new Bundle();
+            bundle.putLong("dialog_id", zv1Var.m6);
+            if (zv1Var.c() != 0) {
+                bundle.putLong("topic_id", zv1Var.c());
+            }
+            zv1Var.presentFragment(new b69(bundle, zv1Var.Ia));
         }
     }
 
-    public ur1(zw1 zw1Var, Rect rect) {
-        this.a = (byte) 0;
-        this.d = zw1Var;
-        this.c = rect;
-        this.b = new int[2];
+    @Override
+    public final void o() {
+        int i;
+        zv1 zv1Var = this.a;
+        i = ((e) zv1Var).currentAccount;
+        SharedPreferences sharedPreferences = pk7.u1(i).Z3;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + vy7.p(zv1Var.m6, zv1Var.c(), false), true);
+        boolean z2 = !z ? 1 : 0;
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putBoolean("sound_enabled_" + vy7.p(zv1Var.m6, zv1Var.c(), false), z2).apply();
+        if (j41.a(zv1Var)) {
+            j41.S(z ? 1 : 0, zv1Var.getResourceProvider(), zv1Var).j();
+        }
+        zv1Var.Dd(false);
+    }
+
+    @Override
+    public final void t(int i) {
+        zv1 zv1Var = this.a;
+        if (i == 0) {
+            if (zv1Var.getMessagesController().r2(zv1Var.m6, zv1Var.c(), null)) {
+                zv1Var.Kc(true);
+            }
+            if (j41.a(zv1Var)) {
+                j41.z(zv1Var, 4, i, zv1Var.getResourceProvider()).j();
+                return;
+            }
+            return;
+        }
+        zv1Var.getNotificationsController().H(zv1Var.m6, i, zv1Var.c());
+        if (j41.a(zv1Var)) {
+            j41.z(zv1Var, 5, i, zv1Var.getResourceProvider()).j();
+        }
+    }
+
+    @Override
+    public final void g() {
     }
 }

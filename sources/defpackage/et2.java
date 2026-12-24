@@ -1,40 +1,36 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class et2 extends ft2 {
-    public final int d;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+public final class et2 implements x79 {
+    public final byte a;
 
-    public et2(int i) {
-        this.d = i;
+    public et2(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final int f() {
-        return this.d;
-    }
-
-    @Override
-    public final ft2 a(int i, int i2) {
-        return this;
-    }
-
-    @Override
-    public final ft2 b(long j, long j2) {
-        return this;
-    }
-
-    @Override
-    public final ft2 d(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override
-    public final ft2 e(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override
-    public final ft2 c(Object obj, Object obj2, Comparator comparator) {
-        return this;
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Collections.EMPTY_SET;
+            case 1:
+                return ExecutorsRegistrar.a();
+            case 2:
+                m96 m96Var = ExecutorsRegistrar.a;
+                return new tg3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new g83("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 3:
+                m96 m96Var2 = ExecutorsRegistrar.a;
+                return new tg3(Executors.newCachedThreadPool(new g83("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 4:
+                m96 m96Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new g83("Firebase Scheduler", 0, null));
+            case 5:
+            default:
+                return null;
+        }
     }
 }

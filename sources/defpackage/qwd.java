@@ -1,46 +1,43 @@
 package defpackage;
-public final class qwd extends ywd {
-    public final transient int r;
-    public final transient int s;
-    public final ywd w;
+public abstract class qwd {
+    public static final kf3 a = new kf3("NO_THREAD_ELEMENTS", (byte) 2);
+    public static final hp2 b = new hp2((byte) 6);
+    public static final hp2 c = new hp2((byte) 7);
+    public static final hp2 d = new hp2((byte) 8);
 
-    public qwd(ywd ywdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = ywdVar;
-        this.r = i;
-        this.s = i2;
+    public static final void a(a03 a03Var, Object obj) {
+        if (obj != a) {
+            if (obj instanceof a4c) {
+                wz2[] wz2VarArr = ((a4c) obj).b;
+                int length = wz2VarArr.length - 1;
+                if (length < 0) {
+                    return;
+                }
+                wz2 wz2Var = wz2VarArr[length];
+                throw null;
+            }
+            a03Var.fold(null, c).getClass();
+            gic.e();
+        }
     }
 
-    @Override
-    public final Object get(int i) {
-        qwf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public static final Object b(a03 a03Var) {
+        Object fold = a03Var.fold(0, b);
+        fold.getClass();
+        return fold;
     }
 
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final ywd subList(int i, int i2) {
-        qwf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public static final Object c(a03 a03Var, Object obj) {
+        if (obj == null) {
+            obj = b(a03Var);
+        }
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return a03Var.fold(new a4c(((Number) obj).intValue(), a03Var), d);
+        }
+        gic.e();
+        return null;
     }
 }

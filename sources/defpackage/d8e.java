@@ -1,48 +1,17 @@
 package defpackage;
+public final class d8e implements m08 {
+    public static final d8e a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public final class d8e extends z5e {
-    public final transient mxd c;
-    public final transient Object[] d;
-    public final transient int e;
-
-    public d8e(mxd mxdVar, Object[] objArr, int i) {
-        this.c = mxdVar;
-        this.d = objArr;
-        this.e = i;
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int f(Object[] objArr) {
-        return k().f(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override
-    public final g5e n() {
-        return new w7e(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+        throw new ClassCastException();
     }
 }

@@ -1,12 +1,14 @@
 package defpackage;
-public interface r4c {
-    int getBottom();
+public final class r4c {
+    public long a;
+    public final long b;
 
-    int getTop();
+    public r4c(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
 
-    float getX();
-
-    float getY();
-
-    void invalidate();
+    public final String toString() {
+        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
+    }
 }

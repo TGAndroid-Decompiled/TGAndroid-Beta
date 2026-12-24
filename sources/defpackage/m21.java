@@ -1,17 +1,9 @@
 package defpackage;
-public final class m21 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public m21(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+public final class m21 extends he6 {
+    public char g;
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m21.run():void");
+    public final void a(t4e t4eVar) {
+        t4eVar.b(this);
     }
 }

@@ -1,59 +1,201 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ez3 extends ShapeDrawable {
-    public final byte a = 1;
-    public final EditTextBoldCursor b;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class ez3 extends View {
+    public jp2 a;
+    public boolean b;
+    public final int c;
+    public qm d;
+    public final fz3 e;
+    public ImageReceiver f;
+    public long h;
+    public ImageReceiver n;
+    public final b61 r;
+    public boolean s;
 
-    public ez3(EditTextBoldCursor editTextBoldCursor, RectShape rectShape) {
-        super(rectShape);
-        this.b = editTextBoldCursor;
+    public ez3(Context context, fz3 fz3Var) {
+        super(context);
+        this.c = znc.t0;
+        this.r = new b61(this);
+        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        this.e = fz3Var;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                super.draw(canvas);
-                editTextBoldCursor.K0 = true;
-                return;
-            default:
-                if (editTextBoldCursor.h1) {
-                    editTextBoldCursor.K0 = true;
-                    return;
+    public final void a(TLRPC.Document document, boolean z) {
+        long j;
+        int i;
+        long j2 = this.h;
+        if (document == null) {
+            j = 0;
+        } else {
+            j = document.id;
+        }
+        if (j2 != j) {
+            qm qmVar = this.d;
+            if (qmVar != null) {
+                qmVar.o(this);
+            }
+            if (document != null) {
+                int i2 = 1;
+                this.b = true;
+                this.h = document.id;
+                int i3 = b04.y1;
+                if (!z) {
+                    i2 = 16388;
+                }
+                if (nf6.e(i2)) {
+                    i = 3;
                 } else {
-                    super.draw(canvas);
+                    i = 13;
+                }
+                qm l = qm.l(this.c, i, document);
+                this.d = l;
+                if (this.s) {
+                    l.b(this);
                     return;
                 }
+                return;
+            }
+            this.b = false;
+            this.h = 0L;
+            this.d = null;
+        }
+    }
+
+    public float getScale() {
+        return this.r.a(0.15f);
+    }
+
+    @Override
+    public final void invalidate() {
+        this.e.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.s = true;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.b(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.H();
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 1:
-                return cm.M(this.b.m0 + 20);
-            default:
-                return super.getIntrinsicHeight();
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.s = false;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.J();
         }
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 1:
-                return cm.M(this.b.I0);
-            default:
-                return super.getIntrinsicWidth();
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.g0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.f.g(canvas);
+            return;
+        }
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.d.draw(canvas);
         }
     }
 
-    public ez3(EditTextBoldCursor editTextBoldCursor) {
-        this.b = editTextBoldCursor;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
+    }
+
+    public void setDrawable(Drawable drawable) {
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        this.d = null;
+        this.h = 0L;
+        this.b = false;
+        if (this.f == null) {
+            ImageReceiver imageReceiver = new ImageReceiver(null);
+            this.f = imageReceiver;
+            imageReceiver.k0(7);
+            ImageReceiver imageReceiver2 = this.f;
+            imageReceiver2.S0 = true;
+            if (this.s) {
+                imageReceiver2.H();
+            }
+        }
+        this.f.e0(drawable);
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.r.c(z);
+    }
+
+    public void setSticker(TLRPC.Document document) {
+        View view;
+        String str;
+        this.b = false;
+        if (document != null) {
+            long j = this.h;
+            long j2 = document.id;
+            if (j != j2) {
+                this.h = j2;
+                if (this.f == null) {
+                    ImageReceiver imageReceiver = new ImageReceiver(null);
+                    this.f = imageReceiver;
+                    imageReceiver.k0(7);
+                    ImageReceiver imageReceiver2 = this.f;
+                    imageReceiver2.S0 = true;
+                    if (this.s) {
+                        imageReceiver2.H();
+                    }
+                }
+                ImageReceiver imageReceiver3 = this.f;
+                if (!this.b) {
+                    view = this;
+                } else {
+                    view = this.e;
+                }
+                imageReceiver3.n0(view);
+                TLRPC.PhotoSize y = uf4.y(document.thumbs, 90, false, null, false);
+                if ("video/webm".equals(document.mime_type)) {
+                    str = "80_80_g";
+                } else {
+                    str = "80_80";
+                }
+                if (!nf6.e(1)) {
+                    str = str.concat("_firstframe");
+                }
+                this.f.X(gu5.b(document), str, gu5.c(y, document), "80_80", null, 0L, null, document, 0);
+                return;
+            }
+            return;
+        }
+        ImageReceiver imageReceiver4 = this.f;
+        if (imageReceiver4 != null) {
+            this.h = 0L;
+            imageReceiver4.f();
+        }
     }
 }

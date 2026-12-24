@@ -1,17 +1,10 @@
 package defpackage;
-public final class ajf implements j58 {
-    public static final ajf a = new Object();
+public final class ajf {
+    public static final ajf c = new Object();
+    public volatile Thread a;
+    public volatile ajf b;
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ajf() {
+        aof.f.b(this, Thread.currentThread());
     }
 }

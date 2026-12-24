@@ -1,12 +1,66 @@
 package defpackage;
-public final class hx5 {
-    public static final nz8 c = new nz8("|S||P|");
-    public static final nz8 d = new nz8("|S|id");
-    public static final String[] e = {"*", "FCM", "GCM", ""};
-    public final v66 a;
-    public final String b;
 
-    public hx5(defpackage.aq4 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hx5.<init>(aq4):void");
+import android.graphics.Insets;
+public final class hx5 {
+    public static final hx5 e = new hx5(0, 0, 0, 0);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public hx5(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+    }
+
+    public static hx5 a(hx5 hx5Var, hx5 hx5Var2) {
+        return b(Math.max(hx5Var.a, hx5Var2.a), Math.max(hx5Var.b, hx5Var2.b), Math.max(hx5Var.c, hx5Var2.c), Math.max(hx5Var.d, hx5Var2.d));
+    }
+
+    public static hx5 b(int i, int i2, int i3, int i4) {
+        if (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
+            return e;
+        }
+        return new hx5(i, i2, i3, i4);
+    }
+
+    public static hx5 c(Insets insets) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        i = insets.left;
+        i2 = insets.top;
+        i3 = insets.right;
+        i4 = insets.bottom;
+        return b(i, i2, i3, i4);
+    }
+
+    public final Insets d() {
+        return td.m(this.a, this.b, this.c, this.d);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || hx5.class != obj.getClass()) {
+            return false;
+        }
+        hx5 hx5Var = (hx5) obj;
+        if (this.d == hx5Var.d && this.a == hx5Var.a && this.c == hx5Var.c && this.b == hx5Var.b) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
     }
 }

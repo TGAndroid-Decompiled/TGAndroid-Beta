@@ -1,8 +1,12 @@
 package defpackage;
+public final class pn9 extends qm {
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
 
-import android.view.View;
-public interface pn9 {
-    void b(View view);
-
-    void c(View view);
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
 }

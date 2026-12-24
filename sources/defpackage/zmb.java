@@ -1,26 +1,49 @@
 package defpackage;
-public final class zmb implements Runnable {
-    public final byte a;
-    public final vnb b;
 
-    public zmb(vnb vnbVar, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+public final class zmb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xnb b;
+
+    public zmb(xnb xnbVar, byte b) {
         this.a = b;
-        this.b = vnbVar;
+        this.b = xnbVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vnb vnbVar = this.b;
+        xnb xnbVar = this.b;
         switch (b) {
             case 0:
-                vnbVar.s = true;
-                vnbVar.l.edit().putBoolean("read_loaded", true).apply();
+                xnbVar.k2 = null;
+                xnbVar.r.setTranslationY(0.0f);
+                xnbVar.r.b(0.0f);
                 return;
             case 1:
+                xnbVar.n.removeView(xnbVar.N0);
+                xnbVar.N0 = null;
+                xnbVar.o2 = null;
+                xnbVar.q2 = null;
+                r46 r46Var = xnbVar.d1.M;
+                boolean z = true;
+                if (xnbVar.g0 == 1) {
+                    z = false;
+                }
+                r46Var.b(z);
+                return;
             default:
-                vnbVar.R = false;
-                vnbVar.S = null;
+                hnb hnbVar = xnbVar.E2;
+                if (hnbVar != null) {
+                    if (hnbVar.getParent() != null) {
+                        ((ViewGroup) xnbVar.E2.getParent()).removeView(xnbVar.E2);
+                    }
+                    xnbVar.E2 = null;
+                }
+                xnbVar.G2 = null;
+                super.onAnimationEnd(animator);
                 return;
         }
     }

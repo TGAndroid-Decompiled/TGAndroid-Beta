@@ -1,26 +1,34 @@
 package defpackage;
-public final class hr2 implements Runnable {
-    public final byte a;
-    public final nr2 b;
-    public final long c;
 
-    public hr2(nr2 nr2Var, long j, byte b) {
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+public final class hr2 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final Object d;
+
+    public hr2(int i, int i2, Object obj, byte b) {
         this.a = b;
-        this.b = nr2Var;
-        this.c = j;
+        this.b = i;
+        this.c = i2;
+        this.d = obj;
     }
 
     @Override
-    public final void run() {
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        long j = this.c;
-        nr2 nr2Var = this.b;
+        Object obj = this.d;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                nr2Var.h0(j);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ((de[]) obj)[0] = null;
                 return;
             default:
-                nr2Var.presentFragment(zw1.ka(j));
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ((vpc) obj).a(null, "CANCELLED");
                 return;
         }
     }

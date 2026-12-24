@@ -1,18 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ugd {
-    public final tt5 a;
-    public final String b;
-    public String c;
-    public final ArrayList d = new ArrayList();
-    public TLRPC.Document e;
-    public Object f;
-    public boolean g;
+import android.view.DisplayCutout;
+import android.view.WindowInsets;
+import j$.util.Objects;
+public class ugd extends tgd {
+    public ugd(bhd bhdVar, WindowInsets windowInsets) {
+        super(bhdVar, windowInsets);
+    }
 
-    public ugd(tt5 tt5Var, String str) {
-        this.a = tt5Var;
-        this.b = str;
+    @Override
+    public bhd a() {
+        return bhd.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override
+    public fs3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
+        }
+        return new fs3(displayCutout);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ugd)) {
+            return false;
+        }
+        ugd ugdVar = (ugd) obj;
+        if (Objects.equals(this.c, ugdVar.c) && Objects.equals(this.g, ugdVar.g) && sgd.B(this.h, ugdVar.h)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

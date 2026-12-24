@@ -1,55 +1,78 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class d4f extends t5f {
-    public final boolean a;
-
-    public d4f(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        int i;
-        t5f t5fVar = (t5f) obj;
-        int zza = t5fVar.zza();
-        int c = t5f.c((byte) -32);
-        if (c != zza) {
-            return c - t5fVar.zza();
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+import java.io.InputStream;
+public abstract class d4f {
+    public static Icon a(IconCompat iconCompat, Context context) {
+        Icon createWithBitmap;
+        switch (iconCompat.a) {
+            case -1:
+                return (Icon) iconCompat.b;
+            case 0:
+            default:
+                vi6.i("Unknown type");
+                return null;
+            case 1:
+                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
+                break;
+            case 2:
+                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
+                break;
+            case 3:
+                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
+                break;
+            case 4:
+                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
+                break;
+            case 5:
+                int i = Build.VERSION.SDK_INT;
+                Object obj = iconCompat.b;
+                if (i >= 26) {
+                    createWithBitmap = q10.b((Bitmap) obj);
+                    break;
+                } else {
+                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
+                    break;
+                }
+            case 6:
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 30) {
+                    createWithBitmap = qva.d(iconCompat.j());
+                    break;
+                } else if (context != null) {
+                    InputStream k = iconCompat.k(context);
+                    if (k != null) {
+                        if (i2 >= 26) {
+                            createWithBitmap = q10.b(BitmapFactory.decodeStream(k));
+                            break;
+                        } else {
+                            createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
+                            break;
+                        }
+                    } else {
+                        ad5.o(iconCompat.j(), "Cannot load adaptive icon from uri: ");
+                        return null;
+                    }
+                } else {
+                    i32.c(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
+                    return null;
+                }
         }
-        d4f d4fVar = (d4f) t5fVar;
-        int i2 = 21;
-        if (true != this.a) {
-            i = 20;
-        } else {
-            i = 21;
+        ColorStateList colorStateList = iconCompat.g;
+        if (colorStateList != null) {
+            createWithBitmap.setTintList(colorStateList);
         }
-        if (true != d4fVar.a) {
-            i2 = 20;
+        PorterDuff.Mode mode = iconCompat.h;
+        if (mode != IconCompat.k) {
+            createWithBitmap.setTintMode(mode);
         }
-        return i - i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && d4f.class == obj.getClass() && this.a == ((d4f) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(t5f.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        return t5f.c((byte) -32);
+        return createWithBitmap;
     }
 }

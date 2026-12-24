@@ -1,15 +1,17 @@
 package defpackage;
-public final class w8e {
+public final class w8e implements m08 {
+    public static final w8e a = new Object();
+
     static {
-        int i = d5e.a;
-        Class cls = w4e.a;
-        if (cls != null) {
-            try {
-                d5e d5eVar = (d5e) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                return;
-            } catch (Exception unused) {
-            }
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        int i2 = d5e.a;
+        throw new ClassCastException();
     }
 }

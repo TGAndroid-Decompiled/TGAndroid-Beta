@@ -1,82 +1,127 @@
 package defpackage;
 
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class xo2 extends VideoPlayerHolderBase {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+public final class xo2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public byte c;
+    public int d;
+    public final dp2 e;
 
-    public xo2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public xo2(dp2 dp2Var, Context context) {
+        super(context);
+        this.e = dp2Var;
+        this.a = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
     }
 
-    @Override
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((yo2) this.b).p.r0;
-            default:
-                return super.needRepeat();
+    public final void a() {
+        int argb;
+        int argb2;
+        byte b = this.c;
+        dp2 dp2Var = this.e;
+        if (b != 1) {
+            int i = dp2Var.l1;
+            if (b != 2) {
+                argb = Color.argb(255, 0, Color.green(i), Color.blue(dp2Var.l1));
+                argb2 = Color.argb(255, 255, Color.green(dp2Var.l1), Color.blue(dp2Var.l1));
+            } else {
+                argb = Color.argb(255, Color.red(i), Color.green(dp2Var.l1), 0);
+                argb2 = Color.argb(255, Color.red(dp2Var.l1), Color.green(dp2Var.l1), 255);
+            }
+        } else {
+            argb = Color.argb(255, Color.red(dp2Var.l1), 0, Color.blue(dp2Var.l1));
+            argb2 = Color.argb(255, Color.red(dp2Var.l1), 255, Color.blue(dp2Var.l1));
         }
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
     }
 
-    @Override
-    public final void onRenderedFirstFrame() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                yo2 yo2Var = (yo2) obj;
-                yo2Var.f = true;
-                yo2Var.p.invalidate();
-                return;
-            default:
-                s0d s0dVar = (s0d) obj;
-                TextureView textureView = s0dVar.N;
-                if (textureView != null && !s0dVar.J) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new ckb(this, (byte) 24)).setDuration(200L);
-                    return;
-                }
-                return;
+    public final void b(float f) {
+        int argb;
+        float M = bm.M(6.0f);
+        float a = t7f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        byte b = this.c;
+        dp2 dp2Var = this.e;
+        if (b != 1) {
+            int i = dp2Var.l1;
+            if (b != 2) {
+                argb = Color.argb(255, (int) (a * 255.0f), Color.green(i), Color.blue(dp2Var.l1));
+            } else {
+                argb = Color.argb(255, Color.red(i), Color.green(dp2Var.l1), (int) (a * 255.0f));
+            }
+        } else {
+            argb = Color.argb(255, Color.red(dp2Var.l1), (int) (a * 255.0f), Color.blue(dp2Var.l1));
         }
+        dp2Var.A0(fp2.p(argb, Color.alpha(dp2Var.l1)), 4);
+        invalidate();
     }
 
     @Override
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                s0d s0dVar = (s0d) this.b;
-                xo2 xo2Var = s0dVar.L;
-                if (xo2Var != null) {
-                    if (i == 4) {
-                        xo2Var.seekTo(0L);
-                        s0dVar.L.play();
-                        return;
-                    } else if (i == 1) {
-                        xo2Var.play();
-                        return;
-                    } else {
-                        return;
+    public final void onDraw(Canvas canvas) {
+        int green;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = bm.M(6.0f);
+        RectF rectF = bm.P;
+        rectF.set(M, height - M, getWidth() - M, height + M);
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.a);
+        byte b = this.c;
+        dp2 dp2Var = this.e;
+        if (b != 1) {
+            int i = dp2Var.l1;
+            if (b != 2) {
+                green = Color.red(i);
+            } else {
+                green = Color.blue(i);
+            }
+        } else {
+            green = Color.green(dp2Var.l1);
+        }
+        float f = green / 255.0f;
+        float M2 = bm.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        k58.I1(max, height, strokeWidth, this.d, canvas);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked == 3) {
+                        getParent().requestDisallowInterceptTouchEvent(false);
                     }
                 }
-                return;
-            default:
-                super.onStateChanged(z, i);
-                return;
+            } else {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+            return true;
         }
-    }
-
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                cm.f3(new wo2(this, i, i2, i3, (byte) 0));
-                return;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                return;
-        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

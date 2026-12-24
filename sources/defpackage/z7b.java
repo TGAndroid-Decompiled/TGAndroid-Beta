@@ -1,31 +1,41 @@
 package defpackage;
-public abstract class z7b {
-    public static final int a = 0;
 
-    static {
-        Object cu9Var;
-        Object cu9Var2;
-        Exception exc = new Exception();
-        String simpleName = gpd.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
-        try {
-            cu9Var = jh0.class.getCanonicalName();
-        } catch (Throwable th) {
-            cu9Var = new cu9(th);
+import android.content.DialogInterface;
+public final class z7b implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final vpc b;
+    public final boolean[] c;
+
+    public z7b(byte b, vpc vpcVar, boolean[] zArr) {
+        this.a = b;
+        this.b = vpcVar;
+        this.c = zArr;
+    }
+
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        vpc vpcVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    vpcVar.a(0L, Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0]) {
+                    vpcVar.a(Boolean.FALSE, null);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    vpcVar.a(Boolean.FALSE, null);
+                    return;
+                }
+                return;
         }
-        if (du9.a(cu9Var) != null) {
-            cu9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
-        }
-        String str = (String) cu9Var;
-        try {
-            cu9Var2 = z7b.class.getCanonicalName();
-        } catch (Throwable th2) {
-            cu9Var2 = new cu9(th2);
-        }
-        if (du9.a(cu9Var2) != null) {
-            cu9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
-        }
-        String str2 = (String) cu9Var2;
     }
 }

@@ -1,53 +1,62 @@
 package defpackage;
+public enum acf implements e3e {
+    NO_ERROR(0),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(1),
+    INCOMPATIBLE_OUTPUT(2),
+    INCOMPATIBLE_TFLITE_VERSION(3),
+    MISSING_OP(4),
+    DATA_TYPE_ERROR(6),
+    TFLITE_INTERNAL_ERROR(7),
+    TFLITE_UNKNOWN_ERROR(8),
+    REMOTE_MODEL_INVALID(9),
+    TIME_OUT_FETCHING_MODEL_METADATA(5),
+    MODEL_NOT_DOWNLOADED(100),
+    URI_EXPIRED(101),
+    NO_NETWORK_CONNECTION(102),
+    METERED_NETWORK(103),
+    DOWNLOAD_FAILED(104),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(105),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(106),
+    REMOTE_MODEL_INVALID(107),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(108),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(109),
+    REMOTE_MODEL_INVALID(110),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(111),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(112),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(113),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(114),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(115),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(116),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(201),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(202),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(203),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(204),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(205),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(206),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(207),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(301),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(302),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(303),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(304),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(305),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(400),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(401),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(402),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(403),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(404),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(405),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(406),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(407),
+    UNKNOWN_ERROR(9999);
+    
+    public final short a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-public final class acf extends c4 {
-    public static final Parcelable.Creator<acf> CREATOR = new roe((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public acf(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        String str;
-        String str2;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && acf.class == obj.getClass()) {
-            acf acfVar = (acf) obj;
-            if (this.b == acfVar.b && this.c == acfVar.c && ((str2 = this.a) == (str = acfVar.a) || (str2 != null && str2.equals(str)))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return y40.k(xv2.p("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
+    acf(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        hkf.s(parcel, r);
+    public final int zza() {
+        return this.a;
     }
 }

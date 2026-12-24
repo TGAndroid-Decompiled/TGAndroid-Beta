@@ -1,64 +1,20 @@
 package defpackage;
+public final class t07 {
+    public final byte a;
+    public final int b;
+    public final is4 c;
+    public final int d;
+    public final Object e;
+    public final long f;
+    public final long g;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class t07 extends i07 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public TLRPC.BotInlineResult N;
-    public HashMap O;
-
-    @Override
-    public final String a() {
-        if (this.L != null) {
-            kj4.H(ztc.w0);
-            return kj4.L(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            kj4.H(ztc.w0);
-            return kj4.L(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return py5.w(this.C).getAbsolutePath();
-        }
-    }
-
-    public final t07 clone() {
-        ?? obj = new Object();
-        obj.B = this.B;
-        obj.C = this.C;
-        obj.D = this.D;
-        obj.E = this.E;
-        obj.F = this.F;
-        obj.G = this.G;
-        obj.H = this.H;
-        obj.I = this.I;
-        obj.J = this.J;
-        obj.K = this.K;
-        obj.L = this.L;
-        obj.M = this.M;
-        obj.N = this.N;
-        obj.O = this.O;
-        return obj;
-    }
-
-    public final String g() {
-        if (this.L != null) {
-            kj4.H(ztc.w0);
-            return kj4.L(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            kj4.H(ztc.w0);
-            return kj4.L(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return this.C;
-        }
+    public t07(int i, int i2, is4 is4Var, int i3, Object obj, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = is4Var;
+        this.d = i3;
+        this.e = obj;
+        this.f = j;
+        this.g = j2;
     }
 }

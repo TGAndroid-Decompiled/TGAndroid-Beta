@@ -1,4 +1,6 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public interface yj6 {
-    void invoke(Object obj);
+    void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j);
 }

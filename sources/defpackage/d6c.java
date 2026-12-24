@@ -1,24 +1,46 @@
 package defpackage;
-public enum d6c {
-    DEFAULT(j6c.jg, j6c.kg, j6c.lg, j6c.yg, j6c.zg, j6c.Ag),
-    PRIMARY(j6c.mg, j6c.ng, j6c.og, j6c.Bg, j6c.Cg, j6c.Dg),
-    DANGER(j6c.pg, j6c.qg, j6c.rg, j6c.Eg, j6c.Fg, j6c.Gg),
-    SUCCESS(j6c.sg, j6c.tg, j6c.ug, j6c.Hg, j6c.Ig, j6c.Jg),
-    DEFAULT_IN_TEXT(j6c.vg, j6c.wg, j6c.xg, j6c.Kg, j6c.Lg, j6c.Mg);
-    
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    d6c(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+import java.nio.ByteBuffer;
+public final class d6c extends ng0 {
+    public final byte i;
+
+    public static void m(int i, ByteBuffer byteBuffer) {
+        int floatToIntBits;
+        float f = (float) (i * 4.656612875245797E-10d);
+        if (Float.isNaN(f)) {
+            floatToIntBits = 0;
+        } else {
+            floatToIntBits = Float.floatToIntBits(f);
+        }
+        byteBuffer.putInt(floatToIntBits);
+    }
+
+    @Override
+    public final void d(java.nio.ByteBuffer r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d6c.d(java.nio.ByteBuffer):void");
+    }
+
+    @Override
+    public final s30 h(s30 s30Var) {
+        switch (this.i) {
+            case 0:
+                int i = s30Var.c;
+                if (spc.N(i)) {
+                    if (i != 4) {
+                        return new s30(s30Var.a, s30Var.b, 4);
+                    }
+                    return s30.e;
+                }
+                throw new v30(s30Var);
+            default:
+                int i2 = s30Var.c;
+                if (spc.N(i2)) {
+                    if (i2 != 2) {
+                        return new s30(s30Var.a, s30Var.b, 2);
+                    }
+                    return s30.e;
+                }
+                throw new v30(s30Var);
+        }
     }
 }

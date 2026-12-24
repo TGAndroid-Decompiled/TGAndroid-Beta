@@ -19,37 +19,37 @@ import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityNodeProvider;
 import org.telegram.ui.Components.voip.FabBackgroundDrawable;
 public final class o4 extends View {
+    public boolean E;
+    public boolean F;
+    public boolean G;
     public boolean H;
-    public boolean I;
-    public boolean J;
-    public boolean K;
+    public float I;
+    public final float J;
+    public float K;
     public float L;
-    public final float M;
-    public float N;
-    public float O;
-    public float P;
-    public final Rect Q;
-    public final Rect R;
-    public ValueAnimator S;
-    public ValueAnimator T;
-    public n4 U;
-    public boolean V;
-    public w2a W;
+    public float M;
+    public final Rect N;
+    public final Rect O;
+    public ValueAnimator P;
+    public ValueAnimator Q;
+    public n4 R;
+    public boolean S;
+    public tx9 T;
+    public final Paint U;
+    public final cd9 V;
+    public final Drawable W;
     public final FabBackgroundDrawable a;
-    public final Paint a0;
+    public final wu5 a0;
     public final FabBackgroundDrawable b;
-    public final bi9 b0;
+    public final Paint b0;
     public final Drawable c;
-    public final Drawable c0;
+    public ValueAnimator c0;
     public final Drawable d;
-    public final gz5 d0;
     public final StaticLayout e;
-    public final Paint e0;
     public final StaticLayout f;
-    public ValueAnimator f0;
     public final StaticLayout h;
-    public final v61 n;
-    public final v61 r;
+    public final b61 n;
+    public final b61 r;
     public l4 s;
     public final int w;
     public float x;
@@ -58,25 +58,25 @@ public final class o4 extends View {
     public o4(Activity activity) {
         super(activity);
         Paint paint = new Paint(1);
-        this.n = new v61(this);
-        this.r = new v61(this);
-        this.H = true;
-        this.I = true;
-        this.Q = new Rect();
-        this.R = new Rect();
-        this.a0 = new Paint(1);
+        this.n = new b61(this);
+        this.r = new b61(this);
+        this.E = true;
+        this.F = true;
+        this.N = new Rect();
+        this.O = new Rect();
+        this.U = new Paint(1);
         Paint paint2 = new Paint(1);
-        this.e0 = paint2;
-        gz5 gz5Var = new gz5(cm.M(45.0f), cm.M(50.0f), cm.M(8.0f), 4);
-        this.d0 = gz5Var;
-        gz5Var.h = true;
-        gz5Var.i = 0.0f;
-        gz5Var.d = 0.0f;
-        gz5Var.b(0.0d);
+        this.b0 = paint2;
+        wu5 wu5Var = new wu5(bm.M(45.0f), bm.M(50.0f), bm.M(8.0f), 4);
+        this.a0 = wu5Var;
+        wu5Var.h = true;
+        wu5Var.i = 0.0f;
+        wu5Var.d = 0.0f;
+        wu5Var.b(0.0d);
         paint2.setColor(-16777216);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        this.M = ViewConfiguration.get(activity).getScaledTouchSlop();
-        int M = cm.M(60.0f);
+        this.J = ViewConfiguration.get(activity).getScaledTouchSlop();
+        int M = bm.M(60.0f);
         this.w = M;
         FabBackgroundDrawable fabBackgroundDrawable = new FabBackgroundDrawable();
         this.a = fabBackgroundDrawable;
@@ -87,11 +87,11 @@ public final class o4 extends View {
         fabBackgroundDrawable2.setBounds(0, 0, M, M);
         fabBackgroundDrawable.setBounds(0, 0, M, M);
         TextPaint textPaint = new TextPaint(1);
-        textPaint.setTextSize(cm.M(11.0f));
+        textPaint.setTextSize(bm.M(11.0f));
         textPaint.setColor(-1);
-        String M0 = on6.M0(2131754711, null);
-        String M02 = on6.M0(2131751562, null);
-        String M03 = on6.M0(2131745654, null);
+        String M0 = wi6.M0(2131754711, null);
+        String M02 = wi6.M0(2131751559, null);
+        String M03 = wi6.M0(2131745640, null);
         Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
         this.e = new StaticLayout(M0, textPaint, (int) textPaint.measureText(M0), alignment, 1.0f, 0.0f, false);
         this.f = new StaticLayout(M02, textPaint, (int) textPaint.measureText(M02), alignment, 1.0f, 0.0f, false);
@@ -100,23 +100,23 @@ public final class o4 extends View {
         Drawable mutate = activity.getDrawable(2131231277).mutate();
         this.d = mutate;
         mutate.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-        bi9 bi9Var = new bi9(2131623956, cm.M(48.0f), cm.M(48.0f), true, null);
-        this.b0 = bi9Var;
-        bi9Var.G(1);
-        bi9Var.L(90);
-        bi9Var.N(this);
-        this.c0 = activity.getDrawable(2131230929).mutate();
+        cd9 cd9Var = new cd9(2131623956, bm.M(48.0f), bm.M(48.0f), true, null);
+        this.V = cd9Var;
+        cd9Var.G(1);
+        cd9Var.L(90);
+        cd9Var.N(this);
+        this.W = activity.getDrawable(2131230929).mutate();
         paint.setColor(-1);
         paint.setAlpha(20);
-        w2a f0 = j6c.f0(cm.M(52.0f), 0, lq2.o(-1, 76));
-        this.W = f0;
-        f0.setCallback(this);
+        tx9 g0 = p0c.g0(bm.M(52.0f), 0, fp2.p(-1, 76));
+        this.T = g0;
+        g0.setCallback(this);
     }
 
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        this.W.setState(getDrawableState());
+        this.T.setState(getDrawableState());
     }
 
     @Override
@@ -133,20 +133,20 @@ public final class o4 extends View {
     @Override
     public final void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
-        w2a w2aVar = this.W;
-        if (w2aVar != null) {
-            w2aVar.jumpToCurrentState();
+        tx9 tx9Var = this.T;
+        if (tx9Var != null) {
+            tx9Var.jumpToCurrentState();
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ValueAnimator valueAnimator = this.f0;
+        ValueAnimator valueAnimator = this.c0;
         if (valueAnimator != null) {
             valueAnimator.cancel();
-            this.f0 = null;
-            this.b0.stop();
+            this.c0 = null;
+            this.V.stop();
         }
     }
 
@@ -155,66 +155,66 @@ public final class o4 extends View {
         Rect rect;
         float f;
         Rect rect2;
-        if (!this.V) {
-            boolean z = this.H;
+        if (!this.S) {
+            boolean z = this.E;
             float f2 = this.x;
             if (z) {
-                float M = (cm.M(2.0f) * 0.04f) + f2;
+                float M = (bm.M(2.0f) * 0.04f) + f2;
                 this.x = M;
-                if (M > cm.M(4.0f)) {
-                    this.x = cm.M(4.0f);
-                    this.H = false;
+                if (M > bm.M(4.0f)) {
+                    this.x = bm.M(4.0f);
+                    this.E = false;
                 }
             } else {
-                float M2 = f2 - (cm.M(2.0f) * 0.04f);
+                float M2 = f2 - (bm.M(2.0f) * 0.04f);
                 this.x = M2;
                 if (M2 < 0.0f) {
                     this.x = 0.0f;
-                    this.H = true;
+                    this.E = true;
                 }
             }
-            boolean z2 = this.I;
+            boolean z2 = this.F;
             float f3 = this.y;
             if (z2) {
-                float M3 = (cm.M(4.0f) * 0.03f) + f3;
+                float M3 = (bm.M(4.0f) * 0.03f) + f3;
                 this.y = M3;
-                if (M3 > cm.M(10.0f)) {
-                    this.y = cm.M(10.0f);
-                    this.I = false;
+                if (M3 > bm.M(10.0f)) {
+                    this.y = bm.M(10.0f);
+                    this.F = false;
                 }
             } else {
-                float M4 = f3 - (cm.M(5.0f) * 0.03f);
+                float M4 = f3 - (bm.M(5.0f) * 0.03f);
                 this.y = M4;
-                if (M4 < cm.M(5.0f)) {
-                    this.y = cm.M(5.0f);
-                    this.I = true;
+                if (M4 < bm.M(5.0f)) {
+                    this.y = bm.M(5.0f);
+                    this.F = true;
                 }
             }
             invalidate();
         }
-        this.y = (cm.M(8.0f) * 0.005f) + this.y;
+        this.y = (bm.M(8.0f) * 0.005f) + this.y;
         int measuredWidth = getMeasuredWidth();
         int i = this.w;
-        this.R.set(ny6.y(46.0f, measuredWidth, i), cm.M(40.0f), getMeasuredWidth() - cm.M(46.0f), cm.M(40.0f) + i);
+        this.O.set(j47.x(46.0f, measuredWidth, i), bm.M(40.0f), getMeasuredWidth() - bm.M(46.0f), bm.M(40.0f) + i);
         canvas.save();
-        canvas.translate(0.0f, cm.M(40.0f));
+        canvas.translate(0.0f, bm.M(40.0f));
         canvas.save();
         float a = this.r.a(0.1f);
         float f4 = i;
         float f5 = f4 / 2.0f;
         canvas.scale(a, a, rect.centerX(), rect.top + f5);
-        canvas.translate(((this.O + getMeasuredWidth()) - cm.M(46.0f)) - f4, 0.0f);
-        boolean z3 = this.V;
+        canvas.translate(((this.L + getMeasuredWidth()) - bm.M(46.0f)) - f4, 0.0f);
+        boolean z3 = this.S;
         FabBackgroundDrawable fabBackgroundDrawable = this.b;
         if (z3) {
             f = 2.0f;
-            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a0, 31);
+            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.U, 31);
             fabBackgroundDrawable.draw(canvas);
             Drawable drawable = this.d;
             if (drawable instanceof BitmapDrawable) {
                 BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
                 if (bitmapDrawable.getBitmap() != null) {
-                    canvas.drawBitmap(bitmapDrawable.getBitmap(), (Rect) null, bitmapDrawable.getBounds(), this.e0);
+                    canvas.drawBitmap(bitmapDrawable.getBitmap(), (Rect) null, bitmapDrawable.getBounds(), this.b0);
                 }
             }
             canvas.restore();
@@ -225,50 +225,50 @@ public final class o4 extends View {
         }
         canvas.save();
         StaticLayout staticLayout = this.f;
-        canvas.translate(f5 - (staticLayout.getWidth() / f), cm.M(4.0f) + i);
+        canvas.translate(f5 - (staticLayout.getWidth() / f), bm.M(4.0f) + i);
         staticLayout.draw(canvas);
         canvas.restore();
-        if (this.K) {
-            this.W.setBounds(cm.M(4.0f), cm.M(4.0f), i - cm.M(4.0f), i - cm.M(4.0f));
-            this.W.draw(canvas);
+        if (this.H) {
+            this.T.setBounds(bm.M(4.0f), bm.M(4.0f), i - bm.M(4.0f), i - bm.M(4.0f));
+            this.T.draw(canvas);
         }
         canvas.restore();
-        this.Q.set(cm.M(46.0f), cm.M(40.0f), cm.M(46.0f) + i, cm.M(40.0f) + i);
+        this.N.set(bm.M(46.0f), bm.M(40.0f), bm.M(46.0f) + i, bm.M(40.0f) + i);
         canvas.save();
         float a2 = this.n.a(0.1f);
         canvas.scale(a2, a2, rect2.centerX(), rect2.top + f5);
-        canvas.translate(this.N + cm.M(46.0f), 0.0f);
-        if (!this.V) {
-            gz5 gz5Var = this.d0;
-            gz5Var.c();
+        canvas.translate(this.K + bm.M(46.0f), 0.0f);
+        if (!this.S) {
+            wu5 wu5Var = this.a0;
+            wu5Var.c();
             float f6 = (int) f5;
-            gz5Var.a(canvas, f6, f6, this);
+            wu5Var.a(canvas, f6, f6, this);
         }
         this.a.draw(canvas);
-        if (this.V) {
+        if (this.S) {
             canvas.save();
             StaticLayout staticLayout2 = this.h;
-            canvas.translate(f5 - (staticLayout2.getWidth() / f), cm.M(4.0f) + i);
+            canvas.translate(f5 - (staticLayout2.getWidth() / f), bm.M(4.0f) + i);
             staticLayout2.draw(canvas);
             canvas.restore();
         } else {
             canvas.save();
             StaticLayout staticLayout3 = this.e;
-            canvas.translate(f5 - (staticLayout3.getWidth() / f), cm.M(4.0f) + i);
+            canvas.translate(f5 - (staticLayout3.getWidth() / f), bm.M(4.0f) + i);
             staticLayout3.draw(canvas);
             canvas.restore();
         }
         canvas.save();
-        canvas.translate(cm.M(6.0f), cm.M(6.0f));
-        this.b0.draw(canvas);
+        canvas.translate(bm.M(6.0f), bm.M(6.0f));
+        this.V.draw(canvas);
         canvas.restore();
-        if (!this.K) {
-            this.W.setBounds(cm.M(4.0f), cm.M(4.0f), i - cm.M(4.0f), i - cm.M(4.0f));
-            this.W.draw(canvas);
+        if (!this.H) {
+            this.T.setBounds(bm.M(4.0f), bm.M(4.0f), i - bm.M(4.0f), i - bm.M(4.0f));
+            this.T.draw(canvas);
         }
         canvas.restore();
         canvas.restore();
-        if (this.J) {
+        if (this.G) {
             invalidate();
         }
     }
@@ -289,9 +289,9 @@ public final class o4 extends View {
                 for (int i = 0; i < l4Var.b; i++) {
                     o4 o4Var = l4Var.g;
                     if (i == 0) {
-                        rect.set(o4Var.Q);
+                        rect.set(o4Var.N);
                     } else if (i == 1) {
-                        rect.set(o4Var.R);
+                        rect.set(o4Var.O);
                     } else {
                         rect.setEmpty();
                     }
@@ -312,12 +312,12 @@ public final class o4 extends View {
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         int i3 = this.w;
-        this.P = (getMeasuredWidth() / 2.0f) - ((i3 / 2.0f) + cm.M(46.0f));
-        int E = wz8.E(28.0f, i3, 2);
-        this.c.setBounds(E, E, cm.M(28.0f) + E, cm.M(28.0f) + E);
-        this.d.setBounds(E, E, cm.M(28.0f) + E, cm.M(28.0f) + E);
-        Paint paint = this.a0;
-        paint.setStrokeWidth(cm.M(3.0f));
+        this.M = (getMeasuredWidth() / 2.0f) - ((i3 / 2.0f) + bm.M(46.0f));
+        int E = vu8.E(28.0f, i3, 2);
+        this.c.setBounds(E, E, bm.M(28.0f) + E, bm.M(28.0f) + E);
+        this.d.setBounds(E, E, bm.M(28.0f) + E, bm.M(28.0f) + E);
+        Paint paint = this.U;
+        paint.setStrokeWidth(bm.M(3.0f));
         paint.setColor(-1);
     }
 
@@ -327,35 +327,35 @@ public final class o4 extends View {
     }
 
     public void setListener(n4 n4Var) {
-        this.U = n4Var;
+        this.R = n4Var;
     }
 
     public void setRetryMod(boolean z) {
-        this.V = z;
+        this.S = z;
         FabBackgroundDrawable fabBackgroundDrawable = this.b;
         if (z) {
             fabBackgroundDrawable.setColor(-1);
             return;
         }
-        this.b0.start();
-        gz5 gz5Var = this.d0;
-        if (!gz5Var.e) {
+        this.V.start();
+        wu5 wu5Var = this.a0;
+        if (!wu5Var.e) {
             invalidate();
         }
-        gz5Var.e = true;
+        wu5Var.e = true;
         fabBackgroundDrawable.setColor(-1041108);
         ValueAnimator ofInt = ValueAnimator.ofInt(0, 60, 0, 0, 60, 0, 0, 0, 0);
-        this.f0 = ofInt;
+        this.c0 = ofInt;
         ofInt.addUpdateListener(new k4(this, (byte) 2));
-        this.f0.setDuration(1500L);
-        this.f0.setRepeatMode(1);
-        this.f0.setRepeatCount(-1);
-        this.f0.start();
+        this.c0.setDuration(1500L);
+        this.c0.setRepeatMode(1);
+        this.c0.setRepeatCount(-1);
+        this.c0.start();
     }
 
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
-        if (this.W != drawable && !super.verifyDrawable(drawable)) {
+        if (this.T != drawable && !super.verifyDrawable(drawable)) {
             return false;
         }
         return true;

@@ -1,41 +1,48 @@
 package defpackage;
 public final class k53 implements Runnable {
     public final byte a;
-    public final o53 b;
-    public final t43 c;
+    public final l53 b;
+    public final l33 c;
 
-    public k53(o53 o53Var, t43 t43Var, byte b) {
+    public k53(l53 l53Var, l33 l33Var, byte b) {
         this.a = b;
-        this.b = o53Var;
-        this.c = t43Var;
+        this.b = l53Var;
+        this.c = l33Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        o53 o53Var = this.b;
+        l33 l33Var = this.c;
+        l53 l53Var = this.b;
         switch (b) {
             case 0:
-                e63 e63Var = o53Var.f;
-                if (e63Var != null) {
-                    e63Var.b(obj);
+                w43 w43Var = l53Var.f;
+                if (w43Var != null) {
+                    w43Var.b(l33Var);
                     return;
                 } else {
-                    j36.e("callback");
+                    ry5.e("callback");
+                    throw null;
+                }
+            case 1:
+                w43 w43Var2 = l53Var.f;
+                if (w43Var2 != null) {
+                    w43Var2.b(l33Var);
+                    return;
+                } else {
+                    ry5.e("callback");
                     throw null;
                 }
             default:
-                e63 e63Var2 = o53Var.f;
-                if (e63Var2 != null) {
-                    if (obj == null) {
-                        obj = new s43("No provider data returned", (byte) 2);
-                    }
-                    e63Var2.b(obj);
+                w43 w43Var3 = l53Var.f;
+                if (w43Var3 != null) {
+                    w43Var3.b(l33Var);
                     return;
+                } else {
+                    ry5.e("callback");
+                    throw null;
                 }
-                j36.e("callback");
-                throw null;
         }
     }
 }

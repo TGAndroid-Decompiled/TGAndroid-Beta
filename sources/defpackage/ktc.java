@@ -1,38 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import androidx.core.widget.NestedScrollView;
-public final class ktc extends NestedScrollView {
-    public boolean c0;
-    public final ltc d0;
+import org.telegram.messenger.video.VideoPlayerRewinder;
+public final class ktc implements Runnable {
+    public final byte a;
+    public final VideoPlayerRewinder b;
 
-    public ktc(ltc ltcVar, Context context) {
-        super(context);
-        this.d0 = ltcVar;
+    public ktc(VideoPlayerRewinder videoPlayerRewinder, byte b) {
+        this.a = b;
+        this.b = videoPlayerRewinder;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.d0.y0();
-    }
-
-    @Override
-    public final void onMeasure(int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ktc.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.d0.y0();
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.c0) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerRewinder videoPlayerRewinder = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerRewinder.a(videoPlayerRewinder);
+                return;
+            default:
+                VideoPlayerRewinder.b(videoPlayerRewinder);
+                return;
         }
-        super.requestLayout();
     }
 }

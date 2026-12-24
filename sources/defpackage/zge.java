@@ -1,23 +1,17 @@
 package defpackage;
+public final class zge implements m08 {
+    public static final zge a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zge extends c4 {
-    public static final Parcelable.Creator<zge> CREATOR = new rfe((byte) 3);
-    public final int a;
-    public final wyd b;
-
-    public zge(int i, wyd wydVar) {
-        this.a = i;
-        this.b = wydVar;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.k(parcel, 3, this.b, i);
-        hkf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

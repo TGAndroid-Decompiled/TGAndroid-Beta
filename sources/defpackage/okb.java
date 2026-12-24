@@ -1,36 +1,44 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-public final class okb extends ImageReceiver {
-    public final f6c Q1;
-    public final pkb R1;
+import android.graphics.Insets;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+public final class okb implements View.OnApplyWindowInsetsListener {
+    public final pkb a;
 
-    public okb(pkb pkbVar, f6c f6cVar) {
-        super(null);
-        this.R1 = pkbVar;
-        this.Q1 = f6cVar;
+    public okb(pkb pkbVar) {
+        this.a = pkbVar;
     }
 
     @Override
-    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
-        pkb pkbVar = this.R1;
-        ImageView imageView = pkbVar.N;
-        if ((drawable instanceof BitmapDrawable) && pkbVar.O == 0) {
-            int J0 = cm.J0(((BitmapDrawable) drawable).getBitmap());
-            pkbVar.O = J0;
-            if (J0 != -1 && J0 != 0) {
-                imageView.setBackground(j6c.Y(cm.M(12.0f), pkbVar.O));
-            } else {
-                int i3 = j6c.k5;
-                f6c f6cVar = this.Q1;
-                pkbVar.O = j6c.u0(i3, f6cVar);
-                m7c.B(imageView, j6c.Y(cm.M(12.0f), pkbVar.O), m7c.M(i3), f6cVar);
-            }
-            invalidate();
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        pkb pkbVar = this.a;
+        bm6 bm6Var = pkbVar.b;
+        Rect rect = pkbVar.h;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 30) {
+            Insets insets = windowInsets.getInsets(647);
+            i = insets.left;
+            i2 = insets.top;
+            i3 = insets.right;
+            i4 = insets.bottom;
+            rect.set(i, i2, i3, i4);
+        } else {
+            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
         }
-        return super.g0(drawable, str, i, z, i2);
+        bm6Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        bm6Var.requestLayout();
+        if (i5 >= 30) {
+            windowInsets2 = WindowInsets.CONSUMED;
+            return windowInsets2;
+        }
+        return windowInsets.consumeSystemWindowInsets();
     }
 }

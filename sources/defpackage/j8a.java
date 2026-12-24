@@ -1,88 +1,52 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class j8a {
-    public static final Pattern c = Pattern.compile("[0-9]+");
-    public int a;
-    public ArrayList b;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+public final class j8a implements Runnable {
+    public final byte a;
+    public final q8a b;
+    public final long c;
 
-    public final String a(String str, String str2, String str3, boolean z) {
-        int i;
-        int length = str.length();
-        int i2 = this.a;
-        if (length >= i2) {
-            int i3 = 0;
-            Matcher matcher = c.matcher(str.substring(0, i2));
-            if (matcher.find()) {
-                i = Integer.parseInt(matcher.group(0));
-            } else {
-                i = 0;
-            }
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                pm8 pm8Var = (pm8) obj;
-                if (i >= pm8Var.a && i <= pm8Var.b && str.length() <= pm8Var.c) {
-                    if (z) {
-                        int i5 = pm8Var.d;
-                        if (((i5 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i5 & 1) != 0) || (str2 != null && (i5 & 2) != 0))) {
-                            return pm8Var.a(str, str2, str3);
-                        }
-                    } else if (str3 == null) {
-                        if (str2 == null) {
-                            return pm8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null && (pm8Var.d & 2) != 0) {
-                            return pm8Var.a(str, str2, str3);
-                        }
-                    } else {
-                        if ((pm8Var.d & 1) != 0) {
-                            return pm8Var.a(str, str2, str3);
-                        }
-                        if (str2 == null) {
-                            continue;
-                        } else {
-                            return pm8Var.a(str, str2, str3);
-                        }
-                    }
+    public j8a(q8a q8aVar, long j, byte b) {
+        this.a = b;
+        this.b = q8aVar;
+        this.c = j;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        q8a q8aVar = this.b;
+        switch (b) {
+            case 0:
+                kp6 kp6Var = q8aVar.getMessagesController().T;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) kp6Var.f(j2);
+                if (dialog != null) {
+                    dialog.unread_count = 0;
+                    q8aVar.getMessagesController().U.l(dialog.id);
                 }
-            }
-            if (!z) {
-                if (str2 != null) {
-                    ArrayList arrayList2 = this.b;
-                    int size2 = arrayList2.size();
-                    while (i3 < size2) {
-                        Object obj2 = arrayList2.get(i3);
-                        i3++;
-                        pm8 pm8Var2 = (pm8) obj2;
-                        if (i >= pm8Var2.a && i <= pm8Var2.b && str.length() <= pm8Var2.c && (str3 == null || (pm8Var2.d & 1) != 0)) {
-                            return pm8Var2.a(str, str2, str3);
-                        }
-                    }
-                    return null;
-                } else if (str3 != null) {
-                    ArrayList arrayList3 = this.b;
-                    int size3 = arrayList3.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList3.get(i3);
-                        i3++;
-                        pm8 pm8Var3 = (pm8) obj3;
-                        if (i >= pm8Var3.a && i <= pm8Var3.b && str.length() <= pm8Var3.c && (str2 == null || (pm8Var3.d & 2) != 0)) {
-                            return pm8Var3.a(str, str2, str3);
-                        }
-                    }
-                    return null;
-                } else {
-                    return null;
-                }
-            }
-            return null;
+                q8aVar.getMessagesStorage().a.b(new j8a(q8aVar, j2, (byte) 1));
+                en7 messagesStorage = q8aVar.getMessagesStorage();
+                messagesStorage.a.b(new gl7(messagesStorage, 1, j2, (byte) 0));
+                q8aVar.getNotificationCenter().k(3, new Object[0]);
+                q8aVar.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
+                return;
+            case 1:
+                bm.g3(new j8a(q8aVar, j, (byte) 2));
+                return;
+            case 2:
+                vy7 notificationsController = q8aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.L(null, j3, 0, Integer.MAX_VALUE, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                q8aVar.getNotificationsController().J(longSparseIntArray);
+                return;
+            default:
+                q8aVar.getMessagesController().V(0, j, false);
+                return;
         }
-        return null;
     }
 }

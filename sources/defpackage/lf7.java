@@ -1,20 +1,41 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class lf7 extends cn {
-    public final of7 a;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.tl.TL_update;
+public final class lf7 implements Runnable {
+    public final byte a;
+    public final pk7 b;
+    public final TL_update.TL_updatePeerBlocked c;
 
-    public lf7(of7 of7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = of7Var;
+    public lf7(pk7 pk7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = tL_updatePeerBlocked;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = i5 + i3;
-        int i7 = this.measuredSize;
-        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
+        pk7 pk7Var = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new lf7(pk7Var, tL_updatePeerBlocked, (byte) 1));
+                return;
+            default:
+                long F1 = fc7.F1(tL_updatePeerBlocked.peer_id);
+                boolean z = tL_updatePeerBlocked.blocked;
+                LongSparseIntArray longSparseIntArray = pk7Var.z0;
+                if (z) {
+                    if (longSparseIntArray.indexOfKey(F1) < 0) {
+                        longSparseIntArray.put(F1, 1);
+                    }
+                } else {
+                    longSparseIntArray.delete(F1);
+                }
+                pk7Var.getNotificationCenter().k(46, new Object[0]);
+                pk7Var.Q1().m0(F1, tL_updatePeerBlocked.blocked_my_stories_from, false);
+                return;
+        }
     }
 }

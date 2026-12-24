@@ -1,22 +1,24 @@
 package defpackage;
-public final class k9e {
-    public static final k9e c;
-    public static final k9e d;
-    public final boolean a;
-    public final RuntimeException b;
 
-    static {
-        if (cae.f) {
-            d = null;
-            c = null;
-            return;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+public abstract class k9e {
+    public static void a(InputStream inputStream, ByteArrayOutputStream byteArrayOutputStream) {
+        inputStream.getClass();
+        byte[] bArr = new byte[8192];
+        int read = inputStream.read(bArr);
+        while (read >= 0) {
+            byteArrayOutputStream.write(bArr, 0, read);
+            read = inputStream.read(bArr);
         }
-        d = new k9e(false, null);
-        c = new k9e(true, null);
     }
 
-    public k9e(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    public static final byte[] b(InputStream inputStream) {
+        inputStream.getClass();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(8192, inputStream.available()));
+        a(inputStream, byteArrayOutputStream);
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        byteArray.getClass();
+        return byteArray;
     }
 }

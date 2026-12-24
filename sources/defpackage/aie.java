@@ -1,17 +1,50 @@
 package defpackage;
-public final class aie implements j58 {
-    public static final aie a = new Object();
 
-    static {
-        cyb.w(cyb.l(nxd.class, new mwd(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class aie extends c4 {
+    public static final Parcelable.Creator<aie> CREATOR = new uhe((byte) 12);
+    public final ste a;
+    public final ste b;
+
+    public aie(ste steVar, ste steVar2) {
+        this.a = steVar;
+        this.b = steVar2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof aie) {
+            aie aieVar = (aie) obj;
+            if (o9f.a(this.a, aieVar.a) && o9f.a(this.b, aieVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public final void writeToParcel(Parcel parcel, int i) {
+        byte[] p;
+        int r = ucf.r(parcel, 20293);
+        byte[] bArr = null;
+        ste steVar = this.a;
+        if (steVar == null) {
+            p = null;
+        } else {
+            p = steVar.p();
         }
-        throw new ClassCastException();
+        ucf.c(parcel, 1, p);
+        ste steVar2 = this.b;
+        if (steVar2 != null) {
+            bArr = steVar2.p();
+        }
+        ucf.c(parcel, 2, bArr);
+        ucf.s(parcel, r);
     }
 }

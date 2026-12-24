@@ -1,33 +1,25 @@
 package defpackage;
-public final class x63 implements Runnable {
-    public final byte a;
-    public final e63 b;
-    public final s35 c;
 
-    public x63(e63 e63Var, s35 s35Var, byte b) {
-        this.a = b;
-        this.b = e63Var;
-        this.c = s35Var;
+import android.security.keystore.KeyGenParameterSpec;
+import javax.crypto.KeyGenerator;
+public abstract class x63 {
+    public static KeyGenParameterSpec a(KeyGenParameterSpec.Builder builder) {
+        return builder.build();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        e63 e63Var = this.b;
-        switch (b) {
-            case 0:
-                e63Var.b(obj);
-                return;
-            case 1:
-                if (obj == null) {
-                    obj = new r35("No provider data returned", (byte) 2);
-                }
-                e63Var.b(obj);
-                return;
-            default:
-                e63Var.b(obj);
-                return;
-        }
+    public static KeyGenParameterSpec.Builder b(String str, int i) {
+        return new KeyGenParameterSpec.Builder(str, i);
+    }
+
+    public static void c(KeyGenerator keyGenerator, KeyGenParameterSpec keyGenParameterSpec) {
+        keyGenerator.init(keyGenParameterSpec);
+    }
+
+    public static void d(KeyGenParameterSpec.Builder builder) {
+        builder.setBlockModes("CBC");
+    }
+
+    public static void e(KeyGenParameterSpec.Builder builder) {
+        builder.setEncryptionPaddings("PKCS7Padding");
     }
 }

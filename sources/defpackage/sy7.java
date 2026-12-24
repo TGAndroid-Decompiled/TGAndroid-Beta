@@ -1,27 +1,66 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class sy7 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final pz7 b;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class sy7 {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public final String d;
+    public final TLRPC.User e;
+    public final TLRPC.Chat f;
+    public final kx7 g;
+    public final long h;
+    public final String i;
+    public final long[] j;
+    public final int k;
+    public final Uri l;
+    public final byte m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final byte q;
+    public final vy7 r;
 
-    public sy7(pz7 pz7Var, byte b) {
-        this.a = b;
-        this.b = pz7Var;
+    public sy7(vy7 vy7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, kx7 kx7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
+        this.r = vy7Var;
+        this.h = j2;
+        this.i = str2;
+        this.j = jArr;
+        this.k = i2;
+        this.l = uri;
+        this.m = i3;
+        this.n = z2;
+        this.o = z3;
+        this.p = z4;
+        this.q = i4;
+        this.a = i;
+        this.d = str;
+        this.e = user;
+        this.f = chat;
+        this.g = kx7Var;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        pz7 pz7Var = this.b;
-        switch (b) {
-            case 0:
-                pz7Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pz7Var.m2();
-                return;
-            default:
-                pz7Var.x1();
-                return;
+    public final void a() {
+        kx7 kx7Var = this.g;
+        boolean z = l21.a;
+        int i = this.a;
+        if (z) {
+            StringBuilder m = nu9.m(i, "show dialog notification with id ", " ");
+            m.append(this.b);
+            m.append(" user=");
+            m.append(this.e);
+            m.append(" chat=");
+            m.append(this.f);
+            zf4.l(m.toString());
+        }
+        try {
+            vy7.m0.e(null, i, kx7Var.b());
+        } catch (SecurityException e) {
+            zf4.g(e, true);
+            this.r.P(kx7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
         }
     }
 }

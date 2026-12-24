@@ -1,48 +1,15 @@
 package defpackage;
-
-import android.graphics.Point;
-public final class o8c extends nee {
-    public final byte a;
-    public final r18 b;
-
-    public o8c(r18 r18Var, byte b) {
-        this.a = b;
-        this.b = r18Var;
+public enum o8c extends t9c {
+    public o8c() {
+        super("BogusComment", 42);
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((i5d) this.b).w.invalidate();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                Point point = cm.q;
-                boolean z2 = false;
-                if (point.x <= point.y) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i <= i2) {
-                    z2 = true;
-                }
-                if (z == z2) {
-                    ((f9c) this.b).C0.invalidate();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        rl1Var.q();
+        t6c t6cVar = new t6c();
+        t6cVar.e.append(rl1Var.f('>'));
+        d7cVar.g(t6cVar);
+        d7cVar.a(t9c.a);
     }
 }

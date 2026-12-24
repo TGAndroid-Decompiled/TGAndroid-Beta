@@ -1,27 +1,25 @@
 package defpackage;
 public final class rmb implements Runnable {
-    public final smb a;
+    public final byte a;
+    public final xnb b;
 
-    public rmb(smb smbVar) {
-        this.a = smbVar;
-    }
-
-    public final void a() {
-        smb smbVar = this.a;
-        if (smbVar.U) {
-            return;
-        }
-        smbVar.U = true;
-        smbVar.M.clear();
-        smbVar.N.clear();
-        smbVar.J.clear();
-        smbVar.I.clear();
-        smbVar.K.clear();
-        smbVar.L.clear();
+    public rmb(xnb xnbVar, byte b) {
+        this.a = b;
+        this.b = xnbVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rmb.run():void");
+        byte b = this.a;
+        xnb xnbVar = this.b;
+        switch (b) {
+            case 0:
+                xnbVar.j0(false);
+                xnbVar.f2 = null;
+                return;
+            default:
+                xnbVar.T();
+                return;
+        }
     }
 }

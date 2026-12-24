@@ -1,153 +1,59 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class sw2 extends c4 {
-    public final int a;
-    public final int b;
-    public final PendingIntent c;
-    public final String d;
-    public final Integer e;
-    public static final sw2 f = new sw2(0, null, null);
-    public static final Parcelable.Creator<sw2> CREATOR = new evd((byte) 2);
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
+public final class sw2 implements Runnable {
+    public final byte a;
+    public final ContactsActivity b;
 
-    public sw2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
-        this.a = i;
-        this.b = i2;
-        this.c = pendingIntent;
-        this.d = str;
-        this.e = num;
-    }
-
-    public static String d(int i) {
-        if (i != 99) {
-            if (i != 1500) {
-                switch (i) {
-                    case -1:
-                        return "UNKNOWN";
-                    case 0:
-                        return "SUCCESS";
-                    case 1:
-                        return "SERVICE_MISSING";
-                    case 2:
-                        return "SERVICE_VERSION_UPDATE_REQUIRED";
-                    case 3:
-                        return "SERVICE_DISABLED";
-                    case 4:
-                        return "SIGN_IN_REQUIRED";
-                    case 5:
-                        return "INVALID_ACCOUNT";
-                    case 6:
-                        return "RESOLUTION_REQUIRED";
-                    case 7:
-                        return "NETWORK_ERROR";
-                    case 8:
-                        return "INTERNAL_ERROR";
-                    case 9:
-                        return "SERVICE_INVALID";
-                    case 10:
-                        return "DEVELOPER_ERROR";
-                    case 11:
-                        return "LICENSE_CHECK_FAILED";
-                    default:
-                        switch (i) {
-                            case 13:
-                                return "CANCELED";
-                            case 14:
-                                return "TIMEOUT";
-                            case 15:
-                                return "INTERRUPTED";
-                            case 16:
-                                return "API_UNAVAILABLE";
-                            case 17:
-                                return "SIGN_IN_FAILED";
-                            case 18:
-                                return "SERVICE_UPDATING";
-                            case 19:
-                                return "SERVICE_MISSING_PERMISSION";
-                            case 20:
-                                return "RESTRICTED_PROFILE";
-                            case 21:
-                                return "API_VERSION_UPDATE_REQUIRED";
-                            case 22:
-                                return "RESOLUTION_ACTIVITY_NOT_FOUND";
-                            case 23:
-                                return "API_DISABLED";
-                            case 24:
-                                return "API_DISABLED_FOR_CONNECTION";
-                            case 25:
-                                return "API_INSTALL_REQUIRED";
-                            default:
-                                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                                sb.append("UNKNOWN_ERROR_CODE(");
-                                sb.append(i);
-                                sb.append(")");
-                                return sb.toString();
-                        }
-                }
-            }
-            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
-        }
-        return "UNFINISHED";
-    }
-
-    public final boolean b() {
-        if (this.b != 0 && this.c != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        if (this.b == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof sw2)) {
-            return false;
-        }
-        sw2 sw2Var = (sw2) obj;
-        if (this.b == sw2Var.b && ghf.a(this.c, sw2Var.c) && ghf.a(this.d, sw2Var.d) && ghf.a(this.e, sw2Var.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
-    }
-
-    public final String toString() {
-        lu4 lu4Var = new lu4(this);
-        lu4Var.f(d(this.b), "statusCode");
-        lu4Var.f(this.c, "resolution");
-        lu4Var.f(this.d, "message");
-        lu4Var.f(this.e, "clientMethodKey");
-        return lu4Var.toString();
+    public sw2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        hkf.k(parcel, 3, this.c, i);
-        hkf.l(parcel, 4, this.d);
-        hkf.i(parcel, 5, this.e);
-        hkf.s(parcel, r);
-    }
-
-    public sw2(int i, PendingIntent pendingIntent, String str) {
-        this(1, i, pendingIntent, str, null);
+    public final void run() {
+        float f;
+        int i;
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.f0 = null;
+                return;
+            default:
+                ob4 ob4Var = contactsActivity.a;
+                if (contactsActivity.r) {
+                    f = 0.0f;
+                } else {
+                    f = 1.0f;
+                }
+                ob4Var.c(f);
+                xw2 xw2Var = contactsActivity.b;
+                float f2 = ob4Var.f;
+                ArrayList arrayList = xw2Var.O;
+                xw2Var.M = f2;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((x96) arrayList.get(i2)).setLetterProgress(f2);
+                }
+                xw2 xw2Var2 = contactsActivity.b;
+                if (contactsActivity.r) {
+                    i = 1;
+                } else {
+                    i = 2;
+                }
+                xw2Var2.Y(i, false);
+                contactsActivity.d.B0(0);
+                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(a73.h).withEndAction(new sw2(contactsActivity, (byte) 0));
+                contactsActivity.f0 = withEndAction;
+                withEndAction.start();
+                if (contactsActivity.r) {
+                    ob4Var.e = (byte) 80;
+                    ob4Var.a(1.0f);
+                    return;
+                }
+                return;
+        }
     }
 }

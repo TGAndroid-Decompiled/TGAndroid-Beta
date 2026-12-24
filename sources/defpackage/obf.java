@@ -1,18 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
 public abstract class obf {
-    public static final Object a(Object obj, Object obj2) {
-        if (obj == null) {
-            return obj2;
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = w89.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() != 0) {
+            byte[] decode = Base64.decode(optString, 11);
+            decode.getClass();
+            return decode;
         }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+        throw new JSONException("Challenge not found in request or is unexpectedly empty");
     }
 }

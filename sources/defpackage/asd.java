@@ -1,15 +1,28 @@
 package defpackage;
-public final class asd implements jf0 {
-    public final za5 a;
+public final class asd extends kqd {
+    public static final asd n = new asd(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    public asd(za5 za5Var) {
-        this.a = za5Var;
+    public asd(Object obj, Object[] objArr, int i) {
+        super((byte) 0);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    public static defpackage.asd c(int r19, java.lang.Object[] r20, defpackage.kq r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.asd.c(int, java.lang.Object[], kq):asd");
     }
 
     @Override
-    public final void a(boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        yo9 yo9Var = this.a.y;
-        yo9Var.sendMessage(yo9Var.obtainMessage(1, valueOf));
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.asd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

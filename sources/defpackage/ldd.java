@@ -1,59 +1,43 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class ldd extends yqc {
-    public static final int b = 0;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class ldd extends ep {
+    public final Pattern d;
 
-    static {
-        yqc.h(new yqc());
+    public ldd() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
     }
 
     @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        mdd mddVar = (mdd) view;
-        zdd zddVar = mddVar.C0;
-        if (zddVar != null) {
-            zddVar.h.remove(mddVar);
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (b && (i = Build.VERSION.SDK_INT) < 29) {
+            boolean z = kdd.a;
+            if (i >= 26) {
+                packageInfo = mx5.c();
+            } else {
+                try {
+                    packageInfo = kdd.b();
+                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                    packageInfo = null;
+                }
+            }
+            if (packageInfo == null) {
+                return false;
+            }
+            Matcher matcher = this.d.matcher(packageInfo.versionName);
+            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
+                return false;
+            }
+            return true;
         }
-        ValueAnimator valueAnimator = mddVar.F0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        mddVar.D0 = 1.0f;
-        mddVar.H.setAlpha(1.0f);
-        mddVar.B0 = (TL_wallet.nftItem) zqcVar.H;
-        mddVar.C0 = (zdd) zqcVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = mddVar.B0.gift;
-        mddVar.k(false, true, 0.0f);
-        mddVar.i(savedStarGift, true, false);
-        zdd zddVar2 = mddVar.C0;
-        if (zddVar2 != null) {
-            zddVar2.i(mddVar);
-        }
-    }
-
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        ?? o75Var = new o75(i, f6cVar, context);
-        o75Var.D0 = 1.0f;
-        o75Var.setStateListAnimator(null);
-        o75Var.setWillNotDraw(false);
-        return o75Var;
-    }
-
-    @Override
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) zqcVar.H).address, ((TL_wallet.nftItem) zqcVar2.H).address);
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
+        return b;
     }
 }

@@ -1,88 +1,154 @@
 package defpackage;
 
+import android.media.MediaRouter;
+import android.os.Bundle;
+import android.view.Display;
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public final class x37 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final byte c;
-    public final Object d;
+import java.util.HashSet;
+public final class x37 extends MediaRouter.Callback {
+    public final xp8 a;
 
-    public x37(uca ucaVar, int i, boolean z) {
-        this.a = (byte) 2;
-        this.d = ucaVar;
-        this.c = i;
-        this.b = z;
+    public x37(xp8 xp8Var) {
+        this.a = xp8Var;
     }
 
     @Override
-    public final void run() {
-        int i;
-        NativeByteBuffer byteBufferValue;
-        byte b = this.a;
-        boolean z = this.b;
-        byte b2 = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                l47 l47Var = (l47) obj;
-                if (z) {
-                    i = 2;
-                } else {
-                    i = 3;
-                    if (b2 != 0) {
-                        if (b2 == 1) {
-                            i = 4;
-                        } else if (b2 == 3) {
-                            i = 6;
-                        } else {
-                            i = 7;
-                            if (b2 != 5) {
-                                if (b2 == 7) {
-                                    i = 8;
-                                } else {
-                                    i = 5;
-                                }
-                            }
-                        }
-                    }
-                }
-                try {
-                    SQLiteCursor queryFinalized = l47Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    while (queryFinalized.next()) {
-                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
-                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                arrayList.add(TLdeserialize);
-                            }
-                            byteBufferValue.reuse();
-                        }
-                    }
-                    queryFinalized.dispose();
-                    cm.f3(new d47(l47Var, z, arrayList, b2));
-                    return;
-                } catch (Throwable th) {
-                    l47Var.getMessagesStorage().p(th, true);
-                    return;
-                }
-            case 1:
-                ((at8) obj).a.b.M2(b2, z);
-                return;
-            default:
-                uca ucaVar = (uca) obj;
-                ucaVar.o = null;
-                ucaVar.c(b2, z, true);
-                return;
+    public final void onRouteAdded(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        xp8 xp8Var = this.a;
+        if (xp8Var.n(routeInfo)) {
+            xp8Var.y();
         }
     }
 
-    public x37(Object obj, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = i;
+    @Override
+    public final void onRouteChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        String str;
+        xp8 xp8Var = this.a;
+        xp8Var.getClass();
+        if (xp8.s(routeInfo) == null && (o = xp8Var.o(routeInfo)) >= 0) {
+            vp8 vp8Var = (vp8) xp8Var.H.get(o);
+            String str2 = vp8Var.b;
+            CharSequence name = vp8Var.a.getName(xp8Var.a);
+            if (name != null) {
+                str = name.toString();
+            } else {
+                str = "";
+            }
+            n27 n27Var = new n27(str2, str);
+            xp8Var.u(vp8Var, n27Var);
+            vp8Var.c = n27Var.b();
+            xp8Var.y();
+        }
+    }
+
+    @Override
+    public final void onRouteGrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup, int i) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onRoutePresentationDisplayChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int i;
+        xp8 xp8Var = this.a;
+        int o = xp8Var.o(routeInfo);
+        if (o >= 0) {
+            vp8 vp8Var = (vp8) xp8Var.H.get(o);
+            Display presentationDisplay = routeInfo.getPresentationDisplay();
+            if (presentationDisplay != null) {
+                i = presentationDisplay.getDisplayId();
+            } else {
+                i = -1;
+            }
+            if (i != vp8Var.c.a.getInt("presentationDisplayId", -1)) {
+                o27 o27Var = vp8Var.c;
+                if (o27Var != null) {
+                    Bundle bundle = new Bundle(o27Var.a);
+                    ArrayList c = o27Var.c();
+                    ArrayList b = o27Var.b();
+                    HashSet a = o27Var.a();
+                    bundle.putInt("presentationDisplayId", i);
+                    bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+                    bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+                    bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+                    vp8Var.c = new o27(bundle);
+                    xp8Var.y();
+                    return;
+                }
+                vi6.i("descriptor must not be null");
+            }
+        }
+    }
+
+    @Override
+    public final void onRouteRemoved(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        xp8 xp8Var = this.a;
+        xp8Var.getClass();
+        if (xp8.s(routeInfo) == null && (o = xp8Var.o(routeInfo)) >= 0) {
+            xp8Var.H.remove(o);
+            xp8Var.y();
+        }
+    }
+
+    @Override
+    public final void onRouteSelected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        s37 a;
+        xp8 xp8Var = this.a;
+        if (routeInfo == xp8Var.s.getSelectedRoute(8388611)) {
+            wp8 s = xp8.s(routeInfo);
+            if (s != null) {
+                s.a.l();
+                return;
+            }
+            int o = xp8Var.o(routeInfo);
+            if (o >= 0) {
+                h65 h65Var = xp8Var.r;
+                String str = ((vp8) xp8Var.H.get(o)).b;
+                h65Var.a.removeMessages(262);
+                r37 d = h65Var.d(h65Var.s);
+                if (d != null && (a = d.a(str)) != null) {
+                    a.l();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onRouteUngrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onRouteUnselected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onRouteVolumeChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        xp8 xp8Var = this.a;
+        xp8Var.getClass();
+        if (xp8.s(routeInfo) == null && (o = xp8Var.o(routeInfo)) >= 0) {
+            vp8 vp8Var = (vp8) xp8Var.H.get(o);
+            int volume = routeInfo.getVolume();
+            if (volume != vp8Var.c.a.getInt("volume")) {
+                o27 o27Var = vp8Var.c;
+                if (o27Var != null) {
+                    Bundle bundle = new Bundle(o27Var.a);
+                    ArrayList c = o27Var.c();
+                    ArrayList b = o27Var.b();
+                    HashSet a = o27Var.a();
+                    bundle.putInt("volume", volume);
+                    bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+                    bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+                    bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+                    vp8Var.c = new o27(bundle);
+                    xp8Var.y();
+                    return;
+                }
+                vi6.i("descriptor must not be null");
+            }
+        }
     }
 }

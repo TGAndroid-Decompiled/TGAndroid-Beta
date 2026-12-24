@@ -1,24 +1,21 @@
 package defpackage;
+public final class er4 implements cqc {
+    public final byte a = 1;
+    public final nx1 b;
+    public final tr5 c;
 
-import j$.util.DesugarCollections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class er4 {
-    public static final er4 a = new Object();
-    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
-
-    public static cr4 a(nra nraVar) {
-        Map map = b;
-        map.getClass();
-        Object obj = map.get(nraVar);
-        if (obj != null) {
-            return (cr4) obj;
-        }
-        cq4.f(nraVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
-        return null;
+    public er4(nx1 nx1Var, tr5 tr5Var) {
+        this.b = nx1Var;
+        this.c = tr5Var;
     }
 
-    public final java.lang.Object b(defpackage.v03 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.er4.b(v03):java.lang.Object");
+    @Override
+    public final void a(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.er4.a(java.lang.Object):void");
+    }
+
+    public er4(tr5 tr5Var, nx1 nx1Var) {
+        this.c = tr5Var;
+        this.b = nx1Var;
     }
 }

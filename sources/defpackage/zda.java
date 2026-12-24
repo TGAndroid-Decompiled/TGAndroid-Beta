@@ -1,8 +1,25 @@
 package defpackage;
-public interface zda {
-    void finish();
 
-    void l(float f);
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class zda extends xkc {
+    public static final int b = 0;
 
-    void u(yk3 yk3Var);
+    static {
+        xkc.h(new xkc());
+    }
+
+    @Override
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        aea aeaVar = (aea) view;
+        aeaVar.setUser((TLRPC.User) ykcVar.H);
+        aeaVar.c(ykcVar.e, false);
+        aeaVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new aea(context, true, false, k0cVar, false);
+    }
 }

@@ -1,4 +1,36 @@
 package defpackage;
-public interface xz4 extends m05 {
-    Object invoke(Object obj);
+
+import java.util.Collection;
+import java.util.List;
+public final class xz4 {
+    public final List a;
+    public final boolean b;
+
+    public xz4(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (!list.isEmpty()) {
+            if (list.size() > 1) {
+                List<z43> list2 = list;
+                int i = 0;
+                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                    for (z43 z43Var : list2) {
+                        if ((z43Var instanceof zz4) && (i = i + 1) < 0) {
+                            throw new ArithmeticException("Count overflow has happened.");
+                        }
+                    }
+                }
+                if (i > 0 && i != this.a.size()) {
+                    vi6.i("Digital Credential Option cannot be used with other credential option.");
+                    throw null;
+                }
+                for (z43 z43Var2 : this.a) {
+                }
+                return;
+            }
+            return;
+        }
+        vi6.i("credentialOptions should not be empty");
+        throw null;
+    }
 }

@@ -1,51 +1,47 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import java.util.concurrent.CountDownLatch;
-public final class ujd extends AsyncTask {
-    public static final int f = 0;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
+public final class ujd {
     public final String a;
-    public final CountDownLatch b = new CountDownLatch(1);
-    public final String[] c = new String[2];
-    public String d;
-    public final vjd e;
 
-    public ujd(vjd vjdVar, String str) {
-        this.e = vjdVar;
-        this.a = str;
+    public ujd(String str) {
+        int myUid = Process.myUid();
+        int myPid = Process.myPid();
+        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
     }
 
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ujd.doInBackground(java.lang.Object[]):java.lang.Object");
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = ho4.q(str2, " [", TextUtils.join(", ", objArr), "]");
+            }
+        }
+        return ho4.x(str, " : ", str2);
     }
 
-    @Override
-    public final void onPostExecute(Object obj) {
-        String[] strArr = (String[]) obj;
-        String str = strArr[0];
-        vjd vjdVar = this.e;
-        if (str != null) {
-            if (g31.a) {
-                StringBuilder sb = new StringBuilder("start play youtube video ");
-                sb.append(strArr[1]);
-                sb.append(" ");
-                le9.s(strArr[0], sb);
-            }
-            vjdVar.x = true;
-            vjdVar.y = strArr[0];
-            String str2 = strArr[1];
-            vjdVar.H = str2;
-            if (str2.equals("hls")) {
-                vjdVar.L = true;
-            }
-            if (vjdVar.s) {
-                vjdVar.i();
-            }
-            vjdVar.j(false, true);
-            vjdVar.j0.d(true, true);
-        } else if (!isCancelled()) {
-            vjdVar.h();
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
+        }
+    }
+
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
         }
     }
 }

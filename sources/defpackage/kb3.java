@@ -1,46 +1,63 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-public final class kb3 implements tl0 {
-    public static final sxb e = rlf.a(new f60((byte) 1));
-    public final jt7 a;
-    public final yk2 b;
-    public final BitmapFactory.Options c;
-    public final int d;
+public final class kb3 extends i71 {
+    public final lb3 f0;
 
-    public kb3(i6g i6gVar) {
-        this.b = new yk2((Context) i6gVar.b, (byte) 21);
-        jt7 jt7Var = (jt7) i6gVar.c;
-        if (jt7Var == null) {
-            jt7Var = (jt7) e.get();
-            jt7Var.getClass();
-        }
-        this.a = jt7Var;
-        this.c = (BitmapFactory.Options) i6gVar.d;
-        this.d = i6gVar.a;
+    public kb3(lb3 lb3Var, Context context, int i, int[] iArr, int[] iArr2) {
+        super(context, i, iArr, 1, iArr2);
+        this.f0 = lb3Var;
     }
 
     @Override
-    public final uj6 L(o57 o57Var) {
-        byte[] bArr = o57Var.k;
-        if (bArr != null) {
-            return b0(bArr);
-        }
-        Uri uri = o57Var.n;
-        if (uri != null) {
-            return a(uri);
-        }
-        return null;
-    }
-
-    public final uj6 a(Uri uri) {
-        return this.a.a(new jb3(this, uri, (byte) 1));
+    public final int b() {
+        return 216;
     }
 
     @Override
-    public final uj6 b0(byte[] bArr) {
-        return this.a.a(new jb3(this, bArr, (byte) 0));
+    public final void c(int i, boolean z) {
+        int i2;
+        nb3 nb3Var = (nb3) this.f0.e;
+        if (!z) {
+            nb3Var.u1();
+        } else if (i >= 0 && i < nb3Var.o3.length) {
+            int i3 = 0;
+            while (true) {
+                mb3[] mb3VarArr = nb3Var.o3;
+                i2 = -1;
+                if (i3 < mb3VarArr.length) {
+                    if (mb3VarArr[i3].d == i) {
+                        break;
+                    }
+                    i3++;
+                } else {
+                    i3 = -1;
+                    break;
+                }
+            }
+            int i4 = 0;
+            while (true) {
+                if (i4 < nb3Var.k3.size()) {
+                    ib3 ib3Var = (ib3) nb3Var.k3.get(i4);
+                    if (ib3Var != null && ib3Var.a == 2 && ib3Var.h == i3) {
+                        i2 = i4;
+                        break;
+                    }
+                    i4++;
+                } else {
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                nb3Var.l1(new te(i2, (byte) 3), 0, true);
+            } else {
+                nb3Var.u1();
+            }
+        }
+    }
+
+    @Override
+    public final int d() {
+        return 10;
     }
 }

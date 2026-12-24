@@ -1,63 +1,42 @@
 package defpackage;
+public final class ake {
+    public final byte a;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-public final class ake extends j0e {
-    public static final ake c;
-    public final ArrayList b;
-
-    static {
-        ake akeVar = new ake(new ArrayList(10));
-        c = akeVar;
-        akeVar.a = false;
-    }
-
-    public ake(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        f();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.b.get(i);
-    }
-
-    @Override
-    public final oae h(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new ake(arrayList2);
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = yie.a(j, bArr);
+                    byte a2 = yie.a(j + 1, bArr);
+                    ake akeVar = pje.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    ad5.h();
+                    return 0;
+                }
+            } else {
+                byte a3 = yie.a(j, bArr);
+                ake akeVar2 = pje.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
+            }
+            return i ^ i3;
         }
-        ce8.d();
-        return null;
+        ake akeVar3 = pje.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
     }
 
-    @Override
-    public final Object remove(int i) {
-        f();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        f();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
+    public final boolean b(byte[] r22, int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ake.b(byte[], int, int):boolean");
     }
 }

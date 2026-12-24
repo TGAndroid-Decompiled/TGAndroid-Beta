@@ -1,113 +1,84 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-public final class bk1 implements f6c {
-    public final ck1 a;
+import android.app.Activity;
+import android.view.KeyEvent;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_toggleUsername;
+import org.telegram.tlgen.TLMethod_messages_getInlineBotResults;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class bk1 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public bk1(ck1 ck1Var) {
-        this.a = ck1Var;
+    public bk1(hz3 hz3Var, boolean z, TLMethod_messages_getInlineBotResults tLMethod_messages_getInlineBotResults, String str) {
+        this.a = (byte) 4;
+        this.c = hz3Var;
+        this.b = z;
+        this.d = tLMethod_messages_getInlineBotResults;
+        this.e = str;
     }
 
     @Override
-    public final boolean a() {
-        return this.a.N;
-    }
-
-    @Override
-    public final ColorFilter b() {
-        return j6c.p3;
-    }
-
-    @Override
-    public final Paint c(String str) {
-        if (str.equals("paintDivider")) {
-            return this.a.C0;
-        }
-        return j6c.U0(str);
-    }
-
-    @Override
-    public final vpa d() {
-        return j6c.X;
-    }
-
-    @Override
-    public final boolean e() {
-        return hwa.C0;
-    }
-
-    @Override
-    public final int f(int i) {
-        return i(i);
-    }
-
-    @Override
-    public final boolean g() {
-        return false;
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        ck1 ck1Var = this.a;
-        Drawable drawable = ck1Var.B0;
-        Drawable drawable2 = ck1Var.A0;
-        if (str.equals("drawableMsgIn")) {
-            return ck1Var.w0;
-        }
-        if (str.equals("drawableMsgInSelected")) {
-            return ck1Var.x0;
-        }
-        if (str.equals("drawableMsgOut")) {
-            return ck1Var.y0;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            return ck1Var.z0;
-        }
-        if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(i(j6c.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable2;
-        } else if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(i(j6c.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable;
-        } else {
-            f6c f6cVar = ck1Var.u0;
-            if (f6cVar != null) {
-                return f6cVar.getDrawable(str);
-            }
-            return j6c.P0(str);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                bm.g3(new kha((KeyEvent.Callback) ((sk1) obj3), tL_error, (Object) ((TwoStepVerificationActivity) obj), (Object) ((Activity) obj2), this.b, tLObject, (byte) 2));
+                return;
+            case 1:
+                bm.g3(new oi7((Object) ((zv1) obj3), (Object) ((er1) obj), (Object) tLObject, (Object) ((tn1) obj2), this.b, (byte) 7));
+                return;
+            case 2:
+                bm.g3(new kha((qb2) obj3, (TLMethod_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                return;
+            case 3:
+                bm.g3(new kha((y33) obj3, tLObject, (l61) obj, this.b, (HashSet) obj2, tL_error));
+                return;
+            case 4:
+                bm.g3(new oi7((hz3) obj3, tLObject, this.b, (TLMethod_messages_getInlineBotResults) obj, (String) obj2, (byte) 11));
+                return;
+            case 5:
+                bm.g3(new oi7((v44) obj3, (String) obj, this.b, (String) obj2, tLObject, (byte) 12));
+                return;
+            case 6:
+                bm.g3(new oi7((lb4) obj3, tLObject, (TLRPC.TL_textWithEntities) obj, this.b, (de) obj2, (byte) 13));
+                return;
+            default:
+                bm.g3(new kha((KeyEvent.Callback) ((o6b) obj3), tL_error, (Object) ((hb5) obj2), (Object) ((TwoStepVerificationActivity) obj), this.b, tLObject, (byte) 14));
+                return;
         }
     }
 
-    @Override
-    public final int i(int i) {
-        ck1 ck1Var = this.a;
-        SparseIntArray sparseIntArray = ck1Var.v0;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        f6c f6cVar = ck1Var.u0;
-        if (f6cVar != null) {
-            return f6cVar.i(i);
-        }
-        return j6c.v0(null, i, false);
+    public bk1(o6b o6bVar, hb5 hb5Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.a = (byte) 7;
+        this.c = o6bVar;
+        this.e = hb5Var;
+        this.d = twoStepVerificationActivity;
+        this.b = z;
     }
 
-    @Override
-    public final int k(int i) {
-        return i(i);
+    public bk1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
     }
 
-    @Override
-    public final f6c h() {
-        return this;
-    }
-
-    @Override
-    public final void j(int i, int i2) {
+    public bk1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

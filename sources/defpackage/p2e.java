@@ -1,10 +1,20 @@
 package defpackage;
-public abstract class p2e {
-    public static final byte[] a = {48, 49, 53, 0};
-    public static final byte[] b = {48, 49, 48, 0};
-    public static final byte[] c = {48, 48, 57, 0};
-    public static final byte[] d = {48, 48, 53, 0};
-    public static final byte[] e = {48, 48, 49, 0};
-    public static final byte[] f = {48, 48, 49, 0};
-    public static final byte[] g = {48, 48, 50, 0};
+public final class p2e implements Runnable {
+    public final w7e a;
+    public final d6e b;
+
+    public p2e(w7e w7eVar, d6e d6eVar) {
+        this.a = w7eVar;
+        this.b = d6eVar;
+    }
+
+    @Override
+    public final void run() {
+        if (this.a.a == this) {
+            d6e d6eVar = this.b;
+            if (g3e.h.f(this.a, this, w7e.h(d6eVar))) {
+                w7e.j(this.a);
+            }
+        }
+    }
 }

@@ -1,52 +1,49 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class qa3 {
-    public final SharedPreferences a;
-    public final aq4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
+import java.io.File;
+public final class qa3 extends lsb implements ow4 {
+    public final byte a;
+    public byte b;
+    public Object c;
+    public Object d;
+    public final Object e;
 
-    public qa3(defpackage.aq4 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qa3.<init>(aq4):void");
+    public qa3(Object obj, nz2 nz2Var, byte b) {
+        super(2, nz2Var);
+        this.a = b;
+        this.e = obj;
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        String str;
-        String str2;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                qa3 qa3Var = new qa3((eb3) obj2, nz2Var, (byte) 0);
+                qa3Var.c = obj;
+                return qa3Var;
+            default:
+                qa3 qa3Var2 = new qa3((File) obj2, nz2Var, (byte) 1);
+                qa3Var2.c = obj;
+                return qa3Var2;
         }
-        if (z) {
-            str = "ENABLED";
-        } else {
-            str = "DISABLED";
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        switch (b) {
+            case 0:
+                return ((qa3) create((kq4) obj, (nz2) obj2)).invokeSuspend(emcVar);
+            default:
+                return ((qa3) create((fz8) obj, (nz2) obj2)).invokeSuspend(emcVar);
         }
-        if (this.g == null) {
-            str2 = "global Firebase setting";
-        } else if (this.f) {
-            str2 = "firebase_crashlytics_collection_enabled manifest flag";
-        } else {
-            str2 = "API";
-        }
-        String j = y40.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", j, null);
-        }
-        return z;
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qa3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

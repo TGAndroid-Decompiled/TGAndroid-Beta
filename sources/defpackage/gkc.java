@@ -1,24 +1,33 @@
 package defpackage;
+public final class gkc implements Runnable {
+    public final byte a;
+    public final lkc b;
+    public final byte[] c;
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class gkc {
-    public static final int a = 0;
+    public gkc(lkc lkcVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = lkcVar;
+        this.c = bArr;
+    }
 
-    static {
-        if (Build.VERSION.SDK_INT < 29) {
-            try {
-                Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                Class cls = Long.TYPE;
-                Trace.class.getMethod("isTagEnabled", cls);
-                Class cls2 = Integer.TYPE;
-                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
-                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
-                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
-            } catch (Exception e) {
-                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        lkc lkcVar = this.b;
+        switch (b) {
+            case 0:
+                lkcVar.m0(bArr);
+                return;
+            default:
+                lkcVar.x0();
+                lkcVar.V = bArr;
+                lkcVar.getMessagesController().y4(0L, "VALIDATE_PASSWORD");
+                lkc lkcVar2 = new lkc(9, lkcVar.U);
+                lkcVar2.K = lkcVar.K;
+                lkcVar2.J = lkcVar.J;
+                lkcVar.presentFragment(lkcVar2, true);
+                return;
         }
     }
 }

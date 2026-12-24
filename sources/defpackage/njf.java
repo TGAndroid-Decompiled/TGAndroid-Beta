@@ -1,10 +1,21 @@
 package defpackage;
+
+import java.util.Iterator;
+import java.util.Map;
 public abstract class njf {
-    public static x26 a(int i, int i2) {
-        if (i2 <= Integer.MIN_VALUE) {
-            x26 x26Var = x26.d;
-            return x26.d;
+    public static final void a(StringBuilder sb, Iterator it, nvd nvdVar) {
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(nvd.a(entry.getKey()));
+            sb.append(" : ");
+            sb.append(nvd.a(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append(",\n  ");
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(nvd.a(entry2.getKey()));
+                sb.append(" : ");
+                sb.append(nvd.a(entry2.getValue()));
+            }
         }
-        return new x26(i, i2 - 1, 1);
     }
 }

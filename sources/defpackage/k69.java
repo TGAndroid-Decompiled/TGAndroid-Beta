@@ -1,152 +1,72 @@
 package defpackage;
 
-import android.view.TextureView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class k69 implements nt8, zm0 {
-    public final ProfileActivity a;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class k69 {
+    public final int a;
+    public final ImageReceiver b;
+    public int c;
+    public boolean d;
+    public float e;
+    public final gn f;
+    public final gn g;
+    public final gn h;
+    public float i;
+    public float j;
+    public float k;
+    public final boolean l;
+    public final RectF m;
+    public final RectF n;
 
-    public k69(ProfileActivity profileActivity) {
-        this.a = profileActivity;
-    }
-
-    @Override
-    public final int C1() {
-        zm0 a = a();
-        if (a != null) {
-            return a.C1();
+    public k69(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.PhotoSize> arrayList;
+        ad0 ad0Var = new ad0((k0c) null);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.b = imageReceiver;
+        this.c = 0;
+        this.d = false;
+        this.e = 1.0f;
+        a73 a73Var = a73.h;
+        this.f = new gn(420L, profileStoriesView, a73Var);
+        this.g = new gn(420L, profileStoriesView, a73Var);
+        this.h = new gn(420L, profileStoriesView, a73Var);
+        this.m = new RectF();
+        this.n = new RectF();
+        this.a = storyItem.id;
+        imageReceiver.o0(bm.M(200.0f));
+        imageReceiver.n0(profileStoriesView);
+        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
+        if (profileStoriesView.y) {
+            imageReceiver.H();
         }
-        return 0;
-    }
-
-    @Override
-    public final int G0() {
-        z2b z2bVar;
-        z2b z2bVar2;
-        zm0 a = a();
-        if (a != null) {
-            ProfileActivity profileActivity = this.a;
-            z2bVar = ((e) profileActivity).simpleActionBar;
-            if (z2bVar != null) {
-                z2bVar2 = ((e) profileActivity).simpleActionBar;
-                if (z2bVar2.D0) {
-                    return a.G0();
-                }
-                return 0;
+        u75[] u75VarArr = oib.a;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+            TLObject d2 = pk7.u1(imageReceiver.d).d2(storyItem.dialogId);
+            ad0Var.k(d2);
+            imageReceiver.S(d2, ad0Var, null);
+            return;
+        }
+        if (messageMedia != null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                imageReceiver.X(gu5.c(uf4.y(document.thumbs, bm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, fu5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+                return;
             }
-            return 0;
+            photo = messageMedia.photo;
+        } else {
+            photo = null;
         }
-        return 0;
-    }
-
-    @Override
-    public final float J0() {
-        zm0 a = a();
-        if (a != null) {
-            return a.J0();
+        if (photo != null && (arrayList = photo.sizes) != null) {
+            imageReceiver.W(null, null, gu5.i(uf4.y(arrayList, bm.M(25.0f), false, null, true), photo), "25_25", null, null, fu5.i(photo.sizes), 0L, null, storyItem, 0);
+        } else {
+            imageReceiver.f();
         }
-        return -1.0f;
-    }
-
-    @Override
-    public final float K0() {
-        zm0 a = a();
-        if (a != null) {
-            return a.K0();
-        }
-        return -1.0f;
-    }
-
-    @Override
-    public final TextureView N() {
-        return null;
-    }
-
-    @Override
-    public final int O() {
-        z2b z2bVar;
-        z2b z2bVar2;
-        zm0 a = a();
-        if (a != null) {
-            ProfileActivity profileActivity = this.a;
-            z2bVar = ((e) profileActivity).simpleActionBar;
-            if (z2bVar != null) {
-                z2bVar2 = ((e) profileActivity).simpleActionBar;
-                if (z2bVar2.D0) {
-                    return a.O();
-                }
-                return 0;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    public final zm0 a() {
-        z2b z2bVar;
-        z2b z2bVar2;
-        ProfileActivity profileActivity = this.a;
-        z2bVar = ((e) profileActivity).simpleActionBar;
-        if (z2bVar != null) {
-            z2bVar2 = ((e) profileActivity).simpleActionBar;
-            return z2bVar2.getMenuGlassColorProvider();
-        }
-        return null;
-    }
-
-    @Override
-    public final void i0(ug7 ug7Var) {
-        w89 w89Var = this.a.q0;
-        if (w89Var != null && w89Var.a) {
-            w89Var.O.e(true, 0.0f);
-            w89Var.invalidate();
-        }
-    }
-
-    @Override
-    public final int j() {
-        zm0 a = a();
-        if (a != null) {
-            return a.j();
-        }
-        return j6c.u0(j6c.A8, this.a.D0);
-    }
-
-    @Override
-    public final void l(ug7 ug7Var) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.a.O0(true);
-        s59 s59Var = profileActivity.R;
-        if (s59Var != null && s59Var.getCurrentListView() != null) {
-            profileActivity.R.getCurrentListView().O0(true);
-        }
-        profileActivity.g1.setBackgroundColor(lq2.f(0.1f, profileActivity.m2(profileActivity.c5.f), j6c.u0(j6c.U6, profileActivity.D0)));
-    }
-
-    @Override
-    public final float n1() {
-        zm0 a = a();
-        if (a != null) {
-            return a.n1();
-        }
-        return 0.0f;
-    }
-
-    @Override
-    public final int o1() {
-        zm0 a = a();
-        if (a != null) {
-            return a.o1();
-        }
-        return 0;
-    }
-
-    @Override
-    public final int z0() {
-        zm0 a = a();
-        if (a != null) {
-            return a.z0();
-        }
-        return 0;
     }
 }

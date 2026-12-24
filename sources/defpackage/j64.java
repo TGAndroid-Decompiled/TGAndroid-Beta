@@ -1,34 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class j64 extends FrameLayout {
-    public final i84 a;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+public abstract class j64 {
+    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
+    public static final Charset b = StandardCharsets.ISO_8859_1;
 
-    public j64(i84 i84Var, Context context) {
-        super(context);
-        this.a = i84Var;
+    public static void a(java.lang.String r8, defpackage.ko7 r9, defpackage.zk0 r10, java.nio.charset.Charset r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j64.a(java.lang.String, ko7, zk0, java.nio.charset.Charset):void");
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        i84 i84Var = this.a;
-        o64 o64Var = i84Var.M;
-        k54 k54Var = i84Var.c0;
-        v64 v64Var = i84Var.T;
-        if (view != v64Var && view != k54Var) {
-            return super.drawChild(canvas, view, j);
+    public static defpackage.bs6 b(java.lang.String r27, defpackage.o74 r28, java.util.AbstractMap r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j64.b(java.lang.String, o74, java.util.AbstractMap):bs6");
+    }
+
+    public static boolean c(String str) {
+        byte[] bytes = str.getBytes(hpb.b);
+        int length = bytes.length;
+        if (length % 2 != 0) {
+            return false;
         }
-        canvas.save();
-        float y = o64Var.getY() + o64Var.getMeasuredHeight() + 1.0f;
-        if (view == v64Var && k54Var != null) {
-            y = Math.max(y, k54Var.getY() + k54Var.getMeasuredHeight() + 1.0f);
+        for (int i = 0; i < length; i += 2) {
+            int i2 = bytes[i] & 255;
+            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
+                return false;
+            }
         }
-        canvas.clipRect(0.0f, y - (cm.M(16.0f) * i84Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+        return true;
+    }
+
+    public static boolean d(int i, nrc nrcVar, o74 o74Var) {
+        int i2 = nrcVar.d;
+        syd sydVar = nrcVar.c[o74Var.ordinal()];
+        byte b2 = sydVar.a;
+        int i3 = 0;
+        for (mrc mrcVar : (mrc[]) sydVar.b) {
+            i3 += mrcVar.a;
+        }
+        if (i2 - (i3 * b2) < (i + 7) / 8) {
+            return false;
+        }
+        return true;
     }
 }

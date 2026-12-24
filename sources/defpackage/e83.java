@@ -1,28 +1,32 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.os.Build;
-public final class e83 {
-    public byte[] a;
-    public byte[] b;
-    public byte c;
-    public int[] d;
-    public int[] e;
-    public int f;
-    public int g;
-    public int h;
-    public final MediaCodec.CryptoInfo i;
-    public final d83 j;
+import android.os.Bundle;
+import android.text.Spanned;
+public abstract class e83 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
 
-    public e83() {
-        d83 d83Var;
-        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
-        this.i = cryptoInfo;
-        if (Build.VERSION.SDK_INT >= 24) {
-            d83Var = new d83(cryptoInfo);
-        } else {
-            d83Var = null;
+    static {
+        String str = spc.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
+    }
+
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
         }
-        this.j = d83Var;
+        return bundle2;
     }
 }

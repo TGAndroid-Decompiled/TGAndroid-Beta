@@ -1,23 +1,30 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zje extends c4 {
-    public static final Parcelable.Creator<zje> CREATOR = new rfe((byte) 20);
-    public final int a;
-    public final String b;
-
-    public zje(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+public final class zje extends clf {
+    public final awb b = new awb((byte) 14);
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.s(parcel, r);
+    public final void b(Exception exc) {
+        exc.printStackTrace();
+        awb awbVar = this.b;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) awbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) awbVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
+        }
+        List<Throwable> list = (List) concurrentHashMap.get(new oje(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

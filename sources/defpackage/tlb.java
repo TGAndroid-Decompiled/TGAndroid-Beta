@@ -1,28 +1,89 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class tlb implements wvc, xvc {
-    public final StickersActivity a;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
+public final class tlb extends LinearLayout {
+    public float a;
+    public float b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final Paint e;
+    public final gn f;
+    public final vlb h;
 
-    @Override
-    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (zqcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.y0((ilb) view);
-            z = true;
+    public tlb(vlb vlbVar, Context context) {
+        super(context);
+        this.h = vlbVar;
+        this.e = new Paint(1);
+        this.f = new gn(this);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        return Boolean.valueOf(z);
+        float f = 0.0f;
+        int i = 0;
+        if (z2) {
+            setVisibility(0);
+            float f2 = this.b;
+            if (z) {
+                f = getMeasuredHeight();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.c = ofFloat;
+            ofFloat.addUpdateListener(new slb(this, (byte) 0));
+            this.c.addListener(new uma((byte) 3, this, z));
+            this.c.setDuration(320L);
+            this.c.setInterpolator(a73.h);
+            this.c.start();
+            return;
+        }
+        if (z) {
+            i = 8;
+        }
+        setVisibility(i);
+        if (z) {
+            f = getMeasuredHeight();
+        }
+        this.b = f;
+        super.setTranslationY(f + this.a);
+    }
+
+    public final void b(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.b = floatValue;
+        super.setTranslationY(floatValue + this.a);
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.s0((zqc) obj, (View) obj2);
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        int i = p0c.U6;
+        vlb vlbVar = this.h;
+        bmb bmbVar = vlbVar.a0;
+        int i2 = bmb.T1;
+        int u0 = p0c.u0(i, bmbVar.H0);
+        Paint paint = this.e;
+        paint.setColor(u0);
+        if (vlbVar.f.canScrollVertically(1)) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        paint.setAlpha((int) (this.f.f(false, f) * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        float f2 = this.b;
+        this.a = f;
+        super.setTranslationY(f2 + f);
     }
 }

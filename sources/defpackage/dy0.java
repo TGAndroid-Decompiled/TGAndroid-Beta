@@ -1,38 +1,84 @@
 package defpackage;
-public final class dy0 extends d6 {
-    public final byte a;
-    public final ty0 b;
 
-    public dy0(ty0 ty0Var, byte b) {
-        this.a = b;
-        this.b = ty0Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class dy0 extends View {
+    public final Paint a;
+    public float b;
+    public int c;
+    public int d;
+    public final RectF e;
+    public final yvc f;
+    public final int h;
+    public int n;
+    public int r;
+
+    public dy0(Context context, yvc yvcVar, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.e = new RectF();
+        this.n = -1;
+        this.r = -1;
+        this.f = yvcVar;
+        this.h = i;
     }
 
     @Override
-    public final void b(int i) {
-        byte b = this.a;
-        ty0 ty0Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == -1) {
-                    if (!ty0Var.H.A()) {
-                        ty0Var.v();
-                        return;
-                    }
-                    return;
-                } else if (i == 2131296494) {
-                    ty0Var.C0 = true;
-                    ty0Var.m(true);
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                if (i == -1) {
-                    ty0Var.v();
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        int i;
+        RectF rectF;
+        int M;
+        bm.M(5.0f);
+        int i2 = this.n;
+        Paint paint = this.a;
+        if (i2 >= 0) {
+            paint.setColor((p0c.v0(null, i2, false) & 16777215) | (-1275068416));
+        } else {
+            if (p0c.B0().o()) {
+                i = -11184811;
+            } else {
+                i = -4473925;
+            }
+            paint.setColor(i);
         }
+        this.d = this.f.getCurrentItem();
+        int i3 = 0;
+        while (true) {
+            int i4 = this.h;
+            rectF = this.e;
+            if (i3 >= i4) {
+                break;
+            }
+            if (i3 != this.d) {
+                rectF.set(bm.M(11.0f) * i3, 0.0f, bm.M(5.0f) + M, bm.M(5.0f));
+                canvas.drawRoundRect(rectF, bm.M(2.5f), bm.M(2.5f), paint);
+            }
+            i3++;
+        }
+        int i5 = this.r;
+        if (i5 >= 0) {
+            paint.setColor(p0c.v0(null, i5, false));
+        } else {
+            paint.setColor(-14509328);
+        }
+        int M2 = bm.M(11.0f) * this.d;
+        if (this.b != 0.0f) {
+            if (this.c >= this.d) {
+                rectF.set(M2, 0.0f, (bm.M(11.0f) * this.b) + bm.M(5.0f) + M2, bm.M(5.0f));
+            } else {
+                rectF.set(j47.z(1.0f, this.b, bm.M(11.0f), M2), 0.0f, bm.M(5.0f) + M2, bm.M(5.0f));
+            }
+        } else {
+            rectF.set(M2, 0.0f, bm.M(5.0f) + M2, bm.M(5.0f));
+        }
+        canvas.drawRoundRect(rectF, bm.M(2.5f), bm.M(2.5f), paint);
+    }
+
+    public void setCurrentPage(int i) {
+        this.d = i;
+        invalidate();
     }
 }

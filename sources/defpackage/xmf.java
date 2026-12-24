@@ -1,20 +1,57 @@
 package defpackage;
-public interface xmf {
-    boolean a(Object obj);
-
-    void b(Object obj);
-
-    void c(Object obj, l2f l2fVar);
-
-    void d(Object obj, byte[] bArr, int i, int i2, y0e y0eVar);
-
-    void e(odf odfVar, odf odfVar2);
-
-    boolean f(odf odfVar, odf odfVar2);
-
-    int g(odf odfVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+public abstract class xmf {
+    public static String a(u1f u1fVar) {
+        StringBuilder sb = new StringBuilder(u1fVar.i());
+        for (int i = 0; i < u1fVar.i(); i++) {
+            byte c = u1fVar.c(i);
+            if (c != 34) {
+                if (c != 39) {
+                    if (c != 92) {
+                        switch (c) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (c >= 32 && c <= 126) {
+                                    sb.append((char) c);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((c >>> 6) & 3) + 48));
+                                    sb.append((char) (((c >>> 3) & 7) + 48));
+                                    sb.append((char) ((c & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
+                }
+            } else {
+                sb.append("\\\"");
+            }
+        }
+        return sb.toString();
+    }
 }

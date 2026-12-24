@@ -1,46 +1,33 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class gm9 extends Drawable {
-    public int a = 255;
-    public final View b;
-    public final wvc c;
-    public final RectF d;
-    public final float e;
-    public final float f;
+import android.content.Context;
+public final class gm9 implements im9 {
+    public final Runnable a;
+    public final j41 b;
+    public final Context c;
+    public final k0c d;
+    public final Runnable e;
 
-    public gm9(View view, wvc wvcVar, RectF rectF, float f, float f2) {
-        this.b = view;
-        this.c = wvcVar;
-        this.d = rectF;
-        this.e = f;
-        this.f = f2;
+    public gm9(Runnable runnable, j41 j41Var, Context context, k0c k0cVar, Runnable runnable2) {
+        this.a = runnable;
+        this.b = j41Var;
+        this.c = context;
+        this.d = k0cVar;
+        this.e = runnable2;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        this.c.k(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
-        canvas.restore();
+    public final void d() {
+        bm.h3(new em9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public final void g() {
+        bm.h3(new yc9(this.a, this.b, (byte) 7), 200L);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void l() {
+        this.e.run();
     }
 }

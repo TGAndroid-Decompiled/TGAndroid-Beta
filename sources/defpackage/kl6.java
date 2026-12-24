@@ -1,29 +1,21 @@
 package defpackage;
+public enum kl6 implements n79 {
+    REASON_UNKNOWN(0),
+    MESSAGE_TOO_OLD(1),
+    CACHE_FULL(2),
+    PAYLOAD_TOO_BIG(3),
+    MAX_RETRIES_REACHED(4),
+    INVALID_PAYLOD(5),
+    SERVER_ERROR(6);
+    
+    public final byte a;
 
-import android.content.Context;
-import android.view.View;
-public final class kl6 extends yqc {
-    public static final int b = 0;
-
-    static {
-        yqc.h(new yqc());
+    kl6(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        ((ll6) view).set((nl6) zqcVar.H);
-    }
-
-    @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new ll6(context);
-    }
-
-    @Override
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        if (zqcVar.H == zqcVar2.H) {
-            return true;
-        }
-        return false;
+    public final int a() {
+        return this.a;
     }
 }

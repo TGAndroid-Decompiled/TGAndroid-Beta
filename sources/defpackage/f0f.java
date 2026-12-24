@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class f0f {
-    public static g13 a(g13 g13Var, h13 h13Var) {
-        h13Var.getClass();
-        if (j36.a(g13Var.getKey(), h13Var)) {
-            return g13Var;
-        }
-        return null;
+public final class f0f implements m08 {
+    public static final f0f a = new Object();
+
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(3)), 4)), 5)));
     }
 
-    public static i13 b(g13 g13Var, h13 h13Var) {
-        h13Var.getClass();
-        if (j36.a(g13Var.getKey(), h13Var)) {
-            return o84.a;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return g13Var;
-    }
-
-    public static i13 c(g13 g13Var, i13 i13Var) {
-        i13Var.getClass();
-        if (i13Var == o84.a) {
-            return g13Var;
-        }
-        return (i13) i13Var.fold(g13Var, new nq2((byte) 1));
+        throw new ClassCastException();
     }
 }

@@ -1,12 +1,8 @@
 package defpackage;
 
-import java.util.List;
-public interface fhf extends List {
-    Object d(int i);
-
-    void e(t8f t8fVar);
-
-    List zzd();
-
-    fhf zze();
+import android.view.View;
+public abstract class fhf {
+    public static void a(View view, float f, float f2, float f3, float f4) {
+        view.setPadding(bm.M(f), bm.M(f2), bm.M(f3), bm.M(f4));
+    }
 }

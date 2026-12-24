@@ -5,8 +5,8 @@ import android.os.Build;
 import android.text.TextUtils;
 import java.util.Arrays;
 import java.util.HashSet;
-public abstract class q9 extends ud {
-    public static void F(Activity activity, String[] strArr, int i) {
+public abstract class q9 extends td {
+    public static void w(Activity activity, String[] strArr, int i) {
         String[] strArr2;
         HashSet hashSet = new HashSet();
         for (int i2 = 0; i2 < strArr.length; i2++) {
@@ -15,7 +15,7 @@ public abstract class q9 extends ud {
                     hashSet.add(Integer.valueOf(i2));
                 }
             } else {
-                nn6.k(y40.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
+                vi6.i(o40.l(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
                 return;
             }
         }

@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
-public final class uyb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Switch b;
+import android.graphics.Path;
+public class uyb extends Path {
+    public float a;
 
-    public uyb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    private uyb() {
+        this.a = 0.0f;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                return;
-            default:
-                r1.e = null;
-                return;
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
         }
+    }
+
+    @Override
+    public final void reset() {
+        super.reset();
+        this.a = 0.0f;
+    }
+
+    public uyb(int i) {
+        this();
     }
 }

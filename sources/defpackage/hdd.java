@@ -1,37 +1,82 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class hdd implements Runnable {
-    public final byte a = 0;
-    public final WalletEngine2 b;
-    public final yvc c;
-    public final String d;
-
-    public hdd(WalletEngine2 walletEngine2, yvc yvcVar, String str) {
-        this.b = walletEngine2;
-        this.c = yvcVar;
-        this.d = str;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        yvc yvcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, yvcVar);
-                return;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(yvcVar, str);
-                return;
+import java.io.BufferedOutputStream;
+public final class hdd extends BufferedOutputStream {
+    public final void a(gdd gddVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int length;
+        int i5;
+        int length2;
+        byte[] bArr;
+        if (gddVar.a) {
+            i = 128;
+        } else {
+            i = 0;
         }
-    }
-
-    public hdd(WalletEngine2 walletEngine2, String str, yvc yvcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = yvcVar;
+        if (gddVar.b) {
+            i2 = 64;
+        } else {
+            i2 = 0;
+        }
+        int i6 = i | i2;
+        if (gddVar.c) {
+            i3 = 32;
+        } else {
+            i3 = 0;
+        }
+        int i7 = i6 | i3;
+        if (gddVar.d) {
+            i4 = 16;
+        } else {
+            i4 = 0;
+        }
+        write(i7 | i4 | (gddVar.e & 15));
+        byte[] bArr2 = gddVar.g;
+        if (bArr2 == null) {
+            length = 0;
+        } else {
+            length = bArr2.length;
+        }
+        if (length <= 125) {
+            i5 = length | 128;
+        } else if (length <= 65535) {
+            i5 = 254;
+        } else {
+            i5 = 255;
+        }
+        write(i5);
+        byte[] bArr3 = gddVar.g;
+        if (bArr3 == null) {
+            length2 = 0;
+        } else {
+            length2 = bArr3.length;
+        }
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
+            } else {
+                bArr = new byte[8];
+                for (int i8 = 7; i8 >= 0; i8--) {
+                    bArr[i8] = (byte) (length2 & 255);
+                    length2 >>>= 8;
+                }
+            }
+            write(bArr);
+        }
+        byte[] bArr4 = new byte[4];
+        co7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = gddVar.g;
+        if (bArr5 == null) {
+            return;
+        }
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i9 = 0; i9 < bArr5.length; i9++) {
+            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
+        }
+        write(bArr6);
     }
 }

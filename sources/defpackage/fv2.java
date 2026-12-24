@@ -1,67 +1,63 @@
 package defpackage;
+public final class fv2 implements Runnable {
+    public final byte a;
+    public final i57 b;
+    public final g47 c;
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.List;
-public abstract class fv2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
-
-    public static dv2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str != null && (c = c(str)) != null) {
-            if (num == null) {
-                num = (Integer) c.first;
-            }
-            ev2 ev2Var = new ev2(num.intValue(), 0);
-            if (num2 == null) {
-                num2 = (Integer) c.second;
-            }
-            ev2 ev2Var2 = new ev2(num2.intValue(), 1);
-            ?? i14Var = new i14();
-            i14Var.c = ev2Var;
-            i14Var.d = ev2Var2;
-            return i14Var;
-        }
-        return null;
+    public fv2(i57 i57Var, g47 g47Var, byte b) {
+        this.a = b;
+        this.b = i57Var;
+        this.c = g47Var;
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
-        }
-        return a.indexOf(str.substring(str.length() - 2));
-    }
-
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        int i2 = -1;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    if (i >= 0) {
-                        i2 = i;
-                    }
-                    split = str.split("\u200d");
-                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
-                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
-                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
-                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        g47 g47Var = this.c;
+        i57 i57Var = this.b;
+        switch (b) {
+            case 0:
+                if (!i57Var.i()) {
+                    if (i57Var.x) {
+                        if (!i57.j(g47Var)) {
+                            if (i57Var.h(g47Var)) {
+                                i57Var.x = false;
                             }
-                            return null;
+                        } else {
+                            return;
                         }
-                        return null;
                     }
-                    return null;
+                    i57Var.e.getClass();
+                    return;
                 }
-            }
-            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
+                return;
+            case 1:
+                i57Var.g.S(g47Var, Integer.MIN_VALUE, 1, c77.X(new o67((byte) 8)));
+                return;
+            case 2:
+                i57Var.g.S(g47Var, Integer.MIN_VALUE, 9, c77.X(new o67((byte) 13)));
+                return;
+            case 3:
+                i57Var.g.S(g47Var, Integer.MIN_VALUE, 7, c77.X(new o67((byte) 10)));
+                return;
+            case 4:
+                i57Var.g.S(g47Var, Integer.MIN_VALUE, 12, c77.X(new o67((byte) 12)));
+                return;
+            case 5:
+                i57Var.g.S(g47Var, Integer.MIN_VALUE, 11, c77.X(new o67((byte) 9)));
+                return;
+            case 6:
+                i57Var.g.S(g47Var, Integer.MIN_VALUE, 3, c77.X(new o67((byte) 14)));
+                return;
+            case 7:
+                i57Var.g.S(g47Var, Integer.MIN_VALUE, 1, c77.X(new o67((byte) 8)));
+                return;
+            case 8:
+                i57Var.g.Q(g47Var, Integer.MIN_VALUE);
+                return;
+            default:
+                i57Var.g.Q(g47Var, Integer.MIN_VALUE);
+                return;
         }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length != 2 ? null : null;
     }
 }

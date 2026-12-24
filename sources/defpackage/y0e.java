@@ -1,6 +1,17 @@
 package defpackage;
-public final class y0e {
-    public int a;
-    public long b;
-    public Object c;
+public final class y0e implements m08 {
+    public static final y0e a = new Object();
+
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

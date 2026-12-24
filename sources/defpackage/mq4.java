@@ -1,6 +1,13 @@
 package defpackage;
+public final class mq4 extends oz2 {
+    public Throwable a;
+    public Object b;
+    public int c;
 
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class mq4 {
-    public final FirebaseMessaging a;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return b1f.a(null, null, null, this);
+    }
 }

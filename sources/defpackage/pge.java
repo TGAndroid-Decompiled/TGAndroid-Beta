@@ -1,6 +1,17 @@
 package defpackage;
-public interface pge {
-    boolean zza(Class cls);
+public final class pge implements m08 {
+    public static final pge a = new Object();
 
-    fke zzb(Class cls);
+    static {
+        m0c.y(m0c.q(q3e.class, new i2e(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

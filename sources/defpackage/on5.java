@@ -1,36 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-public final class on5 extends oy4 {
-    public final xn5 r;
-
-    public on5(xn5 xn5Var, Context context, int i) {
-        super(context, i);
-        this.r = xn5Var;
-    }
+import android.os.SystemClock;
+import java.util.List;
+public final class on5 extends fi0 {
+    public int h;
 
     @Override
-    public final void a(eo5 eo5Var) {
-        super.a(eo5Var);
-        this.r.D0();
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.r.D0();
-    }
-
-    @Override
-    public final void c(eo5 eo5Var) {
-        xn5 xn5Var = this.r;
-        if (eo5Var == xn5Var.b0) {
-            xn5Var.b0 = null;
+    public final void b(long j, long j2, long j3, List list, du6[] du6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!a(this.h, elapsedRealtime)) {
+            return;
         }
-        if (eo5Var == xn5Var.c0) {
-            xn5Var.c0 = null;
+        for (int i = this.b - 1; i >= 0; i--) {
+            if (!a(i, elapsedRealtime)) {
+                this.h = i;
+                return;
+            }
         }
-        super.c(eo5Var);
-        xn5Var.D0();
+        cub.a();
+    }
+
+    @Override
+    public final int d() {
+        return this.h;
+    }
+
+    @Override
+    public final int o() {
+        return 0;
+    }
+
+    @Override
+    public final Object r() {
+        return null;
     }
 }

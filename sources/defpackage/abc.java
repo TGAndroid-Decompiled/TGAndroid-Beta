@@ -1,63 +1,44 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Pattern;
 public final class abc {
-    public int a;
-    public boolean b;
-    public dbc c;
-    public String d;
-    public long e;
-    public long f;
-    public float g;
-    public float h;
-    public float i;
-    public final RectF j = new RectF();
-    public final hn k;
-    public final fbc l;
+    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public abc(fbc fbcVar) {
-        this.l = fbcVar;
-        this.k = new hn(360L, fbcVar, i83.h);
+    public abc(String str, String str2) {
+        String str3;
+        if (str2 != null && str2.startsWith("/topics/")) {
+            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
+            str3 = str2.substring(8);
+        } else {
+            str3 = str2;
+        }
+        if (str3 != null && d.matcher(str3).matches()) {
+            this.a = str3;
+            this.b = str;
+            this.c = ho4.p(str, "!", str2);
+            return;
+        }
+        vi6.i(ho4.x("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
+        throw null;
     }
 
-    public final void a(boolean z) {
-        fbc fbcVar = this.l;
-        if (fbcVar.getMeasuredWidth() > 0) {
-            dbc dbcVar = this.c;
-            if (dbcVar != null) {
-                if (z) {
-                    dbcVar.a();
-                    this.c = null;
-                } else {
-                    return;
-                }
+    public final boolean equals(Object obj) {
+        if (obj instanceof abc) {
+            abc abcVar = (abc) obj;
+            if (this.a.equals(abcVar.a) && this.b.equals(abcVar.b)) {
+                return true;
             }
-            Long l = null;
-            boolean z2 = this.b;
-            String str = this.d;
-            int i = fbcVar.z1;
-            int i2 = fbcVar.C1;
-            int i3 = (i - i2) - i2;
-            int M = cm.M(38.0f);
-            long j = this.e;
-            if (j > 2) {
-                l = Long.valueOf(j);
-            }
-            this.c = new dbc(fbcVar, z2, str, i3, M, l, fbcVar.getMaxScrollDuration(), fbcVar.d1, fbcVar.e1, new stb(this, (byte) 18));
+            return false;
         }
+        return false;
     }
 
-    public final void b() {
-        fbc fbcVar = this.l;
-        ArrayList arrayList = fbcVar.r;
-        int i = this.a;
-        if (i >= 0 && i < arrayList.size()) {
-            yac yacVar = (yac) arrayList.get(this.a);
-            if (fbcVar.getMeasuredWidth() <= 0 || yacVar != null) {
-                return;
-            }
-            arrayList.set(this.a, new yac(fbcVar, this.d, (fbcVar.getMeasuredWidth() - fbcVar.getPaddingLeft()) - fbcVar.getPaddingRight()));
-        }
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a);
     }
 }

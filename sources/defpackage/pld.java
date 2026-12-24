@@ -1,58 +1,43 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-public final class pld extends rld {
-    public final RenderNode e;
-    public Bitmap f;
-    public Paint g;
-    public Rect h;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Message;
+import android.util.Log;
+public final class pld extends yj9 {
+    public final Context a;
+    public final o65 b;
 
-    public pld(int i, int i2, int i3, int i4, String str) {
-        super(i, i2, i3, i4);
-        RenderNode renderNode = new RenderNode(str);
-        this.e = renderNode;
-        renderNode.setPosition(i, i2, i3, i4);
+    public pld(defpackage.o65 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pld.<init>(o65, android.content.Context):void");
     }
 
     @Override
-    public final Canvas a() {
-        return this.e.beginRecording(this.c - this.a, this.d - this.b);
-    }
-
-    @Override
-    public final void b() {
-        this.e.discardDisplayList();
-    }
-
-    @Override
-    public final void c(android.graphics.Canvas r28, float r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pld.c(android.graphics.Canvas, float):void");
-    }
-
-    @Override
-    public final void d() {
-        this.e.endRecording();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.e.hasDisplayList();
-    }
-
-    @Override
-    public final void f() {
-        boolean z;
-        long j = this.c - this.a;
-        long j2 = this.d - this.b;
-        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
-            z = true;
-        } else {
-            z = false;
+    public final void handleMessage(Message message) {
+        PendingIntent activity;
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
         }
-        this.e.setUseCompositingLayer(z, null);
+        int i2 = p65.a;
+        o65 o65Var = this.b;
+        Context context = this.a;
+        int c = o65Var.c(context, i2);
+        int i3 = i75.e;
+        if (c != 1 && c != 2 && c != 3 && c != 9) {
+            return;
+        }
+        Intent a = o65Var.a(c, context, "n");
+        if (a == null) {
+            activity = null;
+        } else {
+            activity = PendingIntent.getActivity(context, 0, a, 201326592);
+        }
+        o65Var.g(context, c, activity);
     }
 }

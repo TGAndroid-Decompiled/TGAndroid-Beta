@@ -1,58 +1,101 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vs9 extends yqc {
-    public static final int b = 0;
+import java.util.ArrayList;
+public final class vs9 extends qyb {
+    public final ft9 F0;
+    public final ht9 G0;
 
-    static {
-        yqc.h(new yqc());
+    public vs9(ht9 ht9Var, ft9 ft9Var) {
+        this.G0 = ht9Var;
+        this.F0 = ft9Var;
     }
 
     @Override
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        ws9 ws9Var = (ws9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) zqcVar.H;
-        int i = zqcVar.A;
-        String str = (String) zqcVar.m;
-        boolean z2 = zqcVar.e;
-        f6c f6cVar = ws9Var.S;
-        ei9 ei9Var = ws9Var.c;
-        us9 us9Var = ws9Var.g0;
-        if (us9Var == null || ws9Var.f0 != stargiftattributepattern.document.id) {
-            ws9Var.f0 = stargiftattributepattern.document.id;
-            if (us9Var != null) {
-                us9Var.o(ei9Var);
+    public final boolean B() {
+        ht9 ht9Var = this.G0;
+        CharSequence q = ht9Var.v3.q();
+        if (q != null && q.length() != 0) {
+            ht9Var.n5(q);
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void C() {
+        ht9 ht9Var = this.G0;
+        CharSequence q = ht9Var.v3.q();
+        if (q != null && q.length() > 0) {
+            ht9Var.n5(q);
+        }
+        ht9Var.I2();
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        this.F0.r();
+    }
+
+    @Override
+    public final void G() {
+        this.G0.k4();
+    }
+
+    @Override
+    public final boolean I() {
+        if (Z()) {
+            return true;
+        }
+        return this.G0.d5();
+    }
+
+    @Override
+    public final void J(float f, float f2) {
+        ht9 ht9Var = this.G0;
+        ht9Var.A3 = true;
+        ht9Var.B3 = f;
+        ht9Var.C3 = f2;
+    }
+
+    @Override
+    public final boolean i() {
+        int size;
+        String str;
+        int length;
+        ht9 ht9Var = this.G0;
+        vs9 vs9Var = ht9Var.v3;
+        ArrayList arrayList = ht9Var.t3;
+        boolean z = false;
+        if (!arrayList.isEmpty() && vs9Var.w() && vs9Var.p0 == 0 && vs9Var.q0 == 0 && vs9Var.r0 <= 0 && vs9Var.s0 == (size = arrayList.size() - 1)) {
+            vl0 vl0Var = (vl0) arrayList.get(size);
+            if (dx9.n(vl0Var.b)) {
+                str = fx9.l(dx9.h(vl0Var.b));
+            } else {
+                str = "";
             }
-            ?? rmVar = new rm(3, ws9Var.e0, stargiftattributepattern.document);
-            ws9Var.g0 = rmVar;
-            m7c.x(ws9Var, rmVar, j6c.y8, f6cVar, PorterDuff.Mode.SRC_IN);
+            int i = !str.isEmpty();
+            if (vs9Var.t0 == i) {
+                if (i == 1) {
+                    length = str.length();
+                } else {
+                    length = dx9.y(vl0Var.b).length();
+                }
+                if (vs9Var.u0 >= length) {
+                    z = true;
+                }
+            }
         }
-        if (ei9Var.isAttachedToWindow()) {
-            ws9Var.g0.b(ei9Var);
-        }
-        SpannableStringBuilder spannableStringBuilder = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = cm.x1(spannableStringBuilder, str, f6cVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new wqc(cm.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        ws9Var.k(spannableStringBuilder, 0, ws9Var.g0);
-        ws9Var.setChecked(z2);
+        return !z;
     }
 
     @Override
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new ws9(i, f6cVar, context);
+    public final int n() {
+        return this.G0.getPaddingBottom();
+    }
+
+    @Override
+    public final int o() {
+        return this.G0.getPaddingTop();
     }
 }

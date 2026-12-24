@@ -1,120 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class arb extends jz0 implements r18 {
-    public final int k1;
-    public ArrayList l1;
-    public final TLRPC.InputPeer m1;
-    public final bn9 n1;
-    public final zqb o1;
-    public final TextView p1;
+import java.util.List;
+public final class arb implements za4 {
+    public final frb a;
+    public final is4 b;
+    public final ArrayList c;
+    public wec f;
+    public bb4 g;
+    public hw5 h;
+    public int i;
+    public byte j;
+    public long[] k;
+    public long l;
+    public byte[] e = spc.b;
+    public final m88 d = new m88();
 
-    public arb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final yvc yvcVar, final f6c f6cVar) {
-        super(1, f6cVar, context, false);
-        int i2;
-        D();
-        ep7.s1(i).O1().T();
-        this.k1 = i;
-        this.l1 = ep7.s1(i).O1().T;
-        this.m1 = inputPeer;
-        this.b = new xqb(this, context, f6cVar);
-        bn9 bn9Var = new bn9(context, f6cVar);
-        this.n1 = bn9Var;
-        int i3 = this.v0;
-        bn9Var.setPadding(i3, 0, i3, 0);
-        zqb zqbVar = new zqb(this);
-        this.o1 = zqbVar;
-        bn9Var.setAdapter(zqbVar);
-        bn9Var.setLayoutManager(new ug6());
-        this.b.addView(bn9Var, zdf.e(-1, -1, 119));
-        bn9Var.setOnItemClickListener(new pm9() {
-            @Override
-            public final void d(int i4, View view) {
-                if (i4 <= 1) {
-                    return;
-                }
-                arb arbVar = arb.this;
-                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) arbVar.l1.get(i4 - 2);
-                int i5 = (inputPeer2.channel_id > 0L ? 1 : (inputPeer2.channel_id == 0L ? 0 : -1));
-                yvc yvcVar2 = yvcVar;
-                if (i5 == 0 && inputPeer2.chat_id == 0) {
-                    yvcVar2.a(inputPeer2);
-                    arbVar.dismiss();
-                    return;
-                }
-                Context context2 = arbVar.getContext();
-                f6c f6cVar2 = f6cVar;
-                ee eeVar = new ee(3, f6cVar2, context2);
-                eeVar.r(200L);
-                ep7.s1(i).O1().j(gl3.m(inputPeer2), new a08(eeVar, yvcVar2, inputPeer2, (byte) 13), true, f6cVar2);
-                arbVar.dismiss();
-            }
-        });
-        bn9Var.setOnScrollListener(new yqb(this));
-        TextView textView = new TextView(getContext());
-        this.p1 = textView;
-        m7c.X(textView, j6c.A6, f6cVar);
-        textView.setTextSize(1, 20.0f);
-        textView.setPadding(cm.M(22.0f) + this.v0, cm.M(2.0f), cm.M(22.0f) + this.v0, cm.M(14.0f));
-        m7c.h(j6c.b5, f6cVar, textView);
-        textView.setTypeface(cm.o());
-        if (z) {
-            i2 = 2131744038;
+    public arb(frb frbVar, is4 is4Var) {
+        is4 is4Var2;
+        this.a = frbVar;
+        if (is4Var != null) {
+            hs4 a = is4Var.a();
+            a.s = yn7.n("application/x-media3-cues");
+            a.k = is4Var.t;
+            a.T = frbVar.o();
+            is4Var2 = new is4(a);
         } else {
-            i2 = 2131744039;
+            is4Var2 = null;
         }
-        textView.setText(on6.M0(i2, null));
-        this.b.addView(textView, zdf.c(-2.0f, -1));
+        this.b = is4Var2;
+        this.c = new ArrayList();
+        this.j = (byte) 0;
+        this.k = spc.c;
+        this.l = -9223372036854775807L;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v18.f3) {
-            this.l1 = ep7.s1(this.k1).O1().T;
-            this.o1.f();
+    public final int b(defpackage.ab4 r20, defpackage.b31 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.arb.b(ab4, b31):int");
+    }
+
+    @Override
+    public final boolean c(ab4 ab4Var) {
+        return true;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        boolean z;
+        byte b = this.j;
+        byte b2 = 1;
+        if (b != 0 && b != 5) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v18.f(this.k1).b(this, v18.f3);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v18.f(this.k1).n(this, v18.f3);
-    }
-
-    public final float x0() {
-        int U;
-        float measuredHeight = this.b.getMeasuredHeight();
-        int i = 0;
-        while (true) {
-            bn9 bn9Var = this.n1;
-            if (i < bn9Var.getChildCount()) {
-                View childAt = bn9Var.getChildAt(i);
-                if (childAt != null && (U = RecyclerView.U(childAt)) != -1 && U > 0) {
-                    measuredHeight = Math.min(cm.U1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
-                }
-                i++;
-            } else {
-                return measuredHeight;
-            }
+        uaf.p(z);
+        this.l = j2;
+        byte b3 = this.j;
+        if (b3 == 2) {
+            this.j = (byte) 1;
+        } else {
+            b2 = b3;
+        }
+        if (b2 == 4) {
+            this.j = (byte) 3;
         }
     }
 
     @Override
-    public final boolean z() {
-        if (x0() > ((int) (cm.q.y * 0.5f))) {
-            return true;
+    public final List e() {
+        jv5 jv5Var = lv5.b;
+        return gk9.e;
+    }
+
+    @Override
+    public final void f(bb4 bb4Var) {
+        boolean z;
+        if (this.j == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        return false;
+        uaf.p(z);
+        this.g = bb4Var;
+        wec r0 = bb4Var.r0(0, 3);
+        this.f = r0;
+        is4 is4Var = this.b;
+        if (is4Var != null) {
+            r0.g(is4Var);
+            bb4Var.j0();
+            hw5 hw5Var = new hw5(-9223372036854775807L, new long[]{0}, new long[]{0});
+            this.h = hw5Var;
+            bb4Var.u0(hw5Var);
+        }
+        this.j = (byte) 1;
+    }
+
+    public final void g(zqb zqbVar) {
+        this.f.getClass();
+        byte[] bArr = zqbVar.b;
+        int length = bArr.length;
+        int length2 = bArr.length;
+        m88 m88Var = this.d;
+        m88Var.L(length2, bArr);
+        this.f.e(length, m88Var);
+        this.f.a(zqbVar.a, 1, length, 0, null);
+    }
+
+    @Override
+    public final void release() {
+        if (this.j == 5) {
+            return;
+        }
+        this.a.reset();
+        this.j = (byte) 5;
+    }
+
+    @Override
+    public final za4 a() {
+        return this;
     }
 }

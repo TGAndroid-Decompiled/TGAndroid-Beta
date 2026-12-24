@@ -1,27 +1,22 @@
 package defpackage;
 
-import java.util.TimerTask;
-public final class xs6 extends TimerTask {
-    public final byte a;
-    public final ys6 b;
+import java.util.regex.Pattern;
+public final class xs6 extends sw5 {
+    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
 
-    public xs6(ys6 ys6Var, byte b) {
-        this.a = b;
-        this.b = ys6Var;
+    @Override
+    public final jq6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        ?? jq6Var = new jq6();
+        jq6Var.g = xu2.l(1, 1, a);
+        return jq6Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                cm.f3(new nd6(this, (byte) 14));
-                return;
-            default:
-                if (this.b.a0 != null) {
-                    cm.f3(new nd6(this, (byte) 15));
-                    return;
-                }
-                return;
-        }
+    public final char c() {
+        return '$';
     }
 }

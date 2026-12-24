@@ -1,74 +1,67 @@
 package defpackage;
-public final class ak3 {
-    public final kg9 a;
-    public final byte b;
-    public final byte c;
 
-    public ak3(kg9 kg9Var, int i, int i2) {
-        pif.a(kg9Var, "Null dependency anInterface.");
-        this.a = kg9Var;
-        this.b = i;
-        this.c = i2;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class ak3 implements Runnable {
+    public final byte a = 0;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public final int e;
+    public final Object f;
+    public final Object h;
+
+    public ak3(om3 om3Var, int i, long j, TLRPC.Chat chat, boolean z, boolean z2) {
+        this.f = om3Var;
+        this.e = i;
+        this.b = j;
+        this.h = chat;
+        this.c = z;
+        this.d = z2;
     }
 
-    public static ak3 a(kg9 kg9Var) {
-        return new ak3(kg9Var, 1, 0);
-    }
-
-    public static ak3 b(Class cls) {
-        return new ak3(1, 0, cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ak3) {
-            ak3 ak3Var = (ak3) obj;
-            if (this.a.equals(ak3Var.a) && this.b == ak3Var.b && this.c == ak3Var.c) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c;
-    }
-
-    public final String toString() {
-        String str;
-        String str2;
-        StringBuilder sb = new StringBuilder("Dependency{anInterface=");
-        sb.append(this.a);
-        sb.append(", type=");
-        byte b = this.b;
-        if (b == 1) {
-            str = "required";
-        } else if (b == 0) {
-            str = "optional";
-        } else {
-            str = "set";
-        }
-        sb.append(str);
-        sb.append(", injection=");
-        byte b2 = this.c;
-        if (b2 != 0) {
-            if (b2 != 1) {
-                if (b2 == 2) {
-                    str2 = "deferred";
-                } else {
-                    tr7.i(le9.l(b2, "Unsupported injection: "));
-                    return null;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ((om3) this.f).K4(this.e, this.b, (TLRPC.Chat) this.h, this.c, this.d);
+                return;
+            default:
+                swa swaVar = (swa) this.f;
+                long j = this.b;
+                boolean z = this.c;
+                boolean z2 = this.d;
+                String str = (String) this.h;
+                int i = this.e;
+                synchronized (swaVar) {
+                    if (j > swaVar.e) {
+                        swaVar.e = j;
+                        swaVar.z().edit().putLong("simb_seq", swaVar.e).commit();
+                    }
                 }
-            } else {
-                str2 = "provider";
-            }
-        } else {
-            str2 = "direct";
+                swaVar.O.i = swaVar.j("login");
+                if (z) {
+                    if (z2 || swaVar.q(swaVar.a())) {
+                        if (!TextUtils.equals(str, swaVar.a())) {
+                            i = -1;
+                        }
+                        swaVar.N = i;
+                        swaVar.J = z2;
+                        swaVar.u(null);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return y40.k(sb, str2, "}");
     }
 
-    public ak3(int i, int i2, Class cls) {
-        this(kg9.a(cls), i, i2);
+    public ak3(swa swaVar, long j, boolean z, boolean z2, String str, int i) {
+        this.f = swaVar;
+        this.b = j;
+        this.c = z;
+        this.d = z2;
+        this.h = str;
+        this.e = i;
     }
 }

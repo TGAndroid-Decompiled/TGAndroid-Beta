@@ -1,433 +1,96 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
+import android.content.Context;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class eu0 implements ve2 {
-    @Override
-    public final boolean A(bf2 bf2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override
-    public final boolean H0(bf2 bf2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final qt8 H1() {
-        return null;
-    }
-
-    @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final boolean K() {
-        return false;
-    }
-
-    @Override
-    public final boolean K1(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean O1(ug7 ug7Var) {
-        return true;
-    }
-
-    @Override
-    public final int P() {
-        return 0;
-    }
-
-    @Override
-    public final String P0(bf2 bf2Var) {
-        return null;
-    }
-
-    @Override
-    public final int R(bf2 bf2Var) {
-        return 0;
-    }
-
-    @Override
-    public final boolean R0(bf2 bf2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override
-    public final boolean R1(bf2 bf2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override
-    public final jx1 T() {
-        return null;
-    }
-
-    @Override
-    public final boolean U1(bf2 bf2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override
-    public final CharacterStyle a0(bf2 bf2Var) {
-        return null;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean b2(int i) {
-        return false;
-    }
-
-    @Override
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override
-    public final boolean c2(bf2 bf2Var, ug7 ug7Var) {
-        return false;
-    }
-
-    @Override
-    public final l4c e2() {
-        return null;
-    }
-
-    @Override
-    public final boolean h1() {
-        return false;
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final boolean i1(ug7 ug7Var) {
-        return fr1.a(ug7Var);
-    }
-
-    @Override
-    public final boolean j0(bf2 bf2Var, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean j1(bf2 bf2Var, int i) {
-        return false;
-    }
-
-    @Override
-    public final boolean m0(bf2 bf2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override
-    public final boolean q0(bf2 bf2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override
-    public final void s1(bf2 bf2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        l21.u(bf2Var.getContext(), str);
-    }
-
-    @Override
-    public final String t(long j) {
-        return null;
-    }
-
-    @Override
-    public final boolean u0(bf2 bf2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean u1() {
-        return false;
-    }
-
-    @Override
-    public final int v0() {
-        return 0;
-    }
-
-    @Override
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean z1(cn cnVar) {
-        return false;
-    }
-
-    @Override
-    public final void S0() {
-    }
-
-    @Override
-    public final void X1() {
-    }
-
-    @Override
-    public final void d2() {
-    }
-
-    @Override
-    public final void k() {
-    }
-
-    @Override
-    public final void p0() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void y1() {
-    }
-
-    @Override
-    public final void D0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void E(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void E1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void G1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void L0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void M1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void Q(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void Q0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void S(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void T0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void U(ug7 ug7Var) {
-    }
-
-    @Override
-    public final void W0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void Y(int i) {
-    }
-
-    @Override
-    public final void Y0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void Y1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void d0(ug7 ug7Var) {
-    }
-
-    @Override
-    public final void e0(String str) {
-    }
-
-    @Override
-    public final void f2(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void g1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void h0(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void l1(rg7 rg7Var) {
-    }
-
-    @Override
-    public final void m(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void t1(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void z(bf2 bf2Var) {
-    }
-
-    @Override
-    public final void B0(bf2 bf2Var, boolean z) {
-    }
-
-    @Override
-    public final void I0(bf2 bf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void J1(String str, String str2) {
-    }
-
-    @Override
-    public final void Q1(bf2 bf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override
-    public final void V(bf2 bf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override
-    public final void W(bf2 bf2Var, lb8 lb8Var) {
-    }
-
-    @Override
-    public final void f0(bf2 bf2Var, int i) {
-    }
-
-    @Override
-    public final void k0(bf2 bf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void k1(bf2 bf2Var, boolean z) {
-    }
-
-    @Override
-    public final void p1(bf2 bf2Var, int i) {
-    }
-
-    @Override
-    public final void t0(bf2 bf2Var, long j) {
-    }
-
-    @Override
-    public final void v1(bf2 bf2Var, hs0 hs0Var) {
-    }
-
-    @Override
-    public final void D(bf2 bf2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override
-    public final void D1(bf2 bf2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override
-    public final void J(bf2 bf2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override
-    public final void M0(bf2 bf2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void W1(bf2 bf2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void a2(bf2 bf2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void f1(bf2 bf2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void l0(bf2 bf2Var, int i, int i2) {
-    }
-
-    @Override
-    public final void q1(bf2 bf2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void v(bf2 bf2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void X(bf2 bf2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override
-    public final void o0(bf2 bf2Var, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void p(bf2 bf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override
-    public final void y(bf2 bf2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override
-    public final void H(bf2 bf2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void U0(bf2 bf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override
-    public final void a1(bf2 bf2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void P1(bf2 bf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void r1(ug7 ug7Var, String str, String str2, String str3, String str4, int i, int i2) {
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_payments_getStarsTransactions;
+import org.telegram.ui.ActionBar.e;
+public final class eu0 extends FrameLayout {
+    public final int a;
+    public final ArrayList b;
+    public final pmc c;
+    public String d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public final ys0 n;
+    public final fu0 r;
+
+    public eu0(fu0 fu0Var, Context context, int i) {
+        super(context);
+        int i2;
+        k0c k0cVar;
+        x45 x45Var;
+        this.r = fu0Var;
+        this.b = new ArrayList();
+        this.d = "";
+        this.n = new ys0(this, (byte) 2);
+        this.a = i;
+        setClipChildren(false);
+        setClipToPadding(false);
+        i2 = ((e) fu0Var).currentAccount;
+        int classGuid = fu0Var.getClassGuid();
+        c cVar = new c(this, (byte) 18);
+        mh0 mh0Var = new mh0(this, (byte) 13);
+        k0cVar = ((e) fu0Var).resourceProvider;
+        pmc pmcVar = new pmc(context, i2, classGuid, true, cVar, mh0Var, null, k0cVar);
+        this.c = pmcVar;
+        pmcVar.A1(bm.M(12.0f), bm.M(16.0f), false);
+        pmcVar.g3.r = false;
+        pmcVar.setCaptureSectionsDecoratorAllowed(true);
+        pmcVar.setClipToPadding(false);
+        pmcVar.setOverScrollMode(0);
+        addView(pmcVar, n6f.c(-1.0f, -1));
+        x45Var = ((e) fu0Var).glassEngine;
+        x45Var.b(pmcVar);
+        pmcVar.l(new y(this, (byte) 8));
+    }
+
+    public final void a() {
+        boolean z;
+        int i;
+        int i2;
+        int i3;
+        fu0 fu0Var = this.r;
+        if (!fu0Var.P && !this.e && !this.f && !this.h) {
+            boolean z2 = true;
+            this.e = true;
+            TLMethod_payments_getStarsTransactions tLMethod_payments_getStarsTransactions = new TLMethod_payments_getStarsTransactions();
+            tLMethod_payments_getStarsTransactions.ton = true;
+            int i4 = this.a;
+            if (i4 == 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            tLMethod_payments_getStarsTransactions.inbound = z;
+            if (i4 != 2) {
+                z2 = false;
+            }
+            tLMethod_payments_getStarsTransactions.outbound = z2;
+            i = ((e) fu0Var).currentAccount;
+            tLMethod_payments_getStarsTransactions.peer = pk7.u1(i).l1(fu0Var.b);
+            String str = this.d;
+            tLMethod_payments_getStarsTransactions.offset = str;
+            tLMethod_payments_getStarsTransactions.limit = 20;
+            this.c.g3.O(false);
+            i2 = ((e) fu0Var).currentAccount;
+            int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tLMethod_payments_getStarsTransactions, new km(this, str, (byte) 6));
+            i3 = ((e) fu0Var).currentAccount;
+            ConnectionsManager.getInstance(i3).bindRequestToGuid(sendRequest, fu0Var.getClassGuid());
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        post(this.n);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.n);
+        super.onDetachedFromWindow();
     }
 }

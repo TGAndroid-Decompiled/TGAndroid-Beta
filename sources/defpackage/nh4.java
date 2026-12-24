@@ -1,29 +1,6 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class nh4 implements Runnable {
-    public final byte a;
-    public final xf b;
-
-    public nh4(xf xfVar, byte b) {
-        this.a = b;
-        this.b = xfVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        xf xfVar = this.b;
-        switch (b) {
-            case 0:
-                ((vh4) xfVar.c).a(xfVar.b, -4, (ArrayList) xfVar.d);
-                return;
-            case 1:
-                ((vh4) xfVar.c).a(xfVar.b, -3, (ArrayList) xfVar.d);
-                return;
-            default:
-                ((vh4) xfVar.c).a(xfVar.b, -4, (ArrayList) xfVar.d);
-                return;
-        }
+public final class nh4 extends jg4 {
+    public final java.lang.Object b(java.lang.Object r6, defpackage.oz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nh4.b(java.lang.Object, oz2):java.lang.Object");
     }
 }

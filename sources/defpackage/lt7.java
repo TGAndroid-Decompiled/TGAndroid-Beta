@@ -1,24 +1,16 @@
 package defpackage;
-public final class lt7 extends p2 implements Runnable {
-    public final Runnable n;
+public abstract class lt7 {
+    public static final kt7 a;
+    public static final kt7 b;
 
-    public lt7(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
-
-    @Override
-    public final String j() {
-        return "task=[" + this.n + "]";
-    }
-
-    @Override
-    public final void run() {
+    static {
+        q79 q79Var = q79.c;
+        kt7 kt7Var = null;
         try {
-            this.n.run();
-        } catch (Throwable th) {
-            m(th);
-            throw th;
+            kt7Var = (kt7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
+        a = kt7Var;
+        b = new Object();
     }
 }

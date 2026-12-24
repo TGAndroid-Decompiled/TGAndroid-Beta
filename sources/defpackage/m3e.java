@@ -1,31 +1,30 @@
 package defpackage;
+public final class m3e extends xmc {
+    public static final Object c = new Object();
+    public Object b;
 
-import android.util.Log;
-public final class m3e implements Runnable {
-    public final byte a;
-    public final a4e b;
-
-    public m3e(a4e a4eVar, byte b) {
-        this.a = b;
-        this.b = a4eVar;
+    public m3e(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        a4e a4eVar = this.b;
-        switch (b) {
-            case 0:
-                jq6 jq6Var = a4e.i;
-                Log.i(jq6Var.a, jq6Var.d("transfer with type = %d has timed out", Integer.valueOf(a4eVar.e)));
-                a4eVar.b(101);
-                return;
-            default:
-                pf9 pf9Var = new pf9(a4eVar, (byte) 27);
-                gra graVar = a4eVar.f;
-                mif.h(graVar);
-                graVar.a(pf9Var);
-                return;
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        ad5.n();
+        return null;
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class h5f implements j58 {
-    public static final h5f a = new Object();
+public final class h5f {
+    public final rff a;
+    public final w4f b;
+    public final z3f c;
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public h5f(b0e b0eVar) {
+        this.a = (rff) b0eVar.b;
+        this.b = (w4f) b0eVar.c;
+        this.c = (z3f) b0eVar.d;
     }
 }

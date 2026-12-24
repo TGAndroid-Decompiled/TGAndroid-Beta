@@ -1,38 +1,62 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class tr5 extends el2 {
-    public byte[] s;
-    public volatile boolean w;
-    public byte[] x;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
+public interface tr5 {
+    e getBackgroundFragment();
 
-    @Override
-    public final void a() {
-        try {
-            this.r.open(this.b);
-            int i = 0;
-            int i2 = 0;
-            while (i != -1 && !this.w) {
-                byte[] bArr = this.s;
-                if (bArr.length < i2 + 16384) {
-                    bArr = Arrays.copyOf(bArr, bArr.length + 16384);
-                    this.s = bArr;
-                }
-                i = this.r.read(bArr, i2, 16384);
-                if (i != -1) {
-                    i2 += i;
-                }
-            }
-            if (!this.w) {
-                this.x = Arrays.copyOf(this.s, i2);
-            }
-        } finally {
-            o3f.a(this.r);
-        }
-    }
+    ry0 getBottomSheet();
 
-    @Override
-    public final void g() {
-        this.w = true;
-    }
+    List getFragmentStack();
+
+    e getLastFragment();
+
+    eb7 getMessageDrawableOutMediaStart();
+
+    eb7 getMessageDrawableOutStart();
+
+    FrameLayout getOverlayContainerView();
+
+    Activity getParentActivity();
+
+    List getPulledDialogs();
+
+    e getSafeLastFragment();
+
+    float getThemeAnimationValue();
+
+    ViewGroup getView();
+
+    Window getWindow();
+
+    void setBackgroundView(View view);
+
+    void setDelegate(pr5 pr5Var);
+
+    void setDrawerLayoutContainer(gu3 gu3Var);
+
+    void setFragmentPanTranslationOffset(int i);
+
+    void setFragmentStack(List list);
+
+    void setHighlightActionButtons(boolean z);
+
+    void setInBubbleMode(boolean z);
+
+    void setIsSheet(boolean z);
+
+    void setNavigationBarColor(int i);
+
+    void setPulledDialogs(List list);
+
+    void setRemoveActionBarExtraHeight(boolean z);
+
+    void setUseAlphaAnimations(boolean z);
+
+    void setWindow(Window window);
 }

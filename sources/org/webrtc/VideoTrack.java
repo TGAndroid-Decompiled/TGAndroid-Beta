@@ -53,15 +53,15 @@ public class VideoTrack extends MediaStreamTrack {
 
     public void addSink(VideoSink videoSink) {
         if (videoSink != null) {
-            this.lifecycleLock.run(new n1d(this, videoSink, (byte) 1));
+            this.lifecycleLock.run(new nuc(this, videoSink, (byte) 1));
         } else {
-            nn6.k("The VideoSink is not allowed to be null");
+            vi6.i("The VideoSink is not allowed to be null");
         }
     }
 
     @Override
     public void dispose() {
-        this.lifecycleLock.dispose(new t6c(this, (byte) 19));
+        this.lifecycleLock.dispose(new ztb(this, (byte) 21));
     }
 
     public long getNativeVideoTrack() {
@@ -69,6 +69,6 @@ public class VideoTrack extends MediaStreamTrack {
     }
 
     public void removeSink(VideoSink videoSink) {
-        this.lifecycleLock.runIfAlive(new n1d(this, videoSink, (byte) 0));
+        this.lifecycleLock.runIfAlive(new nuc(this, videoSink, (byte) 0));
     }
 }

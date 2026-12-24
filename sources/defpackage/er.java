@@ -1,15 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.View;
-public final class er extends View.BaseSavedState {
-    public static final Parcelable.Creator<er> CREATOR = new g51((byte) 3);
-    public boolean a;
+import android.graphics.drawable.Drawable;
+import android.widget.ListAdapter;
+public interface er {
+    boolean a();
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeByte(this.a ? (byte) 1 : (byte) 0);
-    }
+    int b();
+
+    void c(int i);
+
+    CharSequence d();
+
+    void dismiss();
+
+    Drawable g();
+
+    void h(CharSequence charSequence);
+
+    void i(Drawable drawable);
+
+    void j(int i);
+
+    void k(int i);
+
+    void l(int i, int i2);
+
+    int m();
+
+    void n(ListAdapter listAdapter);
 }

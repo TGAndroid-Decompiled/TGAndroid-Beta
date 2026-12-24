@@ -1,193 +1,92 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.content.res.AssetManager;
-import android.os.Build;
-import android.os.Handler;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.Executor;
-public final class hk3 {
-    public boolean a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public final Serializable f;
-    public final Object g;
-    public Object h;
+import android.graphics.Point;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class hk3 implements Runnable {
+    public final byte a = 0;
+    public final boolean b;
+    public final long c;
+    public final boolean d;
+    public final tw7 e;
+    public final TLObject f;
+    public final TLObject h;
 
-    public hk3(AssetManager assetManager, Executor executor, ma9 ma9Var, String str, File file) {
-        this.a = false;
-        this.b = executor;
-        this.c = ma9Var;
-        this.g = str;
-        this.f = file;
-        int i = Build.VERSION.SDK_INT;
-        byte[] bArr = null;
-        if (i >= 24 && i <= 34) {
-            switch (i) {
-                case 24:
-                case 25:
-                    bArr = p2e.e;
-                    break;
-                case 26:
-                    bArr = p2e.d;
-                    break;
-                case 27:
-                    bArr = p2e.c;
-                    break;
-                case 28:
-                case 29:
-                case 30:
-                    bArr = p2e.b;
-                    break;
-                case 31:
-                case 32:
-                case 33:
-                case 34:
-                    bArr = p2e.a;
-                    break;
-            }
-        }
-        this.d = bArr;
+    public hk3(om3 om3Var, TLRPC.Chat chat, long j, boolean z, TLRPC.User user, boolean z2) {
+        this.e = om3Var;
+        this.f = chat;
+        this.c = j;
+        this.b = z;
+        this.h = user;
+        this.d = z2;
     }
 
-    public final FileInputStream a(AssetManager assetManager, String str) {
-        try {
-            return assetManager.openFd(str).createInputStream();
-        } catch (FileNotFoundException e) {
-            String message = e.getMessage();
-            if (message != null && message.contains("compressed")) {
-                ((ma9) this.c).w();
-                return null;
-            }
-            return null;
-        }
-    }
-
-    public final void b(int i, Serializable serializable) {
-        ((Executor) this.b).execute(new fj4(this, i, serializable, (byte) 1));
-    }
-
-    public final void c() {
-        boolean f;
-        int i;
-        la5 la5Var = (la5) this.c;
-        PackageManager packageManager = (PackageManager) this.e;
-        ArrayList arrayList = (ArrayList) this.f;
-        if (this.a) {
-            ArrayList arrayList2 = new ArrayList();
-            if (Build.VERSION.SDK_INT >= 30) {
-                Intent intent = new Intent("android.media.MediaRoute2ProviderService");
-                ArrayList arrayList3 = new ArrayList();
-                for (ResolveInfo resolveInfo : packageManager.queryIntentServices(intent, 0)) {
-                    arrayList3.add(resolveInfo.serviceInfo);
-                }
-                arrayList2 = arrayList3;
-            }
-            int i2 = 0;
-            for (ResolveInfo resolveInfo2 : packageManager.queryIntentServices(new Intent("android.media.MediaRouteProviderService"), 0)) {
-                ServiceInfo serviceInfo = resolveInfo2.serviceInfo;
-                if (serviceInfo != null) {
-                    if (j87.c == null) {
-                        f = false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.h;
+        TLObject tLObject2 = this.f;
+        tw7 tw7Var = this.e;
+        switch (b) {
+            case 0:
+                om3 om3Var = (om3) tw7Var;
+                TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
+                TLRPC.User user = (TLRPC.User) tLObject;
+                long j = this.c;
+                boolean z = this.b;
+                if (chat != null) {
+                    if (bf2.r0(chat)) {
+                        om3Var.getMessagesController().V(0, j, z);
                     } else {
-                        f = j87.c().f();
+                        om3Var.getMessagesController().e0(-j, om3Var.getMessagesController().Z1(Long.valueOf(om3Var.getUserConfig().e())), null, z, z);
                     }
-                    if (f && !arrayList2.isEmpty()) {
-                        int size = arrayList2.size();
-                        int i3 = 0;
-                        while (i3 < size) {
-                            Object obj = arrayList2.get(i3);
-                            i3++;
-                            ServiceInfo serviceInfo2 = (ServiceInfo) obj;
-                            if (!serviceInfo.packageName.equals(serviceInfo2.packageName) || !serviceInfo.name.equals(serviceInfo2.name)) {
-                            }
-                        }
-                    }
-                    String str = serviceInfo.packageName;
-                    String str2 = serviceInfo.name;
-                    int size2 = arrayList.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size2) {
-                            ComponentName componentName = ((cp9) arrayList.get(i4)).r;
-                            if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
-                                break;
-                            }
-                            i4++;
-                        } else {
-                            i4 = -1;
-                            break;
-                        }
-                    }
-                    if (i4 < 0) {
-                        cp9 cp9Var = new cp9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
-                        cp9Var.J = new dp9(this, cp9Var);
-                        if (!cp9Var.x) {
-                            cp9Var.x = true;
-                            cp9Var.r();
-                        }
-                        i = i2 + 1;
-                        arrayList.add(i2, cp9Var);
-                        la5Var.a(cp9Var, false);
-                    } else if (i4 >= i2) {
-                        cp9 cp9Var2 = (cp9) arrayList.get(i4);
-                        if (!cp9Var2.x) {
-                            cp9Var2.x = true;
-                            cp9Var2.r();
-                        }
-                        if (cp9Var2.H == null && cp9Var2.x && (((f77) cp9Var2.h) != null || !cp9Var2.w.isEmpty())) {
-                            cp9Var2.q();
-                            cp9Var2.n();
-                        }
-                        i = i2 + 1;
-                        Collections.swap(arrayList, i4, i2);
-                    }
-                    i2 = i;
-                }
-            }
-            if (i2 < arrayList.size()) {
-                for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
-                    cp9 cp9Var3 = (cp9) arrayList.get(size3);
-                    g87 d = la5Var.d(cp9Var3);
-                    if (d != null) {
-                        cp9Var3.getClass();
-                        j87.b();
-                        cp9Var3.f = null;
-                        cp9Var3.h(null);
-                        la5Var.m(d, null);
-                        la5Var.a.b(514, d);
-                        la5Var.l.remove(d);
-                    }
-                    arrayList.remove(cp9Var3);
-                    cp9Var3.J = null;
-                    if (cp9Var3.x) {
-                        cp9Var3.x = false;
-                        cp9Var3.r();
+                } else {
+                    om3Var.getMessagesController().V(0, j, z);
+                    if (user != null && user.bot && this.d) {
+                        om3Var.getMessagesController().u(user.id);
                     }
                 }
-            }
+                om3Var.getMessagesController().H(om3Var.Y2);
+                return;
+            default:
+                xnb xnbVar = (xnb) tw7Var;
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject2;
+                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) tLObject;
+                boolean z2 = this.b;
+                long j2 = this.c;
+                if (!z2) {
+                    eh6.N = eh6.g(xnbVar.b, xnbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
+                }
+                tnb tnbVar = xnbVar.G;
+                if (tnbVar != null) {
+                    tnbVar.f(false);
+                }
+                xnbVar.G = null;
+                xnbVar.K = false;
+                RectF rectF = xnbVar.I;
+                Point point = bm.q;
+                rectF.set(0.0f, 0.0f, point.x, point.y);
+                xnbVar.H = bm.M(8.0f);
+                xnbVar.p(true);
+                e T = LaunchActivity.T();
+                storyItem.dialogId = j2;
+                storyItem.justUploaded = true;
+                T.getOrCreateStoryViewer().J(xnbVar.b, storyItem, null);
+                xw7.f(xnbVar.c).k(178, Long.valueOf(inputGroupCall.id));
+                return;
         }
     }
 
-    public hk3(Context context, la5 la5Var) {
-        this.f = new ArrayList();
-        this.g = new vk(this, (byte) 11);
-        this.h = new zi7(this, (byte) 16);
-        this.b = context;
-        this.c = la5Var;
-        this.d = new Handler();
-        this.e = context.getPackageManager();
+    public hk3(xnb xnbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
+        this.e = xnbVar;
+        this.b = z;
+        this.f = storyItem;
+        this.c = j;
+        this.h = inputGroupCall;
+        this.d = z2;
     }
 }

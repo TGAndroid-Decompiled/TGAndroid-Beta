@@ -1,20 +1,16 @@
 package defpackage;
-public final class lc1 extends qc1 {
-    public final mc1 l0;
 
-    public lc1(mc1 mc1Var, int i) {
-        super(i);
-        this.l0 = mc1Var;
-    }
+import android.animation.TimeInterpolator;
+public final class lc1 implements TimeInterpolator {
+    public final byte a;
 
     @Override
-    public final void finishFragment() {
-        setFinishing(true);
-        this.l0.dismiss();
-    }
-
-    @Override
-    public final void removeSelfFromStack() {
-        this.l0.dismiss();
+    public final float getInterpolation(float f) {
+        switch (this.a) {
+            case 0:
+                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
+            default:
+                return f;
+        }
     }
 }

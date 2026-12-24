@@ -1,93 +1,64 @@
 package defpackage;
-
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-public final class a4e {
-    public static final jq6 i = new jq6("SessionTransController", null);
-    public final qf1 a;
-    public gra f;
-    public yb1 g;
-    public mra h;
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
-    public byte e = 0;
-    public final yo9 c = new yo9(Looper.getMainLooper(), (byte) 3);
-    public final m3e d = new m3e(this, (byte) 0);
-
-    public a4e(qf1 qf1Var) {
-        this.a = qf1Var;
+public abstract class a4e {
+    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.b == l2Var) {
+                u2Var.b = l2Var2;
+                return true;
+            }
+            return false;
+        }
     }
 
-    public final tp9 a() {
-        gra graVar = this.f;
-        jq6 jq6Var = i;
-        if (graVar == null) {
-            jq6Var.b("skip transferring as SessionManager is null", new Object[0]);
-            return null;
+    public boolean b(u2 u2Var, Object obj, Object obj2) {
+        synchronized (u2Var) {
+            if (u2Var.a == obj) {
+                u2Var.a = obj2;
+                return true;
+            }
+            return false;
         }
-        rf1 c = graVar.c();
-        if (c == null) {
-            jq6Var.b("skip transferring as CastSession is null", new Object[0]);
-            return null;
-        }
-        mif.e("Must be called from the main thread.");
-        return c.j;
     }
 
-    public final void b(int i2) {
-        boolean z;
-        yb1 yb1Var = this.g;
-        if (yb1Var != null) {
-            yb1Var.d = true;
-            ac1 ac1Var = yb1Var.b;
-            if (ac1Var != null && ac1Var.b.cancel(true)) {
-                yb1Var.a = null;
-                yb1Var.b = null;
-                yb1Var.c = null;
+    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.c == t2Var) {
+                u2Var.c = t2Var2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public l2 d(u2 u2Var) {
+        l2 l2Var;
+        l2 l2Var2 = l2.d;
+        synchronized (u2Var) {
+            l2Var = u2Var.b;
+            if (l2Var != l2Var2) {
+                u2Var.b = l2Var2;
             }
         }
-        i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
-        Iterator it = new HashSet(this.b).iterator();
-        while (it.hasNext()) {
-            zcf zcfVar = (zcf) it.next();
-            byte b = this.e;
-            switch (zcfVar.a) {
-                case 0:
-                    fif.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
-                    fif fifVar = (fif) zcfVar.b;
-                    fifVar.c();
-                    xtf b2 = fifVar.c.b(fifVar.g);
-                    ltf m = mtf.m(b2.d());
-                    m.c();
-                    mtf.v((mtf) m.b, b);
-                    m.c();
-                    mtf.w((mtf) m.b, i2);
-                    b2.e((mtf) m.a());
-                    fifVar.a.a((ztf) b2.a(), 232);
-                    fifVar.i = false;
-                    break;
-                default:
-                    cu8 cu8Var = new cu8(11);
-                    cu8Var.b = Integer.valueOf(i2);
-                    pp2 pp2Var = (pp2) zcfVar.b;
-                    if (((wwd) pp2Var.c).c == 2) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    cu8Var.c = Boolean.valueOf(z);
-                    pp2.M(pp2Var, new x7g(cu8Var));
-                    break;
-            }
-        }
-        c();
+        return l2Var;
     }
 
-    public final void c() {
-        this.c.removeCallbacks(this.d);
-        this.e = (byte) 0;
-        this.h = null;
+    public t2 e(u2 u2Var) {
+        t2 t2Var;
+        t2 t2Var2 = t2.c;
+        synchronized (u2Var) {
+            t2Var = u2Var.c;
+            if (t2Var != t2Var2) {
+                u2Var.c = t2Var2;
+            }
+        }
+        return t2Var;
+    }
+
+    public void f(t2 t2Var, t2 t2Var2) {
+        t2Var.b = t2Var2;
+    }
+
+    public void g(t2 t2Var, Thread thread) {
+        t2Var.a = thread;
     }
 }

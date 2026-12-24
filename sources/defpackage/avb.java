@@ -1,40 +1,43 @@
 package defpackage;
+public final class avb {
+    public final byte a;
 
-import java.nio.charset.Charset;
-import java.nio.charset.UnsupportedCharsetException;
-public abstract class avb {
-    public static final Charset a = Charset.defaultCharset();
-    public static final Charset b;
-    public static final Charset c;
-    public static final boolean d;
+    public avb(byte b) {
+        this.a = b;
+    }
 
-    static {
-        Charset charset;
-        Charset charset2;
-        boolean z;
-        Charset charset3 = null;
-        try {
-            charset = Charset.forName("SJIS");
-        } catch (UnsupportedCharsetException unused) {
-            charset = null;
+    public final int a(hvb hvbVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return Integer.MIN_VALUE;
+            case 1:
+                return 0;
+            case 2:
+                return i;
         }
-        b = charset;
-        try {
-            charset2 = Charset.forName("GB2312");
-        } catch (UnsupportedCharsetException unused2) {
-            charset2 = null;
+    }
+
+    public final int b(hvb hvbVar, int i) {
+        switch (this.a) {
+            case 0:
+                return Integer.MIN_VALUE;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
         }
-        c = charset2;
-        try {
-            charset3 = Charset.forName("EUC_JP");
-        } catch (UnsupportedCharsetException unused3) {
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
         }
-        Charset charset4 = b;
-        if ((charset4 != null && charset4.equals(a)) || (charset3 != null && charset3.equals(a))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        d = z;
     }
 }

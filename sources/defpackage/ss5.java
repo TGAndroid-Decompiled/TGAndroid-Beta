@@ -1,8 +1,12 @@
 package defpackage;
+public final class ss5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
 
-import android.net.Uri;
-public interface ss5 {
-    void a();
-
-    boolean b(Uri uri, rd rdVar, boolean z);
+    public ss5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+    }
 }

@@ -1,33 +1,50 @@
 package defpackage;
-public final class g0g extends v4g {
-    private static final g0g zzb;
-    private int zzd;
-    private btf zze;
 
-    static {
-        ?? v4gVar = new v4g();
-        zzb = v4gVar;
-        v4g.e(g0g.class, v4gVar);
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class g0g extends AbstractList implements RandomAccess, uyf {
+    public final syf a;
+
+    public g0g(syf syfVar) {
+        this.a = syfVar;
     }
 
     @Override
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new u4g(zzb);
-                }
-                return new v4g();
-            }
-            return new s6g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
-        }
-        return (byte) 1;
+    public final Object b(int i) {
+        return this.a.b.get(i);
+    }
+
+    @Override
+    public final Object get(int i) {
+        return this.a.get(i);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new jvd(this);
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new jie(this, i);
+    }
+
+    @Override
+    public final int size() {
+        return this.a.b.size();
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override
+    public final uyf zzd() {
+        return this;
     }
 }

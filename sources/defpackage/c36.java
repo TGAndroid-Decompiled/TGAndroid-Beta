@@ -1,12 +1,18 @@
 package defpackage;
-public interface c36 {
-    Object a(oc3 oc3Var);
 
-    Object b(v03 v03Var);
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class c36 extends FrameLayout {
+    public View a;
+    public TextView b;
 
-    Object c(xz4 xz4Var, v03 v03Var);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), 1073741824));
+    }
 
-    du4 d();
-
-    Object e(l05 l05Var, v03 v03Var);
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

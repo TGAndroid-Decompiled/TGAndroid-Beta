@@ -1,13 +1,69 @@
 package defpackage;
-public final class hu1 implements lr7 {
-    public final zw1 a;
 
-    public hu1(zw1 zw1Var) {
-        this.a = zw1Var;
+import android.view.View;
+public final class hu1 extends so {
+    public final byte b;
+    public final gu1 c;
+
+    public hu1(gu1 gu1Var, byte b) {
+        super("p2", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = gu1Var;
+                super("progress", (byte) 0);
+                return;
+            case 2:
+                this.c = gu1Var;
+                super("alpha", (byte) 0);
+                return;
+            default:
+                this.c = gu1Var;
+                return;
+        }
     }
 
     @Override
-    public final void a(int i) {
-        this.a.p8(i);
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        gu1 gu1Var = this.c;
+        switch (b) {
+            case 0:
+                ((bc7) obj).e = f;
+                View view = gu1Var.c.R.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                ((bc7) obj).g = f;
+                View view2 = gu1Var.c.R.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    return;
+                }
+                return;
+            default:
+                ((bc7) obj).f = f;
+                View view3 = gu1Var.c.R.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.valueOf(((bc7) obj).e);
+            case 1:
+                return Float.valueOf(((bc7) obj).g);
+            default:
+                return Float.valueOf(((bc7) obj).f);
+        }
     }
 }

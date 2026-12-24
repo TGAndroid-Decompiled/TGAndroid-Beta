@@ -1,60 +1,62 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.view.View;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class vx1 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final boolean c;
-    public final long d;
-    public final int e;
-    public final Object f;
+import org.telegram.ui.Components.UndoView;
+public final class vx1 implements View.OnClickListener {
+    public final zv1 a;
+    public final Activity b;
+    public final ChatActivityEnterView c;
 
-    public vx1(int i, int i2, long j, String str, boolean z) {
-        this.f = str;
-        this.b = i;
-        this.c = z;
-        this.d = j;
-        this.e = i2;
+    public vx1(ChatActivityEnterView chatActivityEnterView, zv1 zv1Var, Activity activity) {
+        this.c = chatActivityEnterView;
+        this.a = zv1Var;
+        this.b = activity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                float f = ChatActivityEnterView.j9;
-                ((ChatActivityEnterView) obj).H1(this.c, this.b, this.e, this.d, false);
-                return;
-            default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                final int i2 = this.e;
-                final long j = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() {
-                    @Override
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        cm.f3(new wx1(tLObject, i, z, j, i2, str));
-                    }
-                });
-                return;
+    public final void onClick(View view) {
+        String str;
+        int i;
+        int i2;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        ImageView imageView = chatActivityEnterView.x2;
+        zv1 zv1Var = this.a;
+        if (zv1Var == null) {
+            return;
         }
-    }
-
-    public vx1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.c = z;
-        this.b = i;
-        this.e = i2;
-        this.d = j;
+        chatActivityEnterView.V2 = !chatActivityEnterView.V2;
+        s63 s63Var = chatActivityEnterView.f0;
+        if (s63Var == null) {
+            s63Var = new s63(this.b, 2131231518);
+            chatActivityEnterView.f0 = s63Var;
+        }
+        s63Var.a(chatActivityEnterView.V2, true);
+        imageView.setImageDrawable(chatActivityEnterView.f0);
+        SharedPreferences.Editor edit = pk7.u1(chatActivityEnterView.R).Z3.edit();
+        edit.putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
+        vy7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, zv1Var.c(), true);
+        zv1Var.h6();
+        UndoView undoView = zv1Var.O3;
+        if (undoView != null) {
+            if (!chatActivityEnterView.V2) {
+                i2 = 54;
+            } else {
+                i2 = 55;
+            }
+            undoView.j(i2, 0L, null);
+        }
+        if (chatActivityEnterView.V2) {
+            str = "AccDescrChanSilentOn";
+            i = 2131754902;
+        } else {
+            str = "AccDescrChanSilentOff";
+            i = 2131754903;
+        }
+        imageView.setContentDescription(wi6.M0(i, str));
+        chatActivityEnterView.x2(true);
     }
 }

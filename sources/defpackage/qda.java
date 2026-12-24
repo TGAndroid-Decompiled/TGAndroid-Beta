@@ -1,53 +1,21 @@
 package defpackage;
 
-import android.app.Activity;
-public final class qda extends rkb {
-    public final byte O;
-    public final io3 P;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class qda extends ReplacementSpan {
+    public final byte a;
 
-    public qda(io3 io3Var, Activity activity, js4 js4Var, byte b) {
-        super(activity, js4Var, 1, null);
-        this.O = b;
-        this.P = io3Var;
+    public qda(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.O;
-        io3 io3Var = this.P;
-        switch (b) {
-            case 0:
-                if (io3Var.S0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            case 1:
-                if (io3Var.S0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            case 2:
-                if (io3Var.S0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            default:
-                if (io3Var.S0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-        }
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return bm.M(this.a);
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

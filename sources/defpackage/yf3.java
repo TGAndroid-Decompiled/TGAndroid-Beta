@@ -1,64 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Set;
-import java.util.concurrent.Executor;
-public final class yf3 implements vq5, wq5 {
-    public final ee6 a;
-    public final Context b;
-    public final vc9 c;
-    public final Set d;
-    public final Executor e;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import java.util.HashMap;
+import java.util.Map;
+public final class yf3 extends afc {
+    public final boolean J;
+    public final boolean K;
+    public final boolean L;
+    public final boolean M;
+    public final boolean N;
+    public final boolean O;
+    public final boolean P;
+    public final SparseArray Q;
+    public final SparseBooleanArray R;
 
-    public yf3(Context context, String str, Set set, vc9 vc9Var, Executor executor) {
-        this.a = new ee6(new mu2(context, str, (byte) 1));
-        this.d = set;
-        this.e = executor;
-        this.c = vc9Var;
-        this.b = context;
+    public yf3(zf3 zf3Var) {
+        d(zf3Var);
+        this.J = zf3Var.w0;
+        this.K = zf3Var.x0;
+        this.L = zf3Var.y0;
+        this.M = zf3Var.z0;
+        this.N = zf3Var.A0;
+        this.O = zf3Var.B0;
+        this.P = zf3Var.C0;
+        SparseArray sparseArray = zf3Var.D0;
+        SparseArray sparseArray2 = new SparseArray();
+        for (int i = 0; i < sparseArray.size(); i++) {
+            sparseArray2.put(sparseArray.keyAt(i), new HashMap((Map) sparseArray.valueAt(i)));
+        }
+        this.Q = sparseArray2;
+        this.R = zf3Var.E0.clone();
     }
 
-    public final synchronized int a() {
-        long currentTimeMillis = System.currentTimeMillis();
-        yq5 yq5Var = (yq5) this.a.get();
-        if (yq5Var.g(currentTimeMillis)) {
-            yq5Var.e();
-            return 3;
-        }
-        return 1;
+    @Override
+    public final void a(yec yecVar) {
+        this.H.put(yecVar.a, yecVar);
     }
 
-    public final Task b() {
-        boolean z;
-        if (Build.VERSION.SDK_INT >= 24) {
-            z = gj0.k(this.b);
-        } else {
-            z = true;
-        }
-        if (!z) {
-            return Tasks.forResult("");
-        }
-        return Tasks.call(this.e, new xf3(this, (byte) 0));
+    @Override
+    public final bfc b() {
+        return new zf3(this);
     }
 
-    public final void c() {
-        boolean z;
-        if (this.d.size() <= 0) {
-            Tasks.forResult(null);
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            z = gj0.k(this.b);
-        } else {
-            z = true;
-        }
-        if (!z) {
-            Tasks.forResult(null);
-            return;
-        }
-        Tasks.call(this.e, new xf3(this, (byte) 1));
+    @Override
+    public final afc c() {
+        super.c();
+        return this;
+    }
+
+    public yf3() {
+        this.Q = new SparseArray();
+        this.R = new SparseBooleanArray();
+        this.J = true;
+        this.K = true;
+        this.L = true;
+        this.M = true;
+        this.N = true;
+        this.O = true;
+        this.P = true;
     }
 }

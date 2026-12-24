@@ -1,90 +1,391 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class qd1 extends zd7 {
-    public final byte c0;
-    public final KeyEvent.Callback d0;
+import android.os.SystemClock;
+import android.text.Layout;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.io.File;
+public final class qd1 {
+    public final pd1 a;
+    public final wjb b;
+    public rd1 c;
+    public Runnable d;
+    public ld1 e;
+    public vd1 f;
+    public float i;
+    public final float[] g = new float[2];
+    public final float[] h = new float[3];
+    public final p1 j = new p1(this, (byte) 14);
 
-    public qd1(KeyEvent.Callback callback, Context context, long j, e eVar, f6c f6cVar, byte b) {
-        super(context, j, 0L, eVar, f6cVar);
-        this.c0 = b;
-        this.d0 = callback;
+    public qd1(File file, pd1 pd1Var) {
+        this.a = pd1Var;
+        this.b = new wjb(file, pd1Var.i0(), pd1Var.W(), new ys0(this, (byte) 23));
     }
 
-    @Override
-    public final void f(Canvas canvas, Rect rect, float f) {
-        switch (this.c0) {
-            case 0:
-                ud1 ud1Var = (ud1) this.d0;
-                Paint paint = ud1Var.e;
-                RectF rectF = ud1Var.C0;
-                rectF.set(rect);
-                boolean g = ud1Var.g();
-                xn0 xn0Var = ud1Var.a0;
-                if (g) {
-                    ud1Var.h(xn0Var, canvas, ud1Var.C0, f, false, -ud1Var.Q.getX(), -ud1Var.Q.getY(), false);
-                    return;
-                }
-                Paint c = xn0Var.c(1.0f);
-                if (c == null) {
-                    paint.setAlpha(128);
-                    canvas.drawRoundRect(rectF, f, f, paint);
-                    return;
-                }
-                canvas.drawRoundRect(rectF, f, f, c);
-                paint.setAlpha(80);
-                canvas.drawRoundRect(rectF, f, f, paint);
+    public static void e(View view, float[] fArr) {
+        while (view != null) {
+            view.getMatrix().mapPoints(fArr);
+            fArr[0] = fArr[0] + view.getLeft();
+            fArr[1] = fArr[1] + view.getTop();
+            if (view.getParent() instanceof View) {
+                view = (View) view.getParent();
+                fArr[0] = fArr[0] - view.getScrollX();
+                fArr[1] = fArr[1] - view.getScrollY();
+            } else {
                 return;
-            default:
-                super.f(canvas, rect, f);
-                return;
+            }
         }
     }
 
-    @Override
-    public final boolean h() {
-        switch (this.c0) {
-            case 0:
-                return true;
-            default:
-                return super.h();
+    public static void g(vd1 vd1Var, float[] fArr) {
+        float extendedPaddingTop;
+        ox3 editText = vd1Var.getEditText();
+        Layout layout = editText.getLayout();
+        if (layout != null && layout.getLineCount() > 0) {
+            extendedPaddingTop = editText.getBaseline() - layout.getLineBaseline(0);
+        } else {
+            extendedPaddingTop = editText.getExtendedPaddingTop();
         }
+        fArr[0] = ((editText.getCompoundPaddingLeft() + editText.getLeft()) - editText.getScrollX()) - (vd1Var.getWidth() / 2.0f);
+        fArr[1] = (editText.getTop() + extendedPaddingTop) - (vd1Var.getHeight() / 2.0f);
+        fArr[2] = (editText.getWidth() - editText.getCompoundPaddingLeft()) - editText.getCompoundPaddingRight();
     }
 
-    @Override
-    public final void i() {
-        switch (this.c0) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((d42) this.d0).s1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.l0();
-                    return;
-                }
-                return;
-            default:
-                return;
+    public final void a() {
+        String t;
+        if (!c()) {
+            return;
         }
+        pd1 pd1Var = this.a;
+        vd1 w = pd1Var.w();
+        w.setLoading(true);
+        wjb wjbVar = this.b;
+        Objects.requireNonNull(wjbVar);
+        w.setPendingProvider(new mh0(wjbVar, (byte) 29));
+        pd1Var.l0(w);
+        wjbVar.u();
+        wjbVar.y = new nd1(pd1Var, (byte) 0);
+        wjbVar.r(new od1(new TextPaint(w.getEditText().getPaint()), (byte) 0), w.getLineWidth() * 0.96f, 1);
+        rd1 rd1Var = this.c;
+        if (rd1Var != null) {
+            rd1Var.e();
+            this.c = null;
+        }
+        Context context = w.getContext();
+        FrameLayout r = pd1Var.r();
+        k0c v = pd1Var.v();
+        ue3 ue3Var = wjbVar.f;
+        if (ue3Var == null) {
+            t = "";
+        } else {
+            t = cq3.t(ue3Var.s());
+        }
+        rd1 rd1Var2 = new rd1(context, r, v, t, new f41(this, w, (byte) 16));
+        this.c = rd1Var2;
+        this.b.t(pd1Var.i0(), pd1Var.W(), new b57(this, rd1Var2, w, (byte) 14));
     }
 
-    @Override
-    public final void n(boolean z) {
-        switch (this.c0) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((d42) this.d0).s1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.l0();
-                    return;
-                }
-                return;
-            default:
-                return;
+    public final void b(vd1 vd1Var) {
+        pd1 pd1Var = this.a;
+        vd1Var.setPositionProvider(new nd1(pd1Var, (byte) 1));
+        vd1Var.setOnEditing(new y0(this, vd1Var, (byte) 13));
+        vd1Var.setOnSeek(new ah2(pd1Var, (byte) 13));
+        vd1Var.setRangeProvider(new mnd(this, (byte) 15));
+    }
+
+    public final boolean c() {
+        if (this.b.f != null && this.a.D() == null) {
+            return true;
         }
+        return false;
+    }
+
+    public final float d(vd1 vd1Var, float f, float f2) {
+        float[] fArr = this.g;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        e(this.e, fArr);
+        float f3 = fArr[0];
+        float f4 = fArr[1];
+        fArr[0] = f;
+        fArr[1] = f2;
+        e(vd1Var, fArr);
+        fArr[1] = fArr[1] - f4;
+        float f5 = fArr[0] - f3;
+        fArr[0] = f5;
+        return f5;
+    }
+
+    public final void f(vd1 vd1Var) {
+        ld1 ld1Var = this.e;
+        p1 p1Var = this.j;
+        if (ld1Var != null) {
+            ld1Var.b();
+            this.e.removeCallbacks(p1Var);
+        }
+        this.f = vd1Var;
+        ld1 ld1Var2 = this.e;
+        if (vd1Var == null) {
+            if (ld1Var2 != null) {
+                ld1Var2.e(null, null);
+                this.e.setVisibility(8);
+                return;
+            }
+            return;
+        }
+        if (ld1Var2 == null) {
+            ld1 ld1Var3 = new ld1(vd1Var.getContext());
+            this.e = ld1Var3;
+            ld1Var3.setOnClick(new cqc(this) {
+                public final qd1 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void a(Object obj) {
+                    tjb tjbVar;
+                    char c;
+                    String charSequence;
+                    boolean z;
+                    byte b = r2;
+                    qd1 qd1Var = this.b;
+                    switch (b) {
+                        case 0:
+                            int intValue = ((Integer) obj).intValue();
+                            vd1 vd1Var2 = qd1Var.f;
+                            if (vd1Var2 != null && qd1Var.e != null && vd1Var2.x(intValue) != null) {
+                                qd1Var.e.b();
+                                String charSequence2 = vd1Var2.getText().toString();
+                                qd1Var.i = vd1Var2.getMeasuredWidth();
+                                float[] fArr = new float[3];
+                                qd1.g(vd1Var2, fArr);
+                                String str = null;
+                                if (vd1Var2.G0) {
+                                    tjbVar = vd1Var2.w(intValue);
+                                } else {
+                                    tjbVar = null;
+                                }
+                                if (tjbVar != null) {
+                                    vd1Var2.E0 = tjbVar;
+                                    vd1Var2.H0 = true;
+                                    CharSequence charSequence3 = tjbVar.c;
+                                    String str2 = "";
+                                    if (charSequence3 == null) {
+                                        charSequence3 = "";
+                                    }
+                                    vd1Var2.setText(charSequence3);
+                                    vd1Var2.H0 = false;
+                                    vd1Var2.getEditText().setSelection(vd1Var2.getEditText().length());
+                                    cqc cqcVar = vd1Var2.M0;
+                                    if (cqcVar != null) {
+                                        ud1 ud1Var = vd1Var2.O0;
+                                        long j = tjbVar.a;
+                                        if (ud1Var != null) {
+                                            j = Math.max(j, ((qd1) ((mnd) ud1Var).b).a.i0());
+                                        }
+                                        cqcVar.a(Long.valueOf(j));
+                                    }
+                                    ld1 ld1Var4 = qd1Var.e;
+                                    float f = fArr[0];
+                                    float f2 = fArr[1];
+                                    float f3 = fArr[2];
+                                    CharSequence x = vd1Var2.x(-1);
+                                    CharSequence x2 = vd1Var2.x(1);
+                                    ld1Var4.b();
+                                    ld1Var4.K = f;
+                                    ld1Var4.L = f2;
+                                    ld1Var4.M = f3;
+                                    kd1[] kd1VarArr = ld1Var4.a;
+                                    if (intValue < 0) {
+                                        c = 0;
+                                    } else {
+                                        c = 1;
+                                    }
+                                    kd1 kd1Var = kd1VarArr[c];
+                                    for (kd1 kd1Var2 : kd1VarArr) {
+                                        dxb dxbVar = kd1Var2.h;
+                                        kd1Var2.i = dxbVar;
+                                        if (dxbVar != null) {
+                                            z = true;
+                                        } else {
+                                            z = false;
+                                        }
+                                        kd1Var2.k = z;
+                                        kd1Var2.j = kd1Var2.e.c;
+                                    }
+                                    ld1Var4.S = kd1Var.g;
+                                    if (charSequence2 != null) {
+                                        str2 = charSequence2.toString();
+                                    }
+                                    ld1Var4.T = str2;
+                                    kd1 kd1Var3 = kd1VarArr[0];
+                                    if (x == null) {
+                                        charSequence = null;
+                                    } else {
+                                        charSequence = x.toString();
+                                    }
+                                    kd1Var3.b(charSequence);
+                                    kd1 kd1Var4 = kd1VarArr[1];
+                                    if (x2 != null) {
+                                        str = x2.toString();
+                                    }
+                                    kd1Var4.b(str);
+                                    ld1Var4.R = kd1Var;
+                                    ld1Var4.Q = SystemClock.elapsedRealtime();
+                                    ld1Var4.invalidate();
+                                    vd1Var2.getEditText().setAlpha(0.0f);
+                                    vd1Var2.setSelectionWidth(qd1Var.i);
+                                    return;
+                                }
+                                return;
+                            }
+                            return;
+                        default:
+                            Float f4 = (Float) obj;
+                            vd1 vd1Var3 = qd1Var.f;
+                            if (vd1Var3 != null) {
+                                if (f4.floatValue() >= 1.0f) {
+                                    vd1Var3.getEditText().setAlpha(1.0f);
+                                    vd1Var3.setSelectionWidth(-1.0f);
+                                    return;
+                                }
+                                vd1Var3.setSelectionWidth(bm.V1(qd1Var.i, vd1Var3.getMeasuredWidth(), f4.floatValue()));
+                                return;
+                            }
+                            return;
+                    }
+                }
+            });
+            this.e.setOnSwitchProgress(new cqc(this) {
+                public final qd1 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void a(Object obj) {
+                    tjb tjbVar;
+                    char c;
+                    String charSequence;
+                    boolean z;
+                    byte b = r2;
+                    qd1 qd1Var = this.b;
+                    switch (b) {
+                        case 0:
+                            int intValue = ((Integer) obj).intValue();
+                            vd1 vd1Var2 = qd1Var.f;
+                            if (vd1Var2 != null && qd1Var.e != null && vd1Var2.x(intValue) != null) {
+                                qd1Var.e.b();
+                                String charSequence2 = vd1Var2.getText().toString();
+                                qd1Var.i = vd1Var2.getMeasuredWidth();
+                                float[] fArr = new float[3];
+                                qd1.g(vd1Var2, fArr);
+                                String str = null;
+                                if (vd1Var2.G0) {
+                                    tjbVar = vd1Var2.w(intValue);
+                                } else {
+                                    tjbVar = null;
+                                }
+                                if (tjbVar != null) {
+                                    vd1Var2.E0 = tjbVar;
+                                    vd1Var2.H0 = true;
+                                    CharSequence charSequence3 = tjbVar.c;
+                                    String str2 = "";
+                                    if (charSequence3 == null) {
+                                        charSequence3 = "";
+                                    }
+                                    vd1Var2.setText(charSequence3);
+                                    vd1Var2.H0 = false;
+                                    vd1Var2.getEditText().setSelection(vd1Var2.getEditText().length());
+                                    cqc cqcVar = vd1Var2.M0;
+                                    if (cqcVar != null) {
+                                        ud1 ud1Var = vd1Var2.O0;
+                                        long j = tjbVar.a;
+                                        if (ud1Var != null) {
+                                            j = Math.max(j, ((qd1) ((mnd) ud1Var).b).a.i0());
+                                        }
+                                        cqcVar.a(Long.valueOf(j));
+                                    }
+                                    ld1 ld1Var4 = qd1Var.e;
+                                    float f = fArr[0];
+                                    float f2 = fArr[1];
+                                    float f3 = fArr[2];
+                                    CharSequence x = vd1Var2.x(-1);
+                                    CharSequence x2 = vd1Var2.x(1);
+                                    ld1Var4.b();
+                                    ld1Var4.K = f;
+                                    ld1Var4.L = f2;
+                                    ld1Var4.M = f3;
+                                    kd1[] kd1VarArr = ld1Var4.a;
+                                    if (intValue < 0) {
+                                        c = 0;
+                                    } else {
+                                        c = 1;
+                                    }
+                                    kd1 kd1Var = kd1VarArr[c];
+                                    for (kd1 kd1Var2 : kd1VarArr) {
+                                        dxb dxbVar = kd1Var2.h;
+                                        kd1Var2.i = dxbVar;
+                                        if (dxbVar != null) {
+                                            z = true;
+                                        } else {
+                                            z = false;
+                                        }
+                                        kd1Var2.k = z;
+                                        kd1Var2.j = kd1Var2.e.c;
+                                    }
+                                    ld1Var4.S = kd1Var.g;
+                                    if (charSequence2 != null) {
+                                        str2 = charSequence2.toString();
+                                    }
+                                    ld1Var4.T = str2;
+                                    kd1 kd1Var3 = kd1VarArr[0];
+                                    if (x == null) {
+                                        charSequence = null;
+                                    } else {
+                                        charSequence = x.toString();
+                                    }
+                                    kd1Var3.b(charSequence);
+                                    kd1 kd1Var4 = kd1VarArr[1];
+                                    if (x2 != null) {
+                                        str = x2.toString();
+                                    }
+                                    kd1Var4.b(str);
+                                    ld1Var4.R = kd1Var;
+                                    ld1Var4.Q = SystemClock.elapsedRealtime();
+                                    ld1Var4.invalidate();
+                                    vd1Var2.getEditText().setAlpha(0.0f);
+                                    vd1Var2.setSelectionWidth(qd1Var.i);
+                                    return;
+                                }
+                                return;
+                            }
+                            return;
+                        default:
+                            Float f4 = (Float) obj;
+                            vd1 vd1Var3 = qd1Var.f;
+                            if (vd1Var3 != null) {
+                                if (f4.floatValue() >= 1.0f) {
+                                    vd1Var3.getEditText().setAlpha(1.0f);
+                                    vd1Var3.setSelectionWidth(-1.0f);
+                                    return;
+                                }
+                                vd1Var3.setSelectionWidth(bm.V1(qd1Var.i, vd1Var3.getMeasuredWidth(), f4.floatValue()));
+                                return;
+                            }
+                            return;
+                    }
+                }
+            });
+            this.a.U().addView(this.e, n6f.c(-1.0f, -1));
+        }
+        this.e.setVisibility(0);
+        p1Var.run();
     }
 }

@@ -5,32 +5,32 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.widget.FrameLayout;
 import java.util.Iterator;
-public abstract class g6 extends FrameLayout implements vq9 {
-    public final f6c a;
-    public final pp4 b;
-    public final wq9 c;
+public abstract class g6 extends FrameLayout implements tl9 {
+    public final k0c a;
+    public final sl4 b;
+    public final ul9 c;
 
-    public g6(Context context, f6c f6cVar, pp4 pp4Var) {
+    public g6(Context context, k0c k0cVar, sl4 sl4Var) {
         super(context);
-        this.c = new wq9(this, i83.h, 350L);
-        this.a = f6cVar;
-        this.b = pp4Var;
+        this.c = new ul9(this, a73.h, 350L);
+        this.a = k0cVar;
+        this.b = sl4Var;
     }
 
-    public final void a(CharSequence charSequence, boolean z) {
+    public final void b(CharSequence charSequence, boolean z) {
         boolean z2;
         SpannableString spannableString;
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        wq9 wq9Var = this.c;
+        ul9 ul9Var = this.c;
         if (isEmpty) {
-            wq9Var.a.m(null, true);
+            ul9Var.a.m(null, true);
             return;
         }
         int indexOf = TextUtils.indexOf(charSequence, "...");
-        pp4 pp4Var = this.b;
+        sl4 sl4Var = this.b;
         if (indexOf >= 0) {
             SpannableString valueOf = SpannableString.valueOf(charSequence);
-            pp4Var.K(valueOf, indexOf);
+            sl4Var.L(valueOf, indexOf);
             z2 = true;
             spannableString = valueOf;
         } else {
@@ -38,49 +38,49 @@ public abstract class g6 extends FrameLayout implements vq9 {
             spannableString = charSequence;
         }
         f6 f6Var = new f6(this, getContext());
-        int i = j6c.Pl;
-        f6c f6cVar = this.a;
-        m7c.X(f6Var, i, f6cVar);
-        m7c.G(f6Var, i, f6cVar);
+        int i = p0c.Pl;
+        k0c k0cVar = this.a;
+        r1c.X(f6Var, i, k0cVar);
+        r1c.G(f6Var, i, k0cVar);
         f6Var.setTextSize(1, 14.0f);
         f6Var.setAlpha(0.0f);
         f6Var.setText(spannableString);
         if (z2) {
-            pp4Var.c(f6Var);
+            sl4Var.c(f6Var);
         }
-        addView(f6Var, zdf.c(-2.0f, -2));
-        wq9Var.f(f6Var, true);
+        addView(f6Var, n6f.c(-2.0f, -2));
+        ul9Var.c(f6Var, true);
     }
 
-    public final void b() {
+    public final void c() {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            vi6 vi6Var = (vi6) it.next();
-            int i = j6c.Pl;
-            f6c f6cVar = this.a;
-            ((f6) vi6Var.a).setTextColor(j6c.u0(i, f6cVar));
-            ((f6) vi6Var.a).setLinkTextColor(j6c.u0(i, f6cVar));
+            de6 de6Var = (de6) it.next();
+            int i = p0c.Pl;
+            k0c k0cVar = this.a;
+            ((f6) de6Var.a).setTextColor(p0c.u0(i, k0cVar));
+            ((f6) de6Var.a).setLinkTextColor(p0c.u0(i, k0cVar));
         }
     }
 
-    public void e(wq9 wq9Var) {
+    public void d(ul9 ul9Var) {
         float f;
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            vi6 vi6Var = (vi6) it.next();
-            float c = vi6Var.c();
-            Object obj = vi6Var.a;
-            float U1 = cm.U1(0.85f, 1.0f, c);
+            de6 de6Var = (de6) it.next();
+            float c = de6Var.c();
+            Object obj = de6Var.a;
+            float V1 = bm.V1(0.85f, 1.0f, c);
             f6 f6Var = (f6) obj;
             f6Var.setAlpha(c);
-            f6Var.setScaleX(U1);
-            f6Var.setScaleY(U1);
-            if (!vi6Var.h) {
+            f6Var.setScaleX(V1);
+            f6Var.setScaleY(V1);
+            if (!de6Var.h) {
                 f = 9.0f;
             } else {
                 f = -9.0f;
             }
-            f6Var.setTranslationY(cm.X1(c, cm.M(f), 0));
+            f6Var.setTranslationY(bm.Y1(c, bm.M(f), 0));
         }
     }
 
@@ -89,6 +89,6 @@ public abstract class g6 extends FrameLayout implements vq9 {
     }
 
     @Override
-    public final void c() {
+    public final void a() {
     }
 }

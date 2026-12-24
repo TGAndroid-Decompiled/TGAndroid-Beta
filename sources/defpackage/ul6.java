@@ -1,51 +1,42 @@
 package defpackage;
-public final class ul6 implements Runnable {
-    public final byte a;
-    public final wl6 b;
 
-    public ul6(wl6 wl6Var, byte b) {
-        this.a = b;
-        this.b = wl6Var;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
+public final class ul6 implements OnSuccessListener {
+    public final byte a = 0;
+    public final cp6 b;
+    public final String c;
+    public final TLRPC.auth_SentCode d;
+    public final Bundle e;
+    public final boolean f;
+
+    public ul6(cp6 cp6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = cp6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wl6 wl6Var = this.b;
-        switch (b) {
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                wl6Var.u();
-                v18.f(wl6Var.e).k(178, Long.valueOf(wl6Var.s.id));
-                wl6Var.E(true);
-                return;
-            case 1:
-                wl6Var.A();
-                return;
-            case 2:
-                wl6Var.B();
-                return;
-            case 3:
-                v18.f(wl6Var.e).k(178, Long.valueOf(wl6Var.j()));
-                return;
-            case 4:
-            case 7:
-                wl6Var.G();
-                return;
-            case 5:
-                wl6Var.B();
-                return;
-            case 6:
-                if (!wl6Var.w) {
-                    wl6Var.x();
-                    return;
-                }
-                return;
-            case 8:
-                wl6Var.A();
+                this.b.C1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 return;
             default:
-                wl6Var.f();
+                this.b.D1(this.c, this.d, this.e, this.f, (m3a) obj);
                 return;
         }
+    }
+
+    public ul6(cp6 cp6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = cp6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

@@ -1,27 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-public final class od3 implements d85 {
-    public final pd3 a;
-    public final rp2 b;
+import java.util.ArrayDeque;
+public final class od3 {
+    public final byte[] a = new byte[8];
+    public final ArrayDeque b = new ArrayDeque();
+    public final pqc c = new pqc();
+    public en4 d;
+    public byte e;
+    public int f;
+    public long g;
 
-    public od3(pd3 pd3Var, rp2 rp2Var) {
-        this.a = pd3Var;
-        this.b = rp2Var;
+    public final boolean a(defpackage.sd3 r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.od3.a(sd3):boolean");
     }
 
-    @Override
-    public final boolean d(int i, int i2) {
-        return false;
-    }
-
-    @Override
-    public final k85 f(Context context, boolean z) {
-        return new qd3(context, this.a, this.b);
-    }
-
-    @Override
-    public final long g(long j) {
+    public final long b(sd3 sd3Var, int i) {
+        byte[] bArr = this.a;
+        sd3Var.c(bArr, 0, i, false);
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
+        }
         return j;
     }
 }

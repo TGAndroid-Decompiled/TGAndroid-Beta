@@ -1,73 +1,85 @@
 package defpackage;
-public final class sb7 {
-    public final Object a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
 
-    public sb7(Object obj, int i, int i2, long j, int i3) {
-        this.a = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+public abstract class sb7 {
+    public static final char[] a;
+
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public final sb7 a(Object obj) {
-        if (this.a.equals(obj)) {
-            return this;
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
         }
-        return new sb7(obj, this.b, this.c, this.d, this.e);
     }
 
-    public final boolean b(sb7 sb7Var) {
-        if (sb7Var == null) {
-            return false;
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            a(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
+                }
+                str = sb2.toString();
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                w61 w61Var = w61.c;
+                sb.append(pef.a(new w61(((String) obj).getBytes(my5.a))));
+                sb.append('\"');
+            } else if (obj instanceof w61) {
+                sb.append(": \"");
+                sb.append(pef.a((w61) obj));
+                sb.append('\"');
+            } else if (obj instanceof gz4) {
+                sb.append(" {");
+                c((gz4) obj, sb, i + 2);
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i3 = i + 2;
+                b(sb, i3, "key", entry2.getKey());
+                b(sb, i3, "value", entry2.getValue());
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj);
+            }
         }
-        if (this == sb7Var) {
-            return true;
-        }
-        if (!this.a.equals(sb7Var.a) || this.b != sb7Var.b || this.c != sb7Var.c || this.d != sb7Var.d) {
-            return false;
-        }
-        return true;
     }
 
-    public final boolean c() {
-        if (this.b != -1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof sb7)) {
-            return false;
-        }
-        sb7 sb7Var = (sb7) obj;
-        if (b(sb7Var) && this.e == sb7Var.e) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
-    }
-
-    public sb7(long j, Object obj) {
-        this(obj, -1, -1, j, -1);
-    }
-
-    public sb7(Object obj, long j, int i) {
-        this(obj, -1, -1, j, i);
-    }
-
-    public sb7(Object obj) {
-        this(-1L, obj);
+    public static void c(defpackage.gz4 r21, java.lang.StringBuilder r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sb7.c(gz4, java.lang.StringBuilder, int):void");
     }
 }

@@ -1,30 +1,37 @@
 package defpackage;
 
-import org.json.JSONObject;
-import org.telegram.ui.p;
-public final class zr7 extends JSONObject {
-    public zr7(p pVar, byte b) {
-        switch (b) {
-            case 4:
-                put("type", "PAYMENT_GATEWAY");
-                Object obj = pVar.Q0;
-                if (obj != null) {
-                    put("parameters", obj);
-                    return;
-                }
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("gateway", "stripe");
-                jSONObject.put("stripe:publishableKey", pVar.n0);
-                jSONObject.put("stripe:version", "3.5.0");
-                put("parameters", jSONObject);
-                return;
-            default:
-                put("type", "DIRECT");
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("protocolVersion", "ECv2");
-                jSONObject2.put("publicKey", pVar.O0);
-                put("parameters", jSONObject2);
-                return;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class zr7 {
+    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
+    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public final String a;
+    public final String b;
+
+    public zr7(String str) {
+        String str2;
+        String str3;
+        this.a = str;
+        str2 = "";
+        if (str != null) {
+            Matcher matcher = c.matcher(str);
+            str2 = matcher.find() ? matcher.group(1) : "";
+            Matcher matcher2 = d.matcher(str);
+            if (matcher2.find()) {
+                str3 = matcher2.group(2);
+            } else {
+                str3 = null;
+            }
+            this.b = str3;
+        } else {
+            this.b = "UTF-8";
+        }
+        if ("multipart/form-data".equalsIgnoreCase(str2)) {
+            Matcher matcher3 = e.matcher(str);
+            if (matcher3.find()) {
+                matcher3.group(2);
+            }
         }
     }
 }

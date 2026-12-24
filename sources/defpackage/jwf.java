@@ -1,47 +1,28 @@
 package defpackage;
-public abstract class jwf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                hpd.c(String.valueOf(i2).length() + 15, i2, "negative size: ");
-                return;
-            }
-            a = xwf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = xwf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = xwf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
-    }
+import android.content.Context;
+import j$.util.Objects;
+public final class jwf {
+    public static final asd b = asd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
+    public final String a;
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return xwf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public jwf(Context context, pua puaVar) {
+        context.getPackageName();
+        rp2.a(context);
+        synchronized (gxf.class) {
+            if (gxf.b == null) {
+                gxf.b = new gxf((byte) 0);
+            }
         }
-        if (i2 >= 0) {
-            return xwf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        this.a = "common";
+        cq6.Q();
+        cq6.V(new no7(this, (byte) 8));
+        cq6.Q();
+        Objects.requireNonNull(puaVar);
+        cq6.V(new kgf(puaVar, (byte) 3));
+        asd asdVar = b;
+        if (asdVar.containsKey("common")) {
+            xv3.d(context, (String) asdVar.get("common"), false);
         }
-        hpd.c(String.valueOf(i2).length() + 15, i2, "negative size: ");
-        return null;
     }
 }

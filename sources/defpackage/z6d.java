@@ -1,37 +1,27 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 public final class z6d implements Runnable {
     public final byte a;
-    public final VoIPService b;
+    public final b7d b;
 
-    public z6d(VoIPService voIPService, byte b) {
+    public z6d(b7d b7dVar, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = b7dVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        VoIPService voIPService = this.b;
+        b7d b7dVar = this.b;
         switch (b) {
             case 0:
-                voIPService.destroyConverting();
-                return;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                return;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                return;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                return;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, b7dVar.getResourceProvider(), b7dVar.getParentActivity());
+                alertDialog$Builder.a.U = wi6.M0(2131742595, null);
+                o40.v(null, 2131747424, alertDialog$Builder, null);
                 return;
             default:
-                voIPService.lambda$onConnectionStateChanged$115();
+                b7dVar.d0();
                 return;
         }
     }

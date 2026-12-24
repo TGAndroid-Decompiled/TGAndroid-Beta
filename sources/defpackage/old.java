@@ -1,4 +1,8 @@
 package defpackage;
-public interface old {
-    void a(byte[] bArr);
+public final class old {
+    public final a57 a;
+
+    public old(a57 a57Var) {
+        this.a = a57Var;
+    }
 }

@@ -1,65 +1,63 @@
 package defpackage;
 
-import android.os.Environment;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.FilesMigrationService;
-import org.telegram.messenger.a;
-public final class gl4 extends Thread {
-    public final byte a = 1;
-    public final Object b;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class gl4 extends FrameLayout implements h0c {
+    public TextView a;
+    public TextView b;
+    public w69 c;
+    public boolean d;
+    public TLRPC.TL_dialogFilterSuggested e;
 
-    public gl4(n3b n3bVar) {
-        super("ExoPlayer:SimpleDecoder");
-        this.b = n3bVar;
+    public TLRPC.TL_dialogFilterSuggested getSuggestedFilter() {
+        return this.e;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
-                File externalStorageDirectory = Environment.getExternalStorageDirectory();
-                if (!TextUtils.isEmpty(hwa.d0)) {
-                    ArrayList f1 = cm.f1();
-                    int size = f1.size();
-                    int i = 0;
-                    while (true) {
-                        if (i < size) {
-                            File file = (File) f1.get(i);
-                            if (file.getAbsolutePath().startsWith(hwa.d0)) {
-                                externalStorageDirectory = file;
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
-                File file3 = new File(externalStorageDirectory, "Telegram");
-                filesMigrationService.a = FilesMigrationService.b(file3);
-                long currentTimeMillis = System.currentTimeMillis();
-                if (file3.canRead() && file3.canWrite()) {
-                    filesMigrationService.c(file3, file2);
-                }
-                pj4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
-                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
-                cm.f3(new b24(this, (byte) 22));
-                return;
-            default:
-                do {
-                    try {
-                    } catch (InterruptedException e) {
-                        ffa.o(e);
-                        return;
-                    }
-                } while (((n3b) this.b).j());
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, p0c.h0);
         }
     }
 
-    public gl4(FilesMigrationService filesMigrationService) {
-        this.b = filesMigrationService;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setText(this.c.getText());
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(64.0f));
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        TextView textView = this.a;
+        w69 w69Var = this.c;
+        measureChildWithMargins(textView, i, w69Var.getMeasuredWidth(), i2, 0);
+        measureChildWithMargins(this.b, i, w69Var.getMeasuredWidth(), i2, 0);
+    }
+
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.c.setOnClickListener(onClickListener);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.c.setProgressColor(p0c.v0(null, p0c.wi, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

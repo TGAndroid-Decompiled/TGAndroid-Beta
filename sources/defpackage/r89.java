@@ -1,67 +1,80 @@
 package defpackage;
+public final class r89 {
+    public final byte a;
+    public final w5c b;
+    public final m88 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class r89 implements uk3 {
-    public final e a;
-    public final Context b;
-    public final i79 c;
-
-    public r89(i79 i79Var, e eVar, Context context) {
-        this.c = i79Var;
-        this.a = eVar;
-        this.b = context;
-    }
-
-    @Override
-    public final void k(yk3 yk3Var) {
-        e eVar = this.a;
-        if (eVar.getMessagesController().O1().J(yk3Var.getDialogId())) {
-            eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), yk3Var.getDialogId(), new dob(this.c));
+    public r89(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new w5c(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new m88();
+                return;
+            default:
+                this.b = new w5c(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new m88();
+                return;
         }
     }
 
-    @Override
-    public final boolean l() {
-        return true;
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    @Override
-    public final void r() {
-        boolean z;
-        e eVar = this.a;
-        vnb O1 = eVar.getMessagesController().O1();
-        ArrayList arrayList = O1.h;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        if (O1.D(0, gl3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = gl3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || O1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
+    public static long c(m88 m88Var) {
+        int i = m88Var.b;
+        if (m88Var.a() >= 9) {
+            byte[] bArr = new byte[9];
+            m88Var.k(0, 9, bArr);
+            m88Var.N(i);
+            byte b = bArr[0];
+            if ((b & 196) == 68) {
+                byte b2 = bArr[2];
+                if ((b2 & 4) == 4) {
+                    byte b3 = bArr[4];
+                    if ((b3 & 4) == 4 && (bArr[5] & 1) == 1 && (bArr[8] & 3) == 3) {
+                        long j = b;
+                        long j2 = b2;
+                        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
+                    }
+                    return -9223372036854775807L;
+                }
+                return -9223372036854775807L;
             }
+            return -9223372036854775807L;
         }
-        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new dob(this.c), false);
+        return -9223372036854775807L;
     }
 
-    @Override
-    public final void o(yk3 yk3Var) {
-    }
-
-    @Override
-    public final void u(yk3 yk3Var) {
-    }
-
-    @Override
-    public final void v(yk3 yk3Var) {
+    public final void a(sd3 sd3Var) {
+        byte b = this.a;
+        m88 m88Var = this.c;
+        switch (b) {
+            case 0:
+                byte[] bArr = spc.b;
+                m88Var.L(bArr.length, bArr);
+                this.d = true;
+                sd3Var.f = 0;
+                return;
+            default:
+                byte[] bArr2 = spc.b;
+                m88Var.L(bArr2.length, bArr2);
+                this.d = true;
+                sd3Var.f = 0;
+                return;
+        }
     }
 }

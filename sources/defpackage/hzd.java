@@ -1,20 +1,20 @@
 package defpackage;
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-public abstract class hzd {
-    public static final int a = 0;
+public final class hzd extends c4 {
+    public static final Parcelable.Creator<hzd> CREATOR = new nzd((byte) 0);
+    public final int a;
 
-    static {
-        hzd.class.getClassLoader();
+    public hzd(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.s(parcel, r);
     }
 }

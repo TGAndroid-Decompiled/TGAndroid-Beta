@@ -1,50 +1,52 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class tic implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final fjc b;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class tic extends bi9 {
+    public final ajc f3;
+    public final djc g3;
 
-    public tic(fjc fjcVar, byte b) {
-        this.a = b;
-        this.b = fjcVar;
+    public tic(djc djcVar, Context context, ajc ajcVar) {
+        super(context, null);
+        this.g3 = djcVar;
+        this.f3 = ajcVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        fjc fjcVar = this.b;
-        switch (b) {
-            case 0:
-                fjcVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fjcVar.d0 = floatValue;
-                a7c a7cVar = fjcVar.V;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                a7cVar.setVisibility(i);
-                a7cVar.setAlpha(floatValue);
-                a7cVar.setTranslationY((1.0f - floatValue) * (-cm.M(8.0f)));
-                fjcVar.b(floatValue);
-                int M = cm.M(100.0f) + cm.m + ((int) (cm.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) fjcVar.r.getLayoutParams()).topMargin = M;
-                View view = fjcVar.I;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                fjcVar.h.requestLayout();
-                return;
-            default:
-                fjcVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final boolean L0(float f) {
+        if (f >= bm.M(58.0f) + this.g3.F) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.g3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        boolean d = this.f3.d(this, motionEvent);
+        if (!super.onInterceptTouchEvent(motionEvent) && !d) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.g3.M != null) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (!this.g3.I) {
+            super.requestLayout();
         }
     }
 }

@@ -1,49 +1,17 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class i4b extends View {
+public final class i4b implements View.OnClickListener {
     public final byte a;
-    public final l4b b;
+    public final o6b b;
 
-    public i4b(l4b l4bVar, Context context, byte b) {
-        super(context);
+    public i4b(o6b o6bVar, byte b) {
         this.a = b;
-        this.b = l4bVar;
+        this.b = o6bVar;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 0:
-                super.invalidate();
-                this.b.L();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i4b.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                j4b j4bVar = this.b.Q;
-                if (j4bVar != null) {
-                    j4bVar.b();
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
-        }
+    public final void onClick(android.view.View r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i4b.onClick(android.view.View):void");
     }
 }

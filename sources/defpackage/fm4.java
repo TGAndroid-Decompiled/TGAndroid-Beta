@@ -1,29 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class fm4 implements RequestDelegate {
-    public final byte a;
-    public final bn4 b;
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class fm4 {
+    public final je1 a;
 
-    public fm4(bn4 bn4Var, byte b) {
-        this.a = b;
-        this.b = bn4Var;
+    public fm4(je1 je1Var) {
+        this.a = je1Var;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        bn4 bn4Var = this.b;
-        switch (b) {
-            case 0:
-                cm.f3(new hm4(bn4Var, tLObject, (byte) 1));
-                return;
-            default:
-                bn4Var.getClass();
-                cm.f3(new l43(bn4Var, tL_error, tLObject, (byte) 27));
-                return;
+    public final void a() {
+        je1 je1Var = this.a;
+        Boolean bool = Boolean.TRUE;
+        f93 f93Var = (f93) je1Var.b;
+        synchronized (f93Var) {
+            f93Var.f = false;
+            f93Var.g = bool;
+            SharedPreferences.Editor edit = f93Var.a.edit();
+            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
+            edit.apply();
+            synchronized (f93Var.c) {
+                boolean a = f93Var.a();
+                boolean z = f93Var.e;
+                if (a) {
+                    if (!z) {
+                        f93Var.d.trySetResult(null);
+                        f93Var.e = true;
+                    }
+                } else if (z) {
+                    f93Var.d = new TaskCompletionSource();
+                    f93Var.e = false;
+                }
+            }
         }
+    }
+
+    public final void b(String str, String str2) {
+        je1 je1Var = this.a;
+        ((w23) ((b57) je1Var.n).b).a(new n13(je1Var, str, str2, (byte) 0));
     }
 }

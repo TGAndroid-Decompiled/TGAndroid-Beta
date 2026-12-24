@@ -1,274 +1,260 @@
 package defpackage;
 
+import android.app.Activity;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class mo8 extends js8 {
-    public final so8 a;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class mo8 implements y97 {
+    public int E;
+    public int G;
+    public int H;
+    public Runnable I;
+    public Runnable J;
+    public ah2 K;
+    public final Activity a;
+    public final View b;
+    public final uj1 c;
+    public final mxa d;
+    public final sm0 e;
+    public final v55 f;
+    public final im0 h;
+    public final mr1 n;
+    public final k0c r;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout s;
+    public boolean w;
+    public boolean y;
+    public boolean x = true;
+    public int F = -1;
 
-    public mo8(so8 so8Var) {
-        this.a = so8Var;
+    public mo8(Activity activity, View view, uj1 uj1Var, mxa mxaVar, sm0 sm0Var, v55 v55Var, im0 im0Var, mr1 mr1Var, k0c k0cVar) {
+        this.a = activity;
+        this.b = view;
+        this.c = uj1Var;
+        this.d = mxaVar;
+        this.e = sm0Var;
+        this.f = v55Var;
+        this.h = im0Var;
+        this.n = mr1Var;
+        this.r = k0cVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232595, 1, k0cVar, activity);
     }
 
     @Override
-    public final int D(int i, byc bycVar) {
-        int i0;
-        boolean z;
-        so8 so8Var = this.a;
-        ArrayList arrayList = so8Var.f;
-        ArrayList arrayList2 = so8Var.c;
-        f07 f07Var = so8Var.N;
-        int i2 = -1;
-        int i3 = 1;
-        if (f07Var != null) {
-            if (i >= 0 && i < f07Var.e.size()) {
-                p07 p07Var = (p07) f07Var.e.get(i);
-                i0 = so8Var.i0(-1, p07Var);
-                if (i0 == -1) {
-                    p07Var.s = bycVar;
-                    i0 = arrayList2.indexOf(Integer.valueOf(p07Var.C));
-                    z = true;
-                } else {
-                    p07Var.s = null;
-                    z = false;
-                }
-            }
-            return -1;
-        }
-        if (i >= 0 && i < arrayList.size()) {
-            t07 t07Var = (t07) arrayList.get(i);
-            i0 = so8Var.i0(-1, t07Var);
-            if (i0 == -1) {
-                t07Var.s = bycVar;
-                i0 = arrayList2.indexOf(t07Var.B);
-                z = true;
-            } else {
-                t07Var.s = null;
-                z = false;
-            }
-        }
-        return -1;
-        int childCount = so8Var.O.getChildCount();
-        int i4 = 0;
-        while (true) {
-            if (i4 >= childCount) {
-                break;
-            }
-            View childAt = so8Var.O.getChildAt(i4);
-            if (((Integer) childAt.getTag()).intValue() == i) {
-                mn8 mn8Var = (mn8) childAt;
-                if (so8Var.e) {
-                    i2 = i0;
-                }
-                mn8Var.e(i2, z, false);
-            } else {
-                i4++;
-            }
-        }
-        if (!z) {
-            i3 = 2;
-        }
-        so8Var.u0(i3);
-        so8Var.w0.q();
-        return i0;
-    }
-
-    @Override
-    public final void F() {
-        so8 so8Var = this.a;
-        int childCount = so8Var.O.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = so8Var.O.getChildAt(i);
-            if (childAt instanceof mn8) {
-                ((mn8) childAt).k(true);
-            }
-        }
-    }
-
-    @Override
-    public final int G() {
-        return this.a.b.size();
-    }
-
-    @Override
-    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
-        so8 so8Var = this.a;
-        ArrayList arrayList = so8Var.f;
-        f07 f07Var = so8Var.N;
-        if (so8Var.b.isEmpty()) {
-            if (f07Var != null) {
-                if (i >= 0 && i < f07Var.e.size()) {
-                    p07 p07Var = (p07) f07Var.e.get(i);
-                    p07Var.s = bycVar;
-                    so8Var.i0(-1, p07Var);
-                } else {
-                    return;
-                }
-            } else if (i >= 0 && i < arrayList.size()) {
-                t07 t07Var = (t07) arrayList.get(i);
-                t07Var.s = bycVar;
-                so8Var.i0(-1, t07Var);
-            } else {
-                return;
-            }
-        }
-        so8Var.q0(i2, z);
-    }
-
-    @Override
-    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        so8 so8Var = this.a;
-        mn8 k0 = so8Var.k0(i);
-        if (k0 != null) {
-            xf0 imageView = k0.getImageView();
-            int[] iArr = new int[2];
-            imageView.getLocationInWindow(iArr);
-            qs8 qs8Var = new qs8();
-            qs8Var.b = iArr[0];
-            qs8Var.c = iArr[1];
-            qs8Var.d = so8Var.O;
-            ImageReceiver imageReceiver = imageView.getImageReceiver();
-            qs8Var.a = imageReceiver;
-            qs8Var.e = imageReceiver.o();
-            qs8Var.k = k0.getScale();
-            k0.k(false);
-            return qs8Var;
-        }
-        return null;
-    }
-
-    @Override
-    public final int R(Object obj) {
-        Object obj2;
-        so8 so8Var = this.a;
-        ArrayList arrayList = so8Var.c;
-        HashMap hashMap = so8Var.b;
-        if (obj instanceof p07) {
-            obj2 = Integer.valueOf(((p07) obj).C);
-        } else if (obj instanceof t07) {
-            obj2 = ((t07) obj).B;
-        } else {
-            obj2 = null;
-        }
-        if (obj2 != null && hashMap.containsKey(obj2)) {
-            hashMap.remove(obj2);
-            int indexOf = arrayList.indexOf(obj2);
-            if (indexOf >= 0) {
-                arrayList.remove(indexOf);
-            }
-            if (so8Var.e) {
-                so8Var.t0();
-            }
-            return indexOf;
-        }
-        return -1;
-    }
-
-    @Override
-    public final void X(int i) {
-        so8 so8Var = this.a;
-        f07 f07Var = so8Var.N;
-        mn8 k0 = so8Var.k0(i);
-        if (k0 != null) {
-            if (f07Var != null) {
-                xf0 imageView = k0.getImageView();
-                imageView.r();
-                p07 p07Var = (p07) f07Var.e.get(i);
-                String str = p07Var.c;
-                int i2 = p07Var.C;
-                if (str != null) {
-                    imageView.p(str, null, j6c.L4);
-                    return;
-                } else if (p07Var.I != null) {
-                    imageView.s(p07Var.J, p07Var.K, true);
-                    if (p07Var.b && !p07Var.d()) {
-                        StringBuilder m = le9.m(i2, "vthumb://", ":");
-                        m.append(p07Var.I);
-                        imageView.p(m.toString(), null, j6c.L4);
-                        return;
-                    }
-                    StringBuilder m2 = le9.m(i2, "thumb://", ":");
-                    m2.append(p07Var.I);
-                    imageView.p(m2.toString(), null, j6c.L4);
-                    return;
-                } else {
-                    imageView.setImageDrawable(j6c.L4);
-                    return;
-                }
-            }
-            k0.i((t07) so8Var.f.get(i));
-        }
-    }
-
-    @Override
-    public final void b0(int i) {
-        so8 so8Var = this.a;
-        int childCount = so8Var.O.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = so8Var.O.getChildAt(i2);
-            if (childAt.getTag() != null) {
-                mn8 mn8Var = (mn8) childAt;
-                int intValue = ((Integer) childAt.getTag()).intValue();
-                f07 f07Var = so8Var.N;
-                if (f07Var == null ? !(intValue < 0 || intValue >= so8Var.f.size()) : !(intValue < 0 || intValue >= f07Var.e.size())) {
-                    if (intValue == i) {
-                        mn8Var.k(true);
-                        return;
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final ArrayList d() {
-        return this.a.c;
-    }
-
-    @Override
-    public final sy5 k(int i) {
-        mn8 k0 = this.a.k0(i);
-        if (k0 != null) {
-            return k0.getImageView().getImageReceiver().o();
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean t() {
-        so8 so8Var = this.a;
-        so8Var.w0.N(0, true, true);
-        so8Var.finishFragment();
+    public final boolean a() {
         return true;
     }
 
     @Override
-    public final HashMap u() {
-        return this.a.b;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        so8 so8Var = this.a;
-        ArrayList arrayList = so8Var.f;
-        HashMap hashMap = so8Var.b;
-        f07 f07Var = so8Var.N;
-        if (f07Var != null) {
-            if (i >= 0 && i < f07Var.e.size() && hashMap.containsKey(Integer.valueOf(((p07) f07Var.e.get(i)).C))) {
-                return true;
-            }
-            return false;
-        } else if (i >= 0 && i < arrayList.size() && hashMap.containsKey(((t07) arrayList.get(i)).B)) {
-            return true;
+    public final void b(mxa mxaVar, t7 t7Var) {
+        boolean z;
+        if (mxaVar != null) {
+            z = true;
         } else {
-            return false;
+            z = false;
         }
+        this.w = z;
+        this.c.G(z);
     }
 
     @Override
-    public final boolean y() {
-        return this.a.I;
+    public final boolean c(t7 t7Var, RectF rectF) {
+        this.c.M(rectF);
+        if (this.x) {
+            rectF.bottom += bm.M(6.0f);
+            return true;
+        }
+        rectF.top -= bm.M(6.0f);
+        return true;
+    }
+
+    public final void d(FrameLayout frameLayout, int i, Runnable runnable) {
+        frameLayout.setBackground(p0c.d0(p0c.p1(0.12f, p0c.u0(p0c.y8, this.r)), 2, -1));
+        frameLayout.setMinimumWidth(bm.M(220.0f));
+        frameLayout.setOnClickListener(new lo8(this, runnable, (byte) 0));
+        this.s.a(frameLayout, n6f.o(-1, i));
+        this.G = bm.M(i) + this.G;
+    }
+
+    @Override
+    public final boolean e() {
+        return true;
+    }
+
+    @Override
+    public final boolean f(t7 t7Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
+    }
+
+    @Override
+    public final int getButtonsGlassBackgroundColor() {
+        return this.n.j();
+    }
+
+    @Override
+    public final im0 getButtonsGlassColorProvider() {
+        return this.n;
+    }
+
+    @Override
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuDimAlpha() {
+        return 51;
+    }
+
+    @Override
+    public final int getMenuExtraBelow() {
+        return this.E;
+    }
+
+    @Override
+    public final im0 getMenuGlassColorProvider() {
+        return this.h;
+    }
+
+    @Override
+    public final View getMenuHostView() {
+        return this.c.U();
+    }
+
+    @Override
+    public final int getMenuMaxHeight() {
+        return this.H;
+    }
+
+    @Override
+    public final k0c getMenuResourcesProvider() {
+        return this.r;
+    }
+
+    @Override
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuShiftY() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuView() {
+        return this.b;
+    }
+
+    @Override
+    public final mxa getOpenMenuOverlay() {
+        if (this.w) {
+            return this.d;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
+        return this.x;
+    }
+
+    @Override
+    public final boolean j(t7 t7Var) {
+        return true;
+    }
+
+    @Override
+    public final qm0 k(mxa mxaVar) {
+        qm0 c = this.e.c(mxaVar, null, false);
+        c.q(this.h);
+        vu8.s(c, bm.M(22.0f), 6.0f);
+        return c;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    public final void m() {
+        boolean z;
+        mxa mxaVar = this.d;
+        if (mxaVar.e(this)) {
+            return;
+        }
+        RectF rectF = new RectF();
+        uj1 uj1Var = this.c;
+        uj1Var.M(rectF);
+        View U = uj1Var.U();
+        int[] iArr = new int[2];
+        U.getLocationInWindow(iArr);
+        Rect rect = new Rect();
+        U.getWindowVisibleDisplayFrame(rect);
+        float M = bm.M(24.0f) + this.G;
+        int i = this.H;
+        if (i > 0) {
+            M = Math.min(M, i);
+        }
+        int i2 = this.F;
+        int i3 = rect.bottom;
+        if (i2 > 0) {
+            i3 = Math.min(i3, i2);
+        }
+        float f = iArr[1];
+        float f2 = i3 - (rectF.bottom + f);
+        float f3 = (f + rectF.top) - rect.top;
+        int i4 = 0;
+        if (f2 < M && f2 <= f3) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.x = z;
+        if (z && f3 < M) {
+            i4 = (int) Math.max(0.0f, Math.min(f2 - bm.M(8.0f), M - f3));
+        }
+        this.E = i4;
+        this.I = null;
+        mxaVar.setOnClosed(new ko8(this, (byte) 1));
+        mxaVar.f(this, null, this.s);
+    }
+
+    @Override
+    public final void setMenuGlassFrostedProgress(float f) {
+        v55 v55Var = this.f;
+        if (v55Var != null) {
+            v55Var.l(f);
+        }
+        ah2 ah2Var = this.K;
+        if (ah2Var != null) {
+            ((t1d) ah2Var.b).setEditMenuProgress(f);
+        }
+        if (f > 0.9f) {
+            this.y = true;
+        }
+        if (this.y && f < 0.06f) {
+            mxa mxaVar = this.d;
+            if (!mxaVar.I && this.w) {
+                this.y = false;
+                mxaVar.post(new ko8(this, (byte) 0));
+            }
+        }
     }
 }

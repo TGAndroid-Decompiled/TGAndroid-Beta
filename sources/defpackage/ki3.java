@@ -1,12 +1,20 @@
 package defpackage;
-public final class ki3 {
-    public final m85 a;
-    public final pac b;
-    public final pvf c;
 
-    public ki3(m85 m85Var, pac pacVar, pvf pvfVar) {
-        this.a = m85Var;
-        this.b = pacVar;
-        this.c = pvfVar;
+import android.app.Dialog;
+import android.content.DialogInterface;
+public final class ki3 implements DialogInterface.OnCancelListener {
+    public final ni3 a;
+
+    public ki3(ni3 ni3Var) {
+        this.a = ni3Var;
+    }
+
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        ni3 ni3Var = this.a;
+        Dialog dialog = ni3Var.w0;
+        if (dialog != null) {
+            ni3Var.onCancel(dialog);
+        }
     }
 }

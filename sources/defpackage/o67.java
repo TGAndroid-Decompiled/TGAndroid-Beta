@@ -1,290 +1,156 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.content.pm.PackageManager;
-import android.hardware.SensorManager;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.text.method.LinkMovementMethod;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class o67 extends eq {
-    public TextView H;
-    public LinearLayout I;
-    public Button J;
-    public ProgressBar K;
-    public ListView L;
-    public m67 M;
-    public final vk N;
-    public boolean O;
-    public long P;
-    public final c1 Q;
-    public final j87 f;
-    public final l67 h;
-    public b87 n;
-    public ArrayList r;
-    public TextView s;
-    public TextView w;
-    public RelativeLayout x;
-    public TextView y;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.webrtc.MediaSource;
+import org.webrtc.MediaStream;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+public final class o67 implements z67, cw2, NativeLifecycleLock.NativePointerCallable, Vector.TLDeserializer, xfc, rs5, CallAudioDevice.SamplesCallback {
+    public final byte a;
 
-    public o67(android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o67.<init>(android.content.Context):void");
+    public static void b(Object obj) {
+        throw new AssertionError(obj);
     }
 
     @Override
-    public final void dismiss() {
+    public final boolean a(int i, int i2, int i3, int i4, int i5) {
+        if (i2 != 67 || i3 != 79 || i4 != 77 || (i5 != 77 && i != 2)) {
+            if (i2 == 77 && i3 == 76 && i4 == 76) {
+                if (i5 == 84 || i == 2) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        br8 br8Var = (br8) obj;
+        switch (this.a) {
+            case 1:
+                br8Var.a0();
+                return;
+            case 2:
+            case 5:
+            case 7:
+            case 11:
+            default:
+                br8Var.stop();
+                return;
+            case 3:
+                br8Var.E();
+                return;
+            case 4:
+                br8Var.a();
+                return;
+            case 6:
+                br8Var.t();
+                return;
+            case 8:
+                br8Var.c();
+                return;
+            case 9:
+                br8Var.L0();
+                return;
+            case 10:
+                br8Var.S();
+                return;
+            case 12:
+                br8Var.K0();
+                return;
+            case 13:
+                br8Var.J0();
+                return;
+        }
+    }
+
+    @Override
+    public final Object apply(Object obj) {
+        jn7 jn7Var = (jn7) obj;
+        jn7Var.getClass();
+        t79 t79Var = l79.a;
+        t79Var.getClass();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         try {
-            getContext().unregisterReceiver(this.N);
-        } catch (IllegalArgumentException unused) {
+            t79Var.b(jn7Var, byteArrayOutputStream);
+        } catch (IOException unused) {
         }
-        super.dismiss();
-    }
-
-    public final void e(List list) {
-        this.P = SystemClock.uptimeMillis();
-        this.r.clear();
-        this.r.addAll(list);
-        this.M.notifyDataSetChanged();
-        c1 c1Var = this.Q;
-        c1Var.removeMessages(3);
-        c1Var.removeMessages(2);
-        if (list.isEmpty()) {
-            i(0);
-            c1Var.sendMessageDelayed(c1Var.obtainMessage(2), 5000L);
-            return;
-        }
-        i(1);
-    }
-
-    public final void f() {
-        if (this.O) {
-            this.f.getClass();
-            j87.b();
-            ArrayList arrayList = new ArrayList(j87.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
-                }
-                h87 h87Var = (h87) arrayList.get(i);
-                if (h87Var.d() || !h87Var.g || !h87Var.h(this.n)) {
-                    arrayList.remove(i);
-                }
-                size = i;
-            }
-            Collections.sort(arrayList, n67.b);
-            if (SystemClock.uptimeMillis() - this.P >= 300) {
-                e(arrayList);
-                return;
-            }
-            c1 c1Var = this.Q;
-            c1Var.removeMessages(1);
-            c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.P + 300);
-        }
-    }
-
-    public final void h(b87 b87Var) {
-        if (b87Var != null) {
-            if (!this.n.equals(b87Var)) {
-                this.n = b87Var;
-                if (this.O) {
-                    j87 j87Var = this.f;
-                    l67 l67Var = this.h;
-                    j87Var.h(l67Var);
-                    j87Var.a(b87Var, l67Var, 1);
-                }
-                f();
-                return;
-            }
-            return;
-        }
-        nn6.k("selector must not be null");
-    }
-
-    public final void i(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        return;
-                    }
-                    setTitle(2131689649);
-                    this.L.setVisibility(8);
-                    this.w.setVisibility(8);
-                    this.K.setVisibility(8);
-                    this.I.setVisibility(0);
-                    this.J.setVisibility(0);
-                    this.H.setVisibility(0);
-                    this.x.setVisibility(0);
-                    return;
-                }
-                setTitle(2131689641);
-                this.L.setVisibility(8);
-                this.w.setVisibility(8);
-                this.K.setVisibility(0);
-                this.I.setVisibility(8);
-                this.J.setVisibility(8);
-                this.H.setVisibility(4);
-                this.x.setVisibility(0);
-                return;
-            }
-            setTitle(2131689641);
-            this.L.setVisibility(0);
-            this.w.setVisibility(8);
-            this.K.setVisibility(8);
-            this.I.setVisibility(8);
-            this.J.setVisibility(8);
-            this.H.setVisibility(8);
-            this.x.setVisibility(8);
-            return;
-        }
-        setTitle(2131689641);
-        this.L.setVisibility(8);
-        this.w.setVisibility(0);
-        this.K.setVisibility(0);
-        this.I.setVisibility(8);
-        this.J.setVisibility(8);
-        this.H.setVisibility(8);
-        this.x.setVisibility(8);
+        return byteArrayOutputStream.toByteArray();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.O = true;
-        this.f.a(this.n, this.h, 1);
-        f();
-        c1 c1Var = this.Q;
-        c1Var.removeMessages(2);
-        c1Var.removeMessages(3);
-        c1Var.removeMessages(1);
-        c1Var.sendMessageDelayed(c1Var.obtainMessage(2), 5000L);
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        String string;
-        boolean z;
-        super.onCreate(bundle);
-        setContentView(2131492928);
-        this.r = new ArrayList();
-        this.M = new m67(getContext(), this.r);
-        this.s = (TextView) findViewById(2131296548);
-        this.w = (TextView) findViewById(2131296547);
-        this.x = (RelativeLayout) findViewById(2131296551);
-        this.y = (TextView) findViewById(2131296552);
-        this.H = (TextView) findViewById(2131296549);
-        this.I = (LinearLayout) findViewById(2131296541);
-        this.J = (Button) findViewById(2131296540);
-        this.K = (ProgressBar) findViewById(2131296546);
-        Context context = getContext();
-        Boolean bool = r4f.a;
-        boolean z2 = true;
-        if (bool == null) {
-            if (!r4f.c(context)) {
-                PackageManager packageManager = context.getPackageManager();
-                Boolean bool2 = r4f.e;
-                if (bool2 == null) {
-                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-                    r4f.e = bool2;
-                }
-                if (!bool2.booleanValue() && !r4f.a(context) && !r4f.d(context)) {
-                    z = true;
-                    bool = Boolean.valueOf(z);
-                    r4f.a = bool;
-                }
-            }
-            z = false;
-            bool = Boolean.valueOf(z);
-            r4f.a = bool;
+    public final Object call(long j) {
+        switch (this.a) {
+            case 16:
+                return MediaSource.c(j);
+            case 17:
+                return MediaStream.h(j);
+            case 18:
+                return MediaStreamTrack.c(j);
+            case 19:
+                return MediaStreamTrack.d(j);
+            case 20:
+                return MediaStreamTrack.b(j);
+            default:
+                return MediaStreamTrack.a(j);
         }
-        if (!bool.booleanValue()) {
-            Boolean bool3 = r4f.c;
-            if (bool3 == null) {
-                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-                if (Build.VERSION.SDK_INT < 30 || sensorManager == null || sensorManager.getDefaultSensor(36) == null) {
-                    z2 = false;
-                }
-                bool3 = Boolean.valueOf(z2);
-                r4f.c = bool3;
-            }
-            if (!bool3.booleanValue()) {
-                if (!r4f.c(context) && !r4f.b(context.getResources())) {
-                    if (r4f.d(context)) {
-                        string = context.getString(2131689646);
-                    } else {
-                        PackageManager packageManager2 = context.getPackageManager();
-                        Boolean bool4 = r4f.e;
-                        if (bool4 == null) {
-                            bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
-                            r4f.e = bool4;
-                        }
-                        if (bool4.booleanValue()) {
-                            string = context.getString(2131689648);
-                        } else if (r4f.a(context)) {
-                            string = context.getString(2131689643);
-                        } else {
-                            string = context.getString(2131689647);
-                        }
-                    }
-                } else {
-                    string = context.getString(2131689645);
-                }
-                this.y.setText(string);
-                this.H.setMovementMethod(LinkMovementMethod.getInstance());
-                this.J.setOnClickListener(new k67(this, (byte) 0));
-                ListView listView = (ListView) findViewById(2131296539);
-                this.L = listView;
-                listView.setAdapter((ListAdapter) this.M);
-                this.L.setOnItemClickListener(this.M);
-                this.L.setEmptyView(findViewById(16908292));
-                getWindow().setLayout(mff.a(getContext()), -2);
-                getContext().registerReceiver(this.N, new IntentFilter("android.intent.action.SCREEN_OFF"));
-            }
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 22:
+                return TLRPC.Peer.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.MessageEntity.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_ephemeral.EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
         }
-        string = context.getString(2131689644);
-        this.y.setText(string);
-        this.H.setMovementMethod(LinkMovementMethod.getInstance());
-        this.J.setOnClickListener(new k67(this, (byte) 0));
-        ListView listView2 = (ListView) findViewById(2131296539);
-        this.L = listView2;
-        listView2.setAdapter((ListAdapter) this.M);
-        this.L.setOnItemClickListener(this.M);
-        this.L.setEmptyView(findViewById(16908292));
-        getWindow().setLayout(mff.a(getContext()), -2);
-        getContext().registerReceiver(this.N, new IntentFilter("android.intent.action.SCREEN_OFF"));
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        this.O = false;
-        this.f.h(this.h);
-        c1 c1Var = this.Q;
-        c1Var.removeMessages(1);
-        c1Var.removeMessages(2);
-        c1Var.removeMessages(3);
-        super.onDetachedFromWindow();
+    public final Object m(i57 i57Var, g47 g47Var, int i) {
+        switch (this.a) {
+            case 0:
+                i57Var.getClass();
+                throw new ClassCastException();
+            case 2:
+                i57Var.getClass();
+                throw new ClassCastException();
+            case 5:
+                i57Var.getClass();
+                throw new ClassCastException();
+            case 7:
+                i57Var.getClass();
+                throw new ClassCastException();
+            default:
+                eyf eyfVar = i57Var.e;
+                i57Var.q(g47Var);
+                eyfVar.getClass();
+                return v1f.c(new mla(-6));
+        }
     }
 
     @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.s.setText(charSequence);
+    public final void onSamples(byte[] bArr, int i, int i2) {
+        NativeInstance.b(i, i2, bArr);
     }
 
-    @Override
-    public final void setTitle(int i) {
-        this.s.setText(i);
+    public o67(byte b) {
+        this.a = b;
     }
 }

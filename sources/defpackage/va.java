@@ -1,5 +1,5 @@
 package defpackage;
-public final class va implements yvc {
+public final class va implements cqc {
     public final byte a;
     public final boolean b;
     public final Object c;

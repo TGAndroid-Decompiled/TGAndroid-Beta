@@ -1,354 +1,177 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class mo2 {
-    public static final Logger f = Logger.getLogger(mo2.class.getName());
-    public static final boolean g = ftc.e;
-    public sud a;
-    public final byte[] b;
-    public final int c;
-    public int d;
-    public final mrc e;
+import android.graphics.Color;
+import android.text.TextUtils;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public abstract class mo2 {
+    public static final Pattern a = Pattern.compile("^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern b = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
+    public static final Pattern c = Pattern.compile("^rgba\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3}),(\\d*\\.?\\d*?)\\)$");
+    public static final HashMap d;
 
-    public mo2(mrc mrcVar, int i) {
-        if (i >= 0) {
-            int max = Math.max(i, 20);
-            this.b = new byte[max];
-            this.c = max;
-            this.e = mrcVar;
-            return;
+    static {
+        HashMap hashMap = new HashMap();
+        d = hashMap;
+        xr1.r(-984833, hashMap, "aliceblue", -332841, "antiquewhite");
+        hashMap.put("aqua", -16711681);
+        hashMap.put("aquamarine", -8388652);
+        xr1.r(-983041, hashMap, "azure", -657956, "beige");
+        xr1.r(-6972, hashMap, "bisque", -16777216, "black");
+        xr1.r(-5171, hashMap, "blanchedalmond", -16776961, "blue");
+        xr1.r(-7722014, hashMap, "blueviolet", -5952982, "brown");
+        xr1.r(-2180985, hashMap, "burlywood", -10510688, "cadetblue");
+        xr1.r(-8388864, hashMap, "chartreuse", -2987746, "chocolate");
+        xr1.r(-32944, hashMap, "coral", -10185235, "cornflowerblue");
+        xr1.r(-1828, hashMap, "cornsilk", -2354116, "crimson");
+        hashMap.put("cyan", -16711681);
+        hashMap.put("darkblue", -16777077);
+        xr1.r(-16741493, hashMap, "darkcyan", -4684277, "darkgoldenrod");
+        hashMap.put("darkgray", -5658199);
+        hashMap.put("darkgreen", -16751616);
+        hashMap.put("darkgrey", -5658199);
+        hashMap.put("darkkhaki", -4343957);
+        xr1.r(-7667573, hashMap, "darkmagenta", -11179217, "darkolivegreen");
+        xr1.r(-29696, hashMap, "darkorange", -6737204, "darkorchid");
+        xr1.r(-7667712, hashMap, "darkred", -1468806, "darksalmon");
+        xr1.r(-7357297, hashMap, "darkseagreen", -12042869, "darkslateblue");
+        hashMap.put("darkslategray", -13676721);
+        hashMap.put("darkslategrey", -13676721);
+        hashMap.put("darkturquoise", -16724271);
+        hashMap.put("darkviolet", -7077677);
+        xr1.r(-60269, hashMap, "deeppink", -16728065, "deepskyblue");
+        hashMap.put("dimgray", -9868951);
+        hashMap.put("dimgrey", -9868951);
+        hashMap.put("dodgerblue", -14774017);
+        hashMap.put("firebrick", -5103070);
+        xr1.r(-1296, hashMap, "floralwhite", -14513374, "forestgreen");
+        hashMap.put("fuchsia", -65281);
+        hashMap.put("gainsboro", -2302756);
+        xr1.r(-460545, hashMap, "ghostwhite", -10496, "gold");
+        hashMap.put("goldenrod", -2448096);
+        hashMap.put("gray", -8355712);
+        xr1.r(-16744448, hashMap, "green", -5374161, "greenyellow");
+        hashMap.put("grey", -8355712);
+        hashMap.put("honeydew", -983056);
+        xr1.r(-38476, hashMap, "hotpink", -3318692, "indianred");
+        xr1.r(-11861886, hashMap, "indigo", -16, "ivory");
+        xr1.r(-989556, hashMap, "khaki", -1644806, "lavender");
+        xr1.r(-3851, hashMap, "lavenderblush", -8586240, "lawngreen");
+        xr1.r(-1331, hashMap, "lemonchiffon", -5383962, "lightblue");
+        xr1.r(-1015680, hashMap, "lightcoral", -2031617, "lightcyan");
+        hashMap.put("lightgoldenrodyellow", -329006);
+        hashMap.put("lightgray", -2894893);
+        hashMap.put("lightgreen", -7278960);
+        hashMap.put("lightgrey", -2894893);
+        xr1.r(-18751, hashMap, "lightpink", -24454, "lightsalmon");
+        xr1.r(-14634326, hashMap, "lightseagreen", -7876870, "lightskyblue");
+        hashMap.put("lightslategray", -8943463);
+        hashMap.put("lightslategrey", -8943463);
+        hashMap.put("lightsteelblue", -5192482);
+        hashMap.put("lightyellow", -32);
+        xr1.r(-16711936, hashMap, "lime", -13447886, "limegreen");
+        hashMap.put("linen", -331546);
+        hashMap.put("magenta", -65281);
+        xr1.r(-8388608, hashMap, "maroon", -10039894, "mediumaquamarine");
+        xr1.r(-16777011, hashMap, "mediumblue", -4565549, "mediumorchid");
+        xr1.r(-7114533, hashMap, "mediumpurple", -12799119, "mediumseagreen");
+        xr1.r(-8689426, hashMap, "mediumslateblue", -16713062, "mediumspringgreen");
+        xr1.r(-12004916, hashMap, "mediumturquoise", -3730043, "mediumvioletred");
+        xr1.r(-15132304, hashMap, "midnightblue", -655366, "mintcream");
+        xr1.r(-6943, hashMap, "mistyrose", -6987, "moccasin");
+        xr1.r(-8531, hashMap, "navajowhite", -16777088, "navy");
+        xr1.r(-133658, hashMap, "oldlace", -8355840, "olive");
+        xr1.r(-9728477, hashMap, "olivedrab", -23296, "orange");
+        xr1.r(-47872, hashMap, "orangered", -2461482, "orchid");
+        xr1.r(-1120086, hashMap, "palegoldenrod", -6751336, "palegreen");
+        xr1.r(-5247250, hashMap, "paleturquoise", -2396013, "palevioletred");
+        xr1.r(-4139, hashMap, "papayawhip", -9543, "peachpuff");
+        xr1.r(-3308225, hashMap, "peru", -16181, "pink");
+        xr1.r(-2252579, hashMap, "plum", -5185306, "powderblue");
+        xr1.r(-8388480, hashMap, "purple", -10079335, "rebeccapurple");
+        xr1.r(-65536, hashMap, "red", -4419697, "rosybrown");
+        xr1.r(-12490271, hashMap, "royalblue", -7650029, "saddlebrown");
+        xr1.r(-360334, hashMap, "salmon", -744352, "sandybrown");
+        xr1.r(-13726889, hashMap, "seagreen", -2578, "seashell");
+        xr1.r(-6270419, hashMap, "sienna", -4144960, "silver");
+        xr1.r(-7876885, hashMap, "skyblue", -9807155, "slateblue");
+        hashMap.put("slategray", -9404272);
+        hashMap.put("slategrey", -9404272);
+        hashMap.put("snow", -1286);
+        hashMap.put("springgreen", -16711809);
+        xr1.r(-12156236, hashMap, "steelblue", -2968436, "tan");
+        xr1.r(-16744320, hashMap, "teal", -2572328, "thistle");
+        xr1.r(-40121, hashMap, "tomato", 0, "transparent");
+        xr1.r(-12525360, hashMap, "turquoise", -1146130, "violet");
+        xr1.r(-663885, hashMap, "wheat", -1, "white");
+        xr1.r(-657931, hashMap, "whitesmoke", -256, "yellow");
+        hashMap.put("yellowgreen", -6632142);
+    }
+
+    public static int a(String str, boolean z) {
+        Pattern pattern;
+        int parseInt;
+        uaf.f(!TextUtils.isEmpty(str));
+        String replace = str.replace(" ", "");
+        if (replace.charAt(0) == '#') {
+            int parseLong = (int) Long.parseLong(replace.substring(1), 16);
+            if (replace.length() == 7) {
+                return parseLong | (-16777216);
+            }
+            if (replace.length() == 9) {
+                return ((parseLong & 255) << 24) | (parseLong >>> 8);
+            }
+            ze8.h();
+            return 0;
         }
-        nn6.k("bufferSize must be >= 0");
-        throw null;
-    }
-
-    public static int f(String str) {
-        int length;
-        try {
-            length = nvc.a(str);
-        } catch (mvc unused) {
-            length = str.getBytes(e36.a).length;
-        }
-        return h(length) + length;
-    }
-
-    public static int g(int i) {
-        return h(i << 3);
-    }
-
-    public static int h(int i) {
-        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
-    }
-
-    public static int i(long j) {
-        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
-    }
-
-    public final void A(int i, int i2) {
-        C((i << 3) | i2);
-    }
-
-    public final void B(int i, int i2) {
-        k(20);
-        c(i, 0);
-        d(i2);
-    }
-
-    public final void C(int i) {
-        k(5);
-        d(i);
-    }
-
-    public final void D(int i, long j) {
-        k(20);
-        c(i, 0);
-        e(j);
-    }
-
-    public final void E(long j) {
-        k(10);
-        e(j);
-    }
-
-    public final void a(int i) {
-        int i2 = this.d;
-        int i3 = i2 + 1;
-        this.d = i3;
-        byte[] bArr = this.b;
-        bArr[i2] = (byte) (i & 255);
-        int i4 = i2 + 2;
-        this.d = i4;
-        bArr[i3] = (byte) ((i >> 8) & 255);
-        int i5 = i2 + 3;
-        this.d = i5;
-        bArr[i4] = (byte) ((i >> 16) & 255);
-        this.d = i2 + 4;
-        bArr[i5] = (byte) ((i >> 24) & 255);
-    }
-
-    public final void b(long j) {
-        int i = this.d;
-        int i2 = i + 1;
-        this.d = i2;
-        byte[] bArr = this.b;
-        bArr[i] = (byte) (j & 255);
-        int i3 = i + 2;
-        this.d = i3;
-        bArr[i2] = (byte) ((j >> 8) & 255);
-        int i4 = i + 3;
-        this.d = i4;
-        bArr[i3] = (byte) ((j >> 16) & 255);
-        int i5 = i + 4;
-        this.d = i5;
-        bArr[i4] = (byte) ((j >> 24) & 255);
-        int i6 = i + 5;
-        this.d = i6;
-        bArr[i5] = (byte) (((int) (j >> 32)) & 255);
-        int i7 = i + 6;
-        this.d = i7;
-        bArr[i6] = (byte) (((int) (j >> 40)) & 255);
-        int i8 = i + 7;
-        this.d = i8;
-        bArr[i7] = (byte) (((int) (j >> 48)) & 255);
-        this.d = i + 8;
-        bArr[i8] = (byte) (((int) (j >> 56)) & 255);
-    }
-
-    public final void c(int i, int i2) {
-        d((i << 3) | i2);
-    }
-
-    public final void d(int i) {
-        boolean z = g;
-        byte[] bArr = this.b;
-        if (z) {
-            while (true) {
-                int i2 = i & (-128);
-                int i3 = this.d;
-                if (i2 == 0) {
-                    this.d = i3 + 1;
-                    ftc.j(bArr, i3, (byte) i);
-                    return;
+        if (replace.startsWith("rgba")) {
+            if (z) {
+                pattern = c;
+            } else {
+                pattern = b;
+            }
+            Matcher matcher = pattern.matcher(replace);
+            if (matcher.matches()) {
+                if (z) {
+                    String group = matcher.group(4);
+                    group.getClass();
+                    parseInt = (int) (Float.parseFloat(group) * 255.0f);
+                } else {
+                    String group2 = matcher.group(4);
+                    group2.getClass();
+                    parseInt = Integer.parseInt(group2, 10);
                 }
-                this.d = i3 + 1;
-                ftc.j(bArr, i3, (byte) ((i | 128) & 255));
-                i >>>= 7;
+                String group3 = matcher.group(1);
+                group3.getClass();
+                int parseInt2 = Integer.parseInt(group3, 10);
+                String group4 = matcher.group(2);
+                group4.getClass();
+                int parseInt3 = Integer.parseInt(group4, 10);
+                String group5 = matcher.group(3);
+                group5.getClass();
+                return Color.argb(parseInt, parseInt2, parseInt3, Integer.parseInt(group5, 10));
+            }
+        } else if (replace.startsWith("rgb")) {
+            Matcher matcher2 = a.matcher(replace);
+            if (matcher2.matches()) {
+                String group6 = matcher2.group(1);
+                group6.getClass();
+                int parseInt4 = Integer.parseInt(group6, 10);
+                String group7 = matcher2.group(2);
+                group7.getClass();
+                int parseInt5 = Integer.parseInt(group7, 10);
+                String group8 = matcher2.group(3);
+                group8.getClass();
+                return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
             }
         } else {
-            while (true) {
-                int i4 = i & (-128);
-                int i5 = this.d;
-                if (i4 == 0) {
-                    this.d = i5 + 1;
-                    bArr[i5] = (byte) i;
-                    return;
-                }
-                this.d = i5 + 1;
-                bArr[i5] = (byte) ((i | 128) & 255);
-                i >>>= 7;
+            Integer num = (Integer) d.get(b6e.c(replace));
+            if (num != null) {
+                return num.intValue();
             }
         }
-    }
-
-    public final void e(long j) {
-        boolean z = g;
-        byte[] bArr = this.b;
-        if (z) {
-            while (true) {
-                int i = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
-                int i2 = this.d;
-                if (i == 0) {
-                    this.d = i2 + 1;
-                    ftc.j(bArr, i2, (byte) j);
-                    return;
-                }
-                this.d = i2 + 1;
-                ftc.j(bArr, i2, (byte) ((((int) j) | 128) & 255));
-                j >>>= 7;
-            }
-        } else {
-            while (true) {
-                int i3 = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
-                int i4 = this.d;
-                if (i3 == 0) {
-                    this.d = i4 + 1;
-                    bArr[i4] = (byte) j;
-                    return;
-                }
-                this.d = i4 + 1;
-                bArr[i4] = (byte) ((((int) j) | 128) & 255);
-                j >>>= 7;
-            }
-        }
-    }
-
-    public final void j() {
-        this.e.a.write(this.b, 0, this.d);
-        this.d = 0;
-    }
-
-    public final void k(int i) {
-        if (this.c - this.d < i) {
-            j();
-        }
-    }
-
-    public final void l(byte b) {
-        if (this.d == this.c) {
-            j();
-        }
-        int i = this.d;
-        this.d = i + 1;
-        this.b[i] = b;
-    }
-
-    public final void m(byte[] bArr, int i, int i2) {
-        int i3 = this.d;
-        int i4 = this.c;
-        int i5 = i4 - i3;
-        byte[] bArr2 = this.b;
-        if (i5 >= i2) {
-            System.arraycopy(bArr, i, bArr2, i3, i2);
-            this.d += i2;
-            return;
-        }
-        System.arraycopy(bArr, i, bArr2, i3, i5);
-        int i6 = i + i5;
-        int i7 = i2 - i5;
-        this.d = i4;
-        j();
-        if (i7 <= i4) {
-            System.arraycopy(bArr, i6, bArr2, 0, i7);
-            this.d = i7;
-            return;
-        }
-        this.e.a.write(bArr, i6, i7);
-    }
-
-    public final void n(int i, boolean z) {
-        k(11);
-        c(i, 0);
-        byte b = z ? (byte) 1 : (byte) 0;
-        int i2 = this.d;
-        this.d = i2 + 1;
-        this.b[i2] = b;
-    }
-
-    public final void o(int i, q71 q71Var) {
-        A(i, 2);
-        p(q71Var);
-    }
-
-    public final void p(q71 q71Var) {
-        C(q71Var.size());
-        w(q71Var.l(), q71Var.size(), q71Var.b);
-    }
-
-    public final void q(int i, int i2) {
-        k(14);
-        c(i, 5);
-        a(i2);
-    }
-
-    public final void r(int i) {
-        k(4);
-        a(i);
-    }
-
-    public final void s(int i, long j) {
-        k(18);
-        c(i, 1);
-        b(j);
-    }
-
-    public final void t(long j) {
-        k(8);
-        b(j);
-    }
-
-    public final void u(int i, int i2) {
-        k(20);
-        c(i, 0);
-        if (i2 >= 0) {
-            d(i2);
-        } else {
-            e(i2);
-        }
-    }
-
-    public final void v(int i) {
-        if (i >= 0) {
-            C(i);
-        } else {
-            E(i);
-        }
-    }
-
-    public final void w(int i, int i2, byte[] bArr) {
-        m(bArr, i, i2);
-    }
-
-    public final void x(int i, p3 p3Var, vaa vaaVar) {
-        A(i, 2);
-        C(p3Var.a(vaaVar));
-        vaaVar.g(p3Var, this.a);
-    }
-
-    public final void y(int i, String str) {
-        A(i, 2);
-        z(str);
-    }
-
-    public final void z(String str) {
-        try {
-            int length = str.length() * 3;
-            int h = h(length);
-            int i = h + length;
-            int i2 = this.c;
-            if (i > i2) {
-                byte[] bArr = new byte[length];
-                int b = nvc.a.b(str, bArr, 0, length);
-                C(b);
-                m(bArr, 0, b);
-                return;
-            }
-            if (i > i2 - this.d) {
-                j();
-            }
-            int h2 = h(str.length());
-            int i3 = this.d;
-            byte[] bArr2 = this.b;
-            try {
-                try {
-                    if (h2 == h) {
-                        int i4 = i3 + h2;
-                        this.d = i4;
-                        int b2 = nvc.a.b(str, bArr2, i4, i2 - i4);
-                        this.d = i3;
-                        d((b2 - i3) - h2);
-                        this.d = b2;
-                        return;
-                    }
-                    int a = nvc.a(str);
-                    d(a);
-                    this.d = nvc.a.b(str, bArr2, this.d, a);
-                } catch (mvc e) {
-                    this.d = i3;
-                    throw e;
-                }
-            } catch (ArrayIndexOutOfBoundsException e2) {
-                throw new lo2(e2);
-            }
-        } catch (mvc e3) {
-            f.log(Level.WARNING, "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(e36.a);
-            try {
-                C(bytes.length);
-                w(0, bytes.length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new lo2(e4);
-            }
-        }
+        ze8.h();
+        return 0;
     }
 }

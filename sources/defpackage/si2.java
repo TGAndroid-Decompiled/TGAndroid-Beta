@@ -1,19 +1,38 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class si2 implements Comparator {
+import android.view.View;
+import java.io.Serializable;
+public final class si2 implements vd, aqc {
     public final byte a;
-    public final int b;
-    public final Object c;
+    public final wi2 b;
 
-    public si2(Object obj, int i, byte b) {
+    public si2(wi2 wi2Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = wi2Var;
     }
 
     @Override
-    public final int compare(java.lang.Object r17, java.lang.Object r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.si2.compare(java.lang.Object, java.lang.Object):int");
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.b.e0((ykc) obj, (View) obj2);
+    }
+
+    @Override
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        wi2 wi2Var = this.b;
+        switch (b) {
+            case 0:
+                wi2Var.f0();
+                return;
+            case 1:
+                wi2Var.finishFragment();
+                return;
+            default:
+                wi2Var.f0();
+                return;
+        }
     }
 }

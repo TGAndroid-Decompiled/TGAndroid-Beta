@@ -1,31 +1,25 @@
 package defpackage;
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
-public final class ez2 extends ContentObserver {
-    public final vc a;
-    public final gz2 b;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
+public final class ez2 extends LinearLayout {
+    public final mf0 a;
+    public final xxa b;
+    public final k0c c;
+    public TLRPC.StickerSetCovered d;
 
-    public ez2(gz2 gz2Var) {
-        super(null);
-        this.b = gz2Var;
-        this.a = new vc((byte) 26);
-    }
-
-    @Override
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
-            }
-            Utilities.e.a(this.a);
-            Utilities.e.c(this.a, 500L);
-        }
+    public ez2(Context context, k0c k0cVar) {
+        super(context);
+        this.c = k0cVar;
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        xxa xxaVar = new xxa(context);
+        this.b = xxaVar;
+        xxaVar.setTextSize(16);
+        xxaVar.setTextColor(-1);
+        setOrientation(0);
+        addView(mf0Var, n6f.t(24, 24, 17, 17, 0, 17, 0));
+        addView(xxaVar, n6f.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

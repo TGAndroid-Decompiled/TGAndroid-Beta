@@ -1,32 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
-public final class vh8 implements ji8 {
-    public final p a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class vh8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final zh8 b;
 
-    public vh8(p pVar) {
-        this.a = pVar;
+    public vh8(zh8 zh8Var, byte b) {
+        this.a = b;
+        this.b = zh8Var;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.M0 = tL_payments_validateRequestedInfo;
-        pVar.P0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zh8 zh8Var = this.b;
+        switch (b) {
+            case 0:
+                zh8Var.s1 = null;
+                return;
+            default:
+                zh8Var.t1 = null;
+                return;
+        }
     }
 }

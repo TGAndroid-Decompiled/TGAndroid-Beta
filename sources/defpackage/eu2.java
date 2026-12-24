@@ -1,53 +1,29 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.View;
-public abstract class eu2 extends Activity implements ef6, i96 {
-    public final gf6 a = new gf6(this);
+import org.telegram.messenger.voip.ConferenceCall;
+public final class eu2 implements Runnable {
+    public final byte a;
+    public final ConferenceCall b;
+
+    public eu2(ConferenceCall conferenceCall, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+    }
 
     @Override
-    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (c2d.d(decorView, keyEvent)) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                ConferenceCall.e(conferenceCall);
+                return;
+            case 1:
+                ConferenceCall.c(conferenceCall);
+                return;
+            default:
+                ConferenceCall.a(conferenceCall);
+                return;
         }
-        return pdf.a(this, decorView, this, keyEvent);
-    }
-
-    @Override
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (c2d.d(decorView, keyEvent)) {
-            return true;
-        }
-        return super.dispatchKeyShortcutEvent(keyEvent);
-    }
-
-    @Override
-    public final boolean i(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        int i = rr9.b;
-        pr9.b(this);
-    }
-
-    @Override
-    public void onSaveInstanceState(Bundle bundle) {
-        bundle.getClass();
-        gf6 gf6Var = this.a;
-        gf6Var.d("setCurrentState");
-        gf6Var.f(ve6.c);
-        super.onSaveInstanceState(bundle);
     }
 }

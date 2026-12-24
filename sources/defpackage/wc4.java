@@ -1,126 +1,76 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class wc4 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.ui.PhotoViewer;
+public final class wc4 extends mf0 {
+    public boolean H;
+    public int I;
+    public fc7 J;
+    public float K;
+    public final Paint L;
+    public final wt6 M;
 
-    public wc4(Object obj, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.b = z;
+    public wc4(Context context) {
+        super(context);
+        this.K = 1.0f;
+        Paint paint = new Paint(1);
+        this.L = paint;
+        wt6 wt6Var = new wt6();
+        this.M = wt6Var;
+        paint.setColor(1711276032);
+        wt6Var.d(0, false);
+        wt6Var.c(-1);
     }
 
     @Override
-    public final void run() {
-        String G;
-        int i;
-        TLRPC.TL_account_setMainProfileTab tL_account_setMainProfileTab;
-        byte b = this.a;
-        int i2 = this.c;
-        boolean z = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                fd4 fd4Var = (fd4) obj;
-                je3 je3Var = fd4Var.Q;
-                byte b2 = fd4Var.a[i2].a.b;
-                pk U = je3Var.U();
-                je3Var.V(U, 1033, new fe3(U, i2, b2, z));
-                return;
-            case 1:
-                d51 b0 = d51.b0((bn4) obj);
-                if (z) {
-                    G = on6.G(i2, "FolderLinkAddedChats", new Object[0]);
-                    i = 2131624026;
-                } else {
-                    G = on6.G(i2, "FolderLinkRemovedChats", new Object[0]);
-                    i = 2131624027;
-                }
-                w41 I = b0.I(i, G, on6.M0(2131750622, null));
-                I.j = 5000;
-                I.j();
-                return;
-            case 2:
-                ep7 ep7Var = (ep7) obj;
-                int i3 = 0;
-                while (i3 < ep7Var.L0.size()) {
-                    if (((ko7) ep7Var.L0.get(i3)).a == i2) {
-                        ep7Var.L0.remove(i3);
-                        i3--;
-                    }
-                    i3++;
-                }
-                ep7Var.M0 = null;
-                ep7Var.N0.clear();
-                ep7Var.getNotificationCenter().k(186, new Object[0]);
-                if (z) {
-                    ep7Var.getNotificationCenter().k(3, new Object[0]);
-                    return;
-                }
-                return;
-            case 3:
-                HashMap hashMap = ((noa) obj).L;
-                Boolean bool = (Boolean) hashMap.get(Integer.valueOf(i2));
-                if (bool != null && bool.booleanValue() == z) {
-                    hashMap.remove(Integer.valueOf(i2));
-                    return;
-                }
-                return;
-            case 4:
-                m0b m0bVar = ((iya) obj).a;
-                e eVar = m0bVar.i1;
-                if (eVar != null) {
-                    if (z) {
-                        TLRPC.TL_channels_setMainProfileTab tL_channels_setMainProfileTab = new TLRPC.TL_channels_setMainProfileTab();
-                        tL_channels_setMainProfileTab.tab = m0b.Y(i2, true);
-                        tL_channels_setMainProfileTab.channel = eVar.getMessagesController().h1(m0bVar.U0.id);
-                        TLRPC.ChatFull chatFull = m0bVar.U0;
-                        chatFull.flags2 |= 4194304;
-                        chatFull.main_tab = tL_channels_setMainProfileTab.tab;
-                        tL_account_setMainProfileTab = tL_channels_setMainProfileTab;
-                    } else {
-                        TLRPC.TL_account_setMainProfileTab tL_account_setMainProfileTab2 = new TLRPC.TL_account_setMainProfileTab();
-                        TLRPC.ProfileTab Y = m0b.Y(i2, true);
-                        tL_account_setMainProfileTab2.tab = Y;
-                        TLRPC.UserFull userFull = m0bVar.V0;
-                        tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
-                        if (userFull != null) {
-                            userFull.flags2 |= 1048576;
-                            userFull.main_tab = Y;
-                            eVar.getMessagesStorage().p2(m0bVar.V0, true);
-                            tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
-                        }
-                    }
-                    eVar.getConnectionsManager().sendRequest(tL_account_setMainProfileTab, null);
-                    m0bVar.R1(true);
-                    return;
-                }
-                return;
-            default:
-                afb afbVar = (afb) obj;
-                if (z) {
-                    afbVar.Q.remove(Integer.valueOf(i2));
-                    Runnable runnable = (Runnable) afbVar.R.remove(Integer.valueOf(i2));
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        q92.e(this);
     }
 
-    public wc4(Object obj, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = i;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        wc4 wc4Var;
+        Canvas canvas2;
+        fc7 fc7Var;
+        super.onDraw(canvas);
+        if (!this.H && (fc7Var = this.J) != null && !PhotoViewer.O0(fc7Var)) {
+            fn l = getImageReceiver().l();
+            if (l != null) {
+                wc4Var = this;
+                canvas2 = canvas;
+                q92.a(wc4Var, canvas2, this.I, this.J, l, getImageReceiver(), 34);
+            } else {
+                wc4Var = this;
+                canvas2 = canvas;
+                q92.e(wc4Var);
+            }
+        } else {
+            wc4Var = this;
+            canvas2 = canvas;
+            q92.e(wc4Var);
+        }
+        if (wc4Var.H && wc4Var.K > 0.0f) {
+            int width = wc4Var.getWidth() / 2;
+            int height = wc4Var.getHeight() / 2;
+            int M = bm.M(22.0f);
+            float V1 = bm.V1(0.5f, 1.0f, wc4Var.K);
+            canvas2.save();
+            float f = width;
+            float f2 = height;
+            canvas2.scale(V1, V1, f, f2);
+            int i = (int) (wc4Var.K * 102.0f);
+            Paint paint = wc4Var.L;
+            paint.setAlpha(i);
+            canvas2.drawCircle(f, f2, M, paint);
+            float f3 = wc4Var.K;
+            wt6 wt6Var = wc4Var.M;
+            wt6Var.o = f3;
+            wt6Var.setBounds(width - M, height - M, width + M, height + M);
+            wt6Var.draw(canvas2);
+            canvas2.restore();
+        }
     }
 }

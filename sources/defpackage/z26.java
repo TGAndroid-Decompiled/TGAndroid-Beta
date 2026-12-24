@@ -1,17 +1,6 @@
 package defpackage;
-public final class z26 {
-    public volatile boolean a;
-    public volatile int b;
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = gta.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
-        }
-        return this.b;
-    }
+import org.telegram.tgnet.TLRPC;
+public interface z26 {
+    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
 }

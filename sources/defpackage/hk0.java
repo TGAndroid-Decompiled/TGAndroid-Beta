@@ -1,4 +1,8 @@
 package defpackage;
-public interface hk0 {
-    long c(long j);
+
+import android.hardware.biometrics.BiometricPrompt;
+public abstract class hk0 {
+    public static void a(BiometricPrompt.Builder builder, int i) {
+        builder.setAllowedAuthenticators(i);
+    }
 }

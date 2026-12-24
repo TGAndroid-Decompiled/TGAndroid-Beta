@@ -1,68 +1,37 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class id2 implements n7c {
+import android.view.View;
+import java.util.Iterator;
+public final class id2 implements ym {
     public final byte a;
+    public final Object b;
 
-    public id2(e eVar, byte b) {
+    public id2(Object obj, byte b) {
         this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(float f) {
+    public final void invalidate() {
         byte b = this.a;
-    }
-
-    @Override
-    public final void b() {
-        byte b = this.a;
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    private final void e() {
-    }
-
-    private final void f() {
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
-    }
-
-    private final void i() {
-    }
-
-    private final void j() {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((yd2) obj).y2();
+                return;
+            case 1:
+                Iterator it = ((yf5) obj).i.iterator();
+                while (it.hasNext()) {
+                    ((View) it.next()).invalidate();
+                }
+                return;
+            default:
+                sba sbaVar = (sba) obj;
+                if (!op5.b && sbaVar.getParent() != null) {
+                    ((View) sbaVar.getParent()).invalidate();
+                    return;
+                }
+                return;
+        }
     }
 }

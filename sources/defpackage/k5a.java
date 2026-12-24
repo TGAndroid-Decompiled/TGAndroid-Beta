@@ -1,22 +1,15 @@
 package defpackage;
+
+import android.os.Build;
+import androidx.core.widget.NestedScrollView;
 public final class k5a {
-    public static final k5a a;
-    public static final k5a b;
-    public static final k5a[] c;
+    public final j5a a;
 
-    static {
-        ?? r0 = new Enum("FRONT", 0);
-        a = r0;
-        ?? r1 = new Enum("BACK", 1);
-        b = r1;
-        c = new k5a[]{r0, r1};
-    }
-
-    public static k5a valueOf(String str) {
-        return (k5a) Enum.valueOf(k5a.class, str);
-    }
-
-    public static k5a[] values() {
-        return (k5a[]) c.clone();
+    public k5a(NestedScrollView nestedScrollView) {
+        if (Build.VERSION.SDK_INT >= 35) {
+            this.a = new i5a(nestedScrollView);
+        } else {
+            this.a = new qof((byte) 25);
+        }
     }
 }

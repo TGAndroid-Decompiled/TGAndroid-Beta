@@ -1,22 +1,33 @@
 package defpackage;
+public abstract class zo9 extends yg0 implements yw4 {
+    public final byte a;
 
-import android.os.Bundle;
-import android.util.Log;
-public final class zo9 {
-    public final ap9 a;
-
-    public zo9(ap9 ap9Var) {
-        this.a = ap9Var;
+    public zo9(int i, nz2 nz2Var) {
+        super(nz2Var);
+        if (nz2Var != null && nz2Var.getContext() != t54.a) {
+            vi6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        } else {
+            this.a = i;
+        }
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    @Override
+    public final int getArity() {
+        return this.a;
     }
 
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        ap9 ap9Var = this.a;
-        ap9Var.g = string;
-        ap9Var.h = bundle.getString("transferableTitle");
+    @Override
+    public final a03 getContext() {
+        return t54.a;
+    }
+
+    @Override
+    public final String toString() {
+        if (getCompletion() == null) {
+            pj9.a.getClass();
+            return qj9.a(this);
+        }
+        return super.toString();
     }
 }

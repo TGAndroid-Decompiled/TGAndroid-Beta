@@ -1,21 +1,23 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-public abstract class kw5 extends jpd {
-    public kw5() {
-        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
-    }
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class kw5 {
+    public long a;
+    public float b;
+    public float c;
+    public boolean d;
+    public float e;
+    public final RectF f = new RectF();
+    public int g;
+    public final Paint h;
+    public final int i;
 
-    public abstract void T(Status status);
-
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            lsd.d(parcel);
-            T((Status) lsd.a(parcel, Status.CREATOR));
-            return true;
-        }
-        return false;
+    public kw5(int i) {
+        this.i = i;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 }

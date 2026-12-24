@@ -1,148 +1,55 @@
 package defpackage;
 
-import java.util.List;
-public final class df7 implements id4 {
-    public final id4 a;
-    public final nkc b;
+import java.util.ArrayList;
+public final class df7 implements Runnable {
+    public final byte a;
+    public final pk7 b;
+    public final ArrayList c;
 
-    public df7(id4 id4Var, nkc nkcVar) {
-        this.a = id4Var;
-        this.b = nkcVar;
+    public df7(pk7 pk7Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final boolean a(int i, long j) {
-        return this.a.a(i, j);
-    }
-
-    @Override
-    public final void b(long j, long j2, long j3, List list, wy6[] wy6VarArr) {
-        this.a.b(j, j2, j3, list, wy6VarArr);
-    }
-
-    @Override
-    public final nkc c() {
-        return this.b;
-    }
-
-    @Override
-    public final int d() {
-        return this.a.d();
-    }
-
-    @Override
-    public final int e(ew4 ew4Var) {
-        return this.a.u(this.b.a(ew4Var));
-    }
-
-    @Override
-    public final void enable() {
-        this.a.enable();
-    }
-
-    public final boolean equals(Object obj) {
-        if (v(obj) && (obj instanceof df7)) {
-            return this.b.equals(((df7) obj).b);
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        pk7 pk7Var = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new df7(pk7Var, arrayList, (byte) 3));
+                return;
+            case 1:
+                pk7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+            case 2:
+                bm.g3(new df7(pk7Var, arrayList, (byte) 6));
+                return;
+            case 3:
+                pk7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+            case 4:
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    pk7Var.getNotificationCenter().k(82, arrayList.get(i));
+                }
+                return;
+            case 5:
+                break;
+            case 6:
+                pk7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+            case 7:
+                pk7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+            default:
+                bm.g3(new df7(pk7Var, arrayList, (byte) 1));
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        this.a.f();
-    }
-
-    @Override
-    public final boolean g(long j, el2 el2Var, List list) {
-        return this.a.g(j, el2Var, list);
-    }
-
-    @Override
-    public final void h(boolean z) {
-        this.a.h(z);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    @Override
-    public final ew4 i(int i) {
-        return this.b.d[this.a.j(i)];
-    }
-
-    @Override
-    public final int j(int i) {
-        return this.a.j(i);
-    }
-
-    @Override
-    public final int k(long j, List list) {
-        return this.a.k(j, list);
-    }
-
-    @Override
-    public final void l() {
-        this.a.l();
-    }
-
-    @Override
-    public final int length() {
-        return this.a.length();
-    }
-
-    @Override
-    public final int m() {
-        return this.a.m();
-    }
-
-    @Override
-    public final ew4 n() {
-        return this.b.d[this.a.m()];
-    }
-
-    @Override
-    public final int o() {
-        return this.a.o();
-    }
-
-    @Override
-    public final boolean p(int i, long j) {
-        return this.a.p(i, j);
-    }
-
-    @Override
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override
-    public final Object r() {
-        return this.a.r();
-    }
-
-    @Override
-    public final void s() {
-        this.a.s();
-    }
-
-    @Override
-    public final void t() {
-        this.a.t();
-    }
-
-    @Override
-    public final int u(int i) {
-        return this.a.u(i);
-    }
-
-    public final boolean v(Object obj) {
-        if (this == obj) {
-            return true;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            pk7Var.q4(pk7Var.l1(-((Long) arrayList.get(i2)).longValue()), 0L);
         }
-        if (!(obj instanceof df7)) {
-            return false;
-        }
-        return this.a.equals(((df7) obj).a);
     }
 }

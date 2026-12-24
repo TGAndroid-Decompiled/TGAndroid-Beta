@@ -1,33 +1,41 @@
 package defpackage;
-
-import org.telegram.ui.Components.l;
 public final class e12 implements Runnable {
     public final byte a;
-    public final l b;
-    public final l12 c;
+    public final u22 b;
+    public final boolean c;
 
-    public e12(l lVar, l12 l12Var, byte b) {
+    public e12(u22 u22Var, boolean z, byte b) {
         this.a = b;
-        this.b = lVar;
-        this.c = l12Var;
+        this.b = u22Var;
+        this.c = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        l12 l12Var = this.c;
-        l lVar = this.b;
+        boolean z = this.c;
+        u22 u22Var = this.b;
         switch (b) {
             case 0:
-                lVar.removeView(l12Var);
-                if (lVar.a == l12Var) {
-                    lVar.a = null;
+                if (!z) {
+                    u22Var.C0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 1:
+                if (!z) {
+                    u22Var.E0.setVisibility(8);
                     return;
                 }
                 return;
             default:
-                lVar.removeView(l12Var);
-                return;
+                if (z) {
+                    u22Var.B2.setVisibility(4);
+                    return;
+                } else {
+                    u22Var.getClass();
+                    return;
+                }
         }
     }
 }

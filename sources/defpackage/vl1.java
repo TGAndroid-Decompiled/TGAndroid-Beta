@@ -1,31 +1,14 @@
 package defpackage;
-public final class vl1 extends wl1 {
-    public final Throwable a;
+public final class vl1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public int d;
+    public int e = 255;
 
-    public vl1(Throwable th) {
-        this.a = th;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vl1) {
-            if (j36.a(this.a, ((vl1) obj).a)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return "Closed(" + this.a + ')';
+    public vl1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

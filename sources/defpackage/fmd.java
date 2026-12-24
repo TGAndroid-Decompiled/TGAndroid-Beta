@@ -1,10 +1,16 @@
 package defpackage;
-public final class fmd {
-    public final rld a;
-    public final int b;
 
-    public fmd(rld rldVar, int i) {
-        this.a = rldVar;
-        this.b = i;
+import android.os.Build;
+public abstract class fmd {
+    public static final int a;
+
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
     }
 }

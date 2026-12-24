@@ -1,67 +1,20 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class ph6 implements TextWatcher {
-    public final byte a;
-    public final th6 b;
+import android.net.Uri;
+import java.util.Map;
+public final class ph6 {
+    public long a;
+    public da3 b;
+    public long c;
+    public Uri d;
+    public Map e = lk9.h;
+    public long f;
+    public long g;
 
-    public ph6(th6 th6Var, byte b) {
-        this.a = b;
-        this.b = th6Var;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        th6 th6Var = this.b;
-        switch (b) {
-            case 0:
-                if (!th6Var.R) {
-                    if (editable.toString().equals("0")) {
-                        th6Var.J.setText("");
-                        return;
-                    }
-                    try {
-                        int parseInt = Integer.parseInt(editable.toString());
-                        if (parseInt > 100000) {
-                            th6Var.j0();
-                            return;
-                        } else {
-                            th6Var.i0(parseInt);
-                            return;
-                        }
-                    } catch (NumberFormatException unused) {
-                        th6Var.j0();
-                        return;
-                    }
-                }
-                return;
-            default:
-                m14.l(editable, th6Var.O.getPaint().getFontMetricsInt(), false);
-                return;
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public ph6(long j, da3 da3Var, long j2) {
+        this.a = j;
+        this.b = da3Var;
+        this.d = da3Var.a;
+        this.c = j2;
     }
 }

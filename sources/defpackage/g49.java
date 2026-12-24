@@ -1,34 +1,36 @@
 package defpackage;
 
-import android.os.Handler;
-public final class g49 implements ef6 {
-    public static final g49 r = new g49();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final gf6 f = new gf6(this);
-    public final pr8 h = new pr8(this, (byte) 19);
-    public final kf8 n = new kf8(this, (byte) 7);
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class g49 implements cqc {
+    public final byte a;
+    public final b59 b;
 
-    public final void a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(ue6.ON_RESUME);
-                this.c = false;
-                return;
-            }
-            Handler handler = this.e;
-            handler.getClass();
-            handler.removeCallbacks(this.h);
-        }
+    public g49(b59 b59Var, byte b) {
+        this.a = b;
+        this.b = b59Var;
     }
 
     @Override
-    public final gf6 m() {
-        return this.f;
+    public final void a(Object obj) {
+        byte b = this.a;
+        b59 b59Var = this.b;
+        switch (b) {
+            case 0:
+                b59Var.f(true);
+                nwc nwcVar = b59Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                nwcVar.f(i, b59Var.e.f(i) + 1);
+                e eVar = b59Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).x3(true);
+                }
+                b59Var.r();
+                return;
+            default:
+                b59Var.e.b(new g49(b59Var, (byte) 0), (String) obj);
+                return;
+        }
     }
 }

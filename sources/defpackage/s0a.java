@@ -1,173 +1,60 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
-public class s0a extends yz9 {
-    public final c1a c0;
-    public final c1a[] d0;
-    public final boolean e0;
-    public int f0;
-    public int g0;
-    public int h0;
+import j$.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.a;
+public final class s0a implements Runnable {
+    public final byte a;
+    public final x0a b;
 
-    public s0a(d1a d1aVar, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
-        super(d1aVar, rect, i);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.h0 = -1;
-        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
-        this.e0 = false;
-        c1a c1aVar = new c1a(d1aVar, spannableStringBuilder, this.c, alignment);
-        this.c0 = c1aVar;
-        this.d0 = r3;
-        c1a[] c1aVarArr = {c1aVar};
+    public s0a(x0a x0aVar, byte b) {
+        this.a = b;
+        this.b = x0aVar;
     }
 
     @Override
-    public final int I() {
-        return this.f0;
-    }
-
-    @Override
-    public int J() {
-        Rect rect = this.b;
-        return this.c0.b.getHeight() + rect.top + this.f0 + this.g0 + rect.bottom;
-    }
-
-    @Override
-    public final int K() {
-        Rect rect = this.b;
-        return this.c0.q() + rect.left + rect.right;
-    }
-
-    @Override
-    public final int L() {
-        Rect rect = this.b;
-        return this.c0.r() + rect.left + rect.right;
-    }
-
-    @Override
-    public final u4c[] M() {
-        return this.d0;
-    }
-
-    @Override
-    public final void U() {
-        this.c0.k(this.b0);
-    }
-
-    @Override
-    public final void W() {
-        this.c0.h(this.b0);
-    }
-
-    @Override
-    public void X(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, this.f0);
-        int j0 = j0();
-        c1a c1aVar = this.c0;
-        if (j0 != 0) {
-            c1aVar.c = (this.b.left + j0) - c1aVar.f;
-            canvas.save();
-            canvas.translate(j0, 0.0f);
-            c1aVar.d(canvas, c1aVar.W);
-            canvas.restore();
-        } else {
-            c1aVar.d(canvas, c1aVar.W);
+    public final void run() {
+        byte b = this.a;
+        x0a x0aVar = this.b;
+        switch (b) {
+            case 0:
+                k2a k2aVar = x0aVar.V;
+                if (k2aVar != null && x0aVar.X) {
+                    x0aVar.X = false;
+                    d11 d11Var = k2aVar.e;
+                    Objects.requireNonNull(d11Var);
+                    k2aVar.b.post(new m01(d11Var, (byte) 7));
+                    return;
+                } else if (!x0aVar.w && x0aVar.P != null && k2aVar == null) {
+                    x0aVar.V = new k2a(x0aVar.e, x0aVar.f, x0aVar.k(), new w0a(x0aVar));
+                    l2a l2aVar = new l2a();
+                    x0aVar.W = l2aVar;
+                    u0a u0aVar = x0aVar.Q;
+                    if (u0aVar != null) {
+                        CopyOnWriteArrayList copyOnWriteArrayList = l2aVar.a;
+                        if (!copyOnWriteArrayList.contains(u0aVar)) {
+                            copyOnWriteArrayList.add(u0aVar);
+                        }
+                    }
+                    x0aVar.V.l(x0aVar.W, null);
+                    k2a k2aVar2 = x0aVar.V;
+                    float f = x0aVar.H;
+                    k2aVar2.getClass();
+                    k2aVar2.b.post(new gu(k2aVar2, f, (byte) 5));
+                    x0aVar.V.k(a.o());
+                    k2a k2aVar3 = x0aVar.V;
+                    k2aVar3.getClass();
+                    k2aVar3.b.post(new b1a(k2aVar3, (byte) 3));
+                    return;
+                } else {
+                    return;
+                }
+            case 1:
+                x0aVar.C(true);
+                return;
+            default:
+                x0aVar.C(true);
+                return;
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final void Y(Canvas canvas, int i, float f) {
-        canvas.save();
-        canvas.translate(0.0f, this.f0);
-        int j0 = j0();
-        c1a c1aVar = this.c0;
-        if (j0 != 0) {
-            c1aVar.c = (this.b.left + j0) - c1aVar.f;
-            canvas.save();
-            canvas.translate(j0, 0.0f);
-            c1aVar.m(canvas, i, f);
-            canvas.restore();
-        } else {
-            c1aVar.m(canvas, i, f);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public boolean Z(MotionEvent motionEvent) {
-        int j0 = j0();
-        motionEvent.offsetLocation(-j0, -this.f0);
-        boolean t = this.c0.t(motionEvent);
-        motionEvent.offsetLocation(j0, this.f0);
-        return t;
-    }
-
-    @Override
-    public final Layout a() {
-        return this.c0.b;
-    }
-
-    @Override
-    public final void a0(int i, int i2, int i3) {
-        super.a0(i, i2 + this.f0, i3);
-        int j0 = j0();
-        if (j0 != 0) {
-            c1a c1aVar = this.c0;
-            c1aVar.c = (i + j0) - c1aVar.f;
-        }
-    }
-
-    public final int j0() {
-        int M;
-        int r;
-        Rect rect = this.b;
-        c1a c1aVar = this.c0;
-        boolean z = this.e0;
-        d1a d1aVar = this.a;
-        if (z) {
-            M = (((d1aVar.C + d1aVar.T) - d1aVar.S) - c1aVar.r()) / 2;
-            r = rect.left;
-        } else if (!d1aVar.H()) {
-            return 0;
-        } else {
-            M = (((d1aVar.C + d1aVar.T) - cm.M(14.0f)) - rect.right) - rect.left;
-            r = c1aVar.r();
-        }
-        return M - r;
-    }
-
-    public final void k0(int i, int i2) {
-        this.f0 = i;
-        this.g0 = i2;
-        h0();
-    }
-
-    @Override
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        yz9.m(spannableStringBuilder, this.c0, this.d0);
-    }
-
-    @Override
-    public final boolean v(CharacterStyle characterStyle, int i, qz9 qz9Var) {
-        c1a c1aVar = this.c0;
-        if (c1aVar.o(characterStyle, qz9Var)) {
-            Rect rect = this.b;
-            qz9Var.e = (j0() + rect.left) - c1aVar.f;
-            qz9Var.f = i + rect.top + this.f0;
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean w() {
-        return this.e0;
     }
 }

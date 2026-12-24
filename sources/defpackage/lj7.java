@@ -1,114 +1,97 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.SecretMediaViewer;
-public final class lj7 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lj7 implements RequestDelegate {
     public final byte a;
-    public final ep7 b;
-    public final cu6 c;
-    public final cu6 d;
+    public final j81 b;
 
-    public lj7(ep7 ep7Var, cu6 cu6Var, cu6 cu6Var2, byte b) {
+    public lj7(j81 j81Var, byte b) {
         this.a = b;
-        this.b = ep7Var;
-        this.c = cu6Var;
-        this.d = cu6Var2;
+        this.b = j81Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        char c;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         int i;
-        ArrayList arrayList;
-        boolean z2;
-        ug7 ug7Var = null;
-        char c2 = 0;
-        switch (this.a) {
+        TLRPC.TL_help_appConfig tL_help_appConfig;
+        int i2;
+        TLRPC.TL_messages_availableEffects tL_messages_availableEffects;
+        TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups;
+        byte b = this.a;
+        boolean z = true;
+        String str = "";
+        j81 j81Var = this.b;
+        switch (b) {
             case 0:
-                ep7 ep7Var = this.b;
-                cu6 cu6Var = this.c;
-                cu6 cu6Var2 = this.d;
-                if (cu6Var != null) {
-                    int i2 = 0;
-                    for (int m = cu6Var.m(); i2 < m; m = m) {
-                        ArrayList arrayList2 = (ArrayList) cu6Var.n(i2);
-                        long j = cu6Var.j(i2);
-                        if (!arrayList2.isEmpty() && ((Integer) arrayList2.get(0)).intValue() > 0) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        ep7Var.Y(arrayList2, null, null, j, true, 0, z2, 0L, null, 0);
-                        i2++;
+                if (tLObject instanceof TLRPC.TL_help_appConfigNotModified) {
+                    Boolean bool = Boolean.TRUE;
+                    j81Var.a(bool, null, 0L, bool);
+                    return;
+                } else if (tLObject instanceof TLRPC.TL_help_appConfig) {
+                    j81Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(tL_help_appConfig.hash), Boolean.TRUE);
+                    return;
+                } else {
+                    if (tL_error != null) {
+                        str = tL_error.code + " " + tL_error.text;
                     }
-                }
-                if (cu6Var2 != null) {
-                    if (SecretMediaViewer.e() && SecretMediaViewer.d().s) {
-                        z = true;
-                    } else {
+                    zf4.d("getting appconfig error ".concat(str));
+                    Boolean bool2 = Boolean.FALSE;
+                    if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
                         z = false;
                     }
-                    if (z) {
-                        ug7Var = SecretMediaViewer.d().j0;
-                    }
-                    int m2 = cu6Var2.m();
-                    int i3 = 0;
-                    while (i3 < m2) {
-                        long j2 = cu6Var2.j(i3);
-                        ArrayList arrayList3 = (ArrayList) cu6Var2.n(i3);
-                        if (z && ug7Var != null && ug7Var.K1 == ep7Var.currentAccount && ug7.B0(ug7Var.k) == j2 && arrayList3.contains(Integer.valueOf(ug7Var.f1()))) {
-                            int f1 = ug7Var.f1();
-                            arrayList3.remove(Integer.valueOf(f1));
-                            ug7Var.I0 = true;
-                            long T = ep7Var.T(f1, j2);
-                            c = c2;
-                            i = i3;
-                            ep7 ep7Var2 = ep7Var;
-                            arrayList = arrayList3;
-                            ep7Var = ep7Var2;
-                            SecretMediaViewer.d().r1 = new e50(ep7Var2, T, j2, f1, (byte) 4);
-                            v18 notificationCenter = ep7Var.getNotificationCenter();
-                            Object[] objArr = new Object[1];
-                            objArr[c] = ug7Var.k;
-                            notificationCenter.k(51, objArr);
-                        } else {
-                            c = c2;
-                            i = i3;
-                            arrayList = arrayList3;
-                        }
-                        if (!arrayList.isEmpty()) {
-                            sr7 messagesStorage = ep7Var.getMessagesStorage();
-                            messagesStorage.a.b(new ar7(messagesStorage, arrayList, j2, (byte) 1));
-                        }
-                        i3 = i + 1;
-                        c2 = c;
-                    }
+                    j81Var.a(bool2, null, 0L, Boolean.valueOf(z));
+                    return;
                 }
-                Utilities.d.b(new lj7(ep7Var, cu6Var, cu6Var2, (byte) 3));
-                return;
             case 1:
-                ep7 ep7Var3 = this.b;
-                cu6 cu6Var3 = this.c;
-                cu6 cu6Var4 = this.d;
-                ep7Var3.c0 = cu6Var3;
-                ep7Var3.d0 = cu6Var4;
-                return;
+                if (tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified) {
+                    Boolean bool3 = Boolean.TRUE;
+                    j81Var.a(bool3, null, 0L, bool3);
+                    return;
+                } else if (tLObject instanceof TLRPC.TL_messages_availableEffects) {
+                    j81Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(tL_messages_availableEffects.hash), Boolean.TRUE);
+                    return;
+                } else {
+                    if (tL_error != null) {
+                        str = tL_error.code + " " + tL_error.text;
+                    }
+                    zf4.d("getting available effects error ".concat(str));
+                    Boolean bool4 = Boolean.FALSE;
+                    if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
+                        z = false;
+                    }
+                    j81Var.a(bool4, null, 0L, Boolean.valueOf(z));
+                    return;
+                }
             case 2:
-                ep7 ep7Var4 = this.b;
-                cu6 cu6Var5 = this.c;
-                cu6 cu6Var6 = this.d;
-                ep7Var4.R1 = true;
-                sr7 messagesStorage2 = ep7Var4.getMessagesStorage();
-                messagesStorage2.a.b(new ln7(messagesStorage2, cu6Var5, cu6Var6, (byte) 3));
+                if (tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified) {
+                    Boolean bool5 = Boolean.TRUE;
+                    j81Var.a(bool5, null, 0L, bool5);
+                    return;
+                }
+                boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
+                Boolean bool6 = Boolean.FALSE;
+                if (z2) {
+                    j81Var.a(bool6, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(tL_messages_emojiGroups.hash), Boolean.TRUE);
+                    return;
+                }
+                j81Var.a(bool6, null, 0L, Boolean.TRUE);
                 return;
             default:
-                ep7 ep7Var5 = this.b;
-                Utilities.d.b(new lj7(ep7Var5, this.c, this.d, (byte) 2));
-                ep7Var5.S1 = 0;
-                ep7Var5.T1 = null;
-                ep7Var5.U1 = null;
+                if (tLObject instanceof TLRPC.TL_emojiListNotModified) {
+                    Boolean bool7 = Boolean.TRUE;
+                    j81Var.a(bool7, null, 0L, bool7);
+                    return;
+                }
+                boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
+                Boolean bool8 = Boolean.FALSE;
+                if (z3) {
+                    TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
+                    j81Var.a(bool8, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
+                    return;
+                }
+                j81Var.a(bool8, null, 0L, Boolean.TRUE);
                 return;
         }
     }

@@ -1,28 +1,27 @@
 package defpackage;
-public final class p68 implements xc1 {
-    public final vx4 a;
-    public final q68 b;
+public final class p68 implements Runnable {
+    public final byte a;
+    public final l78 b;
+    public final k0a c;
 
-    public p68(q68 q68Var, vx4 vx4Var) {
-        this.b = q68Var;
-        this.a = vx4Var;
+    public p68(l78 l78Var, k0a k0aVar, byte b) {
+        this.a = b;
+        this.b = l78Var;
+        this.c = k0aVar;
     }
 
     @Override
-    public final void cancel() {
-        q68 q68Var = this.b;
-        lt ltVar = q68Var.b;
-        vx4 vx4Var = this.a;
-        ltVar.remove(vx4Var);
-        if (j36.a(q68Var.c, vx4Var)) {
-            vx4Var.a();
-            q68Var.c = null;
+    public final void run() {
+        byte b = this.a;
+        k0a k0aVar = this.c;
+        l78 l78Var = this.b;
+        switch (b) {
+            case 0:
+                l78Var.x0(k0aVar, true);
+                return;
+            default:
+                l78Var.v0(k0aVar);
+                return;
         }
-        vx4Var.b.remove(this);
-        vz4 vz4Var = vx4Var.c;
-        if (vz4Var != null) {
-            vz4Var.invoke();
-        }
-        vx4Var.c = null;
     }
 }

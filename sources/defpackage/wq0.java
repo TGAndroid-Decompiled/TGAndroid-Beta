@@ -1,54 +1,61 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class wq0 {
-    public final RectF a = new RectF();
-    public final hn b;
-    public final hn c;
-    public final hn d;
-    public final hn e;
-    public final gm f;
-    public final gm g;
-    public final hn h;
-    public final hn i;
-    public final v61 j;
-    public final Paint k;
-    public final jo l;
-    public int m;
-    public final w2a n;
-    public final ql2 o;
-    public final lg1 p;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class wq0 implements vpc {
+    public final byte a;
 
-    public wq0(yq0 yq0Var) {
-        i83 i83Var = i83.h;
-        this.b = new hn(yq0Var, 0L, 320L, i83Var);
-        this.c = new hn(yq0Var, 0L, 320L, i83Var);
-        this.d = new hn(yq0Var, 0L, 320L, i83Var);
-        this.e = new hn(yq0Var, 0L, 320L, i83Var);
-        this.f = new gm(yq0Var, 320L, i83Var, 0);
-        this.g = new gm(yq0Var, 320L, i83Var, 0);
-        this.h = new hn(yq0Var, 0L, 320L, i83Var);
-        this.i = new hn(yq0Var, 0L, 320L, i83Var);
-        this.j = new v61(yq0Var);
-        this.k = new Paint(1);
-        jo joVar = new jo(true, false, true);
-        this.l = joVar;
-        w2a V = j6c.V(0, 9, 9);
-        this.n = V;
-        ql2 ql2Var = new ql2(-1);
-        this.o = ql2Var;
-        lg1 lg1Var = new lg1();
-        this.p = lg1Var;
-        joVar.b = 17;
-        joVar.w(cm.M(14.0f));
-        joVar.x(cm.o());
-        joVar.N = cm.q.x << 2;
-        joVar.q(true);
-        joVar.setCallback(yq0Var);
-        ql2Var.setCallback(yq0Var);
-        V.setCallback(yq0Var);
-        lg1Var.l = true;
-        lg1Var.m = 2.0f;
+    public wq0(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                return;
+            case 1:
+                ArrayList arrayList = (ArrayList) obj;
+                jmc jmcVar = (jmc) obj2;
+                ArrayList n = aic.n();
+                int size = n.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj3 = n.get(i);
+                    i++;
+                    int i2 = ms0.b;
+                    ykc M = ykc.M(ms0.class);
+                    M.H = (shc) obj3;
+                    arrayList.add(M);
+                }
+                return;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                return;
+            case 3:
+                ClickableSpan clickableSpan = (ClickableSpan) obj;
+                TextView textView = (TextView) obj2;
+                return;
+            default:
+                Boolean bool2 = (Boolean) obj;
+                HashSet<Long> hashSet = (HashSet) obj2;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    sharedInstance.convertToConferenceCall(bool2.booleanValue(), hashSet);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public wq0(Object obj, byte b) {
+        this.a = b;
     }
 }

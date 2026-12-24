@@ -1,18 +1,52 @@
 package defpackage;
-public interface s31 {
-    boolean a();
 
-    void b(float f);
+import android.view.ViewPropertyAnimator;
+public final class s31 extends w21 {
+    public float a;
+    public r31 b;
+    public mf0 c;
+    public jo d;
+    public boolean e;
 
-    void c(w41 w41Var);
+    @Override
+    public CharSequence getAccessibilityText() {
+        return this.d.getText();
+    }
 
-    boolean d();
+    public void setProgress(float f) {
+        boolean z;
+        float f2;
+        boolean z2 = this.e;
+        float f3 = 1.0f;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        boolean z3 = false;
+        if (i < 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z2 != z) {
+            if (i < 0) {
+                z3 = true;
+            }
+            this.e = z3;
+            ViewPropertyAnimator animate = this.c.animate();
+            if (this.e) {
+                f2 = 0.78f;
+            } else {
+                f2 = 1.0f;
+            }
+            ViewPropertyAnimator scaleX = animate.scaleX(f2);
+            if (this.e) {
+                f3 = 0.78f;
+            }
+            scaleX.scaleY(f3).setDuration(320L).setInterpolator(a73.h).start();
+        }
+        this.a = f;
+        this.b.invalidate();
+    }
 
-    int e(int i);
-
-    boolean f(int i);
-
-    void g(w41 w41Var);
-
-    int h(int i);
+    public void setTextColor(int i) {
+        this.d.setTextColor(i);
+    }
 }

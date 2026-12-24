@@ -1,46 +1,71 @@
 package defpackage;
 
 import android.view.View;
-public final class mp1 implements View.OnLongClickListener {
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class mp1 implements View.OnClickListener {
     public final byte a;
-    public final zw1 b;
+    public final zv1 b;
+    public final int c;
+    public final ArrayList d;
+    public final String e;
+    public final String f;
+    public final Serializable h;
+    public final TLRPC.InputPeer n;
+    public final int[] r;
+    public final boolean s;
+    public final lp1 w;
+    public final Object x;
 
-    public mp1(zw1 zw1Var, byte b) {
-        this.a = b;
-        this.b = zw1Var;
+    public mp1(zv1 zv1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, lp1 lp1Var) {
+        this.a = (byte) 2;
+        this.b = zv1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = lp1Var;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        ug7 ug7Var;
-        ug7 ug7Var2;
+    public final void onClick(View view) {
         byte b = this.a;
-        zw1 zw1Var = this.b;
+        Object obj = this.x;
+        Serializable serializable = this.h;
         switch (b) {
             case 0:
-                return zw1Var.Q9();
+                this.b.t8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
+                return;
             case 1:
-                zw1 zw1Var2 = this.b;
-                byte b2 = zw1Var2.tc;
-                if (b2 == 1 && (ug7Var2 = zw1Var2.K5) != null) {
-                    zw1Var2.l(ug7Var2.f1(), 0, true, 0, true, 0);
-                    return true;
-                } else if (zw1Var2.A5 == null || b2 != 2 || (ug7Var = zw1Var2.I5) == null) {
-                    return false;
-                } else {
-                    zw1Var2.l(ug7Var.f1(), 0, true, 0, true, 0);
-                    return true;
-                }
+                this.b.u8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
+                return;
             default:
-                ug7 ug7Var3 = zw1Var.y5;
-                if (ug7Var3 == null) {
-                    return false;
-                }
-                if (!cm.g(ug7Var3.T0)) {
-                    return true;
-                }
-                new d51(p31.a(zw1Var.getParentActivity()), zw1Var.Ka).k(false).j();
-                return true;
+                boolean z = this.s;
+                lp1 lp1Var = this.w;
+                this.b.v8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, lp1Var);
+                return;
         }
+    }
+
+    public mp1(zv1 zv1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, lp1 lp1Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = lp1Var;
     }
 }

@@ -1,8 +1,16 @@
 package defpackage;
-public final class p06 {
-    public final o06 a;
+public abstract class p06 extends ii0 {
+    static {
+        pl6.a(p06.class);
+    }
 
-    public p06(o06 o06Var) {
-        this.a = o06Var;
+    public static byte[] e(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
+        }
+        return bArr;
     }
 }

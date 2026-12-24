@@ -1,64 +1,37 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class jje extends kpd {
-    public final n1e Z() {
-        n1e kpdVar;
-        Parcel Q = Q(R(), 4);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            kpdVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
-            if (queryLocalInterface instanceof n1e) {
-                kpdVar = (n1e) queryLocalInterface;
-            } else {
-                kpdVar = new kpd(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
-            }
-        }
-        Q.recycle();
-        return kpdVar;
-    }
+import java.io.PrintStream;
+public abstract class jje {
+    public static final clf a;
 
-    public final kmf a0(l58 l58Var) {
-        kmf kpdVar;
-        Parcel R = R();
-        u6e.c(R, l58Var);
-        R.writeInt(0);
-        Parcel Q = Q(R, 3);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            kpdVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
-            if (queryLocalInterface instanceof kmf) {
-                kpdVar = (kmf) queryLocalInterface;
-            } else {
-                kpdVar = new kpd(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
+    static {
+        clf djeVar;
+        Integer num = null;
+        try {
+            try {
+                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+            } catch (Exception e) {
+                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
+                e.printStackTrace(System.err);
             }
-        }
-        Q.recycle();
-        return kpdVar;
-    }
-
-    public final q7f b0() {
-        q7f kpdVar;
-        Parcel Q = Q(R(), 5);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        int i = c2f.b;
-        if (readStrongBinder == null) {
-            kpdVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
-            if (queryLocalInterface instanceof q7f) {
-                kpdVar = (q7f) queryLocalInterface;
+            if (num != null && num.intValue() >= 19) {
+                djeVar = new dje((byte) 1);
+            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
+                djeVar = new zje();
             } else {
-                kpdVar = new kpd(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
+                djeVar = new dje((byte) 0);
             }
+        } catch (Throwable th) {
+            PrintStream printStream = System.err;
+            String name = dje.class.getName();
+            StringBuilder sb = new StringBuilder(name.length() + 133);
+            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
+            sb.append(name);
+            sb.append("will be used. The error is: ");
+            printStream.println(sb.toString());
+            th.printStackTrace(System.err);
+            djeVar = new dje((byte) 0);
         }
-        Q.recycle();
-        return kpdVar;
+        a = djeVar;
     }
 }

@@ -1,22 +1,11 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_iv;
-public final class f2a {
-    public final TL_iv.PageBlock a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-
-    public f2a(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        this.a = pageBlock;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = z2;
-    }
-
-    public f2a(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, false, false);
+public final class f2a extends ws4 {
+    @Override
+    public final void g(is4 is4Var) {
+        hs4 a = is4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = 8192;
+        super.g(new is4(a));
     }
 }

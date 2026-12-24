@@ -1,12 +1,34 @@
 package defpackage;
-public final class zkd {
-    public final k83 a;
-    public final long b;
-    public final long c;
 
-    public zkd(k83 k83Var, long j, long j2) {
-        this.a = k83Var;
-        this.b = j;
-        this.c = j2;
+import java.util.Arrays;
+public final class zkd {
+    public final hp a;
+    public final vb4 b;
+
+    public zkd(hp hpVar, vb4 vb4Var) {
+        this.a = hpVar;
+        this.b = vb4Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof zkd) {
+            zkd zkdVar = (zkd) obj;
+            if (o9f.a(this.a, zkdVar.a) && o9f.a(this.b, zkdVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        xq4 xq4Var = new xq4(this);
+        xq4Var.l(this.a, "key");
+        xq4Var.l(this.b, "feature");
+        return xq4Var.toString();
     }
 }

@@ -1,50 +1,79 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class xxd extends hxd {
-    public static final xxd w = new xxd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import java.util.ListIterator;
+public final class xxd extends xmc implements ListIterator {
+    public final int b;
+    public int c;
+    public final jyd d;
 
-    public xxd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+    public xxd(jyd jydVar, int i) {
+        super((byte) 9);
+        int size = jydVar.size();
+        ojf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = jydVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final Object get(int i) {
-        jwf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final Object[] r() {
-        return this.r;
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int s() {
-        return 0;
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int size() {
-        return this.s;
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ad5.n();
+        return null;
     }
 
     @Override
-    public final int t() {
-        return this.s;
+    public final int nextIndex() {
+        return this.c;
     }
 
     @Override
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ad5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

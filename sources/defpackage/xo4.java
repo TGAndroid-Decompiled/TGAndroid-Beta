@@ -1,73 +1,39 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class xo4 extends na {
-    public CharSequence c;
-    public ko7 d;
-    public TLRPC.TL_dialogFilterSuggested e;
+import android.view.View;
+public final class xo4 {
+    public final iq4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        if (obj == this) {
-            return true;
+    public xo4(iq4 iq4Var) {
+        this.a = iq4Var;
+    }
+
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            iq4 iq4Var = this.a;
+            if (!z && !this.c && !this.d && this.e) {
+                View view = iq4Var.a;
+                vp4 vp4Var = iq4Var.l;
+                view.removeOnLayoutChangeListener(vp4Var);
+                iq4Var.a.addOnLayoutChangeListener(vp4Var);
+                iq4Var.c();
+                this.g = System.currentTimeMillis();
+                return;
+            }
+            gq4 gq4Var = iq4Var.b;
+            if (!gq4Var.e()) {
+                return;
+            }
+            gq4Var.G = true;
+            gq4Var.x.start();
+            gq4Var.D.setEmpty();
         }
-        if (!(obj instanceof xo4)) {
-            return false;
-        }
-        xo4 xo4Var = (xo4) obj;
-        int i = xo4Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, xo4Var.c)) {
-            return false;
-        }
-        int i3 = this.a;
-        if (i3 == 2) {
-            ko7 ko7Var = this.d;
-            if (ko7Var == null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            ko7 ko7Var2 = xo4Var.d;
-            if (ko7Var2 == null) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            if (z3 != z4) {
-                return false;
-            }
-            if (ko7Var != null && ko7Var.a != ko7Var2.a) {
-                return false;
-            }
-        }
-        if (i3 == 5) {
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
-            if (tL_dialogFilterSuggested == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = xo4Var.e;
-            if (tL_dialogFilterSuggested2 == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z != z2) {
-                return false;
-            }
-            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
-                return false;
-            }
-        }
-        return true;
     }
 }

@@ -1,77 +1,48 @@
 package defpackage;
-
-import java.util.Iterator;
-import java.util.Map;
-public final class i2e implements Iterator {
+public final class i2e implements q3e {
     public final byte a;
-    public Iterator b;
 
-    public i2e(Iterator it, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                return;
-            default:
-                it.getClass();
-                this.b = it;
-                return;
-        }
+    public i2e(int i) {
+        this.a = i;
     }
 
     @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            case 2:
-                return this.b.hasNext();
-            case 3:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
-        }
+    public final Class annotationType() {
+        return q3e.class;
     }
 
     @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 1:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 2:
-                return (String) this.b.next();
-            case 3:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof q3e) {
+                q3e q3eVar = (q3e) obj;
+                if (this.a == q3eVar.zza() && k3e.a.equals(q3eVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (k3e.a.hashCode() ^ 2041407134);
     }
 
-    public i2e(e7g e7gVar) {
-        this.a = (byte) 4;
-        this.b = e7gVar.a.iterator();
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + k3e.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final k3e zzb() {
+        return k3e.a;
     }
 }

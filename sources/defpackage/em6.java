@@ -1,16 +1,31 @@
 package defpackage;
-public final class em6 {
-    public final wv8 a;
-    public final uac b;
-    public final sb7 c;
-    public final long d;
-    public final float e;
 
-    public em6(wv8 wv8Var, uac uacVar, sb7 sb7Var, long j, float f, boolean z, long j2) {
-        this.a = wv8Var;
-        this.b = uacVar;
-        this.c = sb7Var;
-        this.d = j;
-        this.e = f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class em6 implements RequestDelegate {
+    public final byte a;
+    public final nm6 b;
+    public final String c;
+
+    public em6(nm6 nm6Var, String str, byte b) {
+        this.a = b;
+        this.b = nm6Var;
+        this.c = str;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        String str = this.c;
+        nm6 nm6Var = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new gm6(nm6Var, tL_error, str, tLObject));
+                return;
+            default:
+                bm.g3(new gm6(nm6Var, tL_error, tLObject, str));
+                return;
+        }
     }
 }

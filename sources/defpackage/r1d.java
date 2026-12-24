@@ -1,45 +1,41 @@
 package defpackage;
 
-import android.os.Build;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class r1d implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-    public final WeakHashMap a = new WeakHashMap();
+public final class r1d extends View {
+    public final byte a;
+    public final t1d b;
+
+    public r1d(t1d t1dVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = t1dVar;
+    }
 
     @Override
-    public final void onGlobalLayout() {
-        boolean z;
-        int i;
-        if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
-                View view = (View) entry.getKey();
-                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
-                if (view.isShown() && view.getWindowVisibility() == 0) {
-                    z = true;
-                } else {
-                    z = false;
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        int i = -1;
+        t1d t1dVar = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = bm.P;
+                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                if (!t1dVar.j0) {
+                    i = t1dVar.k0;
                 }
-                if (booleanValue != z) {
-                    if (z) {
-                        i = 16;
-                    } else {
-                        i = 32;
-                    }
-                    c2d.h(i, view);
-                    entry.setValue(Boolean.valueOf(z));
+                t1dVar.j(canvas, rectF, i, 1.0f);
+                return;
+            default:
+                RectF rectF2 = bm.P;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                if (!t1dVar.j0) {
+                    i = t1dVar.k0;
                 }
-            }
+                t1dVar.e(canvas, rectF2, i, 1.0f);
+                return;
         }
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
     }
 }

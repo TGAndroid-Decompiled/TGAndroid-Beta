@@ -1,65 +1,77 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class o47 implements Parcelable {
-    public static final Parcelable.Creator<o47> CREATOR = new g51((byte) 26);
-    public final String a;
-    public final CharSequence b;
-    public final CharSequence c;
-    public final CharSequence d;
-    public final Bitmap e;
-    public byte[] f;
-    public final Uri h;
-    public final Bundle n;
-    public final Uri r;
-    public MediaDescription s;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Handler;
+import android.os.RemoteCallbackList;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.d;
+import java.util.ArrayList;
+public class o47 {
+    public final MediaSession a;
+    public final d b;
+    public final MediaSessionCompat$Token c;
+    public final Object d = new Object();
+    public final RemoteCallbackList e = new RemoteCallbackList();
+    public PlaybackStateCompat f;
+    public ArrayList g;
+    public MediaMetadataCompat h;
+    public byte i;
+    public int j;
+    public n47 k;
+    public b67 l;
 
-    public o47(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
-        this.a = str;
-        this.b = charSequence;
-        this.c = charSequence2;
-        this.d = charSequence3;
-        this.e = bitmap;
-        this.h = uri;
-        this.n = bundle;
-        this.r = uri2;
+    public o47(Context context, String str) {
+        MediaSession a = a(context, str);
+        this.a = a;
+        d dVar = new d(this);
+        this.b = dVar;
+        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
+        a.setFlags(3);
     }
 
-    public final MediaDescription a() {
-        MediaDescription mediaDescription = this.s;
-        if (mediaDescription != null) {
-            return mediaDescription;
+    public MediaSession a(Context context, String str) {
+        return new MediaSession(context, str);
+    }
+
+    public final n47 b() {
+        n47 n47Var;
+        synchronized (this.d) {
+            n47Var = this.k;
         }
-        MediaDescription.Builder builder = new MediaDescription.Builder();
-        builder.setMediaId(this.a);
-        builder.setTitle(this.b);
-        builder.setSubtitle(this.c);
-        builder.setDescription(this.d);
-        builder.setIconBitmap(this.e);
-        builder.setIconUri(this.h);
-        builder.setExtras(this.n);
-        builder.setMediaUri(this.r);
-        MediaDescription build = builder.build();
-        this.s = build;
-        return build;
+        return n47Var;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public b67 c() {
+        b67 b67Var;
+        synchronized (this.d) {
+            b67Var = this.l;
+        }
+        return b67Var;
     }
 
-    public final String toString() {
-        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
+    public final void d(n47 n47Var, Handler handler) {
+        m47 m47Var;
+        synchronized (this.d) {
+            this.k = n47Var;
+            MediaSession mediaSession = this.a;
+            if (n47Var == null) {
+                m47Var = null;
+            } else {
+                m47Var = (m47) n47Var.e;
+            }
+            mediaSession.setCallback(m47Var, handler);
+            if (n47Var != null) {
+                n47Var.c0(this, handler);
+            }
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        a().writeToParcel(parcel, i);
+    public void e(b67 b67Var) {
+        synchronized (this.d) {
+            this.l = b67Var;
+        }
     }
 }

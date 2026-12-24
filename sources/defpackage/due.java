@@ -1,17 +1,20 @@
 package defpackage;
-public final class due implements j58 {
-    public static final due a = new Object();
+public interface due {
+    void a(Object obj, byte[] bArr, int i, int i2, nt6 nt6Var);
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
-    }
+    void b(Object obj, yfe yfeVar);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    boolean c(gle gleVar, gle gleVar2);
+
+    int d(gle gleVar);
+
+    boolean e(Object obj);
+
+    int f(gle gleVar);
+
+    gle zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

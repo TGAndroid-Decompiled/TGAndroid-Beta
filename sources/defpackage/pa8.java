@@ -1,409 +1,231 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
-public final class pa8 extends FrameLayout implements r18 {
-    public static final List x = Arrays.asList(new ma8(0, 1, 20, 0), new ma8(0, 2, 20, 40), new ma8(1, 0, 0, 20), new ma8(1, 2, 60, 40), new ma8(2, 0, 40, 20), new ma8(2, 1, 40, 60));
-    public int a;
-    public final ei9 b;
-    public final ImageView c;
-    public final ImageView d;
-    public final View e;
-    public final oa8 f;
-    public na8 h;
-    public int n;
-    public int r;
-    public int s;
-    public String w;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_saveSecureValue;
+import org.telegram.tlgen.TLMethod_account_sendVerifyEmailCode;
+import org.telegram.ui.ActionBar.e;
+public final class pa8 implements RequestDelegate {
+    public final xq4 a;
+    public final String b;
+    public final TLMethod_account_saveSecureValue c;
+    public final TLRPC.TL_secureRequiredType d;
+    public final TLRPC.TL_secureRequiredType e;
+    public final ArrayList f;
+    public final i9a g;
+    public final i9a h;
+    public final i9a i;
+    public final ArrayList j;
+    public final String k;
+    public final String l;
+    public final Runnable m;
+    public final qa8 n;
+    public final TLRPC.TL_inputSecureValue o;
+    public final qa8 p;
 
-    public pa8(Context context) {
-        super(context);
-        this.a = 0;
-        setWillNotDraw(false);
-        View view = new View(context);
-        this.e = view;
-        view.setOnClickListener(new View.OnClickListener(this) {
-            public final pa8 b;
+    public pa8(qa8 qa8Var, xq4 xq4Var, String str, TLMethod_account_saveSecureValue tLMethod_account_saveSecureValue, TLRPC.TL_secureRequiredType tL_secureRequiredType, TLRPC.TL_secureRequiredType tL_secureRequiredType2, ArrayList arrayList, i9a i9aVar, i9a i9aVar2, i9a i9aVar3, ArrayList arrayList2, String str2, String str3, Runnable runnable, qa8 qa8Var2, TLRPC.TL_inputSecureValue tL_inputSecureValue) {
+        this.p = qa8Var;
+        this.a = xq4Var;
+        this.b = str;
+        this.c = tLMethod_account_saveSecureValue;
+        this.d = tL_secureRequiredType;
+        this.e = tL_secureRequiredType2;
+        this.f = arrayList;
+        this.g = i9aVar;
+        this.h = i9aVar2;
+        this.i = i9aVar3;
+        this.j = arrayList2;
+        this.k = str2;
+        this.l = str3;
+        this.m = runnable;
+        this.n = qa8Var2;
+        this.o = tL_inputSecureValue;
+    }
 
-            {
-                this.b = this;
-            }
-
+    public final void a(final TLRPC.TL_error tL_error, final TLRPC.TL_secureValue tL_secureValue, final TLRPC.TL_secureValue tL_secureValue2) {
+        qa8 qa8Var = this.p;
+        final boolean z = qa8Var.b;
+        final int i = qa8Var.c;
+        final xq4 xq4Var = this.a;
+        final String str = this.b;
+        final TLMethod_account_saveSecureValue tLMethod_account_saveSecureValue = this.c;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType = this.d;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType2 = this.e;
+        final ArrayList arrayList = this.f;
+        final i9a i9aVar = this.g;
+        final i9a i9aVar2 = this.h;
+        final i9a i9aVar3 = this.i;
+        final ArrayList arrayList2 = this.j;
+        final String str2 = this.k;
+        final String str3 = this.l;
+        final Runnable runnable = this.m;
+        bm.g3(new Runnable() {
             @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                pa8 pa8Var = this.b;
-                switch (b) {
-                    case 0:
-                        pa8Var.h.a();
-                        return;
-                    case 1:
-                        pa8Var.d((pa8Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        pa8Var.h.b();
-                        return;
-                    case 3:
-                        pa8Var.h.t();
-                        return;
-                    default:
-                        pa8Var.h.D();
-                        return;
-                }
-            }
-        });
-        addView(view, zdf.d(24, 24.0f, 48, 0.0f, 0.0f, 16.0f, 0.0f));
-        ?? imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.f(2131624153, 24, 24, null);
-        bi9 animatedDrawable = imageView.getAnimatedDrawable();
-        animatedDrawable.h = true;
-        animatedDrawable.L(20);
-        animatedDrawable.I(20);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final pa8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                pa8 pa8Var = this.b;
-                switch (b) {
-                    case 0:
-                        pa8Var.h.a();
-                        return;
-                    case 1:
-                        pa8Var.d((pa8Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        pa8Var.h.b();
-                        return;
-                    case 3:
-                        pa8Var.h.t();
-                        return;
-                    default:
-                        pa8Var.h.D();
-                        return;
-                }
-            }
-        });
-        imageView.setPadding(cm.M(2.0f), cm.M(2.0f), cm.M(2.0f), cm.M(2.0f));
-        addView((View) imageView, zdf.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(2131232413);
-        imageView2.setPadding(cm.M(1.0f), cm.M(1.0f), cm.M(1.0f), cm.M(1.0f));
-        imageView2.setOnClickListener(new View.OnClickListener(this) {
-            public final pa8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                pa8 pa8Var = this.b;
-                switch (b) {
-                    case 0:
-                        pa8Var.h.a();
-                        return;
-                    case 1:
-                        pa8Var.d((pa8Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        pa8Var.h.b();
-                        return;
-                    case 3:
-                        pa8Var.h.t();
-                        return;
-                    default:
-                        pa8Var.h.D();
-                        return;
-                }
-            }
-        });
-        addView(imageView2, zdf.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setImageResource(2131232056);
-        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView3.setBackground(j6c.c0(1090519039, 1, -1));
-        imageView3.setOnClickListener(new View.OnClickListener(this) {
-            public final pa8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                pa8 pa8Var = this.b;
-                switch (b) {
-                    case 0:
-                        pa8Var.h.a();
-                        return;
-                    case 1:
-                        pa8Var.d((pa8Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        pa8Var.h.b();
-                        return;
-                    case 3:
-                        pa8Var.h.t();
-                        return;
-                    default:
-                        pa8Var.h.D();
-                        return;
-                }
-            }
-        });
-        imageView3.setPadding(cm.M(2.0f), cm.M(2.0f), cm.M(2.0f), cm.M(2.0f));
-        addView(imageView3, zdf.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
-        oa8 oa8Var = new oa8(context);
-        this.f = oa8Var;
-        oa8Var.setCurrent(true);
-        oa8Var.setOnClickListener(new View.OnClickListener(this) {
-            public final pa8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                pa8 pa8Var = this.b;
-                switch (b) {
-                    case 0:
-                        pa8Var.h.a();
-                        return;
-                    case 1:
-                        pa8Var.d((pa8Var.a + 1) % 3, true);
-                        return;
-                    case 2:
-                        pa8Var.h.b();
-                        return;
-                    case 3:
-                        pa8Var.h.t();
-                        return;
-                    default:
-                        pa8Var.h.D();
-                        return;
-                }
-            }
-        });
-        addView(oa8Var, zdf.p(-2, -2, 0.0f, 21));
-    }
-
-    public final void a(int i) {
-        if (i == 0) {
-            i = 2131232056;
-        }
-        if (this.s != i) {
-            this.s = i;
-            cm.O3(this.d, i);
-        }
-    }
-
-    public final void b(RectF rectF) {
-        oa8 oa8Var = this.f;
-        rectF.set(cm.M(8.0f) + oa8Var.getLeft(), oa8Var.getTop(), cm.M(8.0f) + oa8Var.getRight(), oa8Var.getBottom());
-    }
-
-    public final void c(View view) {
-        if (view.getVisibility() != 8) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
-            int i = this.r + layoutParams.leftMargin;
-            this.r = i;
-            view.layout(i, (getMeasuredHeight() - layoutParams.height) / 2, this.r + layoutParams.width, (getMeasuredHeight() + layoutParams.height) / 2);
-            this.r = layoutParams.width + layoutParams.rightMargin + this.r;
-        }
-    }
-
-    public final void d(int i, boolean z) {
-        int i2 = this.a;
-        this.a = i;
-        List list = x;
-        ei9 ei9Var = this.b;
-        if (i2 == i) {
-            bi9 animatedDrawable = ei9Var.getAnimatedDrawable();
-            ma8 ma8Var = (ma8) list.get(0);
-            Iterator it = list.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                }
-                ma8 ma8Var2 = (ma8) it.next();
-                if (this.a == ma8Var2.b) {
-                    ma8Var = ma8Var2;
-                    break;
-                }
-            }
-            animatedDrawable.I(ma8Var.d);
-            animatedDrawable.L(ma8Var.d);
-            if (z) {
-                this.h.c(i);
-                return;
-            }
-            return;
-        }
-        ma8 ma8Var3 = (ma8) list.get(0);
-        Iterator it2 = list.iterator();
-        while (true) {
-            if (!it2.hasNext()) {
-                break;
-            }
-            ma8 ma8Var4 = (ma8) it2.next();
-            if (i2 == ma8Var4.a && this.a == ma8Var4.b) {
-                ma8Var3 = ma8Var4;
-                break;
-            }
-        }
-        bi9 animatedDrawable2 = ei9Var.getAnimatedDrawable();
-        animatedDrawable2.I(ma8Var3.c);
-        animatedDrawable2.L(ma8Var3.d);
-        animatedDrawable2.start();
-        if (z) {
-            this.h.c(i);
-        }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        String str;
-        if (i == v18.H5 && (str = this.w) != null) {
-            setTypeface(str);
-            this.w = null;
-        }
-    }
-
-    public final void e(int i, boolean z) {
-        int i2;
-        if (this.n == i) {
-            return;
-        }
-        this.n = i;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    i2 = 2131232301;
-                } else {
-                    i2 = 2131232304;
-                }
-            } else {
-                i2 = 2131232303;
-            }
-        } else {
-            i2 = 2131232302;
-        }
-        ImageView imageView = this.c;
-        if (z) {
-            cm.O3(imageView, i2);
-        } else {
-            imageView.setImageResource(i2);
-        }
-    }
-
-    public View getColorClickableView() {
-        return this.e;
-    }
-
-    public r12 getEmojiButton() {
-        return null;
-    }
-
-    public oa8 getTypefaceCell() {
-        return this.f;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v18.e().b(this, v18.H5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v18.e().n(this, v18.H5);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.r = getPaddingLeft();
-        c(this.e);
-        c(this.b);
-        c(this.c);
-        c(this.d);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        oa8 oa8Var = this.f;
-        oa8Var.layout(measuredWidth - oa8Var.getMeasuredWidth(), (getMeasuredHeight() - oa8Var.getMeasuredHeight()) / 2, getMeasuredWidth() - getPaddingRight(), (oa8Var.getMeasuredHeight() + getMeasuredHeight()) / 2);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            oa8 oa8Var = this.f;
-            if (childAt == oa8Var) {
-                oa8Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-            } else {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(layoutParams.width, 1073741824), View.MeasureSpec.makeMeasureSpec(layoutParams.height, 1073741824));
-                paddingLeft -= (childAt.getMeasuredWidth() + layoutParams.leftMargin) + layoutParams.rightMargin;
-            }
-        }
-        setMeasuredDimension(size, size2);
-    }
-
-    public void setAlignment(int i) {
-        d(i, false);
-    }
-
-    public void setDelegate(na8 na8Var) {
-        this.h = na8Var;
-    }
-
-    public void setOutlineType(int i) {
-        e(i, false);
-    }
-
-    public void setTypeface(String str) {
-        this.w = str;
-        oa8 oa8Var = this.f;
-        if (oa8Var != null) {
-            for (za8 za8Var : za8.a()) {
-                if (za8Var.a.equals(str)) {
-                    oa8Var.setTypeface(za8Var.b());
-                    String str2 = za8Var.c;
-                    if (str2 == null) {
-                        str2 = on6.N0(za8Var.b);
+            public final void run() {
+                TLRPC.TL_secureRequiredType tL_secureRequiredType3;
+                int i2;
+                jb8 jb8Var = pa8.this.p.d;
+                TLRPC.TL_error tL_error2 = tL_error;
+                String str4 = str;
+                if (tL_error2 != null) {
+                    xq4 xq4Var2 = xq4Var;
+                    if (xq4Var2 != null) {
+                        xq4Var2.j0(tL_error2.text, str4);
                     }
-                    oa8Var.setText(str2);
+                    i2 = ((e) jb8Var).currentAccount;
+                    dk.c0(i2, tL_error2, jb8Var, tLMethod_account_saveSecureValue, str4);
                     return;
                 }
+                boolean z2 = z;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType4 = tL_secureRequiredType;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType5 = tL_secureRequiredType2;
+                if (z2) {
+                    if (tL_secureRequiredType4 != null) {
+                        jb8Var.L1(tL_secureRequiredType4);
+                    } else {
+                        jb8Var.L1(tL_secureRequiredType5);
+                    }
+                } else {
+                    jb8Var.L1(tL_secureRequiredType5);
+                    jb8Var.L1(tL_secureRequiredType4);
+                }
+                TLRPC.TL_secureValue tL_secureValue3 = tL_secureValue;
+                if (tL_secureValue3 != null) {
+                    jb8Var.E.values.add(tL_secureValue3);
+                }
+                TLRPC.TL_secureValue tL_secureValue4 = tL_secureValue2;
+                if (tL_secureValue4 != null) {
+                    jb8Var.E.values.add(tL_secureValue4);
+                }
+                ArrayList arrayList3 = arrayList;
+                if (arrayList3 != null && !arrayList3.isEmpty()) {
+                    int size = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        i9a i9aVar4 = (i9a) arrayList3.get(i3);
+                        if (i9aVar4.d != null) {
+                            int size2 = tL_secureValue3.files.size();
+                            int i4 = 0;
+                            while (i4 < size2) {
+                                TLRPC.SecureFile secureFile = tL_secureValue3.files.get(i4);
+                                if (secureFile instanceof TLRPC.TL_secureFile) {
+                                    TLRPC.TL_secureFile tL_secureFile = (TLRPC.TL_secureFile) secureFile;
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
+                                    if (Utilities.d(i9aVar4.e, tL_secureFile.secret, 0)) {
+                                        qa8.b(i9aVar4, tL_secureFile);
+                                        break;
+                                    }
+                                } else {
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
+                                }
+                                i4++;
+                                tL_secureRequiredType5 = tL_secureRequiredType3;
+                            }
+                        }
+                        tL_secureRequiredType3 = tL_secureRequiredType5;
+                        i3++;
+                        tL_secureRequiredType5 = tL_secureRequiredType3;
+                    }
+                }
+                TLRPC.TL_secureRequiredType tL_secureRequiredType6 = tL_secureRequiredType5;
+                i9a i9aVar5 = i9aVar;
+                if (i9aVar5 != null && i9aVar5.d != null) {
+                    TLRPC.SecureFile secureFile2 = tL_secureValue3.selfie;
+                    if (secureFile2 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile2 = (TLRPC.TL_secureFile) secureFile2;
+                        if (Utilities.d(i9aVar5.e, tL_secureFile2.secret, 0)) {
+                            qa8.b(i9aVar5, tL_secureFile2);
+                        }
+                    }
+                }
+                i9a i9aVar6 = i9aVar2;
+                if (i9aVar6 != null && i9aVar6.d != null) {
+                    TLRPC.SecureFile secureFile3 = tL_secureValue3.front_side;
+                    if (secureFile3 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile3 = (TLRPC.TL_secureFile) secureFile3;
+                        if (Utilities.d(i9aVar6.e, tL_secureFile3.secret, 0)) {
+                            qa8.b(i9aVar6, tL_secureFile3);
+                        }
+                    }
+                }
+                i9a i9aVar7 = i9aVar3;
+                if (i9aVar7 != null && i9aVar7.d != null) {
+                    TLRPC.SecureFile secureFile4 = tL_secureValue3.reverse_side;
+                    if (secureFile4 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile4 = (TLRPC.TL_secureFile) secureFile4;
+                        if (Utilities.d(i9aVar7.e, tL_secureFile4.secret, 0)) {
+                            qa8.b(i9aVar7, tL_secureFile4);
+                        }
+                    }
+                }
+                ArrayList arrayList4 = arrayList2;
+                if (arrayList4 != null && !arrayList4.isEmpty()) {
+                    int size3 = arrayList4.size();
+                    for (int i5 = 0; i5 < size3; i5++) {
+                        i9a i9aVar8 = (i9a) arrayList4.get(i5);
+                        if (i9aVar8.d != null) {
+                            int size4 = tL_secureValue3.translation.size();
+                            int i6 = 0;
+                            while (true) {
+                                if (i6 < size4) {
+                                    TLRPC.SecureFile secureFile5 = tL_secureValue3.translation.get(i6);
+                                    if (secureFile5 instanceof TLRPC.TL_secureFile) {
+                                        TLRPC.TL_secureFile tL_secureFile5 = (TLRPC.TL_secureFile) secureFile5;
+                                        if (Utilities.d(i9aVar8.e, tL_secureFile5.secret, 0)) {
+                                            qa8.b(i9aVar8, tL_secureFile5);
+                                            break;
+                                        }
+                                    }
+                                    i6++;
+                                }
+                            }
+                        }
+                    }
+                }
+                jb8Var.P1(tL_secureRequiredType6, str4, str2, tL_secureRequiredType4, str3, z2, i);
+                runnable.run();
             }
-        }
+        });
     }
 
-    public void setTypefaceListView(bb8 bb8Var) {
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        pa8 pa8Var;
+        int i;
+        int i2;
+        jb8 jb8Var = this.p.d;
+        if (tL_error != null) {
+            boolean equals = tL_error.text.equals("EMAIL_VERIFICATION_NEEDED");
+            String str = this.b;
+            if (equals) {
+                TLMethod_account_sendVerifyEmailCode tLMethod_account_sendVerifyEmailCode = new TLMethod_account_sendVerifyEmailCode();
+                tLMethod_account_sendVerifyEmailCode.purpose = new TLRPC.TL_emailVerifyPurposePassport();
+                tLMethod_account_sendVerifyEmailCode.email = str;
+                i2 = ((e) jb8Var).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_sendVerifyEmailCode, new po0(this, this.b, this.e, this.n, this.a, (byte) 12));
+                return;
+            }
+            pa8Var = this;
+            if (tL_error.text.equals("PHONE_VERIFICATION_NEEDED")) {
+                bm.g3(new w38(pa8Var.a, tL_error, str, (byte) 2));
+                return;
+            }
+        } else {
+            pa8Var = this;
+            TLRPC.TL_inputSecureValue tL_inputSecureValue = pa8Var.o;
+            if (tL_inputSecureValue != null) {
+                TLMethod_account_saveSecureValue tLMethod_account_saveSecureValue = new TLMethod_account_saveSecureValue();
+                tLMethod_account_saveSecureValue.value = tL_inputSecureValue;
+                tLMethod_account_saveSecureValue.secure_secret_id = jb8Var.c1;
+                i = ((e) jb8Var).currentAccount;
+                ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_saveSecureValue, new ze7(pa8Var, (TLRPC.TL_secureValue) tLObject, (byte) 5));
+                return;
+            }
+        }
+        pa8Var.a(tL_error, (TLRPC.TL_secureValue) tLObject, null);
     }
 }

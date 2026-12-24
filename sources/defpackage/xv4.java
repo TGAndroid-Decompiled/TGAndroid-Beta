@@ -1,18 +1,62 @@
 package defpackage;
-public final class xv4 {
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final int e;
-    public final int f;
 
-    public xv4(String str, int i, boolean z, String str2, int i2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = z;
-        this.d = str2;
-        this.e = i2;
-        this.f = i3;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class xv4 extends LinkedHashMap {
+    public static final int b = 0;
+    public final byte a;
+
+    public xv4(int i, float f, boolean z, byte b2) {
+        super(i, f, z);
+        this.a = b2;
+    }
+
+    public final Matcher b(Pattern pattern, String str) {
+        Matcher matcher = (Matcher) get(pattern);
+        if (matcher == null) {
+            Matcher matcher2 = pattern.matcher(str);
+            put(pattern, matcher2);
+            return matcher2;
+        }
+        matcher.reset(str);
+        return matcher;
+    }
+
+    @Override
+    public final boolean removeEldestEntry(Map.Entry entry) {
+        switch (this.a) {
+            case 0:
+                if (size() > 4) {
+                    return true;
+                }
+                return false;
+            case 1:
+                if (size() > 32) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if (size() > 600) {
+                    return true;
+                }
+                return false;
+            case 3:
+                if (size() > 512) {
+                    return true;
+                }
+                return false;
+            case 4:
+                if (size() > 100) {
+                    return true;
+                }
+                return false;
+            default:
+                if (size() > 8192) {
+                    return true;
+                }
+                return false;
+        }
     }
 }

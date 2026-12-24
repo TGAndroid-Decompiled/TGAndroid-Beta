@@ -1,42 +1,88 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
-public final class bi8 implements ji8 {
-    public final p a;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class bi8 implements pj8 {
+    public final byte a;
+    public final HashMap b;
+    public final ArrayList c;
+    public final ei8 d;
 
-    public bi8(p pVar) {
-        this.a = pVar;
+    public bi8(ei8 ei8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = ei8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
     @Override
-    public final void a(TL_account.Password password) {
-        this.a.e0 = password;
+    public final boolean d() {
+        byte b = this.a;
+        return true;
     }
 
     @Override
-    public final void b() {
-        this.a.j0 = null;
+    public final void h() {
+        byte b = this.a;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        p pVar = this.a;
-        ji8 ji8Var = pVar.X;
-        if (ji8Var != null) {
-            ji8Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
+    public final void k(Editable editable) {
+        byte b = this.a;
+        ei8 ei8Var = this.d;
+        switch (b) {
+            case 0:
+                nx3 nx3Var = ei8Var.P;
+                ei8Var.a = editable;
+                nx3Var.setText(editable);
+                return;
+            default:
+                nx3 nx3Var2 = ei8Var.P;
+                ei8Var.a = editable;
+                nx3Var2.setText(editable);
+                return;
         }
-        if (pVar.W0) {
-            pVar.removeSelfFromStack();
-        }
-        if (pVar.X != null) {
-            return true;
-        }
-        return false;
     }
 
     @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+    public final void m() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void q(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        ei8 ei8Var = this.d;
+        switch (b) {
+            case 0:
+                ei8Var.removeSelfFromStack();
+                if (!z) {
+                    ei8Var.a0(hashMap, arrayList, z2, i);
+                    return;
+                }
+                return;
+            default:
+                ei8Var.removeSelfFromStack();
+                if (!z) {
+                    ei8Var.a0(hashMap, arrayList, z2, i);
+                    return;
+                }
+                return;
+        }
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void e() {
     }
 }

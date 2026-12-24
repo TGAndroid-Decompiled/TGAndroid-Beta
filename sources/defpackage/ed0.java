@@ -1,89 +1,131 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-public final class ed0 extends bn9 {
-    public final ArrayList j3;
-    public final int k3;
-    public int l3;
-    public final ks m3;
-    public dd0 n3;
-    public final id0 o3;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.RadialProgress2;
+public final class ed0 extends FrameLayout {
+    public final mf0 a;
+    public final RadialProgress2 b;
+    public boolean c;
+    public ValueAnimator d;
+    public ValueAnimator e;
+    public final int f;
 
-    public ed0(id0 id0Var, Activity activity) {
-        super(activity, null);
-        this.o3 = id0Var;
-        this.j3 = new ArrayList();
-        this.k3 = 200;
-        this.l3 = -1;
-        ug6 ug6Var = new ug6();
-        ug6Var.i1(0);
-        setLayoutManager(ug6Var);
-        for (int i = 0; i < 7; i++) {
-            ?? obj = new Object();
-            int i2 = this.k3;
-            this.k3 = i2 + 1;
-            obj.a = i2;
-            int[] iArr = id0.i0[i];
-            obj.c = iArr[0];
-            obj.d = iArr[1];
-            obj.e = iArr[2];
-            obj.f = iArr[3];
-            this.j3.add(obj);
-        }
-        for (int i3 = 0; i3 < 30; i3++) {
-            ?? obj2 = new Object();
-            int i4 = this.k3;
-            this.k3 = i4 + 1;
-            obj2.a = i4;
-            int[] iArr2 = id0.j0[i3];
-            obj2.c = iArr2[0];
-            obj2.d = iArr2[1];
-            obj2.e = 0;
-            obj2.f = 0;
-            obj2.b = true;
-            this.j3.add(obj2);
-        }
-        setPadding(cm.M(4.0f), 0, cm.M(4.0f), 0);
-        setClipToPadding(false);
-        this.j1 = true;
-        setOnItemClickListener(new t(this, (byte) 6));
-        ks ksVar = new ks(this, (byte) 1);
-        this.m3 = ksVar;
-        setAdapter(ksVar);
-        setOverScrollMode(1);
-    }
-
-    public final void G1(dd0 dd0Var) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.j3;
-            if (i < arrayList.size()) {
-                if (((dd0) arrayList.get(i)).equals(dd0Var)) {
-                    this.l3 = ((dd0) arrayList.get(i)).a;
-                    break;
-                }
-                i++;
-            } else {
-                this.n3 = dd0Var;
-                this.l3 = 1;
-                break;
-            }
-        }
-        this.m3.f();
+    public ed0(Context context, k0c k0cVar) {
+        super(context);
+        this.f = bm.M(64.0f);
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        mf0Var.setAspectFit(true);
+        mf0Var.setRoundRadius(bm.M(12.0f));
+        addView(mf0Var, n6f.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, k0cVar);
+        this.b = radialProgress2;
+        radialProgress2.E = 0.0f;
+        radialProgress2.setIcon(10, false, false);
+        radialProgress2.setColors(1107296256, 1107296256, -1, -1);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i) / this.m3.b();
-        id0 id0Var = this.o3;
-        id0Var.S = size;
-        if (size < cm.M(39.0f)) {
-            id0Var.S = cm.M(39.0f);
-        } else if (id0Var.S > cm.M(150.0f)) {
-            id0Var.S = cm.M(48.0f);
+    public final void dispatchDraw(Canvas canvas) {
+        wt6 wt6Var;
+        super.dispatchDraw(canvas);
+        if (this.c) {
+            Drawable s = this.a.getImageReceiver().s();
+            boolean z = s instanceof fn;
+            RadialProgress2 radialProgress2 = this.b;
+            if (z && ((fn) s).d[4] > 0) {
+                ValueAnimator valueAnimator = this.e;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    if (radialProgress2.c) {
+                        wt6Var = radialProgress2.j;
+                    } else {
+                        wt6Var = radialProgress2.i;
+                    }
+                    if (wt6Var.w < 1.0f) {
+                        radialProgress2.n(true, 1.0f);
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) this.e.getAnimatedValue()).floatValue(), 0.0f);
+                    this.d = ofFloat;
+                    ofFloat.addListener(new h0(this, (byte) 19));
+                    this.d.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                        public final ed0 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                            byte b = r2;
+                            ed0 ed0Var = this.b;
+                            switch (b) {
+                                case 0:
+                                    ed0Var.invalidate();
+                                    return;
+                                default:
+                                    ed0Var.invalidate();
+                                    return;
+                            }
+                        }
+                    });
+                    this.d.setDuration(250L);
+                    this.d.start();
+                } else {
+                    this.c = false;
+                }
+            } else if (this.e == null) {
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.e = ofFloat2;
+                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                    public final ed0 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                        byte b = r2;
+                        ed0 ed0Var = this.b;
+                        switch (b) {
+                            case 0:
+                                ed0Var.invalidate();
+                                return;
+                            default:
+                                ed0Var.invalidate();
+                                return;
+                        }
+                    }
+                });
+                this.e.setStartDelay(250L);
+                this.e.setDuration(250L);
+                this.e.start();
+            }
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                radialProgress2.E = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                radialProgress2.draw(canvas);
+                return;
+            }
+            ValueAnimator valueAnimator3 = this.e;
+            if (valueAnimator3 != null) {
+                radialProgress2.E = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                radialProgress2.draw(canvas);
+            }
         }
-        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int width = getWidth() / 2;
+        int height = getHeight() / 2;
+        int i5 = this.f;
+        this.b.o(width - i5, height - i5, width + i5, height + i5);
     }
 }

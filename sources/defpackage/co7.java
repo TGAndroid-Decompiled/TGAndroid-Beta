@@ -1,43 +1,48 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class co7 extends e91 {
-    public final ep7 e;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+public abstract class co7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    public co7(ep7 ep7Var) {
-        this.e = ep7Var;
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    @Override
-    public final boolean b(Object obj) {
-        Integer num = (Integer) obj;
-        return true;
-    }
-
-    @Override
-    public final void e(int i, Object obj, rvc rvcVar) {
-        Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.b(new yn7(i, (e) rvcVar, (byte) 1));
-    }
-
-    @Override
-    public final void f(int i, Object obj, long j, d91 d91Var) {
-        Integer num = (Integer) obj;
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new zn7(d91Var, (byte) 1));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Integer num = (Integer) obj;
-        sr7.a0(i).a.b(new k43(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 28));
-    }
-
-    @Override
-    public final void h(int i, long j) {
-        SharedPreferences.Editor edit = this.e.d4.edit();
-        edit.putLong("effects_last_" + i, j).apply();
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
+                }
+            } else if (read == 10) {
+                break;
+            } else if (read != 13) {
+                byteArrayOutputStream.write(read);
+            } else {
+                int read2 = inputStream.read();
+                if (read2 == -1) {
+                    byteArrayOutputStream.write(read);
+                    break;
+                } else if (read2 == 10) {
+                    break;
+                } else {
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
+                }
+            }
+        }
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

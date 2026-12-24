@@ -1,87 +1,36 @@
 package defpackage;
-public final class tk1 {
-    public final int a;
-    public final int b;
-    public final float[] c;
-    public final boolean d;
-    public final boolean e;
 
-    public tk1(int i, int i2, float[] fArr) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        nif.e("Input channel count must be positive.", z);
-        if (i2 > 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        nif.e("Output channel count must be positive.", z2);
-        if (fArr.length == i * i2) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        nif.e("Coefficient array length is invalid.", z3);
-        this.a = i;
-        this.b = i2;
-        for (int i3 = 0; i3 < fArr.length; i3++) {
-            if (fArr[i3] < 0.0f) {
-                nn6.k(nk4.p(i3, "Coefficient at index ", " is negative."));
-                throw null;
-            }
-        }
-        this.c = fArr;
-        boolean z6 = true;
-        boolean z7 = true;
-        boolean z8 = true;
-        for (int i4 = 0; i4 < i; i4++) {
-            for (int i5 = 0; i5 < i2; i5++) {
-                float f = this.c[(this.b * i4) + i5];
-                if (i4 == i5) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                if (f != 1.0f && z4) {
-                    z8 = false;
-                }
-                if (f != 0.0f) {
-                    z6 = false;
-                    if (!z4) {
-                        z7 = false;
-                    }
-                }
-            }
-        }
-        this.d = z6;
-        if (this.a == this.b && z7 && z8) {
-            z5 = true;
-        }
-        this.e = z5;
+import android.view.View;
+public final class tk1 extends b61 {
+    public final byte k;
+    public final Object l;
+
+    public tk1(z29 z29Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = z29Var;
     }
 
-    public static tk1 a(int i, int i2) {
-        float[] fArr;
-        if (i == i2) {
-            fArr = new float[i2 * i2];
-            for (int i3 = 0; i3 < i2; i3++) {
-                fArr[(i2 * i3) + i3] = 1.0f;
-            }
-        } else if (i == 1 && i2 == 2) {
-            fArr = new float[]{1.0f, 1.0f};
-        } else if (i == 2 && i2 == 1) {
-            fArr = new float[]{0.5f, 0.5f};
-        } else {
-            throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
+    @Override
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
+            case 0:
+                ((yd2) obj).y2();
+                return;
+            case 1:
+                ((yd2) obj).y2();
+                return;
+            default:
+                ((z29) obj).invalidateSelf();
+                return;
         }
-        return new tk1(i, i2, fArr);
+    }
+
+    public tk1(yd2 yd2Var, yd2 yd2Var2, byte b) {
+        super(yd2Var);
+        this.k = b;
+        this.l = yd2Var2;
     }
 }

@@ -1,49 +1,55 @@
 package defpackage;
+public final class yv2 extends xv2 implements aaa {
+    public final long i;
+    public final long j;
 
-import java.util.function.IntSupplier;
-public final class yv2 extends rv2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
-
-    public final void u() {
-        this.h = 25;
+    public yv2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
     }
 
-    public final zv2 v(fw2 fw2Var) {
-        boolean z;
-        b7a b7aVar;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            b7aVar = intSupplier;
-        } else {
-            int i = this.d;
-            if (i >= this.f && i <= this.g) {
-                z = true;
-            } else {
-                z = false;
+    @Override
+    public final long a(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override
+    public final long b() {
+        return this.j;
+    }
+
+    @Override
+    public final long c() {
+        return this.b;
+    }
+
+    @Override
+    public final u9a f(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                x9a x9aVar = new x9a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new u9a(x9aVar, x9aVar);
             }
-            r(z, Integer.valueOf(i));
-            b7aVar = new b7a(this.d);
         }
-        zv2 zv2Var = new zv2(s(), b7aVar, this.f, this.g, this.h, this.a);
-        q(fw2Var, zv2Var);
-        return zv2Var;
+        return super.f(j);
     }
 
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
+    @Override
+    public final int g() {
+        return this.e;
     }
 
-    public final void x(int i, int i2) {
-        if (i <= i2) {
-            this.f = i;
-            this.g = i2;
-            return;
+    @Override
+    public final long h() {
+        long j = this.i;
+        if (j != -9223372036854775807L) {
+            return j;
         }
-        nn6.k(y40.h(i, i2, "range ", ".."));
+        return this.f;
     }
 }

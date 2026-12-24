@@ -1,35 +1,16 @@
 package defpackage;
-public enum wec extends lfc {
-    public wec() {
-        super("DoctypePublicIdentifier_singleQuoted", 57);
-    }
+public interface wec {
+    void a(long j, int i, int i2, int i3, vec vecVar);
 
-    @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        mcc mccVar = vccVar.m;
-        char d = qm1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                gdc gdcVar = lfc.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        mccVar.f.append(d);
-                        return;
-                    }
-                    vccVar.l(this);
-                    vccVar.j();
-                    vccVar.c = gdcVar;
-                    return;
-                }
-                vccVar.m(this);
-                vccVar.j();
-                vccVar.c = gdcVar;
-                return;
-            }
-            vccVar.c = lfc.z0;
-            return;
-        }
-        vccVar.m(this);
-        mccVar.f.append((char) 65533);
-    }
+    void b(m88 m88Var, int i, int i2);
+
+    int c(p93 p93Var, int i, boolean z);
+
+    void d(long j);
+
+    void e(int i, m88 m88Var);
+
+    int f(p93 p93Var, int i, boolean z);
+
+    void g(is4 is4Var);
 }

@@ -1,11 +1,39 @@
 package defpackage;
-public final class x0c {
-    public final d1c a;
-    public final f1c b;
-    public boolean c = true;
 
-    public x0c(d1c d1cVar, f1c f1cVar) {
-        this.a = d1cVar;
-        this.b = f1cVar;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
+public final class x0c implements Runnable {
+    public final byte a;
+    public final ThemeActivity b;
+
+    public x0c(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 0:
+                themeActivity.b.k1(new y0c(themeActivity, (byte) 0));
+                return;
+            default:
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(p0c.x, p0c.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
+                    }
+                } catch (Exception unused) {
+                }
+                bm.g3(new ijb(themeActivity, str, (byte) 14));
+                return;
+        }
     }
 }

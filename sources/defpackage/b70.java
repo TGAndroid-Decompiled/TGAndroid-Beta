@@ -1,10 +1,14 @@
 package defpackage;
-public final class b70 implements j58 {
+public final class b70 implements m08 {
     public static final b70 a = new Object();
-    public static final fi4 b = fi4.c("logRequest");
+    public static final pe4 b = pe4.c("key");
+    public static final pe4 c = pe4.c("value");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((k58) obj2).a(b, ((s90) ((wi0) obj)).a);
+        r13 r13Var = (r13) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, ((q90) r13Var).a);
+        n08Var.a(c, ((q90) r13Var).b);
     }
 }

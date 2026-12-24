@@ -1,36 +1,30 @@
 package defpackage;
-public final class pua implements Runnable {
-    public final byte a;
-    public final tva b;
 
-    public pua(tva tvaVar, byte b) {
-        this.a = b;
-        this.b = tvaVar;
+import android.content.Context;
+import java.util.UUID;
+public final class pua {
+    public static final os2 b;
+    public final Context a;
+
+    static {
+        ns2 b2 = os2.b(pua.class);
+        b2.a(ih3.b(eo7.class));
+        b2.a(ih3.b(Context.class));
+        b2.f = new kpd((byte) 4);
+        b = b2.b();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        tva tvaVar = this.b;
-        switch (b) {
-            case 0:
-                tvaVar.u2 = true;
-                ky4 ky4Var = tvaVar.s2;
-                ky4Var.r.setText("");
-                cm.H3(ky4Var.r);
-                return;
-            default:
-                us6 us6Var = new us6((byte) 24);
-                if (tvaVar.d) {
-                    ky4 ky4Var2 = tvaVar.s2;
-                    if (ky4Var2 != null) {
-                        cm.w1(ky4Var2.r);
-                    }
-                    cm.g3(us6Var, 300L);
-                    return;
-                }
-                us6Var.run();
-                return;
+    public pua(Context context) {
+        this.a = context;
+    }
+
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
         }
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
     }
 }

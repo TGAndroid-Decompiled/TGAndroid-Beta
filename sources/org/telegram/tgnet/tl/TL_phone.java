@@ -138,7 +138,7 @@ public class TL_phone {
             this.g_a_or_b = inputSerializedData.readByteArray(z);
             this.key_fingerprint = inputSerializedData.readInt64(z);
             this.protocol = PhoneCallProtocol.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.connections = Vector.deserialize(inputSerializedData, new vzb((byte) 2), z);
+            this.connections = Vector.deserialize(inputSerializedData, new bub((byte) 2), z);
             this.start_date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 128)) {
                 this.custom_parameters = TLRPC.TL_dataJSON.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -366,7 +366,7 @@ public class TL_phone {
             this.g_a_or_b = inputSerializedData.readByteArray(z);
             this.key_fingerprint = inputSerializedData.readInt64(z);
             this.protocol = PhoneCallProtocol.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.connections = Vector.deserialize(inputSerializedData, new vzb((byte) 2), z);
+            this.connections = Vector.deserialize(inputSerializedData, new bub((byte) 2), z);
             this.start_date = inputSerializedData.readInt32(z);
         }
 
@@ -409,7 +409,7 @@ public class TL_phone {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.phone_call = PhoneCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -417,299 +417,6 @@ public class TL_phone {
             outputSerializedData.writeInt32(-326966976);
             this.phone_call.serializeToStream(outputSerializedData);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class acceptCall extends TLObject {
-        public static final int constructor = 1003664544;
-        public byte[] g_b;
-        public TLRPC.TL_inputPhoneCall peer;
-        public TL_phoneCallProtocol protocol;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_phone_phoneCall.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1003664544);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeByteArray(this.g_b);
-            this.protocol.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class checkGroupCall extends TLObject {
-        public static final int constructor = -1248003721;
-        public TLRPC.InputGroupCall call;
-        public ArrayList<Integer> sources = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserializeInt(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1248003721);
-            this.call.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.sources);
-        }
-    }
-
-    public static class confirmCall extends TLObject {
-        public static final int constructor = 788404002;
-        public byte[] g_a;
-        public long key_fingerprint;
-        public TLRPC.TL_inputPhoneCall peer;
-        public TL_phoneCallProtocol protocol;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_phone_phoneCall.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(788404002);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeByteArray(this.g_a);
-            outputSerializedData.writeInt64(this.key_fingerprint);
-            this.protocol.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class createConferenceCall extends TLObject {
-        public static final int constructor = 2097431739;
-        public byte[] block;
-        public int flags;
-        public boolean join;
-        public boolean muted;
-        public TLRPC.TL_dataJSON params;
-        public byte[] public_key;
-        public int random_id;
-        public boolean video_stopped;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2097431739);
-            int flag = TLObject.setFlag(this.flags, 1, this.muted);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 4, this.video_stopped);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 8, this.join);
-            this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            outputSerializedData.writeInt32(this.random_id);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeBytes(this.public_key);
-                outputSerializedData.writeByteArray(this.block);
-                this.params.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    public static class createGroupCall extends TLObject {
-        public static final int constructor = 1221445336;
-        public int flags;
-        public TLRPC.InputPeer peer;
-        public int random_id;
-        public int schedule_date;
-        public String title;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1221445336);
-            outputSerializedData.writeInt32(this.flags);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.random_id);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.title);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.schedule_date);
-            }
-        }
-    }
-
-    public static class declineConferenceCallInvite extends TLObject {
-        public static final int constructor = 1011325297;
-        public int msg_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1011325297);
-            outputSerializedData.writeInt32(this.msg_id);
-        }
-    }
-
-    public static class deleteConferenceCallParticipants extends TLObject {
-        public static final int constructor = -1935276763;
-        public byte[] block;
-        public TLRPC.InputGroupCall call;
-        public int flags;
-        public ArrayList<Long> ids = new ArrayList<>();
-        public boolean kick;
-        public boolean only_left;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1935276763);
-            int flag = TLObject.setFlag(this.flags, 1, this.only_left);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.kick);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.call.serializeToStream(outputSerializedData);
-            Vector.serializeLong(outputSerializedData, this.ids);
-            outputSerializedData.writeByteArray(this.block);
-        }
-    }
-
-    public static class discardCall extends TLObject {
-        public static final int constructor = -1295269440;
-        public long connection_id;
-        public int duration;
-        public int flags;
-        public TLRPC.TL_inputPhoneCall peer;
-        public TLRPC.PhoneCallDiscardReason reason;
-        public boolean video;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1295269440);
-            int flag = TLObject.setFlag(this.flags, 1, this.video);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.duration);
-            this.reason.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.connection_id);
-        }
-    }
-
-    public static class discardGroupCall extends TLObject {
-        public static final int constructor = 2054648117;
-        public TLRPC.InputGroupCall call;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2054648117);
-            this.call.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class editGroupCallParticipant extends TLObject {
-        public static final int constructor = -1524155713;
-        public TLRPC.InputGroupCall call;
-        public int flags;
-        public boolean muted;
-        public TLRPC.InputPeer participant;
-        public boolean presentation_paused;
-        public boolean raise_hand;
-        public boolean video_paused;
-        public boolean video_stopped;
-        public int volume;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1524155713);
-            outputSerializedData.writeInt32(this.flags);
-            this.call.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeBool(this.muted);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeInt32(this.volume);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeBool(this.raise_hand);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeBool(this.video_stopped);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                outputSerializedData.writeBool(this.video_paused);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                outputSerializedData.writeBool(this.presentation_paused);
-            }
-        }
-    }
-
-    public static class editGroupCallTitle extends TLObject {
-        public static final int constructor = 480685066;
-        public TLRPC.InputGroupCall call;
-        public String title;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(480685066);
-            this.call.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.title);
-        }
-    }
-
-    public static class exportGroupCallInvite extends TLObject {
-        public static final int constructor = -425040769;
-        public TLRPC.InputGroupCall call;
-        public boolean can_self_unmute;
-        public int flags;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return exportedGroupCallInvite.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-425040769);
-            int flag = TLObject.setFlag(this.flags, 1, this.can_self_unmute);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.call.serializeToStream(outputSerializedData);
         }
     }
 
@@ -739,139 +446,6 @@ public class TL_phone {
         }
     }
 
-    public static class getCallConfig extends TLObject {
-        public static final int constructor = 1430593449;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.TL_dataJSON.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1430593449);
-        }
-    }
-
-    public static class getGroupCall extends TLObject {
-        public static final int constructor = 68699611;
-        public TLRPC.InputGroupCall call;
-        public int limit;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return groupCall.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(68699611);
-            this.call.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class getGroupCallChainBlocks extends TLObject {
-        public static final int constructor = -291534682;
-        public TLRPC.InputGroupCall call;
-        public int limit;
-        public int offset;
-        public int sub_chain_id;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-291534682);
-            this.call.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.sub_chain_id);
-            outputSerializedData.writeInt32(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    public static class getGroupCallJoinAs extends TLObject {
-        public static final int constructor = -277077702;
-        public TLRPC.InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return joinAsPeers.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-277077702);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class getGroupCallStreamChannels extends TLObject {
-        public static final int constructor = 447879488;
-        public TLRPC.InputGroupCall call;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return groupCallStreamChannels.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(447879488);
-            this.call.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class getGroupCallStreamRtmpUrl extends TLObject {
-        public static final int constructor = 1525991226;
-        public int flags;
-        public boolean live_story;
-        public TLRPC.InputPeer peer;
-        public boolean revoke;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return groupCallStreamRtmpUrl.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1525991226);
-            int flag = TLObject.setFlag(this.flags, 1, this.live_story);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.revoke);
-        }
-    }
-
-    public static class getGroupParticipants extends TLObject {
-        public static final int constructor = -984033109;
-        public TLRPC.InputGroupCall call;
-        public int limit;
-        public String offset;
-        public ArrayList<TLRPC.InputPeer> ids = new ArrayList<>();
-        public ArrayList<Integer> sources = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return groupParticipants.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-984033109);
-            this.call.serializeToStream(outputSerializedData);
-            Vector.serialize(outputSerializedData, this.ids);
-            Vector.serializeInt(outputSerializedData, this.sources);
-            outputSerializedData.writeString(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
     public static class groupCall extends TLObject {
         public static final int constructor = -1636664659;
         public TLRPC.GroupCall call;
@@ -893,10 +467,10 @@ public class TL_phone {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.call = TLRPC.GroupCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.participants = Vector.deserialize(inputSerializedData, new vzb((byte) 3), z);
+            this.participants = Vector.deserialize(inputSerializedData, new bub((byte) 3), z);
             this.participants_next_offset = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -979,9 +553,9 @@ public class TL_phone {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.total_stars = inputSerializedData.readInt64(z);
-            this.top_donors = Vector.deserialize(inputSerializedData, new vzb((byte) 4), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.top_donors = Vector.deserialize(inputSerializedData, new bub((byte) 4), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -1010,7 +584,7 @@ public class TL_phone {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.channels = Vector.deserialize(inputSerializedData, new vzb((byte) 5), z);
+            this.channels = Vector.deserialize(inputSerializedData, new bub((byte) 5), z);
         }
 
         @Override
@@ -1071,10 +645,10 @@ public class TL_phone {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.participants = Vector.deserialize(inputSerializedData, new vzb((byte) 3), z);
+            this.participants = Vector.deserialize(inputSerializedData, new bub((byte) 3), z);
             this.next_offset = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
             this.version = inputSerializedData.readInt32(z);
         }
 
@@ -1087,47 +661,6 @@ public class TL_phone {
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
             outputSerializedData.writeInt32(this.version);
-        }
-    }
-
-    public static class inviteConferenceCallParticipant extends TLObject {
-        public static final int constructor = -1124981115;
-        public TLRPC.InputGroupCall call;
-        public int flags;
-        public TLRPC.InputUser user_id;
-        public boolean video;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1124981115);
-            int flag = TLObject.setFlag(this.flags, 1, this.video);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.call.serializeToStream(outputSerializedData);
-            this.user_id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class inviteToGroupCall extends TLObject {
-        public static final int constructor = 2067345760;
-        public TLRPC.InputGroupCall call;
-        public ArrayList<TLRPC.InputUser> users = new ArrayList<>();
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(2067345760);
-            this.call.serializeToStream(outputSerializedData);
-            Vector.serialize(outputSerializedData, this.users);
         }
     }
 
@@ -1149,9 +682,9 @@ public class TL_phone {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.peers = Vector.deserialize(inputSerializedData, new bb7((byte) 26), z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.peers = Vector.deserialize(inputSerializedData, new o67((byte) 22), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override
@@ -1160,96 +693,6 @@ public class TL_phone {
             Vector.serialize(outputSerializedData, this.peers);
             Vector.serialize(outputSerializedData, this.chats);
             Vector.serialize(outputSerializedData, this.users);
-        }
-    }
-
-    public static class joinGroupCall extends TLObject {
-        public static final int constructor = -1883951017;
-        public byte[] block;
-        public TLRPC.InputGroupCall call;
-        public int flags;
-        public String invite_hash;
-        public TLRPC.InputPeer join_as;
-        public boolean muted;
-        public TLRPC.TL_dataJSON params;
-        public byte[] public_key;
-        public boolean video_stopped;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-1883951017);
-            int flag = TLObject.setFlag(this.flags, 1, this.muted);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 4, this.video_stopped);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.call.serializeToStream(outputSerializedData);
-            this.join_as.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.invite_hash);
-            }
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeBytes(this.public_key);
-                outputSerializedData.writeByteArray(this.block);
-            }
-            this.params.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class joinGroupCallPresentation extends TLObject {
-        public static final int constructor = -873829436;
-        public TLRPC.InputGroupCall call;
-        public TLRPC.TL_dataJSON params;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-873829436);
-            this.call.serializeToStream(outputSerializedData);
-            this.params.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class leaveGroupCall extends TLObject {
-        public static final int constructor = 1342404601;
-        public TLRPC.InputGroupCall call;
-        public int source;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1342404601);
-            this.call.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.source);
-        }
-    }
-
-    public static class leaveGroupCallPresentation extends TLObject {
-        public static final int constructor = 475058500;
-        public TLRPC.InputGroupCall call;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(475058500);
-            this.call.serializeToStream(outputSerializedData);
         }
     }
 
@@ -1283,367 +726,6 @@ public class TL_phone {
             outputSerializedData.writeInt64(this.participant_id);
             outputSerializedData.writeByteArray(this.g_a_hash);
             this.protocol.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class receivedCall extends TLObject {
-        public static final int constructor = 399855457;
-        public TLRPC.TL_inputPhoneCall peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(399855457);
-            this.peer.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class requestCall extends TLObject {
-        public static final int constructor = 1124046573;
-        public int flags;
-        public byte[] g_a_hash;
-        public TL_phoneCallProtocol protocol;
-        public int random_id;
-        public TLRPC.InputUser user_id;
-        public boolean video;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_phone_phoneCall.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1124046573);
-            int flag = TLObject.setFlag(this.flags, 1, this.video);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.random_id);
-            outputSerializedData.writeByteArray(this.g_a_hash);
-            this.protocol.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class saveCallDebug extends TLObject {
-        public static final int constructor = 662363518;
-        public TLRPC.TL_dataJSON debug;
-        public TLRPC.TL_inputPhoneCall peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(662363518);
-            this.peer.serializeToStream(outputSerializedData);
-            this.debug.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class saveCallLog extends TLObject {
-        public static final int constructor = 1092913030;
-        public TLRPC.InputFile file;
-        public TLRPC.TL_inputPhoneCall peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1092913030);
-            this.peer.serializeToStream(outputSerializedData);
-            this.file.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class saveDefaultGroupCallJoinAs extends TLObject {
-        public static final int constructor = 1465786252;
-        public TLRPC.InputPeer join_as;
-        public TLRPC.InputPeer peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1465786252);
-            this.peer.serializeToStream(outputSerializedData);
-            this.join_as.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class sendConferenceCallBroadcast extends TLObject {
-        public static final int constructor = -965732096;
-        public byte[] block;
-        public TLRPC.InputGroupCall call;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-965732096);
-            this.call.serializeToStream(outputSerializedData);
-            outputSerializedData.writeByteArray(this.block);
-        }
-    }
-
-    public static class sendSignalingData extends TLObject {
-        public static final int constructor = -8744061;
-        public byte[] data;
-        public TLRPC.TL_inputPhoneCall peer;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-8744061);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeByteArray(this.data);
-        }
-    }
-
-    public static class setCallRating extends TLObject {
-        public static final int constructor = 1508562471;
-        public String comment;
-        public int flags;
-        public TLRPC.TL_inputPhoneCall peer;
-        public int rating;
-        public boolean user_initiative;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1508562471);
-            int flag = TLObject.setFlag(this.flags, 1, this.user_initiative);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.rating);
-            outputSerializedData.writeString(this.comment);
-        }
-    }
-
-    public static class startScheduledGroupCall extends TLObject {
-        public static final int constructor = 1451287362;
-        public TLRPC.InputGroupCall call;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1451287362);
-            this.call.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class toggleGroupCallRecord extends TLObject {
-        public static final int constructor = -248985848;
-        public TLRPC.InputGroupCall call;
-        public int flags;
-        public boolean start;
-        public String title;
-        public boolean video;
-        public boolean video_portrait;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-248985848);
-            int flag = TLObject.setFlag(this.flags, 1, this.start);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 4, this.video);
-            this.flags = flag2;
-            outputSerializedData.writeInt32(flag2);
-            this.call.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.title);
-            }
-            if (TLObject.hasFlag(this.flags, 4)) {
-                outputSerializedData.writeBool(this.video_portrait);
-            }
-        }
-    }
-
-    public static class toggleGroupCallStartSubscription extends TLObject {
-        public static final int constructor = 563885286;
-        public TLRPC.InputGroupCall call;
-        public boolean subscribed;
-
-        @Override
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(563885286);
-            this.call.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.subscribed);
-        }
-    }
-
-    public static class deleteGroupCallMessages extends TLMethod<TLRPC.Updates> {
-        public static final int constructor = -162573065;
-        public TLRPC.InputGroupCall call;
-        public int flags;
-        public ArrayList<Integer> messages = new ArrayList<>();
-        public boolean report_spam;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-162573065);
-            int flag = TLObject.setFlag(this.flags, 1, this.report_spam);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.call.serializeToStream(outputSerializedData);
-            Vector.serializeInt(outputSerializedData, this.messages);
-        }
-
-        @Override
-        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class deleteGroupCallParticipantMessages extends TLMethod<TLRPC.Updates> {
-        public static final int constructor = 499117216;
-        public TLRPC.InputGroupCall call;
-        public int flags;
-        public TLRPC.InputPeer participant;
-        public boolean report_spam;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(499117216);
-            int flag = TLObject.setFlag(this.flags, 1, this.report_spam);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.call.serializeToStream(outputSerializedData);
-            this.participant.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class getGroupCallStars extends TLMethod<groupCallStars> {
-        public static final int constructor = 1868784386;
-        public TLRPC.InputGroupCall call;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1868784386);
-            this.call.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public groupCallStars deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return groupCallStars.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class saveDefaultSendAs extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = 1097313745;
-        public TLRPC.InputGroupCall call;
-        public TLRPC.InputPeer send_as;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(1097313745);
-            this.call.serializeToStream(outputSerializedData);
-            this.send_as.serializeToStream(outputSerializedData);
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class sendGroupCallEncryptedMessage extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -441473683;
-        public TLRPC.InputGroupCall call;
-        public byte[] encrypted_message;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-441473683);
-            this.call.serializeToStream(outputSerializedData);
-            outputSerializedData.writeByteArray(this.encrypted_message);
-        }
-
-        @Override
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    public static class sendGroupCallMessage extends TLMethod<TLRPC.Updates> {
-        public static final int constructor = -1311697904;
-        public long allow_paid_stars;
-        public TLRPC.InputGroupCall call;
-        public int flags;
-        public TLRPC.TL_textWithEntities message;
-        public long random_id;
-        public TLRPC.InputPeer send_as;
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-1311697904);
-            int i = this.flags;
-            if (this.send_as != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 2, z);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            this.call.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.random_id);
-            this.message.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt64(this.allow_paid_stars);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.send_as.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override
-        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
         }
     }
 

@@ -1,22 +1,8 @@
 package defpackage;
-public enum ffc extends lfc {
-    public ffc() {
-        super("BogusDoctype", 65);
-    }
 
-    @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        char d = qm1Var.d();
-        gdc gdcVar = lfc.a;
-        if (d != '>') {
-            if (d != 65535) {
-                return;
-            }
-            vccVar.j();
-            vccVar.c = gdcVar;
-            return;
-        }
-        vccVar.j();
-        vccVar.c = gdcVar;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class ffc extends TL_wallet.walletTransactionPeerAddress {
+    public ffc(String str) {
+        this.address = str;
     }
 }

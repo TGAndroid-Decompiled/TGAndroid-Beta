@@ -1,136 +1,169 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class ph4 {
-    public final xh4 a;
-    public final int b;
-    public final String c;
-    public final ArrayList d = new ArrayList();
-    public final b24 e = new b24(this, (byte) 17);
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+public class ph4 extends jc5 {
+    public final SparseArray Q;
+    public int R;
+    public int S;
+    public int T;
+    public final int U;
+    public final bi9 V;
+    public boolean W;
+    public boolean X;
 
-    public ph4(int i, String str) {
-        this.b = i;
-        this.c = qh4.i(i);
-        this.a = new xh4(new au3((byte) 27), str, this);
+    public ph4(int i, rf5 rf5Var) {
+        super(i, false);
+        this.Q = new SparseArray();
+        this.R = -1;
+        this.W = true;
+        this.X = true;
+        this.V = rf5Var;
+        this.U = 0;
     }
 
-    public final void a() {
-        LinkedHashMap linkedHashMap;
-        HashMap hashMap;
+    public boolean A1() {
+        return true;
+    }
+
+    @Override
+    public final void P() {
+        this.Q.clear();
+        z1();
+    }
+
+    @Override
+    public final void U(RecyclerView recyclerView, int i, int i2) {
+        super.U(recyclerView, i, i2);
+        z1();
+    }
+
+    @Override
+    public final void V(RecyclerView recyclerView) {
+        this.Q.clear();
+        z1();
+        super.V(recyclerView);
+    }
+
+    @Override
+    public final void W(RecyclerView recyclerView, int i, int i2) {
+        super.W(recyclerView, i, i2);
+        z1();
+    }
+
+    @Override
+    public final void X(RecyclerView recyclerView, int i, int i2) {
+        super.X(recyclerView, i, i2);
+        z1();
+    }
+
+    @Override
+    public final void Y() {
+        z1();
+    }
+
+    @Override
+    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
+        super.Z(recyclerView, i, i2, obj);
+        z1();
+    }
+
+    @Override
+    public final void c0(yj2 yj2Var, zi9 zi9Var, int i, int i2) {
+        int i3 = this.S;
+        this.T = View.MeasureSpec.getSize(i);
+        int size = View.MeasureSpec.getSize(i2);
+        this.S = size;
+        if (i3 != size) {
+            z1();
+        }
+        super.c0(yj2Var, zi9Var, i, i2);
+    }
+
+    @Override
+    public final boolean e() {
+        return this.X;
+    }
+
+    @Override
+    public final void v1(int i, View view, boolean z) {
+        if (this.V.J(view).b() == A() - 1) {
+            ((ViewGroup.MarginLayoutParams) ((oi9) view.getLayoutParams())).height = Math.max(this.R, 0);
+        }
+        super.v1(i, view, z);
+    }
+
+    public final void z1() {
+        bi9 bi9Var;
+        gi9 adapter;
         int i;
-        int i2;
-        long j;
-        String str;
-        cm.r(this.e);
-        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
-        int i3 = 0;
-        qh4.a(qh4.j.c(0, 0, elapsedRealtime, true));
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-        HashMap hashMap2 = new HashMap();
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList.get(i4);
-            i4++;
-            uh4 uh4Var = (uh4) obj;
-            TLRPC.InputPeer j2 = qh4.j(this.b, uh4Var.c, 0L, uh4Var.a, uh4Var.b);
-            if (j2 != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(uh4Var.c);
-                if (j2 instanceof TLRPC.TL_inputPeerChannelFromMessage) {
-                    str = "/" + uh4Var.a + ":" + uh4Var.b;
-                } else {
-                    str = "";
-                }
-                sb.append(str);
-                String sb2 = sb.toString();
-                if (!linkedHashMap2.containsKey(sb2)) {
-                    linkedHashMap2.put(sb2, new ArrayList());
-                }
-                ((ArrayList) linkedHashMap2.get(sb2)).add(uh4Var);
-                hashMap2.put(sb2, j2);
-            }
-        }
-        arrayList.clear();
-        Iterator it = linkedHashMap2.keySet().iterator();
-        while (it.hasNext()) {
-            String str2 = (String) it.next();
-            List list = (List) linkedHashMap2.get(str2);
-            ArrayList arrayList2 = new ArrayList();
-            int i5 = i3;
-            while (i5 < list.size()) {
-                int i6 = i5 + 100;
-                arrayList2.add(list.subList(i5, Math.min(list.size(), i6)));
-                i5 = i6;
-            }
-            int size2 = arrayList2.size();
-            int i7 = i3;
-            while (i7 < size2) {
-                Object obj2 = arrayList2.get(i7);
-                i7++;
-                TLRPC.TL_messages_reportReadMetrics tL_messages_reportReadMetrics = new TLRPC.TL_messages_reportReadMetrics();
-                tL_messages_reportReadMetrics.peer = (TLRPC.InputPeer) hashMap2.get(str2);
-                tL_messages_reportReadMetrics.metrics = new ArrayList<>();
-                for (uh4 uh4Var2 : (List) obj2) {
-                    TLRPC.TL_inputMessageReadMetric tL_inputMessageReadMetric = new TLRPC.TL_inputMessageReadMetric();
-                    int i8 = uh4Var2.e;
-                    rh4 rh4Var = uh4Var2.j;
-                    tL_inputMessageReadMetric.msg_id = i8;
-                    Iterator it2 = it;
-                    tL_inputMessageReadMetric.view_id = uh4Var2.d;
-                    tL_inputMessageReadMetric.time_in_view_ms = uh4Var2.f;
-                    tL_inputMessageReadMetric.active_time_in_view_ms = uh4Var2.g;
-                    tL_inputMessageReadMetric.height_to_viewport_ratio_permille = uh4Var2.h;
-                    tL_inputMessageReadMetric.seen_range_ratio_permille = uh4Var2.i;
-                    tL_inputMessageReadMetric.flags = 24;
-                    tL_inputMessageReadMetric.surface = uh4Var2.k;
-                    tL_inputMessageReadMetric.event_time = uh4Var2.l;
-                    if (rh4Var != null) {
-                        String str3 = rh4Var.c;
-                        if (str3 != null) {
-                            i = 4;
-                        } else {
-                            i = 0;
-                        }
-                        Long l = rh4Var.a;
-                        if (l != null) {
-                            i2 = 3;
-                        } else {
-                            i2 = 0;
-                        }
-                        tL_inputMessageReadMetric.flags = 24 | i | i2;
-                        if (l != null) {
-                            j = l.longValue();
-                        } else {
-                            j = 0;
-                        }
-                        linkedHashMap = linkedHashMap2;
-                        hashMap = hashMap2;
-                        tL_inputMessageReadMetric.recommendation_id = j;
-                        tL_inputMessageReadMetric.recommendation_rank = rh4Var.b;
-                        tL_inputMessageReadMetric.recommendation_role = str3;
-                    } else {
-                        linkedHashMap = linkedHashMap2;
-                        hashMap = hashMap2;
+        bi9 bi9Var2;
+        if (this.S > 0 && A1() && (adapter = (bi9Var = this.V).getAdapter()) != null) {
+            int i2 = this.J;
+            boolean z = true;
+            int b = adapter.b() - 1;
+            yp ypVar = this.O;
+            boolean z2 = true;
+            int i3 = 0;
+            int i4 = 0;
+            int i5 = 0;
+            while (true) {
+                i = this.U;
+                if (i3 < b) {
+                    int i6 = ypVar.i(i3);
+                    i4 += i6;
+                    if (i6 == i2 || i4 > i2) {
+                        z2 = z;
+                        i4 = i6;
                     }
-                    tL_messages_reportReadMetrics.metrics.add(tL_inputMessageReadMetric);
-                    linkedHashMap2 = linkedHashMap;
-                    hashMap2 = hashMap;
-                    it = it2;
+                    if (!z2) {
+                        bi9Var2 = bi9Var;
+                    } else {
+                        int d = adapter.d(i3);
+                        SparseArray sparseArray = this.Q;
+                        cj9 cj9Var = (cj9) sparseArray.get(d, null);
+                        if (cj9Var == null) {
+                            cj9Var = adapter.a(bi9Var, d);
+                            View view = cj9Var.a;
+                            sparseArray.put(d, cj9Var);
+                            if (view.getLayoutParams() == null) {
+                                view.setLayoutParams(n());
+                            }
+                        }
+                        View view2 = cj9Var.a;
+                        if (this.W) {
+                            adapter.t(cj9Var, i3);
+                        }
+                        oi9 oi9Var = (oi9) view2.getLayoutParams();
+                        bi9Var2 = bi9Var;
+                        view2.measure(ni9.s(d(), this.T, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) oi9Var).leftMargin + ((ViewGroup.MarginLayoutParams) oi9Var).rightMargin, ((ViewGroup.MarginLayoutParams) oi9Var).width), ni9.s(this.X, this.S, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) oi9Var).topMargin + ((ViewGroup.MarginLayoutParams) oi9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) oi9Var).height));
+                        i5 += view2.getMeasuredHeight();
+                        if (i5 >= (this.S - i) - bi9Var2.getPaddingBottom()) {
+                            break;
+                        }
+                        z2 = false;
+                    }
+                    i3++;
+                    bi9Var = bi9Var2;
+                    z = true;
+                } else {
+                    bi9Var2 = bi9Var;
+                    break;
                 }
-                qh4.k(this.c, this.b, tL_messages_reportReadMetrics, new hi2((byte) 0), elapsedRealtime + 3600);
-                linkedHashMap2 = linkedHashMap2;
-                hashMap2 = hashMap2;
-                i3 = 0;
-                it = it;
             }
+            this.R = Math.max(0, ((this.S - i5) - i) - bi9Var2.getPaddingBottom());
         }
+    }
+
+    public ph4(int i, int i2, bi9 bi9Var) {
+        super(i);
+        this.Q = new SparseArray();
+        this.R = -1;
+        this.W = true;
+        this.X = true;
+        this.V = bi9Var;
+        this.U = i2;
     }
 }

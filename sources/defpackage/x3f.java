@@ -1,28 +1,39 @@
 package defpackage;
+public final class x3f extends gle {
+    private static final x3f zzb;
+    private int zzd;
+    private int zzf;
+    private h2f zzi;
+    private boolean zzj;
+    private boolean zzk;
+    private String zze = "";
+    private ame zzg = lle.e;
+    private eme zzh = rte.e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class x3f extends c4 {
-    public static final Parcelable.Creator<x3f> CREATOR = new roe((byte) 28);
-    public final int a;
-    public final long b;
-    public final ArrayList c;
-
-    public x3f(int i, long j, ArrayList arrayList) {
-        this.a = i;
-        this.b = j;
-        this.c = arrayList;
+    static {
+        x3f x3fVar = new x3f();
+        zzb = x3fVar;
+        gle.k(x3f.class, x3fVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        hkf.p(parcel, 4, this.c);
-        hkf.s(parcel, r);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new ije(zzb);
+                }
+                return new x3f();
+            }
+            return new xte(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", bae.f, "zzg", bae.e, "zzh", l8f.class, "zzi", "zzj", "zzk"});
+        }
+        return (byte) 1;
     }
 }

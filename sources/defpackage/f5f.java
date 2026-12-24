@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class f5f {
-    public static Exception a(h1 h1Var, String str, Exception exc) {
-        if (exc instanceof p53) {
-            return new p53(h1Var, str);
+public final class f5f implements m08 {
+    public static final f5f a = new Object();
+
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        if (exc instanceof y35) {
-            return new y35(h1Var, str);
-        }
-        throw new Exception();
+        throw new ClassCastException();
     }
 }

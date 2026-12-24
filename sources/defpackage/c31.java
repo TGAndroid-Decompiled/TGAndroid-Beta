@@ -1,22 +1,27 @@
 package defpackage;
-public abstract class c31 {
-    public static final yl1 a = new yl1(-1, null, null, 0);
-    public static final int b = vlf.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
-    public static final int c = vlf.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
-    public static final cv3 d = new cv3("BUFFERED", (byte) 3);
-    public static final cv3 e = new cv3("SHOULD_BUFFER", (byte) 3);
-    public static final cv3 f = new cv3("S_RESUMING_BY_RCV", (byte) 3);
-    public static final cv3 g = new cv3("RESUMING_BY_EB", (byte) 3);
-    public static final cv3 h = new cv3("POISONED", (byte) 3);
-    public static final cv3 i = new cv3("DONE_RCV", (byte) 3);
-    public static final cv3 j = new cv3("INTERRUPTED_SEND", (byte) 3);
-    public static final cv3 k = new cv3("INTERRUPTED_RCV", (byte) 3);
-    public static final cv3 l = new cv3("CHANNEL_CLOSED", (byte) 3);
-    public static final cv3 m = new cv3("SUSPEND", (byte) 3);
-    public static final cv3 n = new cv3("SUSPEND_NO_WAITER", (byte) 3);
-    public static final cv3 o = new cv3("FAILED", (byte) 3);
-    public static final cv3 p = new cv3("NO_RECEIVE_RESULT", (byte) 3);
-    public static final cv3 q = new cv3("CLOSE_HANDLER_CLOSED", (byte) 3);
-    public static final cv3 r = new cv3("CLOSE_HANDLER_INVOKED", (byte) 3);
-    public static final cv3 s = new cv3("NO_CLOSE_CAUSE", (byte) 3);
+public final class c31 implements sv3 {
+    public final byte a;
+    public final f31 b;
+    public final dw2 c;
+
+    public c31(dw2 dw2Var, f31 f31Var, byte b) {
+        this.a = b;
+        this.c = dw2Var;
+        this.b = f31Var;
+    }
+
+    @Override
+    public final void a(l1b l1bVar, float f, float f2) {
+        byte b = this.a;
+        f31 f31Var = this.b;
+        dw2 dw2Var = this.c;
+        switch (b) {
+            case 0:
+                ((dx) dw2Var).accept(Float.valueOf(f31Var.getTranslationY()));
+                return;
+            default:
+                ((j62) dw2Var).accept(Float.valueOf(f31Var.getTranslationY()));
+                return;
+        }
+    }
 }

@@ -1,223 +1,293 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.Intro;
-public final class n36 extends ju3 {
-    public static final int H = 0;
-    public final SurfaceTexture a;
-    public EGL10 b;
-    public EGLDisplay c;
-    public EGLConfig d;
-    public EGLContext e;
-    public EGLSurface f;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
+public abstract class n36 extends LinearLayout {
+    public final jm5 a;
+    public final kxb b;
+    public final kxb c;
+    public final wxb d;
+    public final wxb e;
+    public boolean f;
     public boolean h;
-    public final int[] n;
-    public float r;
-    public long s;
-    public final wd5 w;
-    public final rz3 x;
-    public final o36 y;
+    public TLRPC.Chat n;
+    public ValueAnimator r;
+    public float s;
+    public final int w;
 
-    public n36(o36 o36Var, SurfaceTexture surfaceTexture) {
-        super("EGLThread", true);
-        this.y = o36Var;
-        this.n = new int[24];
-        this.w = new wd5((byte) 17);
-        this.x = new rz3(this, (byte) 17);
-        this.a = surfaceTexture;
-    }
-
-    public final void a(int i, int i2, int i3, boolean z) {
-        Drawable drawable = this.y.getParentActivity().getResources().getDrawable(i);
-        if (drawable instanceof BitmapDrawable) {
-            int[] iArr = this.n;
-            if (z) {
-                GLES20.glDeleteTextures(1, iArr, i2);
-                GLES20.glGenTextures(1, iArr, i2);
-            }
-            Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
-            GLES20.glBindTexture(3553, iArr[i2]);
-            GLES20.glTexParameteri(3553, 10241, 9729);
-            GLES20.glTexParameteri(3553, 10240, 9729);
-            GLES20.glTexParameteri(3553, 10242, 33071);
-            GLES20.glTexParameteri(3553, 10243, 33071);
-            if (i3 != 0) {
-                Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                Paint paint = new Paint(5);
-                paint.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                GLUtils.texImage2D(3553, 0, createBitmap, 0);
-                createBitmap.recycle();
-                return;
-            }
-            GLUtils.texImage2D(3553, 0, bitmap, 0);
+    public n36(Context context, TLRPC.Chat chat) {
+        super(context);
+        boolean z;
+        boolean z2;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights2;
+        this.w = -2146483649;
+        this.n = chat;
+        this.f = chat.join_to_send;
+        this.h = chat.join_request;
+        setOrientation(1);
+        jm5 jm5Var = new jm5(context, 20);
+        this.a = jm5Var;
+        jm5Var.setText(wi6.M0(2131752257, null));
+        r1c.h(p0c.X5, null, jm5Var);
+        addView(jm5Var);
+        kxb kxbVar = new kxb(context, 20);
+        this.b = kxbVar;
+        String M0 = wi6.M0(2131752256, null);
+        boolean z3 = this.f;
+        kxbVar.f(M0, z3, z3);
+        if (!chat.creator && ((tL_chatAdminRights2 = chat.admin_rights) == null || !tL_chatAdminRights2.ban_users)) {
+            z = false;
+        } else {
+            z = true;
         }
+        kxbVar.setEnabled(z);
+        kxbVar.setOnClickListener(new View.OnClickListener(this) {
+            public final n36 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                n36 n36Var = this.b;
+                switch (b) {
+                    case 0:
+                        boolean z4 = n36Var.f;
+                        boolean z5 = !z4;
+                        if (n36Var.b(z5, new m36(n36Var, n36Var.h, z4, (byte) 0))) {
+                            n36Var.setJoinRequest(false);
+                            n36Var.setJoinToSend(z5);
+                            return;
+                        }
+                        return;
+                    default:
+                        boolean z6 = n36Var.h;
+                        boolean z7 = !z6;
+                        if (n36Var.a(z7, new l36(n36Var, z6, (byte) 0))) {
+                            n36Var.setJoinRequest(z7);
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        addView(kxbVar);
+        kxb kxbVar2 = new kxb(context, 20);
+        this.c = kxbVar2;
+        kxbVar2.f(wi6.M0(2131752261, null), this.h, false);
+        kxbVar2.setPivotY(0.0f);
+        if (!chat.creator && ((tL_chatAdminRights = chat.admin_rights) == null || !tL_chatAdminRights.ban_users)) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        kxbVar2.setEnabled(z2);
+        kxbVar2.setOnClickListener(new View.OnClickListener(this) {
+            public final n36 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                n36 n36Var = this.b;
+                switch (b) {
+                    case 0:
+                        boolean z4 = n36Var.f;
+                        boolean z5 = !z4;
+                        if (n36Var.b(z5, new m36(n36Var, n36Var.h, z4, (byte) 0))) {
+                            n36Var.setJoinRequest(false);
+                            n36Var.setJoinToSend(z5);
+                            return;
+                        }
+                        return;
+                    default:
+                        boolean z6 = n36Var.h;
+                        boolean z7 = !z6;
+                        if (n36Var.a(z7, new l36(n36Var, z6, (byte) 0))) {
+                            n36Var.setJoinRequest(z7);
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        addView(kxbVar2);
+        wxb wxbVar = new wxb(12, null, context);
+        this.d = wxbVar;
+        wxbVar.setText(wi6.M0(2131752255, null));
+        addView(wxbVar);
+        wxb wxbVar2 = new wxb(12, null, context);
+        this.e = wxbVar2;
+        wxbVar2.setText(wi6.M0(2131752260, null));
+        addView(wxbVar2);
+        boolean z4 = this.f;
+        this.s = z4 ? 1.0f : 0.0f;
+        kxbVar2.setVisibility(z4 ? 0 : 8);
+        d(this.s);
     }
 
-    public final void b(h35 h35Var, int i, boolean z) {
-        int[] iArr = this.n;
+    public abstract boolean a(boolean z, l36 l36Var);
+
+    public boolean b(boolean z, m36 m36Var) {
+        return true;
+    }
+
+    public final void c(boolean z) {
+        int i;
+        int i2 = 8;
         if (z) {
-            GLES20.glDeleteTextures(1, iArr, i);
-            GLES20.glGenTextures(1, iArr, i);
+            i = 0;
+        } else {
+            i = 8;
         }
-        Bitmap bitmap = (Bitmap) h35Var.m(null);
-        GLES20.glBindTexture(3553, iArr[i]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLUtils.texImage2D(3553, 0, bitmap, 0);
-        bitmap.recycle();
+        this.a.setVisibility(i);
+        if (z) {
+            i2 = 0;
+        }
+        this.b.setVisibility(i2);
+        if (!z) {
+            this.f = true;
+            this.c.setVisibility(0);
+            d(1.0f);
+        }
+        requestLayout();
     }
 
-    public final void c() {
-        int[] iArr = this.n;
-        Intro.setPowerfulTextures(iArr[17], iArr[18], iArr[16], iArr[15]);
+    public final void d(float f) {
+        int measuredHeight;
+        this.s = f;
+        kxb kxbVar = this.c;
+        kxbVar.setAlpha(f);
+        float f2 = 1.0f - f;
+        kxbVar.setTranslationY((-bm.M(16.0f)) * f2);
+        kxbVar.setScaleY(1.0f - (0.1f * f2));
+        if (kxbVar.getMeasuredHeight() <= 0) {
+            measuredHeight = bm.M(50.0f);
+        } else {
+            measuredHeight = kxbVar.getMeasuredHeight();
+        }
+        wxb wxbVar = this.d;
+        wxbVar.setAlpha(f2);
+        float f3 = (-measuredHeight) * f2;
+        wxbVar.setTranslationY(((-bm.M(4.0f)) * f) + f3);
+        wxb wxbVar2 = this.e;
+        wxbVar2.setAlpha(f);
+        wxbVar2.setTranslationY((bm.M(4.0f) * f2) + f3);
+        requestLayout();
     }
 
-    public final void d() {
-        int[] iArr = this.n;
-        Intro.setTelegramTextures(iArr[22], iArr[21], iArr[23]);
-    }
-
-    public final void finish() {
-        if (this.f != null) {
-            EGL10 egl10 = this.b;
-            EGLDisplay eGLDisplay = this.c;
-            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
-            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
-            this.b.eglDestroySurface(this.c, this.f);
-            this.f = null;
-        }
-        EGLContext eGLContext = this.e;
-        if (eGLContext != null) {
-            this.b.eglDestroyContext(this.c, eGLContext);
-            this.e = null;
-        }
-        EGLDisplay eGLDisplay2 = this.c;
-        if (eGLDisplay2 != null) {
-            this.b.eglTerminate(eGLDisplay2);
-            this.c = null;
-        }
+    public float getBottomInfoMargin() {
+        wxb wxbVar = this.d;
+        float alpha = wxbVar.getAlpha() * wxbVar.getHeight();
+        wxb wxbVar2 = this.e;
+        return (wxbVar2.getAlpha() * wxbVar2.getHeight()) + alpha;
     }
 
     @Override
-    public final void run() {
-        EGL10 egl10 = (EGL10) EGLContext.getEGL();
-        this.b = egl10;
-        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
-        this.c = eglGetDisplay;
-        boolean z = false;
-        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
-            if (g31.a) {
-                y40.x(this.b, new StringBuilder("eglGetDisplay failed "));
-            }
-            finish();
-        } else if (!this.b.eglInitialize(eglGetDisplay, new int[2])) {
-            if (g31.a) {
-                y40.x(this.b, new StringBuilder("eglInitialize failed "));
-            }
-            finish();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        kxb kxbVar = this.b;
+        if (kxbVar.getVisibility() == 0) {
+            int i6 = i3 - i;
+            jm5 jm5Var = this.a;
+            int measuredHeight = jm5Var.getMeasuredHeight();
+            jm5Var.layout(0, 0, i6, measuredHeight);
+            i5 = kxbVar.getMeasuredHeight() + measuredHeight;
+            kxbVar.layout(0, measuredHeight, i6, i5);
         } else {
-            int[] iArr = new int[1];
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            o36 o36Var = this.y;
-            if (!this.b.eglChooseConfig(this.c, w84.l(o36Var.getParentActivity()).i() ? new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12344} : new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12326, 0, 12338, 1, 12337, 2, 12344}, eGLConfigArr, 1, iArr)) {
-                if (g31.a) {
-                    y40.x(this.b, new StringBuilder("eglChooseConfig failed "));
-                }
-                finish();
-            } else if (iArr[0] > 0) {
-                EGLConfig eGLConfig = eGLConfigArr[0];
-                this.d = eGLConfig;
-                EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 2, 12344});
-                this.e = eglCreateContext;
-                if (eglCreateContext == null) {
-                    if (g31.a) {
-                        y40.x(this.b, new StringBuilder("eglCreateContext failed "));
-                    }
-                    finish();
-                } else {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (surfaceTexture != null) {
-                        EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, this.d, surfaceTexture, null);
-                        this.f = eglCreateWindowSurface;
-                        if (eglCreateWindowSurface != null && eglCreateWindowSurface != EGL10.EGL_NO_SURFACE) {
-                            if (!this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.e)) {
-                                if (g31.a) {
-                                    y40.x(this.b, new StringBuilder("eglMakeCurrent failed "));
-                                }
-                                finish();
-                            } else {
-                                int[] iArr2 = this.n;
-                                GLES20.glGenTextures(23, iArr2, 0);
-                                a(2131231528, 0, 0, false);
-                                a(2131231527, 1, 0, false);
-                                a(2131231529, 2, 0, false);
-                                a(2131231530, 3, 0, false);
-                                a(2131231532, 4, 0, false);
-                                a(2131231531, 5, 0, false);
-                                a(2131231534, 6, 0, false);
-                                a(2131231533, 7, 0, false);
-                                a(2131231535, 8, 0, false);
-                                a(2131231536, 9, 0, false);
-                                a(2131231538, 10, 0, false);
-                                a(2131231537, 11, 0, false);
-                                a(2131231539, 12, 0, false);
-                                a(2131231540, 13, 0, false);
-                                a(2131231541, 14, 0, false);
-                                a(2131231543, 15, 0, false);
-                                a(2131231542, 16, 0, false);
-                                a(2131231544, 17, j6c.v0(null, j6c.X5, false), false);
-                                a(2131231545, 18, 0, false);
-                                a(2131231546, 19, 0, false);
-                                a(2131231547, 20, 0, false);
-                                a(2131231548, 21, 0, false);
-                                b(new wd5((byte) 18), 22, false);
-                                b(this.w, 23, false);
-                                d();
-                                c();
-                                Intro.setPrivateTextures(iArr2[19], iArr2[20]);
-                                Intro.setFreeTextures(iArr2[14], iArr2[13]);
-                                Intro.setFastTextures(iArr2[2], iArr2[3], iArr2[1], iArr2[0]);
-                                Intro.setIcTextures(iArr2[4], iArr2[5], iArr2[6], iArr2[7], iArr2[8], iArr2[9], iArr2[10], iArr2[11], iArr2[12]);
-                                Intro.onSurfaceCreated();
-                                o36Var.N = System.currentTimeMillis() - 1000;
-                                z = true;
-                            }
-                        } else {
-                            if (g31.a) {
-                                y40.x(this.b, new StringBuilder("createWindowSurface failed "));
-                            }
-                            finish();
-                        }
-                    } else {
-                        finish();
-                    }
-                }
-            } else {
-                if (g31.a) {
-                    pj4.d("eglConfig not initialized");
-                }
-                finish();
-            }
+            i5 = 0;
         }
+        int i7 = i3 - i;
+        kxb kxbVar2 = this.c;
+        int measuredHeight2 = kxbVar2.getMeasuredHeight() + i5;
+        kxbVar2.layout(0, i5, i7, measuredHeight2);
+        wxb wxbVar = this.d;
+        wxbVar.layout(0, measuredHeight2, i7, wxbVar.getMeasuredHeight() + measuredHeight2);
+        wxb wxbVar2 = this.e;
+        wxbVar2.layout(0, measuredHeight2, i7, wxbVar2.getMeasuredHeight() + measuredHeight2);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        wxb wxbVar;
+        wxb wxbVar2;
+        float measuredHeight;
+        jm5 jm5Var = this.a;
+        int i3 = this.w;
+        jm5Var.measure(i, i3);
+        kxb kxbVar = this.b;
+        kxbVar.measure(i, i3);
+        kxb kxbVar2 = this.c;
+        kxbVar2.measure(i, i3);
+        this.d.measure(i, i3);
+        this.e.measure(i, i3);
+        if (kxbVar.getVisibility() == 0) {
+            measuredHeight = (kxbVar2.getMeasuredHeight() * this.s) + kxbVar.getMeasuredHeight() + jm5Var.getMeasuredHeight();
+        } else {
+            measuredHeight = kxbVar2.getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (measuredHeight + bm.Y1(this.s, wxbVar.getMeasuredHeight(), wxbVar2.getMeasuredHeight())), 1073741824));
+    }
+
+    public void setChat(TLRPC.Chat chat) {
+        boolean z;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights2;
+        this.n = chat;
+        boolean z2 = true;
+        if (!chat.creator && ((tL_chatAdminRights2 = chat.admin_rights) == null || !tL_chatAdminRights2.ban_users)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        this.b.setEnabled(z);
+        TLRPC.Chat chat2 = this.n;
+        if (!chat2.creator && ((tL_chatAdminRights = chat2.admin_rights) == null || !tL_chatAdminRights.ban_users)) {
+            z2 = false;
+        }
+        this.c.setEnabled(z2);
+    }
+
+    public void setJoinRequest(boolean z) {
         this.h = z;
-        super.run();
+        this.c.setChecked(z);
+    }
+
+    public void setJoinToSend(boolean z) {
+        float f;
+        this.f = z;
+        kxb kxbVar = this.b;
+        kxbVar.setChecked(z);
+        kxbVar.setDivider(this.f);
+        boolean z2 = this.h;
+        kxb kxbVar2 = this.c;
+        kxbVar2.setChecked(z2);
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = this.s;
+        if (this.f) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.r = ofFloat;
+        ofFloat.setDuration(200L);
+        this.r.setInterpolator(a73.f);
+        this.r.addUpdateListener(new kd4(this, (byte) 26));
+        this.r.addListener(new xx4(this, (byte) 16));
+        kxbVar2.setVisibility(0);
+        this.r.start();
     }
 }

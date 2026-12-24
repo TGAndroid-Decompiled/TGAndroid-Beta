@@ -24,19 +24,19 @@ public final class k5 {
         return k5Var2;
     }
 
-    public final ep7 b() {
-        return ep7.s1(this.a);
+    public final pk7 b() {
+        return pk7.u1(this.a);
     }
 
-    public final v18 c() {
-        return v18.f(this.a);
+    public final xw7 c() {
+        return xw7.f(this.a);
     }
 
     public final SharedPreferences d() {
-        return ep7.s1(this.a).c4;
+        return pk7.u1(this.a).Z3;
     }
 
-    public final ztc e() {
-        return ztc.h(this.a);
+    public final znc e() {
+        return znc.h(this.a);
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
-public final class f70 implements j58 {
+public final class f70 implements m08 {
     public static final f70 a = new Object();
-    public static final fi4 b = fi4.c("originAssociatedProductId");
+    public static final pe4 b = pe4.c("profilingTrigger");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((k58) obj2).a(b, ((ob0) ((ke4) obj)).a);
+        ((n08) obj2).a(b, ((t90) ((v13) obj)).a);
     }
 }

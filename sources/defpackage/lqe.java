@@ -1,28 +1,17 @@
 package defpackage;
+public final class lqe implements m08 {
+    public static final lqe a = new Object();
 
-import java.lang.ref.WeakReference;
-public final class lqe extends WeakReference {
-    public final int a;
-
-    public lqe(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == lqe.class) {
-            if (this == obj) {
-                return true;
-            }
-            lqe lqeVar = (lqe) obj;
-            if (this.a == lqeVar.a && get() == lqeVar.get()) {
-                return true;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw new ClassCastException();
     }
 }

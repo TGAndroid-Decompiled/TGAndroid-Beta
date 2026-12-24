@@ -1,33 +1,49 @@
 package defpackage;
-public final class m75 implements Runnable {
-    public final byte a;
-    public final o75 b;
-    public final boolean c;
 
-    public m75(o75 o75Var, boolean z, byte b) {
-        this.a = b;
-        this.b = o75Var;
-        this.c = z;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.Signature;
+import android.util.Log;
+public final class m75 {
+    public static m75 b;
+    public final Context a;
+
+    public m75(Context context) {
+        this.a = context.getApplicationContext();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        o75 o75Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    o75Var.K.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    o75Var.w.setVisibility(8);
-                    return;
-                }
-                return;
+    public static m75 a(Context context) {
+        m75 m75Var;
+        raf.h(context);
+        synchronized (m75.class) {
+            m75Var = b;
+            if (m75Var == null) {
+                iof.a(context);
+                m75Var = new m75(context);
+                b = m75Var;
+            }
         }
+        return m75Var;
+    }
+
+    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m75.b(android.content.pm.PackageInfo, boolean):boolean");
+    }
+
+    public static y5f c(PackageInfo packageInfo, y5f... y5fVarArr) {
+        Signature[] signatureArr = packageInfo.signatures;
+        if (signatureArr != null) {
+            if (signatureArr.length != 1) {
+                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
+                return null;
+            }
+            fbf fbfVar = new fbf(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < y5fVarArr.length; i++) {
+                if (y5fVarArr[i].equals(fbfVar)) {
+                    return y5fVarArr[i];
+                }
+            }
+        }
+        return null;
     }
 }

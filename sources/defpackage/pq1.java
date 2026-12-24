@@ -1,63 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class pq1 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final Object e;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class pq1 extends l14 {
+    public final qq1 M1;
 
-    public pq1(int i, int i2, String str, boolean z) {
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
+    public pq1(qq1 qq1Var, e eVar, Activity activity, k0c k0cVar, ArrayList arrayList) {
+        super(eVar, activity, k0cVar, arrayList);
+        this.M1 = qq1Var;
     }
 
     @Override
-    public final void run() {
-        long j;
-        byte b = this.a;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                zw1 zw1Var = (zw1) obj;
-                ep7 messagesController = zw1Var.getMessagesController();
-                long j2 = zw1Var.o6;
-                if (dg2.T(zw1Var.e)) {
-                    j = zw1Var.o6;
-                } else {
-                    j = 0;
-                }
-                messagesController.b0(j2, j, this.b, this.d, this.c, new jp1(zw1Var, (byte) 24));
-                return;
-            default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                final int i2 = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() {
-                    @Override
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        cm.f3(new f41(tLObject, i, z, i2, str));
-                    }
-                });
-                return;
-        }
-    }
-
-    public pq1(zw1 zw1Var, int i, int i2, boolean z) {
-        this.e = zw1Var;
-        this.b = i;
-        this.d = i2;
-        this.c = z;
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.p.x6(false, true, 0.0f);
     }
 }

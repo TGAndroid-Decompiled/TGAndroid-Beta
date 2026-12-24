@@ -1,13 +1,35 @@
 package defpackage;
+public final class vrf extends xxf {
+    private static final vrf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-import sun.misc.Unsafe;
-public abstract class vrf {
-    public static boolean a(Unsafe unsafe, cae caeVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(caeVar, j, obj, obj2)) {
-            if (unsafe.getObject(caeVar, j) != obj && unsafe.getObject(caeVar, j) != obj) {
-                return false;
+    static {
+        ?? xxfVar = new xxf();
+        zzb = xxfVar;
+        xxf.e(vrf.class, xxfVar);
+    }
+
+    @Override
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new xxf();
             }
+            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
-        return true;
+        return (byte) 1;
     }
 }

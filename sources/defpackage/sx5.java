@@ -1,35 +1,57 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class sx5 {
-    public static final sx5 b;
-    public final float a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.r;
+public final class sx5 extends wx5 {
+    public ImageReceiver a;
+    public float b;
+    public final r c;
 
-    static {
-        ?? obj = new Object();
-        obj.a = 0.5f;
-        b = new sx5(obj);
+    public sx5(r rVar, Context context) {
+        super(context);
+        this.c = rVar;
+        setWillNotDraw(false);
     }
 
-    public sx5(ns4 ns4Var) {
-        this.a = ns4Var.a;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        r rVar = this.c;
+        FrameLayout frameLayout = rVar.y;
+        gz9 gz9Var = rVar.x;
+        rx5 rx5Var = rVar.E;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
+        }
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
+        }
+        canvas.save();
+        canvas.translate(rx5Var.getLeft() + frameLayout.getLeft() + gz9Var.getLeft(), rx5Var.getTop() + frameLayout.getTop() + gz9Var.getTop());
+        if (this.a.N0 != rx5Var.getWidth()) {
+            float width = rx5Var.getWidth() / this.a.N0;
+            canvas.scale(width, width);
+        }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.g(canvas);
+        this.a.setAlpha(alpha);
+        canvas.restore();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
         }
-        if (!(obj instanceof sx5)) {
-            return false;
-        }
-        sx5 sx5Var = (sx5) obj;
-        if (sx5.class.equals(sx5.class) && Float.compare(this.a, sx5Var.a) == 0 && ghf.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{sx5.class, Float.valueOf(this.a), null});
+        this.a = imageReceiver;
+        invalidate();
     }
 }

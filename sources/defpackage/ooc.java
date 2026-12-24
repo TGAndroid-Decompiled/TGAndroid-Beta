@@ -1,25 +1,28 @@
 package defpackage;
-public final class ooc implements k4b {
-    public int a;
-    public boolean b;
-    public final poc c;
+public final class ooc implements cqc {
+    public final byte a;
+    public final toc b;
 
-    public ooc(poc pocVar) {
-        this.c = pocVar;
+    public ooc(toc tocVar, byte b) {
+        this.a = b;
+        this.b = tocVar;
     }
 
     @Override
-    public final void Q(int i, boolean z) {
-        if (this.a != i || this.b != z) {
-            this.a = i;
-            this.b = z;
-            if (i > cm.M(20.0f)) {
-                poc pocVar = this.c;
-                if (!pocVar.b0) {
-                    pocVar.i0.s0 = false;
-                    pocVar.b0 = true;
-                }
-            }
+    public final void a(Object obj) {
+        byte b = this.a;
+        toc tocVar = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).getClass();
+                tocVar.dismiss();
+                return;
+            default:
+                tocVar.e2 = (String) obj;
+                uva uvaVar = tocVar.l2;
+                bm.r(uvaVar);
+                bm.h3(uvaVar, 350L);
+                return;
         }
     }
 }

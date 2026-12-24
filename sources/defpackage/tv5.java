@@ -1,40 +1,15 @@
 package defpackage;
+public final class tv5 extends ev5 {
+    public j08 a;
+    public boolean b;
 
-import org.telegram.tgnet.TLRPC;
-public interface tv5 {
-    boolean a();
+    @Override
+    public final ev5 a(Object obj) {
+        c(1, obj);
+        return this;
+    }
 
-    void b(boolean z, boolean z2);
-
-    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    float getAlpha();
-
-    float getCheckBoxTranslation();
-
-    float getDeltaBottom();
-
-    int getHeight();
-
-    int getMeasuredHeight();
-
-    ug7 getMessageObject();
-
-    float getPivotX();
-
-    float getScaleX();
-
-    float getScaleY();
-
-    float getSlidingOffsetX();
-
-    float getX();
-
-    float getY();
-
-    boolean h();
-
-    boolean k();
-
-    boolean m();
+    public final void c(int r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tv5.c(int, java.lang.Object):void");
+    }
 }

@@ -1,33 +1,22 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class bc6 implements ki8 {
-    public final byte a;
-    public final nla b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bc6 implements Parcelable {
+    public static final Parcelable.Creator<bc6> CREATOR = new m41((byte) 24);
+    public int a;
+    public int b;
+    public boolean c;
 
-    public bc6(nla nlaVar, byte b) {
-        this.a = b;
-        this.b = nlaVar;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final void c(int i) {
-        byte b = this.a;
-        nla nlaVar = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.G1;
-                if (i == 1) {
-                    nlaVar.run();
-                    return;
-                }
-                return;
-            default:
-                if (i == 1) {
-                    nlaVar.run();
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
     }
 }

@@ -1,36 +1,17 @@
 package defpackage;
+public final class uyd implements m08 {
+    public static final uyd a = new Object();
 
-import java.util.Iterator;
-public final class uyd extends yxd {
-    public final transient bzd r;
-    public final transient yyd s;
-
-    public uyd(bzd bzdVar, yyd yydVar) {
-        super((byte) 2);
-        this.r = bzdVar;
-        this.s = yydVar;
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.r.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.s.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.s.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.h;
+        throw new ClassCastException();
     }
 }

@@ -1,57 +1,64 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class fg8 implements TextWatcher {
-    public final int a;
-    public final hg8 b;
+import org.telegram.messenger.ImageReceiver;
+public final class fg8 implements Runnable {
+    public final byte a;
+    public final qob b;
 
-    public fg8(hg8 hg8Var, int i) {
-        this.b = hg8Var;
-        this.a = i;
+    public fg8(qob qobVar, byte b) {
+        this.a = b;
+        this.b = qobVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        int length;
-        String code;
-        hg8 hg8Var = this.b;
-        if (!hg8Var.L && (length = editable.length()) >= 1) {
-            int i = this.a;
-            if (length > 1) {
-                String obj = editable.toString();
-                hg8Var.L = true;
-                for (int i2 = 0; i2 < Math.min(hg8Var.S - i, length); i2++) {
-                    if (i2 == 0) {
-                        editable.replace(0, length, obj.substring(i2, i2 + 1));
-                    } else {
-                        hg8Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+    public final void run() {
+        byte b = this.a;
+        qob qobVar = this.b;
+        switch (b) {
+            case 0:
+                qobVar.U();
+                return;
+            case 1:
+                qobVar.d0 = true;
+                qobVar.k(true);
+                return;
+            case 2:
+                if (qobVar.G != null) {
+                    fob fobVar = qobVar.w;
+                    if (fobVar != null) {
+                        pp5.c = true;
+                        fobVar.setLayerType(2, null);
                     }
+                    qobVar.G.addListener(new znb(qobVar, (byte) 0));
+                    qobVar.G.setDuration(320L);
+                    qobVar.G.setInterpolator(a73.h);
+                    qobVar.G.start();
+                    return;
                 }
-                hg8Var.L = false;
-            }
-            if (i != hg8Var.S - 1) {
-                int i3 = i + 1;
-                EditTextBoldCursor editTextBoldCursor = hg8Var.d[i3];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                hg8Var.d[i3].requestFocus();
-            }
-            int i4 = hg8Var.S;
-            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
-                code = hg8Var.getCode();
-                if (code.length() == hg8Var.S) {
-                    hg8Var.h(null);
+                return;
+            case 3:
+                qobVar.w0 = null;
+                qobVar.U();
+                return;
+            case 4:
+                qobVar.P(true);
+                return;
+            case 5:
+                qobVar.W();
+                nob nobVar = qobVar.t0;
+                ImageReceiver imageReceiver = nobVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.t0(false, true);
                 }
-            }
+                ImageReceiver imageReceiver2 = nobVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.t0(false, true);
+                    return;
+                }
+                return;
+            default:
+                qobVar.h();
+                return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

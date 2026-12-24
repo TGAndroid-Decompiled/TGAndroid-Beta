@@ -1,23 +1,43 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-public abstract class uo {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final so b = new so("alpha", (byte) 0);
-    public static final qn c;
-    public static final so d;
-    public static final so e;
-    public static final qn f;
-    public static final qn g;
-    public static final qn h;
+import android.animation.TypeEvaluator;
+public final class uo implements TypeEvaluator {
+    public yb8[] a;
 
-    static {
-        new so("color", (byte) 1);
-        c = new qn("currentAlpha", (byte) 1);
-        d = new so("alpha", (byte) 2);
-        e = new so("alpha", (byte) 3);
-        f = new qn("animationProgress", (byte) 2);
-        g = new qn("animationValue", (byte) 3);
-        h = new qn("clipProgress", (byte) 4);
+    @Override
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        yb8[] yb8VarArr = (yb8[]) obj;
+        yb8[] yb8VarArr2 = (yb8[]) obj2;
+        if (caf.a(yb8VarArr, yb8VarArr2)) {
+            if (!caf.a(this.a, yb8VarArr)) {
+                this.a = caf.e(yb8VarArr);
+            }
+            int i = 0;
+            while (true) {
+                int length = yb8VarArr.length;
+                yb8[] yb8VarArr3 = this.a;
+                if (i < length) {
+                    yb8 yb8Var = yb8VarArr3[i];
+                    yb8 yb8Var2 = yb8VarArr[i];
+                    yb8 yb8Var3 = yb8VarArr2[i];
+                    yb8Var.getClass();
+                    yb8Var.a = yb8Var2.a;
+                    int i2 = 0;
+                    while (true) {
+                        float[] fArr = yb8Var2.b;
+                        if (i2 < fArr.length) {
+                            yb8Var.b[i2] = (yb8Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
+                            i2++;
+                        }
+                    }
+                    i++;
+                } else {
+                    return yb8VarArr3;
+                }
+            }
+        } else {
+            vi6.i("Can't interpolate between two incompatible pathData");
+            return null;
+        }
     }
 }

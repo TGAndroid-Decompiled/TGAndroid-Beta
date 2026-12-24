@@ -1,5 +1,17 @@
 package defpackage;
-public abstract class o3e {
-    public static final cv3 a = new cv3("NONE", (byte) 3);
-    public static final cv3 b = new cv3("PENDING", (byte) 3);
+public final class o3e implements m08 {
+    public static final o3e a = new Object();
+
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

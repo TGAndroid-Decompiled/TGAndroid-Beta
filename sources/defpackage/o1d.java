@@ -1,14 +1,10 @@
 package defpackage;
+public final class o1d {
+    public final String a;
+    public final int[] b;
 
-import android.view.View;
-public interface o1d {
-    int G(View view);
-
-    View L1(int i);
-
-    int T1(View view);
-
-    int V0();
-
-    int i0();
+    public o1d(String str, int[] iArr) {
+        this.a = str;
+        this.b = iArr;
+    }
 }

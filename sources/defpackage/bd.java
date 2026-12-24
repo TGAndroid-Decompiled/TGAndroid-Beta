@@ -13,8 +13,8 @@ public final class bd {
     public CharSequence d;
     public View e;
     public CharSequence f;
-    public gl0 g;
-    public ee7 h;
+    public uk0 g;
+    public q97 h;
     public ListAdapter i;
     public DialogInterface.OnClickListener j;
     public View k;

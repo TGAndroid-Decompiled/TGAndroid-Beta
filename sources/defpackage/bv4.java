@@ -1,21 +1,27 @@
 package defpackage;
-public final class bv4 implements yvc {
-    public final byte a = 0;
-    public final py1 b;
-    public final aw5 c;
 
-    public bv4(py1 py1Var, aw5 aw5Var) {
-        this.b = py1Var;
-        this.c = aw5Var;
+import android.app.Activity;
+import org.telegram.tgnet.tl.TL_fragment;
+public final class bv4 implements Runnable {
+    public final byte a;
+    public final Activity b;
+    public final TL_fragment.TL_collectibleInfo c;
+
+    public bv4(Activity activity, TL_fragment.TL_collectibleInfo tL_collectibleInfo, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = tL_collectibleInfo;
     }
 
     @Override
-    public final void a(java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bv4.a(java.lang.Object):void");
-    }
-
-    public bv4(aw5 aw5Var, py1 py1Var) {
-        this.c = aw5Var;
-        this.b = py1Var;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                s11.u(this.b, this.c.url);
+                return;
+            default:
+                s11.u(this.b, this.c.url);
+                return;
+        }
     }
 }

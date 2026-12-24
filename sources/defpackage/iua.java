@@ -1,59 +1,32 @@
 package defpackage;
-public final class iua extends kua {
-    public final byte f;
-    public final hua g;
-    public final lua h;
 
-    public iua(lua luaVar, hua huaVar, byte b) {
-        this.f = b;
-        this.h = luaVar;
-        this.g = huaVar;
+import android.content.Context;
+public final class iua extends hua {
+    public final jua H;
+
+    public iua(jua juaVar, Context context, int i) {
+        super(juaVar.d, context, i, false);
+        this.H = juaVar;
     }
 
     @Override
-    public final void a() {
-        byte b = this.f;
-        lua luaVar = this.h;
-        switch (b) {
-            case 0:
-                cua cuaVar = luaVar.h;
-                float f = cuaVar.i;
-                float f2 = cuaVar.j;
-                this.d = f;
-                this.e = f2;
-                return;
-            default:
-                cua cuaVar2 = luaVar.h;
-                float f3 = cuaVar2.d;
-                float f4 = cuaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        hua huaVar = this.g;
-        lua luaVar = this.h;
-        switch (b) {
-            case 0:
-                cua cuaVar = luaVar.h;
-                cuaVar.i = f;
-                cuaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                huaVar.a();
-                return;
-            default:
-                cua cuaVar2 = luaVar.h;
-                cuaVar2.d = f;
-                cuaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                huaVar.a();
-                return;
+    public final void f() {
+        boolean z;
+        super.f();
+        jua juaVar = this.H;
+        kua kuaVar = juaVar.d;
+        int i = juaVar.a;
+        int[] iArr = kua.f2;
+        gta Q = kuaVar.Q(i);
+        if (Q != null) {
+            dsa dsaVar = Q.r;
+            rhb rhbVar = this.s;
+            if (rhbVar != null && (rhbVar.k() || (kuaVar.f0() && this.s.g() > 0))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            dsaVar.e(z, true);
         }
     }
 }

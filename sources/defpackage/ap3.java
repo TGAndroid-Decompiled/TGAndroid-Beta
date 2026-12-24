@@ -1,88 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class ap3 extends FrameLayout {
-    public static final int P = 0;
-    public fm9 H;
-    public boolean I;
-    public rn3 J;
-    public mp3 K;
-    public boolean L;
-    public final bn3 M;
-    public final bn3 N;
-    public final bp3 O;
-    public xo3 a;
-    public lq b;
-    public cn3 c;
-    public gn3 d;
-    public e66 e;
-    public zo3 f;
-    public int h;
-    public fn3 n;
-    public f87 r;
-    public int s;
-    public byte w;
-    public js4 x;
-    public an3 y;
+import java.util.Comparator;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class ap3 implements Comparator {
+    public final byte a;
+    public final float[] b;
 
-    public ap3(bp3 bp3Var, Context context) {
-        super(context);
-        this.O = bp3Var;
-        this.M = new bn3(this, (byte) 1);
-        this.N = new bn3(this, (byte) 2);
+    public ap3(float[] fArr, byte b) {
+        this.a = b;
+        this.b = fArr;
     }
 
-    public final boolean a() {
-        int i = this.s;
-        if (i != 0 && i != 7 && i != 8) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void b(boolean z) {
-        if (!bp3.c1(this.O)) {
-            bn3 bn3Var = this.N;
-            if (z) {
-                cm.r(bn3Var);
-                this.a.setItemAnimator(this.y);
-                bn3Var.run();
-            } else if (this.L) {
-            } else {
-                this.L = true;
-                if (!this.y.k()) {
-                    this.a.setItemAnimator(null);
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        float f;
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
+            case 0:
+                np3[] np3VarArr = DictationAsr.a;
+                return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
+            case 1:
+                return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
+            case 2:
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
+            case 3:
+                float f2 = fArr[num.intValue()];
+                float f3 = 0.0f;
+                if (f2 > 0.0f) {
+                    f = (float) Math.log(f2);
+                } else {
+                    f = 0.0f;
                 }
-                cm.g3(bn3Var, 36L);
-            }
+                float f4 = fArr[num2.intValue()];
+                if (f4 > 0.0f) {
+                    f3 = (float) Math.log(f4);
+                }
+                return Float.compare(f, f3);
+            case 4:
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
+            default:
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public void setTranslationX(float f) {
-        ap3 ap3Var;
-        if (getTranslationX() != f) {
-            super.setTranslationX(f);
-            bp3 bp3Var = this.O;
-            if (bp3Var.m3 && (ap3Var = bp3Var.i0[0]) == this) {
-                bp3Var.D0.j(Math.abs(ap3Var.getTranslationX()) / bp3Var.i0[0].getMeasuredWidth(), bp3Var.i0[1].h);
-            }
-            bp3.h0(bp3Var).g();
-        }
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            bp3.g0(this.O).g();
-        }
-        super.setTranslationY(f);
     }
 }

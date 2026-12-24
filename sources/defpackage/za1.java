@@ -1,99 +1,166 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ExternalActionActivity;
-public final class za1 implements RequestDelegate {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
+public final class za1 extends ViewGroup {
+    public final ya1 E;
+    public final FrameLayout a;
+    public final c0d b;
+    public final int c;
+    public final int d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public volatile long r;
+    public volatile int s;
+    public volatile int w;
+    public volatile boolean x;
+    public final xa1 y;
 
-    public za1(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, mi6 mi6Var, jz0 jz0Var, f6c f6cVar) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = inputGroupCall;
-        this.d = strArr;
-        this.e = frameLayout;
-        this.f = mi6Var;
-        this.g = jz0Var;
-        this.h = f6cVar;
+    public za1(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.c = bm.M(6.0f);
+        this.d = bm.M(6.0f);
+        this.h = true;
+        this.y = new xa1(this, (byte) 0);
+        this.E = new ya1(this, (byte) 0);
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        frameLayout.setBackgroundColor(-14999773);
+        frameLayout.setOutlineProvider(new km0(this, (byte) 2));
+        frameLayout.setClipToOutline(true);
+        frameLayout.setElevation(bm.M(2.0f));
+        c0d c0dVar = new c0d(launchActivity, false, true, false, false);
+        this.b = c0dVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        b0d b0dVar = c0dVar.d;
+        b0dVar.setScalingType(scalingType);
+        b0dVar.setEnableHardwareScaler(true);
+        b0dVar.setMirror(true);
+        c0dVar.b0 = (byte) 0;
+        View view = c0dVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        frameLayout.addView(c0dVar);
+        frameLayout.setAlpha(0.0f);
+        frameLayout.setScaleX(0.6f);
+        frameLayout.setScaleY(0.6f);
+        frameLayout.setVisibility(4);
+        addView(frameLayout);
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        switch (b) {
-            case 0:
-                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
-                String[] strArr = (String[]) obj5;
-                FrameLayout frameLayout = (FrameLayout) obj4;
-                mi6 mi6Var = (mi6) obj3;
-                jz0 jz0Var = (jz0) obj2;
-                f6c f6cVar = (f6c) obj;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                int i = this.b;
-                if (z) {
-                    ep7.s1(i).Z3((TLRPC.Updates) tLObject, false);
-                }
-                TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
-                exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new hp0(strArr, frameLayout, mi6Var, jz0Var, f6cVar, (byte) 2));
+    public final void a() {
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        this.b.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.addExtraLocalSink(this.E);
+        }
+        c();
+    }
+
+    public final void b() {
+        if (!this.e) {
+            return;
+        }
+        this.e = false;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.removeExtraLocalSink(this.E);
+        }
+        bm.r(this.y);
+        this.x = false;
+        this.b.d.e();
+    }
+
+    public final void c() {
+        boolean z;
+        boolean z2;
+        float f;
+        boolean z3;
+        if (this.e) {
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null && sharedInstance.getVideoState(false) == 2 && !sharedInstance.isScreencast()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (SystemClock.elapsedRealtime() - this.r < 1000) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (sharedInstance != null && this.h != sharedInstance.isFrontFaceCamera()) {
+                boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
+                this.h = isFrontFaceCamera;
+                this.b.d.setMirror(isFrontFaceCamera);
+            }
+            int i = this.s;
+            int i2 = this.w;
+            if (i > 0 && i2 > 0) {
+                f = i / i2;
+            } else {
+                f = 0.0f;
+            }
+            if (f > 0.0f && Math.abs(f - this.n) > 0.01f) {
+                this.n = f;
+                requestLayout();
+            }
+            if (z && z2) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            FrameLayout frameLayout = this.a;
+            if (this.f == z3) {
                 return;
-            case 1:
-                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
-                int[] iArr = (int[]) obj5;
-                ee eeVar = (ee) obj4;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
-                String str = (String) obj2;
-                String str2 = (String) obj;
-                ArrayList arrayList = ExternalActionActivity.y;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                if (authorizationform != null) {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i2 = this.b;
-                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new za1(externalActionActivity, eeVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
-                    return;
-                }
-                cm.f3(new l43(externalActionActivity, eeVar, tL_error, (byte) 20));
+            }
+            this.f = z3;
+            frameLayout.animate().cancel();
+            if (z3) {
+                frameLayout.setVisibility(0);
+                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(a73.h).withEndAction(null).start();
                 return;
-            case 2:
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                ArrayList arrayList2 = ExternalActionActivity.y;
-                cm.f3(new zl0((ExternalActionActivity) obj6, (ee) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
-                return;
-            default:
-                cm.f3(new i02((dt6) obj6, tLObject, tL_error, (j49) obj5, this.b, (n49) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
-                return;
+            }
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(a73.g).withEndAction(new xa1(this, (byte) 1)).start();
         }
     }
 
-    public za1(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = tLObject;
-        this.g = str;
-        this.h = obj3;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        int i6 = (i3 - i) - i5;
+        FrameLayout frameLayout = this.a;
+        frameLayout.layout(i6 - frameLayout.getMeasuredWidth(), i5, i6, frameLayout.getMeasuredHeight() + i5);
+        frameLayout.setPivotX(frameLayout.getMeasuredWidth());
+        frameLayout.setPivotY(0.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f3 = this.n;
+        if (f3 <= 0.0f) {
+            f3 = 0.75f;
+        }
+        float sqrt = (float) Math.sqrt(((0.1f * f) * f2) / f3);
+        float f4 = f3 * sqrt;
+        float min = Math.min(1.0f, Math.min((size * 0.42f) / Math.max(1.0f, f4), (size2 * 0.42f) / Math.max(1.0f, sqrt)));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(f4 * min)), 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round(sqrt * min)), 1073741824));
     }
 }

@@ -1,48 +1,63 @@
 package defpackage;
-public final class ql6 extends rl6 implements bf6 {
-    public final ef6 e;
-    public final ew7 f;
 
-    public ql6(ew7 ew7Var, ef6 ef6Var, m58 m58Var) {
-        super(ew7Var, m58Var);
-        this.f = ew7Var;
-        this.e = ef6Var;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
+public final class ql6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
+
+    public ql6(String str, String str2) {
+        boolean z;
+        String x;
+        raf.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        if (str.length() <= 23) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        if (TextUtils.isEmpty(str2)) {
+            x = null;
+        } else {
+            x = ho4.x("[", str2, "] ");
+        }
+        this.c = x;
     }
 
-    @Override
-    public final void b(ef6 ef6Var, ue6 ue6Var) {
-        ef6 ef6Var2 = this.e;
-        ve6 ve6Var = ef6Var2.m().b;
-        if (ve6Var == ve6.a) {
-            this.f.h(this.a);
-            return;
-        }
-        ve6 ve6Var2 = null;
-        while (ve6Var2 != ve6Var) {
-            a(e());
-            ve6Var2 = ve6Var;
-            ve6Var = ef6Var2.m().b;
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr), exc);
+            }
         }
     }
 
-    @Override
-    public final void c() {
-        this.e.m().b(this);
+    public final void b(String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr));
+            }
+        }
     }
 
-    @Override
-    public final boolean d(ef6 ef6Var) {
-        if (this.e == ef6Var) {
-            return true;
-        }
-        return false;
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
     }
 
-    @Override
-    public final boolean e() {
-        if (this.e.m().b.compareTo(ve6.d) >= 0) {
-            return true;
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
         }
-        return false;
+        String str2 = this.c;
+        if (!TextUtils.isEmpty(str2)) {
+            return String.valueOf(str2).concat(str);
+        }
+        return str;
     }
 }

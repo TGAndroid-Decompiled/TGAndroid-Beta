@@ -1,140 +1,92 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-public final class bpa extends ujb {
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public float d;
-    public final Paint e;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+public final class bpa implements tw7 {
+    public final TLRPC.Dialog a;
+    public final AtomicReference b;
+    public final View c;
+    public final tpa d;
 
-    public bpa(boolean z) {
-        if (z) {
-            Paint paint = new Paint(1);
-            this.e = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(cm.M(2.0f));
-        }
+    public bpa(tpa tpaVar, TLRPC.Dialog dialog, AtomicReference atomicReference, View view) {
+        this.d = tpaVar;
+        this.a = dialog;
+        this.b = atomicReference;
+        this.c = view;
     }
 
     @Override
-    public final void b(int i) {
-        Paint paint = this.e;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        boolean z;
         float f;
-        float f2;
-        float f3;
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = j6c.b2;
-        }
-        Paint paint2 = paint;
-        int i = 0;
-        while (i < 3) {
-            if (i == 0) {
-                paint2.setAlpha((int) (this.d * 255.0f));
-            } else if (i == 2) {
-                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+        tpa tpaVar = this.d;
+        bi9 bi9Var = tpaVar.v1;
+        rpa rpaVar = tpaVar.C1;
+        a aVar = tpaVar.q2;
+        long longValue = ((Long) objArr[0]).longValue();
+        TLRPC.Dialog dialog = this.a;
+        if (longValue == (-dialog.id)) {
+            ArrayList arrayList = rpaVar.f;
+            AtomicReference atomicReference = this.b;
+            if ((arrayList == null && pk7.u1(tpaVar.a).j4.m(-dialog.id) != null) || atomicReference.get() == null) {
+                z = true;
             } else {
-                paint2.setAlpha(255);
+                z = false;
             }
-            float M = (cm.M(5.0f) * i) + (cm.M(5.0f) * this.d);
-            if (this.a) {
-                f = 3.0f;
-            } else {
-                f = 4.0f;
+            rpaVar.f = pk7.u1(tpaVar.a).j4.m(-dialog.id);
+            rpaVar.d = moc.w(pk7.u1(tpaVar.a).Z1(Long.valueOf(dialog.id)));
+            rpaVar.e = moc.x(pk7.u1(tpaVar.a).Z1(Long.valueOf(dialog.id)));
+            if (z) {
+                rpaVar.f();
             }
-            float M2 = cm.M(f);
-            float M3 = M + cm.M(4.0f);
-            float f4 = 8.0f;
-            if (this.a) {
-                f2 = 7.0f;
-            } else {
-                f2 = 8.0f;
+            if (rpaVar.f != null) {
+                xw7.f(tpaVar.a).n(this, xw7.y5);
             }
-            float M4 = cm.M(f2);
-            Canvas canvas2 = canvas;
-            canvas2.drawLine(M, M2, M3, M4, paint2);
-            if (this.a) {
-                f3 = 11.0f;
-            } else {
-                f3 = 12.0f;
-            }
-            float M5 = cm.M(f3);
-            float M6 = M + cm.M(4.0f);
-            if (this.a) {
-                f4 = 7.0f;
-            }
-            canvas2.drawLine(M, M5, M6, cm.M(f4), paint2);
-            i++;
-            canvas = canvas2;
-        }
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            this.d = (((float) j) / 500.0f) + this.d;
-            while (true) {
-                float f5 = this.d;
-                if (f5 > 1.0f) {
-                    this.d = f5 - 1.0f;
+            if (z) {
+                bi9Var.setVisibility(0);
+                bi9Var.setAlpha(0.0f);
+                aVar.setVisibility(0);
+                aVar.setAlpha(0.0f);
+                if (moc.w(pk7.u1(tpaVar.a).Z1(Long.valueOf(dialog.id)))) {
+                    aVar.setTitle(qi3.t(pk7.u1(tpaVar.a).Z1(Long.valueOf(dialog.id))));
+                    aVar.setSubtitle(wi6.M0(2131745253, null));
+                } else if (bf2.o0(tpaVar.a, dialog.id)) {
+                    int i3 = tpaVar.a;
+                    aVar.setTitle(ps4.i(i3, pk7.u1(i3).M0(Long.valueOf(-dialog.id)), false));
+                    aVar.setSubtitle(wi6.M0(2131745253, null));
                 } else {
-                    a();
-                    return;
+                    aVar.setTitle(pk7.u1(tpaVar.a).M0(Long.valueOf(-dialog.id)).title);
+                    aVar.setSubtitle(wi6.M0(2131745233, null));
+                }
+                tpaVar.D2 = tpaVar.C2;
+                l1b l1bVar = tpaVar.s2;
+                if (l1bVar != null) {
+                    l1bVar.d();
+                }
+                int[] iArr = new int[2];
+                l1b l1bVar2 = new l1b(new to4(0.0f));
+                m1b m1bVar = new m1b(1000.0f);
+                zv1 zv1Var = tpaVar.W1;
+                if (zv1Var != null && zv1Var.b) {
+                    f = 10.0f;
+                } else {
+                    f = 800.0f;
+                }
+                m1bVar.b(f);
+                m1bVar.a(1.0f);
+                l1bVar2.m = m1bVar;
+                tpaVar.s2 = l1bVar2;
+                l1bVar2.b(new moa(this, this.c, iArr, (byte) 1));
+                tpaVar.s2.a(new mx0(this, (byte) 12));
+                tpaVar.s2.h();
+                if (atomicReference.get() != null) {
+                    bm.r((Runnable) atomicReference.get());
+                    atomicReference.set(null);
                 }
             }
         }
-    }
-
-    @Override
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return cm.M(14.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cm.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,73 +1,151 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class wi5 extends yz3 {
-    public final rk5 g0;
+public final class wi5 {
+    public float a;
+    public float b;
+    public float c;
+    public boolean e;
+    public final pl0 f;
+    public final pl0 g;
+    public boolean h;
+    public byte i;
+    public float d = 0.0f;
+    public float j = 0.0f;
 
-    public wi5(rk5 rk5Var, LaunchActivity launchActivity, xj5 xj5Var, e eVar, f6c f6cVar) {
-        super(launchActivity, xj5Var, eVar, 5, true, f6cVar);
-        this.g0 = rk5Var;
+    public wi5(int i, int i2) {
+        pl0 pl0Var = new pl0(6);
+        this.f = pl0Var;
+        pl0 pl0Var2 = new pl0(8);
+        this.g = pl0Var2;
+        float f = i;
+        pl0Var.a = f;
+        float f2 = i2;
+        pl0Var.b = f2;
+        pl0Var2.a = f;
+        pl0Var2.b = f2;
+        pl0Var.b();
+        pl0Var2.b();
+        int i3 = p0c.Zg;
+        pl0Var.d.setColor(fp2.p(p0c.v0(null, i3, false), 38));
+        pl0Var2.d.setColor(fp2.p(p0c.v0(null, i3, false), 38));
     }
 
-    @Override
-    public final void C() {
-        this.g0.b.requestApplyInsets();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == getEditText()) {
-            canvas.save();
-            rk5 rk5Var = this.g0;
-            rk5Var.z1.getEditText().setTranslationY(view.getMeasuredHeight() - rk5Var.p5.f);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        i84 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.g0.b.getPaddingBottom());
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ef4 ef4Var = this.g0.p5;
-        if (ef4Var.f == 0.0f) {
-            ef4Var.c(getMeasuredHeight());
-        } else {
-            ef4Var.a(getMeasuredHeight());
-        }
-    }
-
-    @Override
-    public final void r() {
+    public final void a(Canvas canvas, float f, float f2, View view) {
         int i;
-        if (this.e) {
-            i = Math.max(0, getEmojiPadding());
-        } else if (this.Q) {
-            i = Math.max(0, getKeyboardHeight());
-        } else {
-            i = 0;
+        pl0 pl0Var = this.f;
+        Paint paint = pl0Var.d;
+        if (nf6.e(512)) {
+            float f3 = (this.a * 0.4f) + 0.8f;
+            if (this.e || this.d != 0.0f) {
+                canvas.save();
+                float interpolation = a73.f.getInterpolation(this.d) * f3;
+                canvas.scale(interpolation, interpolation, f, f2);
+                if (!this.h) {
+                    byte b = this.i;
+                    float f4 = this.j;
+                    if (b != 1) {
+                        if (f4 != 1.0f) {
+                            float f5 = f4 + 0.10666667f;
+                            this.j = f5;
+                            if (f5 > 1.0f) {
+                                this.j = 1.0f;
+                            }
+                        }
+                    } else if (f4 != 0.0f) {
+                        float f6 = f4 - 0.10666667f;
+                        this.j = f6;
+                        if (f6 < 0.0f) {
+                            this.j = 0.0f;
+                        }
+                    }
+                    int v0 = p0c.v0(null, p0c.Zg, false);
+                    if (this.i == 2) {
+                        i = p0c.bh;
+                    } else {
+                        i = p0c.Yg;
+                    }
+                    paint.setColor(fp2.p(fp2.f(this.j, v0, p0c.v0(null, i, false)), 38));
+                }
+                pl0Var.e(this.a, 1.0f);
+                pl0Var.a(f, f2, canvas, paint);
+                float f7 = this.a;
+                pl0 pl0Var2 = this.g;
+                pl0Var2.e(f7, 1.0f);
+                pl0Var2.a(f, f2, canvas, paint);
+                canvas.restore();
+            }
+            if (this.d != 0.0f) {
+                view.invalidate();
+            }
         }
-        kod kodVar = this.g0.v3;
-        if (i > 0) {
-            kodVar.g(i);
-        } else {
-            kodVar.i(false);
+    }
+
+    public final float b() {
+        float interpolation = a73.g.getInterpolation(this.d);
+        return ho4.z(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
+    }
+
+    public final void c(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
+    }
+
+    public final void d(int i) {
+        this.h = true;
+        this.f.d.setColor(i);
+    }
+
+    public final void e(View view, boolean z) {
+        if (this.e != z) {
+            view.invalidate();
+        }
+        this.e = z;
+    }
+
+    public final void f() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
+                }
+            } else if (f4 < f) {
+                this.a = f;
+            }
+        }
+        boolean z = this.e;
+        float f5 = this.d;
+        if (z) {
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
+                }
+            }
+        } else if (f5 != 0.0f) {
+            float f7 = f5 - 0.045714285f;
+            this.d = f7;
+            if (f7 < 0.0f) {
+                this.d = 0.0f;
+            }
         }
     }
 }

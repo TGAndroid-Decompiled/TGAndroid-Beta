@@ -1,24 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-public abstract class kpa extends mpa {
-    public static List a(cpa cpaVar) {
-        cpaVar.getClass();
-        Iterator it = cpaVar.iterator();
-        if (!it.hasNext()) {
-            return r84.a;
+import android.content.Context;
+public final class kpa extends wpa {
+    public final mpa O;
+
+    public kpa(mpa mpaVar, Context context, k0c k0cVar) {
+        super(0, k0cVar, context);
+        this.O = mpaVar;
+    }
+
+    @Override
+    public final String a() {
+        if (this.O.f.R1) {
+            return wi6.M0(2131745774, null);
         }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            return ip2.a(next);
-        }
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(next);
-        while (it.hasNext()) {
-            arrayList.add(it.next());
-        }
-        return arrayList;
+        return wi6.M0(2131750402, null);
     }
 }

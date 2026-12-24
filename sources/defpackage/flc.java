@@ -1,21 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class flc extends c4 {
-    public static final Parcelable.Creator<flc> CREATOR = new evd((byte) 25);
-    public int a;
-    public String b;
-    public String c;
+import android.text.TextPaint;
+public final class flc extends clc {
+    public final int e;
+    public final gzb f;
+
+    public flc(String str, int i, gzb gzbVar) {
+        super(str, (gzb) null);
+        this.e = i;
+        this.f = gzbVar;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        int i2 = this.a;
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        hkf.l(parcel, 2, this.b);
-        hkf.l(parcel, 3, this.c);
-        hkf.s(parcel, r);
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 3) {
+            textPaint.setColor(p0c.v0(null, p0c.D6, false));
+        } else if (i == 2) {
+            textPaint.setColor(-1);
+        } else if (i == 1) {
+            textPaint.setColor(p0c.v0(null, p0c.Sc, false));
+        } else {
+            textPaint.setColor(p0c.v0(null, p0c.Rc, false));
+        }
+        gzb gzbVar = this.f;
+        if (gzbVar != null) {
+            gzbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

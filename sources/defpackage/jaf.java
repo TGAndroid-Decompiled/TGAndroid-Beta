@@ -1,17 +1,16 @@
 package defpackage;
-public final class jaf implements j58 {
-    public static final jaf a = new Object();
 
-    static {
-        cyb.w(cyb.n(i8e.class, new d6e(1)));
-    }
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+public abstract class jaf {
+    public static yo8 a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 26 || !context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") || ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) != 0) {
+            return false;
         }
-        throw new ClassCastException();
+        return true;
     }
 }

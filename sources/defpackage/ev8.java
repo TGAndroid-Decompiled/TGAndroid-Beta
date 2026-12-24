@@ -1,41 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-public final class ev8 implements Parcelable {
-    public static final Parcelable.Creator<ev8> CREATOR = new k97((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ev8 extends si9 {
+    public final byte a;
+    public final lv8 b;
 
-    public ev8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(o97.class.getClassLoader());
+    public ev8(lv8 lv8Var, byte b) {
+        this.a = b;
+        this.b = lv8Var;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        lv8 lv8Var = this.b;
+        switch (b) {
+            case 0:
+                lv8Var.b.invalidate();
+                lv8Var.z0();
+                return;
+            default:
+                lv8Var.b.invalidate();
+                lv8Var.z0();
+                return;
+        }
     }
 }

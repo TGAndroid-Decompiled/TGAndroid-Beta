@@ -1,222 +1,55 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.xml.sax.Attributes;
-import org.xml.sax.helpers.DefaultHandler;
-public final class myb extends DefaultHandler {
-    public final HashMap H;
-    public boolean I;
-    public boolean J;
-    public StringBuilder K;
-    public boolean L;
-    public int M;
-    public ArrayList N;
-    public Canvas a;
-    public Bitmap b;
-    public final oyb c;
-    public final int d;
-    public final int e;
-    public float f;
-    public final Paint h;
-    public final RectF n;
-    public final RectF r;
-    public final Integer s;
-    public final float w;
-    public final int x;
-    public boolean y;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class myb extends FrameLayout {
+    public final ImageView a;
+    public final xxa b;
+    public final k0c c;
+    public boolean d;
 
-    public myb(int i, int i2, Integer num, boolean z, float f, int i3) {
-        this.f = 1.0f;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        this.r = new RectF();
-        this.w = 1.0f;
-        this.y = false;
-        this.H = new HashMap();
-        this.L = false;
-        this.M = 0;
-        this.w = f;
-        this.d = i;
-        this.e = i2;
-        this.s = num;
-        this.x = i3;
-        if (z) {
-            this.c = new oyb();
-        }
-    }
-
-    public final void a(defpackage.iga r2, java.lang.Integer r3, boolean r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.myb.a(iga, java.lang.Integer, boolean):void");
-    }
-
-    public final boolean b(iga igaVar) {
-        if (!"none".equals(igaVar.w("display"))) {
-            String w = igaVar.w("fill");
-            if (w != null && w.startsWith("url(#")) {
-                w.substring(5, w.length() - 1);
-                return false;
-            }
-            Integer y = igaVar.y("fill");
-            Paint paint = this.h;
-            if (y != null) {
-                a(igaVar, y, true);
-                paint.setStyle(Paint.Style.FILL);
-                return true;
-            } else if (igaVar.w("fill") == null && igaVar.w("stroke") == null) {
-                paint.setStyle(Paint.Style.FILL);
-                Integer num = this.s;
-                if (num != null) {
-                    paint.setColor(num.intValue());
-                    return true;
-                }
-                paint.setColor(-16777216);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean c(defpackage.iga r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.myb.c(iga):boolean");
+    public myb(Context context, k0c k0cVar) {
+        super(context);
+        this.c = k0cVar;
+        xxa xxaVar = new xxa(context);
+        this.b = xxaVar;
+        r1c.W(xxaVar, p0c.d5, k0cVar);
+        xxaVar.setTextSize(16);
+        xxaVar.setGravity(19);
+        addView(xxaVar, n6f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        r1c.s(imageView, p0c.w6, k0cVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, n6f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
+        int i = p0c.b5;
+        int i2 = g0c.a;
+        int v0 = p0c.v0(null, i, false);
+        setBackground(g0c.d(v0, g0c.b(v0), new float[0]));
     }
 
     @Override
-    public final void characters(char[] cArr, int i, int i2) {
-        StringBuilder sb = this.K;
-        if (sb != null) {
-            sb.append(cArr, i, i2);
-        }
-    }
-
-    public final Bitmap d() {
-        return this.b;
-    }
-
-    public final List e() {
-        return this.N;
-    }
-
-    @Override
-    public final void endElement(String str, String str2, String str3) {
-        int indexOf;
-        if (this.L) {
-            int i = this.M - 1;
-            this.M = i;
-            if (i == 0) {
-                this.L = false;
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        Paint paint;
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            k0c k0cVar = this.c;
+            if (k0cVar != null) {
+                paint = k0cVar.c("paintDivider");
+            } else {
+                paint = null;
             }
-            return;
-        }
-        str2.getClass();
-        char c = 65535;
-        switch (str2.hashCode()) {
-            case 103:
-                if (str2.equals("g")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 3079438:
-                if (str2.equals("defs")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 109780401:
-                if (str2.equals("style")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 917656469:
-                if (str2.equals("clipPath")) {
-                    c = 3;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-            case 1:
-            case 3:
-                this.J = false;
-                return;
-            case 2:
-                StringBuilder sb = this.K;
-                if (sb != null) {
-                    String[] split = sb.toString().split("\\}");
-                    for (int i2 = 0; i2 < split.length; i2++) {
-                        String replace = split[i2].trim().replace("\t", "").replace("\n", "");
-                        split[i2] = replace;
-                        if (replace.length() != 0 && split[i2].charAt(0) == '.' && (indexOf = split[i2].indexOf(123)) >= 0) {
-                            this.H.put(split[i2].substring(1, indexOf).trim(), new nyb(split[i2].substring(indexOf + 1)));
-                        }
-                    }
-                    this.K = null;
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void f() {
-        if (this.y) {
-            oyb oybVar = this.c;
-            if (oybVar != null) {
-                int[] iArr = oyb.t;
-                oybVar.a.add(null);
-                return;
+            if (paint == null) {
+                paint = p0c.h0;
             }
-            this.a.restore();
+            canvas.drawLine(bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, paint);
         }
     }
 
-    public final void g(Attributes attributes) {
-        boolean z;
-        String k = pyb.k("transform", attributes);
-        if (k != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.y = z;
-        if (z) {
-            Matrix n = pyb.n(k);
-            oyb oybVar = this.c;
-            if (oybVar != null) {
-                int[] iArr = oyb.t;
-                oybVar.a.add(n);
-                return;
-            }
-            this.a.save();
-            this.a.concat(n);
-        }
-    }
-
-    @Override
-    public final void startElement(java.lang.String r27, java.lang.String r28, java.lang.String r29, org.xml.sax.Attributes r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.myb.startElement(java.lang.String, java.lang.String, java.lang.String, org.xml.sax.Attributes):void");
-    }
-
-    @Override
-    public final void endDocument() {
-    }
-
-    @Override
-    public final void startDocument() {
-    }
-
-    public myb(int i, int i2, Integer num, boolean z) {
-        this(i, i2, num, z, 1.0f, 1);
+    public void setDivider(boolean z) {
+        this.d = z;
     }
 }

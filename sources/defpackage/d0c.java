@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class d0c {
+
+import android.graphics.drawable.StateListDrawable;
+public final class d0c extends StateListDrawable {
 }

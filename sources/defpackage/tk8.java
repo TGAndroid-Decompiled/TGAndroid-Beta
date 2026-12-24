@@ -1,31 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
-public final class tk8 extends zd7 {
-    public final xl8 c0;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class tk8 implements Runnable {
+    public final byte a;
+    public final PhotoViewer b;
+    public final Bitmap c;
 
-    public tk8(xl8 xl8Var, Context context, long j, e eVar, y93 y93Var) {
-        super(context, j, 0L, eVar, y93Var);
-        this.c0 = xl8Var;
+    public tk8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+        this.c = bitmap;
     }
 
     @Override
-    public final void f(Canvas canvas, Rect rect, float f) {
-        xl8 xl8Var = this.c0;
-        fq fqVar = xl8Var.t1;
-        fqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
-        RectF rectF = cm.P;
-        rectF.set(rect);
-        rectF.offset(0.0f, 0.0f);
-        canvas.drawRoundRect(rectF, f, f, (Paint) fqVar.a);
-        canvas.drawRoundRect(rectF, f, f, xl8Var.R1);
-        if (rectF.top < getMeasuredHeight() - 1) {
-            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, xl8Var.f0.c("paintDivider"));
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.f9;
+                photoViewer.f(bitmap);
+                bm.g3(new tk8(photoViewer, bitmap, (byte) 5));
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.f9;
+                photoViewer.f(bitmap);
+                bm.g3(new tk8(photoViewer, bitmap, (byte) 4));
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.f9;
+                photoViewer.f(bitmap);
+                bm.g3(new tk8(photoViewer, bitmap, (byte) 6));
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.f9;
+                photoViewer.f(bitmap);
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.f9;
+                photoViewer.B4.d0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.f9;
+                photoViewer.B4.d0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                return;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.f9;
+                photoViewer.B4.d0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                return;
         }
     }
 }

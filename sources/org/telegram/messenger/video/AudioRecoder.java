@@ -10,13 +10,13 @@ import java.util.ArrayList;
 import org.telegram.messenger.video.MediaCodecVideoConvertor;
 public class AudioRecoder {
     private static final int BYTES_PER_SHORT = 2;
-    ArrayList<z10> audioInputs;
+    ArrayList<p10> audioInputs;
     private final MediaCodec encoder;
     private boolean encoderDone;
     private ByteBuffer[] encoderInputBuffers;
     private ByteBuffer[] encoderOutputBuffers;
     public final MediaFormat format;
-    z10 mainInput;
+    p10 mainInput;
     private int sampleRate;
     private long totalDurationUs;
     private final int TIMEOUT_USEC = 2500;
@@ -31,7 +31,7 @@ public class AudioRecoder {
     private int channelCount = 2;
     private long encoderInputPresentationTimeUs = 0;
 
-    public AudioRecoder(ArrayList<z10> arrayList, long j) {
+    public AudioRecoder(ArrayList<p10> arrayList, long j) {
         this.sampleRate = 44100;
         this.audioInputs = arrayList;
         this.totalDurationUs = j;
@@ -63,14 +63,14 @@ public class AudioRecoder {
     }
 
     private void mix(ShortBuffer shortBuffer) {
-        z10 z10Var;
+        p10 p10Var;
         int remaining = shortBuffer.remaining();
         for (int i = 0; i < remaining && isInputAvailable(); i++) {
             boolean z = false;
             short s = 0;
             for (int i2 = 0; i2 < this.audioInputs.size() && isInputAvailable(); i2++) {
                 if (this.audioInputs.get(i2).c()) {
-                    s = (short) ((((short) (z10Var.a() * z10Var.a)) / this.audioInputs.size()) + s);
+                    s = (short) ((((short) (p10Var.a() * p10Var.a)) / this.audioInputs.size()) + s);
                     z = true;
                 }
             }
@@ -87,7 +87,7 @@ public class AudioRecoder {
                 this.audioInputs.get(i).d();
             }
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
         }
     }
 

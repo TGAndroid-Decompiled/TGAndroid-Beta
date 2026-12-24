@@ -1,36 +1,13 @@
 package defpackage;
+public final class wra extends kn8 {
+    public final kua a;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.SessionsActivity;
-public final class wra implements wd {
-    public final byte a;
-    public final SessionsActivity b;
-
-    public wra(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public wra(kua kuaVar) {
+        this.a = kuaVar;
     }
 
     @Override
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    sessionsActivity.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    return;
-                }
-            default:
-                sessionsActivity.q0();
-                return;
-        }
+    public final defpackage.rn8 M(defpackage.fc7 r18, org.telegram.tgnet.TLRPC.FileLocation r19, int r20, boolean r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wra.M(fc7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):rn8");
     }
 }

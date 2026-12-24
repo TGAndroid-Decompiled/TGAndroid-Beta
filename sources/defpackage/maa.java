@@ -1,43 +1,61 @@
 package defpackage;
 
-import android.app.Application;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
-import java.util.List;
-public abstract class maa {
-    public static final List a = ip2.b(Application.class, daa.class);
-    public static final List b = ip2.a(daa.class);
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
+public final class maa implements Runnable {
+    public final byte a;
+    public final jca b;
 
-    public static final Constructor a(Class cls, List list) {
-        list.getClass();
-        Constructor<?>[] constructors = cls.getConstructors();
-        constructors.getClass();
-        for (Constructor<?> constructor : constructors) {
-            Class<?>[] parameterTypes = constructor.getParameterTypes();
-            parameterTypes.getClass();
-            List h = ut.h(parameterTypes);
-            if (list.equals(h)) {
-                return constructor;
-            }
-            if (list.size() == h.size() && h.containsAll(list)) {
-                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
-            }
-        }
-        return null;
+    public maa(jca jcaVar, byte b) {
+        this.a = b;
+        this.b = jcaVar;
     }
 
-    public static final h2d b(Class cls, Constructor constructor, Object... objArr) {
-        try {
-            return (h2d) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
-        } catch (IllegalAccessException e) {
-            xt9.c("Failed to access ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
-        } catch (InvocationTargetException e3) {
-            nhc.k("An exception happened in constructor of " + cls, e3.getCause());
-            return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jca jcaVar = this.b;
+        switch (b) {
+            case 0:
+                jcaVar.getClass();
+                HashSet hashSet = op5.a;
+                gz2 gz2Var = fu5.z().p;
+                if (((CountDownLatch) gz2Var.c) == null) {
+                    gz2Var.c = new CountDownLatch(1);
+                }
+                op5.b = true;
+                op5.e = false;
+                op5.g = false;
+                bm.h3(new maa(jcaVar, (byte) 2), 0L);
+                return;
+            case 1:
+                ArrayList arrayList = jcaVar.C1;
+                if (arrayList != null) {
+                    arrayList.clear();
+                }
+                ArrayList arrayList2 = jcaVar.D1;
+                if (arrayList2 != null) {
+                    arrayList2.clear();
+                }
+                ArrayList arrayList3 = jcaVar.F1;
+                if (arrayList3 != null) {
+                    arrayList3.clear();
+                }
+                jcaVar.r0.E(true);
+                return;
+            case 2:
+                jcaVar.W1.start();
+                return;
+            case 3:
+                jcaVar.A(true, true, true);
+                return;
+            default:
+                xw7 e = xw7.e();
+                maa maaVar = jcaVar.T1;
+                e.e.remove(maaVar);
+                xw7.e().d(maaVar);
+                return;
         }
     }
 }

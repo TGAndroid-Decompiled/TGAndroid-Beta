@@ -1,227 +1,96 @@
 package defpackage;
 
-import android.media.AudioDescriptor;
-import android.os.SystemClock;
+import android.os.Bundle;
 import android.view.View;
-public final class xz implements wd, yj6, j7c, k7c, h85, mn0 {
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_messages_importChatInvite;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class xz implements View.OnClickListener {
     public final byte a;
+    public final long b;
+    public final Object c;
 
-    public xz(byte b) {
+    public xz(Object obj, long j, byte b) {
         this.a = b;
-    }
-
-    public static AudioDescriptor a(Object obj) {
-        return (AudioDescriptor) obj;
-    }
-
-    @Override
-    public final void c(kyc kycVar) {
-        v0e.e("BaseGlShaderProgram", "Exception caught by default BaseGlShaderProgram errorListener.", kycVar);
+        this.c = obj;
+        this.b = j;
     }
 
     @Override
-    public final void d(int i, View view) {
-        ((c8) view).d(i, i);
-    }
-
-    @Override
-    public final int f(View view) {
-        c8 c8Var = (c8) view;
-        if (c8Var.getTextView() != null) {
-            return c8Var.getTextView().getCurrentTextColor();
-        }
-        return 0;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        long j;
-        o50 o50Var;
-        switch (this.a) {
-            case 3:
-                qe3 qe3Var = (qe3) obj;
-                te3 te3Var = qe3Var.a;
-                if (qe3Var == te3Var.j && te3Var.n != null) {
-                    bl2 bl2Var = te3Var.p;
-                    int i = bl2Var.b;
-                    if (i != -1) {
-                        long j2 = ((j20) bl2Var.e).f / i;
-                        e60 e60Var = te3Var.t;
-                        e60Var.getClass();
-                        j = ovc.e0(e60Var.a.getSampleRate(), j2);
+    public final void onClick(View view) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                f00 f00Var = (f00) obj;
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (!moc.C(j)) {
+                        Bundle bundle = new Bundle();
+                        if (j > 0) {
+                            bundle.putLong("user_id", j);
+                            if (j == znc.h(f00Var.a).e()) {
+                                bundle.putBoolean("my_profile", true);
+                            }
+                        } else {
+                            bundle.putLong("chat_id", -j);
+                        }
+                        bundle.putBoolean("open_gifts", true);
+                        T.presentFragment(new ProfileActivity(bundle, null));
                     } else {
-                        j = -9223372036854775807L;
+                        return;
                     }
-                    te3Var.n.x0(ovc.n0(j), ((j20) te3Var.p.e).f, SystemClock.elapsedRealtime() - te3Var.Z);
+                }
+                Runnable runnable = f00Var.e2;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                f00Var.dismiss();
+                return;
+            case 1:
+                om3 om3Var = (om3) obj;
+                pk7 messagesController = om3Var.getMessagesController();
+                long j2 = this.b;
+                boolean r2 = messagesController.r2(j2, 0L, null);
+                if (!r2) {
+                    om3Var.getNotificationsController().T(j2, 3, 0L);
+                } else {
+                    om3Var.getNotificationsController().T(j2, 4, 0L);
+                }
+                j41.A(om3Var, !r2, null).j();
+                om3Var.finishPreviewFragment();
+                return;
+            case 2:
+                a45 a45Var = (a45) obj;
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    a45Var.dismiss();
+                    T2.presentFragment(ProfileActivity.d3(j));
                     return;
                 }
+                return;
+            case 3:
+                j36 j36Var = (j36) obj;
+                j36Var.dismiss();
+                TLMethod_messages_importChatInvite tLMethod_messages_importChatInvite = new TLMethod_messages_importChatInvite();
+                tLMethod_messages_importChatInvite.hash = j36Var.i1;
+                ConnectionsManager.getInstance(j36Var.a).sendRequestTyped(tLMethod_messages_importChatInvite, null, new f05(j36Var, this.b, tLMethod_messages_importChatInvite, (byte) 1), 2);
                 return;
             case 4:
-                o50 o50Var2 = ((qe3) obj).a.n;
-                if (o50Var2 != 0) {
-                    o50Var2.j0(new Object());
-                    return;
+                vg8 vg8Var = (vg8) obj;
+                Bundle bundle2 = new Bundle();
+                if (j >= 0) {
+                    bundle2.putLong("user_id", j);
+                } else {
+                    bundle2.putLong("chat_id", -j);
                 }
-                return;
-            case 5:
-                qe3 qe3Var2 = (qe3) obj;
-                te3 te3Var2 = qe3Var2.a;
-                if (qe3Var2 == te3Var2.j && (o50Var = te3Var2.n) != null && te3Var2.R) {
-                    o50Var.s0();
-                    return;
-                }
-                return;
-            case 6:
-                qe3 qe3Var3 = (qe3) obj;
-                te3 te3Var3 = qe3Var3.a;
-                if (qe3Var3 == te3Var3.j && te3Var3.P) {
-                    te3Var3.Q = true;
-                    return;
-                }
+                vg8Var.k0.L(new ProfileActivity(bundle2, null));
                 return;
             default:
-                o50 o50Var3 = ((pe3) obj).a.n;
-                if (o50Var3 != null) {
-                    o50Var3.a0();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final int o(f6c f6cVar, boolean z) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        float f9;
-        float f10;
-        float f11;
-        float f12;
-        switch (this.a) {
-            case 12:
-                if (fk6.e(262144)) {
-                    f = 0.85f;
-                } else {
-                    f = 0.8f;
-                }
-                return pfe.m(f, j6c.u0(j6c.U6, f6cVar), j6c.u0(j6c.X5, f6cVar));
-            case 13:
-                fk6.e(262144);
-                return 0;
-            case 14:
-                if (fk6.e(262144)) {
-                    f2 = 0.85f;
-                } else {
-                    f2 = 0.76f;
-                }
-                return j6c.p1(f2, j6c.u0(j6c.X5, f6cVar));
-            case 15:
-                if (!fk6.e(256)) {
-                    return j6c.v0(null, j6c.A8, false);
-                }
-                int v0 = j6c.v0(null, j6c.A8, false);
-                if (z) {
-                    f3 = 0.85f;
-                } else {
-                    f3 = 0.825f;
-                }
-                return j6c.p1(f3, v0);
-            case 16:
-                if (fk6.e(262144)) {
-                    f4 = 0.85f;
-                } else {
-                    f4 = 0.76f;
-                }
-                return pfe.m(f4, j6c.u0(j6c.X5, f6cVar), j6c.u0(j6c.De, f6cVar));
-            case 17:
-                if (fk6.e(262144)) {
-                    f5 = 0.85f;
-                } else {
-                    f5 = 0.76f;
-                }
-                return pfe.m(f5, j6c.u0(j6c.X5, f6cVar), j6c.u0(j6c.Il, f6cVar));
-            case 18:
-                if (fk6.e(262144)) {
-                    f6 = 0.85f;
-                } else {
-                    f6 = 0.76f;
-                }
-                return pfe.m(f6, j6c.u0(j6c.X5, f6cVar), j6c.u0(j6c.Il, f6cVar));
-            case 19:
-                return 855638016;
-            case 20:
-                return 1073741824;
-            case 21:
-                return j6c.p1(0.88f, j6c.u0(j6c.X5, f6cVar));
-            case 22:
-                if (fk6.e(262144)) {
-                    f7 = 0.82f;
-                } else {
-                    f7 = 0.76f;
-                }
-                int u0 = j6c.u0(j6c.X5, f6cVar);
-                if (z) {
-                    return j6c.p1(0.9f, -15658735);
-                }
-                return pfe.m(f7, u0, -14145496);
-            case 23:
-                int u02 = j6c.u0(j6c.b5, f6cVar);
-                if (z) {
-                    f8 = 0.82f;
-                } else {
-                    f8 = 0.78f;
-                }
-                return j6c.p1(f8, u02);
-            case 24:
-                return j6c.p1(0.075f, -16777216);
-            case 25:
-                if (fk6.e(262144)) {
-                    f9 = 0.85f;
-                } else {
-                    f9 = 0.76f;
-                }
-                return j6c.p1(f9, j6c.u0(j6c.oj, f6cVar));
-            case 26:
-                int u03 = j6c.u0(j6c.A8, f6cVar);
-                if (z) {
-                    f10 = 0.85f;
-                } else {
-                    f10 = 0.825f;
-                }
-                return j6c.p1(f10, u03);
-            case 27:
-                if (fk6.e(262144)) {
-                    f11 = 0.85f;
-                } else {
-                    f11 = 0.76f;
-                }
-                return pfe.m(f11, j6c.u0(j6c.X5, f6cVar), j6c.u0(j6c.Hl, f6cVar));
-            case 28:
-                if (fk6.e(262144)) {
-                    f12 = 0.85f;
-                } else {
-                    f12 = 0.76f;
-                }
-                return j6c.p1(f12, j6c.u0(j6c.X5, f6cVar));
-            default:
-                return j6c.p1(0.78f, j6c.u0(j6c.b5, f6cVar));
-        }
-    }
-
-    @Override
-    public final void p(ee eeVar, int i) {
-        switch (this.a) {
-            case 0:
-                eeVar.dismiss();
-                return;
-            default:
-                eeVar.dismiss();
+                ((pg9) obj).f.a(Long.valueOf(j));
                 return;
         }
     }

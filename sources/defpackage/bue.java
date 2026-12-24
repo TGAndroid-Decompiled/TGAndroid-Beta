@@ -1,12 +1,17 @@
 package defpackage;
-public final class bue {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class bue implements m08 {
+    public static final bue a = new Object();
 
-    public bue(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

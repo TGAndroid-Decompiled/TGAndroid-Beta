@@ -1,9 +1,7 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-public final class wx5 extends jr {
-    @Override
-    public final int v(Object obj) {
-        return py5.a0((BitmapDrawable) obj);
-    }
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+public abstract class wx5 extends FrameLayout {
+    public abstract void setImageReceiver(ImageReceiver imageReceiver);
 }

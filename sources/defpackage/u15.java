@@ -1,25 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class u15 implements ValueAnimator.AnimatorUpdateListener {
+import android.view.View;
+public final class u15 implements View.OnClickListener {
     public final byte a;
-    public final co0 b;
+    public final y15 b;
+    public final Runnable c;
 
-    public u15(co0 co0Var, byte b) {
+    public u15(y15 y15Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = co0Var;
+        this.b = y15Var;
+        this.c = runnable;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onClick(View view) {
         byte b = this.a;
-        co0 co0Var = this.b;
+        Runnable runnable = this.c;
+        y15 y15Var = this.b;
         switch (b) {
             case 0:
-                ((e25) co0Var.c).invalidate();
+                y15Var.c(runnable);
                 return;
             default:
-                ((e25) co0Var.c).invalidate();
+                y15Var.c(runnable);
                 return;
         }
     }

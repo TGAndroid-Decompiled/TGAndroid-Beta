@@ -1,60 +1,73 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-public final class vk3 {
-    public long a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
-    public int f;
-    public Integer g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public float l;
-    public boolean m;
-    public int n;
-    public boolean o = false;
-    public long p;
-    public final yk3 q;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class vk3 extends ChatActivityEnterView {
+    public final om3 W7;
 
-    public vk3(yk3 yk3Var) {
-        this.q = yk3Var;
+    public vk3(om3 om3Var, Activity activity, hm3 hm3Var) {
+        super(activity, hm3Var, null, false, null);
+        this.W7 = om3Var;
     }
 
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk3.a():boolean");
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int i;
+        if (motionEvent.getAction() == 0) {
+            om3 om3Var = this.W7;
+            Activity parentActivity = om3Var.getParentActivity();
+            i = ((e) om3Var).classGuid;
+            bm.Z2(parentActivity, i);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final void b() {
-        boolean z = this.o;
-        yk3 yk3Var = this.q;
-        if (!z) {
-            Integer num = this.g;
-            if (num != null && yk3Var.i3 != null) {
-                float f = this.l;
-                if (f != 1.0f) {
-                    this.l = f + 0.08f;
-                    yk3Var.invalidate();
-                    this.l = Utilities.i(this.l, 1.0f, 0.0f);
-                    return;
-                }
-            }
-            if (num == null) {
-                float f2 = this.l;
-                if (f2 != 0.0f) {
-                    this.l = f2 - 0.08f;
-                    yk3Var.invalidate();
-                }
-            }
-            this.l = Utilities.i(this.l, 1.0f, 0.0f);
-            return;
+    @Override
+    public final void f1(float f) {
+        om3 om3Var = this.W7;
+        om3Var.A1.setInputBubbleHeight(f);
+        om3Var.O2();
+        om3Var.P2();
+    }
+
+    @Override
+    public final int getMessagesCount() {
+        CharSequence fieldText;
+        om3 om3Var = this.W7;
+        int i = om3Var.U0;
+        vk3 vk3Var = om3Var.D1;
+        if (vk3Var == null) {
+            fieldText = "";
+        } else {
+            fieldText = vk3Var.getFieldText();
         }
-        if (System.currentTimeMillis() - this.p > 100) {
-            this.o = false;
+        return Math.max(1, i + (!TextUtils.isEmpty(fieldText) ? 1 : 0));
+    }
+
+    @Override
+    public final long getStarsPrice() {
+        om3 om3Var = this.W7;
+        ArrayList arrayList = om3Var.K2;
+        if (arrayList == null) {
+            return 0L;
         }
-        yk3Var.invalidate();
+        int size = arrayList.size();
+        int i = 0;
+        long j = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            long longValue = ((Long) obj).longValue();
+            long O1 = om3Var.getMessagesController().O1(longValue);
+            if (O1 <= 0 && longValue > 0) {
+                O1 = qi3.j(om3Var.getMessagesController().Q2(longValue));
+            }
+            j += O1;
+        }
+        return j;
     }
 }

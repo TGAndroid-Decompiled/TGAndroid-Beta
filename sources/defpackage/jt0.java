@@ -1,32 +1,37 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-public final class jt0 implements Runnable {
-    public final byte a;
-    public final nt0 b;
-    public final AnimatorSet c;
+import org.telegram.tgnet.TLRPC;
+public final class jt0 implements tw7 {
+    public final long a;
+    public final tw7[] b;
+    public final int c;
+    public final gt0 d;
 
-    public jt0(nt0 nt0Var, AnimatorSet animatorSet, byte b) {
-        this.a = b;
-        this.b = nt0Var;
-        this.c = animatorSet;
+    public jt0(long j, tw7[] tw7VarArr, int i, gt0 gt0Var) {
+        this.a = j;
+        this.b = tw7VarArr;
+        this.c = i;
+        this.d = gt0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        AnimatorSet animatorSet = this.c;
-        nt0 nt0Var = this.b;
-        switch (b) {
-            case 0:
-                nt0Var.c.postOnAnimation(new jt0(nt0Var, animatorSet, (byte) 1));
-                return;
-            default:
-                if (nt0Var.y == animatorSet) {
-                    animatorSet.start();
-                    return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        kp6 kp6Var;
+        int i3 = xw7.y0;
+        if (i == i3 && (kp6Var = (kp6) objArr[0]) != null) {
+            long j = this.a;
+            if (kp6Var.d(j)) {
+                TLRPC.WebPage webPage = (TLRPC.WebPage) kp6Var.f(j);
+                tw7[] tw7VarArr = this.b;
+                if (tw7VarArr[0] != null) {
+                    xw7.f(this.c).n(tw7VarArr[0], i3);
+                    tw7VarArr[0] = null;
                 }
-                return;
+                if (!(webPage instanceof TLRPC.TL_webPage)) {
+                    webPage = null;
+                }
+                this.d.a(webPage);
+            }
         }
     }
 }

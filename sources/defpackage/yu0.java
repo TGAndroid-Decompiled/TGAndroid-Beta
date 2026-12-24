@@ -1,97 +1,87 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class yu0 implements RequestDelegate {
-    public final byte a;
-    public final hv0 b;
-    public final long c;
+import org.telegram.tlgen.TLMethod_bots_setCustomVerification;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class yu0 implements vd {
+    public final byte a = 1;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final Object e;
+    public final Object f;
 
-    public yu0(hv0 hv0Var, long j, byte b) {
-        this.a = b;
-        this.b = hv0Var;
-        this.c = j;
+    public yu0(long j, cqc cqcVar, int i, long j2, z28 z28Var) {
+        this.b = j;
+        this.e = cqcVar;
+        this.c = i;
+        this.d = j2;
+        this.f = z28Var;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        switch (b) {
             case 0:
-                final hv0 hv0Var = this.b;
-                final long j = this.c;
-                cm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r5;
-                        long j2 = j;
-                        TLObject tLObject2 = tLObject;
-                        hv0 hv0Var2 = hv0Var;
-                        switch (b) {
-                            case 0:
-                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap = hv0Var2.e;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j2), null);
-                                }
-                                hv0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                v18.f(hv0Var2.a).k(229, Long.valueOf(j2));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap2 = hv0Var2.c;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j2), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j2), null);
-                                }
-                                hv0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                v18.f(hv0Var2.a).k(229, Long.valueOf(j2));
-                                return;
-                        }
-                    }
-                });
+                boolean[] zArr = (boolean[]) obj2;
+                vu0 vu0Var = (vu0) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    TLMethod_bots_setCustomVerification tLMethod_bots_setCustomVerification = new TLMethod_bots_setCustomVerification();
+                    tLMethod_bots_setCustomVerification.enabled = false;
+                    int i2 = this.c;
+                    tLMethod_bots_setCustomVerification.bot = pk7.u1(i2).q1(this.b);
+                    tLMethod_bots_setCustomVerification.peer = pk7.u1(i2).l1(this.d);
+                    ConnectionsManager.getInstance(i2).sendRequest(tLMethod_bots_setCustomVerification, new km(zArr, vu0Var, (byte) 7));
+                    return;
+                }
                 return;
             default:
-                final hv0 hv0Var2 = this.b;
-                final long j2 = this.c;
-                cm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r5;
-                        long j22 = j2;
-                        TLObject tLObject2 = tLObject;
-                        hv0 hv0Var22 = hv0Var2;
-                        switch (b) {
-                            case 0:
-                                boolean z = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap = hv0Var22.e;
-                                if (z) {
-                                    hashMap.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap.put(Long.valueOf(j22), null);
-                                }
-                                hv0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                v18.f(hv0Var22.a).k(229, Long.valueOf(j22));
+                final cqc cqcVar = (cqc) obj2;
+                final z28 z28Var = (z28) obj;
+                final e T = LaunchActivity.T();
+                if (T != null) {
+                    final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                    final long j = this.b;
+                    final int i3 = this.c;
+                    final long j2 = this.d;
+                    bkc bkcVar = new bkc() {
+                        @Override
+                        public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+                            cqc cqcVar2 = cqcVar;
+                            int i4 = i3;
+                            long j3 = j2;
+                            e eVar = e.this;
+                            h00 h00Var = new h00(cqcVar2, i4, j3, eVar, z28Var, (byte) 4);
+                            int currentAccount = eVar.getCurrentAccount();
+                            boolean[] zArr2 = f85.a;
+                            if (zArr2[currentAccount]) {
                                 return;
-                            default:
-                                boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
-                                HashMap hashMap2 = hv0Var22.c;
-                                if (z2) {
-                                    hashMap2.put(Long.valueOf(j22), (TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                } else {
-                                    hashMap2.put(Long.valueOf(j22), null);
-                                }
-                                hv0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                v18.f(hv0Var22.a).k(229, Long.valueOf(j22));
-                                return;
+                            }
+                            zArr2[currentAccount] = true;
+                            f85.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, h00Var);
                         }
-                    }
-                });
+                    };
+                    twoStepVerificationActivity.Z = (byte) 1;
+                    twoStepVerificationActivity.b0 = bkcVar;
+                    twoStepVerificationActivity.y0(new w75(T, twoStepVerificationActivity, (byte) 1));
+                    return;
+                }
                 return;
         }
+    }
+
+    public yu0(boolean[] zArr, int i, long j, long j2, vu0 vu0Var) {
+        this.e = zArr;
+        this.c = i;
+        this.b = j;
+        this.d = j2;
+        this.f = vu0Var;
     }
 }

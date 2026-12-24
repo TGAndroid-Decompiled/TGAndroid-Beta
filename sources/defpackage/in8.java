@@ -1,37 +1,84 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class in8 extends xf0 {
-    public final Paint K;
-    public long L;
-    public Drawable M;
-    public Drawable N;
-    public final mn8 O;
+import android.widget.FrameLayout;
+import androidx.core.widget.NestedScrollView;
+public final class in8 extends lzb {
+    public boolean a;
+    public float b;
+    public NestedScrollView c;
+    public FrameLayout d;
 
-    public in8(mn8 mn8Var, Context context) {
+    public in8(Context context) {
         super(context);
-        this.O = mn8Var;
-        this.K = new Paint(1);
+        this.a = false;
+        this.b = 1.0f;
     }
 
-    @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.in8.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        super.onMeasure(i, i2);
-        mn8 mn8Var = this.O;
-        p07 p07Var = mn8Var.N;
-        if (p07Var != null && p07Var.M) {
-            z = true;
-        } else {
-            z = false;
+    public final void b(int i, boolean z) {
+        super.setVisibility(i);
+        if (this.a && z) {
+            this.c.setVisibility(i);
         }
-        mn8Var.l(z);
+    }
+
+    @Override
+    public float getAlpha() {
+        if (this.a) {
+            return this.b;
+        }
+        return super.getAlpha();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.d != null && getParent() == this.d) {
+            this.a = true;
+            this.c.setVisibility(getVisibility());
+            this.c.setAlpha(this.b);
+            super.setAlpha(1.0f);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.a) {
+            this.a = false;
+            this.c.setVisibility(8);
+            super.setAlpha(this.b);
+        }
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        this.b = f;
+        if (this.a) {
+            this.c.setAlpha(f);
+        } else {
+            super.setAlpha(f);
+        }
+    }
+
+    public void setContainer(FrameLayout frameLayout) {
+        this.d = frameLayout;
+    }
+
+    public void setScrollView(NestedScrollView nestedScrollView) {
+        this.c = nestedScrollView;
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        if (this.a) {
+            this.c.invalidate();
+        }
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        b(i, true);
     }
 }

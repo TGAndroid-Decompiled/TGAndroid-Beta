@@ -1,3 +1,3 @@
 package defpackage;
-public interface zo5 {
+public final class zo5 extends ddd {
 }

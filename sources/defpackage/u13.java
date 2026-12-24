@@ -1,3 +1,3 @@
 package defpackage;
-public final class u13 extends Error {
+public abstract class u13 {
 }

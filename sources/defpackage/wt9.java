@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class wt9 extends oa5 {
+public interface wt9 {
 }

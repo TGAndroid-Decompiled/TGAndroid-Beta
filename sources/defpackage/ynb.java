@@ -1,89 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.util.TypedValue;
-import android.view.View;
-public final class ynb extends View {
-    public final String a;
-    public final String b;
-    public final bi9 c;
-    public final Paint d;
-    public final TextPaint e;
-    public final TextPaint f;
-    public final RectF h;
-    public float n;
-    public final Rect r;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
+public final class ynb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final qob b;
 
-    public ynb(Context context, int i, String str, String str2) {
-        super(context);
-        this.r = new Rect();
-        this.a = str;
-        this.b = str2;
-        bi9 bi9Var = new bi9(i, cm.M(36.0f), cm.M(36.0f), true, null);
-        this.c = bi9Var;
-        bi9Var.G(1);
-        bi9Var.N(this);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setColor(383310040);
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
-        textPaint.setTypeface(cm.o());
-        TextPaint textPaint2 = new TextPaint(1);
-        this.f = textPaint2;
-        textPaint2.setColor(-1761607681);
-        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
-        this.h = new RectF();
+    public ynb(qob qobVar, byte b) {
+        this.a = b;
+        this.b = qobVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int M = cm.M(40.0f);
-        int M2 = (int) ((cm.M(8.0f) * this.n) + cm.M(36.0f));
-        int i = M2 / 2;
-        int i2 = M - i;
-        int measuredHeight = (getMeasuredHeight() / 2) - i;
-        bi9 bi9Var = this.c;
-        bi9Var.setBounds(i2, measuredHeight, i2 + M2, M2 + measuredHeight);
-        bi9Var.draw(canvas);
-        if (this.n > 0.0f) {
-            float O = (1.0f - this.n) * cm.O(4.0f);
-            float f = O * 2.0f;
-            float measuredWidth = getMeasuredWidth() - f;
-            float measuredHeight2 = getMeasuredHeight() - f;
-            RectF rectF = this.h;
-            rectF.set(O, O, measuredWidth, measuredHeight2);
-            int i3 = (int) (this.n * 30.0f);
-            Paint paint = this.d;
-            paint.setAlpha(i3);
-            canvas.drawRoundRect(rectF, cm.O(12.0f), cm.O(12.0f), paint);
-            canvas.save();
-            float f2 = this.n;
-            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        vg8 currentPeerView;
+        byte b = this.a;
+        qob qobVar = this.b;
+        switch (b) {
+            case 0:
+                qobVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qobVar.l();
+                eob eobVar = qobVar.s;
+                if (eobVar != null) {
+                    eobVar.invalidate();
+                }
+                eh6 eh6Var = qobVar.B0;
+                if (eh6Var != null) {
+                    eh6Var.F((1.0f - qobVar.W) * qobVar.V);
+                    return;
+                }
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qobVar.V = floatValue;
+                fob fobVar = qobVar.w;
+                if (fobVar != null && floatValue > 0.6f && pp5.c && fobVar.a) {
+                    fobVar.a(false);
+                }
+                eh6 eh6Var2 = qobVar.B0;
+                if (eh6Var2 != null) {
+                    eh6Var2.F((1.0f - qobVar.W) * qobVar.V);
+                }
+                qobVar.l();
+                eob eobVar2 = qobVar.s;
+                if (eobVar2 != null) {
+                    eobVar2.invalidate();
+                    return;
+                }
+                return;
+            case 2:
+                qobVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qobVar.e0 = Utilities.i(qobVar.a0 / bm.M(200.0f), 1.0f, 0.0f);
+                gob gobVar = qobVar.o0;
+                if (gobVar == null) {
+                    currentPeerView = null;
+                } else {
+                    currentPeerView = gobVar.getCurrentPeerView();
+                }
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    return;
+                }
+                return;
+            default:
+                qobVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qobVar.w.invalidate();
+                return;
         }
-        canvas.drawText(this.a, cm.O(80.0f), (getMeasuredHeight() / 2.0f) - cm.O(4.0f), this.e);
-        canvas.drawText(this.b, cm.O(80.0f), cm.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
-        if (this.n > 0.0f) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int M = cm.M(40.0f);
-        int M2 = cm.M(36.0f);
-        int i3 = M2 / 2;
-        int i4 = M - i3;
-        int measuredHeight = (getMeasuredHeight() / 2) - i3;
-        this.c.setBounds(i4, measuredHeight, i4 + M2, M2 + measuredHeight);
     }
 }

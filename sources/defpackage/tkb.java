@@ -1,68 +1,94 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ContextThemeWrapper;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-public abstract class tkb extends View {
-    public final Paint a;
-    private final Path b;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
+public final class tkb extends xkc {
+    public static final int b = 0;
 
-    public tkb(ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new Path();
-        paint.setColor(-1);
-        paint.setAlpha(40);
-        setLayerType(2, null);
+    static {
+        xkc.h(new xkc());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M = cm.M(10.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        canvas.save();
-        RectF rectF = cm.P;
-        float f2 = M + measuredWidth;
-        rectF.set(M, M, f2, f2);
-        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
-        float f3 = measuredWidth / 7.0f;
-        this.b.rewind();
-        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        int M2 = cm.M(10.0f);
-        canvas.save();
-        canvas.translate(rectF.left, rectF.top);
-        float f4 = M2;
-        int width = ((int) (rectF.width() / f4)) + 1;
-        int height = ((int) (rectF.height() / f4)) + 1;
-        for (int i = 0; i < height; i++) {
-            canvas.save();
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = i2 % 2;
-                if ((i3 == 0 && i % 2 == 0) || (i3 != 0 && i % 2 != 0)) {
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
-                } else {
-                    canvas2 = canvas;
-                }
-                canvas2.translate(f4, 0.0f);
-                i2++;
-                canvas = canvas2;
-            }
-            Canvas canvas3 = canvas;
-            canvas3.restore();
-            canvas3.translate(0.0f, f4);
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        TLRPC.WebPage webPage;
+        boolean z2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        String str;
+        ukb ukbVar = (ukb) view;
+        Object obj = ykcVar.H;
+        if (obj instanceof TLRPC.WebPage) {
+            webPage = (TLRPC.WebPage) obj;
+        } else {
+            webPage = null;
         }
-        Canvas canvas4 = canvas;
-        canvas4.restore();
-        canvas4.restore();
+        View.OnClickListener onClickListener = ykcVar.E;
+        jo joVar = ukbVar.e;
+        ImageView imageView = ukbVar.b;
+        ImageView imageView2 = ukbVar.c;
+        if (webPage != null && !(webPage instanceof TLRPC.TL_webPagePending)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        float f5 = 0.0f;
+        float f6 = 1.0f;
+        if (z2) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        imageView.setAlpha(f);
+        if (z2) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.4f;
+        }
+        imageView.setScaleX(f2);
+        if (z2) {
+            f3 = 1.0f;
+        } else {
+            f3 = 0.4f;
+        }
+        imageView.setScaleY(f3);
+        if (!z2) {
+            f5 = 1.0f;
+        }
+        imageView2.setAlpha(f5);
+        if (z2) {
+            f4 = 0.4f;
+        } else {
+            f4 = 1.0f;
+        }
+        imageView2.setScaleX(f4);
+        if (z2) {
+            f6 = 0.4f;
+        }
+        imageView2.setScaleY(f6);
+        jo joVar2 = ukbVar.d;
+        if (z2) {
+            if (TextUtils.isEmpty(webPage.site_name)) {
+                str = webPage.title;
+            } else {
+                str = webPage.site_name;
+            }
+            joVar2.c(str, false, true);
+            joVar.c(webPage.description, false, true);
+        } else {
+            joVar2.c(ukbVar.h, false, true);
+            joVar.c(ukbVar.n, false, true);
+        }
+        ukbVar.f.setOnClickListener(onClickListener);
+    }
+
+    @Override
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new ukb(context);
     }
 }

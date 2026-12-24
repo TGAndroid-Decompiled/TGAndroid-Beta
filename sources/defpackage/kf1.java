@@ -1,325 +1,624 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.os.Handler;
-import android.view.Gravity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
+import android.text.SpannableStringBuilder;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class kf1 extends ne7 implements View.OnKeyListener, PopupWindow.OnDismissListener {
-    public View H;
-    public View I;
-    public int J;
-    public boolean K;
-    public boolean L;
-    public int M;
-    public int N;
-    public boolean P;
-    public we7 Q;
-    public ViewTreeObserver R;
-    public oe7 S;
-    public boolean T;
-    public final Context b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final Handler f;
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final vq r = new vq(this, (byte) 2);
-    public final jd s = new jd(this, (byte) 5);
-    public final y2a w = new y2a(this, (byte) 16);
-    public int x = 0;
-    public int y = 0;
-    public boolean O = false;
+import java.util.List;
+public final class kf1 extends nf1 {
+    public final m88 h = new m88();
+    public final jf1 i = new jf1();
+    public int j = -1;
+    public final int k;
+    public final if1[] l;
+    public if1 m;
+    public List n;
+    public List o;
+    public jf1 p;
+    public int q;
 
-    public kf1(Context context, View view, int i, boolean z) {
-        this.b = context;
-        this.H = view;
-        this.d = i;
-        this.e = z;
-        WeakHashMap weakHashMap = c2d.a;
-        this.J = view.getLayoutDirection() != 1 ? 1 : 0;
-        Resources resources = context.getResources();
-        this.c = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(2131165207));
-        this.f = new Handler();
-    }
-
-    @Override
-    public final boolean a() {
-        ArrayList arrayList = this.n;
-        if (arrayList.size() <= 0 || !((jf1) arrayList.get(0)).a.S.isShowing()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean b(gwb gwbVar) {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            jf1 jf1Var = (jf1) obj;
-            if (gwbVar == jf1Var.b) {
-                jf1Var.a.c.requestFocus();
-                return true;
+    public kf1(int i, List list) {
+        this.k = i == -1 ? 1 : i;
+        if (list != null) {
+            byte[] bArr = bn2.a;
+            if (list.size() == 1 && ((byte[]) list.get(0)).length == 1) {
+                byte b = ((byte[]) list.get(0))[0];
             }
         }
-        if (!gwbVar.hasVisibleItems()) {
-            return false;
-        }
-        l(gwbVar);
-        we7 we7Var = this.Q;
-        if (we7Var != null) {
-            we7Var.P(gwbVar);
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final jx3 d() {
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        return ((jf1) y40.g(1, arrayList)).a.c;
-    }
-
-    @Override
-    public final void dismiss() {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        if (size > 0) {
-            jf1[] jf1VarArr = (jf1[]) arrayList.toArray(new jf1[size]);
-            for (int i = size - 1; i >= 0; i--) {
-                jf1 jf1Var = jf1VarArr[i];
-                if (jf1Var.a.S.isShowing()) {
-                    jf1Var.a.dismiss();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void f(de7 de7Var, boolean z) {
-        int i;
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
+        this.l = new if1[8];
         int i2 = 0;
         while (true) {
-            if (i2 < size) {
-                if (de7Var == ((jf1) arrayList.get(i2)).b) {
-                    break;
-                }
+            if1[] if1VarArr = this.l;
+            if (i2 < 8) {
+                if1VarArr[i2] = new if1();
                 i2++;
             } else {
-                i2 = -1;
-                break;
-            }
-        }
-        if (i2 >= 0) {
-            int i3 = i2 + 1;
-            if (i3 < arrayList.size()) {
-                ((jf1) arrayList.get(i3)).b.c(false);
-            }
-            jf1 jf1Var = (jf1) arrayList.remove(i2);
-            de7 de7Var2 = jf1Var.b;
-            ve7 ve7Var = jf1Var.a;
-            oq oqVar = ve7Var.S;
-            de7Var2.r(this);
-            if (this.T) {
-                re7.b(oqVar, null);
-                oqVar.setAnimationStyle(0);
-            }
-            ve7Var.dismiss();
-            int size2 = arrayList.size();
-            if (size2 > 0) {
-                this.J = ((jf1) arrayList.get(size2 - 1)).c;
-            } else {
-                View view = this.H;
-                WeakHashMap weakHashMap = c2d.a;
-                if (view.getLayoutDirection() == 1) {
-                    i = 0;
-                } else {
-                    i = 1;
-                }
-                this.J = i;
-            }
-            if (size2 == 0) {
-                dismiss();
-                we7 we7Var = this.Q;
-                if (we7Var != null) {
-                    we7Var.f(de7Var, true);
-                }
-                ViewTreeObserver viewTreeObserver = this.R;
-                if (viewTreeObserver != null) {
-                    if (viewTreeObserver.isAlive()) {
-                        this.R.removeGlobalOnLayoutListener(this.r);
-                    }
-                    this.R = null;
-                }
-                this.I.removeOnAttachStateChangeListener(this.s);
-                this.S.onDismiss();
-            } else if (z) {
-                ((jf1) arrayList.get(0)).b.c(false);
+                this.m = if1VarArr[0];
+                return;
             }
         }
     }
 
     @Override
-    public final void g() {
-        if (!a()) {
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            boolean z = false;
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                u((de7) obj);
-            }
-            arrayList.clear();
-            View view = this.H;
-            this.I = view;
-            if (view != null) {
-                if (this.R == null) {
-                    z = true;
-                }
-                ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-                this.R = viewTreeObserver;
-                if (z) {
-                    viewTreeObserver.addOnGlobalLayoutListener(this.r);
-                }
-                this.I.addOnAttachStateChangeListener(this.s);
-            }
-        }
+    public final of1 f() {
+        List list = this.n;
+        this.o = list;
+        list.getClass();
+        return new of1(list);
     }
 
     @Override
-    public final void h(we7 we7Var) {
-        this.Q = we7Var;
+    public final void flush() {
+        super.flush();
+        this.n = null;
+        this.o = null;
+        this.q = 0;
+        this.m = this.l[0];
+        l();
+        this.p = null;
     }
 
     @Override
-    public final void j() {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ListAdapter adapter = ((jf1) obj).a.c.getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                adapter = ((HeaderViewListAdapter) adapter).getWrappedAdapter();
-            }
-            ((ae7) adapter).notifyDataSetChanged();
-        }
-    }
-
-    @Override
-    public final void l(de7 de7Var) {
-        de7Var.b(this, this.b);
-        if (a()) {
-            u(de7Var);
-        } else {
-            this.h.add(de7Var);
-        }
-    }
-
-    @Override
-    public final void n(View view) {
-        if (this.H != view) {
-            this.H = view;
-            int i = this.x;
-            WeakHashMap weakHashMap = c2d.a;
-            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
-        }
-    }
-
-    @Override
-    public final void o(boolean z) {
-        this.O = z;
-    }
-
-    @Override
-    public final void onDismiss() {
+    public final void g(lf1 lf1Var) {
+        boolean z;
         jf1 jf1Var;
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (true) {
-            if (i < size) {
-                jf1Var = (jf1) arrayList.get(i);
-                if (!jf1Var.a.S.isShowing()) {
-                    break;
-                }
-                i++;
+        ByteBuffer byteBuffer = lf1Var.c;
+        byteBuffer.getClass();
+        byte[] array = byteBuffer.array();
+        int limit = byteBuffer.limit();
+        m88 m88Var = this.h;
+        m88Var.L(limit, array);
+        while (m88Var.a() >= 3) {
+            int A = m88Var.A();
+            int i = A & 3;
+            boolean z2 = false;
+            if ((A & 4) == 4) {
+                z = true;
             } else {
-                jf1Var = null;
-                break;
+                z = false;
             }
-        }
-        if (jf1Var != null) {
-            jf1Var.b.c(false);
+            byte A2 = (byte) m88Var.A();
+            byte A3 = (byte) m88Var.A();
+            if (i == 2 || i == 3) {
+                if (z) {
+                    if (i == 3) {
+                        j();
+                        int i2 = (A2 & 192) >> 6;
+                        int i3 = this.j;
+                        if (i3 != -1 && i2 != (i3 + 1) % 4) {
+                            l();
+                            rtd.f("Cea708Decoder", "Sequence number discontinuity. previous=" + this.j + " current=" + i2);
+                        }
+                        this.j = i2;
+                        int i4 = A2 & 63;
+                        if (i4 == 0) {
+                            i4 = 64;
+                        }
+                        jf1Var = new jf1(i2, i4);
+                        this.p = jf1Var;
+                        byte[] bArr = jf1Var.b;
+                        jf1Var.e = 1;
+                        bArr[0] = A3;
+                    } else {
+                        if (i == 2) {
+                            z2 = true;
+                        }
+                        uaf.f(z2);
+                        jf1 jf1Var2 = this.p;
+                        if (jf1Var2 == null) {
+                            rtd.c("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
+                        } else {
+                            byte[] bArr2 = jf1Var2.b;
+                            int i5 = jf1Var2.e;
+                            int i6 = i5 + 1;
+                            jf1Var2.e = i6;
+                            bArr2[i5] = A2;
+                            jf1Var2.e = i5 + 2;
+                            bArr2[i6] = A3;
+                            jf1Var = jf1Var2;
+                        }
+                    }
+                    if (jf1Var.e == (jf1Var.d << 1) - 1) {
+                        j();
+                    }
+                }
+            }
         }
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 1 && i == 82) {
-            dismiss();
+    public final String getName() {
+        return "Cea708Decoder";
+    }
+
+    @Override
+    public final boolean i() {
+        if (this.n != this.o) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final void p(int i) {
-        if (this.x != i) {
-            this.x = i;
-            View view = this.H;
-            WeakHashMap weakHashMap = c2d.a;
-            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
+    public final void j() {
+        boolean z;
+        int i;
+        int i2;
+        if1 if1Var;
+        jf1 jf1Var = this.p;
+        if (jf1Var == null) {
+            return;
         }
+        if (jf1Var.e != (jf1Var.d << 1) - 1) {
+            rtd.b("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.p.d << 1) - 1) + ", but current index is " + this.p.e + " (sequence number " + this.p.c + ");");
+        }
+        jf1 jf1Var2 = this.p;
+        byte[] bArr = jf1Var2.b;
+        int i3 = jf1Var2.e;
+        jf1 jf1Var3 = this.i;
+        jf1Var3.j(i3, bArr);
+        boolean z2 = false;
+        while (true) {
+            if (jf1Var3.b() > 0) {
+                int i4 = 3;
+                int f = jf1Var3.f(3);
+                int f2 = jf1Var3.f(5);
+                int i5 = 2;
+                if (f == 7) {
+                    jf1Var3.n(2);
+                    f = jf1Var3.f(6);
+                    if (f < 7) {
+                        vu8.q(f, "Invalid extended service number: ", "Cea708Decoder");
+                    }
+                }
+                if (f2 == 0) {
+                    if (f != 0) {
+                        rtd.f("Cea708Decoder", "serviceNumber is non-zero (" + f + ") when blockSize is 0");
+                    }
+                } else if (f != this.k) {
+                    jf1Var3.o(f2);
+                } else {
+                    int i6 = (jf1Var3.c << 3) + jf1Var3.d + (f2 << 3);
+                    while ((jf1Var3.c << i4) + jf1Var3.d < i6) {
+                        int f3 = jf1Var3.f(8);
+                        if (f3 != 16) {
+                            if (f3 <= 31) {
+                                if (f3 != 0) {
+                                    if (f3 != i4) {
+                                        if (f3 != 8) {
+                                            switch (f3) {
+                                                case 12:
+                                                    l();
+                                                    break;
+                                                case 13:
+                                                    this.m.a('\n');
+                                                    break;
+                                                case 14:
+                                                    break;
+                                                default:
+                                                    if (f3 >= 17 && f3 <= 23) {
+                                                        rtd.f("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + f3);
+                                                        jf1Var3.n(8);
+                                                        break;
+                                                    } else if (f3 >= 24 && f3 <= 31) {
+                                                        rtd.f("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + f3);
+                                                        jf1Var3.n(16);
+                                                        break;
+                                                    } else {
+                                                        vu8.q(f3, "Invalid C0 command: ", "Cea708Decoder");
+                                                        break;
+                                                    }
+                                            }
+                                        } else {
+                                            SpannableStringBuilder spannableStringBuilder = this.m.b;
+                                            int length = spannableStringBuilder.length();
+                                            if (length > 0) {
+                                                spannableStringBuilder.delete(length - 1, length);
+                                            }
+                                        }
+                                    } else {
+                                        this.n = k();
+                                    }
+                                }
+                                i2 = i4;
+                                i = i5;
+                            } else if (f3 <= 127) {
+                                if1 if1Var2 = this.m;
+                                if (f3 == 127) {
+                                    if1Var2.a((char) 9835);
+                                } else {
+                                    if1Var2.a((char) (f3 & 255));
+                                }
+                                i2 = i4;
+                                i = i5;
+                                z2 = true;
+                            } else {
+                                if (f3 <= 159) {
+                                    if1[] if1VarArr = this.l;
+                                    switch (f3) {
+                                        case 128:
+                                        case 129:
+                                        case 130:
+                                        case 131:
+                                        case 132:
+                                        case 133:
+                                        case 134:
+                                        case 135:
+                                            z = true;
+                                            int i7 = f3 - 128;
+                                            if (this.q != i7) {
+                                                this.q = i7;
+                                                this.m = if1VarArr[i7];
+                                                break;
+                                            }
+                                            break;
+                                        case 136:
+                                            z = true;
+                                            for (int i8 = 1; i8 <= 8; i8++) {
+                                                if (jf1Var3.e()) {
+                                                    if1 if1Var3 = if1VarArr[8 - i8];
+                                                    if1Var3.a.clear();
+                                                    if1Var3.b.clear();
+                                                    if1Var3.o = -1;
+                                                    if1Var3.p = -1;
+                                                    if1Var3.q = -1;
+                                                    if1Var3.s = -1;
+                                                    if1Var3.u = 0;
+                                                }
+                                            }
+                                            break;
+                                        case 137:
+                                            for (int i9 = 1; i9 <= 8; i9++) {
+                                                if (jf1Var3.e()) {
+                                                    if1VarArr[8 - i9].d = true;
+                                                }
+                                            }
+                                            z = true;
+                                            break;
+                                        case 138:
+                                            for (int i10 = 1; i10 <= 8; i10++) {
+                                                if (jf1Var3.e()) {
+                                                    if1VarArr[8 - i10].d = false;
+                                                }
+                                            }
+                                            z = true;
+                                            break;
+                                        case 139:
+                                            for (int i11 = 1; i11 <= 8; i11++) {
+                                                if (jf1Var3.e()) {
+                                                    if1VarArr[8 - i11].d = !if1Var.d;
+                                                }
+                                            }
+                                            z = true;
+                                            break;
+                                        case 140:
+                                            for (int i12 = 1; i12 <= 8; i12++) {
+                                                if (jf1Var3.e()) {
+                                                    if1VarArr[8 - i12].d();
+                                                }
+                                            }
+                                            z = true;
+                                            break;
+                                        case 141:
+                                            jf1Var3.n(8);
+                                            z = true;
+                                            break;
+                                        case 142:
+                                            z = true;
+                                            break;
+                                        case 143:
+                                            l();
+                                            z = true;
+                                            break;
+                                        case 144:
+                                            int i13 = i5;
+                                            if (!this.m.c) {
+                                                jf1Var3.n(16);
+                                            } else {
+                                                jf1Var3.f(4);
+                                                jf1Var3.f(i13);
+                                                jf1Var3.f(i13);
+                                                boolean e = jf1Var3.e();
+                                                boolean e2 = jf1Var3.e();
+                                                jf1Var3.f(3);
+                                                jf1Var3.f(3);
+                                                this.m.e(e, e2);
+                                            }
+                                            z = true;
+                                            break;
+                                        case 145:
+                                            if (!this.m.c) {
+                                                jf1Var3.n(24);
+                                            } else {
+                                                int c = if1.c(jf1Var3.f(2), jf1Var3.f(2), jf1Var3.f(2), jf1Var3.f(2));
+                                                int c2 = if1.c(jf1Var3.f(2), jf1Var3.f(2), jf1Var3.f(2), jf1Var3.f(2));
+                                                jf1Var3.n(2);
+                                                if1.c(jf1Var3.f(2), jf1Var3.f(2), jf1Var3.f(2), 0);
+                                                this.m.f(c, c2);
+                                            }
+                                            z = true;
+                                            break;
+                                        case 146:
+                                            if (!this.m.c) {
+                                                jf1Var3.n(16);
+                                            } else {
+                                                jf1Var3.n(4);
+                                                int f4 = jf1Var3.f(4);
+                                                jf1Var3.n(2);
+                                                jf1Var3.f(6);
+                                                if1 if1Var4 = this.m;
+                                                if (if1Var4.u != f4) {
+                                                    if1Var4.a('\n');
+                                                }
+                                                if1Var4.u = f4;
+                                            }
+                                            z = true;
+                                            break;
+                                        case 147:
+                                        case 148:
+                                        case 149:
+                                        case 150:
+                                        default:
+                                            vu8.q(f3, "Invalid C1 command: ", "Cea708Decoder");
+                                            z = true;
+                                            break;
+                                        case 151:
+                                            if (!this.m.c) {
+                                                jf1Var3.n(32);
+                                            } else {
+                                                int c3 = if1.c(jf1Var3.f(2), jf1Var3.f(2), jf1Var3.f(2), jf1Var3.f(2));
+                                                jf1Var3.f(2);
+                                                if1.c(jf1Var3.f(2), jf1Var3.f(2), jf1Var3.f(2), 0);
+                                                jf1Var3.e();
+                                                jf1Var3.e();
+                                                jf1Var3.f(2);
+                                                jf1Var3.f(2);
+                                                int f5 = jf1Var3.f(2);
+                                                jf1Var3.n(8);
+                                                if1 if1Var5 = this.m;
+                                                if1Var5.n = c3;
+                                                if1Var5.k = f5;
+                                            }
+                                            z = true;
+                                            break;
+                                        case 152:
+                                        case 153:
+                                        case 154:
+                                        case 155:
+                                        case 156:
+                                        case 157:
+                                        case 158:
+                                        case 159:
+                                            int i14 = f3 - 152;
+                                            if1 if1Var6 = if1VarArr[i14];
+                                            jf1Var3.n(i5);
+                                            boolean e3 = jf1Var3.e();
+                                            jf1Var3.n(i5);
+                                            int f6 = jf1Var3.f(i4);
+                                            boolean e4 = jf1Var3.e();
+                                            int f7 = jf1Var3.f(7);
+                                            int f8 = jf1Var3.f(8);
+                                            int f9 = jf1Var3.f(4);
+                                            int f10 = jf1Var3.f(4);
+                                            jf1Var3.n(i5);
+                                            jf1Var3.n(6);
+                                            jf1Var3.n(i5);
+                                            int f11 = jf1Var3.f(3);
+                                            int f12 = jf1Var3.f(3);
+                                            ArrayList arrayList = if1Var6.a;
+                                            if1Var6.c = true;
+                                            if1Var6.d = e3;
+                                            if1Var6.e = f6;
+                                            if1Var6.f = e4;
+                                            if1Var6.g = f7;
+                                            if1Var6.h = f8;
+                                            if1Var6.i = f9;
+                                            int i15 = f10 + 1;
+                                            if (if1Var6.j != i15) {
+                                                if1Var6.j = i15;
+                                                while (true) {
+                                                    if (arrayList.size() >= if1Var6.j || arrayList.size() >= 15) {
+                                                        arrayList.remove(0);
+                                                    }
+                                                }
+                                            }
+                                            if (f11 != 0 && if1Var6.l != f11) {
+                                                if1Var6.l = f11;
+                                                int i16 = f11 - 1;
+                                                int i17 = if1.B[i16];
+                                                boolean z3 = if1.A[i16];
+                                                int i18 = if1.y[i16];
+                                                int i19 = if1.z[i16];
+                                                int i20 = if1.x[i16];
+                                                if1Var6.n = i17;
+                                                if1Var6.k = i20;
+                                            }
+                                            if (f12 != 0 && if1Var6.m != f12) {
+                                                if1Var6.m = f12;
+                                                int i21 = f12 - 1;
+                                                int i22 = if1.D[i21];
+                                                int i23 = if1.C[i21];
+                                                if1Var6.e(false, false);
+                                                if1Var6.f(if1.v, if1.E[i21]);
+                                            }
+                                            if (this.q != i14) {
+                                                this.q = i14;
+                                                this.m = if1VarArr[i14];
+                                            }
+                                            z = true;
+                                            break;
+                                    }
+                                } else {
+                                    z = true;
+                                    if (f3 <= 255) {
+                                        this.m.a((char) (f3 & 255));
+                                    } else {
+                                        vu8.q(f3, "Invalid base command: ", "Cea708Decoder");
+                                        i = 2;
+                                        i2 = 3;
+                                    }
+                                }
+                                z2 = z;
+                                i = 2;
+                                i2 = 3;
+                            }
+                        } else {
+                            z = true;
+                            int f13 = jf1Var3.f(8);
+                            if (f13 <= 31) {
+                                if (f13 > 7) {
+                                    if (f13 <= 15) {
+                                        jf1Var3.n(8);
+                                    } else if (f13 <= 23) {
+                                        jf1Var3.n(16);
+                                    } else if (f13 <= 31) {
+                                        jf1Var3.n(24);
+                                    }
+                                }
+                            } else if (f13 <= 127) {
+                                if (f13 != 32) {
+                                    if (f13 != 33) {
+                                        if (f13 != 37) {
+                                            if (f13 != 42) {
+                                                if (f13 != 44) {
+                                                    if (f13 != 63) {
+                                                        if (f13 != 57) {
+                                                            if (f13 != 58) {
+                                                                if (f13 != 60) {
+                                                                    if (f13 != 61) {
+                                                                        switch (f13) {
+                                                                            case 48:
+                                                                                this.m.a((char) 9608);
+                                                                                break;
+                                                                            case 49:
+                                                                                this.m.a((char) 8216);
+                                                                                break;
+                                                                            case 50:
+                                                                                this.m.a((char) 8217);
+                                                                                break;
+                                                                            case 51:
+                                                                                this.m.a((char) 8220);
+                                                                                break;
+                                                                            case 52:
+                                                                                this.m.a((char) 8221);
+                                                                                break;
+                                                                            case 53:
+                                                                                this.m.a((char) 8226);
+                                                                                break;
+                                                                            default:
+                                                                                switch (f13) {
+                                                                                    case 118:
+                                                                                        this.m.a((char) 8539);
+                                                                                        break;
+                                                                                    case 119:
+                                                                                        this.m.a((char) 8540);
+                                                                                        break;
+                                                                                    case 120:
+                                                                                        this.m.a((char) 8541);
+                                                                                        break;
+                                                                                    case 121:
+                                                                                        this.m.a((char) 8542);
+                                                                                        break;
+                                                                                    case 122:
+                                                                                        this.m.a((char) 9474);
+                                                                                        break;
+                                                                                    case 123:
+                                                                                        this.m.a((char) 9488);
+                                                                                        break;
+                                                                                    case 124:
+                                                                                        this.m.a((char) 9492);
+                                                                                        break;
+                                                                                    case 125:
+                                                                                        this.m.a((char) 9472);
+                                                                                        break;
+                                                                                    case 126:
+                                                                                        this.m.a((char) 9496);
+                                                                                        break;
+                                                                                    case 127:
+                                                                                        this.m.a((char) 9484);
+                                                                                        break;
+                                                                                    default:
+                                                                                        vu8.q(f13, "Invalid G2 character: ", "Cea708Decoder");
+                                                                                        break;
+                                                                                }
+                                                                        }
+                                                                    } else {
+                                                                        this.m.a((char) 8480);
+                                                                    }
+                                                                } else {
+                                                                    this.m.a((char) 339);
+                                                                }
+                                                            } else {
+                                                                this.m.a((char) 353);
+                                                            }
+                                                        } else {
+                                                            this.m.a((char) 8482);
+                                                        }
+                                                    } else {
+                                                        this.m.a((char) 376);
+                                                    }
+                                                } else {
+                                                    this.m.a((char) 338);
+                                                }
+                                            } else {
+                                                this.m.a((char) 352);
+                                            }
+                                        } else {
+                                            this.m.a((char) 8230);
+                                        }
+                                    } else {
+                                        this.m.a((char) 160);
+                                    }
+                                } else {
+                                    this.m.a(' ');
+                                }
+                                z2 = z;
+                            } else if (f13 <= 159) {
+                                if (f13 <= 135) {
+                                    jf1Var3.n(32);
+                                } else if (f13 <= 143) {
+                                    jf1Var3.n(40);
+                                } else if (f13 <= 159) {
+                                    i = 2;
+                                    jf1Var3.n(2);
+                                    i2 = 3;
+                                    jf1Var3.n(jf1Var3.f(6) << 3);
+                                }
+                            } else {
+                                i = 2;
+                                i2 = 3;
+                                if (f13 <= 255) {
+                                    if (f13 == 160) {
+                                        this.m.a((char) 13252);
+                                    } else {
+                                        vu8.q(f13, "Invalid G3 character: ", "Cea708Decoder");
+                                        this.m.a('_');
+                                    }
+                                    z2 = true;
+                                } else {
+                                    vu8.q(f13, "Invalid extended command: ", "Cea708Decoder");
+                                }
+                            }
+                            i = 2;
+                            i2 = 3;
+                        }
+                        i5 = i;
+                        i4 = i2;
+                    }
+                }
+            }
+        }
+        if (z2) {
+            this.n = k();
+        }
+        this.p = null;
     }
 
-    @Override
-    public final void q(int i) {
-        this.K = true;
-        this.M = i;
+    public final java.util.List k() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kf1.k():java.util.List");
     }
 
-    @Override
-    public final void r(PopupWindow.OnDismissListener onDismissListener) {
-        this.S = (oe7) onDismissListener;
-    }
-
-    @Override
-    public final void s(boolean z) {
-        this.P = z;
-    }
-
-    @Override
-    public final void t(int i) {
-        this.L = true;
-        this.N = i;
-    }
-
-    public final void u(defpackage.de7 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kf1.u(de7):void");
+    public final void l() {
+        for (int i = 0; i < 8; i++) {
+            this.l[i].d();
+        }
     }
 }

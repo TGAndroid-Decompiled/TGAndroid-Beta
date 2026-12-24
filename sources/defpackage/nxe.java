@@ -1,17 +1,12 @@
 package defpackage;
-public final class nxe implements j58 {
-    public static final nxe a = new Object();
-
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+public abstract class nxe {
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof h43) {
+            return new h43(i1Var, str);
         }
-        throw new ClassCastException();
+        if (exc instanceof b05) {
+            return new b05(i1Var, str);
+        }
+        throw new Exception();
     }
 }

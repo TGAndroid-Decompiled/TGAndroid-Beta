@@ -1,46 +1,31 @@
 package defpackage;
-public final class da6 implements kc8 {
-    public final byte a;
-    public final b4c b;
-    public final float c;
+public final class da6 {
+    public static final da6 a;
+    public static final da6 b;
+    public static final da6 c;
+    public static final da6 d;
+    public static final da6 e;
+    public static final da6[] f;
 
-    public da6(b4c b4cVar, float f, byte b) {
-        this.a = b;
-        this.b = b4cVar;
-        this.c = f;
+    static {
+        ?? r0 = new Enum("DESTROYED", 0);
+        a = r0;
+        ?? r1 = new Enum("INITIALIZED", 1);
+        b = r1;
+        ?? r3 = new Enum("CREATED", 2);
+        c = r3;
+        ?? r5 = new Enum("STARTED", 3);
+        d = r5;
+        ?? r7 = new Enum("RESUMED", 4);
+        e = r7;
+        f = new da6[]{r0, r1, r3, r5, r7};
     }
 
-    @Override
-    public final void d1(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        b4c b4cVar = this.b;
-        switch (b) {
-            case 0:
-                b4cVar.E0 = true;
-                b4cVar.setBaseFontSize((int) (f2 * f));
-                return;
-            default:
-                b4cVar.E0 = true;
-                b4cVar.setBaseFontSize((int) (f2 * f));
-                return;
-        }
+    public static da6 valueOf(String str) {
+        return (da6) Enum.valueOf(da6.class, str);
     }
 
-    @Override
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-        }
-        return baseFontSize / f;
+    public static da6[] values() {
+        return (da6[]) f.clone();
     }
 }

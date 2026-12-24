@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class wbf {
-    public static v03 a(v03 v03Var) {
-        w03 w03Var;
-        v03 intercepted;
-        v03Var.getClass();
-        if (v03Var instanceof w03) {
-            w03Var = (w03) v03Var;
-        } else {
-            w03Var = null;
+public final class wbf implements m08 {
+    public static final wbf a = new Object();
+
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
         }
-        if (w03Var != null && (intercepted = w03Var.intercepted()) != null) {
-            return intercepted;
-        }
-        return v03Var;
+        throw new ClassCastException();
     }
 }

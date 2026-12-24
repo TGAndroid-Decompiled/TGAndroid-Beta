@@ -1,6 +1,4 @@
 package defpackage;
 public interface y0d {
-    void a(long j);
-
-    void b();
+    void c(z0d z0dVar);
 }

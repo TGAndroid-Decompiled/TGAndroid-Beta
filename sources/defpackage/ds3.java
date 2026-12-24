@@ -1,71 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class ds3 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+import java.util.concurrent.CancellationException;
+public abstract class ds3 extends jwb {
+    public int c;
 
-    public ds3(Context context, uyc uycVar) {
-        this.d = context.getApplicationContext();
-        this.e = uycVar;
-        this.c = 15000L;
-        this.h = new vyc();
-        this.g = dzb.a;
+    public ds3(int i) {
+        super(0L, false);
+        this.c = i;
     }
 
-    public static ds3 c(re3 re3Var, qk6 qk6Var) {
-        int i;
-        long nativeSessionNew;
-        yr3 yr3Var = (yr3) re3Var.b;
-        long h = DictationAsr.h(yr3Var);
-        if (h == 0) {
-            return null;
-        }
-        ds3 ds3Var = new ds3(re3Var, qk6Var);
-        String a = yr3Var.a((String) re3Var.c);
-        String str = a.split(",")[0];
-        if (DictationAsr.F()) {
-            i = 4;
+    public abstract nz2 d();
+
+    public Throwable f(Object obj) {
+        hs2 hs2Var;
+        if (obj instanceof hs2) {
+            hs2Var = (hs2) obj;
         } else {
-            i = 2;
+            hs2Var = null;
         }
-        nativeSessionNew = DictationAsr.nativeSessionNew(h, a, str, i, !DictationAsr.F());
-        ds3Var.c = nativeSessionNew;
-        if (nativeSessionNew == 0) {
-            DictationAsr.h0(yr3Var);
+        if (hs2Var == null) {
             return null;
         }
-        return ds3Var;
+        return hs2Var.a;
     }
 
-    public final void a() {
-        String nativeSessionFinish;
-        long j = this.c;
-        if (j != 0) {
-            nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
-            b(nativeSessionFinish);
-            DictationAsr.nativeSessionFree(this.c);
-            this.c = 0L;
-            DictationAsr.h0((yr3) this.e);
+    public final void h(Throwable th) {
+        pse.a(d().getContext(), new Error("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
+    }
+
+    public abstract Object i();
+
+    @Override
+    public final void run() {
+        vlc vlcVar;
+        try {
+            nz2 d = d();
+            d.getClass();
+            bs3 bs3Var = (bs3) d;
+            oz2 oz2Var = bs3Var.e;
+            Object obj = bs3Var.h;
+            a03 context = oz2Var.getContext();
+            Object c = qwd.c(context, obj);
+            f26 f26Var = null;
+            if (c != qwd.a) {
+                vlcVar = ese.c(oz2Var, context, c);
+            } else {
+                vlcVar = null;
+            }
+            a03 context2 = oz2Var.getContext();
+            Object i = i();
+            Throwable f = f(i);
+            if (f == null) {
+                int i2 = this.c;
+                boolean z = true;
+                if (i2 != 1 && i2 != 2) {
+                    z = false;
+                }
+                if (z) {
+                    f26Var = (f26) context2.get(nm5.c);
+                }
+            }
+            if (f26Var != null && !f26Var.isActive()) {
+                CancellationException cancellationException = f26Var.getCancellationException();
+                c(cancellationException);
+                oz2Var.resumeWith(icf.a(cancellationException));
+            } else if (f != null) {
+                oz2Var.resumeWith(new ap9(f));
+            } else {
+                oz2Var.resumeWith(g(i));
+            }
+            if (vlcVar != null && !vlcVar.S()) {
+                return;
+            }
+            qwd.a(context, c);
+        } catch (Throwable th) {
+            h(th);
         }
     }
 
-    public final void b(java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ds3.b(java.lang.String):void");
+    public void c(CancellationException cancellationException) {
     }
 
-    public ds3(re3 re3Var, qk6 qk6Var) {
-        this.g = new StringBuilder();
-        this.h = "";
-        this.d = re3Var;
-        this.e = (yr3) re3Var.b;
-        this.f = qk6Var;
+    public Object g(Object obj) {
+        return obj;
     }
 }

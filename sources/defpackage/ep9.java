@@ -1,34 +1,32 @@
 package defpackage;
-public final class ep9 {
-    public qp9 a;
-    public qp9 b;
-    public xj6 c;
-    public lf4[] d;
-    public boolean e;
-    public short f;
+public abstract class ep9 {
+    public final float a;
+    public final float b;
 
-    public final bb4 a() {
-        boolean z;
-        boolean z2;
-        boolean z3 = true;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
+    public ep9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
+    }
+
+    public static float a(ep9 ep9Var, ep9 ep9Var2) {
+        return s7f.a(ep9Var.a, ep9Var.b, ep9Var2.a, ep9Var2.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ep9) {
+            ep9 ep9Var = (ep9) obj;
+            if (this.a == ep9Var.a && this.b == ep9Var.b) {
+                return true;
+            }
         }
-        mif.a("Must set register function", z);
-        if (this.b != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        mif.a("Must set unregister function", z2);
-        if (this.c == null) {
-            z3 = false;
-        }
-        mif.a("Must set holder", z3);
-        vj6 vj6Var = this.c.b;
-        mif.i(vj6Var, "Key must not be null");
-        return new bb4(new osd(this, this.c, this.d, this.e, this.f), new hsa(this, vj6Var, false, (byte) 12), (byte) 25);
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
     }
 }

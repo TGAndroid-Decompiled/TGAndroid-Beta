@@ -1,32 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class btd extends c4 implements eu9 {
-    public static final Parcelable.Creator<btd> CREATOR = new ird((byte) 10);
-    public final ArrayList a;
-    public final String b;
+import android.content.Context;
+public final class btd implements Runnable {
+    public final byte a;
+    public final xtd b;
 
-    public btd(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    public btd(xtd xtdVar, byte b) {
+        this.a = b;
+        this.b = xtdVar;
     }
 
     @Override
-    public final Status a() {
-        if (this.b != null) {
-            return Status.e;
+    public final void run() {
+        byte b = this.a;
+        xtd xtdVar = this.b;
+        switch (b) {
+            case 0:
+                awb awbVar = xtdVar.e;
+                u37 u37Var = (u37) awbVar.c;
+                if (u37Var == null) {
+                    u37Var = u37.d((Context) awbVar.b);
+                    awbVar.c = u37Var;
+                }
+                u37Var.h(xtdVar);
+                return;
+            default:
+                xtdVar.n();
+                return;
         }
-        return Status.r;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.n(parcel, 1, this.a);
-        hkf.l(parcel, 2, this.b);
-        hkf.s(parcel, r);
     }
 }

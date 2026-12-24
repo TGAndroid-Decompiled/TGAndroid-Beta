@@ -1,23 +1,30 @@
 package defpackage;
-public final class gab implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public gab(afb afbVar, boolean[] zArr, rvc rvcVar) {
-        this.a = (byte) 7;
-        this.b = zArr;
-        this.c = rvcVar;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class gab extends ClickableSpan {
+    public final ry0[] a;
+    public final long b;
+
+    public gab(ry0[] ry0VarArr, long j) {
+        this.a = ry0VarArr;
+        this.b = j;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gab.run():void");
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e T = LaunchActivity.T();
+        if (T != null) {
+            T.presentFragment(zv1.fa(this.b));
+        }
     }
 
-    public gab(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

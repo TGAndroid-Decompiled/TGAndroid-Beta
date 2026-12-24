@@ -1,152 +1,97 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Rect;
 import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-public class oy4 extends ScrollView {
-    public final int a;
-    public final cu6 b;
-    public final ArrayList c;
-    public final ny4 d;
-    public int e;
-    public ly4 f;
-    public boolean h;
-    public int n;
+import org.telegram.messenger.Utilities;
+public final class oy4 extends hy4 {
+    public final byte n0 = 0;
+    public final Object o0;
 
-    public oy4(Context context, int i) {
-        super(context);
-        this.b = new cu6();
-        this.c = new ArrayList();
-        this.a = i;
-        ny4 ny4Var = new ny4(this, context);
-        this.d = ny4Var;
-        setVerticalScrollBarEnabled(false);
-        addView(ny4Var, zdf.c(-2.0f, -1));
+    public oy4(int i, Context context, n83 n83Var, float f, String str) {
+        super(i, context, n83Var, null, true, f, false, false);
+        this.o0 = str;
     }
 
-    public void a(eo5 eo5Var) {
-        ny4 ny4Var = this.d;
-        ArrayList arrayList = ny4Var.c;
-        oy4 oy4Var = ny4Var.r;
-        oy4Var.c.add(eo5Var);
-        if (!eo5Var.d) {
-            oy4Var.b.k(eo5Var.getUid(), eo5Var);
+    @Override
+    public final void a() {
+        switch (this.n0) {
+            case 1:
+                xnb xnbVar = (xnb) this.o0;
+                xnbVar.N0.setTranslationY(xnbVar.n.getMeasuredHeight() - xnbVar.N0.h());
+                imb imbVar = xnbVar.r2;
+                if (imbVar != null) {
+                    imbVar.run();
+                    xnbVar.r2 = null;
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        AnimatorSet animatorSet = ny4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            ny4Var.a.setupEndValues();
-            ny4Var.a.cancel();
-        }
-        ny4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        ny4Var.a = animatorSet2;
-        animatorSet2.addListener(new my4(ny4Var, (byte) 1));
-        ny4Var.a.setDuration(150L);
-        ny4Var.d = eo5Var;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(ny4Var.d, View.SCALE_X, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(ny4Var.d, View.SCALE_Y, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(ny4Var.d, View.ALPHA, 0.0f, 1.0f));
-        ny4Var.addView(eo5Var);
     }
 
-    public void b() {
-        ny4 ny4Var = this.d;
-        ArrayList arrayList = ny4Var.c;
-        oy4 oy4Var = ny4Var.r;
-        oy4Var.h = true;
-        ArrayList arrayList2 = oy4Var.c;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        arrayList2.clear();
-        ArrayList arrayList4 = ny4Var.e;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList3);
-        for (int i = 0; i < arrayList3.size(); i++) {
-            ((eo5) arrayList3.get(i)).setOnClickListener(null);
+    @Override
+    public final void c(boolean z) {
+        switch (this.n0) {
+            case 1:
+                if (((xnb) this.o0).g0 == 0 && z) {
+                    bm.g3(new mcb(this, (byte) 19));
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        AnimatorSet animatorSet = ny4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            ny4Var.a.setupEndValues();
-            ny4Var.a.cancel();
-        }
-        ny4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        ny4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(ny4Var, arrayList3, (byte) 25));
-        arrayList.clear();
-        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-            eo5 eo5Var = (eo5) arrayList3.get(i2);
-            arrayList.add(ObjectAnimator.ofFloat(eo5Var, View.SCALE_X, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(eo5Var, View.SCALE_Y, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(eo5Var, View.ALPHA, 1.0f, 0.0f));
-        }
-        ny4Var.requestLayout();
-    }
-
-    public void c(eo5 eo5Var) {
-        ny4 ny4Var = this.d;
-        ArrayList arrayList = ny4Var.e;
-        ArrayList arrayList2 = ny4Var.c;
-        oy4 oy4Var = ny4Var.r;
-        oy4Var.h = true;
-        if (!eo5Var.d) {
-            oy4Var.b.l(eo5Var.getUid());
-        }
-        oy4Var.c.remove(eo5Var);
-        eo5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = ny4Var.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            ny4Var.a.cancel();
-        }
-        ny4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        ny4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(ny4Var, eo5Var, (byte) 24));
-        ny4Var.a.setDuration(150L);
-        arrayList.clear();
-        arrayList.add(eo5Var);
-        arrayList2.clear();
-        arrayList2.add(ObjectAnimator.ofFloat(eo5Var, View.SCALE_X, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(eo5Var, View.SCALE_Y, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(eo5Var, View.ALPHA, 1.0f, 0.0f));
-        ny4Var.requestLayout();
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        float f = this.e;
-        float y = motionEvent.getY();
-        if (action == 0 && y > f) {
-            return false;
+        switch (this.n0) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < h()) {
+                    xnb xnbVar = (xnb) this.o0;
+                    xnbVar.M0 = true;
+                    xnbVar.d(false);
+                    return true;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public ViewGroup getSpansContainer() {
-        return this.d;
     }
 
     @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.h) {
-            this.h = false;
-            return false;
+    public final String getTitle() {
+        switch (this.n0) {
+            case 0:
+                return (String) this.o0;
+            default:
+                return super.getTitle();
         }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = le9.w(20.0f, this.n, rect.top);
-        rect.bottom = le9.w(50.0f, this.n, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 
-    public void setDelegate(ly4 ly4Var) {
-        this.f = ly4Var;
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.n0) {
+            case 1:
+                super.setTranslationY(f);
+                xnb xnbVar = (xnb) this.o0;
+                if (xnbVar.l2) {
+                    float i = Utilities.i(1.0f - (f / (xnbVar.n.getMeasuredHeight() - xnbVar.N0.h())), 1.0f, 0.0f);
+                    xnbVar.r.b(bm.M(-32.0f) * i);
+                    xnbVar.r.setAlpha(1.0f - (0.6f * i));
+                    xnbVar.j0.setAlpha(1.0f - i);
+                    return;
+                }
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
+    }
+
+    public oy4(xnb xnbVar, int i, Context context, n83 n83Var, mv6 mv6Var, boolean z, boolean z2, boolean z3) {
+        super(i, context, n83Var, mv6Var, z, 1.39f, z2, z3);
+        this.o0 = xnbVar;
     }
 }

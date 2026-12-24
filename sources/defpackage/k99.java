@@ -1,29 +1,32 @@
 package defpackage;
-public final class k99 implements df4, svc {
-    public final mxa a;
 
-    public k99(mxa mxaVar) {
-        this.a = mxaVar;
+import org.telegram.messenger.PushListenerController;
+public final class k99 implements Runnable {
+    public final byte a;
+    public final String b;
+    public final String c;
+    public final long d;
+
+    public k99(String str, String str2, long j, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
     @Override
-    public final void L(int i, float f, float f2, ef4 ef4Var) {
-        this.a.o();
-    }
-
-    @Override
-    public final Object i(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        mxa mxaVar = this.a;
-        mxaVar.j();
-        if (num.intValue() == -1) {
-            mxaVar.i(new j99(mxaVar, (byte) 1), null);
-            return Boolean.TRUE;
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        String str = this.c;
+        String str2 = this.b;
+        switch (b) {
+            case 0:
+                PushListenerController.c(j, str2, str);
+                return;
+            default:
+                PushListenerController.h(j, str2, str);
+                return;
         }
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final void z0(float f, int i) {
     }
 }

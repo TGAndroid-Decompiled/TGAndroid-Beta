@@ -1,97 +1,115 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-public final class qf1 extends c4 {
-    public static final Parcelable.Creator<qf1> CREATOR;
-    public static final cdf K = new cdf(false);
-    public static final omf L = new omf(0);
-    public static final of1 M;
-    public final boolean H;
-    public final cdf I;
-    public omf J;
-    public final String a;
-    public final ArrayList b;
-    public final boolean c;
-    public final be6 d;
-    public final boolean e;
-    public final of1 f;
-    public final boolean h;
-    public final double n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
-    public final ArrayList x;
-    public final boolean y;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+public final class qf1 {
+    public final Paint a;
+    public LinearGradient b;
+    public final Paint c;
+    public LinearGradient d;
+    public final int e;
+    public int f;
+    public float g;
+    public long h;
+    public final Matrix i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public ttc o;
+    public zu8 p;
 
-    static {
-        new b38(b38.c0, b38.d0, 10000L, null, tgf.a("smallIconDrawableResId"), tgf.a("stopLiveStreamDrawableResId"), tgf.a("pauseDrawableResId"), tgf.a("playDrawableResId"), tgf.a("skipNextDrawableResId"), tgf.a("skipPrevDrawableResId"), tgf.a("forwardDrawableResId"), tgf.a("forward10DrawableResId"), tgf.a("forward30DrawableResId"), tgf.a("rewindDrawableResId"), tgf.a("rewind10DrawableResId"), tgf.a("rewind30DrawableResId"), tgf.a("disconnectDrawableResId"), tgf.a("notificationImageSizeDimenResId"), tgf.a("castingToDeviceStringResId"), tgf.a("stopLiveStreamStringResId"), tgf.a("pauseStringResId"), tgf.a("playStringResId"), tgf.a("skipNextStringResId"), tgf.a("skipPrevStringResId"), tgf.a("forwardStringResId"), tgf.a("forward10StringResId"), tgf.a("forward30StringResId"), tgf.a("rewindStringResId"), tgf.a("rewind10StringResId"), tgf.a("rewind30StringResId"), tgf.a("disconnectStringResId"), null, false, false);
-        M = new of1("com.google.android.gms.cast.framework.media.MediaIntentReceiver", null, null, null, false, false);
-        CREATOR = new cqf((byte) 7);
+    public qf1(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.i = new Matrix();
+        this.j = true;
+        this.k = true;
+        this.l = false;
+        this.m = 1.2f;
+        this.n = 1.0f;
+        int M = bm.M(i3);
+        this.e = M;
+        float f = M;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fp2.p(-1, i), 0}, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fp2.p(-1, i2), 0}, (float[]) null, tileMode);
+        paint.setShader(this.b);
+        paint2.setShader(this.d);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeWidth(bm.M(2.0f));
     }
 
-    public qf1(String str, ArrayList arrayList, boolean z, be6 be6Var, boolean z2, of1 of1Var, boolean z3, double d, boolean z4, boolean z5, boolean z6, ArrayList arrayList2, boolean z7, boolean z8, cdf cdfVar, omf omfVar) {
-        int size;
-        this.a = true == TextUtils.isEmpty(str) ? "" : str;
-        if (arrayList == null) {
-            size = 0;
-        } else {
-            size = arrayList.size();
+    public final void a(float f, Canvas canvas, RectF rectF, View view) {
+        c(view);
+        canvas.drawRoundRect(rectF, f, f, this.a);
+        if (this.k) {
+            boolean z = this.l;
+            Paint paint = this.c;
+            if (z) {
+                rectF.inset(paint.getStrokeWidth() / 2.0f, paint.getStrokeWidth() / 2.0f);
+            }
+            canvas.drawRoundRect(rectF, f, f, paint);
         }
-        ArrayList arrayList3 = new ArrayList(size);
-        this.b = arrayList3;
-        if (size > 0) {
-            arrayList3.addAll(arrayList);
-        }
-        this.c = z;
-        this.d = be6Var == null ? new be6() : be6Var;
-        this.e = z2;
-        this.f = of1Var;
-        this.h = z3;
-        this.n = d;
-        this.r = z4;
-        this.s = z5;
-        this.w = z6;
-        this.x = arrayList2;
-        this.y = z7;
-        this.H = z8;
-        this.I = cdfVar;
-        this.J = omfVar;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.n(parcel, 3, DesugarCollections.unmodifiableList(this.b));
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        hkf.k(parcel, 5, this.d, i);
-        hkf.q(parcel, 6, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        hkf.k(parcel, 7, this.f, i);
-        hkf.q(parcel, 8, 4);
-        parcel.writeInt(this.h ? 1 : 0);
-        hkf.q(parcel, 9, 8);
-        parcel.writeDouble(this.n);
-        hkf.q(parcel, 10, 4);
-        parcel.writeInt(this.r ? 1 : 0);
-        hkf.q(parcel, 11, 4);
-        parcel.writeInt(this.s ? 1 : 0);
-        hkf.q(parcel, 12, 4);
-        parcel.writeInt(this.w ? 1 : 0);
-        hkf.n(parcel, 13, DesugarCollections.unmodifiableList(this.x));
-        hkf.q(parcel, 14, 4);
-        parcel.writeInt(this.y ? 1 : 0);
-        hkf.q(parcel, 15, 4);
-        parcel.writeInt(0);
-        hkf.q(parcel, 16, 4);
-        parcel.writeInt(this.H ? 1 : 0);
-        hkf.k(parcel, 17, this.I, i);
-        hkf.k(parcel, 18, this.J, i);
-        hkf.s(parcel, r);
+    public final void b(int i, int i2) {
+        float f = this.e;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fp2.p(i, i2), 0}, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fp2.p(i, 204), 0}, (float[]) null, tileMode);
+        this.a.setShader(this.b);
+        this.c.setShader(this.d);
+    }
+
+    public final void c(View view) {
+        if (this.j || this.g < 1.0f) {
+            if (view != null) {
+                view.invalidate();
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = this.h;
+            if (j != 0) {
+                long j2 = currentTimeMillis - j;
+                if (j2 > 10) {
+                    float f = ((((float) j2) / 1200.0f) * this.n) + this.g;
+                    this.g = f;
+                    if (f > this.m) {
+                        this.g = 0.0f;
+                        zu8 zu8Var = this.p;
+                        if (zu8Var != null) {
+                            zu8Var.run();
+                        }
+                    }
+                    this.h = currentTimeMillis;
+                }
+            } else {
+                this.h = currentTimeMillis;
+            }
+        }
+        int i = this.f;
+        int i2 = this.e;
+        float f2 = ((i + (i2 << 1)) * this.g) - i2;
+        Matrix matrix = this.i;
+        matrix.reset();
+        matrix.setTranslate(f2, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        this.d.setLocalMatrix(matrix);
+    }
+
+    public qf1(int i, int i2) {
+        this(i, i2, 160);
+    }
+
+    public qf1() {
+        this(64, 204, 160);
     }
 }

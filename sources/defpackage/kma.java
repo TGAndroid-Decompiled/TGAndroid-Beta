@@ -1,52 +1,54 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class kma implements Runnable {
-    public final TL_stories.StoryItem H;
-    public final yla I;
-    public final long J;
-    public final boolean K;
-    public final long L;
-    public final nma M;
-    public final yx8 a;
-    public final ArrayList b;
-    public final long c;
-    public final k5 d;
-    public final CharSequence e;
-    public final boolean f;
-    public final ArrayList h;
-    public final ug7 n;
-    public final ug7 r;
-    public final ug7 s;
-    public final boolean w;
-    public final int x;
-    public final int y;
-
-    public kma(yx8 yx8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, ug7 ug7Var, ug7 ug7Var2, ug7 ug7Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, yla ylaVar, long j2, boolean z3, long j3, nma nmaVar) {
-        this.a = yx8Var;
-        this.b = arrayList;
-        this.c = j;
-        this.d = k5Var;
-        this.e = charSequence;
-        this.f = z;
-        this.h = arrayList2;
-        this.n = ug7Var;
-        this.r = ug7Var2;
-        this.s = ug7Var3;
-        this.w = z2;
-        this.x = i;
-        this.y = i2;
-        this.H = storyItem;
-        this.I = ylaVar;
-        this.J = j2;
-        this.K = z3;
-        this.L = j3;
-        this.M = nmaVar;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.SortedSet;
+public final class kma extends jma implements SortedSet {
+    @Override
+    public final Comparator comparator() {
+        return ((SortedSet) this.a).comparator();
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kma.run():void");
+    public final Object first() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        cu8 cu8Var = this.b;
+        cu8Var.getClass();
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (cu8Var.apply(next)) {
+                return next;
+            }
+        }
+        ad5.n();
+        return null;
+    }
+
+    @Override
+    public final SortedSet headSet(Object obj) {
+        return new jma(((SortedSet) this.a).headSet(obj), this.b);
+    }
+
+    @Override
+    public final Object last() {
+        SortedSet sortedSet = (SortedSet) this.a;
+        while (true) {
+            Object last = sortedSet.last();
+            if (this.b.apply(last)) {
+                return last;
+            }
+            sortedSet = sortedSet.headSet(last);
+        }
+    }
+
+    @Override
+    public final SortedSet subSet(Object obj, Object obj2) {
+        return new jma(((SortedSet) this.a).subSet(obj, obj2), this.b);
+    }
+
+    @Override
+    public final SortedSet tailSet(Object obj) {
+        return new jma(((SortedSet) this.a).tailSet(obj), this.b);
     }
 }

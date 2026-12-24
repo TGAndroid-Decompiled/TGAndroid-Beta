@@ -1,30 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
-public final class yra extends UndoView {
-    public final SessionsActivity n0;
+import androidx.recyclerview.widget.RecyclerView;
+public final class yra extends si9 {
+    public final qra a;
+    public final rra b;
+    public final kua c;
 
-    public yra(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.n0 = sessionsActivity;
+    public yra(kua kuaVar, qra qraVar, rra rraVar) {
+        this.c = kuaVar;
+        this.a = qraVar;
+        this.b = rraVar;
     }
 
     @Override
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.n0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new ym7(this, tL_authorization, (byte) 22));
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        super.d(i, z);
+        this.c.R0 = z;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        kua kuaVar = this.c;
+        zta[] ztaVarArr = kuaVar.f1;
+        rra rraVar = this.b;
+        qra qraVar = this.a;
+        kuaVar.A(qraVar, (bi9) recyclerView, rraVar);
+        if (i2 != 0 && ((i4 = kuaVar.V[0].y) == 0 || i4 == 5)) {
+            ztaVarArr[0].a.isEmpty();
+        }
+        if (i2 != 0 && ((i3 = qraVar.y) == 0 || kua.m0(i3))) {
+            kua.s1(qraVar, ztaVarArr, true);
+        }
+        qraVar.h.S0(true);
+        if (qraVar.E != null) {
+            qraVar.invalidate();
+        }
     }
 }

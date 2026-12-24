@@ -1,52 +1,54 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.KeyEvent;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class l99 implements View.OnClickListener {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final FrameLayout d;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class l99 extends FrameLayout {
+    public final byte a = 1;
+    public float b;
+    public final ImageView c;
+    public final KeyEvent.Callback d;
 
-    public l99(FrameLayout frameLayout, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+    public l99(Context context) {
+        super(context);
+        this.b = 12.0f;
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, n6f.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 12.0f);
+        textView.setTextColor(-1);
+        textView.setGravity(17);
+        addView(textView, n6f.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
+    }
+
+    public final void a(int i, CharSequence charSequence, boolean z) {
+        ImageView imageView = this.c;
+        if (z) {
+            bm.P3(imageView, i);
+        } else {
+            imageView.setImageResource(i);
+        }
+        ((TextView) this.d).setText(charSequence);
+        requestLayout();
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
-        switch (b) {
-            case 0:
-                mxa mxaVar = (mxa) frameLayout;
-                if (mxaVar.e.h() && mxaVar.h.getCurrentPosition() != 0) {
-                    mxaVar.a();
-                    return;
-                }
-                int i = this.c;
-                if (z) {
-                    u75 u75Var = new u75(mxaVar.getContext(), i, mxaVar.c, null, null);
-                    u75Var.V0(kl0.a(i).c(mxaVar.c));
-                    u75Var.show();
-                    return;
-                }
-                y65.b1(false, kl0.a(i).b());
-                return;
-            default:
-                m0b m0bVar = (m0b) frameLayout;
-                e eVar = m0bVar.i1;
-                if (z) {
-                    m0bVar.Z0(this.c, m0bVar.a1, eVar);
-                    return;
-                }
-                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
-                qtb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                return;
-        }
+    public final void onMeasure(int r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l99.onMeasure(int, int):void");
+    }
+
+    public l99(m99 m99Var, Context context, j51 j51Var) {
+        super(context);
+        this.d = m99Var;
+        this.c = j51Var;
     }
 }

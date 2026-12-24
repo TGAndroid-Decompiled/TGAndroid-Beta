@@ -1,47 +1,102 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-public final class ii0 implements Runnable {
-    public final byte a;
-    public final xo6 b;
-    public final String c;
+import java.io.Closeable;
+import java.nio.channels.WritableByteChannel;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public abstract class ii0 implements dy2, Iterator, Closeable {
+    public static final hi0 c = new z1("eof ");
+    public vz0 a;
+    public ArrayList b;
 
-    public ii0(xo6 xo6Var, String str, byte b) {
-        this.a = b;
-        this.b = xo6Var;
-        this.c = str;
+    static {
+        pl6.a(ii0.class);
+    }
+
+    public final void a(vz0 vz0Var) {
+        if (vz0Var != null) {
+            this.b = new ArrayList(this.b);
+            vz0Var.setParent(this);
+            this.b.add(vz0Var);
+        }
+    }
+
+    public final long b() {
+        long j = 0;
+        for (int i = 0; i < this.b.size(); i++) {
+            j += ((vz0) this.b.get(i)).getSize();
+        }
+        return j;
     }
 
     @Override
-    public final void run() {
-        Locale locale;
-        switch (this.a) {
-            case 0:
-                xo6 xo6Var = this.b;
-                String str = this.c;
-                xo6Var.getClass();
-                cm.f3(new ii0(xo6Var, str, (byte) 1));
-                return;
-            default:
-                xo6 xo6Var2 = this.b;
-                String str2 = this.c;
-                Locale locale2 = null;
-                xo6Var2.r = null;
-                int i = xo6Var2.s + 1;
-                xo6Var2.s = i;
-                Locale locale3 = on6.D0().y;
-                if (xo6Var2.d) {
-                    if (locale3.getLanguage().contains("en")) {
-                        locale = locale3;
-                        Utilities.e.b(new tj7(xo6Var2, locale3, str2, locale, i, (byte) 5));
-                        return;
-                    }
-                    locale2 = Locale.US;
-                }
-                locale = locale2;
-                Utilities.e.b(new tj7(xo6Var2, locale3, str2, locale, i, (byte) 5));
-                return;
+    public final void close() {
+        throw null;
+    }
+
+    public final void d(WritableByteChannel writableByteChannel) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((vz0) obj).getBox(writableByteChannel);
         }
+    }
+
+    @Override
+    public final boolean hasNext() {
+        vz0 vz0Var = this.a;
+        hi0 hi0Var = c;
+        if (vz0Var == hi0Var) {
+            return false;
+        }
+        if (vz0Var != null) {
+            return true;
+        }
+        try {
+            if (vz0Var != null && vz0Var != hi0Var) {
+                this.a = vz0Var;
+                return true;
+            }
+            this.a = hi0Var;
+            throw new NoSuchElementException();
+        } catch (NoSuchElementException unused) {
+            this.a = hi0Var;
+            return false;
+        }
+    }
+
+    @Override
+    public final Object next() {
+        vz0 vz0Var = this.a;
+        hi0 hi0Var = c;
+        if (vz0Var != null && vz0Var != hi0Var) {
+            this.a = null;
+            return vz0Var;
+        }
+        this.a = hi0Var;
+        ad5.n();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException();
+    }
+
+    public String toString() {
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[");
+        for (int i = 0; i < this.b.size(); i++) {
+            if (i > 0) {
+                sb.append(";");
+            }
+            sb.append(((vz0) this.b.get(i)).toString());
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

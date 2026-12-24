@@ -1,48 +1,18 @@
 package defpackage;
-public final class e9e implements mae {
-    public final byte a;
 
-    public e9e(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final Class annotationType() {
-        return mae.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof mae) {
-                mae maeVar = (mae) obj;
-                if (this.a == maeVar.zza() && gae.a.equals(maeVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcelable;
+public abstract class e9e {
+    public static Object a(Bundle bundle) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            return t4.g(bundle);
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (gae.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + gae.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final gae zzb() {
-        return gae.a;
+        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
+        if (Intent.class.isInstance(parcelable)) {
+            return parcelable;
+        }
+        return null;
     }
 }

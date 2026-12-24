@@ -1,16 +1,16 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class qwc extends ImageReceiver {
-    public final rwc Q1;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class qwc {
+    public final ViewGroup a;
+    public final pwc b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    public qwc(rwc rwcVar) {
-        super(null);
-        this.Q1 = rwcVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        this.Q1.invalidate();
+    public qwc(ViewGroup viewGroup, pwc pwcVar) {
+        this.a = viewGroup;
+        this.b = pwcVar;
     }
 }

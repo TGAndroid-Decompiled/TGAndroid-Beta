@@ -1,63 +1,72 @@
 package defpackage;
-public final class on0 implements mn0 {
-    public final byte a;
-    public final f6c b;
+public final class on0 implements h46 {
+    public static final on0 a = new Object();
+    public static final ex8 b = new ex8("kotlin.Boolean", dx8.b);
 
-    public on0(f6c f6cVar, byte b) {
-        this.a = b;
-        this.b = f6cVar;
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        if (k40Var.a) {
+            k40Var.k(String.valueOf(booleanValue));
+        } else {
+            ((fl1) ((t41) k40Var.b).c).c(String.valueOf(booleanValue));
+        }
     }
 
     @Override
-    public final int o(f6c f6cVar, boolean z) {
-        float f;
-        float f2;
-        int i;
-        float f3;
-        int i2;
-        byte b = this.a;
-        f6c f6cVar2 = this.b;
-        switch (b) {
-            case 0:
-                if (!pfe.d(ztc.w0, f6cVar2)) {
-                    return lq2.o(j6c.u0(j6c.De, f6cVar), 255);
-                }
-                if (fk6.e(262144)) {
-                    f = 0.85f;
-                } else {
-                    f = 0.76f;
-                }
-                return j6c.p1(f, j6c.u0(j6c.De, f6cVar));
-            case 1:
-                if (!pfe.d(ztc.w0, f6cVar2)) {
-                    if (z) {
-                        i = j6c.m8;
+    public final Object c(kzf kzfVar) {
+        boolean z;
+        boolean z2;
+        bs6 bs6Var = (bs6) kzfVar.d;
+        int w = bs6Var.w();
+        String str = (String) bs6Var.f;
+        if (w != str.length()) {
+            if (str.charAt(w) == '\"') {
+                w++;
+                z = true;
+            } else {
+                z = false;
+            }
+            int u = bs6Var.u(w);
+            if (u < str.length() && u != -1) {
+                int i = u + 1;
+                int charAt = str.charAt(u) | ' ';
+                if (charAt != 102) {
+                    if (charAt == 116) {
+                        bs6Var.f(i, "rue");
+                        z2 = true;
                     } else {
-                        i = j6c.Ne;
+                        bs6.m(bs6Var, "Expected valid boolean literal prefix, but had '" + bs6Var.k() + '\'', 0, 6);
+                        throw null;
                     }
-                    return lq2.o(j6c.u0(i, f6cVar), 255);
-                }
-                if (fk6.e(262144)) {
-                    f2 = 0.85f;
                 } else {
-                    f2 = 0.76f;
+                    bs6Var.f(i, "alse");
+                    z2 = false;
                 }
-                return j6c.p1(f2, j6c.u0(j6c.Ne, f6cVar));
-            default:
-                if (!pfe.d(ztc.w0, f6cVar2)) {
-                    if (z) {
-                        i2 = j6c.m8;
+                if (z) {
+                    if (bs6Var.b != str.length()) {
+                        if (str.charAt(bs6Var.b) == '\"') {
+                            bs6Var.b++;
+                        } else {
+                            bs6.m(bs6Var, "Expected closing quotation mark", 0, 6);
+                            throw null;
+                        }
                     } else {
-                        i2 = j6c.Ne;
+                        bs6.m(bs6Var, "EOF", 0, 6);
+                        throw null;
                     }
-                    return lq2.o(j6c.u0(i2, f6cVar), 255);
                 }
-                if (fk6.e(262144)) {
-                    f3 = 0.85f;
-                } else {
-                    f3 = 0.76f;
-                }
-                return j6c.p1(f3, j6c.u0(j6c.Ne, f6cVar));
+                return Boolean.valueOf(z2);
+            }
+            bs6.m(bs6Var, "EOF", 0, 6);
+            throw null;
         }
+        bs6.m(bs6Var, "EOF", 0, 6);
+        throw null;
+    }
+
+    @Override
+    public final nja d() {
+        return b;
     }
 }

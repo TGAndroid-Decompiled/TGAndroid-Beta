@@ -1,35 +1,48 @@
 package defpackage;
-public final class tyf extends v4g {
-    private static final tyf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
 
-    static {
-        ?? v4gVar = new v4g();
-        zzb = v4gVar;
-        v4g.e(tyf.class, v4gVar);
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class tyf extends c4 {
+    public static final Parcelable.Creator<tyf> CREATOR = new ejf((byte) 28);
+    public final float[] a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int h;
+
+    public tyf(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
+        this.a = fArr;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = i5;
     }
 
     @Override
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new u4g(zzb);
-                }
-                return new v4g();
-            }
-            return new s6g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        float[] fArr = this.a;
+        if (fArr != null) {
+            int r2 = ucf.r(parcel, 1);
+            parcel.writeFloatArray(fArr);
+            ucf.s(parcel, r2);
         }
-        return (byte) 1;
+        ucf.k(parcel, 2, this.b, i);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        ucf.q(parcel, 6, 4);
+        parcel.writeInt(this.f);
+        ucf.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        ucf.s(parcel, r);
     }
 }

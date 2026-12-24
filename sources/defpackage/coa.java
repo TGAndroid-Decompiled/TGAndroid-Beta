@@ -1,19 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class coa implements RequestDelegate {
-    public final String a;
-    public final eoa b;
+import android.graphics.RectF;
+public final class coa {
+    public final a21 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    public coa(eoa eoaVar, String str) {
-        this.b = eoaVar;
-        this.a = str;
+    public coa(a21 a21Var) {
+        this.a = a21Var;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        cm.f3(new gka(this, this.a, (byte) 3));
+    public final void a(RectF rectF) {
+        a21 a21Var = this.a;
+        if (a21Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
+        } else {
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (a21Var.n() == 3) {
+                rectF.union(this.i, this.j);
+            }
+        }
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
     }
 }

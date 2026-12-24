@@ -1,38 +1,35 @@
 package defpackage;
 public abstract class yef {
-    public static int a(t01 t01Var, boolean z) {
-        byte b;
-        int i = t01Var.b;
-        int i2 = t01Var.c;
-        if (!z) {
-            i2 = i;
-            i = i2;
-        }
-        byte[][] bArr = (byte[][]) t01Var.d;
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            byte b2 = -1;
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                if (z) {
-                    b = bArr[i4][i6];
-                } else {
-                    b = bArr[i6][i4];
-                }
-                if (b == b2) {
-                    i5++;
-                } else {
-                    if (i5 >= 5) {
-                        i3 += i5 - 2;
+    public static final Object a(long j, ow4 ow4Var, nz2 nz2Var) {
+        Object hs2Var;
+        Object C;
+        if (j > 0) {
+            p5c p5cVar = new p5c(j, nz2Var);
+            x4f.c(p5cVar, true, new is3(pwe.b(p5cVar.e.getContext()).a(p5cVar.f, p5cVar, p5cVar.d)));
+            try {
+                nkc.a(2, ow4Var);
+                hs2Var = ow4Var.invoke(p5cVar, p5cVar);
+            } catch (Throwable th) {
+                hs2Var = new hs2(th, false);
+            }
+            Object obj = j03.a;
+            if (hs2Var != obj && (C = p5cVar.C(hs2Var)) != ltd.b) {
+                if (C instanceof hs2) {
+                    Throwable th2 = ((hs2) C).a;
+                    if ((th2 instanceof o5c) && ((o5c) th2).a == p5cVar) {
+                        if (hs2Var instanceof hs2) {
+                            throw ((hs2) hs2Var).a;
+                        }
+                    } else {
+                        throw th2;
                     }
-                    i5 = 1;
-                    b2 = b;
+                } else {
+                    hs2Var = ltd.a(C);
                 }
+                return hs2Var;
             }
-            if (i5 >= 5) {
-                i3 = (i5 - 2) + i3;
-            }
+            return obj;
         }
-        return i3;
+        throw new o5c("Timed out immediately", null);
     }
 }

@@ -1,83 +1,25 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.util.Log;
-public final class xba implements ServiceConnection {
-    public jw5 a;
-    public final yba b;
+import android.content.Context;
+public final class xba extends neb {
+    public final aba H3;
 
-    public xba(yba ybaVar) {
-        this.b = ybaVar;
-    }
-
-    public final boolean a() {
-        if (this.a != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean b(Intent intent, Bundle bundle) {
-        boolean z;
-        jw5 jw5Var = this.a;
-        if (jw5Var != null) {
-            hw5 hw5Var = (hw5) jw5Var;
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
-            int i = ho2.a;
-            if (intent == null) {
-                obtain.writeInt(0);
-            } else {
-                obtain.writeInt(1);
-                intent.writeToParcel(obtain, 0);
-            }
-            obtain.writeInt(1);
-            bundle.writeToParcel(obtain, 0);
-            Parcel a = hw5Var.a(obtain, 1);
-            if (a.readInt() != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            a.recycle();
-            if (z) {
-                return true;
-            }
-        }
-        return false;
+    public xba(aba abaVar, Context context, int i, k0c k0cVar) {
+        super(i, k0cVar, context);
+        this.H3 = abaVar;
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        jw5 hw5Var;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceConnected");
+    public final boolean J1() {
+        if (!nf6.e(16388) && this.H3.G.a0 != 4) {
+            return false;
         }
-        int i = iw5.a;
-        if (iBinder == null) {
-            hw5Var = null;
-        } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
-            if (queryLocalInterface instanceof jw5) {
-                hw5Var = (jw5) queryLocalInterface;
-            } else {
-                hw5Var = new hw5(iBinder);
-            }
-        }
-        this.a = hw5Var;
+        return true;
     }
 
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.a = null;
-        if (this.b.a) {
-            Log.d("SAVerificationClientS", "onServiceDisconnected");
-        }
+    public final void P1(int i) {
+        super.P1(i);
+        this.H3.d(false);
     }
 }

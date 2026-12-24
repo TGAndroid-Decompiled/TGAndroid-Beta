@@ -1,50 +1,87 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class yb6 implements Runnable {
-    public final byte a = 1;
-    public final LaunchActivity b;
-    public final byte[] c;
-    public final int d;
-    public final Integer e;
-    public final String f;
-    public final int h;
-    public final long n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
+import android.view.View;
+public final class yb6 {
+    public ju2 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
 
-    public yb6(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, uu uuVar, e eVar) {
-        this.b = launchActivity;
-        this.r = bundle;
-        this.c = bArr;
-        this.d = i;
-        this.e = num;
-        this.f = str;
-        this.h = i2;
-        this.n = j;
-        this.s = uuVar;
-        this.w = eVar;
+    public final void a() {
+        int j;
+        boolean z = this.d;
+        ju2 ju2Var = this.a;
+        if (z) {
+            j = ju2Var.f();
+        } else {
+            j = ju2Var.j();
+        }
+        this.c = j;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb6.run():void");
+    public final void b(int i, View view) {
+        int k;
+        ju2 ju2Var = this.a;
+        int i2 = 0;
+        if (Integer.MIN_VALUE == ju2Var.a) {
+            k = 0;
+        } else {
+            k = ju2Var.k() - ju2Var.a;
+        }
+        if (k >= 0) {
+            boolean z = this.d;
+            ju2 ju2Var2 = this.a;
+            if (z) {
+                int a = ju2Var2.a(view);
+                ju2 ju2Var3 = this.a;
+                if (Integer.MIN_VALUE != ju2Var3.a) {
+                    i2 = ju2Var3.k() - ju2Var3.a;
+                }
+                this.c = i2 + a;
+            } else {
+                this.c = ju2Var2.d(view);
+            }
+            this.b = i;
+            return;
+        }
+        this.b = i;
+        boolean z2 = this.d;
+        ju2 ju2Var4 = this.a;
+        if (z2) {
+            int f = (ju2Var4.f() - k) - this.a.a(view);
+            this.c = this.a.f() - f;
+            if (f > 0) {
+                int b = this.c - this.a.b(view);
+                int j = this.a.j();
+                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
+                if (min < 0) {
+                    this.c = Math.min(f, -min) + this.c;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int d = ju2Var4.d(view);
+        int j2 = d - this.a.j();
+        this.c = d;
+        if (j2 > 0) {
+            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+            if (f2 < 0) {
+                this.c -= Math.min(j2, -f2);
+            }
+        }
     }
 
-    public yb6(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
-        this.b = launchActivity;
-        this.r = tLObject;
-        this.e = num;
-        this.s = num2;
-        this.c = bArr;
-        this.n = j;
-        this.w = runnable;
-        this.f = str;
-        this.d = i;
-        this.h = i2;
+    public final void c() {
+        this.b = -1;
+        this.c = Integer.MIN_VALUE;
+        this.d = false;
+        this.e = false;
+    }
+
+    public final String toString() {
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

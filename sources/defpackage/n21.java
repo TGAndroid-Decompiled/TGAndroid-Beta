@@ -1,33 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class n21 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public kjd d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.LeadingMarginSpan;
+public final class n21 implements LeadingMarginSpan {
+    public final int a;
+    public final int b;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        kjd kjdVar = new kjd();
-        this.d = kjdVar;
-        kjdVar.readParams(inputSerializedData, z);
+    public n21(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+        int i8;
+        if (((Spanned) charSequence).getSpanStart(this) == i6) {
+            Paint.Style style = paint.getStyle();
+            int color = paint.getColor();
+            paint.setColor(-11491093);
+            paint.setStyle(Paint.Style.FILL);
+            if (layout != null) {
+                if (layout.getLineForOffset(i6) != layout.getLineCount() - 1) {
+                    i8 = (int) layout.getSpacingAdd();
+                } else {
+                    i8 = 0;
+                }
+                i5 -= i8;
+            }
+            int i9 = this.b;
+            canvas.drawCircle((i2 * i9) + i, (i3 + i5) / 2.0f, i9, paint);
+            paint.setColor(color);
+            paint.setStyle(style);
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
+    }
+
+    @Override
+    public final int getLeadingMargin(boolean z) {
+        return (this.b << 1) + this.a;
     }
 }

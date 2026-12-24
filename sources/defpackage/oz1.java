@@ -1,123 +1,295 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class oz1 extends xoa {
-    public final ChatActivityEnterView I;
+import org.telegram.ui.PhotoViewer;
+public final class oz1 implements qn8 {
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final xv6 d;
+    public final qz1 e;
 
-    public oz1(ChatActivityEnterView chatActivityEnterView, final Context context, final zw1 zw1Var, ep7 ep7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final df dfVar, f6c f6cVar) {
-        super(context);
-        int width;
-        this.I = chatActivityEnterView;
-        this.b = true;
-        this.c = (short) 150;
-        this.f = -1L;
-        this.j = new ro((int[]) null);
-        e();
-        this.A = new ArrayList();
-        this.H = new ArrayList();
-        this.s = peer;
-        this.t = tL_channels_sendAsPeers;
-        la6 la6Var = new la6((byte) 23, context, this);
-        this.u = la6Var;
-        la6Var.setLayoutParams(zdf.c(-2.0f, -2));
-        setContentView(la6Var);
-        setWidth(-2);
-        setHeight(-2);
-        setBackgroundDrawable(null);
-        Drawable mutate = context.getDrawable(2131232597).mutate();
-        m7c.x(la6Var, mutate, j6c.A8, f6cVar, PorterDuff.Mode.MULTIPLY);
-        la6Var.setBackground(mutate);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        la6Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        int M = cm.M(450.0f);
-        if (zw1Var == null) {
-            width = cm.q.x;
-        } else {
-            width = zw1Var.p1.getWidth();
-        }
-        int i = (int) (width * 0.75f);
-        roa roaVar = new roa(context, i, M);
-        this.p = roaVar;
-        roaVar.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.q = textView;
-        m7c.X(textView, j6c.g5, f6cVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(on6.M0(2131745198, null));
-        textView.setTypeface(cm.o(), 1);
-        int M2 = cm.M(18.0f);
-        textView.setPadding(M2, cm.M(12.0f), M2, cm.M(12.0f));
-        roaVar.addView(textView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        bn9 bn9Var = new bn9(context, null);
-        this.w = bn9Var;
-        ug6 ug6Var = new ug6();
-        this.x = ug6Var;
-        bn9Var.setLayoutManager(ug6Var);
-        bn9Var.setAdapter(new soa(f6cVar, arrayList, ep7Var, i, peer));
-        bn9Var.l(new toa(this));
-        bn9Var.setOnItemClickListener(new pm9(arrayList, context, zw1Var, z, dfVar) {
-            public final List b;
-            public final Context c;
-            public final zw1 d;
-            public final df e;
-
-            {
-                this.e = dfVar;
-            }
-
-            @Override
-            public final void d(int i2, View view) {
-                oz1.this.k(this.b, this.c, this.d, this.e, view, i2);
-            }
-        });
-        bn9Var.setOverScrollMode(2);
-        frameLayout.addView(bn9Var);
-        View view = new View(context);
-        this.v = view;
-        Drawable drawable = context.getDrawable(2131231245);
-        drawable.setAlpha(153);
-        view.setBackground(drawable);
-        view.setAlpha(0.0f);
-        frameLayout.addView(view, zdf.c(4.0f, -1));
-        roaVar.addView(frameLayout, zdf.c(-2.0f, -1));
-        la6Var.addView(roaVar);
+    public oz1(qz1 qz1Var, Object obj, Object obj2, xv6 xv6Var) {
+        this.e = qz1Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = xv6Var;
     }
 
     @Override
-    public final void dismiss() {
-        ArrayList arrayList = this.A;
-        ChatActivityEnterView chatActivityEnterView = this.I;
-        if (chatActivityEnterView.u0 != this) {
-            super.dismiss();
-            return;
+    public final CharSequence B(int i) {
+        return null;
+    }
+
+    @Override
+    public final int D(int i, fsc fscVar) {
+        return 0;
+    }
+
+    @Override
+    public final void E(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final int G() {
+        return 0;
+    }
+
+    @Override
+    public final boolean H() {
+        return true;
+    }
+
+    @Override
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final boolean K() {
+        return false;
+    }
+
+    @Override
+    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
+        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
+    }
+
+    @Override
+    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override
+    public final boolean N() {
+        return true;
+    }
+
+    @Override
+    public final boolean O() {
+        return false;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final int R(Object obj) {
+        return 0;
+    }
+
+    @Override
+    public final int S(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final fc7 V() {
+        return null;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final String c0() {
+        return "";
+    }
+
+    @Override
+    public final ArrayList d() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override
+    public final void e() {
+        uc1 uc1Var;
+        ed1 d0 = PhotoViewer.s0().d0();
+        if (d0 != null && (uc1Var = d0.f) != null) {
+            hx3 hx3Var = uc1Var.a;
+            hx3Var.requestFocus();
+            mx3 mx3Var = uc1Var.Q;
+            if (mx3Var != null) {
+                ((u22) ((mnd) mx3Var).b).v(hx3Var);
+            } else {
+                bm.I3(hx3Var);
+            }
         }
-        chatActivityEnterView.u0 = null;
-        int i = 0;
-        if (!this.r) {
-            l(new j7b[0]);
-            chatActivityEnterView.t0.a(true, true, 0.0f);
-            return;
-        }
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((j7b) obj).d();
-        }
-        arrayList.clear();
-        super.dismiss();
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final iu5 k(int i) {
+        return null;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean o() {
+        return false;
+    }
+
+    @Override
+    public final boolean p() {
+        return false;
+    }
+
+    @Override
+    public final boolean q() {
+        return false;
+    }
+
+    @Override
+    public final boolean s() {
+        return true;
+    }
+
+    @Override
+    public final boolean t() {
+        return false;
+    }
+
+    @Override
+    public final HashMap u() {
+        return null;
+    }
+
+    @Override
+    public final boolean v() {
+        return false;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        return false;
+    }
+
+    @Override
+    public final int x() {
+        return 0;
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a;
+    }
+
+    @Override
+    public final void C() {
+    }
+
+    @Override
+    public final void F() {
+    }
+
+    @Override
+    public final void I() {
+    }
+
+    @Override
+    public final void W() {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void m() {
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void A(int i) {
+    }
+
+    @Override
+    public final void X(int i) {
+    }
+
+    @Override
+    public final void Y(zv1 zv1Var) {
+    }
+
+    @Override
+    public final void Z(int i) {
+    }
+
+    @Override
+    public final void b0(int i) {
+    }
+
+    @Override
+    public final void c(fsc fscVar) {
+    }
+
+    @Override
+    public final void f(CharSequence charSequence) {
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
     }
 }

@@ -18,42 +18,42 @@ public final class r5 implements ValueAnimator.AnimatorUpdateListener {
         a aVar = this.b;
         switch (b) {
             case 0:
-                w0a w0aVar = aVar.i1;
-                if (w0aVar != null) {
-                    w0aVar.run();
+                gx9 gx9Var = aVar.f1;
+                if (gx9Var != null) {
+                    gx9Var.run();
                     return;
                 }
                 return;
             case 1:
-                w0a w0aVar2 = aVar.i1;
-                if (w0aVar2 != null) {
-                    w0aVar2.run();
+                gx9 gx9Var2 = aVar.f1;
+                if (gx9Var2 != null) {
+                    gx9Var2.run();
                     return;
                 }
                 return;
             case 2:
-                aVar.s0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (aVar.a != null && aVar.V0) {
-                    float M = cm.M(23.0f);
-                    float X1 = cm.X1(aVar.s0, cm.M(18.33f), cm.M(23.0f));
-                    aVar.a.t(X1, M, M, X1);
+                aVar.p0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (aVar.a != null && aVar.S0) {
+                    float M = bm.M(23.0f);
+                    float Y1 = bm.Y1(aVar.p0, bm.M(18.33f), bm.M(23.0f));
+                    aVar.a.t(Y1, M, M, Y1);
                     aVar.invalidate();
                 }
-                if (aVar.T0 && (s6Var = aVar.I) != null) {
-                    s6Var.setTranslationX(-cm.U1(cm.M(10.0f), cm.M(5.0f), aVar.s0));
+                if (aVar.Q0 && (s6Var = aVar.F) != null) {
+                    s6Var.setTranslationX(-bm.V1(bm.M(10.0f), bm.M(5.0f), aVar.p0));
                 }
-                w0a w0aVar3 = aVar.i1;
-                if (w0aVar3 != null) {
-                    w0aVar3.run();
+                gx9 gx9Var3 = aVar.f1;
+                if (gx9Var3 != null) {
+                    gx9Var3.run();
                     return;
                 }
                 return;
             case 3:
-                aVar.J1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                aVar.G1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 aVar.m();
                 return;
             default:
-                aVar.J1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                aVar.G1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 aVar.m();
                 return;
         }

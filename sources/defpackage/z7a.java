@@ -1,11 +1,20 @@
 package defpackage;
-public final class z7a extends az6 {
+
+import android.app.Activity;
+public final class z7a extends bm5 {
+    public final ul3 f0;
+
+    public z7a(ul3 ul3Var, bi9 bi9Var, Activity activity, int i) {
+        super(bi9Var, activity, i);
+        this.f0 = ul3Var;
+    }
+
     @Override
-    public final be3 M(dz6 dz6Var, ew4 ew4Var, ew4 ew4Var2, boolean z) {
-        be3 M = super.M(dz6Var, ew4Var, ew4Var2, z);
-        if (M.d == 1) {
-            return new be3(dz6Var.a, ew4Var, ew4Var2, 3, 0);
-        }
-        return M;
+    public final void O(boolean z) {
+        super.O(z);
+        v7a v7aVar = this.f0.v0;
+        v7aVar.e(false, z);
+        v7aVar.d.setText(wi6.M0(2131747764, null));
+        v7aVar.e.setVisibility(8);
     }
 }

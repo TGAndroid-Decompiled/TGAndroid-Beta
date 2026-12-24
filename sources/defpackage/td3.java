@@ -1,85 +1,138 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import android.net.Uri;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.logging.Logger;
-public final class td3 extends mh0 {
-    public static final Logger m = Logger.getLogger(td3.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public long h;
-    public long i;
-    public s50 j;
-    public ArrayList k;
-    public byte[] l;
+import java.util.List;
+import java.util.Map;
+public final class td3 implements cb4 {
+    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
+    public static final vj2 f = new vj2(new tc3((byte) 12));
+    public static final vj2 h = new vj2(new tc3((byte) 13));
+    public gk9 a;
+    public gxf b = new gxf((byte) 17);
+    public boolean c;
+    public boolean d;
 
-    @Override
-    public final void b(ByteBuffer byteBuffer) {
-        mh0 a;
-        this.d = dcf.a(byteBuffer.get());
-        int a2 = dcf.a(byteBuffer.get());
-        this.e = a2 >>> 2;
-        this.f = (a2 >> 1) & 1;
-        this.g = dcf.a(byteBuffer.get()) + (dcf.f(byteBuffer) << 8);
-        this.h = dcf.g(byteBuffer);
-        this.i = dcf.g(byteBuffer);
-        int remaining = byteBuffer.remaining();
-        Logger logger = m;
-        if (remaining > 2) {
-            int position = byteBuffer.position();
-            mh0 a3 = i58.a(this.d, byteBuffer);
-            int position2 = byteBuffer.position() - position;
-            logger.finer(a3 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a3.a()));
-            int a4 = a3.a();
-            if (position2 < a4) {
-                byte[] bArr = new byte[a4 - position2];
-                this.l = bArr;
-                byteBuffer.get(bArr);
-            }
-            if (a3 instanceof s50) {
-                this.j = (s50) a3;
-            }
-        }
-        while (byteBuffer.remaining() > 2) {
-            long position3 = byteBuffer.position();
-            logger.finer(i58.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
+    public final void a(int i, ArrayList arrayList) {
+        switch (i) {
+            case 0:
+                arrayList.add(new f4());
+                return;
+            case 1:
+                arrayList.add(new h4());
+                return;
+            case 2:
+                arrayList.add(new ob(1));
+                return;
+            case 3:
+                arrayList.add(new kk(1));
+                return;
+            case 4:
+                za4 J = f.J(0);
+                if (J != null) {
+                    arrayList.add(J);
+                    return;
+                } else {
+                    arrayList.add(new zn4());
+                    return;
+                }
+            case 5:
+                arrayList.add(new dr4());
+                return;
+            case 6:
+                arrayList.add(new tt6(this.b, 0));
+                return;
+            case 7:
+                arrayList.add(new ip7(1));
+                return;
+            case 8:
+                gxf gxfVar = this.b;
+                int g = 512 | nv4.g(3);
+                jv5 jv5Var = lv5.b;
+                arrayList.add(new nv4(gxfVar, g, null, gk9.e, null));
+                arrayList.add(new qp7(this.b, 160));
+                return;
+            case 9:
+                arrayList.add(new Object());
+                return;
+            case 10:
+                arrayList.add(new t89());
+                return;
+            case 11:
+                if (this.a == null) {
+                    jv5 jv5Var2 = lv5.b;
+                    this.a = gk9.e;
+                }
+                arrayList.add(new jjc(1, 0, this.b, new w5c(0L), new qd(0, this.a, (byte) 6)));
+                return;
+            case 12:
+                ?? obj = new Object();
+                obj.c = (byte) 0;
+                obj.d = -1L;
+                obj.f = -1;
+                obj.g = -1L;
+                arrayList.add(obj);
+                return;
+            case 13:
+            default:
+                return;
+            case 14:
+                arrayList.add(new um5(this.c ? 1 : 0, (byte) 1));
+                return;
+            case 15:
+                za4 J2 = h.J(new Object[0]);
+                if (J2 != null) {
+                    arrayList.add(J2);
+                    return;
+                }
+                return;
+            case 16:
+                arrayList.add(new be0(0, this.b));
+                return;
+            case 17:
+                arrayList.add(new gn0((byte) 1));
+                return;
+            case 18:
+                arrayList.add(new ee0((byte) 1));
+                return;
+            case 19:
+                arrayList.add(new gn0((byte) 0));
+                return;
+            case 20:
+                arrayList.add(new um5(this.d ? 1 : 0, (byte) 0));
+                return;
+            case 21:
+                arrayList.add(new ee0((byte) 0));
+                return;
         }
     }
 
-    public final String toString() {
-        String obj;
-        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
-        sb.append(this.d);
-        sb.append(", streamType=");
-        sb.append(this.e);
-        sb.append(", upStream=");
-        sb.append(this.f);
-        sb.append(", bufferSizeDB=");
-        sb.append(this.g);
-        sb.append(", maxBitRate=");
-        sb.append(this.h);
-        sb.append(", avgBitRate=");
-        sb.append(this.i);
-        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
-        sb.append(this.j);
-        sb.append(", configDescriptorDeadBytes=");
-        byte[] bArr = this.l;
-        if (bArr == null) {
-            bArr = new byte[0];
-        }
-        sb.append(l0e.a(0, bArr));
-        sb.append(", profileLevelIndicationDescriptors=");
-        ArrayList arrayList = this.k;
-        if (arrayList == null) {
-            obj = "null";
+    @Override
+    public final synchronized za4[] g(Uri uri, Map map) {
+        ArrayList arrayList;
+        String str;
+        int[] iArr = e;
+        arrayList = new ArrayList(21);
+        List list = (List) map.get("Content-Type");
+        if (list != null && !list.isEmpty()) {
+            str = (String) list.get(0);
         } else {
-            obj = Arrays.asList(arrayList).toString();
+            str = null;
         }
-        sb.append(obj);
-        sb.append('}');
-        return sb.toString();
+        int a = sze.a(str);
+        if (a != -1) {
+            a(a, arrayList);
+        }
+        int b = sze.b(uri);
+        if (b != -1 && b != a) {
+            a(b, arrayList);
+        }
+        for (int i = 0; i < 21; i++) {
+            int i2 = iArr[i];
+            if (i2 != a && i2 != b) {
+                a(i2, arrayList);
+            }
+        }
+        return (za4[]) arrayList.toArray(new za4[0]);
     }
 }

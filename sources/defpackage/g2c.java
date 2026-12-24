@@ -1,34 +1,13 @@
 package defpackage;
-public final class g2c extends d2c {
-    public final Runnable c;
+public final class g2c extends qe3 {
+    public final k3c F;
 
-    public g2c(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
+    public g2c(k3c k3cVar) {
+        this.F = k3cVar;
     }
 
     @Override
-    public final void run() {
-        this.c.run();
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(md3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        if (this.b) {
-            str = "Blocking";
-        } else {
-            str = "Non-blocking";
-        }
-        sb.append(str);
-        sb.append(']');
-        return sb.toString();
+    public final void P(cj9 cj9Var) {
+        this.F.w0.n1();
     }
 }

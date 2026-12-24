@@ -1,29 +1,20 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-public final class a19 implements Runnable {
-    public final byte a;
-    public final PremiumPreviewFragment b;
+import android.content.Context;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class a19 extends y39 {
+    public final ProfileActivity t1;
 
-    public a19(PremiumPreviewFragment premiumPreviewFragment, byte b) {
-        this.a = b;
-        this.b = premiumPreviewFragment;
+    public a19(ProfileActivity profileActivity, Context context, long j, a aVar, q09 q09Var, z09 z09Var, u39 u39Var, p39 p39Var) {
+        super(context, j, aVar, q09Var, z09Var, u39Var, p39Var);
+        this.t1 = profileActivity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.b;
-        switch (b) {
-            case 0:
-                premiumPreviewFragment.a.postOnAnimation(new a19(premiumPreviewFragment, (byte) 2));
-                return;
-            case 1:
-                premiumPreviewFragment.getMediaDataController().U0(false);
-                return;
-            default:
-                premiumPreviewFragment.u0();
-                return;
-        }
+    public final void setCustomAvatarProgress(float f) {
+        ProfileActivity profileActivity = this.t1;
+        profileActivity.u5 = f;
+        profileActivity.N1();
     }
 }

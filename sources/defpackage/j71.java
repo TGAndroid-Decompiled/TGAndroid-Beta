@@ -1,35 +1,36 @@
 package defpackage;
+public final class j71 implements l46 {
+    public final byte a;
+    public final m71 b;
+    public final d71 c;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.ByteChannel;
-public final class j71 implements ByteChannel {
-    public ByteBuffer a;
-
-    @Override
-    public final boolean isOpen() {
-        return true;
+    public j71(m71 m71Var, d71 d71Var, byte b) {
+        this.a = b;
+        this.b = m71Var;
+        this.c = d71Var;
     }
 
     @Override
-    public final int read(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        ByteBuffer byteBuffer2 = this.a;
-        if (byteBuffer2.remaining() <= 0) {
-            return -1;
+    public final void a(int i) {
+        byte b = this.a;
+        d71 d71Var = this.c;
+        m71 m71Var = this.b;
+        switch (b) {
+            case 0:
+                d71Var.b = i;
+                m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
+                bm.Z3(m71Var.b);
+                return;
+            default:
+                if (i == 4) {
+                    m71Var.d.remove(d71Var);
+                    m71Var.Z();
+                } else {
+                    d71Var.b = i;
+                    bm.Z3(m71Var.b);
+                }
+                m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
+                return;
         }
-        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
-        byteBuffer2.position(byteBuffer2.position() + remaining);
-        return remaining;
-    }
-
-    @Override
-    public final int write(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        this.a.put(byteBuffer);
-        return remaining;
-    }
-
-    @Override
-    public final void close() {
     }
 }

@@ -1,36 +1,31 @@
 package defpackage;
-public final class p21 extends v21 {
-    @Override
-    public final float a() {
-        return 1.0f;
+public final class p21 implements Runnable {
+    public final byte a;
+    public final f31 b;
+
+    public p21(f31 f31Var, byte b) {
+        this.a = b;
+        this.b = f31Var;
     }
 
     @Override
-    public final float c() {
-        return 1.0f;
-    }
-
-    @Override
-    public final int d() {
-        return 2131624146;
-    }
-
-    @Override
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
+    public final void run() {
+        byte b = this.a;
+        f31 f31Var = this.b;
+        switch (b) {
+            case 0:
+                f31Var.onExitTransitionStart();
+                return;
+            case 1:
+                f31Var.onEnterTransitionStart();
+                return;
+            default:
+                try {
+                    f31Var.performHapticFeedback(3, 2);
+                    return;
+                } catch (Exception unused) {
+                    return;
                 }
-                return "brush";
-            }
-            return "compositeWithMaskBlurer";
         }
-        return "blitWithMaskBlurer";
     }
 }

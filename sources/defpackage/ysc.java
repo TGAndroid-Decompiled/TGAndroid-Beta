@@ -1,12 +1,46 @@
 package defpackage;
 
-import android.text.PrecomputedText;
-public final class ysc extends uq5 {
+import android.net.Uri;
+import java.util.Map;
+import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+public final class ysc implements x93 {
+    public final ExtendedDefaultDataSource a;
+    public final long b;
+
+    public ysc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
+        this.a = extendedDefaultDataSource;
+        this.b = j;
+    }
+
     @Override
-    public final boolean k(CharSequence charSequence) {
-        if (!(charSequence instanceof PrecomputedText)) {
-            return false;
-        }
-        return true;
+    public final void addTransferListener(ufc ufcVar) {
+        this.a.addTransferListener(ufcVar);
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(da3 da3Var) {
+        ca3 a = da3Var.a();
+        a.e = da3Var.e + this.b;
+        return this.a.open(a.a());
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        return this.a.read(bArr, i, i2);
     }
 }

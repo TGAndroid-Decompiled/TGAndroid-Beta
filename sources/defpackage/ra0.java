@@ -1,56 +1,44 @@
 package defpackage;
-public final class ra0 extends g33 {
-    public final long a;
-    public final long b;
+public final class ra0 extends k23 {
+    public final sa0 a;
+    public final String b;
     public final String c;
-    public final String d;
+    public final long d;
 
-    public ra0(String str, String str2, long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
-        this.d = str2;
+    public ra0(sa0 sa0Var, String str, String str2, long j) {
+        this.a = sa0Var;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof g33) {
-            ra0 ra0Var = (ra0) ((g33) obj);
-            if (this.a == ra0Var.a && this.b == ra0Var.b && this.c.equals(ra0Var.c)) {
-                String str = ra0Var.d;
-                String str2 = this.d;
-                if (str2 != null ? str2.equals(str) : str == null) {
+        if (obj != this) {
+            if (obj instanceof k23) {
+                ra0 ra0Var = (ra0) ((k23) obj);
+                if (this.a.equals(ra0Var.a) && this.b.equals(ra0Var.b) && this.c.equals(ra0Var.c) && this.d == ra0Var.d) {
                     return true;
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int hashCode;
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        String str = this.d;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return hashCode2 ^ hashCode;
+        long j = this.d;
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutVariant=");
         sb.append(this.a);
-        sb.append(", size=");
+        sb.append(", parameterKey=");
         sb.append(this.b);
-        sb.append(", name=");
+        sb.append(", parameterValue=");
         sb.append(this.c);
-        sb.append(", uuid=");
-        return y40.k(sb, this.d, "}");
+        sb.append(", templateVersion=");
+        return j47.p(sb, this.d, "}");
     }
 }

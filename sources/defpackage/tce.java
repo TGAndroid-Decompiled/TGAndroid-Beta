@@ -1,9 +1,17 @@
 package defpackage;
+public final class tce implements m08 {
+    public static final tce a = new Object();
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-public abstract class tce {
-    public static Drawable a(Context context, int i) {
-        return qt9.d().g(context, i);
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,77 +1,36 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public final class zi4 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final ArrayList c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class zi4 extends jo {
+    public final Paint s;
+    public final aj4 w;
 
-    public zi4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    public zi4(aj4 aj4Var, Context context) {
+        super(context, false, true, true);
+        this.w = aj4Var;
+        this.s = new Paint(1);
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            pj4.g(e, true);
-                        }
-                        try {
-                            File cacheDir = a.b.getCacheDir();
-                            File file3 = new File(cacheDir, file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            pj4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            pj4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File parentFile = file.getParentFile();
-                        File file4 = new File(parentFile, "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        pj4.g(e4, true);
-                    }
-                }
-                if (i == 2) {
-                    py5.z().f();
-                    return;
-                }
-                return;
-            default:
-                int i3 = this.b;
-                ep7.s1(i3).k4(this.c, true);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        aj4 aj4Var = this.w;
+        int a = aj4Var.x.a(aj4Var.w, false);
+        setTextColor(a);
+        if (p0c.I.o()) {
+            f = 0.2f;
+        } else {
+            f = 0.1f;
         }
-    }
-
-    public zi4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
+        int p1 = p0c.p1(f, a);
+        Paint paint = this.s;
+        paint.setColor(p1);
+        RectF rectF = bm.P;
+        rectF.set((getWidth() - getDrawable().c()) - bm.O(9.32f), (getHeight() - bm.O(14.66f)) / 2.0f, getWidth(), (bm.O(14.66f) + getHeight()) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
+        super.dispatchDraw(canvas);
     }
 }

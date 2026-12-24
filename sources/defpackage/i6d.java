@@ -1,32 +1,30 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 public final class i6d implements Runnable {
     public final byte a;
-    public final VoIPService b;
-    public final TLRPC.TL_error c;
+    public final AtomicBoolean b;
+    public final FutureTask c;
 
-    public i6d(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+    public i6d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        VoIPService voIPService = this.b;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                return;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
                 return;
             default:
-                voIPService.lambda$startGroupCall$25(tL_error);
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
                 return;
         }
     }

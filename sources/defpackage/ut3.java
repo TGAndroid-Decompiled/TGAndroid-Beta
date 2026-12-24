@@ -1,77 +1,164 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class ut3 extends CharacterStyle implements UpdateAppearance {
-    public final byte a;
-    public final Object b;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class ut3 {
+    public final RenderNode a = bw1.k();
+    public final RenderNode[] b;
+    public final RenderNode[] c;
+    public final boolean d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public long i;
+    public final wt3 j;
 
-    public ut3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ut3(wt3 wt3Var, String str, int i, boolean z) {
+        this.j = wt3Var;
+        int i2 = i + 1;
+        this.b = new RenderNode[i2];
+        for (int i3 = 0; i3 < i2; i3++) {
+            RenderNode[] renderNodeArr = this.b;
+            bw1.l();
+            renderNodeArr[i3] = bw1.d(str + "_down_" + i);
+        }
+        if (i <= 0 && !z) {
+            this.c = this.b;
+        } else {
+            this.c = new RenderNode[i2];
+            for (int i4 = 0; i4 < i2; i4++) {
+                this.c[i4] = bw1.k();
+            }
+        }
+        this.d = this.c == this.b;
+        this.f = (byte) 1;
+        this.e = (byte) 1;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        float z;
-        float z2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                vt3 vt3Var = (vt3) obj;
-                LinearGradient linearGradient = vt3Var.k;
-                if (linearGradient != null && vt3Var.m > 0.0f) {
-                    textPaint.setShader(linearGradient);
-                    textPaint.setColor(-1);
-                    return;
-                }
-                return;
-            case 1:
-                h8d h8dVar = (h8d) obj;
-                float f = ((float) (j8d.W3 - h8dVar.c)) / 360.0f;
-                if (f <= 0.0f) {
-                    z = h8dVar.d;
-                } else if (f >= 1.0f) {
-                    z = 1.0f;
-                } else {
-                    float f2 = h8dVar.d;
-                    z = nk4.z(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
-                }
-                float max = Math.max(0.0f, Math.min(1.0f, ((((float) (j8d.W3 - h8dVar.c)) / 1500.0f) - 0.2f) / 0.8f));
-                float B = cyb.B(max, 2.0f, 3.0f, max * max);
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(lq2.f(B, j8d.X3, j8d.Y3));
-                textPaint.setAlpha((int) (alpha * z));
-                float f3 = j8d.Z3;
-                if (f3 > 0.0f && B < 1.0f) {
-                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, j6c.p1((1.0f - B) * 0.55f * z, j8d.X3));
-                    return;
-                }
-                return;
-            default:
-                u8d u8dVar = (u8d) obj;
-                float f4 = ((float) (v8d.h2 - u8dVar.c)) / 360.0f;
-                if (f4 <= 0.0f) {
-                    z2 = u8dVar.d;
-                } else if (f4 >= 1.0f) {
-                    z2 = 1.0f;
-                } else {
-                    float f5 = u8dVar.d;
-                    z2 = nk4.z(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
-                }
-                float b2 = v8d.b(((((float) (v8d.h2 - u8dVar.c)) / 1900.0f) - 0.2f) / 0.8f);
-                float B2 = cyb.B(b2, 2.0f, 3.0f, b2 * b2);
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(lq2.f(B2, v8d.d2, v8d.e2));
-                textPaint.setAlpha((int) (alpha2 * z2));
-                if (B2 < 1.0f) {
-                    textPaint.setShadowLayer(v8d.f2, 0.0f, 0.0f, j6c.p1((1.0f - B2) * 0.55f * z2, v8d.d2));
-                    return;
-                }
-                return;
+    public final void a(RenderNode renderNode) {
+        boolean z;
+        RenderNode[] renderNodeArr;
+        boolean z2;
+        int i;
+        int width = renderNode.getWidth();
+        int height = renderNode.getHeight();
+        float f = width;
+        wt3 wt3Var = this.j;
+        int round = Math.round((wt3Var.d * f) / this.e);
+        float f2 = height;
+        byte b = wt3Var.d;
+        int round2 = Math.round((b * f2) / this.f);
+        float f3 = round;
+        float f4 = f3 / f;
+        float f5 = round2;
+        float f6 = f5 / f2;
+        float f7 = b;
+        float f8 = (f * f7) / f3;
+        float f9 = (f2 * f7) / f5;
+        long s = uz6.s(uz6.s(uz6.s(uz6.s(uz6.s(0L, renderNode.getUniqueId()), round), round2), width), height);
+        if (this.a.hasDisplayList() && this.b[0].hasDisplayList()) {
+            z = false;
+        } else {
+            z = true;
         }
+        int i2 = 0;
+        while (true) {
+            int length = this.b.length;
+            z2 = this.d;
+            if (i2 >= length) {
+                break;
+            }
+            z |= !renderNodeArr[i2].hasDisplayList();
+            if (!z2) {
+                z |= !this.c[i2].hasDisplayList();
+            }
+            i2++;
+        }
+        if (this.i != s || z) {
+            this.i = s;
+            int i3 = 0;
+            this.a.setPosition(0, 0, width, height);
+            this.a.beginRecording(width, height).drawRenderNode(renderNode);
+            this.a.endRecording();
+            this.b[0].setPosition(0, 0, round, round2);
+            RecordingCanvas beginRecording = this.b[0].beginRecording(round, round2);
+            beginRecording.scale(f4, f6);
+            beginRecording.drawRenderNode(this.a);
+            this.b[0].endRecording();
+            int i4 = 0;
+            while (true) {
+                RenderNode[] renderNodeArr2 = this.b;
+                if (i4 < renderNodeArr2.length) {
+                    renderNodeArr2[i4].setPosition(i3, i3, round, round2);
+                    RecordingCanvas beginRecording2 = this.b[i4].beginRecording(round, round2);
+                    if (i4 > 0) {
+                        beginRecording2.drawRenderNode(this.b[i3]);
+                    } else {
+                        beginRecording2.scale(f4, f6);
+                        beginRecording2.drawRenderNode(this.a);
+                    }
+                    this.b[i4].endRecording();
+                    if (z2) {
+                        this.b[i4].setScaleX(f8);
+                        this.b[i4].setScaleY(f9);
+                        this.b[i4].setPivotX(0.0f);
+                        this.b[i4].setPivotY(0.0f);
+                        i = 0;
+                    } else {
+                        i = 0;
+                        this.c[i4].setPosition(0, 0, width, height);
+                        RecordingCanvas beginRecording3 = this.c[i4].beginRecording(width, height);
+                        beginRecording3.scale(f8, f9);
+                        beginRecording3.drawRenderNode(this.b[i4]);
+                        this.c[i4].endRecording();
+                    }
+                    i4++;
+                    i3 = i;
+                } else {
+                    return;
+                }
+            }
+        }
+    }
+
+    public final void b(float f, float f2) {
+        float f3;
+        RenderNode[] renderNodeArr;
+        byte b = this.e;
+        float f4 = 0.0f;
+        if (b >= 2) {
+            f3 = (this.g + f) % b;
+        } else {
+            f3 = 0.0f;
+        }
+        this.g = f3;
+        byte b2 = this.f;
+        if (b2 >= 2) {
+            f4 = (this.h + f2) % b2;
+        }
+        this.h = f4;
+        if (this.j.b) {
+            this.a.setTranslationX(f3);
+            this.a.setTranslationY(this.h);
+            for (RenderNode renderNode : this.c) {
+                renderNode.setTranslationX(-this.g);
+                renderNode.setTranslationY(-this.h);
+            }
+        }
+    }
+
+    public final void c(float f) {
+        this.b[0].setRenderEffect(RenderEffect.createBlurEffect(wt3.a(f, this.e), wt3.a(f, this.f), Shader.TileMode.CLAMP));
+    }
+
+    public final void d(float f, RenderEffect renderEffect) {
+        this.b[0].setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(wt3.a(f, this.e), wt3.a(f, this.f), Shader.TileMode.CLAMP), renderEffect));
+    }
+
+    public final void e(RenderEffect renderEffect) {
+        this.b[1].setRenderEffect(renderEffect);
     }
 }

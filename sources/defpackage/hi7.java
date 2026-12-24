@@ -1,15 +1,32 @@
 package defpackage;
-public final class hi7 implements yvc {
-    public final byte a;
-    public final Object b;
 
-    public hi7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class hi7 implements Runnable {
+    public final pk7 a;
+    public final TLRPC.TL_messages_dialogs b;
+    public final ArrayList c;
+    public final TLRPC.TL_messages_dialogs d;
+    public final byte e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public final Runnable r;
+
+    public hi7(pk7 pk7Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, ArrayList arrayList, TLRPC.TL_messages_dialogs tL_messages_dialogs2, int i, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, Runnable runnable) {
+        this.a = pk7Var;
+        this.b = tL_messages_dialogs;
+        this.c = arrayList;
+        this.d = tL_messages_dialogs2;
+        this.e = i;
+        this.f = arrayList2;
+        this.h = arrayList3;
+        this.n = arrayList4;
+        this.r = runnable;
     }
 
     @Override
-    public final void a(java.lang.Object r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hi7.a(java.lang.Object):void");
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hi7.run():void");
     }
 }

@@ -14,17 +14,17 @@ public final class w extends AnimatorListenerAdapter {
         super.onAnimationEnd(animator);
         x xVar = this.a;
         PhotoViewer photoViewer = xVar.c;
-        photoViewer.p4 = (byte) 0;
-        photoViewer.H0();
-        photoViewer.P0.setAlpha(255);
-        photoViewer.i0.invalidate();
-        photoViewer.T0.setTranslationY(0.0f);
-        if (photoViewer.v4) {
-            photoViewer.G0(xVar.b.intValue());
+        photoViewer.m4 = (byte) 0;
+        photoViewer.I0();
+        photoViewer.M0.setAlpha(255);
+        photoViewer.f0.invalidate();
+        photoViewer.Q0.setTranslationY(0.0f);
+        if (photoViewer.s4) {
+            photoViewer.H0(xVar.b.intValue());
         }
-        ps8 ps8Var = xVar.a;
-        if (ps8Var != null) {
-            ps8Var.e();
+        qn8 qn8Var = xVar.a;
+        if (qn8Var != null) {
+            qn8Var.e();
         }
     }
 }

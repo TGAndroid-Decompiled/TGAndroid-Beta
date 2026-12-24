@@ -1,232 +1,176 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class rwc extends Drawable implements zm, oz, r18 {
-    public final ac5 a;
-    public final byte b;
-    public float c;
-    public final boolean d;
-    public ImageReceiver e;
-    public final HashSet f;
-    public final rm h;
-    public final qwc n;
-    public final ImageReceiver r;
-    public final int s;
-    public boolean w;
-    public final TLRPC.TL_videoSizeStickerMarkup x;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewTreeObserver;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class rwc implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public static final int[] f = new int[2];
+    public static final RectF h = new RectF();
+    public static final float[] n = new float[2];
+    public final View a;
+    public ViewTreeObserver b;
+    public boolean c;
+    public final WeakHashMap d = new WeakHashMap();
+    public final RectF e = new RectF();
 
-    public rwc(TLRPC.VideoSize videoSize, boolean z, int i) {
-        int i2;
-        int i3;
-        int i4;
-        ac5 ac5Var = new ac5();
-        this.a = ac5Var;
-        this.f = new HashSet();
-        this.r = new ImageReceiver(null);
-        this.s = ztc.w0;
-        this.b = i;
-        this.d = z;
-        int o = lq2.o(videoSize.background_colors.get(0).intValue(), 255);
-        if (videoSize.background_colors.size() > 1) {
-            i2 = lq2.o(videoSize.background_colors.get(1).intValue(), 255);
-        } else {
-            i2 = 0;
-        }
-        if (videoSize.background_colors.size() > 2) {
-            i3 = lq2.o(videoSize.background_colors.get(2).intValue(), 255);
-        } else {
-            i3 = 0;
-        }
-        ac5Var.d(o, i2, i3, videoSize.background_colors.size() > 3 ? lq2.o(videoSize.background_colors.get(3).intValue(), 255) : 0);
-        if (videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup) {
-            TLRPC.TL_videoSizeEmojiMarkup tL_videoSizeEmojiMarkup = (TLRPC.TL_videoSizeEmojiMarkup) videoSize;
-            if (i == 1 && z) {
-                i4 = 7;
-            } else if (i == 2) {
-                i4 = 15;
-            } else {
-                i4 = 8;
-            }
-            rm rmVar = new rm(i4, ztc.w0, tL_videoSizeEmojiMarkup.emoji_id);
-            this.h = rmVar;
-            rmVar.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        } else if (videoSize instanceof TLRPC.TL_videoSizeStickerMarkup) {
-            this.x = (TLRPC.TL_videoSizeStickerMarkup) videoSize;
-            qwc qwcVar = new qwc(this);
-            this.n = qwcVar;
-            qwcVar.N0 = true;
-            if (i == 1) {
-                qwcVar.M(2);
-            }
-            d();
-        }
+    public rwc(View view) {
+        this.a = view;
+        view.addOnAttachStateChangeListener(this);
+        a();
     }
 
-    @Override
-    public final void b(ImageReceiver imageReceiver) {
-        HashSet hashSet = this.f;
-        hashSet.remove(imageReceiver);
-        if (hashSet.isEmpty()) {
-            rm rmVar = this.h;
-            if (rmVar != null) {
-                rmVar.n(this);
-            }
-            qwc qwcVar = this.n;
-            if (qwcVar != null) {
-                qwcVar.J();
-            }
-            ImageReceiver imageReceiver2 = this.r;
-            if (imageReceiver2 != null) {
-                imageReceiver2.J();
-            }
+    public static boolean b(View view, ViewGroup viewGroup, PointF pointF) {
+        RectF rectF = h;
+        boolean c = c(view, viewGroup, rectF);
+        if (c) {
+            pointF.x = rectF.left;
+            pointF.y = rectF.top;
         }
-        if (this.x != null) {
-            v18.f(this.s).n(this, v18.D0);
-        }
+        return c;
     }
 
-    @Override
-    public final void c(ImageReceiver imageReceiver) {
-        if (imageReceiver != null) {
-            this.c = imageReceiver.a1[0];
-            HashSet hashSet = this.f;
-            if (hashSet.isEmpty()) {
-                rm rmVar = this.h;
-                if (rmVar != null) {
-                    rmVar.a(this);
-                }
-                qwc qwcVar = this.n;
-                if (qwcVar != null) {
-                    qwcVar.H();
-                }
-                ImageReceiver imageReceiver2 = this.r;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.H();
-                }
+    public static boolean c(View view, View view2, RectF rectF) {
+        float f2 = 0.0f;
+        View view3 = view;
+        float f3 = 0.0f;
+        float f4 = 0.0f;
+        while (view3 != null && view3 != view2) {
+            f3 += view3.getX();
+            f4 += view3.getY();
+            ViewParent parent = view3.getParent();
+            if (!(parent instanceof View)) {
+                break;
             }
-            hashSet.add(imageReceiver);
-            if (this.x != null) {
-                v18.f(this.s).b(this, v18.D0);
-            }
+            view3 = (View) parent;
+            f3 -= view3.getScrollX();
+            f4 -= view3.getScrollY();
         }
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rwc.d():void");
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v18.D0 && !this.w) {
-            d();
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        ac5 ac5Var = this.a;
-        ac5Var.b(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom);
-        Paint paint = ac5Var.c;
-        if (this.e != null) {
-            this.c = imageReceiver.a1[0];
-        }
-        float f = this.c;
-        if (f == 0.0f) {
-            canvas.drawRect(getBounds(), paint);
-        } else {
-            canvas.drawRoundRect(ac5Var.h, f, f, paint);
-        }
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        int width = ((int) (getBounds().width() * 0.7f)) >> 1;
-        rm rmVar = this.h;
-        if (rmVar != null) {
-            im imVar = rmVar.k;
-            if (imVar != null) {
-                imVar.p0((int) ((width << 1) * 0.13f));
-            }
-            rmVar.setBounds(centerX - width, centerY - width, centerX + width, centerY + width);
-            rmVar.draw(canvas);
-        }
-        qwc qwcVar = this.n;
-        if (qwcVar != null) {
-            float f2 = width << 1;
-            qwcVar.p0((int) (0.13f * f2));
-            qwcVar.h0(centerX - width, centerY - width, f2, f2);
-            qwcVar.g(canvas);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup;
-        if (this != obj) {
-            if (obj != null && rwc.class == obj.getClass()) {
-                rwc rwcVar = (rwc) obj;
-                rm rmVar = rwcVar.h;
-                if (this.b == rwcVar.b) {
-                    ac5 ac5Var = this.a;
-                    int i = ac5Var.d;
-                    ac5 ac5Var2 = rwcVar.a;
-                    if (i == ac5Var2.d && ac5Var.e == ac5Var2.e && ac5Var.f == ac5Var2.f && ac5Var.g == ac5Var2.g) {
-                        rm rmVar2 = this.h;
-                        if (rmVar2 != null && rmVar != null) {
-                            if (rmVar2.h() == rmVar.h()) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup2 = this.x;
-                        if (tL_videoSizeStickerMarkup2 != null && (tL_videoSizeStickerMarkup = rwcVar.x) != null && tL_videoSizeStickerMarkup2.stickerset.id == tL_videoSizeStickerMarkup.stickerset.id && tL_videoSizeStickerMarkup2.sticker_id == tL_videoSizeStickerMarkup.sticker_id) {
-                            return true;
-                        }
-                        return false;
+        if (view3 != view2) {
+            if (view3 != null) {
+                float f5 = 0.0f;
+                while (view2 != view3) {
+                    float x = view2.getX() + f2;
+                    float y = view2.getY() + f5;
+                    ViewParent parent2 = view2.getParent();
+                    if (parent2 instanceof View) {
+                        view2 = (View) parent2;
+                        f5 = y - view2.getScrollY();
+                        f2 = x - view2.getScrollX();
                     }
-                    return false;
                 }
-                return false;
+                float[] fArr = n;
+                fArr[0] = f2;
+                fArr[1] = f5;
+                f3 -= fArr[0];
+                f4 -= fArr[1];
             }
             return false;
+        }
+        rectF.set(f3, f4, view.getWidth() + f3, view.getHeight() + f4);
+        return true;
+    }
+
+    public final void a() {
+        ViewTreeObserver viewTreeObserver;
+        View view = this.a;
+        if (view.isAttachedToWindow() && (viewTreeObserver = view.getViewTreeObserver()) != null && viewTreeObserver.isAlive()) {
+            this.b = viewTreeObserver;
+            if (!this.c) {
+                viewTreeObserver.addOnPreDrawListener(this);
+                this.c = true;
+            }
+        }
+    }
+
+    public final void d(View view, ViewGroup viewGroup, pwc pwcVar, boolean z) {
+        qwc qwcVar = new qwc(viewGroup, pwcVar);
+        qwcVar.d = z;
+        WeakHashMap weakHashMap = this.d;
+        List list = (List) weakHashMap.get(view);
+        if (list == null) {
+            list = new ArrayList(1);
+            weakHashMap.put(view, list);
+        }
+        list.add(qwcVar);
+        RectF rectF = this.e;
+        c(view, viewGroup, rectF);
+        qwcVar.c.set(rectF);
+        if (!this.c) {
+            a();
+        }
+        if (z) {
+            new on9(view, this);
+        }
+    }
+
+    @Override
+    public final boolean onPreDraw() {
+        ViewTreeObserver viewTreeObserver = this.a.getViewTreeObserver();
+        ViewTreeObserver viewTreeObserver2 = this.b;
+        if (viewTreeObserver != viewTreeObserver2) {
+            if (this.c && viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
+            a();
+        }
+        WeakHashMap weakHashMap = this.d;
+        if (!weakHashMap.isEmpty()) {
+            for (Map.Entry entry : weakHashMap.entrySet()) {
+                View view = (View) entry.getKey();
+                List<qwc> list = (List) entry.getValue();
+                if (view != null && list != null) {
+                    for (qwc qwcVar : list) {
+                        boolean z = qwcVar.d;
+                        RectF rectF = qwcVar.c;
+                        ViewGroup viewGroup = qwcVar.a;
+                        RectF rectF2 = this.e;
+                        if (z) {
+                            int[] iArr = f;
+                            view.getLocationOnScreen(iArr);
+                            int i = iArr[0];
+                            rectF2.set(i, iArr[1], view.getWidth() + i, view.getHeight() + iArr[1]);
+                            viewGroup.getLocationOnScreen(iArr);
+                            rectF2.offset(-iArr[0], -iArr[1]);
+                        } else if (c(view, viewGroup, rectF2)) {
+                        }
+                        if (!qwcVar.e || !rectF2.equals(rectF)) {
+                            rectF.set(rectF2);
+                            qwcVar.e = true;
+                            try {
+                                qwcVar.b.a(view, new RectF(rectF2));
+                            } catch (Throwable unused) {
+                            }
+                        }
+                    }
+                }
+            }
         }
         return true;
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
+    public final void onViewAttachedToWindow(View view) {
+        a();
     }
 
     @Override
-    public final void invalidate() {
-        Iterator it = this.f.iterator();
-        while (it.hasNext()) {
-            ((ImageReceiver) it.next()).invalidate();
+    public final void onViewDetachedFromWindow(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (view == this.a) {
+            if (this.c && (viewTreeObserver = this.b) != null && viewTreeObserver.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
         }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.c.setAlpha(i);
-        rm rmVar = this.h;
-        if (rmVar != null) {
-            rmVar.setAlpha(i);
-        }
-    }
-
-    @Override
-    public final void a(ei9 ei9Var) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

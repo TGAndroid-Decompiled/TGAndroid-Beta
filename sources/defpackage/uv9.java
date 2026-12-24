@@ -1,70 +1,97 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class uv9 implements TextWatcher {
-    public final yv9 a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+public final class uv9 extends wu9 implements Drawable.Callback {
+    public final hnc Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public eyf e0;
+    public Bitmap f0;
 
-    public uv9(yv9 yv9Var) {
-        this.a = yv9Var;
+    public uv9(aw9 aw9Var, Rect rect, int i, int i2, int i3) {
+        super(aw9Var, rect, i);
+        this.c0 = i2;
+        this.d0 = i3;
+        hnc hncVar = new hnc();
+        this.Z = hncVar;
+        hncVar.setCallback(this);
+        hncVar.n = wi6.M0(2131743308, null);
+        hncVar.o = wi6.M0(2131743309, null);
+        hncVar.p = wi6.M0(2131743303, null);
+        hncVar.j = new j69(aw9Var, (byte) 28);
+        int i4 = this.c;
+        this.a0 = i4;
+        this.b0 = hncVar.a(i4);
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        Editable editable2;
-        yv9 yv9Var = this.a;
-        if (!yv9Var.m2 && yv9Var.i2 != null) {
-            if (yv9Var.u2 && editable.length() > 0) {
-                editable2 = editable;
-                i2a.o(editable2, 0, editable.length(), 1, true, yv9Var.B2);
-            } else {
-                editable2 = editable;
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.b0 + rect.bottom;
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view != null) {
+            return this.Z.i.a(view, motionEvent);
+        }
+        return false;
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.Y;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    public final float j0(fe2 fe2Var) {
+        int i;
+        if (fe2Var != null) {
+            aw9 aw9Var = this.a;
+            if (aw9Var.s || aw9Var.u) {
+                i = bm.Y1(Math.max(0.0f, Math.min(1.0f, fe2Var.L1)), this.S, this.Q);
+                return i;
             }
-            if (!yv9Var.r2 && !yv9Var.n2 && !yv9Var.o2) {
-                yv9Var.m2 = true;
-                boolean z = false;
-                for (int length = editable2.length() - 1; length >= 0; length--) {
-                    if (editable2.charAt(length) == '\n') {
-                        editable2.delete(length, length + 1);
-                        z = true;
-                    }
-                }
-                yv9Var.m2 = false;
-                xv9 xv9Var = yv9Var.i2;
-                if (z) {
-                    xv9Var.F1(yv9Var);
-                    return;
-                } else {
-                    xv9Var.w1(editable2);
-                    return;
-                }
+        }
+        i = this.Q;
+        return i;
+    }
+
+    public final float k0(fe2 fe2Var) {
+        if (fe2Var != null) {
+            aw9 aw9Var = this.a;
+            if (aw9Var.s || aw9Var.u) {
+                return bm.V1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, fe2Var.L1)));
             }
-            yv9Var.i2.w1(editable2);
         }
+        return this.P;
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        xv9 xv9Var;
-        yv9 yv9Var = this.a;
-        if (!yv9Var.m2 && (xv9Var = yv9Var.i2) != null) {
-            xv9Var.u(i2, i3);
-        }
+    public final void r(Canvas canvas) {
+        Rect rect = this.b;
+        int i = rect.left;
+        int i2 = rect.top;
+        hnc hncVar = this.Z;
+        hncVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
+        hncVar.draw(canvas);
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        yv9 yv9Var = this.a;
-        if (i2 > 0 && i3 == 0) {
-            yv9Var.C2 = SystemClock.uptimeMillis();
-        }
-        boolean z = true;
-        yv9Var.z2 = true;
-        yv9Var.O();
-        if (yv9Var.length() != 0) {
-            z = false;
-        }
-        yv9Var.setLongClickable(z);
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

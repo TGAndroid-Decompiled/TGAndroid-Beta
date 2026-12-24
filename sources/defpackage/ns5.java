@@ -1,94 +1,107 @@
 package defpackage;
 
 import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.Map;
-public final class ns5 extends os5 {
-    public static final ns5 o;
-    public final List d;
-    public final List e;
-    public final List f;
-    public final List g;
-    public final List h;
-    public final List i;
-    public final ew4 j;
-    public final List k;
-    public final Map l;
-    public final List m;
-    public final bb4 n;
+public final class ns5 implements x93 {
+    public final x93 a;
+    public final int b;
+    public final b79 c;
+    public final byte[] d;
+    public int e;
 
-    static {
-        List list = Collections.EMPTY_LIST;
-        o = new ns5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
-    }
-
-    public ns5(String str, List list, List list2, List list3, List list4, List list5, List list6, ew4 ew4Var, List list7, boolean z, Map map, List list8, bb4 bb4Var) {
-        super(str, list, z);
-        List list9;
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list2.size(); i++) {
-            Uri uri = ((ms5) list2.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-        b(arrayList, list3);
-        b(arrayList, list4);
-        b(arrayList, list5);
-        b(arrayList, list6);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = DesugarCollections.unmodifiableList(list2);
-        this.f = DesugarCollections.unmodifiableList(list3);
-        this.g = DesugarCollections.unmodifiableList(list4);
-        this.h = DesugarCollections.unmodifiableList(list5);
-        this.i = DesugarCollections.unmodifiableList(list6);
-        this.j = ew4Var;
-        if (list7 != null) {
-            list9 = DesugarCollections.unmodifiableList(list7);
+    public ns5(x93 x93Var, int i, b79 b79Var) {
+        boolean z;
+        if (i > 0) {
+            z = true;
         } else {
-            list9 = null;
+            z = false;
         }
-        this.k = list9;
-        this.l = DesugarCollections.unmodifiableMap(map);
-        this.m = DesugarCollections.unmodifiableList(list8);
-        this.n = bb4Var;
-    }
-
-    public static void b(ArrayList arrayList, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            Uri uri = ((ls5) list.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-    }
-
-    public static ArrayList c(List list, int i, List list2) {
-        ArrayList arrayList = new ArrayList(list2.size());
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            int i3 = 0;
-            while (true) {
-                if (i3 < list2.size()) {
-                    rub rubVar = (rub) list2.get(i3);
-                    if (rubVar.b == i && rubVar.c == i2) {
-                        arrayList.add(obj);
-                        break;
-                    }
-                    i3++;
-                }
-            }
-        }
-        return arrayList;
+        uaf.f(z);
+        this.a = x93Var;
+        this.b = i;
+        this.c = b79Var;
+        this.d = new byte[1];
+        this.e = i;
     }
 
     @Override
-    public final Object a(List list) {
-        ArrayList c = c(this.e, 0, list);
-        List list2 = Collections.EMPTY_LIST;
-        return new ns5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
+    public final void addTransferListener(ufc ufcVar) {
+        ufcVar.getClass();
+        this.a.addTransferListener(ufcVar);
+    }
+
+    @Override
+    public final void close() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(da3 da3Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long max;
+        int i3 = this.e;
+        x93 x93Var = this.a;
+        if (i3 == 0) {
+            byte[] bArr2 = this.d;
+            int i4 = 0;
+            if (x93Var.read(bArr2, 0, 1) != -1) {
+                int i5 = (bArr2[0] & 255) << 4;
+                if (i5 != 0) {
+                    byte[] bArr3 = new byte[i5];
+                    int i6 = i5;
+                    while (i6 > 0) {
+                        int read = x93Var.read(bArr3, i4, i6);
+                        if (read != -1) {
+                            i4 += read;
+                            i6 -= read;
+                        }
+                    }
+                    while (true) {
+                        if (i5 <= 0) {
+                            break;
+                        } else if (bArr3[i5 - 1] == 0) {
+                            i5--;
+                        } else {
+                            m88 m88Var = new m88(i5, bArr3);
+                            b79 b79Var = this.c;
+                            if (!b79Var.y) {
+                                max = b79Var.s;
+                            } else {
+                                max = Math.max(b79Var.E.o(true), b79Var.s);
+                            }
+                            long j = max;
+                            int a = m88Var.a();
+                            wec wecVar = b79Var.x;
+                            wecVar.getClass();
+                            wecVar.e(a, m88Var);
+                            wecVar.a(j, 1, a, 0, null);
+                            b79Var.y = true;
+                        }
+                    }
+                }
+                i3 = this.b;
+                this.e = i3;
+            }
+            return -1;
+        }
+        int read2 = x93Var.read(bArr, i, Math.min(i3, i2));
+        if (read2 != -1) {
+            this.e -= read2;
+        }
+        return read2;
     }
 }

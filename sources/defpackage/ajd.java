@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.webkit.WebChromeClient;
-public final class ajd extends WebChromeClient {
+public abstract class ajd {
+    public static final ap a = new ap("Fpnv.API", new oy5((byte) 1), new Object());
 }

@@ -1,3 +1,28 @@
 package defpackage;
-public interface tzc {
+
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+public final class tzc implements Runnable {
+    public final byte a;
+    public final AudioManager b;
+
+    public tzc(AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = audioManager;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.lambda$onDestroy$95(audioManager);
+                return;
+            default:
+                VoipAudioManager.a(audioManager);
+                return;
+        }
+    }
 }

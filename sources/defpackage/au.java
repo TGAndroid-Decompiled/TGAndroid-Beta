@@ -1,161 +1,277 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.SurfaceTexture;
+import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class au implements View.OnLongClickListener {
+import android.widget.ScrollView;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.webrtc.SurfaceTextureHelper;
+import org.webrtc.SurfaceViewRenderer;
+public final class au implements Runnable {
     public final byte a;
-    public final Object b;
+    public final int b;
+    public final int c;
+    public final Object d;
 
-    public au(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final boolean a(View view) {
-        int measuredHeight;
-        zw1 zw1Var;
-        final tva tvaVar = (tva) this.b;
-        ln3 ln3Var = tvaVar.n1;
-        boolean z = tvaVar.b2;
-        Activity activity = tvaVar.a2;
-        if (activity == null) {
-            return false;
-        }
-        LinearLayout linearLayout = new LinearLayout(tvaVar.getContext());
-        linearLayout.setOrientation(1);
-        if (tvaVar.H1 != null) {
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, tvaVar.K0);
-            if (z) {
-                m7c.h(j6c.Og, tvaVar.K0, actionBarPopupWindow$ActionBarPopupWindowLayout);
-            }
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new cva(tvaVar, (byte) 0));
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new oua(tvaVar, (byte) 2));
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setShownFromBottom(false);
-            final c8 c8Var = new c8(1, tvaVar.K0, tvaVar.getContext(), true, false);
-            if (z) {
-                c8Var.setTextColor(j6c.u0(j6c.Wg, tvaVar.K0));
-            }
-            actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var, zdf.o(-1, 48));
-            c8Var.k(on6.M0(2131744929, null), 0, null);
-            tvaVar.C2 = true;
-            c8Var.setChecked(true);
-            final c8 c8Var2 = new c8(1, tvaVar.K0, tvaVar.getContext(), false, true);
-            if (z) {
-                c8Var2.setTextColor(j6c.u0(j6c.Wg, tvaVar.K0));
-            }
-            actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var2, zdf.o(-1, 48));
-            c8Var2.k(on6.M0(2131748993, null), 0, null);
-            c8Var2.setChecked(!tvaVar.C2);
-            c8Var.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public final void onClick(View view2) {
-                    byte b = r4;
-                    c8 c8Var3 = c8Var2;
-                    c8 c8Var4 = c8Var;
-                    tva tvaVar2 = tvaVar;
-                    switch (b) {
-                        case 0:
-                            tvaVar2.C2 = true;
-                            c8Var4.setChecked(true);
-                            c8Var3.setChecked(!tvaVar2.C2);
-                            return;
-                        default:
-                            tvaVar2.C2 = false;
-                            c8Var4.setChecked(false);
-                            c8Var3.setChecked(!tvaVar2.C2);
-                            return;
-                    }
-                }
-            });
-            c8Var2.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public final void onClick(View view2) {
-                    byte b = r4;
-                    c8 c8Var3 = c8Var2;
-                    c8 c8Var4 = c8Var;
-                    tva tvaVar2 = tvaVar;
-                    switch (b) {
-                        case 0:
-                            tvaVar2.C2 = true;
-                            c8Var4.setChecked(true);
-                            c8Var3.setChecked(!tvaVar2.C2);
-                            return;
-                        default:
-                            tvaVar2.C2 = false;
-                            c8Var4.setChecked(false);
-                            c8Var3.setChecked(!tvaVar2.C2);
-                            return;
-                    }
-                }
-            });
-            tva.L0(actionBarPopupWindow$ActionBarPopupWindowLayout, j6c.C5, tvaVar.K0);
-            linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, zdf.k(0.0f, 0.0f, 0.0f, -8.0f, -1, -2));
-        }
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, tvaVar.K0);
-        if (z) {
-            m7c.h(j6c.Og, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
-        }
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.setAnimationEnabled(false);
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.setOnTouchListener(new cva(tvaVar, (byte) 1));
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.setDispatchKeyEventListener(new oua(tvaVar, (byte) 3));
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.setShownFromBottom(false);
-        c8 c8Var3 = new c8(0, tvaVar.K0, tvaVar.getContext(), true, true);
-        if (z) {
-            c8Var3.setTextColor(j6c.u0(j6c.Wg, tvaVar.K0));
-            c8Var3.setIconColor(j6c.u0(j6c.B6, tvaVar.K0));
-        }
-        c8Var3.k(on6.M0(2131745181, null), 2131231517, null);
-        c8Var3.setMinimumWidth(cm.M(196.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(c8Var3, zdf.o(-1, 48));
-        c8Var3.setOnClickListener(new nua(tvaVar, (byte) 2));
-        c8 c8Var4 = new c8(0, tvaVar.K0, tvaVar.getContext(), true, true);
-        if (z) {
-            c8Var4.setTextColor(j6c.u0(j6c.Wg, tvaVar.K0));
-            c8Var4.setIconColor(j6c.u0(j6c.B6, tvaVar.K0));
-        }
-        c8Var4.k(on6.M0(2131745199, null), 2131232372, null);
-        c8Var4.setMinimumWidth(cm.M(196.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(c8Var4, zdf.o(-1, 48));
-        c8Var4.setOnClickListener(new nua(tvaVar, (byte) 3));
-        tva.L0(actionBarPopupWindow$ActionBarPopupWindowLayout2, j6c.C5, tvaVar.K0);
-        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout2, zdf.o(-1, -2));
-        o8 o8Var = new o8(linearLayout, -2, -2);
-        tvaVar.D2 = o8Var;
-        o8Var.b = false;
-        o8Var.setAnimationStyle(2131755193);
-        tvaVar.D2.setOutsideTouchable(true);
-        tvaVar.D2.setClippingEnabled(true);
-        tvaVar.D2.setInputMethodMode(2);
-        tvaVar.D2.setSoftInputMode(0);
-        tvaVar.D2.getContentView().setFocusableInTouchMode(true);
-        boolean z2 = hwa.a;
-        SharedPreferences.Editor edit = ep7.e1().edit();
-        edit.putInt("scheduledOrNoSoundHintShows", 3);
-        edit.apply();
-        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(cm.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cm.M(1000.0f), Integer.MIN_VALUE));
-        tvaVar.D2.setFocusable(true);
-        int[] iArr = new int[2];
-        ln3Var.getLocationInWindow(iArr);
-        if (tvaVar.d && (zw1Var = tvaVar.Z1) != null && zw1Var.p1.getMeasuredHeight() > cm.M(58.0f)) {
-            measuredHeight = ln3Var.getMeasuredHeight() + iArr[1];
-        } else {
-            measuredHeight = (iArr[1] - linearLayout.getMeasuredHeight()) - cm.M(2.0f);
-        }
-        tvaVar.D2.showAtLocation(ln3Var, 51, cm.M(8.0f) + ((ln3Var.getMeasuredWidth() + iArr[0]) - linearLayout.getMeasuredWidth()), measuredHeight);
-        tvaVar.D2.b();
-        try {
-            ln3Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-        return true;
+    public au(j94 j94Var, SurfaceTexture surfaceTexture, int i, int i2) {
+        this.a = (byte) 8;
+        this.d = j94Var;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final boolean onLongClick(android.view.View r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.au.onLongClick(android.view.View):boolean");
+    public final void run() {
+        int i;
+        ctc ctcVar;
+        byte b = this.a;
+        int i2 = 2;
+        int i3 = 0;
+        int i4 = this.c;
+        int i5 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                qw0 qw0Var = (qw0) obj;
+                while (i3 < i5 - i4) {
+                    qw0Var.goBack();
+                    i3++;
+                }
+                return;
+            case 1:
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", znc.h(i5).e());
+                bundle.putInt("message_id", i4);
+                ((e) obj).presentFragment(new zv1(bundle));
+                return;
+            case 2:
+                ((ScrollView) obj).scrollTo(0, Math.max(0, (bm.M(44.0f) * i5) - (i4 / 2)));
+                return;
+            case 3:
+                re2 re2Var = (re2) obj;
+                if (i5 != 0) {
+                    SharedPreferences sharedPreferences = pk7.u1(i4).Z3;
+                    sharedPreferences.edit().putInt("last_selected_mute_until_time", i5).putInt("last_selected_mute_until_time2", sharedPreferences.getInt("last_selected_mute_until_time", 0)).apply();
+                }
+                re2Var.t(i5);
+                return;
+            case 4:
+                ke2 ke2Var = (ke2) obj;
+                if (i5 != 0) {
+                    SharedPreferences sharedPreferences2 = pk7.u1(i4).Z3;
+                    sharedPreferences2.edit().putInt("last_selected_mute_until_time", i5).putInt("last_selected_mute_until_time2", sharedPreferences2.getInt("last_selected_mute_until_time", 0)).apply();
+                }
+                ke2Var.a(Integer.valueOf(i5));
+                return;
+            case 5:
+                ((ConnectionsManager) obj).lambda$discardConnection$0(i5, i4);
+                return;
+            case 6:
+                ko3 ko3Var = (ko3) obj;
+                try {
+                    SQLiteCursor queryFinalized = en7.a0(i5).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    ArrayList arrayList4 = new ArrayList();
+                    kp6 kp6Var = new kp6();
+                    while (queryFinalized.next()) {
+                        long longValue = queryFinalized.longValue(0);
+                        if (qi3.B(longValue)) {
+                            if (i4 == 0 || i4 == 3) {
+                                int i6 = (int) (4294967295L & longValue);
+                                if (!arrayList3.contains(Integer.valueOf(i6))) {
+                                    arrayList3.add(Integer.valueOf(i6));
+                                    i = i2;
+                                    ?? obj2 = new Object();
+                                    obj2.c = longValue;
+                                    obj2.b = queryFinalized.intValue(1);
+                                    arrayList4.add(obj2);
+                                    kp6Var.k(obj2.c, obj2);
+                                }
+                            }
+                            i = i2;
+                        } else if (qi3.D(longValue)) {
+                            if (i4 != i2 && !arrayList.contains(Long.valueOf(longValue))) {
+                                arrayList.add(Long.valueOf(longValue));
+                                i = i2;
+                                ?? obj22 = new Object();
+                                obj22.c = longValue;
+                                obj22.b = queryFinalized.intValue(1);
+                                arrayList4.add(obj22);
+                                kp6Var.k(obj22.c, obj22);
+                            }
+                            i = i2;
+                        } else {
+                            long j = -longValue;
+                            i = i2;
+                            if (!arrayList2.contains(Long.valueOf(j))) {
+                                arrayList2.add(Long.valueOf(j));
+                                ?? obj222 = new Object();
+                                obj222.c = longValue;
+                                obj222.b = queryFinalized.intValue(1);
+                                arrayList4.add(obj222);
+                                kp6Var.k(obj222.c, obj222);
+                            }
+                        }
+                        i2 = i;
+                    }
+                    queryFinalized.dispose();
+                    ArrayList arrayList5 = new ArrayList();
+                    if (!arrayList3.isEmpty()) {
+                        ArrayList arrayList6 = new ArrayList();
+                        en7.a0(i5).V(TextUtils.join(",", arrayList3), arrayList6, arrayList);
+                        for (int i7 = 0; i7 < arrayList6.size(); i7++) {
+                            lo3 lo3Var = (lo3) kp6Var.f(qi3.E(((TLRPC.EncryptedChat) arrayList6.get(i7)).id));
+                            if (lo3Var != null) {
+                                lo3Var.a = (TLObject) arrayList6.get(i7);
+                            }
+                        }
+                    }
+                    if (!arrayList2.isEmpty()) {
+                        ArrayList arrayList7 = new ArrayList();
+                        en7.a0(i5).R(TextUtils.join(",", arrayList2), arrayList7);
+                        for (int i8 = 0; i8 < arrayList7.size(); i8++) {
+                            TLRPC.Chat chat = (TLRPC.Chat) arrayList7.get(i8);
+                            long j2 = -chat.id;
+                            if (chat.migrated_to != null) {
+                                lo3 lo3Var2 = (lo3) kp6Var.f(j2);
+                                kp6Var.l(j2);
+                                if (lo3Var2 != null) {
+                                    arrayList4.remove(lo3Var2);
+                                }
+                            } else {
+                                lo3 lo3Var3 = (lo3) kp6Var.f(j2);
+                                if (lo3Var3 != null) {
+                                    lo3Var3.a = chat;
+                                }
+                            }
+                        }
+                    }
+                    if (!arrayList.isEmpty()) {
+                        en7.a0(i5).m0(arrayList, arrayList5, false);
+                        while (i3 < arrayList5.size()) {
+                            TLRPC.User user = (TLRPC.User) arrayList5.get(i3);
+                            lo3 lo3Var4 = (lo3) kp6Var.f(user.id);
+                            if (lo3Var4 != null) {
+                                lo3Var4.a = user;
+                            }
+                            i3++;
+                        }
+                    }
+                    Collections.sort(arrayList4, new t23((byte) 13));
+                    bm.g3(new n13(ko3Var, arrayList4, kp6Var, (byte) 7));
+                    return;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            case 7:
+                o94 o94Var = (o94) obj;
+                o94Var.m.e(24, new tm0(i5, i4, (byte) 2));
+                o94Var.m1(2, 14, new kya(i5, i4));
+                return;
+            case 8:
+                ((j94) obj).a.f1(i5, i4);
+                return;
+            case 9:
+                lh6 lh6Var = (lh6) obj;
+                if (lh6Var.d != i5 || lh6Var.e != i4) {
+                    lh6Var.d = i5;
+                    lh6Var.e = i4;
+                    lh6Var.requestLayout();
+                    ((fh6) lh6Var.a.b).n = 0L;
+                    return;
+                }
+                return;
+            case 10:
+                MediaController mediaController = (MediaController) ((qd) obj).c;
+                if (i5 == mediaController.l0 && i4 == 4 && (ctcVar = mediaController.k0) != null) {
+                    try {
+                        ctcVar.l0();
+                        mediaController.k0 = null;
+                        return;
+                    } catch (Exception e2) {
+                        zf4.g(e2, true);
+                        return;
+                    }
+                }
+                return;
+            case 11:
+                ((uz6) obj).Z[i5] = i4;
+                return;
+            case 12:
+                bd7 bd7Var = (bd7) ((cv) obj).g3;
+                View b2 = bd7Var.b();
+                cv cvVar = bd7Var.f;
+                if (b2 != null) {
+                    int top = b2.getTop() + i5;
+                    int top2 = b2.getTop() + i4;
+                    int i9 = top2 - top;
+                    int paddingTop = cvVar.getPaddingTop();
+                    int height = cvVar.getHeight() - cvVar.getPaddingBottom();
+                    if (i9 <= height - paddingTop) {
+                        top = (top + top2) / 2;
+                        paddingTop = (paddingTop + height) / 2;
+                    }
+                    int i10 = top - paddingTop;
+                    if (i10 < 0) {
+                        cvVar.scrollBy(0, i10);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 13:
+                PushListenerController.lambda$sendRegistrationToServer$0(i5, i4, (String) obj);
+                return;
+            case 14:
+                ((SurfaceTextureHelper) obj).lambda$setTextureSize$2(i5, i4);
+                return;
+            case 15:
+                SurfaceViewRenderer.a((SurfaceViewRenderer) obj, i5, i4);
+                return;
+            case 16:
+                qzb qzbVar = (qzb) obj;
+                qzbVar.J = null;
+                qzbVar.e = i5;
+                qzbVar.f = i4;
+                qzbVar.g();
+                qzbVar.requestLayout();
+                return;
+            case 17:
+                VoIPGroupNotification.d((Context) obj, i5, i4);
+                return;
+            default:
+                ((VoIPService) obj).lambda$initiateActualEncryptedCall$83(i5, i4);
+                return;
+        }
+    }
+
+    public au(int i, int i2, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = obj;
+    }
+
+    public au(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
     }
 }

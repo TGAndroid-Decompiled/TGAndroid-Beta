@@ -1,4 +1,20 @@
 package defpackage;
-public interface du4 {
-    Object d(eu4 eu4Var, v03 v03Var);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class du4 implements Parcelable {
+    public static final Parcelable.Creator<du4> CREATOR = new m41((byte) 18);
+    public String a;
+    public int b;
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeInt(this.b);
+    }
 }

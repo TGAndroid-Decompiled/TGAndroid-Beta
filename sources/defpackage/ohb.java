@@ -1,66 +1,33 @@
 package defpackage;
+public final class ohb implements Runnable {
+    public final byte a;
+    public final rhb b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class ohb extends AnimatorListenerAdapter {
-    public final tk9 a;
-    public final View b;
-    public final hl6[] c;
-    public final boolean[] d;
-    public final RectF e;
-    public final web f;
-    public final whb h;
-
-    public ohb(whb whbVar, tk9 tk9Var, View view, hl6[] hl6VarArr, boolean[] zArr, RectF rectF, web webVar) {
-        this.h = whbVar;
-        this.a = tk9Var;
-        this.b = view;
-        this.c = hl6VarArr;
-        this.d = zArr;
-        this.e = rectF;
-        this.f = webVar;
+    public ohb(rhb rhbVar, byte b) {
+        this.a = b;
+        this.b = rhbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        vd6 vd6Var;
-        whb whbVar = this.h;
-        tf4 tf4Var = whbVar.D1;
-        tf4Var.setVisibility(4);
-        tf4Var.setPaused(true);
-        tk9 tk9Var = this.a;
-        if (tk9Var != null) {
-            tk9Var.k = true;
-        }
-        View view = this.b;
-        if (view != null) {
-            view.invalidate();
-        }
-        hl6 hl6Var = this.c[0];
-        if (hl6Var != null) {
-            hl6Var.setDrawStar(true);
-        }
-        super/*jz0*/.C();
-        boolean[] zArr = this.d;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            RectF rectF = this.e;
-            LaunchActivity.a0(rectF.centerX(), rectF.centerY(), 1.5f);
-            try {
-                whbVar.c.performHapticFeedback(0, 1);
-            } catch (Exception unused) {
-            }
-            web webVar = this.f;
-            if (webVar != null) {
-                webVar.run();
-            }
-        }
-        LaunchActivity launchActivity = LaunchActivity.L1;
-        if (launchActivity != null && (vd6Var = launchActivity.z0) != null) {
-            vd6Var.c(true);
+    public final void run() {
+        byte b = this.a;
+        rhb rhbVar = this.b;
+        switch (b) {
+            case 0:
+                rhbVar.u = false;
+                rhbVar.w = true;
+                xw7.f(rhbVar.c).k(335, rhbVar, Boolean.FALSE);
+                return;
+            case 1:
+                rhbVar.z = false;
+                return;
+            case 2:
+                rhbVar.k.clear();
+                rhbVar.d(true);
+                return;
+            default:
+                xw7.f(rhbVar.c).k(335, rhbVar);
+                return;
         }
     }
 }

@@ -1,8 +1,11 @@
 package defpackage;
-public final class zvb {
-    public final int a;
 
-    public zvb(int i) {
-        this.a = i;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class zvb extends ViewOutlineProvider {
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(16.0f));
     }
 }

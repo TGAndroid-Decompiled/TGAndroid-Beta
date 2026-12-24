@@ -1,37 +1,15 @@
 package defpackage;
+public final class mrc {
+    public final byte a;
+    public final byte b;
 
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-public final class mrc extends OutputStream {
-    public final FileOutputStream a;
-
-    public mrc(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
+    public mrc(int i) {
+        this.a = (byte) (i & 224);
+        this.b = (byte) (i & 31);
     }
 
-    @Override
-    public final void flush() {
-        this.a.flush();
-    }
-
-    @Override
-    public final void write(byte[] bArr) {
-        bArr.getClass();
-        this.a.write(bArr);
-    }
-
-    @Override
-    public final void write(int i) {
-        this.a.write(i);
-    }
-
-    @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        this.a.write(bArr, i, i2);
-    }
-
-    @Override
-    public final void close() {
+    public mrc(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

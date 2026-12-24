@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class jgf {
-    public static boolean a(defpackage.cs7 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jgf.a(cs7):boolean");
+public final class jgf implements m08 {
+    public static final jgf a = new Object();
+
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

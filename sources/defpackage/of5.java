@@ -1,77 +1,101 @@
 package defpackage;
 
-import java.util.Arrays;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class of5 implements yvc {
-    public final byte a = 1;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class of5 implements gf9 {
+    private final Path a = new Path();
+    public final Paint b;
+    public final jg5 c;
 
-    public of5(wf5 wf5Var, sf5 sf5Var, cd5 cd5Var, boolean z, pd5 pd5Var) {
-        this.c = wf5Var;
-        this.d = sf5Var;
-        this.e = cd5Var;
-        this.b = z;
-        this.f = pd5Var;
+    public of5(jg5 jg5Var) {
+        this.c = jg5Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-14603467);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        switch (b) {
-            case 0:
-                wf5 wf5Var = (wf5) obj5;
-                sf5 sf5Var = (sf5) obj4;
-                cd5 cd5Var = (cd5) obj3;
-                pd5 pd5Var = (pd5) obj2;
-                byte[] bArr = (byte[]) obj;
-                if (!wf5Var.i(sf5Var) && wf5Var.A(sf5Var)) {
-                    TL_wallet.tonConnectClaimRequest tonconnectclaimrequest = new TL_wallet.tonConnectClaimRequest();
-                    tonconnectclaimrequest.session_id = sf5Var.a.id;
-                    tonconnectclaimrequest.msg_id = sf5Var.b;
-                    tonconnectclaimrequest.app_request_id = sf5Var.d;
-                    boolean z = this.b;
-                    tonconnectclaimrequest.declined = z;
-                    tonconnectclaimrequest.challenge_answer = bArr;
-                    wf5Var.f.sendRequestTyped(tonconnectclaimrequest, new tc((byte) 0), new nf5(wf5Var, bArr, sf5Var, cd5Var, z, pd5Var));
-                    return;
-                }
-                if (bArr != null) {
-                    Arrays.fill(bArr, (byte) 0);
-                }
-                cd5Var.a("Request expired or wallet changed");
-                return;
-            default:
-                pcb pcbVar = (pcb) obj5;
-                k21 k21Var = (k21) obj4;
-                Runnable runnable = (Runnable) obj3;
-                ee eeVar = (ee) obj2;
-                if (((Boolean) obj).booleanValue()) {
-                    ztc h = ztc.h(pcbVar.a);
-                    h.y = null;
-                    h.u(false);
-                    pcbVar.X1(this.b, k21Var, runnable);
-                    return;
-                }
-                k21Var.c(false);
-                eeVar.dismiss();
-                runnable.run();
-                return;
+    public final boolean B() {
+        return true;
+    }
+
+    @Override
+    public final void b(View view, vf9 vf9Var, boolean z, boolean z2) {
+        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+        String str = vf9Var.f;
+        if (str == null) {
+            str = "👍";
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        long j = vf9Var.g;
+        if (j != 0) {
+            tL_messageEntityCustomEmoji.document_id = j;
+            tL_messageEntityCustomEmoji.offset = 0;
+            tL_messageEntityCustomEmoji.length = str.length();
+            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
+        }
+        jg5 jg5Var = this.c;
+        jg5Var.p1(tL_textWithEntities);
+        ne5 ne5Var = jg5Var.w1;
+        if (ne5Var.o()) {
+            ne5Var.k();
+        } else {
+            ne5Var.l();
+        }
+        u73 reactionsWindow = jg5Var.z1.getReactionsWindow();
+        if (reactionsWindow != null && !reactionsWindow.r) {
+            jg5Var.z1.getReactionsWindow().e();
+            jg5Var.z1.k();
         }
     }
 
-    public of5(pcb pcbVar, boolean z, k21 k21Var, Runnable runnable, ee eeVar) {
-        this.c = pcbVar;
-        this.b = z;
-        this.d = k21Var;
-        this.e = runnable;
-        this.f = eeVar;
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final boolean p() {
+        return false;
+    }
+
+    @Override
+    public final void w(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        Paint paint = this.b;
+        if (i2 > 0) {
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, paint);
+        }
+        if (Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
+            jg5 jg5Var = this.c;
+            if (jg5Var.C4 != null) {
+                canvas.save();
+                if (i2 > 0) {
+                    this.a.rewind();
+                    this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
+                    this.a.close();
+                    canvas.clipPath(this.a);
+                } else {
+                    canvas.clipRect(rectF);
+                }
+                canvas.translate(-jg5Var.z1.getX(), -jg5Var.z1.getY());
+                float f4 = jg5Var.D4;
+                canvas.scale(f4, f4);
+                canvas.drawRenderNode(jg5Var.C4);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override
+    public final void y() {
     }
 }

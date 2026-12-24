@@ -1,13 +1,26 @@
 package defpackage;
 
-import android.os.Looper;
-public final class sa5 {
-    public static final sa5 c = new sa5(new en2((byte) 14), Looper.getMainLooper());
-    public final vjb a;
-    public final Looper b;
+import android.view.View;
+public final class sa5 implements View.OnClickListener {
+    public final byte a;
+    public final ct7 b;
 
-    public sa5(vjb vjbVar, Looper looper) {
-        this.a = vjbVar;
-        this.b = looper;
+    public sa5(ct7 ct7Var, byte b) {
+        this.a = b;
+        this.b = ct7Var;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        ct7 ct7Var = this.b;
+        switch (b) {
+            case 0:
+                ct7Var.dismiss();
+                return;
+            default:
+                ct7Var.dismiss();
+                return;
+        }
     }
 }

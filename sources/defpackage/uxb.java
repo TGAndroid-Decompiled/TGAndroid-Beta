@@ -1,39 +1,22 @@
 package defpackage;
-public final class uxb implements sxb {
-    public static final f60 d = new f60((byte) 7);
-    public final Object a = new Object();
-    public volatile sxb b;
-    public Object c;
+public final class uxb {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public uxb(sxb sxbVar) {
-        this.b = sxbVar;
+    static {
+        String str = spc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final Object get() {
-        sxb sxbVar = this.b;
-        f60 f60Var = d;
-        if (sxbVar != f60Var) {
-            synchronized (this.a) {
-                if (this.b != f60Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = f60Var;
-                    return obj;
-                }
-            }
-        }
-        return this.c;
-    }
-
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public uxb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

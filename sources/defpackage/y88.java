@@ -1,125 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class y88 extends e {
-    public final CharSequence a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public p88 f;
-    public j18 h;
-    public qsc n;
-    public boolean r;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
+public final class y88 implements TextWatcher {
+    public final byte a;
+    public final PasscodeActivity b;
 
-    public y88(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
-        super(null);
-        this.a = charSequence;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.r = !arrayList.isEmpty();
+    public y88(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231248);
-        this.simpleActionBar.setTitle(this.a);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new t36(this, (byte) 16));
-        FrameLayout frameLayout = new FrameLayout(context);
-        qsc qscVar = new qsc(this, new k25(this, (byte) 26), new vw6(this, (byte) 26), null);
-        this.n = qscVar;
-        qscVar.y1();
-        this.n.setSectionsDrawBackground(true);
-        frameLayout.addView(this.n, zdf.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    public final boolean g0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() != 1 || ((v88) arrayList.get(0)).a != 0 || ((v88) arrayList.get(0)).b != 1439) {
-            return false;
-        }
-        return true;
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
     }
 
     @Override
-    public final bn9 getListViewForSimpleGlass() {
-        return this.n;
-    }
-
-    public final boolean h0() {
-        ArrayList arrayList = this.b;
-        if (arrayList.size() >= this.e) {
-            return false;
-        }
-        if (!arrayList.isEmpty() && !g0() && ((v88) y40.g(1, arrayList)).b >= Math.min(1438, this.d - 2)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void onBecomeFullyHidden() {
-        j18 j18Var = this.h;
-        if (j18Var != null) {
-            j18Var.run();
-        }
-        super.onBecomeFullyHidden();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.r) {
-            ArrayList arrayList = this.b;
-            if (!arrayList.isEmpty()) {
-                arrayList.clear();
-                p88 p88Var = this.f;
-                if (p88Var != null) {
-                    p88Var.run();
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                t88 t88Var = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(t88Var);
+                    t88Var.run();
+                    return;
                 }
-            }
-        }
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        int i;
-        super.onThemeColorsChanged();
-        try {
-            if (this.n != null) {
-                for (int i2 = 0; i2 < this.n.getChildCount(); i2++) {
-                    View childAt = this.n.getChildAt(i2);
-                    if ((childAt instanceof f3c) && ((f3c) childAt).b == -1) {
-                        if (this.r) {
-                            i = j6c.Z5;
-                        } else {
-                            i = j6c.Y5;
-                        }
-                        m7c.h(i, null, childAt);
-                    }
+                return;
+            default:
+                t88 t88Var2 = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(t88Var2);
+                    t88Var2.run();
+                    return;
                 }
-            }
-        } catch (Exception e) {
-            pj4.g(e, true);
+                return;
         }
     }
 
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

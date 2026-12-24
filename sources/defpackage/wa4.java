@@ -1,19 +1,38 @@
 package defpackage;
-public final class wa4 extends xa4 {
-    public final ibc c;
 
-    public wa4(long j, ibc ibcVar) {
-        super(j);
-        this.c = ibcVar;
+import android.content.Context;
+import android.view.View;
+public final class wa4 extends oya {
+    public final byte U;
+
+    public wa4(Context context, tr5 tr5Var, byte b) {
+        super(context, tr5Var);
+        this.U = b;
     }
 
     @Override
-    public final void run() {
-        this.c.run();
+    public final boolean H() {
+        switch (this.U) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                return super.H();
+        }
     }
 
     @Override
-    public final String toString() {
-        return super.toString() + this.c;
+    public final void onMeasure(int i, int i2) {
+        switch (this.U) {
+            case 2:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                return;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 }

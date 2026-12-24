@@ -1,20 +1,54 @@
 package defpackage;
-public final class ykf implements j58 {
-    public static final ykf a = new Object();
-    public static final fi4 b = new fi4("inferenceCommonLogEvent", y40.o(cyb.n(i8e.class, new d6e(1))));
-    public static final fi4 c = new fi4("imageInfo", y40.o(cyb.n(i8e.class, new d6e(2))));
-    public static final fi4 d = new fi4("subjectSegmenterOptions", y40.o(cyb.n(i8e.class, new d6e(3))));
-    public static final fi4 e = new fi4("subjectInfos", y40.o(cyb.n(i8e.class, new d6e(4))));
-    public static final fi4 f = new fi4("qualityScores", y40.o(cyb.n(i8e.class, new d6e(5))));
+public abstract class ykf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                vi6.i(nu9.k(i2, "negative size: "));
+                return;
+            }
+            a = blf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = blf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        j1g j1gVar = (j1g) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, j1gVar.a);
-        k58Var.a(c, j1gVar.b);
-        k58Var.a(d, j1gVar.c);
-        k58Var.a(e, j1gVar.d);
-        k58Var.a(f, j1gVar.e);
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
+        }
+        xu3.e(d(i, i2, "index"));
+    }
+
+    public static void c(int i, int i2, int i3) {
+        String d;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                d = blf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                d = d(i2, i3, "end index");
+            }
+        } else {
+            d = d(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(d);
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return blf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return blf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        vi6.i(nu9.k(i2, "negative size: "));
+        return null;
     }
 }

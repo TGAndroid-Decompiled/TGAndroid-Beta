@@ -1,36 +1,41 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class no0 implements yvc {
+public final class no0 implements Runnable {
     public final byte a;
-    public final AtomicBoolean b;
-    public final k21 c;
+    public final TLRPC.Chat b;
+    public final int c;
+    public final ArrayList d;
+    public final cqc e;
 
-    public no0(AtomicBoolean atomicBoolean, k21 k21Var, byte b) {
+    public no0(TLRPC.Chat chat, int i, ArrayList arrayList, cqc cqcVar, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = k21Var;
+        this.b = chat;
+        this.c = i;
+        this.d = arrayList;
+        this.e = cqcVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        k21 k21Var = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+        cqc cqcVar = this.e;
+        ArrayList arrayList = this.d;
+        int i = this.c;
+        TLRPC.Chat chat = this.b;
         switch (b) {
             case 0:
-                if (!atomicBoolean.get()) {
-                    k21Var.b();
-                    return;
+                if (chat == null) {
+                    vo0.o(i, arrayList);
                 }
+                cqcVar.a(arrayList);
                 return;
             default:
-                if (!atomicBoolean.get() && k21Var != null) {
-                    k21Var.b();
-                    return;
+                if (chat == null) {
+                    vo0.o(i, arrayList);
                 }
+                cqcVar.a(arrayList);
                 return;
         }
     }

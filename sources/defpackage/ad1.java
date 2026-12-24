@@ -1,581 +1,701 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
-public class ad1 extends pu3 implements yc1, s13, n9d {
-    public static final long f;
-    public static final long h;
-    public static final long n;
-    private volatile int _decisionAndIndex$volatile;
-    private volatile Object _parentHandle$volatile;
-    private volatile Object _state$volatile;
-    public final v03 d;
-    public final i13 e;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.Utilities;
+public abstract class ad1 extends FrameLayout {
+    public final RectF A0;
+    public final RectF B0;
+    public boolean C0;
+    public dxb D0;
+    public final Paint E;
+    public dxb E0;
+    public final LinearGradient F;
+    private Path F0;
+    public final Matrix G;
+    public Paint G0;
+    public Bitmap H;
+    private Path H0;
+    public final TextPaint I;
+    public float[] I0;
+    public final Paint J;
+    private final Path J0;
+    public final FrameLayout K;
+    public boolean K0;
+    public final oya L;
+    public int L0;
+    public final r46 M;
+    public final gn M0;
+    public wc1 N;
+    public Paint N0;
+    public int O;
+    public RadialGradient O0;
+    public final an0 P;
+    public Paint P0;
+    public final en0 Q;
+    public RadialGradient Q0;
+    public final en0 R;
+    public Matrix R0;
+    public final en0 S;
+    public final en0 T;
+    public en0 U;
+    public int V;
+    public boolean W;
+    public k0c a;
+    public boolean a0;
+    public final FrameLayout b;
+    public int b0;
+    public final ypb c;
+    public int c0;
+    public final ypb d;
+    public final sc1 d0;
+    public final Paint e;
+    public boolean e0;
+    public final uc1 f;
+    public final b61 f0;
+    public ObjectAnimator g0;
+    public final Drawable h;
+    public sm0 h0;
+    public qm0 i0;
+    public cqc j0;
+    public cqc k0;
+    public ObjectAnimator l0;
+    public boolean m0;
+    public final jp2 n;
+    public final sc1 n0;
+    public float o0;
+    public boolean p0;
+    public ValueAnimator q0;
+    public final xc1 r;
+    public Bitmap r0;
+    public final FrameLayout s;
+    public BitmapShader s0;
+    public Matrix t0;
+    public Paint u0;
+    public final gn v0;
+    public final jo w;
+    public int w0;
+    public int x;
+    public float x0;
+    public long y;
+    public boolean y0;
+    public final RectF z0;
 
-    static {
-        Unsafe unsafe = ey.a;
-        f = unsafe.objectFieldOffset(ad1.class.getDeclaredField("_decisionAndIndex$volatile"));
-        n = unsafe.objectFieldOffset(ad1.class.getDeclaredField("_state$volatile"));
-        h = unsafe.objectFieldOffset(ad1.class.getDeclaredField("_parentHandle$volatile"));
-    }
-
-    public ad1(int i, v03 v03Var) {
-        super(i);
-        this.d = v03Var;
-        this.e = v03Var.getContext();
-        this._decisionAndIndex$volatile = 536870911;
-        this._state$volatile = k9.a;
-    }
-
-    public static Object D(c18 c18Var, Object obj, int i, n05 n05Var) {
-        wc1 wc1Var;
-        if (obj instanceof ot2) {
-            return obj;
-        }
-        if (i != 1 && i != 2) {
-            return obj;
-        }
-        if (n05Var == null && !(c18Var instanceof wc1)) {
-            return obj;
-        }
-        if (c18Var instanceof wc1) {
-            wc1Var = (wc1) c18Var;
-        } else {
-            wc1Var = null;
-        }
-        return new mt2(obj, wc1Var, n05Var, (CancellationException) null, 16);
-    }
-
-    public static void x(c18 c18Var, Object obj) {
-        throw new IllegalStateException(("It's prohibited to register multiple handlers, tried to register " + c18Var + ", already has " + obj).toString());
-    }
-
-    public final void A(Object obj, n05 n05Var) {
-        B(obj, this.c, n05Var);
-    }
-
-    public final void B(Object obj, int i, n05 n05Var) {
-        ad1 ad1Var;
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = n;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile instanceof c18) {
-                Object D = D((c18) objectVolatile, obj, i, n05Var);
-                while (true) {
-                    Unsafe unsafe2 = ey.a;
-                    ad1Var = this;
-                    if (unsafe2.compareAndSwapObject(ad1Var, n, objectVolatile, D)) {
-                        if (!ad1Var.w()) {
-                            ad1Var.n();
-                        }
-                        ad1Var.o(i);
-                        return;
-                    } else if (unsafe2.getObjectVolatile(ad1Var, j) != objectVolatile) {
-                        break;
-                    } else {
-                        this = ad1Var;
-                    }
-                }
-            } else {
-                ad1 ad1Var2 = this;
-                if (objectVolatile instanceof cd1) {
-                    cd1 cd1Var = (cd1) objectVolatile;
-                    if (unsafe.compareAndSwapInt(cd1Var, cd1.c, 0, 1)) {
-                        if (n05Var != null) {
-                            ad1Var2.k(n05Var, cd1Var.a, obj);
-                            return;
-                        }
-                        return;
-                    }
-                }
-                wd5.j(obj, "Already resumed, but proposed with update ");
-                return;
-            }
-            this = ad1Var;
-        }
-    }
-
-    public final void C(l13 l13Var) {
-        nu3 nu3Var;
-        l13 l13Var2;
+    public ad1(Context context, FrameLayout frameLayout, oya oyaVar, FrameLayout frameLayout2, k0c k0cVar, an0 an0Var) {
+        super(context);
         int i;
-        v03 v03Var = this.d;
-        if (v03Var instanceof nu3) {
-            nu3Var = (nu3) v03Var;
+        float f;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        ypb ypbVar = new ypb();
+        this.c = ypbVar;
+        ypb ypbVar2 = new ypb();
+        this.d = ypbVar2;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        Paint paint2 = new Paint(1);
+        this.E = paint2;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(10.0f), new int[]{-65536, 0}, new float[]{0.05f, 1.0f}, Shader.TileMode.CLAMP);
+        this.F = linearGradient;
+        this.G = new Matrix();
+        this.I = new TextPaint(3);
+        Paint paint3 = new Paint(3);
+        this.J = paint3;
+        this.O = -4;
+        this.V = znc.t0;
+        this.d0 = new sc1(this, (byte) 0);
+        this.f0 = new b61(this, 1.0f, 3.0f);
+        this.n0 = new sc1(this, (byte) 1);
+        a73 a73Var = a73.h;
+        this.v0 = new gn(this, 0L, 300L, a73Var);
+        this.y0 = false;
+        this.z0 = new RectF();
+        this.A0 = new RectF();
+        this.B0 = new RectF();
+        this.J0 = new Path();
+        this.M0 = new gn(500L, this, a73Var);
+        this.a = k0cVar;
+        this.K = frameLayout;
+        this.L = oyaVar;
+        this.b = frameLayout2;
+        this.P = an0Var;
+        this.S = new en0(an0Var, this, 0, !g());
+        this.T = new en0(an0Var, this, 8, false);
+        this.R = new en0(an0Var, this, 9, false);
+        ypbVar.l = true;
+        int i8 = p0c.X5;
+        ypbVar.a = new tc1(k0cVar, i8, 0.0f, (byte) 0);
+        ypbVar.a();
+        ypbVar.g.setColor(0);
+        ypbVar.invalidateSelf();
+        ypbVar2.l = true;
+        ypbVar2.a = new tc1(k0cVar, i8, 0.0f, (byte) 1);
+        ypbVar2.a();
+        ypbVar2.g.setColor(0);
+        ypbVar2.invalidateSelf();
+        paint.setColor(Integer.MIN_VALUE);
+        this.M = new r46(frameLayout, false, new ah2(this, (byte) 11));
+        uc1 uc1Var = new uc1(this, context, oyaVar, getEditTextStyle(), new n83(), k0cVar, an0Var);
+        this.f = uc1Var;
+        uc1Var.a0 = true;
+        uc1Var.getEditText().addTextChangedListener(new aj());
+        uc1Var.setFocusable(true);
+        uc1Var.setFocusableInTouchMode(true);
+        uc1Var.getEditText().r0 = true;
+        uc1Var.getEditText().t0 = new c(this, (byte) 22);
+        uc1Var.getEditText().setSupportRtlHint(true);
+        zw3 editText = uc1Var.getEditText();
+        if (g()) {
+            i = 1;
         } else {
-            nu3Var = null;
+            i = 2;
         }
-        if (nu3Var != null) {
-            l13Var2 = nu3Var.d;
+        this.Q = new en0(an0Var, editText, i, false);
+        uc1Var.getEditText().setHintColor(-1);
+        uc1Var.getEditText().s(wi6.M0(2131754447, null), false);
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        uc1Var.getEditText().setTranslationX(bm.M(-26.0f));
+        boolean z = this instanceof zl8;
+        if (z) {
+            uc1Var.getEditText().setGravity(48);
+        }
+        uc1Var.getEmojiButton().setAlpha(0.0f);
+        View emojiButton = uc1Var.getEmojiButton();
+        if (z) {
+            f = 1.0f;
         } else {
-            l13Var2 = null;
+            f = -1.0f;
         }
-        if (l13Var2 == l13Var) {
-            i = 4;
+        emojiButton.setTranslationY(bm.M(f));
+        uc1Var.setTranslationY(bm.M(z ? 1.0f : -1.0f));
+        uc1Var.getEditText().addTextChangedListener(new vc1(this));
+        uc1Var.getEditText().setLinkTextColor(-1);
+        if (z) {
+            i2 = 48;
         } else {
-            i = this.c;
+            i2 = 80;
         }
-        B(fsc.a, i, null);
+        addView(uc1Var, n6f.d(-1, -2.0f, i2 | 7, 12.0f, 8.0f, b() + 12, 8.0f));
+        xc1 xc1Var = new xc1(context);
+        this.r = xc1Var;
+        bdf.b(xc1Var, 0.05f, 1.25f);
+        Drawable mutate = context.getResources().getDrawable(2131231510).mutate();
+        this.h = mutate;
+        r1c.x(this, mutate, p0c.O5, null, PorterDuff.Mode.SRC_IN);
+        jp2 jp2Var = new jp2(p0c.I(bm.M(18.0f), p0c.u0(p0c.ig, k0cVar)), mutate, 0, bm.M(1.0f));
+        this.n = jp2Var;
+        int M = bm.M(36.0f);
+        int M2 = bm.M(36.0f);
+        jp2Var.h = M;
+        jp2Var.n = M2;
+        xc1Var.setImageDrawable(jp2Var);
+        xc1Var.setScaleType(ImageView.ScaleType.CENTER);
+        xc1Var.setContentDescription(wi6.M0(2131751310, null));
+        xc1Var.setAlpha(0.0f);
+        xc1Var.setVisibility(8);
+        xc1Var.setOnClickListener(new u81(this, (byte) 4));
+        if (z) {
+            i3 = 48;
+        } else {
+            i3 = 80;
+        }
+        addView(xc1Var, n6f.d(44, 44.0f, i3 | 5, 8.0f, 8.0f, 8.0f, 8.0f));
+        jo joVar = new jo(context, false, true, true);
+        this.w = joVar;
+        joVar.setGravity(17);
+        joVar.setTextSize(bm.M(15.0f));
+        joVar.setTextColor(-1);
+        joVar.b(0.4f, 320L, a73Var);
+        joVar.setTypeface(bm.o());
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.s = frameLayout3;
+        frameLayout3.setTranslationX(bm.M(2.0f));
+        if (z) {
+            i4 = 48;
+        } else {
+            i4 = 80;
+        }
+        frameLayout3.addView(joVar, n6f.e(52, 16, i4 | 5));
+        if (z) {
+            i5 = 48;
+        } else {
+            i5 = 80;
+        }
+        int i9 = i5 | 5;
+        if (z) {
+            i6 = 50;
+        } else {
+            i6 = 0;
+        }
+        float f2 = i6;
+        if (z) {
+            i7 = 0;
+        } else {
+            i7 = 50;
+        }
+        addView(frameLayout3, n6f.d(52, 16.0f, i9, 0.0f, f2, 0.0f, i7));
+        paint2.setShader(linearGradient);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
-    public final cv3 E(Object obj, n05 n05Var) {
-        ad1 ad1Var;
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = n;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile instanceof c18) {
-                Object D = D((c18) objectVolatile, obj, this.c, n05Var);
-                while (true) {
-                    Unsafe unsafe2 = ey.a;
-                    ad1Var = this;
-                    if (unsafe2.compareAndSwapObject(ad1Var, n, objectVolatile, D)) {
-                        boolean w = ad1Var.w();
-                        cv3 cv3Var = l93.a;
-                        if (!w) {
-                            ad1Var.n();
-                        }
-                        return cv3Var;
-                    } else if (unsafe2.getObjectVolatile(ad1Var, j) != objectVolatile) {
-                        break;
-                    } else {
-                        this = ad1Var;
+    public int a() {
+        return bm.n;
+    }
+
+    public int b() {
+        return 0;
+    }
+
+    public abstract void c(boolean z);
+
+    @Override
+    public final void clearFocus() {
+        this.f.clearFocus();
+    }
+
+    public abstract void d(boolean z);
+
+    @Override
+    public void dispatchDraw(android.graphics.Canvas r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ad1.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.e0 && (motionEvent.getAction() != 0 || !l(motionEvent.getX(), motionEvent.getY()))) {
+            if (this.B0.contains(motionEvent.getX(), motionEvent.getY()) || this.p0) {
+                int action = motionEvent.getAction();
+                b61 b61Var = this.f0;
+                if (action == 0 && !this.p0) {
+                    if ((this instanceof jd1) && ((jd1) this).O1) {
+                        return super.dispatchTouchEvent(motionEvent);
                     }
-                }
-            } else {
-                return null;
-            }
-            this = ad1Var;
-        }
-    }
-
-    @Override
-    public final void a(bga bgaVar, int i) {
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if ((intVolatile & 536870911) == 536870911) {
-                ad1 ad1Var = this;
-                if (unsafe.compareAndSwapInt(ad1Var, j, intVolatile, ((intVolatile >> 29) << 29) + i)) {
-                    ad1Var.v(bgaVar);
-                    return;
-                }
-                this = ad1Var;
-            } else {
-                wzb.b("invokeOnCancellation should be called at most once");
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final cv3 b(Object obj, n05 n05Var) {
-        return E(obj, n05Var);
-    }
-
-    @Override
-    public final void c(CancellationException cancellationException) {
-        CancellationException cancellationException2;
-        ad1 ad1Var;
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = n;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (!(objectVolatile instanceof c18)) {
-                if (!(objectVolatile instanceof ot2)) {
-                    if (objectVolatile instanceof mt2) {
-                        mt2 mt2Var = (mt2) objectVolatile;
-                        if (mt2Var.e == null) {
-                            mt2 a = mt2.a(mt2Var, null, cancellationException, 15);
-                            while (true) {
-                                Unsafe unsafe2 = ey.a;
-                                ad1 ad1Var2 = this;
-                                if (unsafe2.compareAndSwapObject(ad1Var2, n, objectVolatile, a)) {
-                                    wc1 wc1Var = mt2Var.b;
-                                    if (wc1Var != null) {
-                                        ad1Var2.j(wc1Var, cancellationException);
-                                    }
-                                    n05 n05Var = mt2Var.c;
-                                    if (n05Var != null) {
-                                        ad1Var2.k(n05Var, cancellationException, mt2Var.a);
-                                        return;
-                                    }
-                                    return;
-                                } else if (unsafe2.getObjectVolatile(ad1Var2, j) != objectVolatile) {
-                                    cancellationException2 = cancellationException;
-                                    ad1Var = ad1Var2;
-                                    break;
-                                } else {
-                                    this = ad1Var2;
+                    int i = 0;
+                    while (true) {
+                        int childCount = getChildCount();
+                        uc1 uc1Var = this.f;
+                        if (i < childCount) {
+                            View childAt = getChildAt(i);
+                            if (childAt != null && childAt.isClickable() && childAt.getVisibility() == 0 && childAt.getAlpha() >= 0.5f && uc1Var != childAt) {
+                                float x = childAt.getX();
+                                float y = childAt.getY();
+                                float x2 = childAt.getX() + childAt.getWidth();
+                                float y2 = childAt.getY() + childAt.getHeight();
+                                RectF rectF = this.z0;
+                                rectF.set(x, y, x2, y2);
+                                if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                                    return super.dispatchTouchEvent(motionEvent);
                                 }
                             }
+                            i++;
                         } else {
-                            wzb.b("Must be called at most once");
-                            return;
-                        }
-                    } else {
-                        ad1 ad1Var3 = this;
-                        CancellationException cancellationException3 = cancellationException;
-                        mt2 mt2Var2 = new mt2(objectVolatile, (wc1) null, (n05) null, cancellationException3, 14);
-                        cancellationException2 = cancellationException3;
-                        while (true) {
-                            mt2 mt2Var3 = mt2Var2;
-                            Unsafe unsafe3 = ey.a;
-                            ad1Var = ad1Var3;
-                            boolean compareAndSwapObject = unsafe3.compareAndSwapObject(ad1Var, n, objectVolatile, mt2Var3);
-                            mt2Var2 = mt2Var3;
-                            if (compareAndSwapObject) {
-                                return;
+                            this.M.b(false);
+                            uc1Var.getEditText().setForceCursorEnd(true);
+                            uc1Var.getEditText().requestFocus();
+                            hx3 hx3Var = uc1Var.a;
+                            hx3Var.requestFocus();
+                            mx3 mx3Var = uc1Var.Q;
+                            if (mx3Var != null) {
+                                ((u22) ((mnd) mx3Var).b).v(hx3Var);
+                            } else {
+                                bm.I3(hx3Var);
                             }
-                            if (unsafe3.getObjectVolatile(ad1Var, j) != objectVolatile) {
-                                break;
-                            }
-                            ad1Var3 = ad1Var;
+                            uc1Var.getEditText().setScrollY(0);
+                            b61Var.c(true);
+                            return true;
                         }
                     }
-                    cancellationException = cancellationException2;
-                    this = ad1Var;
                 } else {
-                    return;
-                }
-            } else {
-                wzb.b("Not completed");
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final v03 d() {
-        return this.d;
-    }
-
-    @Override
-    public final void e(Object obj) {
-        o(this.c);
-    }
-
-    @Override
-    public final Throwable f(Object obj) {
-        Throwable f2 = super.f(obj);
-        if (f2 != null) {
-            return f2;
-        }
-        return null;
-    }
-
-    @Override
-    public final Object g(Object obj) {
-        if (obj instanceof mt2) {
-            return ((mt2) obj).a;
-        }
-        return obj;
-    }
-
-    @Override
-    public final s13 getCallerFrame() {
-        v03 v03Var = this.d;
-        if (v03Var instanceof s13) {
-            return (s13) v03Var;
-        }
-        return null;
-    }
-
-    @Override
-    public final i13 getContext() {
-        return this.e;
-    }
-
-    @Override
-    public final Object i() {
-        return r();
-    }
-
-    public final void j(wc1 wc1Var, Throwable th) {
-        try {
-            wc1Var.a(th);
-        } catch (Throwable th2) {
-            c1f.a(this.e, new RuntimeException("Exception in invokeOnCancellation handler for " + this, th2));
-        }
-    }
-
-    public final void k(n05 n05Var, Throwable th, Object obj) {
-        i13 i13Var = this.e;
-        try {
-            n05Var.a(th, obj, i13Var);
-        } catch (Throwable th2) {
-            c1f.a(i13Var, new RuntimeException("Exception in resume onCancellation handler for " + this, th2));
-        }
-    }
-
-    public final void l(bga bgaVar, Throwable th) {
-        i13 i13Var = this.e;
-        int intVolatile = ey.a.getIntVolatile(this, f) & 536870911;
-        if (intVolatile != 536870911) {
-            try {
-                bgaVar.h(intVolatile, i13Var);
-                return;
-            } catch (Throwable th2) {
-                c1f.a(i13Var, new RuntimeException("Exception in invokeOnCancellation handler for " + this, th2));
-                return;
-            }
-        }
-        wzb.b("The index for Segment.onCancellation(..) is broken");
-    }
-
-    public final boolean m(Throwable th) {
-        ad1 ad1Var;
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = n;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            boolean z = false;
-            if (!(objectVolatile instanceof c18)) {
-                return false;
-            }
-            if ((objectVolatile instanceof wc1) || (objectVolatile instanceof bga)) {
-                z = true;
-            }
-            cd1 cd1Var = new cd1(this, th, z);
-            while (true) {
-                Unsafe unsafe2 = ey.a;
-                ad1Var = this;
-                if (unsafe2.compareAndSwapObject(ad1Var, n, objectVolatile, cd1Var)) {
-                    c18 c18Var = (c18) objectVolatile;
-                    if (c18Var instanceof wc1) {
-                        ad1Var.j((wc1) objectVolatile, th);
-                    } else if (c18Var instanceof bga) {
-                        ad1Var.l((bga) objectVolatile, th);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        b61Var.c(false);
                     }
-                    if (!ad1Var.w()) {
-                        ad1Var.n();
-                    }
-                    ad1Var.o(ad1Var.c);
-                    return true;
-                } else if (unsafe2.getObjectVolatile(ad1Var, j) != objectVolatile) {
-                    break;
-                } else {
-                    this = ad1Var;
+                    return super.dispatchTouchEvent(motionEvent);
                 }
             }
-            this = ad1Var;
-        }
-    }
-
-    public final void n() {
-        Unsafe unsafe = ey.a;
-        long j = h;
-        tu3 tu3Var = (tu3) unsafe.getObjectVolatile(this, j);
-        if (tu3Var == null) {
-            return;
-        }
-        tu3Var.dispose();
-        unsafe.putObjectVolatile(this, j, b18.a);
-    }
-
-    public final void o(int i) {
-        boolean z;
-        boolean z2;
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            int i2 = intVolatile >> 29;
-            if (i2 != 0) {
-                if (i2 == 1) {
-                    boolean z3 = false;
-                    if (i == 4) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    v03 v03Var = this.d;
-                    if (!z && (v03Var instanceof nu3)) {
-                        if (i != 1 && i != 2) {
-                            z2 = false;
-                        } else {
-                            z2 = true;
-                        }
-                        int i3 = this.c;
-                        if (i3 == 1 || i3 == 2) {
-                            z3 = true;
-                        }
-                        if (z2 == z3) {
-                            nu3 nu3Var = (nu3) v03Var;
-                            l13 l13Var = nu3Var.d;
-                            i13 context = nu3Var.e.getContext();
-                            if (l13Var.d(context)) {
-                                l13Var.c(context, this);
-                                return;
-                            }
-                            ua4 a = t9c.a();
-                            if (a.c >= 4294967296L) {
-                                lt ltVar = a.e;
-                                if (ltVar == null) {
-                                    ltVar = new lt();
-                                    a.e = ltVar;
-                                }
-                                ltVar.addLast(this);
-                                return;
-                            }
-                            a.i(true);
-                            try {
-                                b5f.a(this, v03Var, true);
-                                do {
-                                } while (a.l());
-                            } finally {
-                                try {
-                                    return;
-                                } finally {
-                                }
-                            }
-                            return;
-                        }
-                    }
-                    b5f.a(this, v03Var, z);
-                    return;
-                }
-                wzb.b("Already resumed");
-                return;
-            }
-            ad1 ad1Var = this;
-            if (unsafe.compareAndSwapInt(ad1Var, j, intVolatile, 1073741824 + (536870911 & intVolatile))) {
-                return;
-            }
-            this = ad1Var;
-        }
-    }
-
-    public Throwable p(n76 n76Var) {
-        return n76Var.getCancellationException();
-    }
-
-    public final Object q() {
-        z66 z66Var;
-        boolean w = w();
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            int i = intVolatile >> 29;
-            if (i != 0) {
-                if (i == 2) {
-                    if (w) {
-                        this.z();
-                    }
-                    Object r = this.r();
-                    if (!(r instanceof ot2)) {
-                        int i2 = this.c;
-                        if ((i2 == 1 || i2 == 2) && (z66Var = (z66) this.e.get(bt7.b)) != null && !z66Var.isActive()) {
-                            CancellationException cancellationException = z66Var.getCancellationException();
-                            this.c(cancellationException);
-                            throw cancellationException;
-                        }
-                        return this.g(r);
-                    }
-                    throw ((ot2) r).a;
-                }
-                wzb.b("Already suspended");
-                return null;
-            }
-            ad1 ad1Var = this;
-            if (unsafe.compareAndSwapInt(ad1Var, j, intVolatile, 536870912 + (536870911 & intVolatile))) {
-                if (((tu3) unsafe.getObjectVolatile(ad1Var, h)) == null) {
-                    ad1Var.t();
-                }
-                if (w) {
-                    ad1Var.z();
-                }
-                return r13.a;
-            }
-            this = ad1Var;
-        }
-    }
-
-    public final Object r() {
-        return ey.a.getObjectVolatile(this, n);
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        Throwable a = du9.a(obj);
-        if (a != null) {
-            obj = new ot2(a, false);
-        }
-        B(obj, this.c, null);
-    }
-
-    public final void s() {
-        tu3 t = t();
-        if (t != null && !(r() instanceof c18)) {
-            t.dispose();
-            ey.a.putObjectVolatile(this, h, b18.a);
-        }
-    }
-
-    public final tu3 t() {
-        z66 z66Var = (z66) this.e.get(bt7.b);
-        if (z66Var == null) {
-            return null;
-        }
-        tu3 c = ddf.c(z66Var, true, new jk2(this));
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = h;
-            ad1 ad1Var = this;
-            if (unsafe.compareAndSwapObject(ad1Var, j, (Object) null, c) || unsafe.getObjectVolatile(ad1Var, j) != null) {
-                break;
-            }
-            this = ad1Var;
-        }
-        return c;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder(y());
-        sb.append('(');
-        sb.append(md3.d(this.d));
-        sb.append("){");
-        Object r = r();
-        if (r instanceof c18) {
-            str = "Active";
-        } else if (r instanceof cd1) {
-            str = "Cancelled";
-        } else {
-            str = "Completed";
-        }
-        sb.append(str);
-        sb.append("}@");
-        sb.append(md3.a(this));
-        return sb.toString();
-    }
-
-    public final void u(xz4 xz4Var) {
-        v(new vc1(xz4Var, (byte) 1));
-    }
-
-    public final void v(defpackage.c18 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ad1.v(c18):void");
-    }
-
-    public final boolean w() {
-        if (this.c == 2) {
-            if (ey.a.getObjectVolatile((nu3) this.d, nu3.n) != null) {
-                return true;
-            }
-            return false;
         }
         return false;
     }
 
-    public String y() {
-        return "CancellableContinuation";
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        uc1 uc1Var;
+        float max;
+        RectF rectF = this.A0;
+        if (view == this.f) {
+            if (this instanceof zl8) {
+                max = 0.0f;
+            } else {
+                max = (1.0f - this.o0) * Math.max(0, (uc1Var.getHeight() - bm.M(82.0f)) - uc1Var.getScrollY());
+            }
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(0.0f, max);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            canvas.save();
+            Matrix matrix = this.G;
+            matrix.reset();
+            matrix.postTranslate(0.0f, rectF.top - 1.0f);
+            LinearGradient linearGradient = this.F;
+            linearGradient.setLocalMatrix(matrix);
+            float f = rectF.left;
+            float f2 = rectF.top;
+            Paint paint = this.E;
+            canvas.drawRect(f, f2, rectF.right, bm.M(10.0f) + f2, paint);
+            matrix.reset();
+            matrix.postRotate(180.0f);
+            matrix.postTranslate(0.0f, rectF.bottom);
+            linearGradient.setLocalMatrix(matrix);
+            canvas.drawRect(rectF.left, rectF.bottom - bm.M(10.0f), rectF.right, rectF.bottom, paint);
+            canvas.restore();
+            canvas.restore();
+            return drawChild;
+        } else if (f(view)) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            boolean drawChild2 = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild2;
+        } else {
+            return super.drawChild(canvas, view, j);
+        }
     }
 
-    public final void z() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ad1.z():void");
+    public abstract boolean e();
+
+    public boolean f(View view) {
+        return true;
+    }
+
+    public boolean g() {
+        return true;
+    }
+
+    public RectF getBounds() {
+        return this.A0;
+    }
+
+    public int getCaptionDefaultLimit() {
+        return 0;
+    }
+
+    public int getCaptionLimit() {
+        if (znc.h(this.V).p()) {
+            return getCaptionPremiumLimit();
+        }
+        return getCaptionDefaultLimit();
+    }
+
+    public int getCaptionPremiumLimit() {
+        return 0;
+    }
+
+    public int getCodePointCount() {
+        return this.x;
+    }
+
+    public int getEditTextHeight() {
+        return (int) this.v0.c;
+    }
+
+    public int getEditTextHeightClosedKeyboard() {
+        return Math.min(bm.M(82.0f), this.f.getHeight());
+    }
+
+    public int getEditTextLeft() {
+        return 0;
+    }
+
+    public int getEditTextStyle() {
+        return 2;
+    }
+
+    public float getOver2Alpha() {
+        return this.M0.c;
+    }
+
+    public int getSelectionLength() {
+        uc1 uc1Var = this.f;
+        if (uc1Var != null && uc1Var.getEditText() != null) {
+            try {
+                return uc1Var.getEditText().getSelectionEnd() - uc1Var.getEditText().getSelectionStart();
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+        }
+        return 0;
+    }
+
+    public CharSequence getText() {
+        return this.f.getText();
+    }
+
+    public abstract void h(en0 en0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2);
+
+    public void i(Bitmap bitmap) {
+        Utilities.stackBlurBitmap(bitmap, 12);
+    }
+
+    public abstract boolean l(float f, float f2);
+
+    public final void m() {
+        invalidate();
+        uc1 uc1Var = this.f;
+        uc1Var.getEditText().invalidate();
+        uc1Var.getEmojiButton().invalidate();
+        wc1 wc1Var = this.N;
+        if (wc1Var != null) {
+            wc1Var.invalidate();
+        }
+        if (uc1Var.getEmojiView() != null && g()) {
+            uc1Var.getEmojiView().invalidate();
+        }
+    }
+
+    public final boolean o() {
+        if (getCodePointCount() > getCaptionLimit()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (g()) {
+            Bitmap bitmap = this.H;
+            if (bitmap != null) {
+                bitmap.recycle();
+                this.H = null;
+            }
+            TextPaint textPaint = this.I;
+            textPaint.setColor(-16777216);
+            textPaint.setTextSize(bm.M(16.0f));
+            String M0 = wi6.M0(2131754447, null);
+            this.H = Bitmap.createBitmap((int) Math.ceil(textPaint.measureText(M0)), (int) Math.ceil(textPaint.getFontMetrics().descent - textPaint.getFontMetrics().ascent), Bitmap.Config.ARGB_8888);
+            new Canvas(this.H).drawText(M0, 0.0f, -((int) textPaint.getFontMetrics().ascent), textPaint);
+        }
+    }
+
+    @Override
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.r0;
+        if (bitmap != null) {
+            bitmap.recycle();
+        }
+        this.s0 = null;
+        this.u0 = null;
+        Bitmap bitmap2 = this.H;
+        if (bitmap2 != null) {
+            bitmap2.recycle();
+            this.H = null;
+        }
+    }
+
+    public final boolean p() {
+        uc1 uc1Var = this.f;
+        boolean z = uc1Var.y;
+        r46 r46Var = this.M;
+        if (z && uc1Var.getEmojiView() != null) {
+            if (r46Var.c()) {
+                uc1Var.getEmojiView().z();
+                return true;
+            }
+            ix3 ix3Var = uc1Var.d;
+            if (ix3Var != null) {
+                ix3Var.z();
+                uc1Var.d.r(false);
+            }
+            return true;
+        } else if (uc1Var.e) {
+            uc1Var.m(true);
+            return true;
+        } else if ((!uc1Var.w && !r46Var.c()) || r46Var.d) {
+            return false;
+        } else {
+            uc1Var.l();
+            uc1Var.m(true);
+            return true;
+        }
+    }
+
+    public void setAccount(int i) {
+        this.V = i;
+    }
+
+    public void setBlurredBackgroundDrawableForMentions(sm0 sm0Var) {
+        this.h0 = sm0Var;
+    }
+
+    public void setDialogId(long j) {
+        this.y = j;
+        wc1 wc1Var = this.N;
+        if (wc1Var != null) {
+            wc1Var.setDialogId(j);
+        }
+    }
+
+    public void setOnHeightUpdate(cqc cqcVar) {
+        this.j0 = cqcVar;
+    }
+
+    public void setOnKeyboardOpen(cqc cqcVar) {
+        this.k0 = cqcVar;
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        boolean z2;
+        super.setPressed(z);
+        if (z && !this.p0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.f0.c(z2);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.W = true;
+        this.f.setText(charSequence);
+    }
+
+    public abstract void u(float f);
+
+    public final void v(SpannableStringBuilder spannableStringBuilder, CharSequence charSequence) {
+        if (spannableStringBuilder == null && charSequence == null) {
+            this.C0 = false;
+            invalidate();
+            return;
+        }
+        this.C0 = true;
+        if (spannableStringBuilder == null) {
+            spannableStringBuilder = "";
+        }
+        this.D0 = new dxb(spannableStringBuilder, 14.0f, bm.o());
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        this.E0 = new dxb(charSequence, 14.0f, null);
+    }
+
+    public void w() {
+        this.N.getAdapter().c = false;
+        this.N.getAdapter().d = false;
+        this.N.getAdapter().e = false;
+        this.N.getAdapter().n0 = this instanceof jd1;
+    }
+
+    public void x(int i) {
+        int bottomPadding;
+        oya oyaVar = this.L;
+        if (oyaVar != null) {
+            oyaVar.K();
+        }
+        uc1 uc1Var = this.f;
+        boolean z = false;
+        if (uc1Var.e) {
+            i = Math.max(0, uc1Var.getEmojiPadding() + a());
+        } else if (uc1Var.N) {
+            i = Math.max(0, uc1Var.getKeyboardHeight() + a());
+        }
+        if (oyaVar == null) {
+            bottomPadding = 0;
+        } else {
+            bottomPadding = oyaVar.getBottomPadding();
+        }
+        int max = Math.max(0, i - bottomPadding);
+        View view = (View) getParent();
+        view.clearAnimation();
+        if (!(this instanceof zl8)) {
+            ObjectAnimator objectAnimator = this.l0;
+            if (objectAnimator != null) {
+                objectAnimator.removeAllListeners();
+                this.l0.cancel();
+                this.l0 = null;
+            }
+            this.l0 = ObjectAnimator.ofFloat(view, FrameLayout.TRANSLATION_Y, view.getTranslationY(), -max);
+            int M = bm.M(20.0f);
+            ObjectAnimator objectAnimator2 = this.l0;
+            if (max > M) {
+                objectAnimator2.setInterpolator(kb.w);
+                this.l0.setDuration(250L);
+            } else {
+                objectAnimator2.setInterpolator(a73.h);
+                this.l0.setDuration(640L);
+            }
+            this.l0.start();
+        }
+        if (max > bm.M(20.0f)) {
+            z = true;
+        }
+        this.m0 = z;
+        sc1 sc1Var = this.n0;
+        bm.r(sc1Var);
+        bm.g3(sc1Var);
+        if (max < bm.M(20.0f)) {
+            uc1Var.getEditText().clearFocus();
+            uc1Var.m(true);
+        }
+    }
+
+    public void y() {
+        if (this.N != null) {
+            float translationY = ((View) getParent()).getTranslationY() - this.v0.c;
+            if (this.N.getY() != translationY) {
+                this.N.setTranslationY(translationY);
+                this.N.invalidate();
+            }
+        }
+    }
+
+    public void n() {
+    }
+
+    public void t() {
+    }
+
+    public void q(boolean z) {
+    }
+
+    public void r(int i) {
+    }
+
+    public void setUiBlurBitmap(eqc eqcVar) {
+    }
+
+    public void j(Canvas canvas, RectF rectF) {
+    }
+
+    public void s(int i, int i2) {
+    }
+
+    public void k(Canvas canvas, RectF rectF, float f) {
     }
 }

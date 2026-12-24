@@ -1,87 +1,99 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-public final class yua extends yz3 {
-    public boolean g0;
-    public int h0;
-    public int i0;
-    public ValueAnimator j0;
-    public final tva k0;
+import android.util.Log;
+public final class yua extends lsb implements ow4 {
+    public final byte a;
+    public boolean b;
+    public final cva c;
 
-    public yua(tva tvaVar, Context context, fva fvaVar, f6c f6cVar) {
-        super(context, fvaVar, null, 1, true, f6cVar);
-        this.k0 = tvaVar;
+    public yua(cva cvaVar, nz2 nz2Var, byte b) {
+        super(2, nz2Var);
+        this.a = b;
+        this.c = cvaVar;
     }
 
     @Override
-    public final void c() {
-        this.k0.O0();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.g0) {
-            lz3 editText = this.k0.m1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new vha(editText, (byte) 8));
-            ValueAnimator valueAnimator = this.j0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.j0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(i83.f);
-            ofFloat.start();
-            this.g0 = false;
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        i84 emojiView = getEmojiView();
-        tva tvaVar = this.k0;
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(tvaVar.A2.d);
-        }
-        FrameLayout frameLayout = tvaVar.W1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
-        }
-        xua xuaVar = tvaVar.l1;
-        if (xuaVar != null) {
-            xuaVar.bringToFront();
-        }
-        xua xuaVar2 = tvaVar.o1;
-        if (xuaVar2 != null) {
-            xuaVar2.bringToFront();
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        byte b = this.a;
+        cva cvaVar = this.c;
+        switch (b) {
+            case 0:
+                return new yua(cvaVar, nz2Var, (byte) 0);
+            default:
+                return new yua(cvaVar, nz2Var, (byte) 1);
         }
     }
 
     @Override
-    public final void t(int i, int i2) {
-        tva tvaVar = this.k0;
-        xua xuaVar = tvaVar.l1;
-        if (!TextUtils.isEmpty(getEditText().getText())) {
-            this.g0 = true;
-            this.h0 = getEditText().getMeasuredHeight();
-            this.i0 = getEditText().getScrollY();
-            invalidate();
-        } else {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.g0 = false;
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        i03 i03Var = (i03) obj;
+        nz2 nz2Var = (nz2) obj2;
+        switch (b) {
+            case 0:
+                return ((yua) create(i03Var, nz2Var)).invokeSuspend(emcVar);
+            default:
+                return ((yua) create(i03Var, nz2Var)).invokeSuspend(emcVar);
         }
-        tvaVar.p2 = xuaVar.getTop() + tvaVar.o2;
-        xuaVar.invalidate();
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        Object obj2 = j03.a;
+        cva cvaVar = this.c;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        icf.b(obj);
+                        return emcVar;
+                    }
+                    cub.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                icf.b(obj);
+                a57 a57Var = new a57(cvaVar.e.getData(), new xua(cvaVar, null), false, (byte) 29);
+                pa3 pa3Var = new pa3(cvaVar, (byte) 2);
+                this.b = true;
+                if (a57Var.e(pa3Var, this) == obj2) {
+                    return obj2;
+                }
+                return emcVar;
+            default:
+                boolean z2 = this.b;
+                try {
+                    if (z2) {
+                        if (z2) {
+                            icf.b(obj);
+                        } else {
+                            cub.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                    } else {
+                        icf.b(obj);
+                        ea3 ea3Var = cvaVar.e;
+                        ava avaVar = new ava(cvaVar, null, (byte) 0);
+                        this.b = true;
+                        if (ea3Var.a(avaVar, this) == obj2) {
+                            emcVar = obj2;
+                        }
+                    }
+                    return emcVar;
+                } catch (Exception e) {
+                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
+                    ska skaVar = cvaVar.h;
+                    if (skaVar != null) {
+                        cvaVar.d.getClass();
+                        cvaVar.h = ska.a(skaVar, null, q4c.a(), null, 5);
+                        return emcVar;
+                    }
+                    ry5.e("localSessionData");
+                    throw null;
+                }
+        }
     }
 }

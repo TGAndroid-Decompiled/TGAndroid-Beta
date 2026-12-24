@@ -1,55 +1,8 @@
 package defpackage;
+public abstract class fwd {
+    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class fwd extends c4 {
-    public static final Parcelable.Creator<fwd> CREATOR = new evd((byte) 12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-
-    public fwd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof fwd) {
-            fwd fwdVar = (fwd) obj;
-            if (this.a == fwdVar.a && this.b == fwdVar.b && this.c == fwdVar.c && this.d == fwdVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder p = xv2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        hkf.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        hkf.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        hkf.s(parcel, r);
+    public static defpackage.lza a(defpackage.ab4 r23, boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fwd.a(ab4, boolean):lza");
     }
 }

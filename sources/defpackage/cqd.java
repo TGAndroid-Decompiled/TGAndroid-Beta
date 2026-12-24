@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class cqd {
-    public static final bp a = new bp("Fpnv.API", new g36((byte) 1), new Object());
+
+import android.os.IBinder;
+public final class cqd extends iid {
+    public cqd(IBinder iBinder) {
+        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
+    }
+
+    public final void Z() {
+        W(R(), 1);
+    }
 }

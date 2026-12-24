@@ -1,45 +1,77 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.LaunchActivity;
-public final class ii5 extends bn9 {
-    public final rk5 j3;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ii5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final jh5 b;
+    public final ki5 c;
 
-    public ii5(rk5 rk5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.j3 = rk5Var;
+    public ii5(ki5 ki5Var, jh5 jh5Var, byte b) {
+        this.a = b;
+        this.c = ki5Var;
+        this.b = jh5Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        wk5 wk5Var = (wk5) view;
-        rk5 rk5Var = this.j3;
-        zj5 zj5Var = rk5Var.I1;
-        mi5 mi5Var = rk5Var.S3;
-        if (mi5Var.r == null && !rk5Var.C4.k()) {
-            wk5Var.setAlpha(1.0f);
-            wk5Var.setTranslationX(0.0f);
-            wk5Var.setTranslationY(0.0f);
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        byte b = this.a;
+        ki5 ki5Var = this.c;
+        jh5 jh5Var = this.b;
+        switch (b) {
+            case 0:
+                ki5Var.O0 = null;
+                jh5Var.F = false;
+                jh5 jh5Var2 = ki5Var.F;
+                if (jh5Var2 != null) {
+                    if (jh5Var2.getParent() != null) {
+                        ki5Var.removeView(ki5Var.F);
+                        ki5Var.F.e();
+                    }
+                    ki5Var.F = null;
+                    return;
+                }
+                return;
+            case 1:
+                ki5Var.y.e();
+                ki5Var.r = null;
+                jh5Var.r = false;
+                if (!ki5Var.b) {
+                    ki5Var.d();
+                    ki5Var.E = null;
+                    ki5Var.d = 0L;
+                }
+                if (ki5Var.b) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                ki5Var.c = f;
+                ki5Var.j();
+                ki5Var.g(false);
+                if (!ki5Var.b) {
+                    ki5Var.l0.setVisibility(8);
+                    ki5Var.m0.setVisibility(8);
+                    ki5Var.f0.setVisibility(8);
+                    ki5Var.g0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 2:
+                if (jh5Var.getParent() != null) {
+                    ki5Var.removeView(jh5Var);
+                    jh5Var.e();
+                    return;
+                }
+                return;
+            default:
+                if (jh5Var.getParent() != null) {
+                    ki5Var.removeView(jh5Var);
+                    jh5Var.e();
+                    return;
+                }
+                return;
         }
-        ii5 ii5Var = rk5Var.d4;
-        wk5Var.getClass();
-        ii5Var.getClass();
-        if (RecyclerView.U(wk5Var) == -1 && wk5Var.getRenderer() != null) {
-            return true;
-        }
-        if (wk5Var.getTranslationY() != 0.0f && wk5Var.getRenderer() != null && wk5Var.getRenderer().c != null) {
-            float top = zj5Var.getTop() - getTop();
-            float measuredHeight = zj5Var.getMeasuredHeight() + top;
-            float f = mi5Var.c;
-            canvas.save();
-            float f2 = 1.0f - f;
-            canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
     }
 }

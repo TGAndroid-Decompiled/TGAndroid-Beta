@@ -1,46 +1,48 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.e;
-public final class tz3 extends i84 {
-    public int X2;
-    public boolean Y2;
-    public boolean Z2;
-    public final yz3 a3;
+public final class tz3 extends neb {
+    public final boolean H3;
+    public final uz3 I3;
 
-    public tz3(yz3 yz3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, f6c f6cVar, boolean z4) {
-        super(eVar, z, false, false, context, z2, null, null, z3, f6cVar, false, z4);
-        this.a3 = yz3Var;
+    public tz3(uz3 uz3Var, Context context, int i, k0c k0cVar, boolean z) {
+        super(i, k0cVar, context);
+        this.I3 = uz3Var;
+        this.H3 = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        yz3 yz3Var = this.a3;
-        int i = yz3Var.O;
-        if (i == 2 || i == 3) {
-            yz3Var.h(canvas, this);
+    public final keb[] M1(keb[] kebVarArr) {
+        if (kebVarArr != null && this.H3) {
+            int i = 0;
+            while (true) {
+                if (i < kebVarArr.length) {
+                    keb kebVar = kebVarArr[i];
+                    if (kebVar != null && kebVar.b) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i >= 0) {
+                int length = kebVarArr.length;
+                keb[] kebVarArr2 = new keb[length];
+                kebVarArr2[0] = kebVarArr[i];
+                for (int i2 = 1; i2 < length; i2++) {
+                    kebVarArr2[i2] = kebVarArr[i2 <= i ? i2 - 1 : i2];
+                }
+                return kebVarArr2;
+            }
         }
-        super.dispatchDraw(canvas);
+        return kebVarArr;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        yz3 yz3Var = this.a3;
-        if (yz3Var.b()) {
-            int i6 = i4 - i2;
-            if (!this.Y2 && yz3Var.y) {
-                this.Z2 = true;
-            }
-            if (this.Z2 && (i5 = this.X2) > 0 && i6 > 0 && i6 != i5) {
-                setTranslationY(i6 - i5);
-                wz8.u(animate().translationY(0.0f), kb.w, 250L);
-                this.Z2 = false;
-            }
-            this.Y2 = yz3Var.y;
-            this.X2 = i6;
-        }
+    public final void P1(int i) {
+        super.P1(i);
+        this.I3.d(false);
     }
 }

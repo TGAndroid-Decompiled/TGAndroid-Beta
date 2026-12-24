@@ -1,22 +1,24 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class mz1 implements rm9 {
-    public final ChatActivityEnterView a;
+public final class mz1 extends n54 {
+    public final ChatActivityEnterView U2;
 
-    public mz1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public mz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, k0c k0cVar, boolean z3, boolean z4) {
+        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, k0cVar, z3, z4);
+        this.U2 = chatActivityEnterView;
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        if (view instanceof br0) {
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            chatActivityEnterView.setFieldText(((br0) view).getCommand() + " ");
-            chatActivityEnterView.q0.c();
-            return true;
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.U2;
+        if (chatActivityEnterView.W0 != null && chatActivityEnterView.d4 == 0) {
+            chatActivityEnterView.O3.m(f);
         }
-        return false;
     }
 }

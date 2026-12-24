@@ -2,35 +2,35 @@ package defpackage;
 
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
-public final class e4 extends wu4 implements Runnable {
-    public uj6 n;
+public final class e4 extends cr4 implements Runnable {
+    public cf6 n;
     public Object r;
 
-    public static e4 o(uj6 uj6Var, h05 h05Var) {
+    public static e4 o(cf6 cf6Var, kw4 kw4Var) {
         ?? obj = new Object();
-        uj6Var.getClass();
-        obj.n = uj6Var;
-        obj.r = h05Var;
-        uj6Var.b(obj, bu3.a);
+        cf6Var.getClass();
+        obj.n = cf6Var;
+        obj.r = kw4Var;
+        cf6Var.b(obj, pr3.a);
         return obj;
     }
 
     @Override
     public final void d() {
         boolean z;
-        uj6 uj6Var = this.n;
+        cf6 cf6Var = this.n;
         boolean z2 = false;
-        if (uj6Var != null) {
+        if (cf6Var != null) {
             z = true;
         } else {
             z = false;
         }
-        if (z & (this.a instanceof h2)) {
+        if (z & (this.a instanceof i2)) {
             Object obj = this.a;
-            if ((obj instanceof h2) && ((h2) obj).a) {
+            if ((obj instanceof i2) && ((i2) obj).a) {
                 z2 = true;
             }
-            uj6Var.cancel(z2);
+            cf6Var.cancel(z2);
         }
         this.n = null;
         this.r = null;
@@ -39,11 +39,11 @@ public final class e4 extends wu4 implements Runnable {
     @Override
     public final String j() {
         String str;
-        uj6 uj6Var = this.n;
+        cf6 cf6Var = this.n;
         Object obj = this.r;
         String j = super.j();
-        if (uj6Var != null) {
-            str = "inputFuture=[" + uj6Var + "], ";
+        if (cf6Var != null) {
+            str = "inputFuture=[" + cf6Var + "], ";
         } else {
             str = "";
         }
@@ -59,11 +59,11 @@ public final class e4 extends wu4 implements Runnable {
     @Override
     public final void run() {
         boolean z;
-        uj6 uj6Var = this.n;
+        cf6 cf6Var = this.n;
         Object obj = this.r;
-        boolean z2 = this.a instanceof h2;
+        boolean z2 = this.a instanceof i2;
         boolean z3 = true;
-        if (uj6Var == null) {
+        if (cf6Var == null) {
             z = true;
         } else {
             z = false;
@@ -76,13 +76,13 @@ public final class e4 extends wu4 implements Runnable {
             return;
         }
         this.n = null;
-        if (uj6Var.isCancelled()) {
-            n(uj6Var);
+        if (cf6Var.isCancelled()) {
+            n(cf6Var);
             return;
         }
         try {
             try {
-                Object apply = ((h05) obj).apply(l9f.a(uj6Var));
+                Object apply = ((kw4) obj).apply(v1f.a(cf6Var));
                 this.r = null;
                 l(apply);
             } catch (Throwable th) {

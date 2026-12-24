@@ -1,17 +1,30 @@
 package defpackage;
-public final class ikf implements j58 {
-    public static final ikf a = new Object();
-
-    static {
-        cyb.w(cyb.n(i8e.class, new d6e(1)));
+public abstract class ikf {
+    public s2e a(w7e w7eVar) {
+        return (s2e) x2e.d.getAndSet(w7eVar, s2e.d);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public a3e b(w7e w7eVar) {
+        return (a3e) x2e.c.getAndSet(w7eVar, a3e.c);
+    }
+
+    public void c(a3e a3eVar, a3e a3eVar2) {
+        x2e.b.lazySet(a3eVar, a3eVar2);
+    }
+
+    public void d(a3e a3eVar, Thread thread) {
+        x2e.a.lazySet(a3eVar, thread);
+    }
+
+    public boolean e(w7e w7eVar, s2e s2eVar, s2e s2eVar2) {
+        return jkf.a(x2e.d, w7eVar, s2eVar, s2eVar2);
+    }
+
+    public boolean f(g3e g3eVar, Object obj, Object obj2) {
+        return jkf.a(x2e.e, g3eVar, obj, obj2);
+    }
+
+    public boolean g(g3e g3eVar, a3e a3eVar, a3e a3eVar2) {
+        return jkf.a(x2e.c, g3eVar, a3eVar, a3eVar2);
     }
 }

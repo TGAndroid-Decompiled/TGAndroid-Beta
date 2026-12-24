@@ -1,8 +1,12 @@
 package defpackage;
-public final class vi5 {
-    public final rk5 a;
 
-    public vi5(rk5 rk5Var) {
-        this.a = rk5Var;
+import android.graphics.Canvas;
+public final class vi5 extends pm {
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(bm.M(-2.0f), bm.M(0.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

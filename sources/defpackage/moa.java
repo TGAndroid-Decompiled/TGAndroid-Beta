@@ -1,36 +1,32 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class moa {
-    public long A;
-    public int B;
-    public Uri a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public TLRPC.Photo g;
-    public int h;
-    public ArrayList i;
-    public ArrayList j;
-    public byc k;
-    public t07 l;
-    public TLRPC.BotInlineResult m;
-    public HashMap n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public TLRPC.VideoSize v;
-    public long w;
-    public boolean x;
-    public p07 y;
-    public long z;
+import android.view.View;
+public final class moa implements sv3 {
+    public final byte a;
+    public final int[] b;
+    public final tw7 c;
+    public final View d;
+
+    public moa(tw7 tw7Var, View view, int[] iArr, byte b) {
+        this.a = b;
+        this.c = tw7Var;
+        this.d = view;
+        this.b = iArr;
+    }
+
+    @Override
+    public final void a(l1b l1bVar, float f, float f2) {
+        byte b = this.a;
+        int[] iArr = this.b;
+        View view = this.d;
+        tw7 tw7Var = this.c;
+        switch (b) {
+            case 0:
+                ((tpa) tw7Var).G0((wpa) view, iArr, f / 1000.0f);
+                return;
+            default:
+                ((bpa) tw7Var).d.G0(view, iArr, f / 1000.0f);
+                return;
+        }
+    }
 }

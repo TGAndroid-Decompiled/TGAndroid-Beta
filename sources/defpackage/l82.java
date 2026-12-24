@@ -1,100 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class l82 extends CameraView {
-    public final f00 a;
-    public boolean b;
-    public final ChatAttachAlertPhotoLayout c;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+public final class l82 implements TextWatcher {
+    public final k82 a;
+    public final int b;
+    public final o82 c;
 
-    public l82(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, boolean z, boolean z2) {
-        super(context, z, z2);
-        this.c = chatAttachAlertPhotoLayout;
-        this.a = new f00((byte) 5);
+    public l82(o82 o82Var, k82 k82Var, int i) {
+        this.c = o82Var;
+        this.a = k82Var;
+        this.b = i;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        RectF rectF;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        d42 d42Var = chatAttachAlertPhotoLayout.d;
-        if (cm.n0) {
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        q82 q82Var = (q82) this.c.e;
+        k82 k82Var = this.a;
+        if (k82Var.getTag() != null) {
             return;
         }
-        if (!this.b && (chatAttachAlertPhotoLayout.s0 || !chatAttachAlertPhotoLayout.q0)) {
-            float translationY = (d42Var.d.getTranslationY() + d42Var.S1[1]) - getTranslationY();
-            qd1 qd1Var = d42Var.J4;
-            if (qd1Var != null) {
-                f = qd1Var.d() + cm.M(8.0f);
-            } else {
-                f = 0.0f;
-            }
-            int min = (int) Math.min(translationY - f, getMeasuredHeight());
-            boolean z = chatAttachAlertPhotoLayout.s0;
-            if (z) {
-                rectF = cm.P;
-                rectF.set(nk4.z(1.0f, chatAttachAlertPhotoLayout.t0, 0.0f, chatAttachAlertPhotoLayout.P1), Math.max(chatAttachAlertPhotoLayout.M1, chatAttachAlertPhotoLayout.u0(this)), chatAttachAlertPhotoLayout.O1, Math.min(cm.U1(Math.min(min, chatAttachAlertPhotoLayout.N1), getMeasuredHeight(), chatAttachAlertPhotoLayout.t0), chatAttachAlertPhotoLayout.t0(this)));
-            } else if (!z && !chatAttachAlertPhotoLayout.q0) {
-                cm.P.set(0.0f, chatAttachAlertPhotoLayout.o0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-                return;
-            } else {
-                rectF = cm.P;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-            }
-            canvas.save();
-            canvas.clipRect(rectF);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
+        int i2 = this.b;
+        if (i2 == 11) {
+            i = q82Var.z0;
+        } else {
+            i = q82Var.y0;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        w41.a(chatAttachAlertPhotoLayout.h0, this.a);
-        chatAttachAlertPhotoLayout.T.invalidate();
-    }
-
-    @Override
-    public final void onDescendantInvalidated(View view, View view2) {
-        super.onDescendantInvalidated(view, view2);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        if (!chatAttachAlertPhotoLayout.q0 && !chatAttachAlertPhotoLayout.s0) {
-            chatAttachAlertPhotoLayout.T.invalidate();
-            m82 m82Var = chatAttachAlertPhotoLayout.i0;
-            if (m82Var != null) {
-                int i = m82Var.e;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = m82Var.f;
-                if (i == chatAttachAlertPhotoLayout2.d.P4 && m82Var.l()) {
-                    chatAttachAlertPhotoLayout2.o();
-                }
+        cj9 N = q82Var.L.N(i);
+        if (N != null && q82Var.O != null) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
             }
+            sy3.l(editable, k82Var.getEditField().getPaint().getFontMetricsInt(), false);
+            q82Var.O.setDirection(1);
+            q82Var.O.setDelegate(k82Var);
+            q82Var.O.setTranslationY(N.a.getY());
+            q82Var.O.e();
         }
+        if (i2 == 11) {
+            q82Var.d0 = editable;
+        } else {
+            q82Var.c0 = editable;
+        }
+        if (N != null) {
+            q82Var.x0(i, N.a);
+        }
+        q82Var.h0();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        w41.h(this.c.h0);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
     @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.c.T.invalidate();
-    }
-
-    @Override
-    public final void showTexture(boolean z, boolean z2) {
-        super.showTexture(z, z2);
-        this.c.T.invalidate();
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

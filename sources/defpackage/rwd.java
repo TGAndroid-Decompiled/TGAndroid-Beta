@@ -1,59 +1,56 @@
 package defpackage;
 
-import java.util.List;
-import java.util.ListIterator;
-public final class rwd extends d3 implements ListIterator {
-    public final m3 e;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+public abstract class rwd {
+    public static final Object a = new Object();
+    public static n2d b;
 
-    public rwd(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
-    }
-
-    @Override
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((qxd) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
+    public static void a(Context context) {
+        if (b == null) {
+            n2d n2dVar = new n2d(context);
+            b = n2dVar;
+            synchronized (n2dVar.a) {
+                n2dVar.g = true;
+            }
         }
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+    public static void b(Intent intent) {
+        synchronized (a) {
+            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
+                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+                b.c();
+            }
+        }
     }
 
-    @Override
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
+    public static void c(Context context, shd shdVar, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            if (!booleanExtra) {
+                b.a();
+            }
+            shdVar.b(intent).addOnCompleteListener(new ztb(intent, (byte) 23));
+        }
     }
 
-    @Override
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
-    }
-
-    @Override
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    public rwd(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+    public static ComponentName d(Context context, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            ComponentName startService = context.startService(intent);
+            if (startService == null) {
+                return null;
+            }
+            if (!booleanExtra) {
+                b.a();
+            }
+            return startService;
+        }
     }
 }

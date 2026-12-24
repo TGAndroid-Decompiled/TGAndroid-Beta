@@ -1,26 +1,21 @@
 package defpackage;
-public enum kfc extends lfc {
-    public kfc() {
-        super("EndTagOpen", 8);
-    }
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kfc extends c4 {
+    public static final Parcelable.Creator<kfc> CREATOR = new ynd((byte) 25);
+    public int a;
+    public String b;
+    public String c;
 
     @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        boolean j = qm1Var.j();
-        gdc gdcVar = lfc.a;
-        if (j) {
-            vccVar.l(this);
-            vccVar.h("</");
-            vccVar.c = gdcVar;
-        } else if (qm1Var.o()) {
-            vccVar.d(false);
-            vccVar.c = lfc.r;
-        } else if (qm1Var.m('>')) {
-            vccVar.m(this);
-            vccVar.a(gdcVar);
-        } else {
-            vccVar.m(this);
-            vccVar.a(lfc.j0);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        int i2 = this.a;
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        ucf.l(parcel, 2, this.b);
+        ucf.l(parcel, 3, this.c);
+        ucf.s(parcel, r);
     }
 }

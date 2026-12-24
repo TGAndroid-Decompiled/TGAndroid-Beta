@@ -1,32 +1,63 @@
 package defpackage;
 
-import android.graphics.Color;
 import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class st3 extends CharacterStyle implements UpdateAppearance {
-    public final long a;
-    public long b;
-    public final int c;
-    public final int d;
-    public boolean e;
+import org.telegram.messenger.a;
+public abstract class st3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
 
-    public st3(long j, int i, int i2) {
-        this.a = j;
-        this.c = i;
-        this.d = i2;
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else if (i6 > i2) {
+                i3 = i5 - 1;
+            } else {
+                return i5;
+            }
+        }
+        return ~i4;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int f = lq2.f(vt3.b(Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - this.a)) / 750.0f))), this.c, this.d);
-        textPaint.setColor(f);
-        long j = this.b;
-        if (j > 0) {
-            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - j)) / 220.0f));
-            textPaint.setAlpha((int) (Color.alpha(f) * fr1.f(max, max, max, 1.0f)));
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            int i5 = (jArr[i4] > j ? 1 : (jArr[i4] == j ? 0 : -1));
+            if (i5 < 0) {
+                i3 = i4 + 1;
+            } else if (i5 > 0) {
+                i2 = i4 - 1;
+            } else {
+                return i4;
+            }
         }
+        return ~i3;
+    }
+
+    public static synchronized long c() {
+        synchronized (st3.class) {
+            if (b != 0 && SystemClock.elapsedRealtime() - b <= 60000) {
+                return (long) a;
+            }
+            return bd3.d(a.b).b();
+        }
+    }
+
+    public static boolean d() {
+        if (c() >= 3000000) {
+            return true;
+        }
+        return false;
     }
 }

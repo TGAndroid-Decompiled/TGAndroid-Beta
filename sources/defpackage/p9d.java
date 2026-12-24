@@ -1,226 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.os.WorkSource;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
 public final class p9d {
-    public static volatile ScheduledExecutorService n;
-    public static final Object o = new Object();
-    public final Object a;
-    public final PowerManager.WakeLock b;
-    public int c;
-    public ScheduledFuture d;
-    public long e;
-    public final HashSet f;
-    public boolean g;
-    public m1e h;
-    public final ipf i;
-    public final String j;
-    public final HashMap k;
-    public final AtomicInteger l;
-    public final ScheduledExecutorService m;
+    public float f;
+    public float g;
+    public Bitmap h;
+    public boolean i;
+    public int j;
+    public Bitmap k;
+    public int l;
+    public float m;
+    public int a = 255;
+    public final RectF b = new RectF();
+    public final Matrix c = new Matrix();
+    public final Matrix d = new Matrix();
+    public float e = 1.0f;
+    public final x9d n = new x9d((byte) 1);
+    public final y9d o = new Object();
+    public final x9d p = new x9d((byte) 0);
+    public final awb q = new awb((byte) 4);
 
-    public p9d(Context context) {
-        String packageName = context.getPackageName();
-        this.a = new Object();
-        this.c = 0;
-        this.f = new HashSet();
-        this.g = true;
-        this.i = ipf.c;
-        this.k = new HashMap();
-        this.l = new AtomicInteger(0);
-        mif.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
-        context.getApplicationContext();
-        WorkSource workSource = null;
-        this.h = null;
-        if (!"com.google.android.gms".equals(context.getPackageName())) {
-            this.j = "*gcore*:wake:com.google.firebase.iid.WakeLockHolder";
-        } else {
-            this.j = "wake:com.google.firebase.iid.WakeLockHolder";
-        }
-        PowerManager powerManager = (PowerManager) context.getSystemService("power");
-        if (powerManager != null) {
-            this.b = powerManager.newWakeLock(1, "wake:com.google.firebase.iid.WakeLockHolder");
-            if (vod.b(context)) {
-                int i = bvb.a;
-                packageName = (packageName == null || packageName.trim().isEmpty()) ? context.getPackageName() : packageName;
-                if (context.getPackageManager() != null && packageName != null) {
-                    try {
-                        ApplicationInfo applicationInfo = wod.a(context).a.getPackageManager().getApplicationInfo(packageName, 0);
-                        if (applicationInfo == null) {
-                            Log.e("WorkSourceUtil", "Could not get applicationInfo from package: ".concat(packageName));
-                        } else {
-                            int i2 = applicationInfo.uid;
-                            workSource = new WorkSource();
-                            vod.a(workSource, i2, packageName);
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                        Log.e("WorkSourceUtil", "Could not find package: ".concat(packageName));
-                    }
-                }
-                if (workSource != null) {
-                    try {
-                        this.b.setWorkSource(workSource);
-                    } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
-                        Log.wtf("WakeLock", e.toString());
-                    }
-                }
+    public final Bitmap a() {
+        Bitmap bitmap = this.h;
+        float f = this.m;
+        x9d x9dVar = this.p;
+        pqc pqcVar = x9dVar.a;
+        int round = Math.round(65535.0f * f);
+        if (x9dVar.c == null || pqcVar.c(bitmap) || round != x9dVar.b) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = x9dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || x9dVar.c.getHeight() != height) {
+                Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                x9dVar.c = createBitmap;
+                createBitmap.setHasAlpha(false);
             }
-            ScheduledExecutorService scheduledExecutorService = n;
-            if (scheduledExecutorService == null) {
-                synchronized (o) {
-                    scheduledExecutorService = n;
-                    if (scheduledExecutorService == null) {
-                        scheduledExecutorService = Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1));
-                        n = scheduledExecutorService;
-                    }
-                }
-            }
-            this.m = scheduledExecutorService;
-            return;
+            Utilities.applyMultiply(bitmap, x9dVar.c, f);
+            pqcVar.f(bitmap);
+            x9dVar.b = round;
         }
-        StringBuilder sb = new StringBuilder(29);
-        sb.append((CharSequence) "expected a non-null reference", 0, 29);
-        throw new RuntimeException(sb.toString());
+        return x9dVar.c;
     }
 
-    public final void a() {
-        this.l.incrementAndGet();
-        synchronized (this.a) {
-            if (!b()) {
-                this.h = m1e.a;
-                this.b.acquire();
-                this.i.getClass();
-                SystemClock.elapsedRealtime();
-            }
-            this.c++;
-            f7e f7eVar = (f7e) this.k.get(null);
-            f7e f7eVar2 = f7eVar;
-            if (f7eVar == null) {
-                Object obj = new Object();
-                this.k.put(null, obj);
-                f7eVar2 = obj;
-            }
-            f7eVar2.a++;
-            this.i.getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = Long.MAX_VALUE;
-            if (Long.MAX_VALUE - elapsedRealtime > 60000) {
-                j = elapsedRealtime + 60000;
-            }
-            if (j > this.e) {
-                this.e = j;
-                ScheduledFuture scheduledFuture = this.d;
-                if (scheduledFuture != null) {
-                    scheduledFuture.cancel(false);
-                }
-                this.d = this.m.schedule(new x1b(this, (byte) 26), 60000L, TimeUnit.MILLISECONDS);
-            }
-        }
+    public final int b() {
+        int i = this.j;
+        float f = this.m;
+        return Color.rgb((int) Math.floor((Color.red(i) * f) + 0.5f), (int) Math.floor((Color.green(i) * f) + 0.5f), (int) Math.floor((Color.blue(i) * f) + 0.5f));
     }
 
-    public final boolean b() {
-        boolean z;
-        synchronized (this.a) {
-            if (this.c > 0) {
-                z = true;
-            } else {
-                z = false;
+    public final Bitmap c() {
+        Bitmap bitmap = this.k;
+        awb awbVar = this.q;
+        pqc pqcVar = (pqc) awbVar.b;
+        if (((Bitmap) awbVar.c) == null || pqcVar.c(bitmap)) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = (Bitmap) awbVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || ((Bitmap) awbVar.c).getHeight() != height) {
+                awbVar.c = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8);
             }
+            Utilities.applyAlphaInvert(bitmap, (Bitmap) awbVar.c, 255);
+            pqcVar.f(bitmap);
         }
-        return z;
+        return (Bitmap) awbVar.c;
     }
 
-    public final void c() {
-        if (this.l.decrementAndGet() < 0) {
-            Log.e("WakeLock", String.valueOf(this.j).concat(" release without a matched acquire!"));
-        }
-        synchronized (this.a) {
-            if (this.k.containsKey(null)) {
-                f7e f7eVar = (f7e) this.k.get(null);
-                if (f7eVar != null) {
-                    int i = f7eVar.a - 1;
-                    f7eVar.a = i;
-                    if (i == 0) {
-                        this.k.remove(null);
-                    }
-                }
-            } else {
-                Log.w("WakeLock", String.valueOf(this.j).concat(" counter does not exist"));
+    public final Bitmap d() {
+        Bitmap bitmap = this.h;
+        int i = this.l;
+        x9d x9dVar = this.n;
+        pqc pqcVar = x9dVar.a;
+        if (x9dVar.c == null || pqcVar.c(bitmap) || i != x9dVar.b) {
+            Bitmap bitmap2 = x9dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || x9dVar.c.getHeight() != bitmap.getHeight()) {
+                x9dVar.c = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
             }
-            e();
+            Utilities.applySoftLight(bitmap, x9dVar.c, i);
+            pqcVar.f(bitmap);
+            x9dVar.b = i;
         }
+        return x9dVar.c;
     }
 
-    public final void d() {
-        HashSet hashSet = this.f;
-        if (!hashSet.isEmpty()) {
-            ArrayList arrayList = new ArrayList(hashSet);
-            hashSet.clear();
-            if (arrayList.size() <= 0) {
-                return;
+    public final int e() {
+        int i = this.j;
+        int i2 = this.l;
+        y9d y9dVar = this.o;
+        if (!y9dVar.f || i != y9dVar.c || i2 != y9dVar.d) {
+            if (y9dVar.a == null) {
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                y9dVar.a = Bitmap.createBitmap(1, 1, config);
+                y9dVar.b = Bitmap.createBitmap(1, 1, config);
             }
-            arrayList.get(0).getClass();
-            nhc.g();
+            y9dVar.a.setPixel(0, 0, i);
+            Utilities.applySoftLight(y9dVar.a, y9dVar.b, i2);
+            y9dVar.e = y9dVar.b.getPixel(0, 0) | (-16777216);
+            y9dVar.c = i;
+            y9dVar.d = i2;
+            y9dVar.f = true;
         }
-    }
-
-    public final void e() {
-        synchronized (this.a) {
-            if (!b()) {
-                return;
-            }
-            if (this.g) {
-                int i = this.c - 1;
-                this.c = i;
-                if (i > 0) {
-                    return;
-                }
-            } else {
-                this.c = 0;
-            }
-            d();
-            for (f7e f7eVar : this.k.values()) {
-                f7eVar.a = 0;
-            }
-            this.k.clear();
-            ScheduledFuture scheduledFuture = this.d;
-            if (scheduledFuture != null) {
-                scheduledFuture.cancel(false);
-                this.d = null;
-                this.e = 0L;
-            }
-            if (this.b.isHeld()) {
-                try {
-                    this.b.release();
-                    if (this.h != null) {
-                        this.h = null;
-                    }
-                } catch (RuntimeException e) {
-                    if (e.getClass().equals(RuntimeException.class)) {
-                        Log.e("WakeLock", String.valueOf(this.j).concat(" failed to release!"), e);
-                        if (this.h != null) {
-                            this.h = null;
-                        }
-                    } else {
-                        throw e;
-                    }
-                }
-            } else {
-                Log.e("WakeLock", String.valueOf(this.j).concat(" should be held!"));
-            }
-        }
+        return y9dVar.e;
     }
 }

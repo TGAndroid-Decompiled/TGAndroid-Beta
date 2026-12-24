@@ -1,10 +1,10 @@
 package defpackage;
-public final class g70 implements j58 {
+public final class g70 implements m08 {
     public static final g70 a = new Object();
-    public static final fi4 b = fi4.c("prequest");
+    public static final pe4 b = pe4.c("trigger");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((k58) obj2).a(b, ((pb0) ((le4) obj)).a);
+        ((n08) obj2).e(b, ((u90) ((u13) obj)).a);
     }
 }

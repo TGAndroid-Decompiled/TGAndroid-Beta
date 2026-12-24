@@ -1,100 +1,84 @@
 package defpackage;
+public final class zk5 implements dy3 {
+    public static final float[] l = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 1.0f};
+    public final kaa a;
+    public final m88 b;
+    public final boolean[] c = new boolean[4];
+    public final xk5 d;
+    public final pr7 e;
+    public yk5 f;
+    public long g;
+    public String h;
+    public wec i;
+    public boolean j;
+    public long k;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class zk5 extends FrameLayout implements c6c {
-    public xf0 a;
-    public t3b b;
-    public t3b c;
-    public ImageView d;
-    public ld0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
-
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        j6c.F1(imageView.getDrawable(), i2 & 620756991, true);
+    public zk5(kaa kaaVar) {
+        this.a = kaaVar;
+        ?? obj = new Object();
+        obj.e = new byte[128];
+        this.d = obj;
+        this.k = -9223372036854775807L;
+        this.e = new pr7(178);
+        this.b = new m88();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M;
-        int i;
-        if (this.r) {
-            if (on6.a0) {
-                M = 0.0f;
-            } else {
-                M = cm.M(68.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (on6.a0) {
-                i = cm.M(68.0f);
-            } else {
-                i = 0;
-            }
-            canvas2 = canvas;
-            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
+    public final void b(defpackage.m88 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zk5.b(m88):void");
+    }
+
+    @Override
+    public final void d() {
+        eud.a(this.c);
+        xk5 xk5Var = this.d;
+        xk5Var.c = false;
+        xk5Var.a = 0;
+        xk5Var.d = (byte) 0;
+        yk5 yk5Var = this.f;
+        if (yk5Var != null) {
+            yk5Var.b = false;
+            yk5Var.c = false;
+            yk5Var.d = false;
+            yk5Var.e = -1;
         }
-        super.dispatchDraw(canvas2);
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public TLRPC.User getUser() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cm.M(58.0f), 1073741824));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        int v0;
-        try {
-            this.h.setColor(j6c.v0(null, j6c.Pg, false));
-            if (this.d != null && this.c != null && (v0 = j6c.v0(null, this.n, false)) != this.s) {
-                this.s = v0;
-                a(this.n, v0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            pj4.g(e, true);
+        pr7 pr7Var = this.e;
+        if (pr7Var != null) {
+            pr7Var.c();
         }
+        this.g = 0L;
+        this.k = -9223372036854775807L;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void f() {
+        this.f.getClass();
+        this.f.b(0, this.g, this.j);
+        yk5 yk5Var = this.f;
+        yk5Var.b = false;
+        yk5Var.c = false;
+        yk5Var.d = false;
+        yk5Var.e = -1;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.k = j;
+    }
+
+    @Override
+    public final void h(bb4 bb4Var, ljc ljcVar) {
+        ljcVar.a();
+        ljcVar.b();
+        this.h = ljcVar.e;
+        ljcVar.b();
+        wec r0 = bb4Var.r0(ljcVar.d, 2);
+        this.i = r0;
+        this.f = new yk5(r0);
+        this.a.b(bb4Var, ljcVar);
+    }
+
+    @Override
+    public final void e() {
     }
 }

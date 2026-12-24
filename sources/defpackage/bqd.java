@@ -1,4 +1,4 @@
 package defpackage;
 public interface bqd {
-    Object a();
+    int zza();
 }

@@ -1,6 +1,9 @@
 package defpackage;
+public final class gw5 extends ql0 {
+    public String g;
 
-import android.os.IInterface;
-public interface gw5 extends IInterface {
-    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
+    @Override
+    public final void a(t4e t4eVar) {
+        t4eVar.j(this);
+    }
 }

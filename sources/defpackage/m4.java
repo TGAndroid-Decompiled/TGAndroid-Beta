@@ -53,7 +53,7 @@ public abstract class m4 extends AccessibilityNodeProvider {
         l4 l4Var = (l4) this;
         o4 o4Var2 = l4Var.g;
         if (i == 0) {
-            if (o4Var2.V) {
+            if (o4Var2.S) {
                 StaticLayout staticLayout2 = o4Var2.h;
                 if (staticLayout2 != null) {
                     text = staticLayout2.getText();
@@ -83,9 +83,9 @@ public abstract class m4 extends AccessibilityNodeProvider {
         obtain2.setParent(o4Var);
         Rect rect = this.c;
         if (i == 0) {
-            rect.set(o4Var2.Q);
+            rect.set(o4Var2.N);
         } else if (i == 1) {
-            rect.set(o4Var2.R);
+            rect.set(o4Var2.O);
         } else {
             rect.setEmpty();
         }
@@ -105,13 +105,13 @@ public abstract class m4 extends AccessibilityNodeProvider {
             a(i);
             return false;
         } else if (i2 == 16) {
-            n4 n4Var = ((l4) this).g.U;
+            n4 n4Var = ((l4) this).g.R;
             if (n4Var != null) {
                 if (i == 0) {
-                    ((g5d) n4Var).a();
+                    ((fyc) n4Var).a();
                     return true;
                 } else if (i == 1) {
-                    ((g5d) n4Var).b();
+                    ((fyc) n4Var).b();
                 }
             }
             return true;

@@ -1,12 +1,19 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class t3e implements Serializable {
-    public Object a() {
-        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class t3e extends c6f {
+    public final TaskCompletionSource b;
+
+    public t3e(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    public boolean b() {
-        return false;
+    @Override
+    public final void t(ape apeVar) {
+        nef.a(apeVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

@@ -1,141 +1,103 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
-public final class h73 implements q73 {
+import java.io.InputStream;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class h73 implements Runnable {
     public final byte a;
-    public final FrameLayout b;
+    public final i73 b;
+    public final TL_wallet.currencyRates c;
 
-    public h73(FrameLayout frameLayout, byte b) {
+    public h73(i73 i73Var, TL_wallet.currencyRates currencyrates, byte b) {
         this.a = b;
-        this.b = frameLayout;
+        this.b = i73Var;
+        this.c = currencyrates;
     }
 
     @Override
-    public final boolean a() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
+    public final void run() {
+        byte b;
+        boolean z;
+        String str;
+        switch (this.a) {
             case 0:
-                j73 j73Var = (j73) frameLayout;
-                j73Var.d.invalidate();
-                return j73Var.f.j();
-            case 1:
-                o73 o73Var = (o73) frameLayout;
-                o73Var.e.invalidate();
-                return o73Var.h.j();
-            default:
-                sn8 sn8Var = ((tn8) frameLayout).a;
-                if (sn8Var != null) {
-                    PhotoViewer photoViewer = ((dq8) sn8Var).a;
-                    Drawable[] drawableArr = PhotoViewer.i9;
-                    return photoViewer.I();
+                i73 i73Var = this.b;
+                TL_wallet.currencyRates currencyrates = this.c;
+                boolean z2 = true;
+                if (currencyrates != null && currencyrates.rates != null) {
+                    try {
+                        InputStream open = a.b.getAssets().open("currencies.json");
+                        String str2 = spc.a;
+                        JSONObject jSONObject = new JSONObject(new String(s61.b(open), ul1.a));
+                        ArrayList<TL_wallet.currencyRate> arrayList = currencyrates.rates;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            TL_wallet.currencyRate currencyrate = arrayList.get(i);
+                            i++;
+                            TL_wallet.currencyRate currencyrate2 = currencyrate;
+                            if (currencyrate2 != null) {
+                                JSONObject optJSONObject = jSONObject.optJSONObject(currencyrate2.currency);
+                                if (optJSONObject == null) {
+                                    String str3 = currencyrate2.currency;
+                                    currencyrate2.title = str3;
+                                    currencyrate2.symbol = str3;
+                                    currencyrate2.thousandsSeparator = ",";
+                                    currencyrate2.decimalSeparator = ".";
+                                    currencyrate2.spaceBetween = z2;
+                                    currencyrate2.exp = 2;
+                                } else {
+                                    currencyrate2.title = optJSONObject.optString("title", currencyrate2.currency);
+                                    String optString = optJSONObject.optString("native", currencyrate2.currency);
+                                    String optString2 = optJSONObject.optString("symbol", currencyrate2.currency);
+                                    if (("$".equals(optString) && !"USD".equals(currencyrate2.currency)) || "kr".equals(optString)) {
+                                        z = true;
+                                    } else {
+                                        z = false;
+                                    }
+                                    if ("AED".equals(currencyrate2.currency)) {
+                                        str = "\u20c3";
+                                    } else if ("GEL".equals(currencyrate2.currency)) {
+                                        str = "₾";
+                                    } else if (z) {
+                                        str = optString2;
+                                    } else {
+                                        str = optString;
+                                    }
+                                    currencyrate2.symbol = str;
+                                    currencyrate2.thousandsSeparator = optJSONObject.optString("thousands_sep", ",");
+                                    currencyrate2.decimalSeparator = optJSONObject.optString("decimal_sep", ".");
+                                    currencyrate2.symbolLeft = optJSONObject.optBoolean("symbol_left");
+                                    currencyrate2.spaceBetween = optJSONObject.optBoolean("space_between");
+                                    currencyrate2.dropZeros = optJSONObject.optBoolean("drop_zeros");
+                                    currencyrate2.exp = optJSONObject.optInt("exp", 2);
+                                    if ("AED".equals(currencyrate2.currency)) {
+                                        currencyrate2.title = currencyrate2.title.replace("United Arab Emirates", "UAE");
+                                    } else if ("USD".equalsIgnoreCase(currencyrate2.currency)) {
+                                        currencyrate2.title = currencyrate2.title.replace("United States", "US");
+                                    }
+                                    z2 = true;
+                                }
+                            }
+                        }
+                        open.close();
+                        b = 1;
+                    } catch (Exception e) {
+                        b = 1;
+                        zf4.g(e, true);
+                    }
+                } else {
+                    b = 1;
                 }
-                return false;
-        }
-    }
-
-    @Override
-    public final void b() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((j73) frameLayout).f.o();
-                return;
-            case 1:
-                ((o73) frameLayout).h.o();
+                bm.g3(new h73(i73Var, currencyrates, b));
                 return;
             default:
-                ((tn8) frameLayout).b.o();
-                return;
-        }
-    }
-
-    @Override
-    public final void c() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((j73) frameLayout).f.a.g(1, true);
-                return;
-            case 1:
-                ((o73) frameLayout).h.a.g(1, true);
-                return;
-            default:
-                ((tn8) frameLayout).b.a.g(1, true);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                j73 j73Var = (j73) frameLayout;
-                g73 g73Var = j73Var.f;
-                boolean m = g73Var.m(-90.0f);
-                g73Var.i();
-                j73Var.d.invalidate();
-                return m;
-            case 1:
-                o73 o73Var = (o73) frameLayout;
-                g73 g73Var2 = o73Var.h;
-                boolean m2 = g73Var2.m(-90.0f);
-                g73Var2.i();
-                o73Var.e.invalidate();
-                return m2;
-            default:
-                sn8 sn8Var = ((tn8) frameLayout).a;
-                if (sn8Var == null) {
-                    return false;
-                }
-                PhotoViewer photoViewer = ((dq8) sn8Var).a;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                return photoViewer.J(-90.0f, false, null);
-        }
-    }
-
-    @Override
-    public final void e() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((j73) frameLayout).f.k();
-                return;
-            case 1:
-                ((o73) frameLayout).h.k();
-                return;
-            default:
-                ((tn8) frameLayout).b.k();
-                return;
-        }
-    }
-
-    @Override
-    public final void f(float f) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((j73) frameLayout).f.setRotation(f);
-                return;
-            case 1:
-                ((o73) frameLayout).h.setRotation(f);
-                return;
-            default:
-                tn8 tn8Var = (tn8) frameLayout;
-                tn8Var.b.setRotation(f);
-                sn8 sn8Var = tn8Var.a;
-                if (sn8Var != null) {
-                    ((dq8) sn8Var).b(false);
-                    return;
-                }
+                i73 i73Var2 = this.b;
+                i73Var2.d = this.c;
+                i73Var2.c = false;
+                i73Var2.b.Z();
                 return;
         }
     }

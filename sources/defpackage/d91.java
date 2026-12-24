@@ -1,51 +1,114 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class d91 implements vvc {
-    public final e91 a;
-    public final Pair b;
-    public final Object c;
-    public final int d;
-    public final Object e;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class d91 extends s81 {
+    public final g91 n;
 
-    public d91(e91 e91Var, Pair pair, Object obj, int i, Object obj2) {
-        this.a = e91Var;
-        this.b = pair;
-        this.c = obj;
-        this.d = i;
-        this.e = obj2;
+    public d91(g91 g91Var) {
+        super(g91Var, 3);
+        this.n = g91Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        Boolean bool = (Boolean) obj;
-        Long l = (Long) obj3;
-        e91 e91Var = this.a;
-        e91Var.getClass();
-        boolean booleanValue = ((Boolean) obj4).booleanValue();
-        Pair pair = this.b;
-        if (booleanValue) {
-            if (e91Var.d == null) {
-                e91Var.d = new HashMap();
+    public final void t(cj9 cj9Var, int i) {
+        boolean z;
+        boolean z2;
+        float f;
+        x81 x81Var = (x81) cj9Var.a;
+        fqa fqaVar = (fqa) x81Var.b.getChildAt(0);
+        l81 l81Var = ((z81) this.e.get(i)).d;
+        if (l81Var == x81Var.getTag()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i != this.e.size() - 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        x81Var.setTag(l81Var);
+        g91 g91Var = this.n;
+        fc7 fc7Var = l81Var.f;
+        if (fc7Var == null) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.out = true;
+            tL_message.id = i;
+            tL_message.peer_id = new TLRPC.TL_peerUser();
+            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+            tL_message.from_id = tL_peerUser;
+            TLRPC.Peer peer = tL_message.peer_id;
+            long e = znc.h(g91Var.e.getCurrentAccount()).e();
+            tL_peerUser.user_id = e;
+            peer.user_id = e;
+            tL_message.date = (int) (System.currentTimeMillis() / 1000);
+            tL_message.message = "";
+            tL_message.attachPath = l81Var.a.getPath();
+            TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+            tL_message.media = tL_messageMediaDocument;
+            tL_messageMediaDocument.flags |= 3;
+            tL_messageMediaDocument.document = new TLRPC.TL_document();
+            tL_message.flags |= 768;
+            tL_message.dialog_id = l81Var.b;
+            String F = uf4.F(l81Var.a);
+            TLRPC.Document document = tL_message.media.document;
+            document.id = 0L;
+            document.access_hash = 0L;
+            document.file_reference = new byte[0];
+            document.date = tL_message.date;
+            if (F.length() <= 0) {
+                F = "mp3";
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            e91Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (e91Var instanceof co7) {
-                e91Var.h(pair.hashCode(), currentTimeMillis);
+            document.mime_type = "audio/".concat(F);
+            TLRPC.Document document2 = tL_message.media.document;
+            document2.size = l81Var.c;
+            document2.dc_id = 0;
+            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+            if (l81Var.e == null) {
+                fw5 fw5Var = new fw5();
+                l81Var.e = fw5Var;
+                fw5Var.b = true;
+                Utilities.e.b(new tw0(g91Var, l81Var, tL_documentAttributeAudio, (byte) 10));
             }
+            tL_documentAttributeAudio.flags |= 3;
+            tL_message.media.document.attributes.add(tL_documentAttributeAudio);
+            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+            tL_documentAttributeFilename.file_name = l81Var.a.getName();
+            tL_message.media.document.attributes.add(tL_documentAttributeFilename);
+            fc7 fc7Var2 = new fc7(g91Var.e.getCurrentAccount(), tL_message, false, false);
+            l81Var.f = fc7Var2;
+            fc7Var2.z0 = true;
+            fc7Var = fc7Var2;
         }
-        if (bool.booleanValue()) {
-            Object obj5 = this.c;
-            e91Var.a(pair, obj5);
-            cm.f3(new gh((Object) e91Var, (Object) pair, obj5, true, (byte) 2));
-            return;
+        fqaVar.f(fc7Var, z2);
+        boolean z3 = l81Var.e.b;
+        boolean z4 = !z3;
+        if (!z) {
+            if (!z3) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            fqaVar.h0 = f;
         }
-        if (obj2 != null) {
-            l.getClass();
-            e91Var.g(this.d, this.e, obj2);
-            e91Var.a(pair, obj2);
+        if (fqaVar.g0 != z4) {
+            fqaVar.g0 = z4;
+            fqaVar.invalidate();
         }
-        cm.f3(new gh((Object) e91Var, (Object) pair, obj2, true, (byte) 2));
+        x81Var.d = z2;
+        x81Var.c.setText(bm.j0(l81Var.c, false, false));
+        x81Var.a.a(this.n.h.j.contains(l81Var), z);
+    }
+
+    @Override
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        x81 x81Var = new x81(this, viewGroup.getContext(), (byte) 1);
+        x81Var.e = (byte) 3;
+        c91 c91Var = new c91(this, viewGroup.getContext(), x81Var);
+        c91Var.setCheckForButtonPress(true);
+        x81Var.b.addView(c91Var);
+        return new cj9(x81Var);
     }
 }

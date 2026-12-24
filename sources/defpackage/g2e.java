@@ -1,12 +1,17 @@
 package defpackage;
+public final class g2e implements m08 {
+    public static final g2e a = new Object();
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class g2e {
-    public static Task a(BasePendingResult basePendingResult, bm8 bm8Var) {
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        basePendingResult.b(new otd(basePendingResult, taskCompletionSource, bm8Var));
-        return taskCompletionSource.getTask();
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

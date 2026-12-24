@@ -1,73 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class to2 extends FrameLayout {
-    public final gx a;
-    public po2 b;
-    public yvc c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+public final class to2 extends ScrollView {
+    public final LinearLayout a;
+    public final dp2 b;
 
-    public to2(Activity activity, hs4 hs4Var) {
-        super(activity);
-        gx gxVar = new gx(this, activity);
-        this.a = gxVar;
-        gxVar.setAdapter(new ro2(this, activity, hs4Var, (byte) 0));
-        gxVar.setLayoutManager(new ug6(0, false));
-        gxVar.setClipToPadding(false);
-        gxVar.setVisibility(8);
-        gxVar.setWillNotDraw(false);
-        gxVar.setOnItemClickListener(new t(this, (byte) 14));
-        addView(gxVar, zdf.c(56.0f, -1));
+    public to2(dp2 dp2Var, Context context, LinearLayout linearLayout) {
+        super(context);
+        this.b = dp2Var;
+        this.a = linearLayout;
+        setWillNotDraw(false);
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        float f = 0.0f;
-        int i = 0;
-        gx gxVar = this.a;
-        if (z2) {
-            gxVar.setVisibility(0);
-            float f2 = this.d;
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new h12(this, (byte) 16));
-            this.f.addListener(new a8((byte) 20, this, z));
-            this.f.setInterpolator(i83.h);
-            this.f.setDuration(340L);
-            this.f.start();
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.d = f;
-        gxVar.invalidate();
-        if (!z) {
-            i = 8;
-        }
-        gxVar.setVisibility(i);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float y = this.a.getY() + bm.M(1.0f);
+        int M = bm.M(36.0f);
+        RectF rectF = bm.P;
+        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, bm.M(4.0f) + y);
+        p0c.q0.setColor(-10790053);
+        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), p0c.q0);
     }
 
-    public void setOnLayoutClick(yvc yvcVar) {
-        this.c = yvcVar;
-    }
-
-    public void setSelected(po2 po2Var) {
-        this.b = po2Var;
-        cm.Y3(this.a);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ((LinearLayout.LayoutParams) this.b.h1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - bm.M(24.0f)) * 0.8333333f) + bm.M(88.0f));
     }
 }

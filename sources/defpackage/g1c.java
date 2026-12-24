@@ -1,48 +1,67 @@
 package defpackage;
-public final class g1c {
-    public static final g1c e = new g1c(false, new d1c(Integer.MIN_VALUE, -2147483647), j1c.a0, 0.0f);
-    public final boolean a;
-    public final d1c b;
-    public final v0c c;
-    public final float d;
 
-    public g1c(boolean z, d1c d1cVar, v0c v0cVar, float f) {
-        this.a = z;
-        this.b = d1cVar;
-        this.c = v0cVar;
-        this.d = f;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+public final class g1c extends wxb {
+    public int E;
+    public float F;
+    public ValueAnimator G;
+    public Layout x;
+    public float y;
+
+    public final void d(String str, boolean z) {
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
+        }
+        if (z && getHeight() > 0 && getTextView().getLayout() != null && !TextUtils.equals(str, getText())) {
+            this.x = getTextView().getLayout();
+            this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
+            this.E = getHeight();
+            this.F = 0.0f;
+            setText(str);
+            getTextView().setAlpha(0.0f);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.G = ofFloat;
+            ofFloat.setDuration(420L);
+            this.G.setInterpolator(re7.M);
+            this.G.addUpdateListener(new wlb(this, (byte) 3));
+            this.G.addListener(new eeb(this, (byte) 10));
+            this.G.start();
+            return;
+        }
+        this.x = null;
+        this.E = -1;
+        this.F = 1.0f;
+        getTextView().setAlpha(1.0f);
+        setText(str);
     }
 
-    public final v0c a(boolean z) {
-        v0c v0cVar = j1c.a0;
-        v0c v0cVar2 = this.c;
-        if (v0cVar2 != v0cVar) {
-            return v0cVar2;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Layout layout = this.x;
+        if (layout != null && this.F < 1.0f) {
+            TextPaint paint = layout.getPaint();
+            int alpha = paint.getAlpha();
+            paint.setAlpha((int) ((1.0f - this.F) * alpha));
+            canvas.save();
+            canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
+            this.x.draw(canvas);
+            canvas.restore();
+            paint.setAlpha(alpha);
         }
-        if (this.d == 0.0f) {
-            if (z) {
-                return j1c.b0;
-            }
-            return j1c.c0;
-        }
-        return j1c.d0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && g1c.class == obj.getClass()) {
-                g1c g1cVar = (g1c) obj;
-                if (this.c.equals(g1cVar.c) && this.b.equals(g1cVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.E >= 0) {
+            setMeasuredDimension(getMeasuredWidth(), Math.round(bm.Y1(this.F, this.E, getMeasuredHeight())));
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

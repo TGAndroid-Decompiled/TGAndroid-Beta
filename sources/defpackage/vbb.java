@@ -1,225 +1,334 @@
 package defpackage;
-public final class vbb implements Runnable {
-    public final byte a;
-    public final bcb b;
 
-    public vbb(bcb bcbVar, byte b) {
-        this.a = b;
-        this.b = bcbVar;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class vbb extends View implements h0c {
+    public PorterDuffColorFilter a;
+    public int b;
+    public final boolean c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final Paint f;
+    public final gn h;
+    public float n;
+    public ubb r;
+    public cqc s;
+    public final wbb w;
+
+    public vbb(wbb wbbVar, Context context, boolean z) {
+        super(context);
+        this.w = wbbVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new gn(this, 0L, 320L, a73.h);
+        this.c = z;
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setColor(p0c.u0(p0c.b5, wbbVar.h1));
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        boolean z9;
-        boolean z10;
-        boolean z11;
-        boolean z12;
-        boolean z13;
-        boolean z14;
-        byte b = this.a;
-        bcb bcbVar = this.b;
-        switch (b) {
-            case 0:
-                bcbVar.b();
-                return;
-            case 1:
-                lcb lcbVar = bcbVar.a;
-                if (!bcbVar.u) {
-                    bcbVar.v = false;
-                    if (bcbVar.o) {
-                        boolean z15 = true;
-                        bcbVar.u = true;
-                        long currentTimeMillis = System.currentTimeMillis();
-                        float min = Math.min(((float) (currentTimeMillis - bcbVar.m)) / 1000.0f, 0.25f);
-                        float f = bcbVar.n + min;
-                        bcbVar.n = f;
-                        xbb xbbVar = bcbVar.j;
-                        if (f > cm.U1(0.1f, 1.0f, bcbVar.t)) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        float f2 = xbbVar.f(z, min);
-                        xbb xbbVar2 = bcbVar.k;
-                        if (bcbVar.n > cm.U1(0.1f, 1.0f, bcbVar.t)) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        float f3 = xbbVar2.f(z2, min);
-                        float f4 = bcbVar.i.f(bcbVar.j.b(0.5f), min);
-                        xbb xbbVar3 = bcbVar.h;
-                        if (bcbVar.j.b(0.5f) && bcbVar.i.b(0.5f)) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        float f5 = xbbVar3.f(z3, min);
-                        bcbVar.m = currentTimeMillis;
-                        if (bcbVar.j.c() && bcbVar.i.c() && bcbVar.h.c() && !bcbVar.p) {
-                            bcbVar.p = true;
-                            cm.f3(new vbb(bcbVar, (byte) 2));
-                        }
-                        if (bcbVar.j.c() && bcbVar.i.c() && bcbVar.h.b(0.25f) && !bcbVar.q) {
-                            bcbVar.q = true;
-                            cm.f3(new vbb(bcbVar, (byte) 3));
-                        }
-                        gcb gcbVar = bcbVar.b;
-                        if (gcbVar != null) {
-                            xbb xbbVar4 = bcbVar.h;
-                            wbb wbbVar = xbbVar4.b;
-                            float f6 = xbbVar4.e - f5;
-                            float f7 = f6 - 1.0f;
-                            wbb wbbVar2 = xbbVar4.i;
-                            if (wbbVar == wbbVar2) {
-                                z12 = true;
-                            } else {
-                                z12 = false;
-                            }
-                            wbb wbbVar3 = xbbVar4.c;
-                            if (wbbVar3 == wbbVar2) {
-                                z13 = true;
-                            } else {
-                                z13 = false;
-                            }
-                            wbb wbbVar4 = xbbVar4.d;
-                            float f8 = f6 + 1.0f;
-                            if (wbbVar4 == wbbVar2) {
-                                z14 = true;
-                            } else {
-                                z14 = false;
-                            }
-                            gcbVar.a(wbbVar, f7, z12, wbbVar3, f6, z13, wbbVar4, f8, z14);
-                        }
-                        gcb gcbVar2 = bcbVar.c;
-                        if (gcbVar2 != null) {
-                            xbb xbbVar5 = bcbVar.i;
-                            wbb wbbVar5 = xbbVar5.b;
-                            float f9 = xbbVar5.e - f4;
-                            float f10 = f9 - 1.0f;
-                            wbb wbbVar6 = xbbVar5.i;
-                            if (wbbVar5 == wbbVar6) {
-                                z9 = true;
-                            } else {
-                                z9 = false;
-                            }
-                            wbb wbbVar7 = xbbVar5.c;
-                            if (wbbVar7 == wbbVar6) {
-                                z10 = true;
-                            } else {
-                                z10 = false;
-                            }
-                            wbb wbbVar8 = xbbVar5.d;
-                            float f11 = f9 + 1.0f;
-                            if (wbbVar8 == wbbVar6) {
-                                z11 = true;
-                            } else {
-                                z11 = false;
-                            }
-                            gcbVar2.a(wbbVar5, f10, z9, wbbVar7, f9, z10, wbbVar8, f11, z11);
-                        }
-                        gcb gcbVar3 = bcbVar.d;
-                        if (gcbVar3 != null) {
-                            xbb xbbVar6 = bcbVar.k;
-                            wbb wbbVar9 = xbbVar6.b;
-                            float f12 = xbbVar6.e - f3;
-                            float f13 = f12 - 1.0f;
-                            wbb wbbVar10 = xbbVar6.i;
-                            if (wbbVar9 == wbbVar10) {
-                                z6 = true;
-                            } else {
-                                z6 = false;
-                            }
-                            wbb wbbVar11 = xbbVar6.c;
-                            if (wbbVar11 == wbbVar10) {
-                                z7 = true;
-                            } else {
-                                z7 = false;
-                            }
-                            wbb wbbVar12 = xbbVar6.d;
-                            float f14 = f12 + 1.0f;
-                            if (wbbVar12 == wbbVar10) {
-                                z8 = true;
-                            } else {
-                                z8 = false;
-                            }
-                            gcbVar3.a(wbbVar9, f13, z6, wbbVar11, f12, z7, wbbVar12, f14, z8);
-                        }
-                        lcbVar.g(0, ((acb) bcbVar.i.c).c, true);
-                        ecb ecbVar = lcbVar.c;
-                        xbb xbbVar7 = bcbVar.h;
-                        wbb wbbVar13 = xbbVar7.b;
-                        zbb zbbVar = (zbb) wbbVar13;
-                        float f15 = xbbVar7.e - f5;
-                        float f16 = f15 - 1.0f;
-                        wbb wbbVar14 = xbbVar7.i;
-                        if (wbbVar13 == wbbVar14) {
-                            z4 = true;
-                        } else {
-                            z4 = false;
-                        }
-                        wbb wbbVar15 = xbbVar7.c;
-                        zbb zbbVar2 = (zbb) wbbVar15;
-                        if (wbbVar15 == wbbVar14) {
-                            z5 = true;
-                        } else {
-                            z5 = false;
-                        }
-                        wbb wbbVar16 = xbbVar7.d;
-                        zbb zbbVar3 = (zbb) wbbVar16;
-                        float f17 = f15 + 1.0f;
-                        if (wbbVar16 != wbbVar14) {
-                            z15 = false;
-                        }
-                        xbb xbbVar8 = bcbVar.j;
-                        float f18 = xbbVar8.e - f2;
-                        ecbVar.a = zbbVar;
-                        ecbVar.b = zbbVar2;
-                        ecbVar.c = zbbVar3;
-                        ecbVar.d = f16;
-                        ecbVar.e = f15;
-                        ecbVar.f = f17;
-                        ecbVar.h = z4;
-                        ecbVar.n = z5;
-                        ecbVar.r = z15;
-                        ecbVar.s = (ybb) xbbVar8.b;
-                        ecbVar.w = (ybb) xbbVar8.c;
-                        ecbVar.x = (ybb) xbbVar8.d;
-                        ecbVar.y = f18 - 1.0f;
-                        ecbVar.H = f18;
-                        ecbVar.I = f18 + 1.0f;
-                        ecbVar.invalidate();
-                        bcbVar.u = false;
-                        bcbVar.b();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                bcbVar.o = false;
-                bcbVar.a.c.c();
-                u8b u8bVar = bcbVar.r;
-                if (u8bVar != null) {
-                    u8bVar.run();
-                    return;
-                }
-                return;
-            default:
-                u8b u8bVar2 = bcbVar.s;
-                if (u8bVar2 != null) {
-                    u8bVar2.run();
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        ArrayList arrayList = this.d;
+        this.n = this.h.f(false, arrayList.size());
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                break;
+            }
+            ((ubb) arrayList2.get(i)).a(canvas);
+            i++;
         }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((ubb) arrayList.get(i2)).a(canvas);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((ubb) arrayList.get(i)).k.H();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((ubb) arrayList.get(i)).k.J();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ubb ubbVar;
+        cqc cqcVar;
+        if (motionEvent.getAction() == 0) {
+            ubb ubbVar2 = this.r;
+            if (ubbVar2 != null) {
+                ubbVar2.q.c(false);
+            }
+            this.r = null;
+            int i = 0;
+            while (true) {
+                ArrayList arrayList = this.d;
+                if (i >= arrayList.size()) {
+                    break;
+                } else if (((ubb) arrayList.get(i)).b.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.r = (ubb) arrayList.get(i);
+                    break;
+                } else {
+                    i++;
+                }
+            }
+            ubb ubbVar3 = this.r;
+            if (ubbVar3 != null) {
+                ubbVar3.q.c(true);
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (motionEvent.getAction() == 1 && (ubbVar = this.r) != null && !ubbVar.p && ubbVar.b.contains(motionEvent.getX(), motionEvent.getY()) && (cqcVar = this.s) != null) {
+                cqcVar.a(Long.valueOf(this.r.j));
+            }
+            ubb ubbVar4 = this.r;
+            if (ubbVar4 != null) {
+                ubbVar4.q.c(false);
+            }
+            this.r = null;
+        }
+        if (this.r == null) {
+            return false;
+        }
+        return true;
+    }
+
+    public void setMyPrivacy(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ubb ubbVar = (ubb) arrayList.get(i);
+                if (ubbVar.i) {
+                    ubbVar.b(j);
+                    return;
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public void setOnSenderClickListener(cqc cqcVar) {
+        this.s = cqcVar;
+    }
+
+    public void setSenders(ArrayList<rbb> arrayList) {
+        ArrayList arrayList2;
+        gp2[] gp2VarArr;
+        ?? r7;
+        ?? r8;
+        ubb ubbVar;
+        ?? r2;
+        String s;
+        ArrayList<rbb> arrayList3 = arrayList;
+        int i = 0;
+        while (true) {
+            arrayList2 = this.d;
+            int size = arrayList2.size();
+            gp2VarArr = null;
+            rbb rbbVar = null;
+            r7 = this.e;
+            r8 = 1;
+            if (i >= size) {
+                break;
+            }
+            ubb ubbVar2 = (ubb) arrayList2.get(i);
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                rbb rbbVar2 = arrayList3.get(i2);
+                boolean z = rbbVar2.b;
+                if ((z && ubbVar2.i) || (!ubbVar2.i && !z && rbbVar2.c == ubbVar2.j)) {
+                    rbbVar = arrayList3.get(i2);
+                    break;
+                }
+            }
+            if (rbbVar == null) {
+                ubbVar2.k.J();
+                arrayList2.remove(i);
+                i--;
+                ubbVar2.a = -1;
+                r7.add(ubbVar2);
+            }
+            i++;
+        }
+        int i3 = 0;
+        while (i3 < arrayList3.size()) {
+            rbb rbbVar3 = arrayList3.get(i3);
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                ubb ubbVar3 = (ubb) arrayList2.get(i4);
+                if (ubbVar3.i) {
+                    if (rbbVar3.b) {
+                        ubbVar = (ubb) arrayList2.get(i4);
+                        break;
+                    }
+                } else {
+                    if (!rbbVar3.b && ubbVar3.j == rbbVar3.c) {
+                        ubbVar = (ubb) arrayList2.get(i4);
+                        break;
+                    }
+                }
+            }
+            ubbVar = gp2VarArr;
+            if (ubbVar == null) {
+                for (int i5 = 0; i5 < r7.size(); i5++) {
+                    ubb ubbVar4 = (ubb) r7.get(i5);
+                    if (ubbVar4.i) {
+                        if (rbbVar3.b) {
+                            ubbVar = (ubb) r7.get(i5);
+                            break;
+                        }
+                    } else {
+                        if (!rbbVar3.b && ubbVar4.j == rbbVar3.c) {
+                            ubbVar = (ubb) r7.get(i5);
+                            break;
+                        }
+                    }
+                }
+                if (ubbVar != null) {
+                    r7.remove(ubbVar);
+                    ubbVar.k.H();
+                    arrayList2.add(ubbVar);
+                }
+            }
+            if (ubbVar == null) {
+                ubbVar = new ubb(this, rbbVar3.b, rbbVar3.c);
+                ubbVar.d.f(r8, 0.0f);
+                arrayList2.add(ubbVar);
+                ubbVar.c.f(r8, (arrayList3.size() - r8) - i3);
+            }
+            vbb vbbVar = ubbVar.w;
+            wbb wbbVar = vbbVar.w;
+            ubbVar.a = (arrayList3.size() - r8) - i3;
+            long j = rbbVar3.d;
+            Paint paint = ubbVar.h;
+            ubbVar.o = new dxb(fbb.V0("⭐️".concat(wi6.E(j, ',')), 0.85f, gp2VarArr), 12.0f, bm.r1("fonts/num.otf"));
+            boolean z2 = vbbVar.c;
+            int i6 = wbbVar.i1;
+            if (z2) {
+                int i7 = (int) j;
+                ubbVar.f = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(16.0f), new int[]{bn5.b(i6, i7, 4), bn5.b(i6, i7, 3)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                ubbVar.r = fp2.f(0.5f, bn5.b(i6, i7, 4), bn5.b(i6, i7, 3));
+                paint.setShader(ubbVar.f);
+            } else {
+                paint.setShader(null);
+                ubbVar.r = -1002750;
+                paint.setColor(-1002750);
+            }
+            Drawable drawable = ubbVar.s;
+            if (drawable != null) {
+                drawable.setColorFilter(new PorterDuffColorFilter(ubbVar.r, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.c) {
+                int i8 = i3 + 1;
+                ubbVar.v = i8;
+                ubbVar.u = new dxb(String.valueOf(i8), 10.0f, bm.r1("fonts/num.otf"));
+                if (i8 > 0 && ubbVar.s == null) {
+                    Drawable mutate = vbbVar.getContext().getResources().getDrawable(2131231179).mutate();
+                    ubbVar.s = mutate;
+                    int i9 = ubbVar.r;
+                    PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                    mutate.setColorFilter(new PorterDuffColorFilter(i9, mode));
+                    Drawable mutate2 = vbbVar.getContext().getResources().getDrawable(2131231180).mutate();
+                    ubbVar.t = mutate2;
+                    mutate2.setColorFilter(new PorterDuffColorFilter(p0c.u0(p0c.b5, wbbVar.h1), mode));
+                }
+            }
+            if (rbbVar3.b) {
+                ubbVar.b(this.w.u1);
+            } else {
+                boolean z3 = rbbVar3.a;
+                if (!ubbVar.i && ubbVar.p != z3) {
+                    ubbVar.p = z3;
+                    if (z3) {
+                        r2 = null;
+                        s = wi6.M0(2131744529, null);
+                    } else {
+                        r2 = null;
+                        s = qi3.s(ubbVar.j);
+                    }
+                    ubbVar.n = new dxb(s, 12.0f, r2);
+                    vbbVar.invalidate();
+                    i3++;
+                    arrayList3 = arrayList;
+                    gp2VarArr = r2;
+                    r8 = 1;
+                }
+            }
+            r2 = null;
+            i3++;
+            arrayList3 = arrayList;
+            gp2VarArr = r2;
+            r8 = 1;
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        Drawable drawable;
+        ArrayList arrayList = this.d;
+        try {
+            int u0 = p0c.u0(p0c.b5, this.w.h1);
+            this.f.setColor(u0);
+            if (this.a == null || u0 != this.b) {
+                this.b = u0;
+                this.a = new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN);
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                ubb ubbVar = (ubb) arrayList.get(i);
+                if (ubbVar != null && (drawable = ubbVar.t) != null) {
+                    ColorFilter colorFilter = drawable.getColorFilter();
+                    PorterDuffColorFilter porterDuffColorFilter = this.a;
+                    if (colorFilter != porterDuffColorFilter) {
+                        ubbVar.t.setColorFilter(porterDuffColorFilter);
+                    }
+                }
+            }
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

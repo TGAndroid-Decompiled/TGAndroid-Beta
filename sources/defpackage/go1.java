@@ -1,42 +1,41 @@
 package defpackage;
-public final class go1 implements Runnable {
+public final class go1 implements xm7 {
     public final byte a;
-    public final cba b;
+    public final zv1 b;
 
-    public go1(cba cbaVar, byte b) {
+    public go1(zv1 zv1Var, byte b) {
         this.a = b;
-        this.b = cbaVar;
+        this.b = zv1Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(int i) {
         byte b = this.a;
-        cba cbaVar = this.b;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                if (!cbaVar.Q) {
-                    cbaVar.Q = true;
-                    cbaVar.a(new go1(cbaVar, (byte) 2), false);
-                    cbaVar.s.invalidate();
+                if (zv1Var.getParentActivity() != null && zv1Var.fragmentView != null && i > 0) {
+                    j41.b0(zv1Var).m(i41.r, i, 0, 0, zv1Var.Ia).j();
                     return;
                 }
                 return;
             case 1:
-                cbaVar.dismiss();
-                return;
-            case 2:
-                cbaVar.getClass();
-                cm.f3(new go1(cbaVar, (byte) 4));
-                return;
-            case 3:
-                cm.f3(new go1(cbaVar, (byte) 5));
-                return;
-            case 4:
-                cbaVar.c();
+                zv1 zv1Var2 = this.b;
+                if (i == 0) {
+                    zv1Var2.F6 = false;
+                    zv1Var2.V9();
+                    return;
+                }
+                zv1Var2.k(i, 0, false, 0, true, 0);
                 return;
             default:
-                cbaVar.b();
-                return;
+                if (i == 0) {
+                    zv1Var.Ed(true);
+                    return;
+                } else {
+                    zv1Var.finishFragment();
+                    return;
+                }
         }
     }
 }

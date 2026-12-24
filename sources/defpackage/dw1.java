@@ -1,79 +1,58 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class dw1 extends tva {
-    public final ug7 T2;
-    public final jw1 U2;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class dw1 extends FrameLayout {
+    public final k0c a;
+    public cw1 b;
+    public s03 c;
+    public boolean d;
 
-    public dw1(jw1 jw1Var, Activity activity, zw1 zw1Var, ArrayList arrayList, boolean z, boolean z2, f6c f6cVar, boolean z3, ug7 ug7Var) {
-        super(activity, zw1Var, arrayList, null, null, z, null, null, false, false, z2, null, f6cVar);
-        this.U2 = jw1Var;
-        this.T2 = ug7Var;
-        this.U1 = z3;
+    public dw1(Context context, k0c k0cVar) {
+        super(context);
+        this.a = k0cVar;
     }
 
-    @Override
-    public final void C() {
-        int i;
-        zw1 zw1Var = this.U2.a;
-        Activity parentActivity = zw1Var.getParentActivity();
-        i = ((e) zw1Var).classGuid;
-        cm.Y2(parentActivity, i);
-        super.C();
-        if (zw1Var.d0.getVisibility() == 0) {
-            zw1Var.fragmentView.requestLayout();
+    public final void a(int i, boolean z) {
+        if (this.c == null) {
+            s03 s03Var = new s03(getContext(), this.a);
+            this.c = s03Var;
+            s03Var.setReverse(this.d);
+            addView(this.c, n6f.e(-1, 28, 48));
         }
+        this.c.a.c(i, z);
     }
 
-    @Override
-    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        int i2;
-        zw1 zw1Var = this.U2.a;
-        int i3 = zw1.Td;
-        zw1Var.o6();
-        if (zw1Var.Q3 != null && z) {
-            if (cu6Var.m() == 1) {
-                if (((TLRPC.Dialog) cu6Var.n(0)).id == zw1Var.getUserConfig().e()) {
-                    i2 = i;
-                    if (d51.b0(zw1Var).h0(i2, ((TLRPC.Dialog) cu6Var.n(0)).id)) {
-                        return;
-                    }
-                } else {
-                    i2 = i;
-                }
-                zw1Var.Q3.k(((TLRPC.Dialog) cu6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
+    public final void b(boolean z, boolean z2) {
+        super.setEnabled(z);
+        this.b.e(z, z2);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        cw1 cw1Var = this.b;
+        if (cw1Var.d == null) {
+            if (!z) {
                 return;
             }
-            zw1Var.Q3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(cu6Var.m()), null, null);
+            nk2 nk2Var = new nk2(bm.M(18.0f), bm.M(1.7f), -9079435);
+            cw1Var.e = nk2Var;
+            nk2Var.f = 90.0f;
+            ImageView imageView = new ImageView(cw1Var.getContext());
+            cw1Var.d = imageView;
+            imageView.setBackground(cw1Var.e);
+            cw1Var.d.setVisibility(8);
+            cw1Var.addView(cw1Var.d, n6f.e(46, 46, 17));
         }
+        mn0 mn0Var = cw1Var.a;
+        if (!mn0Var.f && mn0Var.e == 0.0f) {
+            cw1Var.e.c = -1L;
+        }
+        mn0Var.a(z, z2);
     }
 
     @Override
-    public final void H0(View view) {
-        ktb ktbVar;
-        zw1 zw1Var = this.U2.a;
-        pg7 pg7Var = null;
-        if (view instanceof xva) {
-            ktbVar = mtb.b((xva) view);
-        } else {
-            ktbVar = null;
-        }
-        ArrayList arrayList = new ArrayList();
-        ug7 ug7Var = this.T2;
-        if (ug7Var.d1() != 0) {
-            pg7Var = (pg7) zw1Var.S6.f(ug7Var.d1());
-        }
-        if (pg7Var != null) {
-            arrayList.addAll(pg7Var.d);
-        } else {
-            arrayList.add(ug7Var);
-        }
-        qtb D = qtb.D(zw1Var.getParentActivity(), this.a);
-        D.V = new yv1(this, D, view, (byte) 0);
-        D.U(ktbVar, aqb.x(arrayList));
+    public void setEnabled(boolean z) {
+        b(z, false);
     }
 }

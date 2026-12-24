@@ -1,12 +1,17 @@
 package defpackage;
+public final class an2 {
+    public static final an2 d = new an2(0, 0, false);
+    public final int a;
+    public final int b;
+    public final boolean c;
 
-import java.io.IOException;
-public final class an2 extends IOException {
-    public an2(long r4, int r6, long r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.an2.<init>(long, int, long):void");
+    public an2(int i, int i2, boolean z) {
+        this.c = z;
+        this.a = i;
+        this.b = i2;
     }
 
-    public an2(int i) {
-        this(-9223372036854775807L, i, -9223372036854775807L);
+    public static an2 a(int i) {
+        return new an2(i, -1, false);
     }
 }

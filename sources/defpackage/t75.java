@@ -1,110 +1,109 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
+import android.graphics.drawable.GradientDrawable;
+import android.view.animation.PathInterpolator;
 public final class t75 extends Drawable {
-    public final int a;
-    public final RectF b;
-    public final Path c;
-    public final Paint d;
-    public final qhb e;
-    public boolean f;
-    public cp4 g;
-    public gp3 h;
-    public boolean i;
+    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
+    public final PathInterpolator a;
+    public final GradientDrawable b;
+    public final byte e;
+    public final int[] f;
+    public int g;
+    public final Paint c = new Paint(1);
+    public final Rect d = new Rect();
+    public int h = 255;
 
-    public t75(int i, int i2, boolean z) {
-        this.b = new RectF();
-        this.c = new Path();
-        Paint paint = new Paint(1);
-        this.d = paint;
+    public t75(int i2) {
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
         this.a = i;
-        paint.setColor(i2);
-        if (z && Build.VERSION.SDK_INT >= 29) {
-            this.e = new qhb(1, 25);
+        this.f = new int[8];
+        this.e = i2;
+        if (i2 != 1) {
+            if (i2 != 2) {
+                if (i2 != 4) {
+                    if (i2 == 8) {
+                        gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+                    }
+                } else {
+                    gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
+                }
+            } else {
+                gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+            }
         } else {
-            this.e = null;
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+        }
+        b(0);
+    }
+
+    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
+        int length = iArr.length - 1;
+        int alpha = Color.alpha(i2);
+        for (int i3 = length; i3 >= 0; i3--) {
+            iArr[i3] = fp2.p(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
         }
     }
 
-    public final void a() {
-        boolean z;
-        if (this.e != null && this.i && fk6.e(131072)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.f == z) {
+    public final void b(int i2) {
+        if (this.g == i2) {
             return;
         }
-        this.f = z;
-        if (z) {
-            wk2 e = wk2.e();
-            cp4 cp4Var = new cp4(this, (byte) 24);
-            this.g = cp4Var;
-            e.a(15, cp4Var);
-        } else {
-            wk2.e().h(this.g);
+        this.g = i2;
+        PathInterpolator pathInterpolator = this.a;
+        int[] iArr = this.f;
+        a(pathInterpolator, i2, iArr);
+        this.b.setColors(iArr);
+        this.c.setColor(p0c.p1(this.h / 255.0f, this.g));
+    }
+
+    public final void c(int i2, int i3) {
+        Rect rect = this.d;
+        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
+            return;
         }
-        invalidateSelf();
+        rect.set(0, i2, 0, i3);
+        onBoundsChange(getBounds());
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.c, this.d);
-        qhb qhbVar = this.e;
-        if (qhbVar != null) {
-            if (this.f || !this.i) {
-                canvas.save();
-                canvas.clipPath(this.c);
-                if (this.g == null) {
-                    qhbVar.d();
-                }
-                qhbVar.a(canvas, this.a);
-                canvas.restore();
-                if (this.g == null) {
-                    invalidateSelf();
-                }
-            }
-        }
+    public final void draw(android.graphics.Canvas r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t75.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.h;
     }
 
     @Override
     public final int getOpacity() {
-        return -2;
+        return -3;
     }
 
     @Override
     public final void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
-        float min = Math.min(rect.width(), rect.height()) / 2.0f;
-        RectF rectF = this.b;
-        rectF.set(rect);
-        this.c.rewind();
-        this.c.addRoundRect(rectF, min, min, Path.Direction.CW);
-        qhb qhbVar = this.e;
-        if (qhbVar != null) {
-            qhbVar.g(rectF);
-        }
+        int i2 = rect.left;
+        Rect rect2 = this.d;
+        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.d.setAlpha(i);
+    public final void setAlpha(int i2) {
+        this.h = i2;
+        this.b.setAlpha(i2);
+        this.c.setColor(p0c.p1(this.h / 255.0f, this.g));
     }
 
     @Override
     public final void setColorFilter(ColorFilter colorFilter) {
-        this.d.setColorFilter(colorFilter);
-    }
-
-    public t75(int i) {
-        this(lq2.o(i, 128), i, true);
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
     }
 }

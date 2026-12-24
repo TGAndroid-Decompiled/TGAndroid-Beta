@@ -1,185 +1,141 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Base64;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.tl.TL_account;
-public final class s2b {
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public TL_account.inputSimBindDiagnosticEvent i;
+import org.telegram.tgnet.TLRPC;
+public final class s2b extends FrameLayout implements nb4, h0c {
+    public final k0c a;
+    public final FrameLayout b;
+    public final r35 c;
+    public final mf0 d;
+    public final TextView e;
+    public final TextView f;
+    public Integer h;
+    public TLRPC.Document n;
+    public final mn0 r;
+    public boolean s;
+    public q2b w;
 
-    public s2b(int i) {
-        this.a = i;
+    public s2b(Context context, k0c k0cVar) {
+        super(context);
+        this.r = new mn0(0, this, a73.h, 320L, false);
+        this.a = k0cVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        r35 r35Var = new r35(k0cVar, frameLayout, true);
+        this.c = r35Var;
+        frameLayout.setBackground(r35Var);
+        r35Var.x = true;
+        addView(frameLayout, n6f.e(-1, -1, 119));
+        mf0 mf0Var = new mf0(context);
+        this.d = mf0Var;
+        mf0Var.getImageReceiver().L(0);
+        addView(mf0Var, n6f.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 13.0f);
+        textView.setGravity(17);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTextColor(-1);
+        addView(textView, n6f.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setClickable(false);
+        textView2.setTypeface(bm.o());
+        textView2.setTextSize(1, 11.0f);
+        textView2.setPadding(bm.M(5.0f), bm.M(1.0f), bm.M(5.0f), bm.M(1.0f));
+        textView2.setBackground(p0c.Z(bm.M(10.0f), 285212671));
+        addView(textView2, n6f.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
     }
 
     public final void a() {
-        this.b.clear();
-        this.h = false;
-        this.c = true;
-        g().edit().remove("queue").remove("flush").apply();
-    }
-
-    public final void b() {
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            long j = currentTimeMillis - ((r2b) arrayList.get(size)).a;
-            if (j > 2592000000L || j < -2592000000L) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void c(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        String str;
-        d();
-        b();
-        r2b r2bVar = new r2b(System.currentTimeMillis(), inputsimbinddiagnosticevent);
-        ArrayList arrayList = this.b;
-        arrayList.add(r2bVar);
-        while (arrayList.size() > 20) {
-            arrayList.remove(0);
-        }
-        String str2 = inputsimbinddiagnosticevent.trigger;
-        if (!"foreground".equals(str2) && !"resume".equals(str2) && !"background".equals(str2)) {
-            this.h = true;
-        }
-        h();
-        StringBuilder sb = new StringBuilder("queued ");
-        sb.append(inputsimbinddiagnosticevent.trigger);
-        String str3 = "";
-        if (inputsimbinddiagnosticevent.ui_event == null) {
-            str = "";
+        int f;
+        r35 r35Var = this.c;
+        r35Var.B = null;
+        Integer num = this.h;
+        mn0 mn0Var = this.r;
+        TextView textView = this.f;
+        if (num != null) {
+            f = p0c.s(p0c.v0(null, p0c.X5, false), p0c.p1(bm.V1(0.15f, 1.0f, mn0Var.e), this.h.intValue()));
+            r35Var.B = this.h;
+            this.b.invalidate();
+            textView.setTextColor(fp2.f(mn0Var.e, this.h.intValue(), -1));
+        } else if (this.s) {
+            int i = p0c.X5;
+            int v0 = p0c.v0(null, i, false);
+            int i2 = p0c.A6;
+            int f2 = fp2.f(mn0Var.e, fp2.f(0.05f, v0, p0c.v0(null, i2, false)), p0c.v0(null, p0c.xi, false));
+            textView.setTextColor(fp2.f(mn0Var.e, fp2.f(0.5f, p0c.v0(null, i, false), p0c.v0(null, i2, false)), -1));
+            f = f2;
         } else {
-            str = "/" + inputsimbinddiagnosticevent.ui_event;
+            f = fp2.f(0.5f, fp2.p(this.w.a.center_color, 255), fp2.p(this.w.a.pattern_color, 255));
+            textView.setTextColor(-1);
         }
-        sb.append(str);
-        if (inputsimbinddiagnosticevent.reason != null) {
-            str3 = " reason=" + inputsimbinddiagnosticevent.reason;
+        if (textView.getBackground() instanceof ShapeDrawable) {
+            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
+            textView.invalidate();
+        } else if (p0c.F1(textView.getBackground(), f, false)) {
+            textView.invalidate();
         }
-        sb.append(str3);
-        sb.append(", pending ");
-        sb.append(arrayList.size());
-        f(sb.toString());
     }
 
-    public final void d() {
-        ArrayList arrayList = this.b;
-        if (!this.c) {
-            this.c = true;
-            this.h = g().getBoolean("flush", false);
-            SerializedData serializedData = null;
-            String string = g().getString("queue", null);
-            if (string == null) {
-                return;
+    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
+        String str;
+        mf0 mf0Var = this.d;
+        if (document == null) {
+            mf0Var.c();
+            this.n = null;
+        } else if (this.n == document) {
+        } else {
+            this.n = document;
+            TLRPC.PhotoSize y = uf4.y(document.thumbs, bm.M(100.0f), false, null, false);
+            tsb f = os3.f(document, p0c.U6, 0.3f, null);
+            StringBuilder sb = new StringBuilder();
+            sb.append(i);
+            sb.append("_");
+            sb.append(i);
+            if (z) {
+                str = "_nolimit_pcache";
+            } else {
+                str = "";
             }
-            try {
-                SerializedData serializedData2 = new SerializedData(Base64.decode(string, 0));
-                try {
-                    int readInt32 = serializedData2.readInt32(true);
-                    for (int i = 0; i < readInt32; i++) {
-                        long readInt64 = serializedData2.readInt64(true);
-                        TL_account.inputSimBindDiagnosticEvent TLdeserialize = TL_account.inputSimBindDiagnosticEvent.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
-                        if (TLdeserialize != null) {
-                            arrayList.add(new r2b(readInt64, TLdeserialize));
-                        }
-                    }
-                    serializedData2.cleanup();
-                } catch (Throwable th) {
-                    th = th;
-                    serializedData = serializedData2;
-                    try {
-                        pj4.g(th, true);
-                        arrayList.clear();
-                        b();
-                    } finally {
-                        if (serializedData != null) {
-                            serializedData.cleanup();
-                        }
-                    }
-                }
-            } catch (Throwable th2) {
-                th = th2;
-            }
-            b();
+            sb.append(str);
+            String sb2 = sb.toString();
+            int i2 = (80 - i) / 2;
+            mf0Var.setLayoutParams(n6f.d(i, i, 49, 0.0f, i2 + 17, 0.0f, i2));
+            mf0Var.k(gu5.b(document), sb2, gu5.c(y, document), sb2, f, obj);
         }
     }
 
-    public final boolean e() {
-        return ep7.s1(this.a).q4.B.f;
-    }
-
-    public final void f(String str) {
-        if (g31.a) {
-            pj4.b("simbind" + this.a + " diag: " + str);
-        }
-    }
-
-    public final SharedPreferences g() {
-        return fr1.l(new StringBuilder("simbind_diag"), this.a, a.b, 0);
-    }
-
-    public final void h() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            this.h = false;
-            g().edit().remove("queue").remove("flush").apply();
-            return;
-        }
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            r2b r2bVar = (r2b) obj;
-            serializedData.writeInt64(r2bVar.a);
-            r2bVar.b.serializeToStream(serializedData);
-        }
-        g().edit().putString("queue", Base64.encodeToString(serializedData.toByteArray(), 2)).putBoolean("flush", this.h).apply();
-        serializedData.cleanup();
-    }
-
-    public final boolean i(eza ezaVar) {
-        b();
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        TL_account.reportSimBindDiagnostics reportsimbinddiagnostics = new TL_account.reportSimBindDiagnostics();
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < arrayList.size() && i < 20; i++) {
-            reportsimbinddiagnostics.events.add(((r2b) arrayList.get(i)).b);
-            hashSet.add(((r2b) arrayList.get(i)).b.event_id);
-        }
-        this.d = true;
-        f("upload " + reportsimbinddiagnostics.events.size());
-        ConnectionsManager.getInstance(this.a).sendRequest(reportsimbinddiagnostics, new nh8(this, hashSet, ezaVar, (byte) 19), 2);
-        return true;
-    }
-
-    public final void j() {
-        int currentTime;
-        if (!this.d && !this.g && e()) {
-            d();
-            ArrayList arrayList = this.b;
-            if (!arrayList.isEmpty() && (currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime()) >= this.f && currentTime >= this.e) {
-                if (this.h || arrayList.size() >= 20 || System.currentTimeMillis() - ((r2b) arrayList.get(0)).a >= 86400000) {
-                    i(null);
+    @Override
+    public final void updateColors() {
+        q2b q2bVar;
+        try {
+            if (this.f != null && this.b != null && this.c != null) {
+                if (this.h != null || this.s || ((q2bVar = this.w) != null && q2bVar.a != null)) {
+                    a();
                 }
             }
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
+    }
+
+    @Override
+    public final void y(int i, float f, float f2, ob4 ob4Var) {
+        a();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override
+    public final void o0(float f, int i) {
     }
 }

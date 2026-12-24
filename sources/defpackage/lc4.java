@@ -1,25 +1,25 @@
 package defpackage;
-public final class lc4 implements yj6 {
-    public final byte a;
-    public final vc4 b;
 
-    public lc4(vc4 vc4Var, byte b) {
-        this.a = b;
-        this.b = vc4Var;
+import android.text.TextUtils;
+public final class lc4 {
+    public boolean a = true;
+    public byte b = 0;
+    public String c = "Ad";
+    public boolean d = true;
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof lc4) {
+            lc4 lc4Var = (lc4) obj;
+            if (this.a == lc4Var.a && this.b == lc4Var.b && this.d == lc4Var.d && TextUtils.equals(this.c, lc4Var.c)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    @Override
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        vc4 vc4Var = this.b;
-        pv8 pv8Var = (pv8) obj;
-        switch (b) {
-            case 2:
-                pv8Var.L(vc4Var.P);
-                return;
-            default:
-                pv8Var.D(vc4Var.R);
-                return;
-        }
+    public final int hashCode() {
+        int i = this.b * 7;
+        return this.c.hashCode() + i + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
     }
 }

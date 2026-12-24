@@ -1,94 +1,58 @@
 package defpackage;
+public final class vpd extends fqd {
+    public final transient fqd r;
 
-import java.util.Iterator;
-import java.util.Set;
-public final class vpd extends qpd implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final vpd x;
-    public transient upd n;
-    public final transient Object[] r;
-    public final transient Object[] s;
-
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new vpd(objArr, objArr);
-    }
-
-    public vpd(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
+    public vpd(fqd fqdVar) {
+        super((byte) 3);
+        this.r = fqdVar;
     }
 
     @Override
     public final boolean contains(Object obj) {
-        if (obj != null) {
-            int length = this.s.length;
-            return false;
+        return this.r.contains(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        fqd fqdVar = this.r;
+        onf.a(i, fqdVar.size());
+        return fqdVar.get((fqdVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        fqd fqdVar = this.r;
+        int lastIndexOf = fqdVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
-        return false;
+        return (fqdVar.size() - 1) - lastIndexOf;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final int lastIndexOf(Object obj) {
+        fqd fqdVar = this.r;
+        int indexOf = fqdVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int f(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override
-    public final int g() {
-        return 0;
-    }
-
-    @Override
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        upd updVar = this.n;
-        if (updVar == null) {
-            rpd rpdVar = tpd.n;
-            updVar = upd.s;
-            this.n = updVar;
-        }
-        return updVar.listIterator(0);
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r;
+        return (fqdVar.size() - 1) - indexOf;
     }
 
     @Override
     public final int size() {
-        return 0;
+        return this.r.size();
+    }
+
+    @Override
+    public final fqd y() {
+        return this.r;
+    }
+
+    @Override
+    public final fqd subList(int i, int i2) {
+        fqd fqdVar = this.r;
+        onf.b(i, i2, fqdVar.size());
+        return fqdVar.subList(fqdVar.size() - i2, fqdVar.size() - i).y();
     }
 }

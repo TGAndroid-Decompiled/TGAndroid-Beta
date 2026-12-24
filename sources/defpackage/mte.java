@@ -1,17 +1,23 @@
 package defpackage;
-public final class mte implements j58 {
-    public static final mte a = new Object();
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mte extends c4 {
+    public static final Parcelable.Creator<mte> CREATOR = new uhe((byte) 16);
+    public final int a;
+    public final String b;
+
+    public mte(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.s(parcel, r);
     }
 }

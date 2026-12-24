@@ -1,47 +1,115 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class db1 extends FragmentContextView {
-    public final byte a1 = 1;
-    public final e b1;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
+public abstract class db1 implements d46, Serializable {
+    public static final Object NO_RECEIVER = cb1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient d46 reflected;
+    private final String signature;
 
-    public db1(lic licVar, Context context, lic licVar2) {
-        super(context, licVar2, null, false, null);
-        this.b1 = licVar;
+    public db1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.a1;
-        boolean z = false;
-        e eVar = this.b1;
-        switch (b) {
-            case 0:
-                nb1 nb1Var = (nb1) eVar;
-                ep3 ep3Var = nb1Var.L;
-                FrameLayout frameLayout = nb1Var.M;
-                if (i == 0) {
-                    z = true;
-                }
-                ep3Var.j(frameLayout, z, true);
-                return;
-            default:
-                lic licVar = (lic) eVar;
-                ep3 ep3Var2 = licVar.Y0;
-                FrameLayout frameLayout2 = licVar.J0;
-                if (i == 0) {
-                    z = true;
-                }
-                ep3Var2.j(frameLayout2, z, true);
-                return;
-        }
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
     }
 
-    public db1(nb1 nb1Var, Context context, nb1 nb1Var2, bb1 bb1Var, f6c f6cVar) {
-        super(context, nb1Var2, bb1Var, false, f6cVar);
-        this.b1 = nb1Var;
+    @Override
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public d46 compute() {
+        d46 d46Var = this.reflected;
+        if (d46Var == null) {
+            d46 computeReflected = computeReflected();
+            this.reflected = computeReflected;
+            return computeReflected;
+        }
+        return d46Var;
+    }
+
+    public d46 computeReflected() {
+        pj9.a.getClass();
+        return this;
+    }
+
+    @Override
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public e46 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
+        }
+        if (this.isTopLevel) {
+            pj9.a.getClass();
+            return new t48(cls);
+        }
+        return pj9.a(cls);
+    }
+
+    @Override
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract d46 getReflected();
+
+    @Override
+    public i46 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override
+    public j46 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

@@ -1,50 +1,33 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class rc7 extends cd7 {
-    public final byte E = 0;
-    public final Object F;
+import android.content.Context;
+public final class rc7 implements Runnable {
+    public final byte a;
+    public final bd7 b;
+    public final Context c;
 
-    public rc7(nw0 nw0Var, nw0 nw0Var2, FrameLayout frameLayout, long j) {
-        super(nw0Var2, frameLayout, j, true);
-        this.F = nw0Var;
+    public rc7(bd7 bd7Var, Context context, byte b) {
+        this.a = b;
+        this.b = bd7Var;
+        this.c = context;
     }
 
     @Override
-    public final void f(String str, boolean z, boolean z2) {
-        byte b = this.E;
-        Object obj = this.F;
+    public final void run() {
+        byte b = this.a;
+        Context context = this.c;
+        bd7 bd7Var = this.b;
         switch (b) {
             case 0:
-                if (z2) {
-                    nw0.g0((nw0) obj).setSearchFieldText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
+                bd7Var.d0.a(false);
+                bm.g3(new rc7(bd7Var, context, (byte) 1));
+                return;
             default:
-                w12 w12Var = (w12) obj;
-                rkb rkbVar = w12Var.P1;
-                if (this.e.isEmpty()) {
-                    if (rkbVar.getVisibility() != 4) {
-                        rkbVar.setVisibility(4);
-                        return;
-                    }
-                    return;
-                } else if (z2) {
-                    w12Var.u1.O.setText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
+                if (bm.G1(context)) {
+                    new lv8(43, bd7Var.d0.G, context).show();
                     return;
                 }
+                return;
         }
-    }
-
-    public rc7(w12 w12Var, e eVar, az0 az0Var, long j) {
-        super(eVar, az0Var, j, false);
-        this.F = w12Var;
     }
 }

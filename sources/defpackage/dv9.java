@@ -1,137 +1,67 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class dv9 {
-    public final yv9 a;
-    public final f6c b;
-    public final cv9 c;
-    public boolean d;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public final class dv9 extends wu9 {
+    public final Paint Z;
 
-    public dv9(Context context, f6c f6cVar, cv9 cv9Var) {
-        this.b = f6cVar;
-        this.c = cv9Var;
-        yv9 yv9Var = new yv9(context, f6cVar);
-        this.a = yv9Var;
-        yv9Var.setPadding(cm.M(2.0f), cm.M(4.0f), cm.M(2.0f), cm.M(2.0f));
-        yv9Var.setAllowNewlines(false);
-        yv9Var.setInputType(147457);
-        yv9Var.setGravity(8388659);
-        yv9Var.setTextSize(1, Math.max(8, hwa.S0 - 2));
-        yv9Var.setHint(on6.M0(2131754447, null));
-        yv9Var.setListener(new bb4(this, cv9Var, false, (byte) 27));
-        yv9Var.setDelegate(new kk8(this, cv9Var, (byte) 24));
-        a();
+    public dv9(aw9 aw9Var, Rect rect, int i) {
+        super(aw9Var, rect, i);
+        this.Z = new Paint(1);
     }
 
-    public static void d(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            TL_iv.PageCaption pageCaption = pageBlock.caption;
-            if (pageCaption == null) {
-                pageCaption = new TL_iv.PageCaption();
-                pageBlock.caption = pageCaption;
+    @Override
+    public final int J() {
+        Rect rect = this.b;
+        return nu9.w(6.0f, rect.top, 1) + rect.bottom;
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return bm.M(32.0f) + rect.left + rect.right;
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        int i2;
+        float f;
+        aw9 aw9Var = this.a;
+        if (aw9Var.D()) {
+            i = p0c.pl;
+        } else {
+            i = p0c.ol;
+        }
+        int u0 = p0c.u0(i, aw9Var.D);
+        Paint paint = this.Z;
+        paint.setColor(u0);
+        float f2 = -aw9Var.S;
+        int i3 = aw9Var.C + aw9Var.T;
+        Rect rect = this.b;
+        float f3 = (i3 - rect.left) - rect.right;
+        float f4 = 0.0f;
+        if (aw9Var.s) {
+            if (this.U) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
             }
-            if (pageCaption.text == null) {
-                pageCaption.text = new TL_iv.textEmpty();
+            if (this.T) {
+                f4 = 1.0f;
             }
-            TL_iv.PageCaption pageCaption2 = pageBlock.caption;
-            if (pageCaption2.credit == null) {
-                pageCaption2.credit = new TL_iv.textEmpty();
-            }
+            f4 = bm.V1(f, f4, aw9Var.t);
+        } else if (this.T) {
+            f4 = 1.0f;
         }
-    }
-
-    public final void a() {
-        yv9 yv9Var = this.a;
-        yv9Var.updateColors();
-        int i = j6c.A6;
-        f6c f6cVar = this.b;
-        j6c.u0(i, f6cVar);
-        m7c.Y(yv9Var, m7c.K(0.5f, i), f6cVar);
-        i7c K = m7c.K(0.35f, i);
-        m7c.n(yv9Var, 1, K.a, -1, 2, K.d, f6cVar);
-    }
-
-    public final void b() {
-        TL_iv.PageBlock pageBlock;
-        mm0 b1 = this.c.b1();
-        if (b1 != null && (pageBlock = b1.b) != null) {
-            d(pageBlock);
-            TL_iv.RichText richText = b1.b.caption.text;
-            String l = i2a.l(richText);
-            yv9 yv9Var = this.a;
-            if (!String.valueOf(yv9Var.getText()).equals(l)) {
-                yv9Var.setTextSilently(i2a.r(richText, null, true));
-                yv9Var.f();
-            }
+        cv9 cv9Var = this.O;
+        if (cv9Var != null) {
+            i2 = cv9Var.b.bottom;
+        } else {
+            i2 = 0;
         }
-    }
-
-    public final void c(Canvas canvas) {
-        cv9 cv9Var = this.c;
-        k4c F0 = cv9Var.F0();
-        if (F0 != null) {
-            yv9 yv9Var = this.a;
-            if (yv9Var.getLayout() != null) {
-                canvas.save();
-                canvas.translate(yv9Var.getPaddingLeft() + yv9Var.getLeft(), yv9Var.getPaddingTop() + yv9Var.getTop());
-                F0.Y(canvas, cv9Var.X0(), 0);
-                canvas.restore();
-            }
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        yv9 yv9Var = this.a;
-        Layout layout = yv9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new bv9(this, layout, yv9Var.getPaddingLeft() + yv9Var.getLeft(), yv9Var.getPaddingTop() + yv9Var.getTop()));
-    }
-
-    public final boolean f(int i, int i2) {
-        int lineForVertical;
-        yv9 yv9Var = this.a;
-        Layout layout = yv9Var.getLayout();
-        if (layout == null) {
-            return false;
-        }
-        int paddingLeft = i - (yv9Var.getPaddingLeft() + yv9Var.getLeft());
-        int paddingTop = i2 - (yv9Var.getPaddingTop() + yv9Var.getTop());
-        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
-            float f = paddingLeft;
-            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void g(int i, int i2, int i3, int i4) {
-        int M = cm.M(16.0f) + i;
-        int max = Math.max(M, (i3 - i2) - cm.M(16.0f));
-        yv9 yv9Var = this.a;
-        yv9Var.layout(M, i4, max, yv9Var.getMeasuredHeight() + i4);
-    }
-
-    public final int h(int i, int i2, int i3) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (cm.M(16.0f) << 1)), 1073741824);
-        yv9 yv9Var = this.a;
-        yv9Var.measure(makeMeasureSpec, 0);
-        return yv9Var.getMeasuredHeight();
-    }
-
-    public final void i() {
-        TL_iv.PageBlock pageBlock;
-        mm0 b1 = this.c.b1();
-        if (b1 != null && (pageBlock = b1.b) != null) {
-            d(pageBlock);
-            b1.b.caption.text = i2a.f(this.a.getText());
-        }
+        float V1 = bm.V1((-1.0f) - i2, bm.M(6.0f), f4);
+        canvas.drawRect(f2, V1, f3, V1 + 1.0f, paint);
     }
 }

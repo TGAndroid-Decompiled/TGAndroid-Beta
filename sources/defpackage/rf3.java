@@ -1,33 +1,20 @@
 package defpackage;
-public abstract class rf3 {
-    public static final fj3 a;
+public final class rf3 extends yp {
+    public final byte c;
 
-    static {
-        String str;
-        boolean z;
-        fj3 fj3Var;
-        int i = lzb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.main.delay");
-        } catch (SecurityException unused) {
-            str = null;
+    @Override
+    public final int h(int i, int i2) {
+        switch (this.c) {
+            case 1:
+                return i % i2;
+            default:
+                return super.h(i, i2);
         }
-        if (str != null) {
-            z = Boolean.parseBoolean(str);
-        } else {
-            z = false;
-        }
-        if (!z) {
-            fj3Var = qf3.w;
-        } else {
-            ih3 ih3Var = qu3.a;
-            pp5 pp5Var = cv6.a;
-            pp5 pp5Var2 = pp5Var.e;
-            fj3Var = pp5Var;
-            if (pp5Var == null) {
-                fj3Var = qf3.w;
-            }
-        }
-        a = fj3Var;
+    }
+
+    @Override
+    public final int i(int i) {
+        byte b = this.c;
+        return 1;
     }
 }

@@ -1,12 +1,17 @@
 package defpackage;
+public final class j0f implements m08 {
+    public static final j0f a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class j0f {
-    public static final j0f c = new j0f();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final ha5 a = new ha5((byte) 2);
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+    }
 
-    public final defpackage.b1f a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j0f.a(java.lang.Class):b1f");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

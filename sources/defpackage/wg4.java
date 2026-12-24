@@ -1,91 +1,44 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class wg4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final xn2 a;
-    public final boolean b;
-    public final boolean c;
-    public final rg7 d;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class wg4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final fc7 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    public wg4(xn2 xn2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
-        rg7 rg7Var = new rg7();
-        this.d = rg7Var;
-        this.a = xn2Var;
-        this.b = z;
-        this.c = z2;
-        rg7Var.p(xn2Var.a, z3);
-        TextPaint textPaint2 = new TextPaint(textPaint);
-        a(textPaint2);
-        rg7Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, cm.M(100.0f)).setIncludePad(false).build();
+    public wg4(int i, fc7 fc7Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = fc7Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? uf4.t(null, document) : str;
+        a();
     }
 
-    public final void a(TextPaint textPaint) {
-        textPaint.setTextSize(cm.M(hwa.S0 - this.a.c));
-        textPaint.setTypeface(Typeface.MONOSPACE);
-    }
-
-    public final int b() {
-        int M;
-        int M2 = cm.M(12.0f);
-        if (this.c) {
-            M = 0;
+    public final void a() {
+        boolean z;
+        boolean z2 = false;
+        String str = this.c;
+        if (str != null) {
+            z = xr1.u(str);
         } else {
-            M = cm.M(8.0f);
+            z = false;
         }
-        return M2 + M;
-    }
-
-    public final int c() {
-        int M;
-        int i = this.d.i();
-        if (this.b) {
-            M = 0;
-        } else {
-            M = cm.M(8.0f);
+        int i = this.a;
+        if (!z) {
+            uf4.I(i);
+            z = uf4.L(this.b).exists();
         }
-        return i + M;
-    }
-
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= c();
-                fontMetricsInt.top -= c();
-            }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = b() + fontMetricsInt.descent;
-                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
-            }
+        this.f = z;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && uf4.I(i).V(str2)) {
+            z2 = true;
         }
-    }
-
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return cm.M(14.0f);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+        this.g = z2;
     }
 }

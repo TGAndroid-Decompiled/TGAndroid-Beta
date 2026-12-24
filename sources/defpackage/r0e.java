@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class r0e {
-    public static final c5g a = new c5g((byte) 18);
+public final class r0e implements m08 {
+    public static final r0e a = new Object();
 
-    public static final void a(j86 j86Var, opa opaVar) {
-        opaVar.getClass();
-        j36.a(opaVar.e(), svb.b);
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

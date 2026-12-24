@@ -1,10 +1,38 @@
 package defpackage;
-public final class pv2 extends rv2 {
-    public boolean d;
 
-    public final qv2 u(fw2 fw2Var) {
-        qv2 qv2Var = new qv2(this.a, s(), this.d);
-        q(fw2Var, qv2Var);
-        return qv2Var;
+import org.telegram.tgnet.ConnectionsManager;
+public final class pv2 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final int d;
+
+    public pv2(boolean z, int i, int i2) {
+        this.a = (byte) 1;
+        this.b = z;
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
+                return;
+            case 1:
+                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
+                return;
+            default:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
+                return;
+        }
+    }
+
+    public pv2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.c = i;
+        this.b = z;
+        this.d = i2;
     }
 }

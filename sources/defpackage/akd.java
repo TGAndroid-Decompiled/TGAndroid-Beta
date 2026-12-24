@@ -1,26 +1,29 @@
 package defpackage;
-public final class akd implements Runnable {
-    public final byte a;
-    public final dkd b;
 
-    public akd(dkd dkdVar, byte b) {
-        this.a = b;
-        this.b = dkdVar;
-    }
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class akd extends wjd {
+    public final TaskCompletionSource h;
+    public final wjd n;
+    public final lid r;
 
-    private final void a() {
-        dkd dkdVar = this.b;
-        dkdVar.g();
-        synchronized (dkdVar.a) {
-            if (dkdVar.u) {
-                return;
-            }
-            cm.g3(new akd(dkdVar, (byte) 2), 1000L);
-        }
+    public akd(lid lidVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, wjd wjdVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = wjdVar;
+        this.r = lidVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.akd.run():void");
+    public final void b() {
+        synchronized (this.r.f) {
+            lid lidVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            lidVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new awb(lidVar, taskCompletionSource, false, (byte) 6));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            lid.b(this.r, this.n);
+        }
     }
 }

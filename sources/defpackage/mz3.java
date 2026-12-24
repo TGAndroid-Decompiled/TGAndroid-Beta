@@ -1,86 +1,63 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class mz3 extends lz3 {
-    public final int i2;
-    public final f6c j2;
-    public final boolean k2;
-    public final nz3 l2;
+public final class mz3 extends x14 {
+    public final qz3 g0;
 
-    public mz3(nz3 nz3Var, Context context, f6c f6cVar, int i, f6c f6cVar2, boolean z) {
-        super(context, f6cVar);
-        this.l2 = nz3Var;
-        this.i2 = i;
-        this.j2 = f6cVar2;
-        this.k2 = z;
+    public mz3(qz3 qz3Var, Context context, k0c k0cVar) {
+        super(context, k0cVar, false, false, false, true, 0, null, p0c.u0(p0c.p6, k0cVar), false);
+        this.g0 = qz3Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        nz3 nz3Var = this.l2;
-        jo joVar = nz3Var.y;
-        gm gmVar = nz3Var.w;
-        if (nz3Var.x <= 0) {
-            i = j6c.j7;
-        } else {
-            i = j6c.J5;
-        }
-        joVar.u(gmVar.a(j6c.u0(i, this.j2), false));
-        int min = Math.min(cm.M(52.0f), getHeight());
-        joVar.setBounds(getScrollX(), getHeight() - min, cm.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
-        joVar.draw(canvas);
-    }
-
-    @Override
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (!this.k2 || menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(on6.M0(2131753658, null));
-        spannableStringBuilder.setSpan(new wqc(cm.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(on6.M0(2131748772, null));
-        spannableStringBuilder2.setSpan(new wqc(cm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(on6.M0(2131743957, null));
-        ?? obj = new Object();
-        obj.a |= 8;
-        spannableStringBuilder3.setSpan(new b5c(obj, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(2131296498, 2131296511, 8, spannableStringBuilder3);
-        menu.add(2131296498, 2131296505, 9, on6.M0(2131745943, null));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        nz3 nz3Var = this.l2;
-        jo joVar = nz3Var.y;
-        if (joVar != null && this.i2 > 0) {
-            joVar.a();
-            nz3Var.c();
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.l2.y && !super.verifyDrawable(drawable)) {
+    public final boolean h(int i) {
+        int i2;
+        int paddingTop;
+        tz3 tz3Var;
+        qz3 qz3Var = this.g0;
+        fz3 fz3Var = qz3Var.b;
+        pz3 pz3Var = qz3Var.c;
+        uz3 uz3Var = qz3Var.f;
+        int i3 = 0;
+        if (this.d) {
             return false;
+        }
+        if (uz3Var != null && (tz3Var = uz3Var.h) != null) {
+            if (tz3Var.getSelectedCategory() != null) {
+                int i4 = fz3.o3;
+                fz3Var.H1(0, 0);
+                uz3Var.h.Q1(null);
+            }
+            uz3Var.h.O1();
+            uz3Var.b();
+        }
+        if (pz3Var != null) {
+            pz3Var.D(null);
+        }
+        while (true) {
+            if (i3 < pz3Var.E.size()) {
+                i2 = pz3Var.E.keyAt(i3);
+                if (pz3Var.E.valueAt(i3) == i) {
+                    break;
+                }
+                i3++;
+            } else {
+                i2 = -1;
+                break;
+            }
+        }
+        if (i2 >= 0) {
+            float f = qz3Var.n;
+            if (f >= 0.0f) {
+                paddingTop = fz3Var.getPaddingTop();
+            } else {
+                f = qz3Var.b();
+                qz3Var.n = f;
+                paddingTop = fz3Var.getPaddingTop();
+            }
+            int M = ((int) (f + paddingTop)) - bm.M(102.0f);
+            int i5 = fz3.o3;
+            fz3Var.H1(i2, M);
         }
         return true;
     }

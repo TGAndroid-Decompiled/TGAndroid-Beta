@@ -1,36 +1,26 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class oma implements Runnable {
     public final byte a;
-    public final noa b;
-    public final TLRPC.Message c;
-    public final boolean d;
+    public final bna b;
 
-    public oma(noa noaVar, TLRPC.Message message, boolean z, byte b) {
+    public oma(bna bnaVar, byte b) {
         this.a = b;
-        this.b = noaVar;
-        this.c = message;
-        this.d = z;
+        this.b = bnaVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        noa noaVar = this.b;
+        bna bnaVar = this.b;
         switch (b) {
             case 0:
-                noaVar.c0(message.id);
-                noaVar.h0(message.id, z);
+                bnaVar.c0();
                 return;
             case 1:
-                noaVar.c0(message.id);
-                noaVar.h0(message.id, z);
+                s11.u(bnaVar.getParentActivity(), wi6.M0(2131752110, null));
                 return;
             default:
-                noaVar.f0(message, z);
+                bnaVar.c.g3.O(true);
                 return;
         }
     }

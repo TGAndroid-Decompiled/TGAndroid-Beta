@@ -1,6 +1,8 @@
 package defpackage;
-public final class c35 implements ld8 {
-    static {
-        ee4.a();
-    }
+public final class c35 {
+    public String a;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public cqc e;
 }

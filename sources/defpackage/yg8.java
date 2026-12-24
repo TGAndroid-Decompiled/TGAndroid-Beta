@@ -1,5 +1,6 @@
 package defpackage;
-public final class yg8 {
-    public float a;
-    public float b;
+
+import com.google.android.gms.common.api.Status;
+public interface yg8 {
+    void a(Status status);
 }

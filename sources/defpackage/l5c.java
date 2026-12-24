@@ -1,464 +1,266 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Point;
-import android.graphics.SurfaceTexture;
-import android.os.Looper;
-import android.view.TextureView;
-import android.view.View;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.EglBase;
-import org.webrtc.Logging;
-import org.webrtc.RendererCommon;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public class l5c extends TextureView implements TextureView.SurfaceTextureListener, VideoSink, RendererCommon.RendererEvents {
-    public boolean H;
-    public int I;
-    public j5c J;
-    public int K;
-    public VideoSink L;
-    public Runnable M;
-    public int N;
-    public boolean O;
-    public final String a;
-    public final m7d b;
-    public final k5c c;
-    public RendererCommon.RendererEvents d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public boolean r;
-    public int s;
-    public int w;
-    public boolean x;
-    public boolean y;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class l5c extends Path {
+    public final float[] b;
+    public ArrayList c;
+    public ArrayList d;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public final int a = bm.M(10.0f);
+    public float e = 1.0f;
 
-    public l5c(Context context) {
-        super(context);
-        ?? obj = new Object();
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_BALANCED;
-        obj.a = m7d.a(scalingType);
-        obj.b = m7d.a(scalingType);
-        this.b = obj;
-        String resourceName = getResourceName();
-        this.a = resourceName;
-        this.c = new k5c(resourceName);
-        setSurfaceTextureListener(this);
+    public l5c() {
+        this.b = r0;
+        float M = bm.M(2.0f);
+        float[] fArr = {M, M, M, M, 0.0f, 0.0f, 0.0f, 0.0f};
     }
 
-    private String getResourceName() {
-        try {
-            return getResources().getResourceEntryName(getId());
-        } catch (Resources.NotFoundException unused) {
-            return "";
+    public static int c(ArrayList arrayList) {
+        if (arrayList == null) {
+            return 0;
         }
-    }
-
-    public final void a() {
-        k5c k5cVar = this.c;
-        synchronized (k5cVar.c) {
-            c1 c1Var = k5cVar.d;
-            if (c1Var != null) {
-                c1Var.postAtFrontOfQueue(new j4d(k5cVar, (byte) 1));
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (arrayList.get(i2) != null) {
+                i += ((e5c) arrayList.get(i2)).e;
             }
         }
-        k5cVar.a = false;
-        this.c.S = false;
+        return i;
     }
 
-    public final void b(EglBase.Context context, RendererCommon.RendererEvents rendererEvents) {
-        c(context, rendererEvents, EglBase.CONFIG_PLAIN, new k5d());
-    }
-
-    public final void c(EglBase.Context context, RendererCommon.RendererEvents rendererEvents, int[] iArr, k5d k5dVar) {
-        ThreadUtils.checkIsOnMainThread();
-        this.d = rendererEvents;
-        this.e = 0;
-        this.f = 0;
-        k5c k5cVar = this.c;
-        k5cVar.getClass();
-        ThreadUtils.checkIsOnMainThread();
-        k5cVar.P = this;
-        synchronized (k5cVar.Q) {
-            k5cVar.S = false;
-            k5cVar.T = 0;
-            k5cVar.U = 0;
-            k5cVar.V = 0;
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, e5c e5cVar) {
+        float f9;
+        float f10;
+        ArrayList arrayList;
+        float f11;
+        float f12 = f;
+        float f13 = f2;
+        float f14 = f3;
+        if (e5cVar == null) {
+            rewind();
+            return;
         }
-        k5cVar.b(context, iArr, k5dVar);
-    }
-
-    public final void d() {
-        int i;
-        int i2;
-        if (this.O) {
-            i = OrientationHelper.cameraOrientation;
-        } else {
-            i = 0;
-        }
-        boolean z = this.y;
-        if (z) {
-            i = 360 - i;
-        }
-        int i3 = -i;
-        if (this.O) {
-            int i4 = this.I;
-            if (i4 == 1) {
-                if (z) {
-                    i2 = 90;
-                } else {
-                    i2 = -90;
-                }
-            } else if (i4 == 3) {
-                if (z) {
-                    i2 = 270;
-                } else {
-                    i2 = -270;
-                }
-            }
-            i3 += i2;
-        }
-        this.c.i(i3);
-        this.c.h(this.y);
-    }
-
-    public final void e() {
-        k5c k5cVar = this.c;
-        k5cVar.c("Releasing.");
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        synchronized (k5cVar.c) {
-            c1 c1Var = k5cVar.d;
-            if (c1Var == null) {
-                k5cVar.c("Already released");
+        int i = e5cVar.b;
+        gn gnVar = e5cVar.a;
+        float f15 = gnVar.f(false, e5cVar.c);
+        if (this.e == f5 && Math.abs(this.f - f6) <= 1.0f && Math.abs(this.g - f7) <= 0.01f && Math.abs(this.h - f4) <= 0.1f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f12) <= 1.0f && Math.abs(this.k - f13) <= 1.0f && Math.abs(this.l - f14) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
+            ArrayList arrayList2 = this.d;
+            if (arrayList2 != null && !arrayList2.isEmpty()) {
+                f11 = ((Float) this.d.get(0)).floatValue();
             } else {
-                c1Var.postAtFrontOfQueue(new gyc(k5cVar, countDownLatch, (byte) 14));
-                k5cVar.d.post(new gyc(k5cVar, k5cVar.d.getLooper(), (byte) 15));
-                k5cVar.d = null;
-                ThreadUtils.awaitUninterruptibly(countDownLatch);
-                synchronized (k5cVar.y) {
-                    VideoFrame videoFrame = k5cVar.H;
-                    if (videoFrame != null) {
-                        videoFrame.release();
-                        k5cVar.H = null;
-                    }
-                }
-                k5cVar.c("Releasing done.");
+                f11 = 0.0f;
             }
-        }
-        j5c j5cVar = this.J;
-        if (j5cVar != null) {
-            j5cVar.stop();
-        }
-    }
-
-    public final void f() {
-        View view;
-        float f;
-        float f2;
-        float min;
-        if (this.J != null && this.e != 0 && this.f != 0 && (view = (View) getParent()) != null) {
-            int orientation = this.J.getOrientation();
-            float measuredWidth = getMeasuredWidth();
-            float measuredHeight = getMeasuredHeight();
-            float measuredWidth2 = view.getMeasuredWidth();
-            float measuredHeight2 = view.getMeasuredHeight();
-            if (orientation != 90 && orientation != 270) {
-                f2 = measuredWidth;
-                f = measuredHeight;
-            } else {
-                f = measuredWidth;
-                f2 = measuredHeight;
-            }
-            float f3 = f2 / measuredWidth;
-            float f4 = f / measuredHeight;
-            if (f2 < f) {
-                min = Math.max(f3, f4);
-            } else {
-                min = Math.min(f3, f4);
-            }
-            float f5 = f2 * min;
-            float f6 = f * min;
-            if (Math.abs((f5 / f6) - (measuredWidth2 / measuredHeight2)) < 0.1f) {
-                min *= Math.max(measuredWidth2 / f5, measuredHeight2 / f6);
-            }
-            if (orientation == 270) {
-                orientation = -90;
-            }
-            animate().scaleX(min).scaleY(min).rotation(-orientation).setDuration(180L).start();
-        }
-    }
-
-    public final void g() {
-        ThreadUtils.checkIsOnMainThread();
-        if (this.r && this.e != 0 && this.f != 0 && getWidth() != 0 && getHeight() != 0) {
-            float width = getWidth() / getHeight();
-            int i = this.e;
-            int i2 = this.f;
-            if (i / i2 > width) {
-                i = (int) (i2 * width);
-            } else {
-                i2 = (int) (i2 / width);
-            }
-            int min = Math.min(getWidth(), i);
-            int min2 = Math.min(getHeight(), i2);
-            StringBuilder sb = new StringBuilder("updateSurfaceSize. Layout size: ");
-            sb.append(getWidth());
-            sb.append("x");
-            sb.append(getHeight());
-            sb.append(", frame size: ");
-            sb.append(this.e);
-            sb.append("x");
-            xv2.w(sb, this.f, ", requested surface size: ", min, "x");
-            sb.append(min2);
-            sb.append(", old surface size: ");
-            sb.append(this.s);
-            sb.append("x");
-            sb.append(this.w);
-            String sb2 = sb.toString();
-            Logging.d("TextureViewRenderer", this.a + ": " + sb2);
-            if (min == this.s && min2 == this.w) {
+            if (Math.abs(f11 - f15) <= 0.01f) {
                 return;
             }
-            this.s = min;
-            this.w = min2;
-            return;
         }
-        this.w = 0;
-        this.s = 0;
-    }
-
-    public final void h() {
-        int i;
-        int i2;
-        int i3 = this.n;
-        if (i3 != 0 && (i = this.h) != 0) {
-            if (this.H) {
-                if (this.O) {
-                    if (this.I == 0) {
-                        i = i3;
-                        i3 = i;
-                    }
-                } else {
-                    int i4 = this.N;
-                    if (i4 != 0 && i4 != 180 && i4 != -180) {
-                        i2 = i3;
-                    } else {
-                        i2 = i;
-                    }
-                    if (i4 != 0 && i4 != 180 && i4 != -180) {
-                        i3 = i;
-                    }
-                    i = i2;
-                }
-            } else {
-                int i5 = this.N - OrientationHelper.cameraOrientation;
-                if (i5 != 0 && i5 != 180 && i5 != -180) {
-                    i = this.n;
-                } else {
-                    i = this.h;
-                }
-                if (i5 != 0 && i5 != 180 && i5 != -180) {
-                    i3 = this.h;
-                } else {
-                    i3 = this.n;
-                }
-            }
-            if (this.e != i || this.f != i3) {
-                synchronized (this.c.Q) {
-                    Runnable runnable = this.M;
-                    if (runnable != null) {
-                        cm.r(runnable);
-                    }
-                    cu cuVar = new cu(this, i, i3, (byte) 19);
-                    this.M = cuVar;
-                    if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-                        cuVar.run();
-                    } else {
-                        cm.f3(cuVar);
-                    }
-                }
-            }
-        }
-    }
-
-    public void onFirstFrameRendered() {
-        RendererCommon.RendererEvents rendererEvents = this.d;
-        if (rendererEvents != null) {
-            rendererEvents.onFirstFrameRendered();
-        }
-    }
-
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        this.c.onFrame(videoFrame);
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int r9, int r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l5c.onFrameResolutionChanged(int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        Point b;
-        ThreadUtils.checkIsOnMainThread();
-        if (!this.x && this.H) {
-            h();
-        }
-        int i3 = this.K;
-        m7d m7dVar = this.b;
-        boolean z = this.x;
-        if (i3 > 0) {
-            b = m7dVar.b(z, View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), View.MeasureSpec.makeMeasureSpec(Math.min(this.K, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)), this.e, this.f);
+        ArrayList arrayList3 = this.c;
+        if (arrayList3 == null) {
+            this.c = new ArrayList();
         } else {
-            b = m7dVar.b(z, i, i2, this.e, this.f);
+            arrayList3.clear();
         }
-        setMeasuredDimension(b.x, b.y);
-        if (this.e != 0 && this.f != 0) {
-            k5c k5cVar = this.c;
-            float measuredWidth = getMeasuredWidth() / getMeasuredHeight();
-            if (k5cVar.J != measuredWidth) {
-                synchronized (k5cVar.I) {
-                    k5cVar.J = measuredWidth;
+        this.c.add(Integer.valueOf(i));
+        ArrayList arrayList4 = this.d;
+        if (arrayList4 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        this.d.add(Float.valueOf(f15));
+        this.j = f12;
+        this.k = f13;
+        this.l = f14;
+        this.h = f4;
+        this.g = f7;
+        this.f = f6;
+        this.i = f8;
+        float f16 = gnVar.f(false, e5cVar.c);
+        this.e = f5;
+        rewind();
+        float round = Math.round(bm.O(3.3333f)) * f5;
+        int max = Math.max(0, (int) (((f13 - this.a) - f12) / round));
+        int min = Math.min(i - 1, (int) Math.ceil(((f9 + f14) - f12) / round));
+        while (max <= min) {
+            float f17 = max;
+            float M = (f17 * round) + f12 + bm.M(2.0f);
+            short s = e5cVar.d[max];
+            if (f7 <= 0.0f) {
+                f10 = 0.0f;
+            } else {
+                f10 = (s / f7) * f6 * 0.6f;
+            }
+            if (f17 < f16 && max + 1 > f16) {
+                f10 *= f16 - f17;
+            } else if (f17 > f16) {
+                f10 = 0.0f;
+            }
+            if (M < f13 || M > f14) {
+                f10 *= f4;
+                if (f10 <= 0.0f) {
+                    max++;
+                    f12 = f;
+                    f13 = f2;
+                    f14 = f3;
                 }
             }
-        }
-        g();
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        this.w = 0;
-        this.s = 0;
-        g();
-        this.c.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        VideoSink videoSink = this.L;
-        if (videoSink instanceof VoIPService.ProxyVideoSink) {
-            VoIPService.ProxyVideoSink proxyVideoSink = (VoIPService.ProxyVideoSink) videoSink;
-            proxyVideoSink.removeTarget(this);
-            proxyVideoSink.removeBackground(this);
-        }
-        this.c.onSurfaceTextureDestroyed(surfaceTexture);
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.s = i;
-        this.w = i2;
-        this.c.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        this.c.getClass();
-    }
-
-    public void setBackgroundRenderer(TextureView textureView) {
-        if (!fk6.e(512)) {
-            return;
-        }
-        if (textureView == null) {
-            ThreadUtils.checkIsOnMainThread();
-            this.c.f(null, true);
-            return;
-        }
-        textureView.setSurfaceTextureListener(new m36(this, (byte) 4));
-    }
-
-    public void setEnableHardwareScaler(boolean z) {
-        ThreadUtils.checkIsOnMainThread();
-        this.r = z;
-        g();
-    }
-
-    public void setFpsReduction(float f) {
-        this.c.g(f);
-    }
-
-    public void setIsCamera(boolean z) {
-        this.x = z;
-        if (!z) {
-            j5c j5cVar = new j5c(this);
-            this.J = j5cVar;
-            j5cVar.start();
+            float max2 = Math.max(f10, bm.V1(bm.O(0.66f), bm.O(1.5f), f4));
+            RectF rectF = bm.P;
+            rectF.set(M, bm.V1(f8 - max2, xu2.A(f6, max2, 2.0f, f8), f4), bm.O(1.66f) + M, bm.V1(f8, ho4.y(f6, max2, 2.0f, f8), f4));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f12 = f;
+            f13 = f2;
+            f14 = f3;
         }
     }
 
-    public void setMaxTextureSize(int i) {
-        this.K = i;
-    }
-
-    public void setMirror(boolean z) {
-        if (this.y != z) {
-            this.y = z;
-            if (this.H) {
-                d();
-            } else {
-                this.c.h(z);
+    public final void b(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
+        float f7;
+        float f8;
+        float f9;
+        short s;
+        float f10;
+        int i;
+        float f11;
+        int i2;
+        float f12 = f;
+        float f13 = f3;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            float f14 = 0.0f;
+            if (Math.abs(this.f - f4) <= 1.0f && Math.abs(this.g - f5) <= 0.01f && Math.abs(this.h - 0.0f) <= 0.1f && Math.abs(this.i - f6) <= 1.0f && Math.abs(this.j - f12) <= 1.0f && Math.abs(this.k - f2) <= 1.0f && Math.abs(this.l - f13) <= 1.0f) {
+                ArrayList arrayList2 = this.c;
+                if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
+                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        int intValue = ((Integer) arrayList2.get(i3)).intValue();
+                        if (arrayList.get(i3) == null) {
+                            i2 = 0;
+                        } else {
+                            i2 = ((e5c) arrayList.get(i3)).b;
+                        }
+                        if (intValue == i2) {
+                        }
+                    }
+                }
+                ArrayList arrayList3 = this.d;
+                if (arrayList3 != null && arrayList3.size() == arrayList.size()) {
+                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
+                        float floatValue = ((Float) arrayList3.get(i4)).floatValue();
+                        if (arrayList.get(i4) == null) {
+                            f11 = 0.0f;
+                        } else {
+                            f11 = ((e5c) arrayList.get(i4)).a.f(false, ((e5c) arrayList.get(i4)).c);
+                        }
+                        if (floatValue != f11) {
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
             }
-            g();
-            requestLayout();
+            ArrayList arrayList4 = this.c;
+            if (arrayList4 == null) {
+                this.c = new ArrayList();
+            } else {
+                arrayList4.clear();
+            }
+            int i5 = 0;
+            while (i5 < arrayList.size()) {
+                ArrayList arrayList5 = this.c;
+                if (arrayList.get(i5) == null) {
+                    i = 0;
+                } else {
+                    i = ((e5c) arrayList.get(i5)).b;
+                }
+                i5 = ho4.g(i, i5, 1, arrayList5);
+            }
+            ArrayList arrayList6 = this.d;
+            if (arrayList6 == null) {
+                this.d = new ArrayList();
+            } else {
+                arrayList6.clear();
+            }
+            for (int i6 = 0; i6 < arrayList.size(); i6++) {
+                ArrayList arrayList7 = this.d;
+                if (arrayList.get(i6) == null) {
+                    f10 = 0.0f;
+                } else {
+                    f10 = ((e5c) arrayList.get(i6)).a.f(false, ((e5c) arrayList.get(i6)).c);
+                }
+                arrayList7.add(Float.valueOf(f10));
+            }
+            this.j = f12;
+            this.k = f2;
+            this.l = f13;
+            this.h = 0.0f;
+            this.g = f5;
+            this.f = f4;
+            this.i = f6;
+            ArrayList arrayList8 = this.d;
+            rewind();
+            float round = Math.round(bm.O(3.3333f));
+            int i7 = 0;
+            for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                if (arrayList.get(i8) != null) {
+                    i7 = Math.max(i7, ((e5c) arrayList.get(i8)).b);
+                }
+            }
+            int max = Math.max(0, (int) (((f2 - this.a) - f12) / round));
+            int min = Math.min(i7 - 1, (int) Math.ceil(((f13 + f7) - f12) / round));
+            while (max <= min) {
+                float f15 = max;
+                float M = (f15 * round) + f12 + bm.M(2.0f);
+                float f16 = f14;
+                int i9 = 0;
+                for (int i10 = 0; i10 < arrayList.size(); i10++) {
+                    if (arrayList.get(i10) != null && max < ((e5c) arrayList.get(i10)).b) {
+                        s = ((e5c) arrayList.get(i10)).d[max];
+                    } else {
+                        s = 0;
+                    }
+                    if (f15 < ((Float) arrayList8.get(i10)).floatValue() && max + 1 > ((Float) arrayList8.get(i10)).floatValue()) {
+                        s = (short) ((((Float) arrayList8.get(i10)).floatValue() - f15) * s);
+                    } else if (f15 > ((Float) arrayList8.get(i10)).floatValue()) {
+                        s = 0;
+                    }
+                    i9 += s;
+                }
+                if (f5 <= f16) {
+                    f8 = f16;
+                } else {
+                    f8 = (i9 / f5) * f4 * 0.6f;
+                }
+                if (M < f2 || M > f13) {
+                    f8 *= f16;
+                    if (f8 <= f16) {
+                        f9 = f16;
+                        max++;
+                        f12 = f;
+                        f13 = f3;
+                        f14 = f9;
+                    }
+                }
+                f9 = f16;
+                float max2 = Math.max(f8, bm.V1(bm.O(0.66f), bm.O(1.5f), f9));
+                RectF rectF = bm.P;
+                rectF.set(M, bm.V1(f6 - max2, xu2.A(f4, max2, 2.0f, f6), f9), bm.O(1.66f) + M, bm.V1(f6, ho4.y(f4, max2, 2.0f, f6), f9));
+                addRoundRect(rectF, this.b, Path.Direction.CW);
+                max++;
+                f12 = f;
+                f13 = f3;
+                f14 = f9;
+            }
+            return;
         }
-    }
-
-    public void setParentSink(VideoSink videoSink) {
-        this.L = videoSink;
-    }
-
-    public void setRotateTextureWithScreen(boolean z) {
-        if (this.H != z) {
-            this.H = z;
-            requestLayout();
-        }
-    }
-
-    @Override
-    public void setRotation(float f) {
-        super.setRotation(f);
-    }
-
-    @Override
-    public void setRotationX(float f) {
-        super.setRotationX(f);
-    }
-
-    @Override
-    public void setRotationY(float f) {
-        super.setRotationY(f);
-    }
-
-    public void setScalingType(RendererCommon.ScalingType scalingType) {
-        ThreadUtils.checkIsOnMainThread();
-        m7d m7dVar = this.b;
-        m7dVar.getClass();
-        m7dVar.a = m7d.a(scalingType);
-        m7dVar.b = m7d.a(scalingType);
-        requestLayout();
-    }
-
-    public void setScreenRotation(int i) {
-        this.I = i;
-        d();
-        h();
-    }
-
-    public void setUseCameraRotation(boolean z) {
-        if (this.O != z) {
-            this.O = z;
-            d();
-            h();
-        }
+        rewind();
     }
 }

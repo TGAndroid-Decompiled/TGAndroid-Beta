@@ -12,8 +12,8 @@ public final class i extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.l1.setAllowDraw(true);
-        chatActivityEnterView.F2.setTransformToSeekbar(1.0f);
-        chatActivityEnterView.a1();
+        chatActivityEnterView.i1.setAllowDraw(true);
+        chatActivityEnterView.C2.setTransformToSeekbar(1.0f);
+        chatActivityEnterView.Y0();
     }
 }

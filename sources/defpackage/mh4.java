@@ -1,19 +1,22 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class mh4 implements cw4 {
-    @Override
-    public final void a() {
-        qh4.b = SystemClock.elapsedRealtime();
+import java.io.FileOutputStream;
+public final class mh4 extends oz2 {
+    public FileOutputStream a;
+    public FileOutputStream b;
+    public Object c;
+    public final nh4 d;
+    public int e;
+
+    public mh4(nh4 nh4Var, oz2 oz2Var) {
+        super(oz2Var);
+        this.d = nh4Var;
     }
 
     @Override
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = qh4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            qh4.c = elapsedRealtime;
-        }
-        qh4.b = 0L;
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.b(null, this);
     }
 }

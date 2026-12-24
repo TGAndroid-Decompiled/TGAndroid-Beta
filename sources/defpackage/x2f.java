@@ -1,20 +1,35 @@
 package defpackage;
-public final class x2f implements j58 {
-    public static final x2f a = new Object();
-    public static final fi4 b = new fi4("detectorOptions", y40.o(cyb.o(mae.class, new e9e(1))));
-    public static final fi4 c = new fi4("errorCodes", y40.o(cyb.o(mae.class, new e9e(2))));
-    public static final fi4 d = new fi4("totalInitializationMs", y40.o(cyb.o(mae.class, new e9e(3))));
-    public static final fi4 e = new fi4("loggingInitializationMs", y40.o(cyb.o(mae.class, new e9e(4))));
-    public static final fi4 f = new fi4("otherErrors", y40.o(cyb.o(mae.class, new e9e(5))));
+public final class x2f extends gle {
+    private static final x2f zzb;
+
+    static {
+        ?? gleVar = new gle();
+        zzb = gleVar;
+        gle.k(x2f.class, gleVar);
+    }
+
+    public static x2f n() {
+        return zzb;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        bnf bnfVar = (bnf) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, bnfVar.a);
-        k58Var.a(c, bnfVar.b);
-        k58Var.a(d, null);
-        k58Var.a(e, null);
-        k58Var.a(f, null);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new ije(zzb);
+                }
+                return new gle();
+            }
+            return new xte(zzb, "\u0004\u0000", null);
+        }
+        return (byte) 1;
     }
 }

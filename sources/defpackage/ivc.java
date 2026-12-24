@@ -1,21 +1,20 @@
 package defpackage;
-public final class ivc implements Runnable {
-    public final byte a;
-    public final jvc b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
 
-    public ivc(jvc jvcVar, String str, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = jvcVar;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-    }
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+public final class ivc {
+    public final nm5 a = new nm5((byte) 27);
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ivc.run():void");
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                m0c.w(autoCloseable);
+            } catch (Exception e) {
+                cub.c(e);
+            }
+        }
     }
 }

@@ -1,10 +1,22 @@
 package defpackage;
+
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 public final class qo9 {
-    public static String a(v05 v05Var) {
-        String obj = v05Var.getClass().getGenericInterfaces()[0].toString();
-        if (obj.startsWith("kotlin.jvm.functions.")) {
-            return obj.substring(21);
+    public final ColorStateList a;
+    public final Configuration b;
+    public final int c;
+
+    public qo9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
+        int hashCode;
+        this.a = colorStateList;
+        this.b = configuration;
+        if (theme == null) {
+            hashCode = 0;
+        } else {
+            hashCode = theme.hashCode();
         }
-        return obj;
+        this.c = hashCode;
     }
 }

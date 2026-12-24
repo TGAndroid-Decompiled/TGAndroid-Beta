@@ -1,152 +1,125 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-public final class n99 extends h3d {
-    public final int a;
-    public final f6c b;
-    public final mxa c;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.PointF;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.TextureView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.Utilities;
+public final class n99 implements Runnable {
+    public final byte a;
+    public final rd1 b;
 
-    public n99(mxa mxaVar, int i, f6c f6cVar) {
-        this.c = mxaVar;
-        this.a = i;
-        this.b = f6cVar;
+    public n99(rd1 rd1Var, byte b) {
+        this.a = b;
+        this.b = rd1Var;
     }
 
     @Override
-    public final void a(ArrayList arrayList) {
-        mxa mxaVar = this.c;
-        qeb qebVar = mxaVar.e;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2) {
-                arrayList2.add(num);
-            }
-        }
-        qebVar.l(arrayList2);
-        aa9 currentPage = mxaVar.getCurrentPage();
-        if (currentPage != null) {
-            if (currentPage.d) {
-                i = qebVar.f(currentPage.e.d) + 1;
-            }
-            mxaVar.n.g(0.0f, i, i);
-        }
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
-        reb rebVar;
+    public final void run() {
         boolean z;
-        aa9 aa9Var = (aa9) view;
-        mxa mxaVar = this.c;
-        qeb qebVar = mxaVar.e;
-        int i3 = 0;
-        if (i2 == 0) {
-            rebVar = mxaVar.d;
-            z = false;
-        } else {
-            int i4 = i - 1;
-            if (i4 >= 0) {
-                if (i4 < qebVar.d().size()) {
-                    rebVar = qebVar.e(((TL_stars.TL_starGiftCollection) qebVar.d().get(i4)).collection_id);
-                    z = true;
+        jg0 jg0Var;
+        byte b = this.a;
+        o99 o99Var = null;
+        rd1 rd1Var = this.b;
+        switch (b) {
+            case 0:
+                if (((AtomicReference) rd1Var.b).get() != null && ((cnb) rd1Var.f) != null && !((AtomicBoolean) rd1Var.c).get()) {
+                    TextureView textureView = ((cnb) rd1Var.f).getTextureView();
+                    if (textureView != null) {
+                        int width = textureView.getWidth();
+                        int height = textureView.getHeight();
+                        if (width > 720 || height > 720) {
+                            float f = width;
+                            float f2 = height;
+                            float min = Math.min(720.0f / f, 720.0f / f2);
+                            width = (int) (f * min);
+                            height = (int) (f2 * min);
+                        }
+                        boolean z2 = true;
+                        int max = Math.max(1, width);
+                        int max2 = Math.max(1, height);
+                        Bitmap bitmap = (Bitmap) rd1Var.g;
+                        if (bitmap == null || max != bitmap.getWidth() || max2 != ((Bitmap) rd1Var.g).getHeight()) {
+                            rd1Var.g = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                        }
+                        textureView.getBitmap((Bitmap) rd1Var.g);
+                        Bitmap bitmap2 = (Bitmap) rd1Var.g;
+                        String str = (String) rd1Var.a;
+                        if (bitmap2 != null && (jg0Var = (jg0) ((AtomicReference) rd1Var.b).get()) != null && jg0Var.b.k()) {
+                            int width2 = bitmap2.getWidth();
+                            int height2 = bitmap2.getHeight();
+                            ue3 ue3Var = new ue3((byte) 5);
+                            int width3 = bitmap2.getWidth();
+                            int height3 = bitmap2.getHeight();
+                            ue3Var.d = bitmap2;
+                            ae0 ae0Var = (ae0) ue3Var.b;
+                            ae0Var.a = width3;
+                            ae0Var.b = height3;
+                            SparseArray h = jg0Var.h(ue3Var);
+                            for (int i = 0; i < h.size(); i++) {
+                                ig0 ig0Var = (ig0) h.valueAt(i);
+                                String str2 = ig0Var.b;
+                                Point[] pointArr = ig0Var.e;
+                                if (str2 != null) {
+                                    String trim = str2.trim();
+                                    if (!trim.startsWith(str)) {
+                                        if (!trim.startsWith("https://" + str)) {
+                                            if (!trim.startsWith("http://" + str)) {
+                                            }
+                                        }
+                                    }
+                                    PointF[] pointFArr = new PointF[pointArr.length];
+                                    for (int i2 = 0; i2 < pointArr.length; i2++) {
+                                        Point point = pointArr[i2];
+                                        pointFArr[i2] = new PointF(point.x / width2, point.y / height2);
+                                    }
+                                    o99Var = new o99(trim, pointFArr);
+                                }
+                            }
+                        }
+                        o99 o99Var2 = (o99) rd1Var.e;
+                        if (o99Var2 != null) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (o99Var == null) {
+                            z2 = false;
+                        }
+                        if (z == z2) {
+                            if (o99Var != null && o99Var2 != null) {
+                                PointF[] pointFArr2 = o99Var.b;
+                                PointF[] pointFArr3 = o99Var2.b;
+                                if (TextUtils.equals(o99Var.a, o99Var2.a)) {
+                                    if (pointFArr2 != pointFArr3) {
+                                        if (pointFArr2.length == pointFArr3.length) {
+                                            for (int i3 = 0; i3 < pointFArr2.length; i3++) {
+                                                if (Math.abs(pointFArr2[i3].x - pointFArr3[i3].x) <= 0.001f && Math.abs(pointFArr2[i3].y - pointFArr3[i3].y) <= 0.001f) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        rd1Var.e = o99Var;
+                        bm.g3(new d09(rd1Var, o99Var, (byte) 15));
+                    }
+                    if (!((AtomicBoolean) rd1Var.c).get()) {
+                        Utilities.e.a((n99) rd1Var.h);
+                        Utilities.e.c((n99) rd1Var.h, rd1Var.d());
+                        return;
+                    }
+                    return;
                 }
-            } else {
-                qebVar.getClass();
-            }
-            rebVar = null;
-            z = true;
+                return;
+            default:
+                ((hmb) rd1Var.d).a(null);
+                return;
         }
-        aa9Var.d = z;
-        aa9Var.e = rebVar;
-        if (rebVar != null) {
-            rebVar.a();
-        }
-        aa9Var.g(false);
-        LinearLayout linearLayout = aa9Var.H;
-        if (linearLayout != null) {
-            if (!aa9Var.a.e.h()) {
-                i3 = 8;
-            }
-            linearLayout.setVisibility(i3);
-        }
-        aa9Var.setVisibleHeight(mxaVar.c0);
-        aa9Var.setHasTabs(!qebVar.d().isEmpty());
-    }
-
-    @Override
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
-        }
-        int i2 = this.a;
-        f6c f6cVar = this.b;
-        mxa mxaVar = this.c;
-        aa9 aa9Var = new aa9(mxaVar, i2, f6cVar);
-        b95 b95Var = mxaVar.S;
-        if (b95Var != null) {
-            b95Var.b(aa9Var.f);
-        }
-        return aa9Var;
-    }
-
-    @Override
-    public final int e() {
-        return this.c.e.d().size() + 1;
-    }
-
-    @Override
-    public final int f(int i) {
-        if (i == 0) {
-            return -2;
-        }
-        return ((TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1)).collection_id;
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return on6.M0(2131750173, null);
-        }
-        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1);
-        if (tL_starGiftCollection == null) {
-            return null;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_starGiftCollection.title);
-        if (tL_starGiftCollection.icon != null) {
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setTextSize(cm.M(16.0f));
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
-            spannableStringBuilder2.setSpan(new cn(tL_starGiftCollection.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
-            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
-        }
-        return spannableStringBuilder;
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return 1;
     }
 }

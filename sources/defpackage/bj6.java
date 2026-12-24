@@ -1,42 +1,43 @@
 package defpackage;
-public final class bj6 extends x1 {
-    public final zi6 a;
-    public boolean b;
-    public int c;
 
-    public bj6(zi6 zi6Var) {
-        this.a = zi6Var;
+import android.os.LocaleList;
+import java.util.Locale;
+public final class bj6 implements aj6 {
+    public final LocaleList a;
+
+    public bj6(Object obj) {
+        this.a = (LocaleList) obj;
     }
 
     @Override
-    public final boolean b(hm0 hm0Var) {
-        if (!(hm0Var instanceof gj6)) {
-            return false;
-        }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
+    public final String a() {
+        return this.a.toLanguageTags();
     }
 
     @Override
-    public final hm0 e() {
+    public final Object b() {
         return this.a;
     }
 
-    @Override
-    public final boolean f() {
-        return true;
+    public final boolean equals(Object obj) {
+        return this.a.equals(((aj6) obj).b());
     }
 
     @Override
-    public final fo2 h(bv3 bv3Var) {
-        if (bv3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return fo2.a(bv3Var.b);
+    public final Locale get(int i) {
+        return this.a.get(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

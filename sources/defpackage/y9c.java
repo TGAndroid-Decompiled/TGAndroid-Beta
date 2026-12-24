@@ -1,13 +1,31 @@
 package defpackage;
-public final class y9c implements eu4 {
-    public final Throwable a;
 
-    public y9c(Throwable th) {
-        this.a = th;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class y9c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final cac b;
+
+    public y9c(cac cacVar, byte b) {
+        this.a = b;
+        this.b = cacVar;
     }
 
     @Override
-    public final Object c(Object obj, v03 v03Var) {
-        throw this.a;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        cac cacVar = this.b;
+        switch (b) {
+            case 0:
+                cacVar.w = 0;
+                cacVar.n.setVisibility(8);
+                return;
+            case 1:
+                cacVar.w = 0;
+                return;
+            default:
+                cacVar.G.setVisibility(8);
+                return;
+        }
     }
 }

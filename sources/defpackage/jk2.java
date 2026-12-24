@@ -1,53 +1,47 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class jk2 extends d76 {
-    public final ad1 e;
-
-    public jk2(ad1 ad1Var) {
-        this.e = ad1Var;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.ArrayList;
+public final class jk2 extends c4 {
+    public static final Parcelable.Creator<jk2> CREATOR = new nzd((byte) 2);
+    public LatLng a;
+    public double b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public ArrayList r;
 
     @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        n76 j = j();
-        ad1 ad1Var = this.e;
-        Throwable p = ad1Var.p(j);
-        if (ad1Var.w()) {
-            nu3 nu3Var = (nu3) ad1Var.d;
-            long j2 = nu3.n;
-            loop0: while (true) {
-                Object objectVolatile = ey.a.getObjectVolatile(nu3Var, j2);
-                cv3 cv3Var = hd8.b;
-                if (j36.a(objectVolatile, cv3Var)) {
-                    do {
-                        unsafe = ey.a;
-                        if (unsafe.compareAndSwapObject(nu3Var, nu3.n, cv3Var, p)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(nu3Var, j2) == cv3Var);
-                } else if (objectVolatile instanceof Throwable) {
-                    return;
-                } else {
-                    do {
-                        unsafe2 = ey.a;
-                        if (unsafe2.compareAndSwapObject(nu3Var, nu3.n, objectVolatile, (Object) null)) {
-                            break loop0;
-                        }
-                    } while (unsafe2.getObjectVolatile(nu3Var, j2) == objectVolatile);
-                }
-            }
-        }
-        ad1Var.m(p);
-        if (!ad1Var.w()) {
-            ad1Var.n();
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 2, this.a, i);
+        double d = this.b;
+        ucf.q(parcel, 3, 8);
+        parcel.writeDouble(d);
+        float f = this.c;
+        ucf.q(parcel, 4, 4);
+        parcel.writeFloat(f);
+        int i2 = this.d;
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(i2);
+        int i3 = this.e;
+        ucf.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        float f2 = this.f;
+        ucf.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        ucf.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        ucf.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        ucf.p(parcel, 10, this.r);
+        ucf.s(parcel, r);
     }
 }

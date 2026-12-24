@@ -1,42 +1,65 @@
 package defpackage;
-public final class gb0 extends u33 {
-    public final int a;
+public final class gb0 {
+    public final String a;
     public final String b;
     public final String c;
-    public final boolean d;
 
-    public gb0(int i, String str, String str2, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = z;
+    public gb0(String str, String str2, String str3) {
+        if (str != null) {
+            this.a = str;
+            this.b = str2;
+            this.c = str3;
+            return;
+        }
+        hed.f("Null crashlyticsInstallId");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof u33) {
-            gb0 gb0Var = (gb0) ((u33) obj);
-            if (this.a == gb0Var.a && this.b.equals(gb0Var.b) && this.c.equals(gb0Var.c) && this.d == gb0Var.d) {
-                return true;
+        if (obj instanceof gb0) {
+            gb0 gb0Var = (gb0) obj;
+            if (this.a.equals(gb0Var.a)) {
+                String str = gb0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = gb0Var.c;
+                    String str4 = this.c;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        return true;
+                    }
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int i;
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        if (this.d) {
-            i = 1231;
+        int hashCode;
+        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        int i = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            i = 1237;
+            hashCode = str.hashCode();
         }
-        return hashCode ^ i;
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        String str2 = this.c;
+        if (str2 != null) {
+            i = str2.hashCode();
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
+        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        sb.append(this.a);
+        sb.append(", firebaseInstallationId=");
+        sb.append(this.b);
+        sb.append(", firebaseAuthenticationToken=");
+        return o40.l(sb, this.c, "}");
     }
 }

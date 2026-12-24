@@ -1,30 +1,31 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class ksb implements DialogInterface.OnDismissListener {
+import org.webrtc.SurfaceTextureHelper;
+public final class ksb implements Runnable {
     public final byte a;
-    public final qtb b;
+    public final SurfaceTextureHelper b;
 
-    public ksb(qtb qtbVar, byte b) {
+    public ksb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
         this.a = b;
-        this.b = qtbVar;
+        this.b = surfaceTextureHelper;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        qtb qtbVar = this.b;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
         switch (b) {
             case 0:
-                qtbVar.b1.x(3, false);
-                qtbVar.u0 = null;
+                surfaceTextureHelper.lambda$stopListening$1();
+                return;
+            case 1:
+                surfaceTextureHelper.lambda$dispose$6();
+                return;
+            case 2:
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
                 return;
             default:
-                gtb gtbVar = qtbVar.b1;
-                if (gtbVar != null) {
-                    gtbVar.x(4, false);
-                    return;
-                }
+                surfaceTextureHelper.lambda$forceFrame$3();
                 return;
         }
     }

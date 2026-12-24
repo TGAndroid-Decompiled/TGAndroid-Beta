@@ -1,4 +1,12 @@
 package defpackage;
-public interface f0b {
-    void W();
+
+import android.view.ViewGroup;
+public abstract class f0b {
+    public boolean a;
+
+    public abstract void a(ViewGroup viewGroup);
+
+    public abstract void b(qe0 qe0Var, ViewGroup viewGroup);
+
+    public abstract void c(ViewGroup viewGroup);
 }

@@ -1,27 +1,99 @@
 package defpackage;
-public final class h9b implements qvc {
-    public final byte a;
-    public final pcb b;
 
-    public h9b(pcb pcbVar, byte b) {
-        this.a = b;
-        this.b = pcbVar;
+import android.os.Bundle;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class h9b implements Runnable {
+    public final byte a;
+    public final ry0[] b;
+    public final TL_stars.StarsTransaction c;
+    public final long d;
+
+    public h9b(ry0[] ry0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 3;
+        this.b = ry0VarArr;
+        this.d = j;
+        this.c = starsTransaction;
     }
 
     @Override
-    public final Object run() {
+    public final void run() {
         byte b = this.a;
-        pcb pcbVar = this.b;
+        long j = this.d;
+        TL_stars.StarsTransaction starsTransaction = this.c;
+        ry0[] ry0VarArr = this.b;
         switch (b) {
             case 0:
-                if (!pcbVar.L) {
-                    az0 az0Var = pcbVar.c;
-                    w41.a(az0Var, new vab(pcbVar, az0Var));
-                    return new d51(az0Var, pcbVar.K0);
+                ry0VarArr[0].dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        T.presentFragment(zv1.ea(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        T.presentFragment(zv1.fa(j));
+                        return;
+                    }
                 }
-                return null;
+                return;
+            case 1:
+                ry0VarArr[0].dismiss();
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        T2.presentFragment(zv1.ea(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        T2.presentFragment(zv1.fa(j));
+                        return;
+                    }
+                }
+                return;
+            case 2:
+                ry0VarArr[0].dismiss();
+                e T3 = LaunchActivity.T();
+                if (T3 != null) {
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        T3.presentFragment(zv1.ea(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        T3.presentFragment(zv1.fa(j));
+                        return;
+                    }
+                }
+                return;
+            case 3:
+                ry0VarArr[0].dismiss();
+                e T4 = LaunchActivity.T();
+                if (T4 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", -j);
+                    bundle.putInt("message_id", starsTransaction.msg_id);
+                    T4.presentFragment(new zv1(bundle));
+                    return;
+                }
+                return;
             default:
-                return pcbVar.j();
+                ry0VarArr[0].dismiss();
+                e T5 = LaunchActivity.T();
+                if (T5 != null) {
+                    if ((starsTransaction.flags & 8192) != 0) {
+                        T5.presentFragment(zv1.ea(starsTransaction.giveaway_post_id, j));
+                        return;
+                    } else {
+                        T5.presentFragment(zv1.fa(j));
+                        return;
+                    }
+                }
+                return;
         }
+    }
+
+    public h9b(ry0[] ry0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
+        this.a = b;
+        this.b = ry0VarArr;
+        this.c = starsTransaction;
+        this.d = j;
     }
 }

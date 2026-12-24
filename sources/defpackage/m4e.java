@@ -1,6 +1,21 @@
 package defpackage;
-public abstract class m4e {
-    public static final Object a = new Object();
-    public static boolean b;
-    public static int c;
+
+import java.io.Serializable;
+public enum m4e {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(jwd.class, jwd.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    m4e(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

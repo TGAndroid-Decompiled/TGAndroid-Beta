@@ -1,12 +1,13 @@
 package defpackage;
-public final class wgf extends fqe {
-    public final void c(boolean z) {
-        b();
-        ehf.n((ehf) this.b, z);
-    }
-
-    public final void d() {
-        b();
-        ehf.o((ehf) this.b);
+public abstract class wgf {
+    public static byte a(long j) {
+        boolean z;
+        if ((j >> 8) == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        uaf.d(j, "out of range: %s", z);
+        return (byte) j;
     }
 }

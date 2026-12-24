@@ -1,83 +1,148 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-public final class gh1 implements lr7 {
+import android.app.Activity;
+import android.content.Context;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import androidx.profileinstaller.ProfileInstallerInitializer;
+import java.util.Random;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.utils.twidget.z;
+public final class gh1 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final Context b;
 
-    public gh1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public gh1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
+        this.a = (byte) 6;
+        this.b = context;
     }
 
     @Override
-    public final void a(int i) {
-        ls8 ls8Var;
+    public final void run() {
+        Handler handler;
         byte b = this.a;
-        kk kkVar = kk.b;
-        kk kkVar2 = kk.a;
-        Object obj = this.b;
+        Context context = this.b;
         switch (b) {
             case 0:
-                ((ci1) obj).f1(true);
+                s11.u(context, wi6.M0(2131752475, null));
                 return;
             case 1:
-                k72 k72Var = (k72) obj;
-                d42 d42Var = k72Var.d;
-                ek.X(d42Var.Q2, d42Var.j0(), d42Var.e0() + 1, new is0(k72Var, i, (byte) 1));
+                p0c.H(context, false);
                 return;
             case 2:
-                l65 l65Var = (l65) obj;
-                if (i == 0) {
-                    kkVar = kkVar2;
-                }
-                l65Var.y0(jk.j(0L, kkVar), true, false, true);
-                l65Var.q1.setText("");
+                new uk5(context).show();
                 return;
             case 3:
-                ((NotificationsCustomSettingsActivity) obj).x0(true);
+                qh5.k(context);
                 return;
             case 4:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                if (photoViewer.H != null && (ls8Var = photoViewer.i0) != null && i > 0) {
-                    d51.F(ls8Var, true).j();
-                    return;
-                }
+                s11.u(context, wi6.M0(2131744447, null));
                 return;
             case 5:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                RectF rectF = ProfileActivity.v7;
-                if (i == 1) {
-                    profileActivity.getNotificationCenter().n(profileActivity, 4);
-                    profileActivity.getNotificationCenter().k(4, new Object[0]);
-                    profileActivity.M1 = (byte) 0;
-                    profileActivity.finishFragment();
+                Activity X = bm.X(context);
+                if (X == null) {
+                    X = LaunchActivity.L1;
+                }
+                if (X != null && !X.isFinishing()) {
+                    X.moveTaskToBack(true);
                     return;
                 }
-                profileActivity.getNotificationCenter().k(82, Long.valueOf(profileActivity.h1));
                 return;
             case 6:
-                ubb ubbVar = (ubb) obj;
-                if (i == 0) {
-                    kkVar = kkVar2;
+                if (Build.VERSION.SDK_INT >= 28) {
+                    handler = n59.a(Looper.getMainLooper());
+                } else {
+                    handler = new Handler(Looper.getMainLooper());
                 }
-                ubbVar.t = kkVar;
-                ubbVar.a(true);
+                handler.postDelayed(new gh1(context, (byte) 7), new Random().nextInt(1000) + 5000);
+                return;
+            case 7:
+                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new gh1(context, (byte) 8));
+                return;
+            case 8:
+                hvd.b(context, new tc((byte) 1), hvd.a, false);
+                return;
+            case 9:
+                s11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 10:
+                s11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 11:
+                s11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 12:
+                s11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 13:
+                s11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 14:
+                s11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 15:
+                new uk5(context).show();
+                return;
+            case 16:
+                s11.u(context, wi6.M0(2131744447, null));
+                return;
+            case 17:
+                s11.u(context, wi6.M0(2131744447, null));
+                return;
+            case 18:
+                s11.u(context, wi6.M0(2131747327, null));
+                return;
+            case 19:
+                s11.u(context, wi6.M0(2131744500, null));
+                return;
+            case 20:
+                s11.u(context, wi6.M0(2131744447, null));
+                return;
+            case 21:
+                s11.u(context, wi6.M0(2131744525, null));
+                return;
+            case 22:
+                Activity X2 = bm.X(context);
+                if (X2 instanceof LaunchActivity) {
+                    ((LaunchActivity) X2).u0(new PremiumPreviewFragment(0, qb6.h1(10)));
+                    return;
+                }
+                return;
+            case 23:
+                Activity X3 = bm.X(context);
+                if (X3 instanceof LaunchActivity) {
+                    ((LaunchActivity) X3).u0(new PremiumPreviewFragment(0, qb6.h1(9)));
+                    return;
+                }
+                return;
+            case 24:
+                new uk5(context).show();
+                return;
+            case 25:
+                s11.w(context, wi6.M0(2131743673, null), false);
+                return;
+            case 26:
+                s11.w(context, wi6.M0(2131743673, null), false);
+                return;
+            case 27:
+                new u4d(context.getApplicationContext(), 2131232850, 46, new vc((byte) 10));
+                return;
+            case 28:
+                s11.u(context, wi6.M0(2131742317, null));
                 return;
             default:
-                lic licVar = ((shc) obj).a;
-                if (i == 0) {
-                    licVar.a1(false);
-                    return;
-                } else {
-                    licVar.finishFragment();
-                    return;
-                }
+                z.d(context);
+                return;
         }
+    }
+
+    public gh1(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 }

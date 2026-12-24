@@ -1,15 +1,17 @@
 package defpackage;
-public final class m9e extends Throwable {
-    public final byte a;
+public final class m9e implements m08 {
+    public static final m9e a = new Object();
 
-    public m9e(String str, byte b) {
-        super(str);
-        this.a = b;
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

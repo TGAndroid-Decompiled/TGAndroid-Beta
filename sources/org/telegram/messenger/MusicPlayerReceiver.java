@@ -16,24 +16,24 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
                         if (keyCode != 88) {
                             if (keyCode != 126) {
                                 if (keyCode == 127) {
-                                    MediaController.x().P(MediaController.x().y0, true);
+                                    MediaController.y().P(MediaController.y().v0, true);
                                     return;
                                 }
                                 return;
                             }
-                            MediaController.x().Q(MediaController.x().y0);
+                            MediaController.y().Q(MediaController.y().v0);
                             return;
                         }
-                        MediaController.x().T();
+                        MediaController.y().T();
                         return;
                     }
-                    MediaController.x().S(false);
+                    MediaController.y().S(false);
                     return;
-                } else if (MediaController.x().G()) {
-                    MediaController.x().Q(MediaController.x().y0);
+                } else if (MediaController.y().G()) {
+                    MediaController.y().Q(MediaController.y().v0);
                     return;
                 } else {
-                    MediaController.x().P(MediaController.x().y0, true);
+                    MediaController.y().P(MediaController.y().v0, true);
                     return;
                 }
             }
@@ -94,30 +94,30 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
         }
         switch (c) {
             case 0:
-                hwa.D((hwa.O0 + 1) % 3);
+                hqa.F((hqa.P0 + 1) % 3);
                 return;
             case 1:
-                MediaController.x().l(true, true, false, false);
+                MediaController.y().l(true, true, false, false);
                 return;
             case 2:
             case 5:
-                MediaController.x().P(MediaController.x().y0, true);
+                MediaController.y().P(MediaController.y().v0, true);
                 return;
             case 3:
-                MediaController.x().S(false);
+                MediaController.y().S(false);
                 return;
             case 4:
-                MediaController.x().Q(MediaController.x().y0);
+                MediaController.y().Q(MediaController.y().v0);
                 return;
             case 6:
-                MediaController.x().T();
+                MediaController.y().T();
                 return;
             case 7:
-                if (hwa.J0) {
-                    MediaController.x().j0(0);
+                if (hqa.K0) {
+                    MediaController.y().j0(0);
                     return;
                 } else {
-                    MediaController.x().j0(2);
+                    MediaController.y().j0(2);
                     return;
                 }
             default:

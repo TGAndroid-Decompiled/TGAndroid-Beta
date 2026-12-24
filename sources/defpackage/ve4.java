@@ -1,102 +1,49 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.util.HashSet;
-public final class ve4 extends b63 {
-    public final yk2 b;
-    public final p1e c;
-    public final Object d;
-    public boolean e;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class ve4 implements Runnable {
+    public final byte a;
+    public final ef4 b;
+    public final ff4 c;
 
-    public ve4(p1e p1eVar) {
-        super((byte) 2);
-        this.b = new yk2((byte) 3);
-        this.d = new Object();
-        this.e = true;
-        this.c = p1eVar;
+    public ve4(ef4 ef4Var, ff4 ff4Var, byte b) {
+        this.a = b;
+        this.b = ef4Var;
+        this.c = ff4Var;
     }
 
     @Override
-    public final void d() {
-        super.d();
-        synchronized (this.d) {
-            if (!this.e) {
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ef4 ef4Var = this.b;
+                ff4 ff4Var = this.c;
+                ArrayList arrayList = ef4Var.n;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                    ef4Var.n = arrayList;
+                }
+                if (ff4Var != null && !arrayList.contains(ff4Var)) {
+                    ef4Var.n.add(ff4Var);
+                }
+                if (!ef4Var.n.isEmpty()) {
+                    Utilities.d.a(ef4Var.g1);
+                }
+                if (ff4Var != null && ef4Var.Z != 1 && ef4Var.Z != 0) {
+                    ff4Var.a();
+                    return;
+                }
                 return;
-            }
-            this.c.l();
-            this.e = false;
-        }
-    }
-
-    public final void finalize() {
-        try {
-            synchronized (this.d) {
-                if (this.e) {
-                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
-                    d();
+            default:
+                ef4 ef4Var2 = this.b;
+                ff4 ff4Var2 = this.c;
+                if (ef4Var2.n != null) {
+                    zf4.d("FileLoadOperation " + ef4Var2.s + " removing stream listener " + ff4Var2);
+                    ef4Var2.n.remove(ff4Var2);
+                    return;
                 }
-            }
-        } finally {
-            super.finalize();
+                return;
         }
-    }
-
-    public final SparseArray h(re3 re3Var) {
-        ByteBuffer t;
-        te4[] n;
-        Bitmap bitmap = (Bitmap) re3Var.d;
-        if (bitmap != null) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i = width * height;
-            t = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
-            int i2 = i;
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = i3 % width;
-                int i5 = i3 / width;
-                int pixel = bitmap.getPixel(i4, i5);
-                float red = Color.red(pixel);
-                float green = Color.green(pixel);
-                float blue = Color.blue(pixel);
-                t.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
-                if (i5 % 2 == 0 && i4 % 2 == 0) {
-                    float i6 = xv2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
-                    float i7 = xv2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
-                    int i8 = i2 + 1;
-                    t.put(i2, (byte) i6);
-                    i2 += 2;
-                    t.put(i8, (byte) i7);
-                }
-            }
-        } else {
-            t = re3Var.t();
-        }
-        synchronized (this.d) {
-            if (this.e) {
-                p1e p1eVar = this.c;
-                mif.h(t);
-                n = p1eVar.n(t, v2g.b(re3Var));
-            } else {
-                throw new IllegalStateException("Cannot use detector after release()");
-            }
-        }
-        HashSet hashSet = new HashSet();
-        SparseArray sparseArray = new SparseArray(n.length);
-        int i9 = 0;
-        for (te4 te4Var : n) {
-            int i10 = te4Var.a;
-            i9 = Math.max(i9, i10);
-            if (hashSet.contains(Integer.valueOf(i10))) {
-                i10 = i9 + 1;
-                i9 = i10;
-            }
-            hashSet.add(Integer.valueOf(i10));
-            sparseArray.append(this.b.f0(i10), te4Var);
-        }
-        return sparseArray;
     }
 }

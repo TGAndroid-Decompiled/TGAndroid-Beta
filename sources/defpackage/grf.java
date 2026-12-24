@@ -1,47 +1,34 @@
 package defpackage;
-
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class grf {
-    public static k5g j;
-    public static final a8g k;
-    public final String a;
-    public final String b;
-    public final xqf c;
-    public final r0b d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
+public final class grf extends xxf {
+    private static final grf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new a8g(objArr);
+        grf grfVar = new grf();
+        zzb = grfVar;
+        xxf.e(grf.class, grfVar);
     }
 
-    public grf(Context context, r0b r0bVar, xqf xqfVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = xq2.a(context);
-        this.d = r0bVar;
-        this.c = xqfVar;
-        jsf.g2();
-        this.g = "vision-common";
-        uu6.c0();
-        this.e = uu6.h0(new ct7(this, (byte) 6));
-        uu6.c0();
-        r0bVar.getClass();
-        this.f = uu6.h0(new inf(r0bVar, (byte) 1));
-        a8g a8gVar = k;
-        if (a8gVar.containsKey("vision-common")) {
-            i = jy3.d(context, (String) a8gVar.get("vision-common"), false);
-        } else {
-            i = -1;
+    @Override
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wxf(zzb);
+                }
+                return new grf();
+            }
+            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        this.h = i;
+        return (byte) 1;
     }
 }

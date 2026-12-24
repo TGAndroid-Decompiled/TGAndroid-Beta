@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class poe extends jpd implements awe {
-    public static final int b = 0;
+public final class poe implements m08 {
+    public static final poe a = new Object();
+
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            n08 n08Var = (n08) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

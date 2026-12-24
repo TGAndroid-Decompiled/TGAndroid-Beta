@@ -1,138 +1,100 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-import javax.microedition.khronos.egl.EGLContext;
-public final class tn0 {
-    public boolean a;
-    public final View b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final Object f;
-    public EGLContext g;
-    public final Object h;
-    public int i;
-    public etb j;
-    public Object k;
-    public Object l;
-    public yn0 m;
-    public final ak0 n;
-    public Bitmap o;
-    public int p;
+public final class tn0 extends View {
+    public final io a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    public tn0(View view) {
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.h = new Object();
-        this.n = new ak0(0, new a00(this, (byte) 14));
-        this.p = 0;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            arrayList.clear();
-            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
-                arrayList.add(0, view2);
-                if (!(view2.getParent() instanceof View)) {
-                    break;
+    public tn0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        io ioVar = new io(false, false, true);
+        this.a = ioVar;
+        ioVar.n(0.3f, 250L, a73.h);
+        ioVar.setCallback(this);
+        ioVar.w(bm.M(11.5f));
+        ioVar.x(bm.o());
+        ioVar.u(-1);
+        ioVar.t("", true, true);
+        ioVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
+    }
+
+    public final void a(int i, boolean z) {
+        if (!vo0.k()) {
+            i = 0;
+        }
+        if (i > 0) {
+            setVisibility(0);
+        }
+        io ioVar = this.a;
+        if (z) {
+            ioVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
                 }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new g0(this, (byte) 16));
+                this.c.addListener(new h0(this, (byte) 22));
+                o40.p(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
             }
         }
-        view.addOnAttachStateChangeListener(new jd(this, (byte) 3));
-    }
-
-    public final void a(EGLContext eGLContext) {
-        synchronized (this.f) {
-            if (this.g == null) {
-                this.g = eGLContext;
-            }
+        this.d = i;
+        int length = ioVar.i.length();
+        ioVar.t("x" + i, z, true);
+        int length2 = ioVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
         }
     }
 
-    public final Bitmap b() {
-        Bitmap bitmap;
-        yn0 yn0Var = this.m;
-        if (yn0Var == null) {
-            return this.o;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(bm.M(3.0f), bm.M(3.0f));
+        Rect rect = bm.Q;
+        int M = bm.M(8.0f);
+        io ioVar = this.a;
+        rect.set(0, 0, M + ((int) ioVar.c()), bm.M(20.0f));
+        RectF rectF = bm.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
         }
-        synchronized (yn0Var.n) {
-            if (!yn0Var.q) {
-                bitmap = null;
-            } else {
-                bitmap = yn0Var.p;
-            }
+        canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), bm.M(19.0f));
+        ioVar.setBounds(rect);
+        ioVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
         }
-        if (bitmap == null) {
-            return this.o;
-        }
-        return bitmap;
+        canvas.restore();
     }
 
-    public final boolean c() {
-        if (this.l != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((xn0) obj).b.invalidate();
-        }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((Runnable) obj2).run();
-        }
-    }
-
-    public final void e() {
-        yn0 yn0Var = this.m;
-        if (yn0Var != null) {
-            synchronized (yn0Var.n) {
-                yn0Var.q = false;
-            }
-        }
-    }
-
-    public final void f(Bitmap bitmap, boolean z) {
-        int i = this.p;
-        this.p = i + 1;
-        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
-    }
-
-    public final void g(etb etbVar, Object obj) {
-        this.j = etbVar;
-        this.k = obj;
-        this.i = -14737633;
-        if (obj != null && Build.VERSION.SDK_INT >= 31) {
-            RenderNode renderNode = (RenderNode) obj;
-            RenderNode renderNode2 = new RenderNode("blurRenderNode");
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(cm.M(35.0f), cm.M(35.0f), Shader.TileMode.CLAMP));
-            renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
-            RecordingCanvas beginRecording = renderNode2.beginRecording();
-            beginRecording.drawColor(-14737633);
-            beginRecording.drawRenderNode(renderNode);
-            renderNode2.endRecording();
-            this.l = renderNode2;
-            return;
-        }
-        this.l = null;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + bm.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(26.0f), 1073741824));
     }
 }

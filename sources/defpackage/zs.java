@@ -1,91 +1,25 @@
 package defpackage;
+public final class zs extends na {
+    public final String c;
+    public final byte d;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class zs extends ug6 {
-    public final byte I;
-
-    public zs(ci1 ci1Var) {
-        this.I = (byte) 2;
+    public zs(int i, int i2, String str) {
+        super(i, false);
+        this.d = i2;
+        this.c = str;
     }
 
-    @Override
-    public final int V0(zn9 zn9Var) {
-        switch (this.I) {
-            case 4:
-                return 5000;
-            case 12:
-                return cm.M(4000.0f);
-            default:
-                return super.V0(zn9Var);
-        }
-    }
-
-    @Override
-    public final boolean e() {
-        switch (this.I) {
-            case 7:
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && zs.class == obj.getClass()) {
+                zs zsVar = (zs) obj;
+                if (this.d == zsVar.d && this.c.equals(zsVar.c)) {
+                    return true;
+                }
                 return false;
-            default:
-                return super.e();
+            }
+            return false;
         }
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, zn9 zn9Var, int i) {
-        switch (this.I) {
-            case 2:
-                wg6 wg6Var = new wg6(recyclerView.getContext(), 0);
-                wg6Var.a = i;
-                v0(wg6Var);
-                return;
-            case 11:
-                br8 br8Var = new br8(recyclerView.getContext());
-                br8Var.a = i;
-                v0(br8Var);
-                return;
-            default:
-                super.u0(recyclerView, zn9Var, i);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.I) {
-            case 0:
-            case 3:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 13:
-            case 14:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                return false;
-            case 1:
-            case 4:
-            case 7:
-            case 11:
-            case 12:
-            default:
-                return super.x0();
-            case 2:
-            case 15:
-            case 16:
-                return true;
-        }
-    }
-
-    public zs(byte b, int i, boolean z) {
-        super(i, z);
-        this.I = b;
-    }
-
-    public zs(byte b) {
-        this.I = b;
+        return true;
     }
 }

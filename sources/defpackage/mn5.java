@@ -1,34 +1,38 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-public final class mn5 implements Runnable {
-    public final byte a;
-    public final xn5 b;
+import java.util.Arrays;
+public final class mn5 extends bk2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
 
-    public mn5(xn5 xn5Var, byte b) {
-        this.a = b;
-        this.b = xn5Var;
+    @Override
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + 16384) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + 16384);
+                    this.s = bArr;
+                }
+                i = this.r.read(bArr, i2, 16384);
+                if (i != -1) {
+                    i2 += i;
+                }
+            }
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            pve.a(this.r);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xn5 xn5Var = this.b;
-        switch (b) {
-            case 0:
-                xn5Var.finishFragment();
-                return;
-            case 1:
-                xn5Var.r0();
-                xn5Var.n0();
-                return;
-            case 2:
-                xn5Var.getClass();
-                xn5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                return;
-            default:
-                xn5Var.n.postOnAnimation(new mn5(xn5Var, (byte) 1));
-                return;
-        }
+    public final void c() {
+        this.w = true;
     }
 }

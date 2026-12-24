@@ -1,8 +1,7 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class pl5 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class pl5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final rl5 b;
 
@@ -12,44 +11,29 @@ public final class pl5 extends AnimatorListenerAdapter {
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        hw1 hw1Var;
+        cv cvVar;
         byte b = this.a;
-        float f = 0.0f;
-        int i = 0;
         rl5 rl5Var = this.b;
         switch (b) {
             case 0:
-                rl5Var.I = false;
-                rl5Var.invalidate();
-                return;
-            case 1:
-                ql5 ql5Var = rl5Var.e0;
-                if (!rl5Var.c0) {
-                    f = 1.0f;
-                }
-                rl5Var.d0 = f;
-                ql5Var.setAlpha(f);
-                if (rl5Var.c0) {
-                    i = 8;
-                }
-                ql5Var.setVisibility(i);
-                rl5Var.a.invalidate();
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                rl5Var.K0 = null;
-                nl5 nl5Var = rl5Var.a;
-                nl5Var.setRotationY(0.0f);
-                if (!rl5Var.L0) {
-                    nl5Var.d.a();
-                    return;
-                }
-                return;
-            case 3:
-                rl5Var.I = false;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl5Var.x = floatValue;
+                rl5Var.e.setTranslationY(floatValue * bm.M(48.0f));
+                rl5Var.e.setPadding(0, 0, 0, (int) (rl5Var.x * bm.M(48.0f)));
                 return;
             default:
-                rl5Var.I = false;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl5Var.F = floatValue2;
+                rl5Var.n.setScaleX(bm.V1(0.95f, 1.0f, floatValue2));
+                rl5Var.n.setScaleY(bm.V1(0.95f, 1.0f, rl5Var.F));
+                ls1 ls1Var = rl5Var.f;
+                if (ls1Var != null && (hw1Var = ls1Var.a) != null && (cvVar = hw1Var.b4) != null) {
+                    cvVar.setScaleX(bm.V1(1.0f, 0.95f, rl5Var.F));
+                    rl5Var.f.a.b4.setScaleY(bm.V1(1.0f, 0.95f, rl5Var.F));
+                }
+                rl5Var.h.setAlpha(rl5Var.F);
                 return;
         }
     }

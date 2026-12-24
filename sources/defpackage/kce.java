@@ -1,39 +1,22 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class kce extends mbe implements Serializable {
-    public final mbe a;
+import java.util.concurrent.CancellationException;
+public final class kce {
+    public static final kce b;
+    public static final kce c;
+    public final CancellationException a;
 
-    public kce(mbe mbeVar) {
-        this.a = mbeVar;
-    }
-
-    @Override
-    public final mbe a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    static {
+        if (aof.d) {
+            c = null;
+            b = null;
+            return;
         }
-        if (obj instanceof kce) {
-            return this.a.equals(((kce) obj).a);
-        }
-        return false;
+        c = new kce(null);
+        b = new kce(null);
     }
 
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+    public kce(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

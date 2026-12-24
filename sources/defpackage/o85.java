@@ -1,113 +1,101 @@
 package defpackage;
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class o85 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
+public final class o85 implements Runnable {
+    public final byte a;
+    public final c b;
+    public final boolean[] c;
+    public final vpc d;
+    public final ob5 e;
 
-    public o85(int i) {
-        bx1.l();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        bx1.l();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(kz.o());
-        bx1.l();
-        this.g = new RenderNode("glass-frosted-" + i);
-        bx1.l();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(q85.v));
-        bx1.l();
-        this.i = new RenderNode("frosted-filtered-" + i);
+    public o85(c cVar, boolean[] zArr, vpc vpcVar, ob5 ob5Var, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = vpcVar;
+        this.e = ob5Var;
     }
 
-    public final RenderNode a(int i) {
-        int F = wz8.F(i);
-        if (F != 0) {
-            if (F != 1) {
-                if (F != 2) {
-                    if (F == 3) {
-                        return this.i;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ob5 ob5Var = this.e;
+        final vpc vpcVar = this.d;
+        final boolean[] zArr = this.c;
+        c cVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine2 = cVar.b;
+                    if (walletEngine2 == null) {
+                        vpcVar.a(null, "NULL_ENGINE");
+                        return;
+                    } else {
+                        walletEngine2.previewTonConnect(ob5Var, new vpc() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                byte b2 = r1;
+                                vpc vpcVar2 = vpcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b2) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            vpcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            vpcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
                     }
-                    nn6.k("Unknown source index: ".concat(nk4.A(i)));
-                    return null;
                 }
-                return this.g;
-            }
-            return this.f;
-        }
-        return this.e;
-    }
-
-    public final void b(int i, int i2, int i3) {
-        float max;
-        float f = 0.0f;
-        if (this.o != i) {
-            this.o = i;
-            float O = cm.O(7.0f);
-            if (O <= 0.0f) {
-                max = 0.0f;
-            } else {
-                max = Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
-            }
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        }
-        if (this.p != i2) {
-            this.p = i2;
-            float O2 = cm.O(36.0f);
-            if (O2 > 0.0f) {
-                f = Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f);
-            }
-            this.t = f;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f2 = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
-        }
-        this.q = i3;
-    }
-
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = q85.v;
-            }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
+                return;
+            default:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine22 = cVar.b;
+                    if (walletEngine22 == null) {
+                        vpcVar.a(null, "NULL_ENGINE");
+                        return;
+                    } else {
+                        walletEngine22.previewTonConnect(ob5Var, new vpc() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                byte b2 = r1;
+                                vpc vpcVar2 = vpcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b2) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            vpcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            vpcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
+                }
+                return;
         }
     }
 }

@@ -1,11 +1,19 @@
 package defpackage;
+public enum nd0 {
+    d(2131232280, "OPEN_PROFILE", "OpenProfile"),
+    e(2131232102, "OPEN_CHANNEL", "OpenChannel2"),
+    f(2131232127, "OPEN_GROUP", "OpenGroup2"),
+    h(2131232127, "SEND_MESSAGE", "SendMessage"),
+    n(2131232236, "MENTION", "Mention"),
+    r(2131232368, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
+    
+    public final String a;
+    public final int b;
+    public final int c;
 
-import android.content.Context;
-public final class nd0 extends xd0 {
-    public final pp4 K;
-
-    public nd0(pp4 pp4Var, Context context, f6c f6cVar, qd0 qd0Var) {
-        super(context, f6cVar, qd0Var);
-        this.K = pp4Var;
+    nd0(int i, String str, String str2) {
+        this.a = str2;
+        this.b = r2;
+        this.c = i;
     }
 }

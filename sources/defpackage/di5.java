@@ -1,26 +1,50 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
-public final class di5 extends t30 {
-    public final LaunchActivity H;
-    public final rk5 I;
+public final class di5 extends TextView {
+    public final Paint[] a;
+    public final ff5 b;
 
-    public di5(rk5 rk5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity);
-        this.I = rk5Var;
-        this.H = launchActivity2;
+    public di5(ff5 ff5Var, Context context) {
+        super(context);
+        this.b = ff5Var;
+        this.a = new Paint[ff5Var.k1.length];
+        int i = 0;
+        while (true) {
+            Paint[] paintArr = this.a;
+            if (i < paintArr.length) {
+                paintArr[i] = new Paint(1);
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 
     @Override
-    public final TextView a() {
-        TextView textView = new TextView(this.H);
-        nk4.w(textView, j6c.Qg, null, 1, 20.0f);
-        textView.setGravity(51);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new tj3(this, textView, (byte) 26));
-        return textView;
+    public final void onDraw(Canvas canvas) {
+        int i;
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        ff5 ff5Var = this.b;
+        int i2 = ff5Var.m1;
+        Paint[] paintArr = this.a;
+        paintArr[i2].setAlpha(255);
+        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paintArr[ff5Var.m1]);
+        float f = ff5Var.l1;
+        if (f > 0.0f && (i = ff5Var.m1 + 1) < paintArr.length) {
+            paintArr[i].setAlpha((int) (f * 255.0f));
+            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paintArr[ff5Var.m1 + 1]);
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onSizeChanged(int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.di5.onSizeChanged(int, int, int, int):void");
     }
 }

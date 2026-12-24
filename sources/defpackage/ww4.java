@@ -1,11 +1,3 @@
 package defpackage;
-public final class ww4 {
-    public float[] a;
-    public float[] b;
-    public float[] c;
-    public float[] d;
-    public byte e;
-    public int[] f;
-    public float[] g;
-    public float[] h;
+public interface ww4 extends pw4 {
 }

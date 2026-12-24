@@ -1,314 +1,185 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class iyc extends Drawable {
-    public static final int[] r = {10, 7, 26, 16, 10, 25};
-    public final Paint a;
-    public final TextPaint b;
-    private Path c;
-    public boolean d;
-    public final boolean e;
-    private Path f;
-    public int g;
-    public float h;
-    public float i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public long m;
-    public hyc n;
-    public long o;
-    public String p;
-    public float q;
+import android.opengl.GLES20;
+import android.opengl.Matrix;
+import java.lang.reflect.Array;
+import java.nio.Buffer;
+import java.nio.FloatBuffer;
+import org.webrtc.GlShader;
+import org.webrtc.GlUtil;
+public final class iyc {
+    public static final FloatBuffer m = GlUtil.createFloatBuffer(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f});
+    public static final FloatBuffer n = GlUtil.createFloatBuffer(new float[]{0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f});
+    public final GlShader[][] a = (GlShader[][]) Array.newInstance(GlShader.class, 3, 3);
+    public final int[][] b;
+    public final int[][] c;
+    public final int[][] d;
+    public final int[][] e;
+    public final int[] f;
+    public int[] g;
+    public float[] h;
+    public final int[] i;
+    public final int[] j;
+    public float[] k;
+    public float l;
 
-    public iyc(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        this.c = new Path();
-        this.q = 1.0f;
-        this.e = z;
-        paint.setColor(-1);
-        textPaint.setColor(-1);
-        textPaint.setTextSize(cm.M(12.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        this.c.reset();
-        int i = 0;
-        while (true) {
-            Path path = this.c;
-            if (i < 3) {
-                int[] iArr = r;
-                int i2 = i << 1;
-                if (i == 0) {
-                    path.moveTo(cm.M(iArr[i2]), cm.M(iArr[i2 + 1]));
-                } else {
-                    path.lineTo(cm.M(iArr[i2]), cm.M(iArr[i2 + 1]));
-                }
-                i++;
+    public iyc() {
+        Class cls = Integer.TYPE;
+        this.b = (int[][]) Array.newInstance(cls, 3, 3);
+        this.c = (int[][]) Array.newInstance(cls, 3, 3);
+        this.d = (int[][]) Array.newInstance(cls, 3, 3);
+        this.e = (int[][]) Array.newInstance(cls, 3, 3);
+        this.f = new int[2];
+        this.i = new int[2];
+        this.j = new int[2];
+    }
+
+    public final GlShader a(int i, boolean z) {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        if (i == 0) {
+            sb.append("#extension GL_OES_EGL_image_external : require\n");
+        }
+        sb.append("precision highp float;\n");
+        if (!z) {
+            sb.append("varying vec2 tc;\n");
+        }
+        if (i == 2) {
+            sb.append("uniform sampler2D y_tex;\nuniform sampler2D u_tex;\nuniform sampler2D v_tex;\nvec4 sample(vec2 p) {\n  float y = texture2D(y_tex, p).r * 1.16438;\n  float u = texture2D(u_tex, p).r;\n  float v = texture2D(v_tex, p).r;\n  return vec4(y + 1.59603 * v - 0.874202,\n    y - 0.391762 * u - 0.812968 * v + 0.531668,\n    y + 2.01723 * u - 1.08563, 1);\n}\nvoid main() {\n  gl_FragColor = sample(tc);\n}\n");
+        } else {
+            if (i == 0) {
+                str = "samplerExternalOES";
             } else {
-                path.close();
+                str = "sampler2D";
+            }
+            vu8.A("uniform ", str, " tex;\n", sb);
+            if (z) {
+                sb.append("precision mediump float;\nvarying vec2 tc;\nconst mediump vec3 satLuminanceWeighting = vec3(0.2126, 0.7152, 0.0722);\nuniform float texelWidthOffset;\nuniform float texelHeightOffset;\nvoid main(){\nint rad = 3;\nint diameter = 2 * rad + 1;\nvec4 sampleTex = vec4(0, 0, 0, 0);\nvec3 col = vec3(0, 0, 0);\nfloat weightSum = 0.0;\nfor(int i = 0; i < diameter; i++) {\nvec2 offset = vec2(float(i - rad) * texelWidthOffset, float(i - rad) * texelHeightOffset);\nsampleTex = vec4(texture2D(tex, tc.st+offset));\nfloat index = float(i);\nfloat boxWeight = float(rad) + 1.0 - abs(index - float(rad));\ncol += sampleTex.rgb * boxWeight;\nweightSum += boxWeight;\n}\nvec3 result = col / weightSum;\nlowp float satLuminance = dot(result.rgb, satLuminanceWeighting);\nlowp vec3 greyScaleColor = vec3(satLuminance);\ngl_FragColor = vec4(clamp(mix(greyScaleColor, result.rgb, 1.1), 0.0, 1.0), 1.0);\n}\n");
+            } else {
+                sb.append("void main() {\n  gl_FragColor = sample(tc);\n}\n".replace("sample(", "texture2D(tex, "));
+            }
+        }
+        return new GlShader("varying vec2 tc;\nattribute vec4 in_pos;\nattribute vec4 in_tc;\nuniform mat4 tex_mat;\nvoid main() {\n  gl_Position = in_pos;\n  tc = (tex_mat * in_tc).xy;\n}\n", sb.toString());
+    }
+
+    public final void b(int i, int i2, int i3) {
+        int[] iArr = this.g;
+        int[] iArr2 = this.f;
+        if (iArr == null) {
+            int[] iArr3 = new int[2];
+            this.g = iArr3;
+            GLES20.glGenFramebuffers(2, iArr3, 0);
+            GLES20.glGenTextures(2, iArr2, 0);
+            for (int i4 : iArr2) {
+                GLES20.glBindTexture(3553, i4);
+                GLES20.glTexParameteri(3553, 10241, 9729);
+                GLES20.glTexParameteri(3553, 10240, 9729);
+                GLES20.glTexParameteri(3553, 10242, 33071);
+                GLES20.glTexParameteri(3553, 10243, 33071);
+            }
+            float[] fArr = new float[16];
+            this.h = fArr;
+            Matrix.setIdentityM(fArr, 0);
+        }
+        int[] iArr4 = this.i;
+        if (iArr4[i3] != i) {
+            this.l = Math.max(1.0f, Math.max(i, i2) / 50.0f);
+            GLES20.glBindTexture(3553, iArr2[i3]);
+            float f = this.l;
+            GLES20.glTexImage2D(3553, 0, 6408, (int) (i / f), (int) (i2 / f), 0, 6408, 5121, null);
+            iArr4[i3] = i;
+            this.j[i3] = i2;
+        }
+    }
+
+    public final void c(int i, float[] fArr, int i2, int i3, int i4) {
+        boolean z;
+        float f;
+        if (i4 != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        GlShader[][] glShaderArr = this.a;
+        GlShader glShader = glShaderArr[i][i4];
+        int[][] iArr = this.d;
+        int[][] iArr2 = this.c;
+        int[][] iArr3 = this.b;
+        int[][] iArr4 = this.e;
+        if (glShader == null) {
+            try {
+                glShader = a(i, z);
+                glShaderArr[i][i4] = glShader;
+                glShader.useProgram();
+                if (i == 2) {
+                    GLES20.glUniform1i(glShader.getUniformLocation("y_tex"), 0);
+                    GLES20.glUniform1i(glShader.getUniformLocation("u_tex"), 1);
+                    GLES20.glUniform1i(glShader.getUniformLocation("v_tex"), 2);
+                } else {
+                    GLES20.glUniform1i(glShader.getUniformLocation("tex"), 0);
+                }
+                GlUtil.checkNoGLES2Error("Create shader");
+                if (z) {
+                    iArr4[i][0] = glShader.getUniformLocation("texelWidthOffset");
+                    iArr4[i][1] = glShader.getUniformLocation("texelHeightOffset");
+                }
+                iArr[i][i4] = glShader.getUniformLocation("tex_mat");
+                iArr3[i][i4] = glShader.getAttribLocation("in_pos");
+                iArr2[i][i4] = glShader.getAttribLocation("in_tc");
+            } catch (Exception e) {
+                zf4.g(e, true);
                 return;
             }
         }
-    }
-
-    public final void a() {
-        hyc hycVar = this.n;
-        if (hycVar != null) {
-            hycVar.invalidate();
-        } else {
-            invalidateSelf();
-        }
-    }
-
-    public final void b(boolean z) {
-        boolean z2 = this.d;
-        if (z2 == z && this.h >= 1.0f && this.k) {
-            return;
-        }
-        if (z2 != z) {
-            this.o = 0L;
-            this.p = null;
-        }
-        this.d = z;
-        this.j = true;
-        this.h = 0.0f;
-        invalidateSelf();
-    }
-
-    public final void c(boolean z) {
-        if (this.k != z) {
-            this.k = z;
-            this.p = null;
-            this.o = 0L;
-            this.h = 0.0f;
-        }
-    }
-
-    public final void d(boolean z) {
-        this.l = z;
-        a();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int w;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        Rect bounds = getBounds();
-        int width = ((bounds.width() - cm.M(32.0f)) / 2) + bounds.left;
-        int height = ((bounds.height() - cm.M(32.0f)) / 2) + bounds.top;
-        if (this.d) {
-            w = le9.g(16.0f, bounds.width() / 4, width);
-        } else {
-            w = le9.w(16.0f, bounds.width() / 4, width);
-        }
-        canvas.save();
-        if (this.e) {
-            Path path = this.f;
-            if (path == null) {
-                path = new Path();
-                this.f = path;
-            }
-            int i5 = bounds.left + (bounds.top << 8) + (bounds.bottom << 16) + (bounds.right << 24);
-            if (this.g != i5) {
-                path.reset();
-                RectF rectF = cm.P;
-                rectF.set(bounds);
-                this.f.addOval(rectF, Path.Direction.CCW);
-                this.g = i5;
-            }
-            canvas.clipPath(this.f);
-        } else {
-            canvas.clipRect(bounds.left, bounds.top, bounds.right, bounds.bottom);
-        }
-        boolean z = this.k;
-        TextPaint textPaint = this.b;
-        Paint paint = this.a;
-        if (!z) {
-            paint.setAlpha((int) (this.i * 80.0f));
-            textPaint.setAlpha((int) (this.i * 255.0f));
-        } else {
-            float f = this.h;
-            if (f <= 0.7f) {
-                paint.setAlpha((int) (Math.min(1.0f, f / 0.3f) * 80.0f));
-                textPaint.setAlpha((int) (Math.min(1.0f, this.h / 0.3f) * 255.0f));
+        glShader.useProgram();
+        if (z) {
+            int i5 = iArr4[i][0];
+            float f2 = 0.0f;
+            if (i4 == 1) {
+                f = 1.0f / i2;
             } else {
-                paint.setAlpha((int) ((1.0f - ((f - 0.7f) / 0.3f)) * 80.0f));
-                textPaint.setAlpha((int) ((1.0f - ((this.h - 0.7f) / 0.3f)) * 255.0f));
+                f = 0.0f;
             }
+            GLES20.glUniform1f(i5, f);
+            int i6 = iArr4[i][1];
+            if (i4 == 2) {
+                f2 = 1.0f / i3;
+            }
+            GLES20.glUniform1f(i6, f2);
         }
-        int max = Math.max(bounds.width(), bounds.height()) / 4;
-        int i6 = 1;
-        if (this.d) {
-            i = -1;
-        } else {
-            i = 1;
-        }
-        canvas.drawCircle((max * i) + w, cm.M(16.0f) + height, Math.max(bounds.width(), bounds.height()) / 2, paint);
-        canvas.restore();
-        String str = this.p;
-        if (str != null) {
-            int M = cm.M(32.0f);
-            if (this.d) {
-                i6 = -1;
+        GLES20.glEnableVertexAttribArray(iArr3[i][i4]);
+        GLES20.glVertexAttribPointer(iArr3[i][i4], 2, 5126, false, 0, (Buffer) m);
+        GLES20.glEnableVertexAttribArray(iArr2[i][i4]);
+        GLES20.glVertexAttribPointer(iArr2[i][i4], 2, 5126, false, 0, (Buffer) n);
+        GLES20.glUniformMatrix4fv(iArr[i][i4], 1, false, fArr, 0);
+        GlUtil.checkNoGLES2Error("Prepare shader");
+    }
+
+    public final void d() {
+        int i = 0;
+        while (true) {
+            GlShader[][] glShaderArr = this.a;
+            if (i >= glShaderArr.length) {
+                break;
             }
-            canvas.drawText(str, (M * i6) + w, cm.M(15.0f) + cm.M(32.0f) + height, textPaint);
-        }
-        canvas.save();
-        float f2 = this.q;
-        float f3 = w;
-        float f4 = height;
-        canvas.scale(f2, f2, f3, (cm.M(32.0f) / 2.0f) + f4);
-        if (this.d) {
-            canvas.rotate(180.0f, f3, (cm.M(32.0f) / 2) + height);
-        }
-        canvas.translate(f3, f4);
-        float f5 = this.h;
-        if (f5 <= 0.6f) {
-            if (f5 < 0.4f) {
-                i4 = Math.min(255, (int) ((f5 * 255.0f) / 0.2f));
-            } else {
-                i4 = (int) ((1.0f - ((f5 - 0.4f) / 0.2f)) * 255.0f);
-            }
-            if (!this.k) {
-                i4 = (int) (i4 * this.i);
-            }
-            paint.setAlpha(i4);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.translate(cm.M(18.0f), 0.0f);
-        float f6 = this.h;
-        if (f6 >= 0.2f && f6 <= 0.8f) {
-            float f7 = f6 - 0.2f;
-            if (f7 < 0.4f) {
-                i3 = Math.min(255, (int) ((f7 * 255.0f) / 0.2f));
-            } else {
-                i3 = (int) ((1.0f - ((f7 - 0.4f) / 0.2f)) * 255.0f);
-            }
-            if (!this.k) {
-                i3 = (int) (i3 * this.i);
-            }
-            paint.setAlpha(i3);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.translate(cm.M(18.0f), 0.0f);
-        float f8 = this.h;
-        if (f8 >= 0.4f && f8 <= 1.0f) {
-            float f9 = f8 - 0.4f;
-            if (f9 < 0.4f) {
-                i2 = Math.min(255, (int) ((f9 * 255.0f) / 0.2f));
-            } else {
-                i2 = (int) ((1.0f - ((f9 - 0.4f) / 0.2f)) * 255.0f);
-            }
-            if (!this.k) {
-                i2 = (int) (i2 * this.i);
-            }
-            paint.setAlpha(i2);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.restore();
-        if (this.j) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.m;
-            if (j > 17) {
-                j = 17;
-            }
-            this.m = currentTimeMillis;
-            float f10 = this.h;
-            if (f10 < 1.0f) {
-                float f11 = (((float) j) / 800.0f) + f10;
-                this.h = f11;
-                if (!this.k) {
-                    if (f11 >= 1.0f) {
-                        if (this.l) {
-                            this.h = 0.0f;
-                        } else {
-                            this.h = 1.0f;
-                        }
+            int i2 = 0;
+            while (true) {
+                GlShader[] glShaderArr2 = glShaderArr[i];
+                if (i2 < glShaderArr2.length) {
+                    GlShader glShader = glShaderArr2[i2];
+                    if (glShader != null) {
+                        glShader.release();
+                        glShaderArr[i][i2] = null;
                     }
-                } else if (f11 >= 1.0f) {
-                    this.h = 0.0f;
-                    this.j = false;
-                    this.o = 0L;
-                    this.p = null;
-                }
-                a();
-            }
-            if (!this.k) {
-                boolean z2 = this.l;
-                float f12 = this.i;
-                if (z2) {
-                    if (f12 != 1.0f) {
-                        this.i = f12 + 0.10666667f;
-                        a();
-                    }
-                } else if (f12 != 0.0f) {
-                    this.i = f12 - 0.10666667f;
-                    a();
-                }
-                float f13 = this.i;
-                if (f13 < 0.0f) {
-                    this.i = 0.0f;
-                } else if (f13 > 1.0f) {
-                    this.i = 1.0f;
+                    i2++;
                 }
             }
+            i++;
         }
-    }
-
-    public final void e(long j) {
-        this.o = j;
-        if (j >= 1000) {
-            this.p = on6.G((int) (j / 1000), "Seconds", new Object[0]);
-        } else {
-            this.p = null;
+        int[] iArr = this.g;
+        if (iArr != null) {
+            GLES20.glDeleteFramebuffers(2, iArr, 0);
+            GLES20.glDeleteTextures(2, this.f, 0);
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return cm.M(32.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cm.M(32.0f);
-    }
-
-    @Override
-    public final int getMinimumHeight() {
-        return cm.M(32.0f);
-    }
-
-    @Override
-    public final int getMinimumWidth() {
-        return cm.M(32.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

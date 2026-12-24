@@ -1,35 +1,34 @@
 package defpackage;
-public enum vec extends lfc {
-    public vec() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+
+import java.util.Arrays;
+public final class vec {
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+
+    public vec(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        mcc mccVar = vccVar.m;
-        char d = qm1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                gdc gdcVar = lfc.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        mccVar.f.append(d);
-                        return;
-                    }
-                    vccVar.l(this);
-                    vccVar.j();
-                    vccVar.c = gdcVar;
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && vec.class == obj.getClass()) {
+                vec vecVar = (vec) obj;
+                if (this.a == vecVar.a && this.c == vecVar.c && this.d == vecVar.d && Arrays.equals(this.b, vecVar.b)) {
+                    return true;
                 }
-                vccVar.m(this);
-                vccVar.j();
-                vccVar.c = gdcVar;
-                return;
+                return false;
             }
-            vccVar.c = lfc.z0;
-            return;
+            return false;
         }
-        vccVar.m(this);
-        mccVar.f.append((char) 65533);
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

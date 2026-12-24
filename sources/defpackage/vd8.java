@@ -1,116 +1,97 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.Intent;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.ProxyListActivity;
-public final class vd8 extends d6 {
-    public final byte a;
-    public final Object b;
-    public final e c;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class vd8 extends FrameLayout {
+    public long a;
+    public TL_stars.starGiftAttributeBackdrop b;
+    public TL_stars.starGiftAttributePattern c;
+    public final FrameLayout d;
+    public final r35 e;
+    public final mf0 f;
+    public final v35 h;
+    public TLRPC.Document n;
 
-    public vd8(e eVar, Object obj, byte b) {
-        this.a = b;
-        this.c = eVar;
-        this.b = obj;
+    public vd8(k0c k0cVar, Context context, boolean z) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        r35 r35Var = new r35(k0cVar, frameLayout, false);
+        this.e = r35Var;
+        frameLayout.setBackground(r35Var);
+        addView(frameLayout, n6f.e(-1, -1, 119));
+        bdf.b(frameLayout, 0.025f, 1.25f);
+        mf0 mf0Var = new mf0(context);
+        this.f = mf0Var;
+        frameLayout.addView(mf0Var, n6f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
+        if (z) {
+            v35 v35Var = new v35(context);
+            this.h = v35Var;
+            addView(v35Var, n6f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
+            return;
+        }
+        this.h = null;
     }
 
-    @Override
-    public final void b(int i) {
+    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
         int i2;
         int i3;
-        byte b = this.a;
-        Object obj = this.b;
-        int i4 = 0;
-        e eVar = this.c;
-        switch (b) {
-            case 0:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
-                if (i == -1) {
-                    passcodeActivity.finishFragment();
-                    return;
-                } else if (i == 1) {
-                    passcodeActivity.H = !passcodeActivity.H;
-                    cm.g3(new j18(this, (c8) obj, (byte) 17), 150L);
-                    passcodeActivity.h.setText("");
-                    co2[] co2VarArr = passcodeActivity.n.f;
-                    int length = co2VarArr.length;
-                    while (i4 < length) {
-                        co2VarArr[i4].setText("");
-                        i4++;
-                    }
-                    passcodeActivity.G0();
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                ProxyListActivity proxyListActivity = (ProxyListActivity) eVar;
-                ArrayList arrayList = proxyListActivity.I;
-                if (i != -1) {
-                    if (i != 0) {
-                        if (i == 1) {
-                            StringBuilder sb = new StringBuilder();
-                            int size = arrayList.size();
-                            while (i4 < size) {
-                                Object obj2 = arrayList.get(i4);
-                                i4++;
-                                gwa gwaVar = (gwa) obj2;
-                                if (sb.length() > 0) {
-                                    sb.append("\n\n");
-                                }
-                                sb.append(gwaVar.a.e());
-                            }
-                            Intent intent = new Intent("android.intent.action.SEND");
-                            intent.setType("text/plain");
-                            intent.putExtra("android.intent.extra.TEXT", sb.toString());
-                            if (arrayList.size() > 1) {
-                                i3 = 2131745055;
-                            } else {
-                                i3 = 2131745056;
-                            }
-                            Intent createChooser = Intent.createChooser(intent, on6.M0(i3, null));
-                            createChooser.setFlags(268435456);
-                            ((Context) obj).startActivity(createChooser);
-                            w92 w92Var = proxyListActivity.a;
-                            if (w92Var != null) {
-                                w92Var.F();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(proxyListActivity.getParentActivity());
-                    if (arrayList.size() > 1) {
-                        i2 = 2131751469;
-                    } else {
-                        i2 = 2131751470;
-                    }
-                    String M0 = on6.M0(i2, null);
-                    ee eeVar = alertDialog$Builder.a;
-                    eeVar.X = M0;
-                    alertDialog$Builder.g(on6.M0(2131752564, null), null);
-                    eeVar.V = on6.M0(2131751468, null);
-                    alertDialog$Builder.j(on6.M0(2131751557, null), new td8(this, (byte) 24));
-                    proxyListActivity.showDialog(eeVar);
-                    TextView textView = (TextView) eeVar.d(-1);
-                    if (textView != null) {
-                        m7c.X(textView, j6c.k7, null);
-                        return;
-                    }
-                    return;
-                } else if (arrayList.isEmpty()) {
-                    proxyListActivity.finishFragment();
-                    return;
-                } else {
-                    proxyListActivity.a.F();
-                    return;
-                }
+        this.a = tL_starGiftUnique.id;
+        boolean z = true;
+        if (i % 3 != 1) {
+            z = false;
         }
+        if (z) {
+            i3 = bm.M(4.0f);
+            i2 = bm.M(4.0f);
+        } else {
+            i2 = 0;
+            i3 = 0;
+        }
+        setPadding(i3, 0, i2, 0);
+        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
+        this.b = (TL_stars.starGiftAttributeBackdrop) a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        this.c = (TL_stars.starGiftAttributePattern) a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
+        r35 r35Var = this.e;
+        r35Var.d(stargiftattributebackdrop);
+        r35Var.e(this.c);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        float f;
+        this.e.f(z, z2);
+        if (z) {
+            f = 0.9f;
+        } else {
+            f = 1.0f;
+        }
+        mf0 mf0Var = this.f;
+        if (z2) {
+            mf0Var.animate().scaleX(f).scaleY(f).start();
+            return;
+        }
+        mf0Var.animate().cancel();
+        mf0Var.setScaleX(f);
+        mf0Var.setScaleY(f);
+    }
+
+    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
+        mf0 mf0Var = this.f;
+        if (document == null) {
+            mf0Var.c();
+            this.n = null;
+        } else if (this.n == document) {
+        } else {
+            this.n = document;
+            TLRPC.PhotoSize y = uf4.y(document.thumbs, bm.M(100.0f), false, null, false);
+            mf0Var.k(gu5.b(document), "100_100", gu5.c(y, document), "100_100", os3.f(document, p0c.U6, 0.3f, null), starGift);
+        }
+    }
+
+    public long getGiftId() {
+        return this.a;
     }
 }

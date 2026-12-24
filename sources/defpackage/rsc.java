@@ -1,20 +1,67 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-public final class rsc extends mh0 {
-    public ByteBuffer d;
+import android.content.Context;
+import android.os.Build;
+import android.view.Surface;
+public final class rsc {
+    public final Context a;
+    public boolean b;
+    public osc c;
+    public boolean d;
+    public Surface e;
+    public float f;
+    public float g;
+    public float h = 1.0f;
+    public int i = 0;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
 
-    static {
-        Logger.getLogger(rsc.class.getName());
+    public rsc(Context context) {
+        this.a = context;
     }
 
-    @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    public final void a() {
+        Surface surface;
+        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && this.g != 0.0f && surface.isValid()) {
+            this.g = 0.0f;
+            qva.x(this.e, 0.0f);
+        }
     }
 
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    public final void b() {
+        this.o = -1L;
+        this.l = -1L;
+        this.n = -9223372036854775807L;
+        this.j = 0L;
+        this.k = 0L;
+    }
+
+    public final void c(boolean z) {
+        Surface surface;
+        float f;
+        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && surface.isValid()) {
+            if (this.d) {
+                float f2 = this.f;
+                if (f2 != -1.0f) {
+                    f = f2 * this.h;
+                    if (!z || this.g != f) {
+                        this.g = f;
+                        qva.x(this.e, f);
+                    }
+                    return;
+                }
+            }
+            f = 0.0f;
+            if (!z) {
+            }
+            this.g = f;
+            qva.x(this.e, f);
+        }
     }
 }

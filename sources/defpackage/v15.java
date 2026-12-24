@@ -1,29 +1,23 @@
 package defpackage;
-
-import androidx.recyclerview.widget.RecyclerView;
-public final class v15 extends sn9 {
+public final class v15 implements sv3 {
     public final byte a;
-    public final e25 b;
+    public final y15 b;
 
-    public v15(e25 e25Var, byte b) {
+    public v15(y15 y15Var, byte b) {
         this.a = b;
-        this.b = e25Var;
+        this.b = y15Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void a(l1b l1bVar, float f, float f2) {
         byte b = this.a;
-        e25 e25Var = this.b;
+        y15 y15Var = this.b;
         switch (b) {
             case 0:
-                e25Var.invalidate();
+                y15Var.b(f / 1000.0f);
                 return;
             default:
-                t7 t7Var = e25Var.K;
-                if (e25Var.n.M1 && t7Var != null && t7Var.getSearchField() != null) {
-                    cm.w1(t7Var.getSearchContainer());
-                    return;
-                }
+                y15Var.b(Math.max(0.0f, f / 1000.0f));
                 return;
         }
     }

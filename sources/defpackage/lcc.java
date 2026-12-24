@@ -1,20 +1,25 @@
 package defpackage;
-public final class lcc extends b66 {
-    public final StringBuilder e;
 
-    public lcc() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
+import org.telegram.tgnet.TLRPC;
+public final class lcc extends na {
+    public final TLRPC.TL_forumTopic c;
+
+    public lcc(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final b66 s() {
-        b66.t(this.e);
-        return this;
-    }
-
-    @Override
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && lcc.class == obj.getClass()) {
+            lcc lccVar = (lcc) obj;
+            int i = this.a;
+            if (i == lccVar.a && i == 0 && this.c.id == lccVar.c.id) {
+                return true;
+            }
+        }
+        return false;
     }
 }

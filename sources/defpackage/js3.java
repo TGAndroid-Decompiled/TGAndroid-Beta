@@ -1,106 +1,187 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class js3 implements View.OnClickListener {
-    public final byte a = 1;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+import javax.security.auth.x500.X500Principal;
+public final class js3 {
+    public final String a;
+    public final int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public char[] g;
 
-    public js3(f71 f71Var, boolean z, int i, t81 t81Var, Runnable runnable, Context context, f6c f6cVar) {
-        this.d = f71Var;
-        this.b = z;
-        this.c = i;
-        this.e = t81Var;
-        this.f = runnable;
-        this.h = context;
-        this.n = f6cVar;
+    public js3(X500Principal x500Principal) {
+        String name = x500Principal.getName("RFC2253");
+        this.a = name;
+        this.b = name.length();
     }
 
-    @Override
-    public final void onClick(View view) {
-        boolean z;
-        byte b = this.a;
-        boolean z2 = false;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        boolean z3 = this.b;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                ns3 ns3Var = (ns3) obj5;
-                String str = (String) obj3;
-                String[] strArr = (String[]) obj2;
-                s55 s55Var = (s55) obj;
-                ns3Var.getClass();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                String A0 = DictationAsr.A0((yr3) obj4, str);
-                int length = strArr.length;
-                int i = 0;
-                while (i < length) {
-                    String str2 = strArr[i];
-                    Context context = ns3Var.h;
-                    String R = ns3.R(str2);
-                    if (z3 && str2.equals(A0)) {
-                        z = true;
-                    } else {
-                        z = z2;
-                    }
-                    arrayList.add(new m7(context, R, null, this.c, z));
-                    arrayList2.add(new l43(ns3Var, str, str2, (byte) 8));
-                    i++;
-                    z2 = false;
-                }
-                s55Var.h(arrayList, arrayList2);
-                return;
-            default:
-                f71 f71Var = (f71) obj5;
-                t81 t81Var = (t81) obj4;
-                Runnable runnable = (Runnable) obj3;
-                Context context2 = (Context) obj2;
-                f6c f6cVar = (f6c) obj;
-                f71Var.setLoading(true);
-                int i2 = this.c;
-                if (z3) {
-                    TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
-                    setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
-                    setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new sh5(f71Var, t81Var, runnable, (byte) 16));
-                    return;
-                }
-                TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
-                TLRPC.GlobalPrivacySettings globalPrivacySettings = gz2.r(i2).b0;
-                setglobalprivacysettings.settings = globalPrivacySettings;
-                if (globalPrivacySettings == null) {
-                    globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
-                    setglobalprivacysettings.settings = globalPrivacySettings;
-                }
-                globalPrivacySettings.hide_read_marks = false;
-                ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new hp0(context2, f6cVar, f71Var, t81Var, runnable, (byte) 9));
-                return;
+    public final int a(int i) {
+        int i2;
+        int i3;
+        int i4 = i + 1;
+        int i5 = this.b;
+        String str = this.a;
+        if (i4 < i5) {
+            char[] cArr = this.g;
+            char c = cArr[i];
+            if (c >= '0' && c <= '9') {
+                i2 = c - '0';
+            } else if (c >= 'a' && c <= 'f') {
+                i2 = c - 'W';
+            } else if (c >= 'A' && c <= 'F') {
+                i2 = c - '7';
+            } else {
+                cub.b(o40.j("Malformed DN: ", str));
+                return 0;
+            }
+            char c2 = cArr[i4];
+            if (c2 >= '0' && c2 <= '9') {
+                i3 = c2 - '0';
+            } else if (c2 >= 'a' && c2 <= 'f') {
+                i3 = c2 - 'W';
+            } else if (c2 >= 'A' && c2 <= 'F') {
+                i3 = c2 - '7';
+            } else {
+                cub.b(o40.j("Malformed DN: ", str));
+                return 0;
+            }
+            return (i2 << 4) + i3;
         }
+        cub.b(o40.j("Malformed DN: ", str));
+        return 0;
     }
 
-    public js3(ns3 ns3Var, yr3 yr3Var, String str, String[] strArr, int i, boolean z, s55 s55Var) {
-        this.d = ns3Var;
-        this.e = yr3Var;
-        this.f = str;
-        this.h = strArr;
-        this.c = i;
-        this.b = z;
-        this.n = s55Var;
+    public final char b() {
+        int i;
+        int i2 = this.c + 1;
+        this.c = i2;
+        int i3 = this.b;
+        if (i2 != i3) {
+            char c = this.g[i2];
+            if (c != ' ' && c != '%' && c != '\\' && c != '_' && c != '\"' && c != '#') {
+                switch (c) {
+                    case '*':
+                    case '+':
+                    case ',':
+                        break;
+                    default:
+                        switch (c) {
+                            case ';':
+                            case '<':
+                            case '=':
+                            case '>':
+                                break;
+                            default:
+                                int a = a(i2);
+                                this.c++;
+                                if (a >= 128) {
+                                    if (a >= 192 && a <= 247) {
+                                        if (a <= 223) {
+                                            a &= 31;
+                                            i = 1;
+                                        } else if (a <= 239) {
+                                            a &= 15;
+                                            i = 2;
+                                        } else {
+                                            a &= 7;
+                                            i = 3;
+                                        }
+                                        for (int i4 = 0; i4 < i; i4++) {
+                                            int i5 = this.c;
+                                            int i6 = i5 + 1;
+                                            this.c = i6;
+                                            if (i6 != i3 && this.g[i6] == '\\') {
+                                                int i7 = i5 + 2;
+                                                this.c = i7;
+                                                int a2 = a(i7);
+                                                this.c++;
+                                                if ((a2 & 192) == 128) {
+                                                    a = (a << 6) + (a2 & 63);
+                                                } else {
+                                                    return '?';
+                                                }
+                                            } else {
+                                                return '?';
+                                            }
+                                        }
+                                    } else {
+                                        return '?';
+                                    }
+                                }
+                                return (char) a;
+                        }
+                }
+            }
+            return c;
+        }
+        ad5.o(this.a, "Unexpected end of DN: ");
+        return (char) 0;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        char c;
+        char c2;
+        char c3;
+        while (true) {
+            i = this.c;
+            i2 = this.b;
+            if (i >= i2 || this.g[i] != ' ') {
+                break;
+            }
+            this.c = i + 1;
+        }
+        if (i != i2) {
+            this.d = i;
+            this.c = i + 1;
+            while (true) {
+                i3 = this.c;
+                if (i3 >= i2 || (c3 = this.g[i3]) == '=' || c3 == ' ') {
+                    break;
+                }
+                this.c = i3 + 1;
+            }
+            String str = this.a;
+            if (i3 < i2) {
+                this.e = i3;
+                if (this.g[i3] == ' ') {
+                    while (true) {
+                        i3 = this.c;
+                        if (i3 >= i2 || (c2 = this.g[i3]) == '=' || c2 != ' ') {
+                            break;
+                        }
+                        this.c = i3 + 1;
+                    }
+                    if (this.g[i3] != '=' || i3 == i2) {
+                        cub.b(o40.j("Unexpected end of DN: ", str));
+                        return null;
+                    }
+                }
+                this.c = i3 + 1;
+                while (true) {
+                    int i4 = this.c;
+                    if (i4 >= i2 || this.g[i4] != ' ') {
+                        break;
+                    }
+                    this.c = i4 + 1;
+                }
+                int i5 = this.e;
+                int i6 = this.d;
+                if (i5 - i6 > 4) {
+                    char[] cArr = this.g;
+                    if (cArr[i6 + 3] == '.' && (((c = cArr[i6]) == 'O' || c == 'o') && ((cArr[i6 + 1] == 'I' || cArr[i6 + 1] == 'i') && (cArr[i6 + 2] == 'D' || cArr[i6 + 2] == 'd')))) {
+                        i6 += 4;
+                        this.d = i6;
+                    }
+                }
+                return new String(this.g, i6, i5 - i6);
+            }
+            cub.b(o40.j("Unexpected end of DN: ", str));
+            return null;
+        }
+        return null;
     }
 }

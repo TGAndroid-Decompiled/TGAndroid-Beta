@@ -1,53 +1,194 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class o65 implements yvc {
-    public final byte a;
-    public final y65 b;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.DialogFragment;
+import android.app.FragmentManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.util.Log;
+import android.util.TypedValue;
+import com.google.android.gms.common.api.GoogleApiActivity;
+public final class o65 extends p65 {
+    public static final Object d = new Object();
+    public static final o65 e = new Object();
+    public ne4 c;
 
-    public o65(y65 y65Var, byte b) {
-        this.a = b;
-        this.b = y65Var;
+    public static AlertDialog e(Activity activity, int i, xld xldVar, DialogInterface.OnCancelListener onCancelListener) {
+        AlertDialog.Builder builder = null;
+        if (i == 0) {
+            return null;
+        }
+        TypedValue typedValue = new TypedValue();
+        activity.getTheme().resolveAttribute(16843529, typedValue, true);
+        if ("Theme.Dialog.Alert".equals(activity.getResources().getResourceEntryName(typedValue.resourceId))) {
+            builder = new AlertDialog.Builder(activity, 5);
+        }
+        if (builder == null) {
+            builder = new AlertDialog.Builder(activity);
+        }
+        builder.setMessage(tld.b(activity, i));
+        builder.setOnCancelListener(onCancelListener);
+        String c = tld.c(activity, i);
+        if (c != null) {
+            builder.setPositiveButton(c, xldVar);
+        }
+        String a = tld.a(activity, i);
+        if (a != null) {
+            builder.setTitle(a);
+        }
+        Log.w("GoogleApiAvailability", nu9.k(i, "Creating dialog for Google Play services availability issue. ConnectionResult="), new IllegalArgumentException());
+        return builder.create();
+    }
+
+    public static void h(Activity activity, AlertDialog alertDialog, String str, DialogInterface.OnCancelListener onCancelListener) {
+        try {
+            if (activity instanceof ht4) {
+                iu4 u = ((ht4) activity).u();
+                dsb dsbVar = new dsb();
+                raf.i(alertDialog, "Cannot display null dialog");
+                alertDialog.setOnCancelListener(null);
+                alertDialog.setOnDismissListener(null);
+                dsbVar.B0 = alertDialog;
+                dsbVar.C0 = onCancelListener;
+                dsbVar.y0 = false;
+                dsbVar.z0 = true;
+                u.getClass();
+                te0 te0Var = new te0(u);
+                te0Var.o = true;
+                te0Var.f(0, dsbVar, str);
+                te0Var.e(false, true);
+                return;
+            }
+        } catch (NoClassDefFoundError unused) {
+        }
+        FragmentManager fragmentManager = activity.getFragmentManager();
+        ?? dialogFragment = new DialogFragment();
+        raf.i(alertDialog, "Cannot display null dialog");
+        alertDialog.setOnCancelListener(null);
+        alertDialog.setOnDismissListener(null);
+        dialogFragment.a = alertDialog;
+        dialogFragment.b = onCancelListener;
+        dialogFragment.show(fragmentManager, str);
     }
 
     @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        byte b = this.a;
-        y65 y65Var = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                y65Var.dismiss();
-                return;
-            case 1:
-                ArrayList arrayList = y65Var.g2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
-                return;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                TLRPC.UserFull Y1 = ep7.s1(y65Var.a).Y1(ztc.h(y65Var.a).e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                } else {
-                    tL_birthday = null;
+    public final Intent a(int i, Context context, String str) {
+        return super.a(i, context, str);
+    }
+
+    @Override
+    public final int b(Context context) {
+        return super.c(context, p65.a);
+    }
+
+    public final void d(GoogleApiActivity googleApiActivity, int i, GoogleApiActivity googleApiActivity2) {
+        AlertDialog e2 = e(googleApiActivity, i, new xld(super.a(i, googleApiActivity, "d"), googleApiActivity, (byte) 0), googleApiActivity2);
+        if (e2 == null) {
+            return;
+        }
+        h(googleApiActivity, e2, "GooglePlayServicesErrorDialog", googleApiActivity2);
+    }
+
+    public final void f(Activity activity, ka6 ka6Var, int i, DialogInterface.OnCancelListener onCancelListener) {
+        AlertDialog e2 = e(activity, i, new xld(super.a(i, activity, "d"), ka6Var, (byte) 1), onCancelListener);
+        if (e2 == null) {
+            return;
+        }
+        h(activity, e2, "GooglePlayServicesErrorDialog", onCancelListener);
+    }
+
+    public final void g(Context context, int i, PendingIntent pendingIntent) {
+        String a;
+        String e2;
+        int i2;
+        Log.w("GoogleApiAvailability", ho4.n(i, "GMS core API Availability. ConnectionResult=", ", tag=null"), new IllegalArgumentException());
+        if (i == 18) {
+            new pld(this, context).sendEmptyMessageDelayed(1, 120000L);
+        } else if (pendingIntent == null) {
+            if (i == 6) {
+                Log.w("GoogleApiAvailability", "Missing resolution for ConnectionResult.RESOLUTION_REQUIRED. Call GoogleApiAvailability#showErrorNotification(Context, ConnectionResult) instead.");
+            }
+        } else {
+            if (i == 6) {
+                a = tld.f(context, "common_google_play_services_resolution_required_title");
+            } else {
+                a = tld.a(context, i);
+            }
+            if (a == null) {
+                a = context.getResources().getString(2131689566);
+            }
+            if (i != 6 && i != 19) {
+                e2 = tld.b(context, i);
+            } else {
+                e2 = tld.e(context, "common_google_play_services_resolution_required_text", tld.d(context));
+            }
+            Resources resources = context.getResources();
+            Object systemService = context.getSystemService("notification");
+            raf.h(systemService);
+            NotificationManager notificationManager = (NotificationManager) systemService;
+            kx7 kx7Var = new kx7(context, null);
+            kx7Var.t = true;
+            kx7Var.f(16, true);
+            kx7Var.e = kx7.c(a);
+            fx7 fx7Var = new fx7((byte) 0);
+            fx7Var.f = kx7.c(e2);
+            kx7Var.i(fx7Var);
+            PackageManager packageManager = context.getPackageManager();
+            Boolean bool = twe.a;
+            if (bool == null) {
+                bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+                twe.a = bool;
+            }
+            int i3 = 17301642;
+            if (bool.booleanValue()) {
+                int i4 = context.getApplicationInfo().icon;
+                if (i4 != 0) {
+                    i3 = i4;
                 }
-                ConnectionsManager.getInstance(y65Var.a).sendRequest(updatebirthday, new ep0(y65Var, Y1, tL_birthday, (byte) 27), 1024);
-                ep7.s1(y65Var.a).j2();
-                ep7.s1(y65Var.a).w4(0L, "BIRTHDAY_SETUP");
-                v18.f(y65Var.a).k(110, new Object[0]);
-                y65Var.h2.O(true);
-                return;
+                kx7Var.F.icon = i3;
+                kx7Var.j = 2;
+                if (twe.a(context)) {
+                    kx7Var.a(2131231014, pendingIntent, resources.getString(2131689574));
+                } else {
+                    kx7Var.g = pendingIntent;
+                }
+            } else {
+                kx7Var.F.icon = 17301642;
+                kx7Var.k(resources.getString(2131689566));
+                kx7Var.F.when = System.currentTimeMillis();
+                kx7Var.g = pendingIntent;
+                kx7Var.d(e2);
+            }
+            if (maf.a()) {
+                raf.k(maf.a());
+                synchronized (d) {
+                }
+                NotificationChannel notificationChannel = notificationManager.getNotificationChannel("com.google.android.gms.availability");
+                String string = context.getResources().getString(2131689565);
+                if (notificationChannel == null) {
+                    notificationManager.createNotificationChannel(new NotificationChannel("com.google.android.gms.availability", string, 4));
+                } else if (!string.contentEquals(notificationChannel.getName())) {
+                    notificationChannel.setName(string);
+                    notificationManager.createNotificationChannel(notificationChannel);
+                }
+                kx7Var.y = "com.google.android.gms.availability";
+            }
+            Notification b = kx7Var.b();
+            if (i != 1 && i != 2 && i != 3) {
+                i2 = 39789;
+            } else {
+                i75.a.set(false);
+                i2 = 10436;
+            }
+            notificationManager.notify(i2, b);
         }
     }
 }

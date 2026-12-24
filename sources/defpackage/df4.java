@@ -1,6 +1,17 @@
 package defpackage;
-public interface df4 {
-    void L(int i, float f, float f2, ef4 ef4Var);
 
-    void z0(float f, int i);
+import org.telegram.tgnet.TLRPC;
+public final class df4 {
+    public int a;
+    public long b;
+    public int c;
+    public int d;
+    public long e;
+    public TLRPC.TL_upload_file f;
+    public TLRPC.TL_upload_webFile g;
+    public TLRPC.TL_upload_cdnFile h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public Runnable l;
 }

@@ -1,96 +1,28 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class rz5 implements Serializable {
-    public static final rz5 c = new rz5(new int[0], 0);
-    public final int[] a;
-    public final int b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rz5 implements RequestDelegate {
+    public final byte a;
+    public final uz5 b;
 
-    public rz5(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+    public rz5(uz5 uz5Var, byte b) {
+        this.a = b;
+        this.b = uz5Var;
     }
 
-    public static rz5 c(int... iArr) {
-        boolean z;
-        if (iArr.length <= 2147483646) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        uz5 uz5Var = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new sz5(uz5Var, tL_error, tLObject, (byte) 0));
+                return;
+            default:
+                bm.g3(new ek5(uz5Var, tL_error, (byte) 16));
+                return;
         }
-        nif.e("the total number of elements must fit in an int", z);
-        int length = iArr.length + 1;
-        int[] iArr2 = new int[length];
-        iArr2[0] = 0;
-        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
-        return new rz5(iArr2, length);
-    }
-
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            if (i2 < this.b) {
-                if (this.a[i2] == i) {
-                    break;
-                }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
-            }
-        }
-        if (i2 < 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int b(int i) {
-        nif.j(i, this.b);
-        return this.a[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof rz5) {
-                rz5 rz5Var = (rz5) obj;
-                int i = rz5Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (b(i3) == rz5Var.b(i3)) {
-                        }
-                    }
-                    return true;
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + this.a[i2];
-        }
-        return i;
-    }
-
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(iArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
     }
 }

@@ -1,11 +1,36 @@
 package defpackage;
-public final class o8f {
-    public static final x16 a;
 
-    static {
-        int i = o8e.r;
-        Object[] objArr = wbe.I;
-        new ade("FIDO");
-        a = new x16(Boolean.FALSE);
+import j$.util.Objects;
+import java.util.ArrayList;
+public abstract class o8f {
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((xec) obj).a.g.t;
+            if (yn7.m(str2)) {
+                return "video/mp4";
+            }
+            if (yn7.i(str2)) {
+                z = true;
+            } else if (yn7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
+        }
+        if (z) {
+            return "audio/mp4";
+        }
+        if (str != null) {
+            return str;
+        }
+        return "application/mp4";
     }
 }

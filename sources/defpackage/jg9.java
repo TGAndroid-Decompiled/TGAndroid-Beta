@@ -1,3 +1,3 @@
 package defpackage;
-public @interface jg9 {
+public interface jg9 {
 }

@@ -1,48 +1,43 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class s7d implements ValueAnimator.AnimatorUpdateListener {
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class s7d implements ViewTreeObserver.OnWindowFocusChangeListener {
     public final byte a;
-    public final u7d b;
+    public final lmc b;
 
-    public s7d(u7d u7dVar, byte b) {
+    public s7d(lmc lmcVar, byte b) {
         this.a = b;
-        this.b = u7dVar;
+        this.b = lmcVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onWindowFocusChanged(boolean z) {
+        EditTextBoldCursor editTextBoldCursor;
+        EditTextBoldCursor editTextBoldCursor2;
         byte b = this.a;
-        u7d u7dVar = this.b;
+        lmc lmcVar = this.b;
         switch (b) {
             case 0:
-                u7dVar.getClass();
-                u7dVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u7dVar.invalidate();
-                u7dVar.a0.c();
-                return;
-            case 1:
-                u7dVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u7dVar.invalidate();
-                u7dVar.a0.c();
-                return;
-            case 2:
-                u7dVar.getClass();
-                u7dVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u7dVar.invalidate();
-                u7dVar.a0.c();
-                return;
-            case 3:
-                u7dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u7dVar.invalidate();
-                return;
-            case 4:
-                u7dVar.J = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u7dVar.invalidate();
+                e8d e8dVar = (e8d) lmcVar;
+                Runnable runnable = e8dVar.K;
+                if (z && e8dVar.J && (editTextBoldCursor = e8dVar.I) != null) {
+                    editTextBoldCursor.removeCallbacks(runnable);
+                    e8dVar.I.post(runnable);
+                    return;
+                }
                 return;
             default:
-                u7dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                u7dVar.invalidate();
+                u8d u8dVar = (u8d) lmcVar;
+                if (z) {
+                    j6d j6dVar = u8dVar.V;
+                    if (u8dVar.U && (editTextBoldCursor2 = u8dVar.h) != null) {
+                        editTextBoldCursor2.removeCallbacks(j6dVar);
+                        u8dVar.h.post(j6dVar);
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
     }

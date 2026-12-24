@@ -1,25 +1,17 @@
 package defpackage;
+public final class fb1 extends b4 {
+    public final gb1 n;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class fb1 extends AnimatorListenerAdapter {
-    public final AtomicBoolean a;
-    public final mi6 b;
-    public final String c;
-
-    public fb1(AtomicBoolean atomicBoolean, mi6 mi6Var, String str) {
-        this.a = atomicBoolean;
-        this.b = mi6Var;
-        this.c = str;
+    public fb1(gb1 gb1Var) {
+        this.n = gb1Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        AtomicBoolean atomicBoolean = this.a;
-        if (!atomicBoolean.get()) {
-            atomicBoolean.set(true);
-            this.b.setText(this.c);
+    public final String i() {
+        eb1 eb1Var = (eb1) this.n.a.get();
+        if (eb1Var == null) {
+            return "Completer object has been garbage collected, future will fail soon";
         }
+        return "tag=[" + eb1Var.a + "]";
     }
 }

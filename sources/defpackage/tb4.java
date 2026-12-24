@@ -1,30 +1,18 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class tb4 extends pb4 {
-    public tb4(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(Integer.MAX_VALUE);
-        } else {
-            nn6.k("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
-        }
+import java.util.HashMap;
+public final class tb4 extends h3a {
+    public final HashMap e = new HashMap();
+
+    @Override
+    public final e3a c(Object obj) {
+        return (e3a) this.e.get(obj);
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
-    }
-
-    public tb4(byte[] bArr) {
-        super(bArr);
-        this.a.mark(Integer.MAX_VALUE);
+    @Override
+    public final Object i(Object obj) {
+        Object i = super.i(obj);
+        this.e.remove(obj);
+        return i;
     }
 }

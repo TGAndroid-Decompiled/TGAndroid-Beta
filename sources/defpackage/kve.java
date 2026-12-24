@@ -1,48 +1,24 @@
 package defpackage;
-public final class kve extends vte {
-    public static final kve w = new kve(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
 
-    public kve(int i, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kve extends c4 {
+    public static final Parcelable.Creator<kve> CREATOR = new t0f((byte) 1);
+    public final int a;
+    public final boolean b;
+
+    public kve(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final Object get(int i) {
-        ksf.a(i, this.s);
-        Object obj = this.r[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.r;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

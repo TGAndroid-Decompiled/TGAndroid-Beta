@@ -1,17 +1,6 @@
 package defpackage;
-public final class xwe implements j58 {
-    public static final xwe a = new Object();
-
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public final class xwe extends RuntimeException {
+    public xwe() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

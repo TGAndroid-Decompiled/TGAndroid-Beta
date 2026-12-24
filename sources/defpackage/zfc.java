@@ -1,18 +1,22 @@
 package defpackage;
+public final class zfc implements g66, f66 {
+    public final String a;
+    public final String b;
+    public final vpc c;
 
-import android.view.ViewGroup;
-public final class zfc extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public zfc(zfc zfcVar) {
-        super((ViewGroup.MarginLayoutParams) zfcVar);
-        this.a = 0;
-        this.a = zfcVar.a;
+    public zfc(vpc vpcVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = vpcVar;
     }
 
-    public zfc(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override
+    public final void a(String str) {
+        qgc.z0(this.a, str, this.b, this.c);
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        qgc.z0(this.a, "en", this.b, this.c);
     }
 }

@@ -1,36 +1,46 @@
 package defpackage;
 
+import android.graphics.Paint;
 import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class ycb implements Runnable {
-    public final byte a;
-    public final bdb b;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.view.View;
+public final class ycb {
+    public final oo4 a;
+    public tb6 b;
+    public final int c;
+    public final zcb d;
 
-    public ycb(bdb bdbVar, byte b) {
-        this.a = b;
-        this.b = bdbVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        bdb bdbVar = this.b;
-        switch (b) {
-            case 0:
-                bdbVar.invalidate();
-                cm.f3(new ycb(bdbVar, (byte) 1));
-                return;
-            default:
-                adb adbVar = bdbVar.e;
-                if (adbVar != null) {
-                    bdbVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((s49) adbVar).b;
-                    RectF rectF = ProfileActivity.v7;
-                    profileActivity.r.setTranslationX(profileActivity.x2(profileActivity.X6, profileActivity.Z6));
-                    profileActivity.r.setTranslationY(profileActivity.y2(profileActivity.a7));
-                    return;
-                }
-                return;
-        }
+    public ycb(zcb zcbVar, int i) {
+        this.d = zcbVar;
+        this.c = i;
+        ?? view = new View(zcbVar.getContext());
+        view.c = true;
+        TextPaint textPaint = new TextPaint(1);
+        view.e = textPaint;
+        view.f = new Paint(1);
+        Paint paint = new Paint(1);
+        view.h = paint;
+        Paint paint2 = new Paint(1);
+        view.n = paint2;
+        view.x = bm.M(35.0f);
+        view.y = bm.M(22.0f);
+        view.E = bm.M(8.0f);
+        view.F = bm.M(3.5f);
+        view.G = new RectF();
+        view.H = 0.0f;
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
+        paint.setStrokeWidth(bm.O(1.5f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        this.a = view;
+        view.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        zcbVar.h.addView(view);
+        zcbVar.n.add(this);
     }
 }

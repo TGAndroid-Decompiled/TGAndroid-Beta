@@ -1,52 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class uoc extends bn9 {
-    public final bpc j3;
-    public final epc k3;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class uoc extends c4 {
+    public static final Parcelable.Creator<uoc> CREATOR = new psd((byte) 20);
+    public final boolean a;
 
-    public uoc(epc epcVar, Context context, bpc bpcVar) {
-        super(context, null);
-        this.k3 = epcVar;
-        this.j3 = bpcVar;
+    public uoc(boolean z) {
+        this.a = z;
     }
 
-    @Override
-    public final boolean K0(float f) {
-        if (f >= cm.M(58.0f) + this.k3.I) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.k3.J = true;
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean d = this.j3.d(this, motionEvent);
-        if (!super.onInterceptTouchEvent(motionEvent) && !d) {
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof uoc) || this.a != ((uoc) obj).a) {
             return false;
         }
         return true;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.k3.P != null) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final void requestLayout() {
-        if (!this.k3.L) {
-            super.requestLayout();
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

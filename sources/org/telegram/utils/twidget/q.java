@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class q implements cmd, old {
+public final class q implements bfd, ned {
     public final byte a;
     public final Object b;
     public final int c;

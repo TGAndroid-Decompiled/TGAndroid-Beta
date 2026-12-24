@@ -1,17 +1,12 @@
 package defpackage;
-public final class p3f implements j58 {
-    public static final p3f a = new Object();
 
-    static {
-        cyb.w(cyb.o(mae.class, new e9e(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            k58 k58Var = (k58) obj2;
-            throw null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class p3f {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        throw new ClassCastException();
+        return null;
     }
 }

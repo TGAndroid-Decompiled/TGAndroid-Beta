@@ -1,127 +1,108 @@
 package defpackage;
 
-import android.util.Log;
+import android.graphics.drawable.ColorDrawable;
+import android.text.TextUtils;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class gy4 extends h2d {
-    public static final bt7 h = new Object();
-    public final boolean e;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
-    public boolean f = false;
-    public boolean g = false;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_contacts_resolveUsername;
+import org.telegram.tlgen.TLMethod_messages_getInlineBotResults;
+public abstract class gy4 extends ai9 {
+    public boolean d;
+    public String f;
+    public String h;
+    public TLRPC.User n;
+    public boolean r;
+    public final hy4 x;
+    public final ArrayList c = new ArrayList();
+    public int e = -1;
+    public final ColorDrawable s = new ColorDrawable(285212671);
+    public final mn4 w = new mn4(this, (byte) 12);
 
-    public gy4(boolean z) {
-        this.e = z;
+    public gy4(hy4 hy4Var) {
+        this.x = hy4Var;
     }
 
     @Override
-    public final void b() {
-        if (dy4.K(3)) {
-            Log.d("FragmentManager", "onCleared called for " + this);
-        }
-        this.f = true;
-    }
-
-    public final void c(ax4 ax4Var, boolean z) {
-        if (dy4.K(3)) {
-            Log.d("FragmentManager", "Clearing non-config state for " + ax4Var);
-        }
-        e(ax4Var.e, z);
-    }
-
-    public final void d(String str, boolean z) {
-        if (dy4.K(3)) {
-            Log.d("FragmentManager", "Clearing non-config state for saved state of Fragment " + str);
-        }
-        e(str, z);
-    }
-
-    public final void e(String str, boolean z) {
-        HashMap hashMap = this.c;
-        gy4 gy4Var = (gy4) hashMap.get(str);
-        if (gy4Var != null) {
-            if (z) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.addAll(gy4Var.c.keySet());
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    gy4Var.d((String) obj, true);
-                }
-            }
-            gy4Var.b();
-            hashMap.remove(str);
-        }
-        HashMap hashMap2 = this.d;
-        m2d m2dVar = (m2d) hashMap2.get(str);
-        if (m2dVar != null) {
-            m2dVar.a();
-            hashMap2.remove(str);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && gy4.class == obj.getClass()) {
-                gy4 gy4Var = (gy4) obj;
-                if (this.b.equals(gy4Var.b) && this.c.equals(gy4Var.c) && this.d.equals(gy4Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
+    public final boolean D(cj9 cj9Var) {
         return true;
     }
 
-    public final void f(ax4 ax4Var) {
-        if (this.g) {
-            if (dy4.K(2)) {
-                Log.v("FragmentManager", "Ignoring removeRetainedFragment as the state is already saved");
+    public final void E() {
+        int i = this.x.a;
+        if (!this.d) {
+            this.d = true;
+            F(true);
+            pk7 u1 = pk7.u1(i);
+            String str = u1.s3;
+            if (this.n == null) {
+                TLObject e2 = u1.e2(str);
+                if (e2 instanceof TLRPC.User) {
+                    this.n = (TLRPC.User) e2;
+                }
             }
-        } else if (this.b.remove(ax4Var.e) != null && dy4.K(2)) {
-            Log.v("FragmentManager", "Updating retained Fragments: Removed " + ax4Var);
+            if (this.n == null) {
+                if (!this.r) {
+                    TLMethod_contacts_resolveUsername tLMethod_contacts_resolveUsername = new TLMethod_contacts_resolveUsername();
+                    tLMethod_contacts_resolveUsername.username = str;
+                    this.e = ConnectionsManager.getInstance(i).sendRequest(tLMethod_contacts_resolveUsername, new oz3(this, u1, (byte) 8));
+                    return;
+                }
+                return;
+            }
+            TLMethod_messages_getInlineBotResults tLMethod_messages_getInlineBotResults = new TLMethod_messages_getInlineBotResults();
+            tLMethod_messages_getInlineBotResults.bot = u1.s1(this.n);
+            String str2 = this.f;
+            String str3 = "";
+            if (str2 == null) {
+                str2 = "";
+            }
+            tLMethod_messages_getInlineBotResults.query = str2;
+            tLMethod_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+            String str4 = this.h;
+            if (str4 != null) {
+                str3 = str4;
+            }
+            tLMethod_messages_getInlineBotResults.offset = str3;
+            this.e = ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getInlineBotResults, new ca1((byte) 4, this, TextUtils.isEmpty(str3)));
         }
     }
 
-    public final int hashCode() {
-        int hashCode = this.c.hashCode();
-        return this.d.hashCode() + ((hashCode + (this.b.hashCode() * 31)) * 31);
+    public abstract void F(boolean z);
+
+    @Override
+    public final int b() {
+        return this.c.size();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentManagerViewModel{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append("} Fragments (");
-        Iterator it = this.b.values().iterator();
-        while (it.hasNext()) {
-            sb.append(it.next());
-            if (it.hasNext()) {
-                sb.append(", ");
+    @Override
+    public final void t(cj9 cj9Var, int i) {
+        mf0 mf0Var = (mf0) cj9Var.a;
+        TLObject tLObject = (TLObject) this.c.get(i);
+        boolean z = tLObject instanceof TLRPC.Document;
+        ColorDrawable colorDrawable = this.s;
+        if (z) {
+            mf0Var.n(gu5.b((TLRPC.Document) tLObject), "200_200", colorDrawable, null);
+        } else if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
+            mf0Var.n(gu5.i(uf4.y(photo.sizes, 320, false, null, false), photo), "200_200", colorDrawable, null);
+        } else if (tLObject instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) tLObject;
+            TLRPC.WebDocument webDocument = botInlineResult.thumb;
+            if (webDocument != null) {
+                mf0Var.n(gu5.g(webDocument.url), "200_200", colorDrawable, botInlineResult);
+            } else {
+                mf0Var.c();
             }
+        } else {
+            mf0Var.c();
         }
-        sb.append(") Child Non Config (");
-        Iterator it2 = this.c.keySet().iterator();
-        while (it2.hasNext()) {
-            sb.append((String) it2.next());
-            if (it2.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(") ViewModelStores (");
-        Iterator it3 = this.d.keySet().iterator();
-        while (it3.hasNext()) {
-            sb.append((String) it3.next());
-            if (it3.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(')');
-        return sb.toString();
+    }
+
+    @Override
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        return new cj9(new fy4(this.x.getContext(), (byte) 0));
     }
 }

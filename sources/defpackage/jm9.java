@@ -1,28 +1,31 @@
 package defpackage;
-public abstract class jm9 extends an9 {
-    public boolean E(bn9 bn9Var) {
-        return true;
+public final class jm9 implements Runnable {
+    public final byte a;
+    public final lm9 b;
+
+    public jm9(lm9 lm9Var, byte b) {
+        this.a = b;
+        this.b = lm9Var;
     }
 
-    public String F(int i) {
-        return null;
-    }
-
-    public void G(bn9 bn9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    public float H(bn9 bn9Var) {
-        return bn9Var.computeVerticalScrollOffset() / ((e() * bn9Var.getChildAt(0).getMeasuredHeight()) - bn9Var.getMeasuredHeight());
-    }
-
-    public void I() {
-    }
-
-    public void K() {
-    }
-
-    public void J(bn9 bn9Var) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        lm9 lm9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = lm9Var.a;
+                mm9 mm9Var = lm9Var.w;
+                if (i == 0) {
+                    mm9Var.dismiss();
+                    return;
+                } else {
+                    mm9Var.onBackPressed();
+                    return;
+                }
+            default:
+                bm.I3(lm9Var.n.d);
+                return;
+        }
     }
 }

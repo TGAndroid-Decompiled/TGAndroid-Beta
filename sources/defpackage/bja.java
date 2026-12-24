@@ -1,105 +1,216 @@
 package defpackage;
 
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import java.util.HashSet;
-public final class bja extends k01 implements r18 {
-    public final int R1;
-    public final reb S1;
-    public final HashSet T1;
-    public final zd4 U1;
-    public final FrameLayout V1;
-    public final f71 W1;
-    public y56 X1;
-    public final y95 Y1;
-    public final y95 Z1;
-    public ksc a2;
-    public u16 b2;
-    public boolean c2;
-    public int d2;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bja extends View implements h0c {
+    public static final uxa x;
+    public ImageReceiver a;
+    public ad0 b;
+    public tx9 c;
+    public Paint d;
+    public Paint e;
+    public l1b f;
+    public ValueAnimator h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public int w;
 
-    public bja(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.l81 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bja.<init>(org.telegram.ui.ActionBar.e, long, int, l81):void");
+    static {
+        uxa uxaVar = new uxa(new d0a((byte) 26), new d0a((byte) 27));
+        uxaVar.c = 100.0f;
+        x = uxaVar;
     }
 
-    @Override
-    public final an9 B0(bn9 bn9Var) {
-        ksc kscVar = new ksc(bn9Var, getContext(), this.a, 0, false, new zx8(this, (byte) 20), this.K0);
-        this.a2 = kscVar;
-        kscVar.r = false;
-        return kscVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return on6.M0(2131750174, null);
-    }
-
-    public final void T0() {
-        this.m1.setPadding(cm.M(9.0f) + this.b2.a + this.v0, 0, cm.M(9.0f) + this.b2.c + this.v0, this.b2.d);
-        u16 u16Var = this.b2;
-        int i = u16Var.a;
-        int i2 = this.v0;
-        int i3 = u16Var.d;
-        this.V1.setPadding(i + i2, 0, u16Var.c + i2, i3);
-    }
-
-    @Override
-    public final cod U(cod codVar) {
-        this.b2 = cm.I0(codVar, false);
-        T0();
-        return cod.b;
-    }
-
-    public final boolean U0() {
-        bn9 bn9Var = this.m1;
-        if (bn9Var != null && bn9Var.K) {
-            for (int i = 0; i < bn9Var.getChildCount(); i++) {
-                if (bn9Var.getChildAt(i) instanceof js4) {
-                    return true;
+    public final void a(boolean z, boolean z2, float f) {
+        if (z) {
+            l1b l1bVar = this.f;
+            if (l1bVar != null) {
+                l1bVar.d();
+            }
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            final boolean z3 = false;
+            this.s = false;
+            this.r = false;
+            float f2 = this.n;
+            if (z2) {
+                final float f3 = f2 * 100.0f;
+                l1b l1bVar2 = new l1b(this, x);
+                l1bVar2.b = f3;
+                l1bVar2.c = true;
+                this.f = l1bVar2;
+                if (f < this.n) {
+                    z3 = true;
                 }
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ksc kscVar;
-        if (i == v18.J3 && (kscVar = this.a2) != null) {
-            kscVar.O(true);
-            if (U0()) {
-                this.S1.a();
-            }
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        v18.f(this.a).n(this, v18.J3);
-        super.dismiss();
-    }
-
-    @Override
-    public final void k0() {
-        super.k0();
-        try {
-            y95 y95Var = this.Y1;
-            if (y95Var != null) {
-                y95Var.a(j6c.u0(j6c.X5, this.K0));
-            }
-            y95 y95Var2 = this.Z1;
-            if (y95Var2 != null) {
-                y95Var2.a(j6c.u0(j6c.U6, this.K0));
-            }
-            int u0 = j6c.u0(j6c.U6, this.K0);
-            if (this.c2 && u0 == this.d2) {
+                final float f4 = f * 100.0f;
+                this.s = z3;
+                this.r = !z3;
+                m1b m1bVar = new m1b(f4);
+                m1bVar.i = f4;
+                m1bVar.b(450.0f);
+                m1bVar.a(1.0f);
+                l1bVar2.m = m1bVar;
+                this.f.b(new sv3() {
+                    @Override
+                    public final void a(l1b l1bVar3, float f5, float f6) {
+                        bja bjaVar = bja.this;
+                        boolean z4 = z3;
+                        if (z4) {
+                            if (f5 > f3 / 2.0f || !bjaVar.s) {
+                                return;
+                            }
+                        } else if (f5 < f4 / 2.0f || !bjaVar.r) {
+                            return;
+                        }
+                        bjaVar.s = !z4;
+                        bjaVar.r = z4;
+                    }
+                });
+                this.f.a(new mx0(this, (byte) 10));
+                this.f.h();
                 return;
             }
-            this.c2 = true;
-            this.d2 = u0;
-            n0(u0);
-        } catch (Exception e) {
-            pj4.g(e, true);
+            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
+            this.h = duration;
+            duration.setInterpolator(a73.f);
+            this.h.addUpdateListener(new bca(this, (byte) 4));
+            this.h.addListener(new o29(this, (byte) 19));
+            this.h.start();
+            return;
         }
+        this.n = f;
+        invalidate();
+    }
+
+    @Override
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        this.c.setState(getDrawableState());
+    }
+
+    public float getProgress() {
+        return this.n;
+    }
+
+    @Override
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        this.c.jumpToCurrentState();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.d;
+        Paint paint2 = this.e;
+        canvas.save();
+        float f = 1.0f;
+        if (this.r) {
+            f = 1.0f - this.n;
+        } else if (this.s) {
+            f = this.n;
+        }
+        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.onDraw(canvas);
+        this.a.g(canvas);
+        int i = (int) (this.n * 255.0f);
+        paint.setAlpha(i);
+        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
+        canvas.save();
+        paint2.setAlpha(i);
+        float strokeWidth = paint2.getStrokeWidth() + bm.M(10.0f);
+        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
+        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
+        canvas.restore();
+        this.c.setBounds(0, 0, getWidth(), getHeight());
+        this.c.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, 1073741824), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, 1073741824));
+        this.a.g0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+    }
+
+    public void setAvatar(TLObject tLObject) {
+        String str;
+        ad0 ad0Var = this.b;
+        if (tLObject instanceof TLRPC.User) {
+            str = moc.k((TLRPC.User) tLObject, true);
+        } else if (tLObject instanceof TLRPC.Chat) {
+            str = ((TLRPC.Chat) tLObject).title;
+        } else if (tLObject instanceof TLRPC.ChatInvite) {
+            str = ((TLRPC.ChatInvite) tLObject).title;
+        } else {
+            str = "";
+        }
+        setContentDescription(wi6.a0("AccDescrSendAsPeer", null, 2131754770, str));
+        ad0Var.k(tLObject);
+        this.a.S(tLObject, ad0Var, null);
+    }
+
+    public void setProgress(float f) {
+        boolean z;
+        if (f != 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a(true, z, f);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.d.setColor(p0c.v0(null, p0c.Of, false));
+        this.e.setColor(p0c.v0(null, p0c.Nf, false));
+        if (this.c != null) {
+            int p1 = p0c.p1(0.2f, p0c.v0(null, p0c.X5, false));
+            if (p1 != this.w) {
+                this.w = p1;
+                p0c.F1(this.c, p1, true);
+            }
+            invalidate();
+            return;
+        }
+        this.w = p0c.p1(0.2f, p0c.v0(null, p0c.X5, false));
+        int M = bm.M(18.0f);
+        int i = this.w;
+        tx9 h0 = p0c.h0(M, M, M, M, 0, i, i);
+        this.c = h0;
+        h0.setCallback(this);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && this.c != drawable) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

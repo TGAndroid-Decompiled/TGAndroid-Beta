@@ -1,37 +1,23 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class y5e extends e3e {
-    public final transient i6e h;
-    public final transient c6e n;
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class y5e {
+    public static final a7e a = new Object();
+    public static final b7e b = new Object();
 
-    public y5e(i6e i6eVar, c6e c6eVar) {
-        super((byte) 1);
-        this.h = i6eVar;
-        this.n = c6eVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) yie.l(j, obj);
+        if (list instanceof t5e) {
+            unmodifiableList = ((t5e) list).h();
+        } else if (a7e.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        return false;
+        yie.d(j, obj, unmodifiableList);
     }
 
-    @Override
-    public final int f(Object[] objArr) {
-        return this.n.f(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
-    }
+    public abstract void b(b2e b2eVar, b2e b2eVar2, long j);
 }

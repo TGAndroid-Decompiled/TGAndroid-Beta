@@ -1,41 +1,39 @@
 package defpackage;
+public final class psb {
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-import org.telegram.messenger.camera.CameraController;
-public final class psb implements Runnable {
-    public final byte a;
-    public final rsb b;
-
-    public psb(rsb rsbVar, byte b) {
-        this.a = b;
-        this.b = rsbVar;
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        rsb rsbVar = this.b;
-        switch (b) {
-            case 0:
-                qtb qtbVar = rsbVar.a;
-                le1 le1Var = qtbVar.G0;
-                if (le1Var != null) {
-                    le1Var.h(false);
-                }
-                if (qtbVar.U1 && qtbVar.V1 && qtbVar.F0 != null) {
-                    qtbVar.j0(false);
-                    CameraController.getInstance().stopVideoRecording(qtbVar.F0.getCameraSessionRecording(), false, false);
-                    return;
-                }
+    public final float a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.psb.a():float");
+    }
+
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
+        }
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
+    }
+
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
+                this.a = b();
+            } else {
                 return;
-            case 1:
-                rsbVar.a.J(1, true);
-                return;
-            case 2:
-                rsbVar.a.J(1, true);
-                return;
-            default:
-                rsbVar.a.J(1, true);
-                return;
+            }
         }
     }
 }

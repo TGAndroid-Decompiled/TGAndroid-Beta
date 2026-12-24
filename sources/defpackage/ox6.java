@@ -1,202 +1,57 @@
 package defpackage;
+public final class ox6 implements Runnable {
+    public final uz6 a;
+    public final long b;
+    public final boolean c;
+    public final int d;
+    public final byte e;
+    public final int f;
+    public final long h;
+    public final int n;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class ox6 extends ube {
-    public int a;
-    public final TL_iv.PageBlock b;
-    public TL_iv.textConcat c = new TL_iv.textConcat();
-
-    public ox6(TL_iv.PageBlock pageBlock) {
-        this.b = pageBlock;
-    }
-
-    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
-        if (textconcat.texts.isEmpty()) {
-            return new TL_iv.textEmpty();
-        }
-        if (textconcat.texts.size() == 1) {
-            return textconcat.texts.get(0);
-        }
-        return textconcat;
-    }
-
-    @Override
-    public final void a(jm0 jm0Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(jm0Var);
-        } finally {
-            this.a--;
-        }
+    public ox6(uz6 uz6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = uz6Var;
+        this.b = j;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
     @Override
-    public final void b(h31 h31Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(h31Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override
-    public final void c(ln2 ln2Var) {
-        TL_iv.textFixed textfixed = new TL_iv.textFixed();
-        textfixed.text = rx6.l(ln2Var.h);
-        w(textfixed);
-    }
-
-    @Override
-    public final void d(e93 e93Var) {
-        if (e93Var instanceof uub) {
-            TL_iv.textStrike textstrike = new TL_iv.textStrike();
-            textstrike.text = y(e93Var);
-            w(textstrike);
-        } else if (e93Var instanceof r66) {
-            w(rx6.h(((r66) e93Var).g));
+    public final void run() {
+        boolean z;
+        int i;
+        long j = this.b;
+        boolean B = qi3.B(j);
+        boolean z2 = this.c;
+        int i2 = this.d;
+        byte b = this.e;
+        if (z2 && ((i2 == -1 || (i2 == 0 && b == 2)) && !B)) {
+            z = true;
         } else {
-            v(e93Var);
+            z = false;
         }
-    }
-
-    @Override
-    public final void e(j84 j84Var) {
-        TL_iv.textItalic textitalic = new TL_iv.textItalic();
-        textitalic.text = y(j84Var);
-        w(textitalic);
-    }
-
-    @Override
-    public final void i(ix5 ix5Var) {
-        w(y(ix5Var));
-    }
-
-    @Override
-    public final void k(zi6 zi6Var) {
-        if (zi6Var instanceof o66) {
-            if (!this.c.texts.isEmpty()) {
-                w(rx6.l("\n"));
+        uz6 uz6Var = this.a;
+        long j2 = this.h;
+        if (z || (this.f == 1 && !B)) {
+            uz6Var.g0(b, this.n, j, j2, false);
+        }
+        if (!z) {
+            if (!z2) {
+                uz6Var.M1(b, i2, j, j2);
             }
-            w(rx6.h(((o66) zi6Var).g));
-            w(rx6.l("\n"));
-            return;
+            xw7 notificationCenter = uz6Var.getNotificationCenter();
+            Long valueOf = Long.valueOf(j);
+            Long valueOf2 = Long.valueOf(j2);
+            if (z2 && i2 == -1) {
+                i = 0;
+            } else {
+                i = i2;
+            }
+            notificationCenter.k(xw7.Y, valueOf, valueOf2, Integer.valueOf(i), Boolean.valueOf(z2), Integer.valueOf(b));
         }
-        v(zi6Var);
-    }
-
-    @Override
-    public final void l(gj6 gj6Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(gj6Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override
-    public final void m(e98 e98Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(e98Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override
-    public final void n(fd8 fd8Var) {
-        if (!this.c.texts.isEmpty()) {
-            w(rx6.l("\n\n"));
-        }
-        v(fd8Var);
-    }
-
-    @Override
-    public final void o(z2c z2cVar) {
-        w(rx6.l(z2cVar.g));
-    }
-
-    @Override
-    public final void q(ln2 ln2Var) {
-        w(rx6.l(ln2Var.h));
-    }
-
-    @Override
-    public final void r(j84 j84Var) {
-        w(rx6.l("\n"));
-    }
-
-    @Override
-    public final void s(ix5 ix5Var) {
-        String str = ix5Var.h;
-        if (str == null) {
-            str = "";
-        }
-        String trim = str.trim();
-        if (trim.startsWith("mailto:")) {
-            TL_iv.RichText textemail = new TL_iv.textEmail();
-            textemail.text = y(ix5Var);
-            textemail.email = trim.substring(7);
-            w(textemail);
-        } else if (trim.startsWith("tel:")) {
-            TL_iv.textPhone textphone = new TL_iv.textPhone();
-            textphone.text = y(ix5Var);
-            textphone.phone = trim.substring(4);
-            w(textphone);
-        } else {
-            TL_iv.RichText texturl = new TL_iv.textUrl();
-            texturl.text = y(ix5Var);
-            texturl.url = trim;
-            w(texturl);
-        }
-    }
-
-    @Override
-    public final void t(j84 j84Var) {
-        String str;
-        if (this.b instanceof TL_iv.pageBlockBlockquote) {
-            str = "\n";
-        } else {
-            str = " ";
-        }
-        w(rx6.l(str));
-    }
-
-    @Override
-    public final void u(j84 j84Var) {
-        TL_iv.textBold textbold = new TL_iv.textBold();
-        textbold.text = y(j84Var);
-        w(textbold);
-    }
-
-    public final void w(TL_iv.RichText richText) {
-        this.c.texts.add(richText);
-    }
-
-    public final TL_iv.RichText y(bv6 bv6Var) {
-        TL_iv.textConcat textconcat = this.c;
-        this.c = new TL_iv.textConcat();
-        v(bv6Var);
-        TL_iv.RichText x = x(this.c);
-        this.c = textconcat;
-        return x;
     }
 }

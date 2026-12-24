@@ -1,69 +1,55 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.util.SparseBooleanArray;
-import java.util.ArrayList;
-public final class wg7 {
-    public final Boolean a;
-    public final byte b;
-    public final long c;
-    public final ArrayList e;
-    public final SparseBooleanArray g;
-    public final boolean i;
-    public final boolean j;
-    public final yg7 k;
-    public final LongSparseArray d = new LongSparseArray();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import android.content.SharedPreferences;
+import org.telegram.messenger.BackupAgent;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wg7 implements Runnable {
+    public final byte a;
+    public final TLObject b;
 
-    public wg7(defpackage.yg7 r21, java.lang.Boolean r22, int r23, java.util.ArrayList r24, long r25, android.util.SparseBooleanArray r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wg7.<init>(yg7, java.lang.Boolean, int, java.util.ArrayList, long, android.util.SparseBooleanArray):void");
+    public wg7(TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = tLObject;
     }
 
-    public final wg7 a(ArrayList arrayList) {
-        ArrayList arrayList2 = this.e;
-        if (arrayList2 != null && arrayList2.size() <= 1 && arrayList != null) {
-            boolean z = false;
-            for (int i = 0; i < arrayList2.size(); i++) {
-                ug7 ug7Var = (ug7) arrayList2.get(i);
-                if (ug7Var != null) {
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= arrayList.size()) {
-                            break;
-                        }
-                        ug7 ug7Var2 = (ug7) arrayList.get(i2);
-                        if (ug7Var2 != null && ug7Var.f1() == ug7Var2.f1() && ug7.B0(ug7Var.k) == ug7.B0(ug7Var2.k)) {
-                            arrayList2.set(i, ug7Var2);
-                            z = true;
-                            break;
-                        }
-                        i2++;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
+                    TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
+                    if (tL_auth_loggedOut.future_auth_token != null) {
+                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
+                        int i = sharedPreferences.getInt("count", 0);
+                        SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
+                        tL_auth_loggedOut.serializeToStream(serializedData);
+                        sharedPreferences.edit().putString(nu9.k(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
+                        BackupAgent.a();
+                        return;
                     }
+                    return;
                 }
-            }
-            if (z) {
-                return new wg7(this.k, this.a, this.b, arrayList2, this.c, null);
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void b(ArrayList arrayList) {
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i < arrayList2.size()) {
-                ug7 ug7Var = (ug7) arrayList2.get(i);
-                if (this.g.get(ug7Var.f1(), false)) {
-                    arrayList.add(ug7Var);
-                }
-                i++;
-            } else {
                 return;
-            }
+            default:
+                if (tLObject instanceof TLRPC.TL_help_passportConfig) {
+                    TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
+                    String str = tL_help_passportConfig.countries_langs.data;
+                    int i2 = tL_help_passportConfig.hash;
+                    hqa.e0 = null;
+                    hqa.d0 = str;
+                    hqa.f0 = i2;
+                    hqa.z();
+                    hqa.n();
+                    return;
+                }
+                hqa.n();
+                return;
         }
     }
 }

@@ -3,37 +3,37 @@ package defpackage;
 import android.content.Context;
 import android.widget.FrameLayout;
 public final class c6 extends g6 {
-    public final byte d = 0;
+    public final byte d = 1;
     public final FrameLayout e;
 
-    public c6(qn3 qn3Var, Context context, pp4 pp4Var) {
-        super(context, null, pp4Var);
-        this.e = qn3Var;
+    public c6(cl3 cl3Var, Context context, sl4 sl4Var) {
+        super(context, null, sl4Var);
+        this.e = cl3Var;
     }
 
     @Override
-    public final void e(wq9 wq9Var) {
+    public final void d(ul9 ul9Var) {
         byte b = this.d;
         FrameLayout frameLayout = this.e;
         switch (b) {
             case 0:
-                super.e(wq9Var);
+                super.d(ul9Var);
                 float totalVisibility = getTotalVisibility();
-                b6 b6Var = ((o30) frameLayout).J0;
+                b6 b6Var = ((e30) frameLayout).G0;
                 if (b6Var != null) {
-                    b6Var.setTranslationY(totalVisibility * cm.M(-11.0f));
+                    b6Var.setTranslationY(totalVisibility * bm.M(-11.0f));
                     return;
                 }
                 return;
             default:
-                super.e(wq9Var);
-                ((qn3) frameLayout).invalidate();
+                super.d(ul9Var);
+                ((cl3) frameLayout).invalidate();
                 return;
         }
     }
 
-    public c6(o30 o30Var, Context context, f6c f6cVar, pp4 pp4Var) {
-        super(context, f6cVar, pp4Var);
-        this.e = o30Var;
+    public c6(e30 e30Var, Context context, k0c k0cVar, sl4 sl4Var) {
+        super(context, k0cVar, sl4Var);
+        this.e = e30Var;
     }
 }
